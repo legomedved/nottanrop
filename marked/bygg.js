@@ -44,7 +44,8 @@ function sourceFiles() {
   }
   // template-built paths: the quiz drawings and everything the globe may ask for
   const deckJs = fs.readFileSync(path.join(SRC, "deck.js"), "utf8");
-  for (const m of deckJs.matchAll(/\{ id: "(\w+)", navn: "[^"]+", latin:/g)) found.add(`../carousel/art/notter/nan-ill-${m[1]}-512.webp`);
+  for (const m of deckJs.matchAll(/\{ id: "(\w+)", navn: "[^"]+", (?:latin|land):/g)) found.add(`../carousel/art/notter/nan-ill-${m[1]}-512.webp`);
+  for (const f of fs.readdirSync(path.join(SRC, "art/kjokken"))) found.add(`art/kjokken/${f}`);
   for (const f of fs.readdirSync(path.join(REPO, "assets"))) found.add(`../assets/${f}`);
   for (const f of ["art/ikon-180.png", "art/ikon-192.png", "art/ikon-512.png"]) found.add(f);
   return [...found].sort();
@@ -121,7 +122,7 @@ function buildSingle(files) {
   for (const f of files) { const p = remap(f); if (MIME[path.extname(p)]) all[p] = dataUri(fileOf(p)); }
   all["fonts/Recoleta-SemiBold.otf"] = dataUri(fileOf("fonts/Recoleta-SemiBold.otf"));
   const map = {};                       // only what scripts ask for at runtime: jars, quiz drawings, the globe's art
-  for (const k of Object.keys(all)) if (/^(globe|notter)\/|^art\/stk-/.test(k)) map[k] = all[k];
+  for (const k of Object.keys(all)) if (/^(globe|notter)\/|^art\/(stk-|kjokken\/|sor-norge)/.test(k)) map[k] = all[k];
   let html = fs.readFileSync(fileOf("index.html"), "utf8");
   let css = fs.readFileSync(fileOf("deck.css"), "utf8").replace(/url\(([^)"']+)\)/g, (m, u) => (all[u] ? `url(${all[u]})` : m));
   const safe = (js) => js.replace(/<\/script/gi, "<\\/script");
@@ -159,7 +160,15 @@ async function buildPdf() {
     if (kind === "quiz") await p.evaluate(() => window.deck.revealAll());
     if (kind === "globe") await p.evaluate(() => window.Nottekart.instances[0].goTo("hasselnott"));
     await p.waitForTimeout(kind === "globe" ? 1800 : 700);
-    shots.push((await p.screenshot({ type: "jpeg", quality: 86 })).toString("base64"));
+    const shot = async () => shots.push((await p.screenshot({ type: "jpeg", quality: 86 })).toString("base64"));
+    await shot();
+    // a PDF can't be tapped: add a page for everything that opens on tap
+    const extra = await p.evaluate(() => { const s = document.querySelector(".slide.is-active");
+      return s.classList.contains("s-glass") ? "jars" : s.classList.contains("s-kjokken") ? "recipes" : s.classList.contains("s-ingr") ? "ingr" : ""; });
+    if (extra === "jars") for (let j = 0; j < 6; j++) { await p.evaluate((j) => window.deck.openSheet(j), j); await p.waitForTimeout(500); await shot(); }
+    if (extra === "recipes") for (let r = 0; r < 8; r++) { await p.evaluate((r) => window.deck.openRecipe(r), r); await p.waitForTimeout(500); await shot(); }
+    if (extra === "ingr") { await p.evaluate(() => window.deck.flipAll()); await p.waitForTimeout(500); await shot(); }
+    await p.evaluate(() => window.deck.closeSheet());
   }
   const doc = await ctx.newPage();
   await doc.setContent(`<style>@page{size:${W}px ${H}px;margin:0}body{margin:0}img{display:block;width:${W}px;height:${H}px;page-break-after:always}</style>` +

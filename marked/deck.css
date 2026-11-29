@@ -355,3 +355,83 @@ p { margin: 0; }
 /* print / snapshot mode: used by bygg.js for the PDF */
 .snapshot .bar, .snapshot .edge, .snapshot .progress { display: none; }
 .snapshot .slide { padding-bottom: 3.2rem; }
+
+/* ---- nøttekjøkkenet: recipes --------------------------------------------------------------------- */
+.s-kjokken, .s-ingr { grid-template-rows: auto minmax(0, 1fr); gap: 1.4rem; }
+.s-kjokken header, .s-ingr header { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; align-items: end; }
+.recipes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.2rem; min-height: 0; }
+.rcard { appearance: none; border: 2px solid var(--key); background: var(--cream); border-radius: 0.5rem; padding: 0.45rem 0.45rem 0.7rem; cursor: pointer; text-align: left;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 0.35rem; min-height: 0; box-shadow: 0.3rem 0.3rem 0 var(--c); transition: transform 0.2s var(--ease); }
+.rcard:active { transform: translate(0.15rem, 0.15rem); }
+.rcard img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 0.25rem; border: 1.5px solid var(--key); }
+.rname { font: 600 1.02rem/1.1 var(--display); color: var(--brown); padding-inline: 0.2rem; }
+.rmeta { font: 400 0.58rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding-inline: 0.2rem; opacity: 0.8; }
+
+.sheet-card.recipe { grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 1.1fr); align-items: start; gap: 1.8rem; width: min(74rem, 100%);
+  background: var(--cream); color: var(--brown); box-shadow: 0.6rem 0.6rem 0 var(--c); }
+.recipe .r-head { display: grid; gap: 0.7rem; justify-items: start; }
+.recipe .r-head img { width: 100%; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid var(--key); border-radius: 0.3rem; filter: none; }
+.recipe h2 { font-size: 2rem; line-height: 1; }
+.recipe .kort { font: 400 0.95rem/1.45 var(--body); }
+.recipe h3.mono { color: var(--orange-dark); margin: 0 0 0.6rem; font-weight: 700; }
+.recipe .r-ingr, .recipe .r-steg { font-size: 0.86rem; line-height: 1.45; }
+.recipe .r-ingr p { margin: 0 0 0.5rem; }
+.recipe .r-ingr h4 { font: 700 0.6rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin: 0.8rem 0 0.3rem; }
+.recipe ul, .recipe ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.2rem; }
+.recipe ol { gap: 0.45rem; }
+.recipe li::marker { color: var(--orange-dark); font-weight: 700; }
+.recipe .r-tips { margin-top: 1rem; padding: 0.7rem 0.9rem; background: var(--almond); border-radius: 0.4rem; font-size: 0.84rem; }
+.recipe .sheet-nav { margin-top: 1rem; flex-wrap: wrap; }
+
+/* ---- alt som er i glassene: twelve ingredients ---------------------------------------------------- */
+.ingrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 1rem; min-height: 0; }
+.itile { position: relative; appearance: none; border: 0; border-top: 2px solid var(--brown); background: none; padding: 0.6rem 0.2rem 0; cursor: pointer; text-align: left;
+  display: grid; grid-template-rows: minmax(0, 1fr) 2.5em auto 6.9em; align-items: end; gap: 0.2rem; min-height: 0; color: var(--brown); }
+.itile img { width: 62%; height: 100%; min-height: 0; object-fit: contain; justify-self: center; align-self: stretch; filter: drop-shadow(0.15rem 0.2rem 0 rgba(27, 17, 8, 0.12)); transition: rotate 0.3s var(--ease); }
+.iname { font: 600 1.15rem/1.05 var(--display); align-self: end; }
+.iland { font: 700 0.62rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-dark); }
+.iland::before { content: ""; display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; margin-right: 0.45em; background: var(--c); box-shadow: 0 0 0 1.2px var(--key); vertical-align: -0.05em; }
+.itekst, .ifakta { font-size: 0.74rem; line-height: 1.35; align-self: start; }
+.ifakta { display: none; }
+.ifakta b { display: block; font: 700 0.56rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.itile.is-open .itekst { display: none; }
+.itile.is-open .ifakta { display: block; animation: rise 0.35s var(--ease) both; }
+.itile.is-open img { rotate: -8deg; }
+
+/* ---- her finner du oss: the stockist map ---------------------------------------------------------- */
+.s-forh { grid-template-columns: auto minmax(0, 1fr); gap: 2.6rem; align-items: stretch; }
+.forh-map { height: 100%; min-height: 0; display: grid; align-items: center; }
+.map { position: relative; height: min(100%, 44vw); aspect-ratio: 560 / 600; border: 2px solid var(--key); outline: 1px solid var(--key); outline-offset: 3px; box-shadow: 0.5rem 0.5rem 0 var(--orange-dark); overflow: hidden; }
+.map > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pin { position: absolute; translate: -50% -50%; width: 1.05rem; height: 1.05rem; padding: 0; border-radius: 50%; cursor: pointer;
+  background: var(--cream); border: 0.22rem solid var(--orange); box-shadow: 0 0 0 1.5px var(--key); transition: scale 0.2s var(--ease); }
+.pin span { display: none; position: absolute; left: 50%; bottom: 130%; translate: -50% 0; white-space: nowrap; font: 700 0.56rem/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--key); color: var(--cream); padding: 0.4em 0.6em; border-radius: 99px; }
+.pin.is-on { scale: 1.5; z-index: 2; border-color: var(--red); }
+.pin.is-on span { display: block; scale: 0.667; transform-origin: 50% 100%; }
+.pin.is-on::after { content: ""; position: absolute; inset: -0.5rem; border-radius: 50%; border: 2px solid var(--red); animation: siren 1.6s ease-out infinite; }
+@keyframes siren { from { opacity: 0.8; scale: 0.6; } to { opacity: 0; scale: 1.8; } }
+.map .home { position: absolute; translate: -50% -50%; width: 0.7rem; height: 0.7rem; background: var(--red); border: 1.5px solid var(--key); border-radius: 50% 50% 0.1rem 0.1rem; }
+.forh-side { display: grid; grid-template-rows: auto auto auto; gap: 0.75rem; min-height: 0; align-content: start; }
+.shops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; align-content: start; }
+.shops button { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px dashed rgba(90, 58, 28, 0.4); padding: 0.32rem 0.15rem; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; color: var(--brown); }
+.shops b { font: 600 0.82rem/1.2 var(--display); }
+.shops span { font: 400 0.56rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
+.shops em { font-style: normal; color: var(--red); font-weight: 700; }
+.shops button.is-on b { color: var(--orange-dark); }
+.shops button.is-on { border-bottom-style: solid; border-bottom-color: var(--orange-dark); }
+.shop-card { border: 2px solid var(--key); background: var(--cream); border-radius: 0.5rem; padding: 0.8rem 1rem; display: grid; gap: 0.3rem; box-shadow: 0.3rem 0.3rem 0 var(--red); align-content: start; }
+.shop-card h3 { font-size: 1.35rem; }
+.shop-card p { font-size: 0.82rem; line-height: 1.4; }
+.shop-card .mono { font-size: 0.56rem; }
+
+@media (orientation: portrait) {
+  .s-kjokken header, .s-ingr header { grid-template-columns: 1fr; gap: 0.8rem; }
+  .recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .ingrid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .sheet-card.recipe { grid-template-columns: 1fr 1fr; }
+  .recipe .r-head { grid-column: 1 / -1; }
+  .recipe .r-head img { max-height: 22vh; }
+  .s-forh { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 1.4rem; }
+  .forh-map { justify-items: center; }
+}

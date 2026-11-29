@@ -84,10 +84,19 @@ npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-lo
 
 ## Market deck (`marked/`)
 
-A tap-forward presentation for markets that runs **without internet**, on a laptop and on an iPad. It's the *Om oss* page told as one
-24-hour batch in the melanger (the bottom bar is the "Maletid" clock), then the jars, the live Nøtteverden globe, a "nut or not?" quiz,
-the people, and a close with the phone number and a QR code to nottanrop.no. All texts are copied from the Webflow page/CMS and
-`src/notter.json`, so if a fact changes there, change it here too (`marked/index.html`, product texts at the top of `marked/deck.js`).
+A tap-forward presentation for markets that runs **without internet**, on a laptop and on an iPad. 23 slides:
+
+1. **Om oss** as one 24-hour batch in the melanger, Før start → 24:00 (the bottom bar is the "Maletid" clock)
+2. **Glassene**: tap a jar for ingredients, taste, three moments, hours on stone, allergens, in the jar's own colour world
+3. **Nøttekjøkkenet**: eight recipes, tap for the full recipe (the Pistasjel kringle is left out until Pistasjel is on sale)
+4. **Nøtteverden**: the live globe, then all 12 ingredients with their confirmed countries (tap for a «visste du?»), then "nut or not?" stamps
+5. Det vi ikke gjør · the people as a varedeklarasjon · nøtt-fakta
+6. **Her finner du oss**: southern Norway with all 14 stockists (tap one for address and hours)
+7. Ved nøtt-nød – ring oss, with a QR code to nottanrop.no
+
+All texts are copied from the Webflow page/CMS and `src/notter.json`, so if a fact changes there, change it here too:
+`marked/index.html` for the story, the data arrays at the top of `marked/deck.js` for jars, recipes, ingredients and stockists.
+The stockist map is `marked/art/sor-norge.svg`, built from Natural Earth 1:10m by `node tools/sornorge.js`.
 
 ```
 npm run marked        # → marked/ut/  (git-ignored: it contains the licensed Recoleta)
@@ -97,7 +106,7 @@ npm run marked        # → marked/ut/  (git-ignored: it contains the licensed R
 |---|---|
 | `marked/ut/nottanrop-marked.html` | **Laptop.** One file, everything baked in. Double-click, press F for fullscreen. |
 | `marked/ut/nottanrop-marked/` (+ `.zip`) | **iPad.** Host the folder once (e.g. GitHub Pages), open it in Safari while online, page through once, then Share → *Add to Home Screen*. From then on it opens fullscreen in flight mode. |
-| `marked/ut/nottanrop-marked.pdf` | Backup: one page per slide, opens anywhere. |
+| `marked/ut/nottanrop-marked.pdf` | Backup that opens anywhere: every slide, plus a page for each jar, each recipe and the ingredient facts (38 pages). |
 
 Controls: arrows/space/clicker or tap the screen edges · tap the clock (or M) for contents · ▶ (or A) for **exhibition mode**:
 it pages itself, flies Helt Nøtta around the globe and stamps the nuts; when someone touches it, it waits 45 s before carrying on.
