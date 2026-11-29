@@ -4,3 +4,6 @@ carousel/build/
 # licensed fonts: never commit (Recoleta is commercial)
 fonts-local/
 carousel/*.zip
+# market deck: build output carries the licensed Recoleta, and so does marked/fonts/Recoleta-*
+marked/ut/
+marked/fonts/Recoleta*
