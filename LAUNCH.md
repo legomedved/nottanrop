@@ -78,6 +78,10 @@ The live nottanrop.no is the site **"& nan – Nøttanrop coming soon"**, in the
 - [ ] 🟡 **Unused fonts:** remove Anton and Plus Jakarta Sans (Site settings → Fonts) and the Space Mono upload. Nothing changes on screen; two fewer downloads
 - [ ] Final click-through on your phone
 
+## Keep when publishing
+
+- Nøtteverden page footer (page `693eb2bc3e42b68a1bb206e9`) loads the globe from `main` at `bd1b271526da84a856017f2cdc9a3a0d9ec610e3` (new-jars globe + Nøttemånen). Keep that hash or a newer `main` commit when editing that footer, or the moon is dropped (note from the world-map chat, 30 Nov)
+
 ## Stage 2 — shop live by 1 Dec
 
 - [ ] Ecommerce plan active; business details, VAT (MVA 15 % food), NOK prices checked against Kjøpsvilkår
