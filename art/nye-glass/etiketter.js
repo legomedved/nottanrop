@@ -165,5 +165,9 @@ function lid(p) {
   }
   await b.close();
   for (const f of fs.readdirSync(OUT)) if (f.startsWith("_")) fs.unlinkSync(path.join(OUT, f));
+  // web copies (committed); the full PNGs stay local (git-ignored) to keep the repo under jsDelivr's 50 MB
+  const { execFileSync } = require("child_process");
+  for (const f of fs.readdirSync(OUT)) if (f.endsWith(".png"))
+    execFileSync("python3", ["-c", `from PIL import Image;Image.open("${path.join(OUT, f)}").save("${path.join(OUT, f.replace(".png", ".webp"))}",quality=88)`]);
   console.log("ok", fs.readdirSync(OUT));
 })();
