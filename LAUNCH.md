@@ -88,6 +88,9 @@ Status 30 Nov, 23:58: the four domains are still on the coming-soon site, so the
 
 - [x] All three products were set as not shippable (checkout would not ask for an address). Now shippable
 - [x] Sunntella 350 g showed a placeholder image (`dummy.png`). Now the Sunntella jar
+- [x] Decided 30 Nov: all products stay visible; the ones not for sale yet are teasers. Already in place: the 5 with "kommer snart" (Solbær, Chillimangaro, Hjernetrim, Kastanjetta, Pistasjel) show a "Kommer snart" badge on /produkter and "Si ifra når vi åpner" on their page
+- [ ] 🔴 Cashewdrøm med matcha and med jordbær are not marked "kommer snart" but have no Webflow product, so they cannot be bought: mark them as teasers or add them to the shop
+- [ ] 🟡 Teaser cards still show "Fra 99 kr"; product pages show a stray "No items found." (empty list)
 - [ ] 🔴 Decide the checkout: Webflow has 230 g and 350 g only, but the product data also holds Shopify variant IDs for 85 g and 700 g, and "pris fra/til" ranges (79–409 kr) that include those sizes. Pick one checkout, and make the price ranges match the sizes on sale
 - [ ] 🟡 SKU weights are empty: fine for flat PostNord 99 kr, needed for weight-based shipping
 - [ ] 🟡 The 350 g SKUs of Cashewdrøm and Mandelykke show the 230 g jar photo
