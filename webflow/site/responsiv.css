@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Nøttanrop · responsiv.css
+   One layout, every screen. Loaded site-wide from the Webflow head, pinned to a commit.
+   Source: github.com/legomedved/nottanrop  webflow/site/responsiv.css
+
+   The rule: the 1440 px design is the design. Above it, the page is the same
+   page, only larger; it never re-flows into something else. Below it, the
+   template's own breakpoints (991 / 767 / 479) carry on as before.
+
+   1 · Wide screens: the scale
+   2 · Wide screens: template rules made for another site, back to the 1440 values
+   3 · Wide screens: pixel caps that stopped growing, as rem
+   4 · Fixes at every width
+   ========================================================================== */
+
+/* ---------- 1 · The scale ---------------------------------------------------
+   Above 1440 px, 1rem follows the window: 16 px at 1440, 21.3 px at 1920.
+   From --nan-maks on it stops: the type holds its size, the content sits
+   centred, and the artwork still runs edge to edge. Change that one number to
+   move the ceiling (2560px = the page keeps growing on a 27" screen).
+   The body size is tied to rem, so everything the template sets in em follows. */
+@media (min-width: 1440px) {
+  :root { --nan-maks: 1920px; }
+  html { font-size: calc(min(100vw, var(--nan-maks)) / 90); }
+  html body { --_type---body-size--body-global-size: .9rem; }
+}
+
+/* ---------- 2 · Template rules from 1920 px, reset ---------------------------
+   The Donutland template restyles 25 classes at 1920 px for its own content
+   (left-aligned intros, 364 px gutters, a 1920 px container). On this site they
+   pull the layout apart. Each one goes back to what it is at 1440. */
+@media (min-width: 1920px) {
+  .container, .main_container { max-width: 87.5rem; }
+  .home-intro_component { align-items: center; }
+  .section-heading_component { align-items: end; }
+  .heading-component_wrapper, .home-shop_component, .faq-section_content-wrapper { align-items: normal; }
+  .heading-grid { column-gap: 5.5rem; }
+  .product-proof_component { column-gap: var(--_ux---gaps-paddings--medium); }
+  .contact-hero_component { column-gap: var(--_ux---gaps-paddings--grid); }
+  .contact-cards_grid { column-gap: var(--_ux---gaps-paddings--grid); width: 100%; }
+  .faq-section_grid { grid-template-columns: 1.75fr 1.75fr; }
+  .faq_card { width: 100%; }
+  .faq-card_heading-block { padding: var(--_ux---gaps-paddings--card-padding); }
+  .marquee-component_text { font-size: 8rem; }
+  .h1-heading.white { font-size: 6.5rem; }
+  .h1-heading.white.subscribe-save-hero-03 { font-size: 15svw; }
+  .h2-heading { font-size: 5.5rem; }
+  .checkout-h2 { font-size: 4rem; }
+  .image_wrapper._404-image, .image_wrapper.password-image { width: 45%; }
+  .article-text-wrapper { max-width: none; }
+  .container.blog-post-hero { padding-top: 25.1875rem; }
+  .review-rectangle-box-wrapper._01 { width: auto; }
+}
+
+/* ---------- 3 · Pixel caps, as rem -------------------------------------------
+   Widths, heights and gutters written in px (or clamp(…, …, px)) stop growing
+   exactly where the rest of the page starts to. Same numbers, in rem (px / 16). */
+@media (min-width: 1440px) {
+  /* template */
+  .button, .inverse_button { padding: 1.375rem 2rem; }
+  .container.category-heros { padding-top: 11.75rem; padding-bottom: 17.75rem; }
+  .faq_card { margin-bottom: 4.5rem; }
+  .faq-section_grid { column-gap: 6.5rem; }
+  .heading-grid { column-gap: 5.5rem; }
+  .heading-grid.one-column { row-gap: 3.1875rem; }
+  .collection-grid { column-gap: 2rem; row-gap: 2rem; }
+  .w-container, .w-layout-blockcontainer { max-width: 58.75rem; }
+
+  /* page containers */
+  html .section-produkt_container, html .section-produkt-hero_container, html .section-enkel_container,
+  html .section-fjord-intro_container, html .section-oppskrift-teaser_container, html .section-utforsk_container,
+  html .fn-caption-text, html .verden-fjord .collection-grid { max-width: 80rem; }
+  html .nut_page .legal_hero-inner { max-width: 75rem; padding-inline: clamp(1rem, 5vw, 3rem); }
+  html .contact-form_component { max-width: 70rem; }
+  html .oo-wrap, html .nh-wrap, html .nk { max-width: 77.5rem; }
+
+  /* the legal pages' column had no auto margins: it sat 40 px left of centre at 1440, and hugged the left edge beyond the ceiling */
+  html .section.is-legal > .container { margin-inline: auto; }
+
+  /* headings sized in svw alone would keep growing past the ceiling */
+  html .h1-heading.white.why-donutland-hero, html .h1-heading.white.why-donutland-02-hero,
+  html .h1-heading.white.subscribe-save-hero-03 { font-size: min(15svw, 13.5rem); }
+
+  /* home */
+  html .hj-kanaler { width: min(82.5rem, 100vw - 3rem); }
+  html .hj-bane { max-width: 73.75rem; height: clamp(17.5rem, 32vw, 26.875rem); }
+  html .hj-telefon { width: min(100%, 20.625rem); }
+  html .hj-nott.is-kakao { --w: clamp(4.875rem, 10vw, 8.75rem); }
+  html .hj-nott.is-cashew, html .hj-nott.is-kokos { --w: clamp(5.75rem, 12vw, 10.625rem); }
+  html .hj-nott.is-hassel { --w: clamp(9.375rem, 19vw, 16.875rem); }
+  html .hj-nott.is-mandel { --w: clamp(5.375rem, 11vw, 10rem); }
+  html .proof-card_image-wrapper { width: clamp(7.5rem, 6.4vw, 11.5rem); height: clamp(7.5rem, 6.4vw, 11.5rem); }
+
+  /* forhandlere */
+  html .fh-hero_jar { max-height: 40rem; }
+  html .fh-stop_dot { width: 1.5rem; height: 1.5rem; }
+  html .section-om-hero::after, html .fh-hero::after { height: clamp(4rem, 9.77vw, 11.25rem); }
+
+  /* om oss */
+  html .oo-cover { padding-top: calc(8.1875rem + clamp(2rem, 6vh, 5rem)); }
+  html .oo-moon { width: min(100%, 26.875rem); }
+  html .oo-shore { height: clamp(12.5rem, 34vw, 30rem); }
+  html .oo-mel { height: min(88vh, 47.5rem); }
+  html .oo-mel__stage { max-width: 32.5rem; }
+  html .oo-strip svg { max-width: 5.375rem; }
+  html .oo-photos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.375rem), 1fr)); }
+  html .oo-nod__hero { width: min(16.25rem, 58vw); }
+  html dialog.oo-lb { max-width: min(92vw, 61.25rem); }
+  html .oo-gauge-slot { width: 18.75rem; }   /* an SVG with no width falls back to 300 px */
+
+  /* heroes (Fjordnotater, Samarbeid, Nøtteverden) */
+  html .nh-hero { padding-top: 8.1875rem; }
+  html .nh-fj { min-height: min(56.25rem, 100vh); }
+  html .nh-sa { min-height: min(53.75rem, 100vh); }
+  html .nh-nv { --hh: clamp(41.25rem, 100svh, 62.5rem); }
+  html .nh-cards { height: clamp(26.25rem, 44vw, 37.5rem); }
+  html .nh-prints { height: clamp(27.5rem, 46vw, 38.75rem); }
+  html .nh-pin { width: .875rem; height: .875rem; }
+  html .nh-stamp { width: 5.375rem; height: 5.375rem; }
+  html .nh-pr::before { width: 5.75rem; height: 1.625rem; }
+  html .verden-samarbeid .section-enkel_cta { min-height: 16.25rem; }
+  html .nh-call__ekorn { right: clamp(-.625rem, 2vw, 1.875rem); width: min(36%, 18.75rem); }
+
+  /* the card system's print details: edge, plate offsets, cut corners (html:root so the load order of kort.css does not matter) */
+  html:root {
+    --k-line: .125rem;
+    --k-r-lapp: .4375rem .25rem .5rem .3125rem / .3125rem .4375rem .25rem .5rem;
+    --k-plate: .3125rem .375rem;
+    --k-plate-lg: .4375rem .5rem;
+    --k-plate-up: .5rem .625rem;
+    --k-plate-down: .125rem .125rem;
+  }
+}
+
+/* ---------- 4 · Fixes at every width ----------------------------------------- */
+
+/* Footer, last row. The five legal links were stretched to equal boxes and ran
+   into the copyright (touching from 1280 up, printed on top of it at 1024).
+   Links keep their own width; the row wraps before anything can collide. */
+@media (min-width: 992px) {
+  .footer-bottom_wrapper { flex-wrap: wrap; gap: 1rem 2.5rem; }
+  .footer-bottom_legal-wrapper { flex: 1 1 auto; min-width: 0; }
+  .footer-legal_link-wrapper { flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .footer-legal_link-wrapper .footer-link { width: auto; flex: 0 0 auto; }
+  .footer-copyright_wrapper { flex: 0 1 26rem; width: auto; min-width: 16rem; }
+}
+/* "Created by Ramen & Pho" broke after the ampersand on phones */
+.footer-copyright_studio-text { white-space: nowrap; }
+@media (max-width: 479px) {
+  .footer-copyright_studio-text { flex: 0 0 auto; }
+}
+/* between 992 and 1439 the two halves no longer fit on one line: stack them, both flush left */
+@media (min-width: 992px) and (max-width: 1439px) {
+  .footer-copyright_wrapper { flex: 1 1 100%; align-items: flex-start; }
+}
+
+/* Sticky side columns taller than the window could never be read to the end
+   (the Nøtteverden filter was 90–210 px too tall on a 13" laptop). They now
+   stop at the window's height and scroll inside themselves. */
+@media (min-width: 992px) {
+  .nl-side, .legal_toc { max-height: calc(100vh - 8rem); overflow-y: auto; overscroll-behavior: contain; }
+  .nut_aside { max-height: calc(100vh - 9rem); overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* FAQ block (Forhandlere, FAQ, Kontakt): the portrait photo.
+   Desktop: it follows you down the list, so it may not be taller than the window.
+   Tablet: it stayed pinned while the questions slid over the baker's face; it is now an ordinary picture above the list. */
+@media (min-width: 992px) {
+  .faq-section_image-block { height: auto; max-height: calc(100vh - 8.5rem); }
+  .faq-section_image-wrapper { height: 100%; max-height: inherit; overflow: hidden; }
+  .faq-section_image-wrapper > img { width: 100%; height: 100%; max-height: inherit; object-fit: cover; object-position: 50% 22%; }
+}
+@media (max-width: 991px) {
+  .faq-section_image-block { position: static; height: auto; }
+  .faq-section_image-wrapper { aspect-ratio: 4 / 3; overflow: hidden; }
+  .faq-section_image-wrapper > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+}
+
+/* Home · "Hvorfor Nøttanrop?" The four notes had a fixed height and their last
+   line hung out below the paper from 1280 down; at tablet they stood in one row,
+   wider than the screen, with the button printed across them. */
+@media (max-width: 1439px) {
+  .product-proof_content-block { height: auto; }
+  .product-proof_content-block > .product-proof_card { height: auto; min-height: 16.5rem; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .product-proof_component { grid-template-columns: minmax(0, 1fr); }
+  .product-proof_content-block { flex-wrap: wrap; gap: 1.8rem 1rem; max-width: 36rem; margin-inline: auto; }
+  .product-proof_content-wrapper { margin-top: 1.5rem; }   /* the intro's last line ran into the "Nº" tags */
+  .product-proof_content-block > .product-proof_card { flex: 1 1 calc(50% - .5rem); }
+}
+
+/* Home · "Nøtta i glasset". The list runs right-to-left so Mandelykke leads on
+   desktop; in two columns that left the third jar alone on the right with a
+   blank half-screen beside it. Same reading order, last jar centred. */
+@media (min-width: 480px) and (max-width: 991px) {
+  html .product_feed-section .produkter-liste { direction: ltr; }
+  .product_feed-section .produkter-liste_item:nth-child(1):nth-last-child(3) { order: 3; grid-column: 1 / -1; justify-self: center; width: calc(50% - .75rem); }
+  .product_feed-section .produkter-liste_item:nth-child(3):nth-last-child(1) { order: 1; }
+  .product_feed-section .produkter-liste_item:nth-child(2):nth-last-child(2) { order: 2; }
+}
+@media (max-width: 479px) {
+  html .product_feed-section .produkter-liste { direction: ltr; }
+  .product_feed-section .produkter-liste_item:nth-child(1):nth-last-child(3) { order: 3; }
+  .product_feed-section .produkter-liste_item:nth-child(3):nth-last-child(1) { order: 1; }
+  .product_feed-section .produkter-liste_item:nth-child(2):nth-last-child(2) { order: 2; }
+}
+
+/* Section headings with a button beside them: on a phone the button was
+   squeezed into a 100 px blob with its label on three lines. Stack them. */
+@media (max-width: 479px) {
+  .section-heading_component { flex-direction: column; align-items: flex-start; }
+  .section-heading_button-wrapper .button, .section-heading_button-wrapper .inverse_button { white-space: nowrap; }
+}
+
+/* Samarbeid, Presse, Investor: the paragraph in the dark call-out was brown on brown (1.3:1). */
+:root body .section-enkel_cta .section-enkel_text { color: #F5E0C6 !important; }   /* the card system paints all card text brown */
+
+/* Legal tables on a phone scroll sideways; nothing said so. The right edge now fades, the way a page continues. */
+@media (max-width: 767px) {
+  .legal_table-wrap { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.25rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.25rem), transparent); }
+  .legal_table-wrap .legal_table { margin-right: 1.5rem; }
+}
+
+/* Nøtteverden hero on tablets and small laptops: the atlas art is one 2:1 picture
+   sized by the hero's height, so narrow windows saw a slice of it with the
+   country tags cut by the edges ("KOKOS · SRI LANK"). */
+@media (min-width: 992px) and (max-width: 1279px) {
+  html .nh-nv__art { left: clamp(calc(100% - var(--aw)), calc(50% - var(--aw) * .47), 0px); }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  html .nh-nv { --hh: clamp(34rem, 78svh, 46rem); }
+  html .nh-nv__art .tag.far { display: none; }
+}
+
+/* Small phones (320–359 px): "Informasjons-kapsler" was 24 px wider than the screen */
+@media (max-width: 359px) {
+  html .legal_hero-title { font-size: 2.6rem; }
+}
+
+/* 404: the line under the heading shrank to about 9 px on phones */
+@media (max-width: 767px) {
+  .utility-page-content .paragraph { font-size: 1rem; line-height: 1.45; }
+}
+
+/* Newsletter band: Helt Nøtta flew across the end of the consent line. The line now turns before it reaches him. */
+@media (min-width: 992px) {
+  .footer-newsletter_form .nan-consent { max-width: 16rem; }
+}
+
+/* Phone numbers never break in the middle ("929 70 / 305" on Allergeninformasjon) */
+a[href^="tel:"] { white-space: nowrap; }
+
+/* "Allergeninformasjon" is one 19-letter word: let it hyphenate instead of running through the postmark or off the card */
+.nav-card_heading-text { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+
+/* New heroes (Fjordnotater, Samarbeid, Nøtteverden): 16 px side margin where the rest of the site has 32 */
+@media (min-width: 768px) and (max-width: 1439px) {
+  html .nh-wrap { padding-left: max(2rem, env(safe-area-inset-left, 0px)); padding-right: max(2rem, env(safe-area-inset-right, 0px)); }
+}
+
+/* ==========================================================================
+   5 · Phones and tablets (27 Nov 2026)
+   A measured pass over 19 page templates at 375, 768 and 991 px, every fix
+   checked on the staging site before it went in. Nothing here applies above
+   991 px except where marked "all widths" (bugs that showed on desktop too).
+   ========================================================================== */
+
+/* ---- 5.1 · Bugs at every width ---- */
+
+/* Om oss, "24:00 Neste parti": the paragraph was ink on an ink panel (1.00:1), so it read as an empty gap */
+:root body .oo-panel.oo-is-end > p { color: #F5E0C6; }
+/* Allergeninformasjon: the legal-page rule turns the logo white, which vanished on the mint hero */
+body:has(.page_wrapper.verden-om-notta .legal_hero) .nav-main_brand-link img { filter: none; }
+/* Forhandlere: the region dot was 42 px (content-box + border), covered the first letter of "3 STEDER" and sat 5 px off the stop dots */
+html .fh-region::before { box-sizing: border-box; }
+/* Nøtteverden entries: where one rich-text block ends and the next begins, 137 px instead of 48 */
+html .nut_page .nut_article > .nut_rich + .nut_rich > h2:first-child { margin-top: 0 !important; }
+.nut_article > .nut_rich:has(+ .nut_rich) { margin-bottom: -.5rem; }
+.nut_article > .nut_rich:has(+ .nut_rich) > :last-child { margin-bottom: 0; }
+/* Kontakt form: placeholders were darker than typed text, so the form looked filled in */
+.section-kontakt-skjema_col .w-input::placeholder { color: rgba(67, 18, 13, .45); }
+/* Small text links: 17–18 px tall tap targets, now about 41 px, same layout */
+.section-produkt-hero_link, .nk-opp_tilbake { display: inline-block; padding-block: .75rem; margin-block: -.75rem; }
+/* Home hero kicker: "DESEMBER" alone on the second line */
+.hero-vinter_label { text-wrap: balance; }
+
+/* ---- 5.2 · One rhythm on phones: gaps and gutters ----
+   The template adds 5rem above and below every container below 768 px, on top of each
+   section's own padding: 200–420 px of blank between sections. And the side gutter
+   changed between 10, 16, 19, 21 and 24 px, sometimes on one screen. Now: one gutter
+   on phones, 20 px (1.25rem, the footer's), and the sections' own padding is the gap. */
+@media (max-width: 767px) {
+  html .main_container { padding: 0 1.25rem; }
+  html .main_container.is-over-layers { padding-top: 5rem; padding-bottom: 5rem; }   /* the home hero places its text with it */
+  html .product-proof_section > .main_container { padding-top: 2.5rem; padding-bottom: 3rem; }   /* this section has no padding of its own */
+  html .section:not(._2px-top-margin) > .container.w-container:not(.category-heros):not(.subscribe-save-hero-03):not(.blog-post-hero),
+  html .faq_section > .main_container,
+  html .contact-form_section > .main_container,
+  html .section.is-legal > .container { padding-top: 0; padding-bottom: 0; }
+  html .section._2px-top-margin > .container.w-container { padding-top: 2.5rem; }   /* article body: the pill sat 139 px under the caption */
+  html .legal_layout { padding-bottom: 0; }
+  html .footer_container { padding-top: 1.5rem; }
+  html .footer-section_newsletter-wrapper { padding-top: 2.5rem; }
+}
+@media (max-width: 479px) {
+  html .container.w-container, html .nh-wrap,
+  html .section-fjord-intro, html .section-enkel, html .section-utforsk, html .fn-caption,
+  html .fh-takk, html .fh-rute, html .fh-bli, html .fh-pris,
+  html .legal_hero-inner, html .legal_page, html .section.is-legal > .container { padding-left: 1.25rem; padding-right: 1.25rem; }
+  html .oo-sheet { margin-left: 1.25rem; margin-right: 1.25rem; }
+  html .container.why-donut-land { max-width: calc(100% - 2.5rem); margin-left: 1.25rem; margin-right: 1.25rem; }   /* Nøttekjøkkenet hero card */
+  html .section-oppskrift-teaser { padding-top: 2.5rem; }
+  html .container.category-heros { padding-bottom: 6rem; }   /* Presse and FAQ heroes filled most of the first screen */
+}
+
+/* ---- 5.3 · Top bar on phones ----
+   The logo sat 23 px left of centre (margin-left: 25vw); the Kontakt pill (41 px, resting at scale 1.03)
+   was taller than the 39 px bar and poked out above and below it. */
+@media (max-width: 767px) {
+  html .nav-main_brand-link { margin-left: 0; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); }
+  html .nav-contact_button-wrapper { margin-left: auto; }
+}
+@media (max-width: 479px) {
+  html .nav-mainbar, html .nav-main_menu-button { height: 3rem; min-height: 3rem; }
+  html .nav-contact_button-wrapper .inverse_button { transform: none; padding-top: .5rem; padding-bottom: .5rem; }
+}
+
+/* ---- 5.4 · Phones: things that sat crooked ---- */
+@media (max-width: 479px) {
+  /* section headings: the button wrapper carries align-self:end on its Webflow node id, so stacked it sat flush right */
+  .section-heading_component > .section-heading_button-wrapper { align-self: flex-start !important; }
+  /* Produkter · Anmeldelser: the cards overlapped by 26 px (names hidden) and the second ran 52 px off the screen */
+  html .review-rectangle-boxes-container { row-gap: 2.5rem; padding-left: .75rem; padding-right: .75rem; }
+  html .review-rectangle-box-wrapper { width: 85%; }
+  html .review-rectangle-box-wrapper._02, html .review-rectangle-box-wrapper._03, html .review-rectangle-box-wrapper._06 { margin-top: 0; margin-right: 0; }
+  /* Home · Hvorfor: the note text box was 109 px wide for 16 px text; "tilsetningsstoffer" ran out of it */
+  .proof-card_paragraph-wrapper { max-width: none; }
+  /* card copy fell to the 12 px floor next to 19–24 px text */
+  .section-produkt_text, .section-oppskrift-teaser_text, .produkt-moment > span:not(.produkt-moment_n), .section-produkt-fakta_allergen { font-size: .9375rem; }
+  /* Samarbeid hero: the third print covered the "På stand" tag */
+  html .nh-pr--2 { left: 3.25rem; }
+  /* newsletter: "Meld meg på" hugged the box edge, 11 px text; Kontakt: submit wider than the fields */
+  html .footer-form_button-wrapper { padding: 0 .625rem .625rem; }
+  html .footer-form_button-wrapper input.w-button, html .section-kontakt-skjema_col input.w-button { font-size: .75rem; }
+  html .section-kontakt-skjema_col .inverse_button { transform: none; min-height: 2.75rem; }
+  /* Forhandlere · Bli forhandler: one full-width button, two equal ones under it (was three ragged widths) */
+  html .fh-bli_actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  html .fh-bli_actions > .fh-bli_btn { grid-column: 1 / -1; }
+  html .fh-bli_actions > a { justify-content: center; text-align: center; margin: 0; }
+}
+/* Presse hero subtitle: a 9.8 px template size that the 12 px floor caught; now sized like the FAQ one */
+@media (max-width: 991px) {
+  .category-heros .text-box .small-paragraph.white { font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.45; }
+}
+
+/* ---- 5.5 · FAQ block (FAQ, Kontakt, Forhandlere) ----
+   The questions were 80–95 % of a column that had shrunk to its content: they hugged the left
+   under a full-width photo, with the right third blank. */
+@media (max-width: 991px) {
+  html .faq-section_cms-wrapper { justify-self: stretch; width: 100%; }
+  html .faq_card { width: 100%; }
+  html .faq-answer_paragraph-wrapper { max-width: 42rem; }
+}
+
+/* ---- 5.6 · Footer, tablet and phone ----
+   Phones: "Sosiale medier" hung under "Praktisk" with the right column empty.
+   Tablets: "Produkter" stood alone beside a blank cell; the legal links were full-width rows.
+   Everywhere below 992: the links were 18 px tall. */
+@media (max-width: 479px) {
+  .footer-section_main-grid > .footer-links_column:has(> .footer-links_column) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: inherit; align-items: start; }
+  .footer-section_main-grid > .footer-links_column > .footer-links_column { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 991px) {
+  .footer-links_column .footer-links_wrapper, .footer-products_cl, .footer-legal_link-wrapper { row-gap: 0; }
+  .footer-section_main-grid .footer-link, .footer-legal_link-wrapper .footer-link { padding-block: .625rem; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  html .footer-section_main-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html .footer-section_main-grid > .footer-links_wrapper { grid-column: 1 / -1 !important; }   /* Webflow places it by #w-node id */
+  html .footer-section_main-grid > .footer-links_wrapper .footer-content_wrapper { max-width: 38rem; }
+  html .footer-legal_link-wrapper { flex-wrap: wrap; column-gap: 1.5rem; }
+  html .footer-legal_link-wrapper .footer-link { width: auto; flex: 0 0 auto; }
+  html .footer-section_main-grid .footer-link, html .footer-legal_link-wrapper .footer-link { padding-block: .45rem; }
+}
+
+/* ---- 5.7 · Tablets: layouts that were phone layouts blown up ---- */
+@media (min-width: 768px) and (max-width: 991px) {
+  /* Samarbeid, Presse, Investor: three cards in one column (Samarbeid: 2,700 px of scrolling); one row, as on desktop */
+  html .section-enkel_grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.25rem; }
+  /* two-column card grids with an odd count: the last card stands centred, not alone on the left */
+  html .section-oppskrift-teaser_grid > :last-child:nth-child(odd),
+  html .nv_types > :last-child:nth-child(odd),
+  html .collection-grid.products > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .7rem); }
+  /* Nøtteverden list: only the first cards show (the rest carry style="display: none"), so count the visible ones */
+  html .nv_grid > :nth-last-child(1 of :not([style*="none"])):nth-child(odd of :not([style*="none"])) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .625rem); }
+  /* «Utforsk mer»: the first card spans both columns, so the orphan comes with an even count */
+  html .section-utforsk_grid > :last-child:nth-child(even) { grid-column: 1 / -1 !important; justify-self: center; width: calc(50% - .7rem); }
+  /* Nøtteverden: 24 px gutter where the page has 32; the three stats were full-width bars */
+  html .nv_section { padding-left: 2rem; padding-right: 2rem; }
+  html .nv_stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Forhandlere: 24 px gutter where the page has 32 */
+  html .fh-takk, html .fh-rute, html .fh-bli, html .fh-pris { padding-left: 2rem; padding-right: 2rem; }
+  /* Om oss: 16 px gutter where the site has 32 */
+  html .oo-cover .oo-wrap, html .oo-day .oo-wrap, html .oo-nod .oo-wrap { padding-left: max(2rem, env(safe-area-inset-left, 0px)); padding-right: max(2rem, env(safe-area-inset-right, 0px)); }
+  /* legal pages: contents full width, text pinned left with 159 px blank beside it */
+  html .legal_layout { max-width: 48rem; margin-inline: auto; }
+  /* recipe: «Du trenger» and the steps side by side, as on desktop (a 923 px card of short lines) */
+  html .nk-opp_container.is-innhold { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: 2rem; }
+  html .nk-opp_ingredienser { position: sticky; top: 6rem; }
+}
+/* product page: the "uten tilsatt sukker" seal covered the end of the «Slik smaker den» text (480–991) */
+@media (min-width: 480px) and (max-width: 991px) {
+  html .section-produkt-smak .section-produkt_card:first-child { padding-bottom: 5.5rem; }
+}
+/* Om oss · «Ting du ikke trengte å vite»: three cards stacked to 1,763 px */
+@media (min-width: 768px) and (max-width: 900px) {
+  html .oo-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  html .oo-fact { padding: 1rem; }
+  html .oo-fact h3 { font-size: 1.2rem; }
+}
+/* Fjordnotater hero, 768–860: keep the postcard pile instead of the phone carousel that cut the second card */
+@media (min-width: 768px) and (max-width: 860px) {
+  html .nh-cards { display: block; height: clamp(26rem, 62vw, 33rem); overflow: visible; padding: 0; margin: 0; }
+  html .nh-pc { position: absolute; width: 50%; }
+  html .nh-pc--1 { left: 0; top: 4%; margin-left: 0; }
+  html .nh-pc--2 { left: 48%; top: 0; }
+  html .nh-pc--3 { left: 24%; top: 40%; }
+}
+/* Large tablets (880–991): three across, as on desktop, instead of two and a straggler */
+@media (min-width: 880px) and (max-width: 991px) {
+  html .produkter-liste { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html .product_feed-section .produkter-liste_item:nth-child(1):nth-last-child(3) { grid-column: auto; justify-self: stretch; width: auto; }
+  html .hj-kanaler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html .hj-kanal.is-marked { grid-column: auto; max-width: none; justify-self: stretch; margin-top: 1.2rem; }
+}
+/* Nøtteverden lexicon: the "Filtrer" box is 52 px tall but only its 13 px label was tappable */
+@media (max-width: 991px) {
+  html .nl-sum { margin: -1.1rem; padding: 1.1rem; }
+}
