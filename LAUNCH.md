@@ -84,6 +84,14 @@ The live nottanrop.no is the site **"& nan – Nøttanrop coming soon"**, in the
 
 ## Stage 2 — shop live by 1 Dec
 
+Status 30 Nov, 23:58: the four domains are still on the coming-soon site, so the domain move (above) comes first.
+
+- [x] All three products were set as not shippable (checkout would not ask for an address). Now shippable
+- [x] Sunntella 350 g showed a placeholder image (`dummy.png`). Now the Sunntella jar
+- [ ] 🔴 Decide the checkout: Webflow has 230 g and 350 g only, but the product data also holds Shopify variant IDs for 85 g and 700 g, and "pris fra/til" ranges (79–409 kr) that include those sizes. Pick one checkout, and make the price ranges match the sizes on sale
+- [ ] 🟡 SKU weights are empty: fine for flat PostNord 99 kr, needed for weight-based shipping
+- [ ] 🟡 The 350 g SKUs of Cashewdrøm and Mandelykke show the 230 g jar photo
+
 - [ ] Ecommerce plan active; business details, VAT (MVA 15 % food), NOK prices checked against Kjøpsvilkår
 - [ ] Payments: Stripe/Klarna/Vipps as promised in the footer logos and Kjøpsvilkår. Remove any logo you don't actually offer
 - [ ] Shipping: PostNord 99 kr, free over 1 200 kr, free pickup at Nessetveien 75 (matches Kjøpsvilkår)
