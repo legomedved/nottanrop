@@ -43,6 +43,20 @@ const SVGNS = "http://www.w3.org/2000/svg";
 const S = 600; // viewBox size
 const R0 = S / 2 - 16; // globe radius; the rest is room for the dusk glow
 const RH = S / 2 - 2; // outer edge of the glow
+// Nøttemånen's orbit: an ellipse round the globe, tilted like a 1965 classroom tellurium.
+const MOON = (() => {
+  const rx = 362, ry = 74, tilt = (-16 * Math.PI) / 180, c = S / 2;
+  const at = (a) => {
+    const x = rx * Math.cos(a), y = ry * Math.sin(a);
+    return [c + x * Math.cos(tilt) - y * Math.sin(tilt), c + x * Math.sin(tilt) + y * Math.cos(tilt)];
+  };
+  const path = (a0, a1) => {
+    let d = "";
+    for (let i = 0; i <= 64; i++) { const [x, y] = at(a0 + ((a1 - a0) * i) / 64); d += `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`; }
+    return d;
+  };
+  return { at, path };
+})();
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const land = feature(land110, land110.objects.land);
 const graticule = geoGraticule10();
@@ -204,6 +218,9 @@ class Nottekart {
     const clip = svg("clipPath", { id: `${uid}-c` }, defs);
     this.clipSphere = svg("path", {}, clip);
 
+    // Nøttemånen: the back half of its orbit sits behind the globe (drawn first, so the globe hides it)
+    this.gMoonBack = svg("g", { class: "nk-moon nk-moon-back" }, this.svg);
+    svg("path", { d: MOON.path(0, 2 * Math.PI), class: "nk-orbit" }, this.gMoonBack);
     svg("circle", { cx: S / 2, cy: S / 2, r: RH, fill: `url(#${uid}-g)`, mask: `url(#${uid}-lm)`, class: "nk-glow" }, this.svg);
     this.gWater = svg("path", { class: "nk-water", fill: `url(#${uid}-w)` }, this.svg);
     this.gGrat = svg("path", { class: "nk-grat" }, this.svg);
@@ -223,6 +240,21 @@ class Nottekart {
     // the glow gets its own grain, only where the glow is (lit side), so the shadow side stays clean paper
     const gg = svg("g", { mask: `url(#${uid}-lm)`, "clip-path": `url(#${uid}-h)`, class: "nk-glow-grain" }, this.svg);
     grainRect(gg, `${uid}-gg`, S, S, 80);
+
+    // …and the front half crosses in front of it. The hazelnut is the only true nut in our jars, so it gets the orbit.
+    this.gMoonFront = svg("g", { class: "nk-moon nk-moon-front" }, this.svg);
+    svg("path", { d: MOON.path(0, Math.PI), class: "nk-orbit" }, this.gMoonFront);
+    this.moon = svg("g", { class: "nk-moon-nut", role: "button", tabindex: "-1", "aria-label": "Nøttemånen: hasselnøtt" }, this.gMoonFront);
+    svg("title", {}, this.moon).textContent = "Nøttemånen. Den eneste ekte nøtta i glassene våre får gå i bane.";
+    // a small cream plate behind the nut, like the specimen plate on the card, so it reads over land and sea
+    svg("circle", { r: 25, class: "nk-moon-plate" }, this.moon);
+    this.moonImg = svg("image", { href: `${this.assets}nan-ill-hasselnott-160.webp`, width: 40, height: 40, x: -20, y: -21 }, this.moon);
+    this.moon.addEventListener("pointerdown", (e) => e.stopPropagation());
+    this.moon.addEventListener("pointerenter", () => { this.moonHover = true; }); // hold still so it can be caught
+    this.moon.addEventListener("pointerleave", () => { this.moonHover = false; });
+    this.moon.addEventListener("click", () => this.select("hasselnott"));
+    this.moonAt = 0.35;
+    this.placeMoon();
 
     // markers: lid stickers (accent ring) for what's in our jars, small ink dots for the rest
     this.marks = data.notter.map((n) => {
@@ -531,11 +563,26 @@ class Nottekart {
     }
   }
 
+  // Moon position on its tilted orbit. Front half (0..π) is drawn over the globe, back half under it,
+  // a little smaller and dimmer: the cheapest honest depth there is.
+  placeMoon() {
+    const a = ((this.moonAt % 1) + 1) % 1 * 2 * Math.PI;
+    const [x, y] = MOON.at(a);
+    const front = Math.sin(a) > 0;
+    const k = 0.78 + 0.22 * Math.sin(a); // 0.56 at the back, 1 at the front
+    const parent = front ? this.gMoonFront : this.gMoonBack;
+    if (this.moon.parentNode !== parent) parent.appendChild(this.moon);
+    const spin = (this.moonAt * 720) % 360; // it tumbles twice per orbit
+    this.moon.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)}) rotate(${spin.toFixed(1)})`);
+    this.moon.classList.toggle("is-back", !front);
+  }
+
   startIdleSpin() {
     if (reduceMotion()) return;
     let prev = performance.now();
     const tick = (now) => {
       const dt = Math.min(64, now - prev); prev = now;
+      if (this.inView !== false && !this.moonHover) { this.moonAt += dt / 46000; this.placeMoon(); } // one orbit ≈ 46 s
       if (this.idle && !this.dragging && this.inView !== false) this.setRotation([this.rotation[0] + dt * 0.005, this.rotation[1]]);
       requestAnimationFrame(tick);
     };
