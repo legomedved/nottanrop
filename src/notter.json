@@ -616,7 +616,7 @@
       "id": "kastanje",
       "navn": "Kastanje",
       "latin": "Castanea sativa",
-      "farge": "camel",
+      "farge": "kastanje",
       "opphav": {
         "sted": "Sør-Europa og Lilleasia",
         "lat": 40,
@@ -671,13 +671,16 @@
           "kilder": []
         }
       ],
-      "side": "/notteverden/kastanje"
+      "side": "/notteverden/kastanje",
+      "kommer": [
+        "Kastanjetta"
+      ]
     },
     {
       "id": "valnott",
       "navn": "Valnøtt",
       "latin": "Juglans regia",
-      "farge": "camel",
+      "farge": "valnott",
       "opphav": {
         "sted": "Iran og Sentral-Asia",
         "lat": 41.3,
@@ -737,7 +740,10 @@
           "kilder": []
         }
       ],
-      "side": "/notteverden/valnott"
+      "side": "/notteverden/valnott",
+      "kommer": [
+        "Hjernetrim"
+      ]
     },
     {
       "id": "pekan",
@@ -1252,6 +1258,200 @@
           ]
         }
       ]
+    },
+    {
+      "id": "mango",
+      "navn": "Mango",
+      "latin": "Mangifera indica",
+      "farge": "mango",
+      "opphav": {
+        "sted": "Sør- og Sørøst-Asia",
+        "lat": 22,
+        "lon": 90
+      },
+      "stempel": "ingrediens",
+      "botanikk": "En steinfrukt, i samme familie som cashew og pistasj.",
+      "historie": "Dyrket i India i flere tusen år. India er fortsatt verdens største produsent.",
+      "vits": "Cashewens søskenbarn. Familien holder sammen i glasset.",
+      "produkter": [],
+      "kommer": [
+        "Chillimangaro"
+      ],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Mango",
+          "url": "https://en.wikipedia.org/wiki/Mango",
+          "apnet": false
+        },
+        {
+          "title": "SNL: mango",
+          "url": "https://snl.no/mango",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
+    },
+    {
+      "id": "ananas",
+      "navn": "Ananas",
+      "latin": "Ananas comosus",
+      "farge": "mango",
+      "opphav": {
+        "sted": "Sør-Amerika (Paraná og Paraguay)",
+        "lat": -22,
+        "lon": -56
+      },
+      "stempel": "ingrediens",
+      "botanikk": "En sammensatt frukt: mange små frukter som har vokst sammen rundt én stilk.",
+      "historie": "Europeerne møtte den i Karibia på Columbus' andre reise i 1493.",
+      "vits": "Hundrevis av små frukter som har bestemt seg for å være én.",
+      "produkter": [],
+      "kommer": [
+        "Chillimangaro"
+      ],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Pineapple",
+          "url": "https://en.wikipedia.org/wiki/Pineapple",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
+    },
+    {
+      "id": "solbaer",
+      "navn": "Solbær",
+      "latin": "Ribes nigrum",
+      "farge": "solbaer",
+      "opphav": {
+        "sted": "Nord-Europa og Nord-Asia",
+        "lat": 60,
+        "lon": 30
+      },
+      "stempel": "ingrediens",
+      "botanikk": "Et ekte bær, med frøene inne i fruktkjøttet.",
+      "historie": "Vokser vilt i Norge og dyrkes i hager over hele landet. Rikt på C-vitamin.",
+      "vits": "Den eneste i nøtteverden som kanskje står i hagen din. Snart på hvit mandel.",
+      "produkter": [],
+      "kommer": [
+        "Solbær"
+      ],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Blackcurrant",
+          "url": "https://en.wikipedia.org/wiki/Blackcurrant",
+          "apnet": false
+        },
+        {
+          "title": "SNL: solbær",
+          "url": "https://snl.no/solbær",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
+    },
+    {
+      "id": "acai",
+      "navn": "Açaí",
+      "latin": "Euterpe oleracea",
+      "farge": "solbaer",
+      "opphav": {
+        "sted": "Amazonas-deltaet, Brasil",
+        "lat": -1.5,
+        "lon": -48.5
+      },
+      "stempel": "ingrediens",
+      "botanikk": "Steinfrukten til en palme. Det meste av bæret er stein.",
+      "historie": "Hverdagsmat i delstaten Pará i Brasil lenge før resten av verden fikk øynene opp for den.",
+      "vits": "Mest stein, litt bær og mye markedsføring. Vi bruker litt.",
+      "produkter": [],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Açaí palm",
+          "url": "https://en.wikipedia.org/wiki/A%C3%A7a%C3%AD_palm",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
+    },
+    {
+      "id": "vanilje",
+      "navn": "Vanilje",
+      "latin": "Vanilla planifolia",
+      "farge": "camel",
+      "opphav": {
+        "sted": "Mexico",
+        "lat": 20,
+        "lon": -97
+      },
+      "stempel": "ingrediens",
+      "botanikk": "Frøkapselen til en orkidé.",
+      "historie": "Totonakene i Mexico dyrket den først. I dag kommer det meste fra Madagaskar.",
+      "vits": "Et av verdens dyreste krydder, og fortsatt det folk kaller kjedelig.",
+      "produkter": [],
+      "kommer": [
+        "Kastanjetta",
+        "Chillimangaro",
+        "Solbær"
+      ],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Vanilla",
+          "url": "https://en.wikipedia.org/wiki/Vanilla",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
+    },
+    {
+      "id": "cayenne",
+      "navn": "Cayennepepper",
+      "latin": "Capsicum annuum",
+      "farge": "mango",
+      "opphav": {
+        "sted": "Mellom- og Sør-Amerika",
+        "lat": 19,
+        "lon": -99
+      },
+      "stempel": "ingrediens",
+      "botanikk": "Et bær, botanisk sett: frøene sitter inne i en frukt fra søtvierfamilien, som tomat og potet.",
+      "historie": "Chili ble dyrket i Mexico i flere tusen år før portugisiske og spanske sjøfolk tok den med seg ut i verden på 1500-tallet.",
+      "vits": "Et bær som biter tilbake. Bare en klype, lovet.",
+      "produkter": [],
+      "kommer": [
+        "Chillimangaro"
+      ],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Cayenne pepper",
+          "url": "https://en.wikipedia.org/wiki/Cayenne_pepper",
+          "apnet": false
+        },
+        {
+          "title": "Wikipedia: Capsicum",
+          "url": "https://en.wikipedia.org/wiki/Capsicum",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
     }
   ],
   "ingredienser": [

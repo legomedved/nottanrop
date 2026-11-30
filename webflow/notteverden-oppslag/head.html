@@ -1,0 +1,49 @@
+<style>
+/* Nøtteverden · oppslag (30.11.2026): every entry shows its own specimen illustration (CMS «hovedbilde», the 1960s print set).
+   Overrides the 7-nut list in the template embed; the paper circle stays as fallback if an entry has no image. */
+.nut_page .nvo-hero_art[data-nott]::after{inset:0;border:0;border-radius:0;box-shadow:none;background:var(--nvo-ill,none) center/contain no-repeat;filter:drop-shadow(8px 10px 0 rgba(27,17,8,.32));animation:nvoDupp 5.5s ease-in-out infinite alternate}
+.nut_page [data-nott=johannesbrod]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d4118921e471faaf6c_nan-ill-johannesbrod-900.webp")}
+.nut_page [data-nott=gac-fro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faafa7_nan-ill-gac-fro-900.webp")}
+.nut_page [data-nott=chironji]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf90_nan-ill-chironji-900.webp")}
+.nut_page [data-nott=bunya-nott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf99_nan-ill-bunya-nott-900.webp")}
+.nut_page [data-nott=tahini]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d4118921e471faaf72_nan-ill-tahini-900.webp")}
+.nut_page [data-nott=kakaonibs]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d5118921e471faaf81_nan-ill-kakaonibs-900.webp")}
+.nut_page [data-nott=kakaobonne]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d4118921e471faaf6f_nan-ill-kakao-512.webp")}
+.nut_page [data-nott=lupinfro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23e03_nan-ill-lupinfro-900.webp")}
+.nut_page [data-nott=bokenott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faafaa_nan-ill-bokenott-900.webp")}
+.nut_page [data-nott=vannkastanje]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d5118921e471faaf7e_nan-ill-vannkastanje-900.webp")}
+.nut_page [data-nott=ginkgonott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faafa1_nan-ill-ginkgonott-900.webp")}
+.nut_page [data-nott=hickorynott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf8a_nan-ill-hickorynott-900.webp")}
+.nut_page [data-nott=akernott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faafb1_nan-ill-eikenott-900.webp")}
+.nut_page [data-nott=karuka]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf9e_nan-ill-karuka-900.webp")}
+.nut_page [data-nott=sapucaianott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf96_nan-ill-sapucaianott-900.webp")}
+.nut_page [data-nott=sheanott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faafa4_nan-ill-sheanott-900.webp")}
+.nut_page [data-nott=brodfruktfro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d4118921e471faaf75_nan-ill-brodfruktfro-900.webp")}
+.nut_page [data-nott=chiafro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf93_nan-ill-chiafro-900.webp")}
+.nut_page [data-nott=linfro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faaf8d_nan-ill-linfro-900.webp")}
+.nut_page [data-nott=sesamfro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d6118921e471faafad_nan-ill-sesamfro-900.webp")}
+.nut_page [data-nott=gresskarfro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6d7118921e471faafc6_nan-ill-gresskarfro-900.webp")}
+.nut_page [data-nott=solsikkefro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23dec_nan-ill-solsikkefro-900.webp")}
+.nut_page [data-nott=hampefro]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23def_nan-ill-hampefro-900.webp")}
+.nut_page [data-nott=sacha-inchi]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6febf215dead9e23dd8_nan-ill-sacha-inchi-900.webp")}
+.nut_page [data-nott=tigernott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23df2_nan-ill-jordmandel-900.webp")}
+.nut_page [data-nott=mongongonott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23de9_nan-ill-mongongonott-900.webp")}
+.nut_page [data-nott=lysekottnott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23e07_nan-ill-lysnott-900.webp")}
+.nut_page [data-nott=kolanott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6febf215dead9e23ddf_nan-ill-kolanott-900.webp")}
+.nut_page [data-nott=barunott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23dfd_nan-ill-barunott-900.webp")}
+.nut_page [data-nott=pilinott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df76620253b68dc546074_nan-ill-pilinott-900.webp")}
+.nut_page [data-nott=marcona-mandel]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df76620253b68dc54607e_nan-ill-marcona-mandel-900.webp")}
+.nut_page [data-nott=kastanje]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6fcbf215dead9e23dcc_nan-ill-kastanje-900.webp")}
+.nut_page [data-nott=kokosnott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df76620253b68dc54607b_nan-ill-kokos-512.webp")}
+.nut_page [data-nott=pinjekjerne]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23e00_nan-ill-pinjekjerne-900.webp")}
+.nut_page [data-nott=paranott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23df7_nan-ill-parannott-900.webp")}
+.nut_page [data-nott=pekanott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23e0a_nan-ill-pekan-900.webp")}
+.nut_page [data-nott=macadamia]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6ffbf215dead9e23dfa_nan-ill-macadamia-900.webp")}
+.nut_page [data-nott=jordnott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6febf215dead9e23de2_nan-ill-peanott-900.webp")}
+.nut_page [data-nott=hasselnott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df76620253b68dc546077_nan-ill-hasselnott-512.webp")}
+.nut_page [data-nott=pistasj]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df6febf215dead9e23ddb_nan-ill-pistasj-512.webp")}
+.nut_page [data-nott=cashewnott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df700bf215dead9e23e1d_nan-ill-cashew-512.webp")}
+.nut_page [data-nott=valnott]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df700bf215dead9e23e24_nan-ill-valnott-900.webp")}
+.nut_page [data-nott=mandel]{--nvo-ill:url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b0df700bf215dead9e23e20_nan-ill-mandel-512.webp")}
+@media (prefers-reduced-motion:reduce){.nut_page .nvo-hero_art[data-nott]::after{animation:none!important}}
+</style>

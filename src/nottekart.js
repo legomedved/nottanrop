@@ -30,6 +30,7 @@ const INK = {
   pistasj: ["#b8be6e", "#4a4c2c"], matcha: ["#7fa233", "#334114"], jordbaer: ["#e2506e", "#5a202c"],
   mango: ["#ffb02e", "#664612"], solbaer: ["#7a2e68", "#31122a"], brown: ["#5a3a1c", "#24170b"],
   camel: ["#c49a6c", "#5a3a1c"],
+  kastanje: ["#9a4a2c", "#3e1e12"], valnott: ["#2f4b6e", "#131e2c"], // proposed, Nov 2026
 };
 const KEY = "#1b1108"; // brown-darkest, the key ink. Never #000.
 const STEMPEL = {
@@ -68,7 +69,10 @@ const fmtKm = (n) => n.toLocaleString("nb-NO");
 const approxKm = (n) => `≈ ${fmtKm(Math.round(n / 100) * 100)} km`;
 // Ingredients that have a drawing in assets/ (nan-ill-<id>-160.webp): shown as a specimen plate on the card.
 const ART = new Set(["mandel", "hasselnott", "cashew", "kokos", "pistasj", "kakao", "matcha", "jordbaer",
-  "rorsukker", "kakaosmor", "olivenolje", "salt"]);
+  "rorsukker", "kakaosmor", "olivenolje", "salt",
+  // Nov 2026: the rest of nøtteverden and the fruits for coming jars
+  "eikenott", "kastanje", "valnott", "pekan", "macadamia", "parannott", "pinjekjerne", "muskatnott", "jordmandel",
+  "peanott", "mango", "ananas", "solbaer", "acai", "vanilje", "cayenne"]);
 const fmtCoord = (lat, lon) =>
   `${Math.abs(lat).toFixed(0)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? "Ø" : "V"}`;
 
@@ -298,7 +302,8 @@ class Nottekart {
     for (const [title, list] of [
       ["I glassene våre", data.notter.filter((n) => n.produkter.length && !n.glass)],
       ["Resten av glasset", data.notter.filter((n) => n.glass)],
-      ["Resten av nøtteverden (og noen bedragere)", data.notter.filter((n) => !n.produkter.length)],
+      ["Snart i et glass", data.notter.filter((n) => !n.produkter.length && n.kommer)],
+      ["Resten av nøtteverden (og noen bedragere)", data.notter.filter((n) => !n.produkter.length && !n.kommer)],
     ]) {
       el("p", { class: "nk-label" }, nav).textContent = title;
       const ul = el("ul", {}, nav);
@@ -542,6 +547,9 @@ class Nottekart {
       row("Våre kommer fra", n.vaare ? (n.vaare.notat ? `${n.vaare.land} (${n.vaare.notat.split(" (")[0]})` : n.vaare.land) : "Vi sjekker med leverandøren. Ærlighet tar litt tid.");
       row(n.vaare ? "Reisen hit" : "Reisen hit (fra opphavet)", `${approxKm(km)} i luftlinje til ${data.hjem.sted}`);
       row("Hjemme", data.hjem.notat);
+    } else if (n.kommer) {
+      row("Snart i glasset", `${n.kommer.join(" · ")} (under utvikling)`);
+      row("Avstand", `${approxKm(km)} i luftlinje fra ${data.hjem.sted}`);
     } else {
       row("I glassene våre", "Nei. Med på kartet for allmenndannelsens skyld.");
       row("Avstand", `${approxKm(km)} i luftlinje fra ${data.hjem.sted}`);
