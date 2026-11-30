@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt-hero – testside</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 700; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2); }
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "Space Mono"; font-weight: 400; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2); }
+  :root { --topp: #ead9d3; --bunn: #f4ebe8; --tekst: #2e160d; --accent: #9a4a2c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf7f3; font-family: "DM Sans", system-ui, sans-serif; color: var(--tekst); }
+  /* imitates the Webflow product template hero */
+  .section-produkt-hero { background: linear-gradient(var(--topp), var(--bunn)); padding: 96px 16px 120px; min-height: 92vh; display: flex; align-items: center; }
+  .section-produkt-hero_container { max-width: 1180px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .section-produkt-hero_eyebrow { font: 400 14px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; }
+  .section-produkt-hero_heading { font: 700 clamp(56px, 8vw, 112px)/.95 "Fraunces", Georgia, serif; color: var(--accent); margin: 16px 0; }
+  .section-produkt-hero_lead { font-size: 22px; margin: 0 0 24px; }
+  .section-produkt-hero_button { display: inline-block; background: var(--accent); color: #fbf7f3; padding: 16px 24px; border-radius: 999px; text-decoration: none; }
+  .section-produkt-hero_media { display: grid; place-items: center; }
+  .section-produkt-hero_image { width: min(360px, 70%); height: auto; }
+  .bar { position: fixed; z-index: 9; left: 16px; bottom: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .bar a { font: 400 12px/1 "Space Mono"; background: #1b1108; color: #fbf7f3; padding: 8px 10px; border-radius: 999px; text-decoration: none; }
+  @media (max-width: 767px) { .section-produkt-hero_container { grid-template-columns: 1fr; } .section-produkt-hero_media { order: -1; } }
+  .rest { height: 120vh; display: grid; place-items: center; color: #c49a6c; }
+</style>
+</head>
+<body>
+<section class="section-produkt-hero" id="hero">
+  <div class="section-produkt-hero_container">
+    <div>
+      <div class="section-produkt-hero_eyebrow">Håndlaget ved Oslofjorden</div>
+      <h1 class="section-produkt-hero_heading" id="navn">Kastanjetta</h1>
+      <p class="section-produkt-hero_lead" id="kort">Kastanjekrem som holder takten. Kommer snart.</p>
+      <a class="section-produkt-hero_button" href="#">Si ifra når den kommer</a>
+    </div>
+    <div class="section-produkt-hero_media"><img class="section-produkt-hero_image" id="glass" src="../art/nye-glass/out/nan-kastanjetta-klistremerke-820.webp" alt=""></div>
+  </div>
+</section>
+<div class="rest">(resten av produktsiden)</div>
+<nav class="bar" id="bar"></nav>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../node_modules/gsap/dist/MotionPathPlugin.min.js"></script>
+<script src="../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script>
+  // product switcher for testing: ?p=<slug>
+  var W = {
+    kastanjetta: ["Kastanjetta", "Kastanjekrem som holder takten.", "#ead9d3", "#f4ebe8", "#2e160d", "#9a4a2c", "../art/nye-glass/out/nan-kastanjetta-klistremerke-820.webp"],
+    hjernetrim: ["Hjernetrim", "Valnøttsmør for lange tanker.", "#d3d9e1", "#e8ebef", "#0e1621", "#2f4b6e", "../art/nye-glass/out/nan-hjernetrim-klistremerke-820.webp"],
+    mango: ["Mango (arbeidsnavn)", "Hvite mandler, mango og ananas.", "#ffeed3", "#fff6e8", "#4c350e", "#cc8d25", "https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c03fb_6b086ddd4f39a731ff8aa3c0_nan-mandelykke-klistremerke-820.webp"],
+    solbaer: ["Solbær (arbeidsnavn)", "Cashew, kakaosmør og solbær.", "#e3d3df", "#f0e8ee", "#250e1f", "#7a2e68", "https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c0404_6b086ddc4f39a731ff8aa33d_nan-cashewdrom-klistremerke-820.webp"],
+    mandelykke: ["Mandelykke", "100% mandelsmør, 0% tull.", "#ffe4d4", "#fff1e9", "#4c240c", "#ff7a2a", "https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c03fb_6b086ddd4f39a731ff8aa3c0_nan-mandelykke-klistremerke-820.webp"],
+    sunntella: ["Sunntella", "Hasselnøtt pålegg uten drama.", "#f9d8d5", "#fcebea", "#43120d", "#e23c2e", "https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c0401_6b086ddc4f39a731ff8aa379_nan-sunntella-klistremerke-820.webp"],
+  };
+  var slug = new URLSearchParams(location.search).get("p") || "kastanjetta", w = W[slug] || W.kastanjetta;
+  var hero = document.getElementById("hero"), r = document.documentElement.style;
+  hero.setAttribute("data-nan-ph", slug);
+  document.getElementById("navn").textContent = w[0]; document.getElementById("kort").textContent = w[1];
+  r.setProperty("--topp", w[2]); r.setProperty("--bunn", w[3]); r.setProperty("--tekst", w[4]); r.setProperty("--accent", w[5]);
+  document.getElementById("glass").src = w[6];
+  document.getElementById("bar").innerHTML = Object.keys(W).map(function (k) { return '<a href="?p=' + k + '">' + k + "</a>"; }).join("");
+  window.NAN_PH_BASE = "../";
+</script>
+<script src="../webflow/produkt-hero/produkt-hero.js"></script>
+</body>
+</html>
