@@ -10,3 +10,6 @@ art/nye-glass/out/*.png
 art/nye-glass/video/*.mp4
 art/nye-glass/video/*.webm
 art/notteverden/*-900.webp
+# intermediates: jar cut-outs (stickers are built from them) and B-variant mockups live in Magnific
+art/nye-glass/mockup/*-cut.webp
+art/nye-glass/mockup/*-b.webp
