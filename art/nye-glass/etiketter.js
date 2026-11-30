@@ -33,7 +33,7 @@ const P = {
     art: "src/kast-a-bred.webp", lidArt: "src/kast-a.webp", artPos: "50% 50%", artSize: "100% auto", paper: "#fbebd6", dark: false,
     c: { base: "#9a4a2c", light: "#b8806b", lighter: "#ead9d3", lightest: "#f4ebe8", dark: "#7b3b23", darkest: "#2e160d" },
     tid: ["Kveld", "Vinter"],
-    ingredienser: "<b>Ristede kastanjer</b> (60 %), kakaosmør, rørsukker, bourbonvanilje, havsalt.",
+    ingredienser: "<b>Ristede kastanjer</b> (55 %), rørsukker, norsk rapsolje, kakaosmør, bourbonvanilje, havsalt.",
     allergener: "Ingen av de 14 allergenene i oppskriften. <b>Kan inneholde spor av nøtter</b>, peanøtter og sesam.",
     oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
   },

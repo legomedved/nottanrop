@@ -115,7 +115,10 @@
 
     function restOf(p, g) {
       var size = Math.max(70, Math.min(g.mw * p.cfg.rest.s * 1.4, 260));
-      return { size: size, x: g.cx + p.cfg.rest.x * g.mw - size / 2, y: g.cy + p.cfg.rest.y * g.mh - size / 2 };
+      var x = g.cx + p.cfg.rest.x * g.mw - size / 2, y = g.cy + p.cfg.rest.y * g.mh - size / 2;
+      // keep every piece inside the hero, with a little air
+      x = Math.max(8, Math.min(g.W - size - 8, x)); y = Math.max(8, Math.min(g.H - size - 8, y));
+      return { size: size, x: x, y: y };
     }
 
     function place() {

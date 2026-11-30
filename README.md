@@ -81,3 +81,13 @@ npm install
 npm run build       # the globe
 npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-local/ – never committed, it's licensed)
 ```
+
+## Nye glass (Nov 2026): Kastanjetta and Hjernetrim, product hero, missing art
+
+- `art/nye-glass/etiketter.js`: the labels in HTML → PNG (`node art/nye-glass/etiketter.js`): 230 g, 85 g and the round lid for **Kastanjetta** (sweet chestnut, accent `#9a4a2c`, proposed) and **Hjernetrim** (walnut, working name, night blue `#2f4b6e`, proposed). Scenes in `art/nye-glass/src/` are from Magnific (project «& nan - Nøttanrop»). Recipes and nutrition are **drafts**: every label says «Utkast · oppskrift ikke endelig».
+- `art/nye-glass/klistremerke.py`: the drip sticker for product cards from a jar cut-out.
+- `art/nye-glass/mockup/`, `art/nye-glass/video/`: table mockups and 12 s ping-pong loops (Seedance). Label lettering in these is redrawn by the AI (weights drift); composite the real label before print use.
+- `webflow/produkt-hero/produkt-hero.js`: what's on the label is thrown across the room and lands around the jar (GSAP MotionPath, ink speed lines, colour plate that snaps into register; still under reduced motion). Config per product in `PRODUCTS`. Test page: `prototype/produkt-hero.html?p=kastanjetta`. Loaded on the Webflow *Produkter Template* (page footer), pinned to a commit.
+- `webflow/heroes-nv/embed-nv-art.html`: the Nøtteverden hero routes, now 7: + kakao · Brasil, matcha · Japan, jordbær · Slovakia.
+- `art/notteverden/`: 43 new illustrations (900 px) for the Nøtteverden CMS, plus 512/160 px in the usual places for the globe. `manifest.json` lists the Magnific ids and four flagged ones (barunott, bunya-nott, karuka, marcona-mandel).
+- Globe: new group «Snart i et glass» (`kommer` in `notter.json`) for kastanje, valnøtt, mango, ananas, solbær, açaí, vanilje. The new fruit entries are `verifisert: false` until someone fact-checks them.
