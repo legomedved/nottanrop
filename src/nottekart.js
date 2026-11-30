@@ -58,7 +58,7 @@ const ART = new Set(["mandel", "hasselnott", "cashew", "kokos", "pistasj", "kaka
   "rorsukker", "kakaosmor", "olivenolje", "salt",
   // Nov 2026: the rest of nøtteverden and the fruits for coming jars
   "eikenott", "kastanje", "valnott", "pekan", "macadamia", "parannott", "pinjekjerne", "muskatnott", "jordmandel",
-  "peanott", "mango", "ananas", "solbaer", "acai", "vanilje"]);
+  "peanott", "mango", "ananas", "solbaer", "acai", "vanilje", "cayenne"]);
 const fmtCoord = (lat, lon) =>
   `${Math.abs(lat).toFixed(0)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? "Ø" : "V"}`;
 

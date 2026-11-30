@@ -1337,10 +1337,10 @@
       "stempel": "ingrediens",
       "botanikk": "Et ekte bær, med frøene inne i fruktkjøttet.",
       "historie": "Vokser vilt i Norge og dyrkes i hager over hele landet. Rikt på C-vitamin.",
-      "vits": "Den eneste i nøtteverden som kanskje står i hagen din.",
+      "vits": "Den eneste i nøtteverden som kanskje står i hagen din. Snart på hvit mandel.",
       "produkter": [],
       "kommer": [
-        "Solbær (arbeidsnavn)"
+        "Solbær"
       ],
       "vaare": null,
       "verifisert": false,
@@ -1374,9 +1374,6 @@
       "historie": "Hverdagsmat i delstaten Pará i Brasil lenge før resten av verden fikk øynene opp for den.",
       "vits": "Mest stein, litt bær og mye markedsføring. Vi bruker litt.",
       "produkter": [],
-      "kommer": [
-        "Solbær (arbeidsnavn)"
-      ],
       "vaare": null,
       "verifisert": false,
       "kilder": [
@@ -1406,7 +1403,8 @@
       "produkter": [],
       "kommer": [
         "Kastanjetta",
-        "Chillimangaro"
+        "Chillimangaro",
+        "Solbær"
       ],
       "vaare": null,
       "verifisert": false,
@@ -1414,6 +1412,41 @@
         {
           "title": "Wikipedia: Vanilla",
           "url": "https://en.wikipedia.org/wiki/Vanilla",
+          "apnet": false
+        }
+      ],
+      "fakta": [],
+      "side": null
+    },
+    {
+      "id": "cayenne",
+      "navn": "Cayennepepper",
+      "latin": "Capsicum annuum",
+      "farge": "mango",
+      "opphav": {
+        "sted": "Mellom- og Sør-Amerika",
+        "lat": 19,
+        "lon": -99
+      },
+      "stempel": "ingrediens",
+      "botanikk": "Et bær, botanisk sett: frøene sitter inne i en frukt fra søtvierfamilien, som tomat og potet.",
+      "historie": "Chili ble dyrket i Mexico i flere tusen år før portugisiske og spanske sjøfolk tok den med seg ut i verden på 1500-tallet.",
+      "vits": "Et bær som biter tilbake. Bare en klype, lovet.",
+      "produkter": [],
+      "kommer": [
+        "Chillimangaro"
+      ],
+      "vaare": null,
+      "verifisert": false,
+      "kilder": [
+        {
+          "title": "Wikipedia: Cayenne pepper",
+          "url": "https://en.wikipedia.org/wiki/Cayenne_pepper",
+          "apnet": false
+        },
+        {
+          "title": "Wikipedia: Capsicum",
+          "url": "https://en.wikipedia.org/wiki/Capsicum",
           "apnet": false
         }
       ],

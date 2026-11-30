@@ -53,16 +53,17 @@
       { id: "kokos", from: "left", rest: { x: -0.76, y: 0.26, s: 0.46, r: -14 } },
       { id: "cashew", from: "left", rest: { x: 0.66, y: 0.42, s: 0.32, r: 30 } },
     ] },
-    { match: /mango|mangaro/, tint: "#ffb02e", pieces: [
+    { match: /mango|mangaro/, tint: "#ffb02e", beat: false, pieces: [
       { id: "mango", from: "right", rest: { x: 0.74, y: -0.3, s: 0.52, r: 12 } },
-      { id: "ananas", from: "left", rest: { x: -0.76, y: 0.2, s: 0.46, r: -10 } },
-      { id: "hvite-mandler", from: "left", rest: { x: 0.68, y: 0.42, s: 0.34, r: 6 } },
-      { id: "vanilje", from: "right", rest: { x: -0.66, y: -0.38, s: 0.36, r: -30 } },
+      { id: "cayenne", from: "left", rest: { x: -0.74, y: -0.36, s: 0.4, r: -24 } },
+      { id: "ananas", from: "left", rest: { x: -0.76, y: 0.26, s: 0.44, r: -10 } },
+      { id: "hvite-mandler", from: "right", rest: { x: 0.68, y: 0.42, s: 0.34, r: 6 } },
     ] },
     { match: /solb/, tint: "#7a2e68", pieces: [
       { id: "solbaer", from: "right", rest: { x: 0.74, y: -0.3, s: 0.5, r: 10 } },
-      { id: "acai", from: "left", rest: { x: -0.76, y: 0.24, s: 0.42, r: -14 } },
-      { id: "cashew", from: "left", rest: { x: 0.66, y: 0.42, s: 0.3, r: 22 } },
+      { id: "hvite-mandler", from: "left", rest: { x: -0.76, y: 0.24, s: 0.42, r: -14 } },
+      { id: "solbaer", from: "left", rest: { x: 0.66, y: 0.42, s: 0.32, r: 22 } },
+      { id: "kakaosmor", from: "right", rest: { x: -0.66, y: -0.36, s: 0.32, r: -8 } },
     ] },
   ];
 
