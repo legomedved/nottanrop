@@ -108,7 +108,7 @@
 
     var pieces = cfg.pieces.map(function (p, i) {
       var el = mk("div", "nan-ph__p", stage);
-      var plate = mk("img", "nan-ph__plate", el); plate.src = BASE + "nan-ill-" + p.id + "-512.webp"; plate.alt = ""; plate.style.setProperty("--plate", plateFilter(cfg.tint));
+      var plate = mk("img", "nan-ph__plate", el); plate.src = (window.NAN_PH_ART && window.NAN_PH_ART[p.id]) || BASE + "nan-ill-" + p.id + "-512.webp"; plate.alt = ""; plate.style.setProperty("--plate", plateFilter(cfg.tint));
       var key = mk("img", "", el); key.src = plate.src; key.alt = ""; key.decoding = "async";
       return { cfg: p, el: el, plate: plate, i: i };
     });
