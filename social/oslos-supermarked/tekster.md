@@ -22,9 +22,9 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 >
 > #oslossupermarked #vippa #julemarked #nøttanrop #lagetvedoslofjorden #håndlaget #vegansk
 
-## Post B · Hele gjengen (karusell, 8 bilder)
+## Post B · Hele gjengen (karusell, 9 bilder)
 **Når:** 8.–10. des
-**Bilder:** `nan-osm-b-gjengen-01.png` til `-08.png` (siste er «Julemarked»-plakaten deres)
+**Bilder:** `nan-osm-b-gjengen-01.png` til `-09.png` (siste er «Julemarked»-plakaten deres)
 
 > Hele gjengen kommer til Vippa. 🧡❤️🩵
 >
@@ -32,8 +32,9 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 > 🧡 Mandelykke: 100 % mandelsmør, 0 % tull.
 > ❤️ Sunntella: hasselnøttpålegg uten drama.
 > 🩵 Cashewdrøm: cashew-kokos pålegg som redder dagen.
-> 🍓 Cashewdrøm Jordbær, og
-> 🍵 Cashewdrøm Matcha, våre to nye.
+> 🍓 Cashewdrøm Jordbær, NYHET!
+> 💚 Pistasjel, NYHET! Pistasjkrem med kakaosmør og olivenolje.
+> 🍵 Cashewdrøm Matcha.
 >
 > Alt er håndlaget og kvernet på stein, uten palmeolje, ved Oslofjorden. Til slutt: gavepakkene, med tre glass i bærekartong.
 >

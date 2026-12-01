@@ -55,15 +55,16 @@ const chips = (w) => TAGS.map((t) => `<span class="chip" style="background:${w.p
 
 const pad = (n) => String(n).padStart(2, "0");
 
-function productSlide({ key, navn, linje, bilde, foto, vekt, i, total }) {
+function productSlide({ key, navn, linje, bilde, foto, vekt, i, total, nyhet, bred }) {
   const w = WORLD[key];
   const img = foto
-    ? `<div class="foto" style="--c:${w.midt}"><img src="${bilde}" alt=""></div>`
+    ? `<div class="foto${bred ? " bred" : ""}" style="--c:${w.midt}"><img src="${bilde}" alt=""></div>`
     : `<img class="sticker" src="${bilde}" alt="">`;
   return `<section class="slide prod" style="--topp:${w.topp};--midt:${w.midt};--bunn:${w.bunn};--tekst:${w.tekst};--line:${w.line}">
     <div class="world">
       <div class="top"><span class="tag" style="background:${w.ink};color:${w.pill}">${vekt}</span><span class="tag ghost" style="color:${w.tekst};box-shadow:inset 0 0 0 2.5px ${w.tekst}">${pad(i)} / ${pad(total)}</span></div>
       ${img}
+      ${nyhet ? `<p class="nyhet">Nyhet!</p>` : ""}
       ${drip("#fbf7f3")}
     </div>
     <div class="body">
@@ -165,14 +166,15 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: a("nan-mandelykke-klistremerke-820.webp"), vekt: "Mandler · salt" },
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-klistremerke-820.webp"), vekt: "Hasselnøtt · kakao" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-klistremerke-820.webp"), vekt: "Cashew · kokos" },
-    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: a("nan-foto-jordbaer-glass.jpg"), foto: true, vekt: "Absolutt nyhet" },
+    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: a("nan-foto-jordbaer-glass.jpg"), foto: true, nyhet: true, vekt: "Cashew · jordbær" },
+    { key: "pistasj", navn: "Pistasjel", linje: "Pistasjkrem med kakaosmør og olivenolje.", bilde: a("nan-foto-pistasjel-glass.jpg"), foto: true, bred: true, nyhet: true, vekt: "Pistasj · 100 g" },
     { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Cashew · matcha" },
   ];
   const totalB = P.length + 3;
   const B = [`<section class="slide gjeng">
       <div class="top"><span class="tag">${MARKED.navn} · VIPPA</span><span class="tag ghost">01 / ${pad(totalB)}</span></div>
       <h1 class="dark">Hele gjengen<br>kommer.</h1>
-      <p class="lead">Fem glass, ett bord, to dager.<br>Sveip og velg din nøtt-nød.</p>
+      <p class="lead">Seks glass, ett bord, to dager.<br>Sveip og velg din nøtt-nød.</p>
       <div class="row">
         <img src="${a("nan-mandelykke-klistremerke-820.webp")}" alt="" style="--r:-7deg">
         <img src="${a("nan-sunntella-klistremerke-820.webp")}" alt="" style="--r:3deg">
@@ -212,16 +214,6 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
           <div class="k-body"><h3>${k.navn}</h3><p>${k.linje}</p>
             <div class="k-chips">${["Vegansk", "Håndlaget", "Kvernet på stein"].map((t) => `<span style="background:${w.pill};color:${w.ink};box-shadow:0 0 0 2px ${w.line}">${t}</span>`).join("")}</div></div>
         </div>`; }).join("")}</div>
-      <div class="nye">
-        <div class="ny" style="--c:#e2506e;--bg:linear-gradient(180deg,#eb849a,#e2506e 55%,#b54058)">
-          <div class="ny-bilde"><img class="ny-foto" src="${a("nan-foto-jordbaer-glass.jpg")}" alt=""></div>
-          <div><span class="badge">Absolutt nyhet</span><h3>Cashewdrøm<br>Jordbær</h3><p>Med 10&nbsp;% frysetørkede jordbær.</p></div>
-        </div>
-        <div class="ny" style="--c:#b8be6e;--bg:linear-gradient(180deg,#f0f1e1,#cdd29a 55%,#b8be6e)">
-          <div class="ny-bilde"><img class="ny-foto" src="${a("nan-foto-pistasjel-glass.jpg")}" alt=""></div>
-          <div><span class="badge">Absolutt nyhet</span><h3>Pistasjel</h3><p>Pistasjkrem med kakaosmør og olivenolje.</p></div>
-        </div>
-      </div>
       <p class="foot2">${MARKED.dager} · ${MARKED.tid} · ${MARKED.sted}</p>
     </section>`];
 
@@ -342,14 +334,14 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .pakke h2{font-size:100px;margin-top:44px}
   .pakke .lead{font-size:34px;margin-top:44px}
   .kortside{background:#f5e0c6}
-  .kortside h2{margin-top:30px;font-size:88px}
-  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+  .kortside h2{margin-top:44px;font-size:100px}
+  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
   .kort{background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
-  .k-world{position:relative;height:330px;overflow:hidden}
-  .k-world img{position:absolute;left:50%;top:22px;width:240px;transform:translateX(-50%) rotate(-3deg)}
+  .k-world{position:relative;height:580px;overflow:hidden}
+  .k-world img{position:absolute;left:50%;top:50px;width:310px;transform:translateX(-50%) rotate(-3deg)}
   .k-world .drip{position:absolute;left:0;bottom:-2px;width:100%;height:80px}
   .k-body{padding:4px 20px 24px}
-  .k-body h3{margin:0;font:600 38px/1 var(--display);color:var(--brown)}
+  .k-body h3{margin:6px 0 0;font:600 40px/1 var(--display);color:var(--brown)}
   .k-body p{margin:12px 0 18px;font:400 24px/1.3 var(--body);min-height:62px}
   .k-chips{display:flex;flex-wrap:wrap;gap:8px}
   .k-chips span{font:500 15px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:9px 11px;border-radius:999px}
@@ -371,6 +363,10 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .ny h3{margin:12px 0 8px;font:600 36px/1 var(--display);color:var(--brown)}
   .ny p{margin:0;font:400 21px/1.3 var(--body)}
   .badge{display:inline-block;font:500 16px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;background:#e23c2e;color:#fbf7f3;padding:9px 12px;border-radius:999px;transform:rotate(-3deg)}
+
+  .prod .foto.bred{width:560px;height:560px;top:190px}
+  .nyhet{position:absolute;z-index:4;right:56px;top:150px;margin:0;font:600 104px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;
+    color:#e23c2e;background:#fbf7f3;border:5px solid var(--key);border-radius:30px;padding:22px 34px 28px;transform:rotate(8deg);box-shadow:12px 12px 0 var(--key)}
 
   /* C */
   .natt{background:linear-gradient(180deg,#31122a 0%,#7a2e68 20%,#b43024 52%,#ea766c 80%,#ffa169 100%)}
