@@ -1,5 +1,5 @@
 {
-  "_les_meg": "Skrives av tools/spleis-hent.js. Ikke rediger for hånd, bortsett fra «takk», som er vår egen og aldri overskrives.",
+  "_les_meg": "Skrives av tools/spleis-hent.js. Ikke rediger for hånd, bortsett fra «takk» og «skjul» (gave-id-er som ikke skal vises), som er våre egne og aldri overskrives.",
   "kampanje": {
     "tittel": "Nødanrop for Nøttanrop",
     "url": "https://www.spleis.no/project/513075",
@@ -7,89 +7,104 @@
     "innsamlet": 4550,
     "antall": 14,
     "slutt": "2026-12-14T22:59:59.000Z",
-    "oppdatert": "2026-12-01T20:11:13.220Z"
+    "oppdatert": "2026-12-01T20:49:14.194Z"
   },
   "takk": "Hvert bidrag er et anrop, og vi hører alle sammen. Takk for at dere redder dagen, en skje om gangen.",
+  "skjul": [],
   "bidrag": [
     {
+      "id": 8918237,
       "navn": "Ragnhild",
       "belop": null,
       "melding": "Lykke til 💜",
       "tid": "2026-11-26T05:49:21.671Z"
     },
     {
+      "id": 8916232,
       "navn": null,
       "belop": null,
       "melding": null,
       "tid": "2026-11-25T09:52:41.217Z"
     },
     {
+      "id": 8909064,
       "navn": null,
       "belop": null,
       "melding": null,
       "tid": "2026-11-22T18:36:29.457Z"
     },
     {
+      "id": 8902853,
       "navn": "Pia",
       "belop": null,
       "melding": "🥜🌰🤎",
       "tid": "2026-11-20T11:03:51.200Z"
     },
     {
+      "id": 8901843,
       "navn": "Lykke til!!!!",
       "belop": null,
       "melding": null,
       "tid": "2026-11-20T07:37:51.150Z"
     },
     {
+      "id": 8901538,
       "navn": null,
       "belop": null,
       "melding": null,
       "tid": "2026-11-20T05:26:15.361Z"
     },
     {
+      "id": 8901356,
       "navn": "Gry",
       "belop": null,
       "melding": "I Be-lieve in your Nøttanrop dream 🌈🙏🌈",
       "tid": "2026-11-19T22:43:39.205Z"
     },
     {
+      "id": 8900560,
       "navn": null,
       "belop": null,
       "melding": "Lykke til!!",
       "tid": "2026-11-19T19:00:41.724Z"
     },
     {
+      "id": 8900069,
       "navn": "Lykke til!",
       "belop": null,
       "melding": null,
       "tid": "2026-11-19T16:39:36.923Z"
     },
     {
+      "id": 8898688,
       "navn": "Lina",
       "belop": null,
       "melding": "Masse lykke til ✨️💜",
       "tid": "2026-11-19T10:03:47.376Z"
     },
     {
+      "id": 8898425,
       "navn": null,
       "belop": null,
       "melding": null,
       "tid": "2026-11-19T08:40:01.570Z"
     },
     {
+      "id": 8898180,
       "navn": "Elin",
       "belop": null,
       "melding": "Masse lykke til med deres lille bedrift, stå på!",
       "tid": "2026-11-19T07:05:05.940Z"
     },
     {
+      "id": 8898108,
       "navn": "Marielle Kvaale",
       "belop": null,
       "melding": "Dere er kreative, innovative og står på for å skape en god framtid i Norge. Jeg har aldri spist nøttesmør, men da blir det nøttesmør til jul for meg og venner i år !",
       "tid": "2026-11-19T06:18:45.084Z"
     },
     {
+      "id": 8897983,
       "navn": null,
       "belop": null,
       "melding": null,

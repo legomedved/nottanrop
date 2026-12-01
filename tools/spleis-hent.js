@@ -46,7 +46,7 @@ async function main() {
 
   const gammel = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : {};
   const ny = {
-    _les_meg: "Skrives av tools/spleis-hent.js. Ikke rediger for hånd, bortsett fra «takk», som er vår egen og aldri overskrives.",
+    _les_meg: "Skrives av tools/spleis-hent.js. Ikke rediger for hånd, bortsett fra «takk» og «skjul» (gave-id-er som ikke skal vises), som er våre egne og aldri overskrives.",
     kampanje: {
       tittel: prosjekt.title || "",
       url: `${BASE}/project/${ID}`,
@@ -57,10 +57,15 @@ async function main() {
       oppdatert: null,
     },
     takk: gammel.takk || "",
-    bidrag: tx.map((t) => {
-      const c = t.comment && !t.comment.hidden ? tekst(t.comment.comment) : null;
-      return { navn: t.anonymous ? null : tekst(t.name), belop: null, melding: c, tid: t.createdAt || null };
-    }),
+    // gift ids hidden from the site (spam, abuse, or at the giver's request). Ours, never overwritten.
+    // The daily Spleis agent may add to it; it always says so in its report.
+    skjul: Array.isArray(gammel.skjul) ? gammel.skjul : [],
+    bidrag: tx
+      .filter((t) => !(Array.isArray(gammel.skjul) && gammel.skjul.includes(t.id)))
+      .map((t) => {
+        const c = t.comment && !t.comment.hidden ? tekst(t.comment.comment) : null;
+        return { id: t.id, navn: t.anonymous ? null : tekst(t.name), belop: null, melding: c, tid: t.createdAt || null };
+      }),
   };
 
   // only touch the file (and the timestamp) when the campaign actually changed, so the Action commits nothing otherwise

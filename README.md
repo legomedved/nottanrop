@@ -104,6 +104,7 @@ spleis.no (public JSON) ──► GitHub Action every ~10 min ──► data/spl
 - `tools/spleis-hent.js`: reads Spleis's public JSON (the endpoints spleis.no's own pages use, verified 1 Dec 2026; not a documented API, so it can change) and writes `data/spleis.json`. It writes only when something changed.
 - `.github/workflows/spleis.yml`: runs the script every ~10 min and commits. **Scheduled runs only start once this is on `main`.** It can also be started by hand under Actions → Spleis-speilet.
 - `data/spleis.json`: `takk` is our own thank-you note. Edit it by hand; the script never overwrites it. Everything else is overwritten.
+- `skjul` in `data/spleis.json`: Spleis gift ids that should not show on the site (spam, abuse, or the giver asked). Ours, never overwritten. The daily agent (a scheduled Claude task, every morning) may add to it and always says so in its report.
 - Spleis doesn't publish what each person gave, only the total. Givers who chose anonymity on Spleis show as "Anonym helt"; hidden comments are left out.
 - Webflow: add the embed div where the section should be, and in the site footer
   `<script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/webflow/spleis/spleis.js" defer></script>`
