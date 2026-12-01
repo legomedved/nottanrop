@@ -1,5 +1,5 @@
 /* Labels for the new jars (Kastanjetta, Hjernetrim), drawn in HTML and exported as PNG.
-   Run: node art/nye-glass/etiketter.js   → art/nye-glass/out/
+   Run: node art/nye-glass/etiketter.js   → art/nye-glass/out/  (one label per product per jar in GLASS, 300 dpi)
    Layout follows the existing 230 g label (Pistasjel): colour frame, cream panel, producer column left,
    facts column right. New: the middle is an illustrated scene (Magnific, project "& nan - Nøttanrop"). */
 const fs = require("fs");
@@ -71,16 +71,27 @@ const P = {
   },
 };
 
+/* Jars (Bricol, invoice FV-2-12093/2026 and FV-2-15582/2026) and what goes in them.
+   Label size = the wrap on the straight wall: bredde = circumference minus a small gap, hoyde = straight wall
+   minus ~4 mm top and bottom. Measure one real jar and fill in the millimetres; until then this jar is skipped
+   (a guessed size would print a label that doesn't fit). */
+const GLASS = {
+  "sturz-277": { navn: "Sturz Rovný 0.277 · T.O. 66", ml: 277, gram: 250, bredde_mm: null, hoyde_mm: null },
+  "sturz-435": { navn: "Sturz Vysoký Rovný 0.435 · T.O. 82", ml: 435, gram: 400, bredde_mm: null, hoyde_mm: null },
+  "kaviar-125": { navn: "Kaviár 0.125 · T.O. 66", ml: 125, gram: 100, bredde_mm: null, hoyde_mm: null },
+};
+const DPI = 300;
+
 const NUT = ["Energi", "Fett", "hvorav mettede fettsyrer", "Karbohydrat", "hvorav sukkerarter", "Kostfiber", "Protein", "Salt"];
 
-function label(p, gram) {
+function label(p, gram, W, H) {
   const ink = p.dark ? "#fbf7f3" : p.c.darkest;
   const nameCol = p.nameCol || (p.dark ? "#fbf7f3" : p.c.base);
   const ui = p.ui || p.c.base; // headings in the facts column: light accents (mango) need a darker step
   const rows = NUT.map((n, i) => `<div class="row${n.startsWith("hvorav") ? " sub" : ""}"><span>${n}</span><span>–</span></div>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:2000px;height:778px}
+html,body{width:${W}px;height:${H}px}
 body{background:${p.c.base};padding:28px;font-family:"DM Sans",system-ui,sans-serif;color:#3d2a17}
 .panel{position:relative;width:100%;height:100%;background:#fbf9f5;border-radius:44px;overflow:hidden;display:grid;grid-template-columns:330px 1fr 380px}
 /* producer column */
@@ -108,13 +119,13 @@ body{background:${p.c.base};padding:28px;font-family:"DM Sans",system-ui,sans-se
 .seal{position:absolute;z-index:2;right:34px;bottom:34px;width:150px;height:150px}
 .heart{position:absolute;z-index:2;left:30px;bottom:26px;width:190px}
 /* facts column */
-.right{padding:30px 34px 0 36px;border-left:3px solid ${p.c.base};font-size:19px;line-height:1.32;color:#3d2a17}
-.right h3{font:700 29px/1 "Fraunces",Georgia,serif;color:${ui};margin:0 0 10px}
+.right{padding:22px 34px 0 36px;border-left:3px solid ${p.c.base};font-size:19px;line-height:1.32;color:#3d2a17}
+.right h3{font:700 28px/1 "Fraunces",Georgia,serif;color:${ui};margin:0 0 8px}
 .right h3 small{font:500 18px "DM Sans";color:${ui}}
-.right p{margin-bottom:12px}
+.right p{margin-bottom:10px}
 .row{display:flex;justify-content:space-between;font-weight:700;font-size:19px;line-height:1.34}
 .row.sub{font-weight:400}
-.best{font:700 23px/1.1 "Fraunces",Georgia,serif;color:${ui};margin-top:16px}
+.best{font:700 23px/1.1 "Fraunces",Georgia,serif;color:${ui};margin-top:10px}
 .draft{position:absolute;right:20px;top:14px;font:700 13px/1 "Space Mono";letter-spacing:.1em;color:#e23c2e;text-transform:uppercase}
 </style></head><body><div class="panel">
   <div class="left">
@@ -174,12 +185,16 @@ function lid(p) {
   const only = process.argv.slice(2);
   for (const [id, p] of Object.entries(P)) {
     if (only.length && !only.includes(id)) continue;
-    for (const g of [230, 85]) {
-      const pg = await b.newPage({ viewport: { width: 2000, height: 778 } });
-      const f = path.join(OUT, `_${id}-${g}.html`); fs.writeFileSync(f, label(p, g));
+    for (const [gid, g] of Object.entries(GLASS)) {
+      if (!g.bredde_mm || !g.hoyde_mm) { console.warn(`skip ${gid}: mål glasset og fyll inn bredde_mm / hoyde_mm`); continue; }
+      // the design is drawn 778 px tall (type and columns keep their size); the width follows the jar's
+      // proportions, so only the illustrated middle stretches. Then it's scaled up to 300 dpi.
+      const H = 778, W = Math.round((H * g.bredde_mm) / g.hoyde_mm), scale = (g.hoyde_mm / 25.4) * DPI / H;
+      const pg = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: scale });
+      const f = path.join(OUT, `_${id}-${gid}.html`); fs.writeFileSync(f, label(p, g.gram, W, H));
       await pg.goto(url(f), { waitUntil: "load" });
       await pg.evaluate(() => document.fonts.ready);
-      await pg.screenshot({ path: path.join(OUT, `nan-etikett-${id}-${g}g.png`) });
+      await pg.screenshot({ path: path.join(OUT, `nan-etikett-${id}-${g.gram}g-${gid}.png`) });
       await pg.close();
     }
     const pg = await b.newPage({ viewport: { width: 800, height: 800 } });

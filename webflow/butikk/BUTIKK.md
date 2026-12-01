@@ -40,15 +40,24 @@ Without a token, `handlekurv.js` does nothing, so it's safe to load before the s
 `PRODUKTER` at the top of `handlekurv.js` maps each Webflow slug to a Shopify handle, plus the sizes shown on the site.
 A size listed there but missing in Shopify is skipped. A size at 0 stock shows as *utsolgt*.
 
-| Webflow slug | Shopify handle | Sizes on the site |
-|---|---|---|
-| mandelykke | mandelykke | 230, 350, 700 g |
-| sunntella | sunntella | 230, 350, 700 g |
-| cashewdrom | cashewdrom | 230, 350 g |
-| cashewdrom-med-jordbaer | cashewdrom-med-jordbaer | 230, 350 g (350 g not yet in Shopify) |
-| cashewdrom-med-matcha | cashewdrom-med-matcha | 230, 350 g (350 g not yet in Shopify) |
-| pistasjel | pistasjkrem | 100, 230 g (Shopify has 85 g, not 100 g) |
-| gledespakke | gledespakke | 230, 350 g (product not yet in Shopify) |
+| Webflow slug | Shopify handle | Sizes on the site | Price (kr) |
+|---|---|---|---|
+| mandelykke | mandelykke | 250, 400, 700 g | 129 / 199 / 329 |
+| sunntella | sunntella | 250, 400, 700 g | 159 / 249 / 409 |
+| cashewdrom | cashewdrom | 250, 400 g | 149 / 229 |
+| cashewdrom-med-jordbaer | cashewdrom-med-jordbaer | 100, 250 g | 119 / 179 |
+| cashewdrom-med-matcha | cashewdrom-med-matcha | 100, 250 g | 119 / 179 |
+| pistasjel | pistasjkrem | 100, 250 g | 189 / 309 |
+| gledespakke | gledespakke | 3×250, 3×400 g (Mandelykke, Sunntella, Cashewdrøm) | 399 / 609 |
+
+Prices live in Shopify; this table is only a note (1 Dec 2026). Rule used: scaled from the old per-gram price,
+nearest 9-ending, and a bigger jar is never dearer per gram. The old 85 g variants of the three classics are
+still in Shopify but not shown on the site.
+
+Jars: 100 g in Kaviár 0.125 (T.O. 66), 250 g in Sturz Rovný 0.277 (T.O. 66), 400 g in Sturz Vysoký Rovný 0.435 (T.O. 82),
+700 g in Organic 0.72 (T.O. 82 Deep). Labels: `art/nye-glass/etiketter.js`, jar sizes in `GLASS` (millimetres).
+
+To put a buy box anywhere (e.g. Gledespakke on the front page): a div with `data-nan-kjop="gledespakke"`.
 
 Override without a new release: `window.NAN_SHOP.produkter = { … }`.
 

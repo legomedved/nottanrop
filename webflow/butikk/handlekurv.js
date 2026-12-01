@@ -32,13 +32,13 @@
   /* Webflow slug -> Shopify handle, and the sizes that are for sale on the site.
      A size missing from Shopify is simply not shown; a size at 0 stock shows as "utsolgt". */
   var PRODUKTER = CFG.produkter || {
-    'mandelykke':              { handle: 'mandelykke',              storrelser: ['230g', '350g', '700g'] },
-    'sunntella':               { handle: 'sunntella',               storrelser: ['230g', '350g', '700g'] },
-    'cashewdrom':              { handle: 'cashewdrom',              storrelser: ['230g', '350g'] },
-    'cashewdrom-med-jordbaer': { handle: 'cashewdrom-med-jordbaer', storrelser: ['230g', '350g'] },
-    'cashewdrom-med-matcha':   { handle: 'cashewdrom-med-matcha',   storrelser: ['230g', '350g'] },
-    'pistasjel':               { handle: 'pistasjkrem',             storrelser: ['100g', '230g'] },
-    'gledespakke':             { handle: 'gledespakke',             storrelser: ['230g', '350g'] }
+    'mandelykke':              { handle: 'mandelykke',              storrelser: ['250g', '400g', '700g'] },
+    'sunntella':               { handle: 'sunntella',               storrelser: ['250g', '400g', '700g'] },
+    'cashewdrom':              { handle: 'cashewdrom',              storrelser: ['250g', '400g'] },
+    'cashewdrom-med-jordbaer': { handle: 'cashewdrom-med-jordbaer', storrelser: ['100g', '250g'] },
+    'cashewdrom-med-matcha':   { handle: 'cashewdrom-med-matcha',   storrelser: ['100g', '250g'] },
+    'pistasjel':               { handle: 'pistasjkrem',             storrelser: ['100g', '250g'] },
+    'gledespakke':             { handle: 'gledespakke',             storrelser: ['3×250g', '3×400g'] }
   };
 
   /* ---------- Storefront API ---------- */
@@ -64,7 +64,7 @@
     return res.cart;
   }
 
-  var cart = null;
+  var cart = null, uid = 0;
   function getId() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setId(id) { try { id ? localStorage.setItem(KEY, id) : localStorage.removeItem(KEY); } catch (e) {} }
 
@@ -285,13 +285,17 @@
   function bump() { if (reduce) return; pill.classList.remove('is-bump'); void pill.offsetWidth; pill.classList.add('is-bump'); }
 
   /* ---------- product page: size chips + add ---------- */
+  /* Product page: the hero's action row. Anywhere else: an element with data-nan-kjop="<slug>"
+     (e.g. a Gledespakke block on the front page, placed in the Designer). */
   function productPage() {
     var m = location.pathname.toLowerCase().match(/^\/produkt\/([^\/?#]+)/);
     var host = d.querySelector('.section-produkt-hero_actions');
-    if (!m || !host) return;
-    var conf = PRODUKTER[m[1]];
-    if (!conf) return;
+    if (m && host && PRODUKTER[m[1]]) mount(host, m[1], true);
+    d.querySelectorAll('[data-nan-kjop]').forEach(function (h) { var k = h.getAttribute('data-nan-kjop'); if (PRODUKTER[k]) mount(h, k, false); });
+  }
 
+  function mount(host, slug, isHero) {
+    var conf = PRODUKTER[slug];
     product(conf.handle).then(function (p) {
       if (!p) return; // not on the Headless channel yet: leave the page as it is
       var variants = conf.storrelser.map(function (s) {
@@ -300,7 +304,7 @@
       if (!variants.length) return;
 
       var box = el('div', 'nan-kjop');
-      var name = 'nan-str-' + m[1];
+      var name = 'nan-str-' + slug + '-' + (++uid);
       var html = '<p class="nan-kjop_label" id="' + name + '-l">Velg størrelse</p><fieldset class="nan-kjop_sizes" aria-labelledby="' + name + '-l">';
       var first = -1;
       variants.forEach(function (v, i) {
@@ -337,9 +341,8 @@
         }).then(function () { addBtn.disabled = false; });
       };
 
-      // replace the pre-launch button, keep "finn en forhandler"
-      var old = host.querySelector('.section-produkt-hero_button');
-      if (old) old.style.display = 'none';
+      // hero: replace the pre-launch button, keep "finn en forhandler"
+      if (isHero) { var old = host.querySelector('.section-produkt-hero_button'); if (old) old.style.display = 'none'; }
       host.insertBefore(box, host.firstChild);
     }).catch(function (e) { if (DEBUG) console.warn('[kurv] produkt', e); });
   }
