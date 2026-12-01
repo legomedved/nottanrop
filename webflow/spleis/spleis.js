@@ -164,7 +164,14 @@
     bar.setAttribute("aria-valuenow", String(Math.round(p * 100)));
     bar.setAttribute("aria-valuetext", Math.round(p * 100) + " prosent, " + kroner(k.innsamlet));
     bar.appendChild(fillBar); txt.appendChild(bar);
-    if (k.oppdatert) txt.appendChild(el("div", "nan-sp__mono", "Sist oppdatert " + when(k.oppdatert)));
+    var meta = [];
+    var slutt = k.slutt ? new Date(k.slutt) : null;
+    if (slutt && !isNaN(slutt)) {
+      var dager = Math.ceil((slutt - Date.now()) / 864e5);
+      meta.push(dager > 1 ? dager + " dager igjen" : dager === 1 ? "Siste dag" : "Spleisen er avsluttet");
+    }
+    if (k.oppdatert) meta.push("Sist oppdatert " + when(k.oppdatert));
+    if (meta.length) txt.appendChild(el("div", "nan-sp__mono", meta.join(" · ")));
     if (d.takk) txt.appendChild(el("p", "nan-sp__takk", String(d.takk)));
     var cta = el("a", "nan-sp__cta", "Bli med på spleisen");
     cta.href = safeUrl(k.url); cta.target = "_blank"; cta.rel = "noopener";

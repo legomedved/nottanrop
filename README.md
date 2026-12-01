@@ -94,7 +94,17 @@ npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-lo
 
 ## Spleis-speilet (Dec 2026): the campaign mirrored on the site
 
-- `webflow/spleis/spleis.js`: two embeds that read the same data. `<div data-nan-spleis></div>` is the full section: a jar that fills to the goal, the total, the thank-you note and *Anropsloggen* (every gift is an "anrop", newest first). `<div data-nan-spleis="band"></div>` is a slim band for the whole site (sum, bar, link). Options: `data-nan-spleis-belop="nei"` hides individual amounts, `data-nan-spleis-vis="12"` sets how many show before "Vis alle". Test page: `prototype/spleis.html`.
-- `data/spleis.json`: the data. It is read from raw.githubusercontent (≈5 min cache) and re-read every 2 min. `takk` is our own thank-you note. **It holds made-up example data right now** (`"eksempel": true` shows a red "Eksempeldata · ikke publiser" pill).
-- `tools/spleis-hent.js`: fetches Spleis and writes `data/spleis.json`. **Not connected yet**: Spleis's data format hasn't been verified (spleis.no was unreachable from the build environment). See the steps at the top of the file. It refuses to guess.
-- Only supporters who are public on Spleis get a name; everyone else is "Anonym helt".
+Campaign: [spleis.no/project/513075](https://www.spleis.no/project/513075) «Nødanrop for Nøttanrop».
+
+```
+spleis.no (public JSON) ──► GitHub Action every ~10 min ──► data/spleis.json ──► raw.githubusercontent ──► the site
+```
+
+- `webflow/spleis/spleis.js`: two embeds reading the same data. `<div data-nan-spleis></div>` is the full section: a jar that fills toward the goal, the total, days left, the thank-you note and *Anropsloggen* (every gift is an "anrop", newest first). `<div data-nan-spleis="band"></div>` is a slim band for the whole site (sum, bar, link; `data-nan-spleis-lenke="#spleis"` points it at the section). `data-nan-spleis-vis="12"` sets how many show before "Vis alle". Test page: `prototype/spleis.html`.
+- `tools/spleis-hent.js`: reads Spleis's public JSON (the endpoints spleis.no's own pages use, verified 1 Dec 2026; not a documented API, so it can change) and writes `data/spleis.json`. It writes only when something changed.
+- `.github/workflows/spleis.yml`: runs the script every ~10 min and commits. **Scheduled runs only start once this is on `main`.** It can also be started by hand under Actions → Spleis-speilet.
+- `data/spleis.json`: `takk` is our own thank-you note. Edit it by hand; the script never overwrites it. Everything else is overwritten.
+- Spleis doesn't publish what each person gave, only the total. Givers who chose anonymity on Spleis show as "Anonym helt"; hidden comments are left out.
+- Webflow: add the embed div where the section should be, and in the site footer
+  `<script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/webflow/spleis/spleis.js" defer></script>`
+  (pin the commit, as with the globe; the data itself is read live from `main`).

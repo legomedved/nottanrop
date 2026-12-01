@@ -1,0 +1,34 @@
+name: Spleis-speilet
+
+# Copies the Spleis campaign into data/spleis.json so nøttanrop.no can show it (Spleis sends no CORS header,
+# so the site can't read Spleis directly). Scheduled runs only happen on the default branch (main).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spleis
+  cancel-in-progress: false
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/spleis-hent.js
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/spleis.json; then echo "Ingen endring"; exit 0; fi
+          git config user.name "spleis-speilet"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/spleis.json
+          git commit -m "Spleis: $(node -p "const d=require('./data/spleis.json');d.kampanje.innsamlet+' kr, '+d.kampanje.antall+' givere'")"
+          git push

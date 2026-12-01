@@ -1,41 +1,75 @@
 /* Fetches the Spleis campaign and writes data/spleis.json in the shape webflow/spleis/spleis.js reads.
-   Run: SPLEIS_ID=<project id> node tools/spleis-hent.js
+   Run: node tools/spleis-hent.js            (SPLEIS_ID overrides the project id)
+   The GitHub Action .github/workflows/spleis.yml runs this every ~10 minutes and commits when something changed.
 
-   STATUS: NOT CONNECTED. Spleis's data format has not been verified yet (spleis.no was unreachable from the
-   build environment on 1 Dec 2026). Before this runs on a schedule:
-     1. Open the campaign on spleis.no, DevTools → Network → Fetch/XHR, reload, and find the request that returns
-        the total and the list of gifts. Put that URL in SPLEIS_URL below.
-     2. Fill in fraSpleis() with the real field names.
-     3. Only then add a scheduled GitHub Action that runs this every ~10 min and commits data/spleis.json.
-   Until then fraSpleis() refuses to guess and the script exits without touching data/spleis.json. */
+   Spleis's public JSON (the same endpoints spleis.no's own pages use; not a documented API, so it can change).
+   Verified 1 Dec 2026 against project 513075:
+     /api/public/project/<id>                                   title, moneygoal, ends_at
+     /api/public/project/ids/collected-amount?projectIds=<id>   totalCollected, giverCount
+     /api/public/transaction/project/<id>?current=<offset>&count=<n>
+                                                                newest first: createdAt, name, anonymous, comment{comment,hidden}
+   Spleis does not publish what each person gave, only the total, so bidrag[].belop is always null.
+   These endpoints send no CORS header, which is why the site reads our copy and never Spleis directly. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
-const ID = process.env.SPLEIS_ID;
-const SPLEIS_URL = null; // e.g. `https://www.spleis.no/...${ID}...` – fill in after step 1
+const ID = process.env.SPLEIS_ID || "513075";
+const BASE = "https://www.spleis.no";
 const OUT = path.join(__dirname, "..", "data", "spleis.json");
+const PAGE = 50;
 
-// Map Spleis's response to our shape. Only public supporters: anyone Spleis marks as anonymous gets navn: null.
-function fraSpleis(raw) {
-  throw new Error("fraSpleis() er ikke koblet til ennå: feltnavnene fra Spleis er ikke bekreftet.");
-  // return {
-  //   kampanje: { tittel, url, maal, innsamlet, antall, slutt, oppdatert: new Date().toISOString() },
-  //   bidrag: raw.<gifts>.map(g => ({ navn: g.<anonymous> ? null : g.<name>, belop: g.<amount>, melding: g.<message> || null, tid: g.<date> })),
-  // };
+async function get(p) {
+  const res = await fetch(BASE + p, { headers: { accept: "application/json", "user-agent": "nottanrop-spleis-speil" } });
+  if (!res.ok) throw new Error(p + " svarte " + res.status);
+  return res.json();
+}
+
+function tekst(v) {
+  const s = typeof v === "string" ? v.trim() : "";
+  return s || null;
 }
 
 async function main() {
-  if (!ID || !SPLEIS_URL) {
-    console.error("Mangler SPLEIS_ID eller SPLEIS_URL. Se kommentaren øverst i fila.");
-    process.exit(1);
+  const [prosjekt, sum] = await Promise.all([
+    get(`/api/public/project/${ID}`),
+    get(`/api/public/project/ids/collected-amount?projectIds=${ID}`),
+  ]);
+  const tx = [];
+  for (let offset = 0; offset < 20000; offset += PAGE) {
+    const side = await get(`/api/public/transaction/project/${ID}?current=${offset}&count=${PAGE}`);
+    if (!Array.isArray(side)) throw new Error("Uventet svar fra transaksjonslista");
+    tx.push(...side);
+    if (side.length < PAGE) break;
   }
-  const res = await fetch(SPLEIS_URL, { headers: { "user-agent": "nottanrop-spleis-speil" } });
-  if (!res.ok) throw new Error("Spleis svarte " + res.status);
-  const ny = fraSpleis(await res.json());
+  if (typeof sum.totalCollected !== "number") throw new Error("Uventet svar: mangler totalCollected, lar fila stå.");
+
   const gammel = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : {};
-  ny.takk = gammel.takk || ""; // the thank-you note is ours, edited by hand; never overwritten
-  if (!ny.kampanje || typeof ny.kampanje.innsamlet !== "number") throw new Error("Uventet svar, lar fila stå.");
+  const ny = {
+    _les_meg: "Skrives av tools/spleis-hent.js. Ikke rediger for hånd, bortsett fra «takk», som er vår egen og aldri overskrives.",
+    kampanje: {
+      tittel: prosjekt.title || "",
+      url: `${BASE}/project/${ID}`,
+      maal: typeof prosjekt.moneygoal === "number" && prosjekt.moneygoal > 0 ? prosjekt.moneygoal : null,
+      innsamlet: sum.totalCollected,
+      antall: typeof sum.giverCount === "number" ? sum.giverCount : tx.length,
+      slutt: prosjekt.ends_at || null,
+      oppdatert: null,
+    },
+    takk: gammel.takk || "",
+    bidrag: tx.map((t) => {
+      const c = t.comment && !t.comment.hidden ? tekst(t.comment.comment) : null;
+      return { navn: t.anonymous ? null : tekst(t.name), belop: null, melding: c, tid: t.createdAt || null };
+    }),
+  };
+
+  // only touch the file (and the timestamp) when the campaign actually changed, so the Action commits nothing otherwise
+  const strip = (d) => JSON.stringify({ ...d, kampanje: { ...(d.kampanje || {}), oppdatert: null } });
+  if (gammel.kampanje && !gammel.eksempel && strip(gammel) === strip(ny)) {
+    console.log("Ingen endring:", ny.kampanje.innsamlet, "kr,", ny.bidrag.length, "bidrag");
+    return;
+  }
+  ny.kampanje.oppdatert = new Date().toISOString();
   fs.writeFileSync(OUT, JSON.stringify(ny, null, 2) + "\n");
   console.log("data/spleis.json:", ny.kampanje.innsamlet, "kr,", ny.bidrag.length, "bidrag");
 }
