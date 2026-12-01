@@ -92,10 +92,14 @@ const P = {
     navn: "Pistasjel", tagline: "Pistasjkrem med sjel", betegnelse: "Pistasjkrem",
     c: { base: "#93a04a", dark: "#6f7a35", darkest: "#373921" }, glass: ["kaviar-125", "sturz-277"],
     hjerte: "Laget ved Oslofjorden", segl: ["vegansk"],
-    // recipe: 140 g cocoa butter per 2 kg batch (decided 1 Dec 2026). The rest is waiting for the final recipe.
-    ingredienser: "Ristede <b>pistasjnøtter</b> (ca. 70 %), kakaosmør, rørsukker, jaggery, olivenolje, havsalt.",
+    /* Recipe (2 kg batch, decided 1 Dec 2026): ristet pistasj 1709 g, kakaosmør 140, jaggery 65, rørsukker 65,
+       olivenolje 15, havsalt 6. Pistachio 85.45 %. The 20 g of extra cocoa butter (vs 120) came out of the sugar.
+       Nutrition is CALCULATED from reference values (USDA FoodData Central: dry-roasted pistachio, cocoa butter, sugar,
+       olive oil; typical jaggery; sea salt 97 % NaCl), EU energy factors. Swap in the pistachio supplier's spec sheet
+       when you have it: pistachio is 85 % of the jar, so its numbers decide the table. */
+    ingredienser: "Ristede <b>pistasjnøtter</b> (85 %), kakaosmør, rørsukker, jaggery, olivenolje, havsalt.",
     allergener: "<b>Pistasjnøtter.</b> Kan inneholde spor av andre nøtter.",
-    naering: null, utkast: "Utkast · næringsinnhold og oppskrift ikke endelig",
+    naering: ["2480 kJ / 598 kcal", "46,9 g", "9,1 g", "21,7 g", "12,8 g", "8,8 g", "18,0 g", "0,31 g"],
   },
 };
 
