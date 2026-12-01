@@ -1,0 +1,17 @@
+{
+ "01-velkommen": {
+  "subject": "Anropet er mottatt. Velkommen til Nøttanrop",
+  "preview": "Takk for at du meldte deg på. Her er hvem vi er, og hva du kan vente deg fra oss.",
+  "bytes": 5673
+ },
+ "02-i-glasset": {
+  "subject": "Tre glass, få ingredienser og null tull",
+  "preview": "Mandelykke er mandler og salt. Det er hele oppskriften. Her er hva som er i de to andre.",
+  "bytes": 7335
+ },
+ "03-kjokkenet": {
+  "subject": "Én skje, mange muligheter: fra Nøttekjøkkenet",
+  "preview": "Frokost, baking, dessert og det du spiser rett fra glasset. Og hvor du finner oss i butikk.",
+  "bytes": 6243
+ }
+}
