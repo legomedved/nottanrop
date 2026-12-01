@@ -47,7 +47,7 @@ img{display:block;max-width:100%}
 .hero{position:relative;overflow:hidden;isolation:isolate;color:var(--paper);background:var(--paper);
   /* the horizon sits --hz from the top; the land box is placed so its own horizon line (39.2 % down) lands there,
      and the hero ends where ~90 % of the land is shown, so Nesodden and the ferry are always in the picture */
-  --hz:clamp(30rem,min(61svh,62vw),40rem); --land-ar:2880/1620; --land-w:max(100vw,1280px); --land-hz:.392;
+  --hz:clamp(30rem,min(61svh,62vw),40rem); --land-ar:2880/1620; --land-w:max(100vw,1280px); --land-hz:.3827;
   height:calc(var(--hz) + var(--land-w) / (var(--land-ar)) * (1 - var(--land-hz)) * .9)}
 .hero:focus-visible{outline:none}
 .layer{position:absolute;pointer-events:none}
@@ -67,7 +67,7 @@ img{display:block;max-width:100%}
 .land{left:50%;width:var(--land-w);aspect-ratio:var(--land-ar);
   top:calc(var(--hz) - var(--land-w) / (var(--land-ar)) * var(--land-hz));
   translate:-50% 0;transform:translate3d(var(--lx,0px),var(--ly,0px),0)}
-.land > img,.land .plate,.land .lys{position:absolute;inset:0;width:100%;height:100%}
+.land picture img,.land .plate,.land .lys{position:absolute;inset:0;width:100%;height:100%}
 .plate,.lys{background:var(--src) center/100% 100% no-repeat;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .land{--src:url(hero/d-land-1600.webp)}
 @media (min-width:768px) and (min-resolution:1.5dppx),(min-width:1700px){.land{--src:url(hero/d-land-2880.webp)}}
@@ -79,20 +79,22 @@ img{display:block;max-width:100%}
 .lys[data-g="0"]{--m:url(hero/d-lys-0.webp)} .lys[data-g="1"]{--m:url(hero/d-lys-1.webp)} .lys[data-g="2"]{--m:url(hero/d-lys-2.webp)}
 
 /* the ferry only sails Nesoddtangen → Oslo, on its real heading (codex §4). One crossing, then the next. */
-.ferje{position:absolute;left:64%;top:69.5%;width:3.2%;translate:-50% -50%;opacity:0}
-.ferje img{width:100%;height:auto;filter:drop-shadow(2px 2px 0 color-mix(in srgb,var(--ink) 35%,transparent))}
+.ferje{position:absolute;left:62%;top:70%;width:3.2%;--fdx:-540%;--fdy:-380%;translate:-50% -50%;opacity:0}
+.ferje img{width:100%;height:auto;transform:scaleX(-1);filter:drop-shadow(-2px 2px 0 color-mix(in srgb,var(--ink) 35%,transparent))}
 
 /* Helt Nøtta: one picture cut in two at the paw, so the branch can dip and he can sway from his grip */
-.tre{right:clamp(-1rem,2vw,3rem);top:-4.5%;width:clamp(15rem,30vw,31rem);aspect-ratio:2130/3214;
-  transform-origin:53.5% 6.8%;transform:translate3d(var(--sx,0px),var(--sy,0px),0) rotate(-7deg)}
+.tre{right:0;top:clamp(2.5rem,5.5vw,4.5rem);width:clamp(17rem,33vw,34rem);aspect-ratio:2374/3272;
+  /* the branch comes in from beyond the right edge, from a tree we never see: the tree is pinned to that edge and
+     only moves vertically, so the cut end can never show. It dips around that off-screen base. */
+  transform-origin:100% 4%;transform:translate3d(0,var(--sy,0px),0)}
 .tre .del{position:absolute;inset:0;background:url(hero/ekorn-1100.webp) center/100% 100% no-repeat}
-.gren{clip-path:polygon(0 0,100% 0,100% 9.5%,36% 9.5%,36% 24%,0 24%);transform-origin:53.5% 6.8%}
-.helt{clip-path:polygon(0 23.8%,35.8% 23.8%,35.8% 9.3%,100% 9.3%,100% 100%,0 100%);transform-origin:53.5% 6.8%;
-  rotate:calc(7deg + var(--sway,0deg));
+.gren{clip-path:polygon(0 0,100% 0,100% 21%,54% 21%,53% 13.2%,44% 13.2%,44% 16.8%,33% 16.8%,33% 23%,29.5% 23%,29.5% 28%,0 28%)}
+.helt{clip-path:polygon(0 27.7%,29.2% 27.7%,29.2% 22.7%,32.7% 22.7%,32.7% 16.5%,43.7% 16.5%,43.7% 12.9%,53.3% 12.9%,54.3% 20.7%,100% 20.7%,100% 100%,0 100%);
+  transform-origin:48% 11.5%;rotate:var(--sway,0deg);
   /* the printed shadow: hard, offset, ink — never a blur */
   filter:drop-shadow(7px 9px 0 color-mix(in srgb,var(--ink) 30%,transparent))}
 /* ink speed lines for the drop, no blur (codex §5) */
-.fart{position:absolute;left:44%;top:-38%;width:22%;height:40%;opacity:0;
+.fart{position:absolute;left:38%;top:-38%;width:22%;height:40%;opacity:0;
   background:linear-gradient(var(--almond),var(--almond)) 10% 0/3px 70% no-repeat,linear-gradient(var(--almond),var(--almond)) 50% 20%/3px 85% no-repeat,linear-gradient(var(--almond),var(--almond)) 90% 8%/3px 60% no-repeat}
 
 /* ---------- type ---------- */
@@ -118,16 +120,17 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
 
 /* ---------- phones: their own composition (codex §10) ---------- */
 @media (max-width:767px){
-  .hero{--hz:max(31rem,63svh);--land-ar:1200/2133;--land-w:100vw;--land-hz:.4927}
+  .hero{--hz:max(31rem,63svh);--land-ar:1200/2133;--land-w:100vw;--land-hz:.5438}
   .land{--src:url(hero/m-land-1200.webp)}
   .plate[data-p=papir]{--m:url(hero/m-plate-papir.webp)} .plate[data-p=aqua]{--m:url(hero/m-plate-aqua.webp)}
   .plate[data-p=gronn]{--m:url(hero/m-plate-gronn.webp)} .plate[data-p=varm]{--m:url(hero/m-plate-varm.webp)}
   .plate[data-p=ink]{--m:url(hero/m-plate-ink.webp)}
   .lys[data-g="0"]{--m:url(hero/m-lys-0.webp)} .lys[data-g="1"]{--m:url(hero/m-lys-1.webp)} .lys[data-g="2"]{--m:url(hero/m-lys-2.webp)}
-  .ferje{left:66%;top:67.5%;width:7.5%;--fdx:115%;--fdy:-290%}
-  .tre{right:-.5rem;top:-2%;width:min(52vw,15rem)}
+  .ferje{left:59%;top:77%;width:7.5%;--fdx:-250%;--fdy:-400%}
+  .tre{top:2.6rem;width:min(56vw,16rem)}
   .tre .del{background-image:url(hero/ekorn-640.webp)}
   .copy{top:auto;bottom:calc(100% - var(--hz) + 1.4rem);padding:0 var(--gutter-r) 0 var(--gutter);max-width:none}
+  .eyebrow{max-width:min(15rem,58vw)}
   h1{font-size:clamp(2.7rem,12.4vw,3.6rem)}
   .lead{font-size:1rem;max-width:21rem}
   .btn{margin-top:1.2rem}
@@ -146,7 +149,7 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
 .plate[data-p=varm]{--fx:14px;--fy:12px;animation-delay:1.0s!important}
 .plate[data-p=ink]{--fx:3px;--fy:-22px;animation-delay:1.2s!important;animation-duration:.5s!important}
 @keyframes register{0%{opacity:0;transform:translate(var(--fx),var(--fy))}35%{opacity:1}100%{opacity:1;transform:none}}
-.js:not(.trykt) .hero:not(.ferdig) .land > img{opacity:0}
+.js:not(.trykt) .hero:not(.ferdig) .land picture img{opacity:0}
 .js:not(.trykt) .hero:not(.ferdig) .tre{opacity:0}
 .js:not(.trykt) .hero:not(.ferdig) .eyebrow,.js:not(.trykt) .hero:not(.ferdig) .lead,.js:not(.trykt) .hero:not(.ferdig) .btn{opacity:0}
 .js:not(.trykt) .hero:not(.ferdig) h1 .ln{clip-path:inset(0 0 100% 0)}
@@ -174,9 +177,12 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
   <div class="layer stars" aria-hidden="true"></div>
 
   <div class="layer land" id="land">
-    <img src="hero/d-land-1600.webp" srcset="hero/d-land-1600.webp 1600w, hero/d-land-2880.webp 2880w" sizes="max(100vw, 1280px)"
-      alt="Oslofjorden i vinterskumring sett ovenfra: Nesodden i forgrunnen, holmer med røde naust, og Oslo med lys i vinduene."
-      fetchpriority="high" decoding="async">
+    <picture>
+      <source media="(max-width: 767px)" srcset="hero/m-land-1200.webp">
+      <img src="hero/d-land-1600.webp" srcset="hero/d-land-1600.webp 1600w, hero/d-land-2880.webp 2880w" sizes="max(100vw, 1280px)"
+        alt="Oslofjorden i vinterskumring sett fra Nesodden mot Oslo: holmene med hytter, Hovedøya, Akershus festning, Rådhuset og Operaen, og Holmenkollbakken på åsen."
+        fetchpriority="high" decoding="async">
+    </picture>
     <div class="plate" data-p="papir"></div><div class="plate" data-p="aqua"></div><div class="plate" data-p="gronn"></div>
     <div class="plate" data-p="varm"></div><div class="plate" data-p="ink"></div>
     <div class="lys" data-g="0"></div><div class="lys" data-g="1"></div><div class="lys" data-g="2"></div>
@@ -237,12 +243,12 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
   function press(){
     hero.classList.add('trykker');
     // the full image appears under the plates once the key ink is down: pixels are identical, so no visible swap
-    A(hero.querySelector('.land > img'),[{opacity:0},{opacity:1}],{delay:1700,duration:10});
+    A(hero.querySelector('.land picture img'),[{opacity:0},{opacity:1}],{delay:1700,duration:10});
     A(tre,[{opacity:0},{opacity:1}],{delay:1650,duration:60});
     // he drops onto the branch: falls from above, catches it, the branch dips and springs back
     A(helt,[{transform:'translateY(-62%) rotate(-10deg)'},{transform:'translateY(3%) rotate(2deg)',offset:.62},{transform:'translateY(-1%) rotate(-1deg)',offset:.82},{transform:'none'}],{delay:1650,duration:760,easing:'cubic-bezier(.3,.6,.3,1)'});
     A(fart,[{opacity:0,transform:'scaleY(.3)'},{opacity:.6,transform:'scaleY(1)',offset:.3},{opacity:0,transform:'scaleY(1.2) translateY(30%)'}],{delay:1650,duration:620,easing:'ease-out'});
-    A(gren,[{transform:'none'},{transform:'none',offset:.55},{transform:'rotate(2.4deg)',offset:.7},{transform:'rotate(-.9deg)',offset:.85},{transform:'none'}],{delay:1650,duration:1100});
+    A(tre,[{rotate:'0deg'},{rotate:'0deg',offset:.55},{rotate:'1.6deg',offset:.7},{rotate:'-.6deg',offset:.85},{rotate:'0deg'}],{delay:1650,duration:1100,easing:'ease-out'});
     // type set line by line, then the button is stamped
     A(eyebrow,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{delay:1900,duration:420});
     lines.forEach(function(l,i){ A(l,[{clipPath:'inset(0 0 100% 0)',transform:'translateY(.25em)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{delay:2000+i*150,duration:520}); });
@@ -260,7 +266,7 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
     hero.querySelectorAll('.lys').forEach(function(e,i){ e.animate([{opacity:0},{opacity:.85}],{delay:600+i*1400,duration:900,fill:'forwards',easing:'steps(4,end)'}); });
     // ferry: one crossing Nesoddtangen → Oslo, fade at the quay, next one
     (function sail(){
-      var cs=getComputedStyle(ferje), to='translate('+(cs.getPropertyValue('--fdx').trim()||'520%')+','+(cs.getPropertyValue('--fdy').trim()||'-270%')+')';
+      var cs=getComputedStyle(ferje), to='translate('+(cs.getPropertyValue('--fdx').trim()||'-540%')+','+(cs.getPropertyValue('--fdy').trim()||'-380%')+')';
       var a=ferje.animate([{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.05},{opacity:1,offset:.93},{opacity:0,transform:to}],{duration:70000,easing:'linear'});
       a.finished.then(function(){ setTimeout(sail,4000); }).catch(function(){});
     })();
@@ -278,7 +284,6 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
     root.style.setProperty('--sway',(Math.sin(s*.7)*.8+Math.sin(s*1.9+1.3)*.2).toFixed(3)+'deg');
     hero.style.setProperty('--ly',(y*.16).toFixed(1)+'px');
     hero.style.setProperty('--lx',(mx*-7).toFixed(1)+'px');
-    hero.style.setProperty('--sx',(mx*-16).toFixed(1)+'px');
     hero.style.setProperty('--sy',(y*-.05).toFixed(1)+'px');
   }
   requestAnimationFrame(loop);

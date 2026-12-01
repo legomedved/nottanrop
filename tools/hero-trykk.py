@@ -5,9 +5,10 @@ three window-light stencils, the squirrel and the ferry. Every land pixel goes t
 plates stacked in register are the original art.
 
 Sources (Magnific, project "& nan - Nøttanrop"), downloaded full size into ./src before running:
-  src/plate-dusk.png  xStT6JzjfW  desktop land, winter dusk, 3840 × 2160 (from daylight plate 3zxEDvMREY)
-  src/plate-mob.png   dtiSHCwXSL  phone land, 2160 × 3840
-  src/ekorn.png       rgo7R33xtc  Helt Nøtta, web hero v2 canonical cut-out
+  src/plate-dusk2.png BhRJtv1oQR  desktop land, winter dusk, Oslofjord geography (Bygdøy, Hovedøya, Akershus,
+                                 Rådhuset, Operaen, Holmenkollen, Ekeberg), 3840 × 2160; style from xStT6JzjfW
+  src/plate-mob2.png  9ZKfRAMNYZ  phone land, same geography, 2160 × 3840
+  src/ekorn2.png      TdyLppPVNR  Helt Nøtta, canonical v2 with a long branch running off the right edge (79QIy4sJAL)
   src/ferje.png       hun4Lu5vqL  Nesodden ferry cut-out (from u5VRSg4QLD)
 Run from the folder that holds ./src:  python3 path/to/tools/hero-trykk.py   (needs pillow, numpy, opencv-python-headless)
 """
@@ -56,11 +57,11 @@ def export(tag, src, widths):
             print(tag, 'windows', int(small.sum()))
             print(tag, 'horizon', int(np.argmax((~sky).any(axis=1))), 'of', im.height)
 
-export('d', 'src/plate-dusk.png', [2880, 1600])
-export('m', 'src/plate-mob.png', [1200])
+export('d', 'src/plate-dusk2.png', [2880, 1600])
+export('m', 'src/plate-mob2.png', [1200])
 
 # squirrel: canonical v2 cut-out
-sq = Image.open('src/ekorn.png'); bb = sq.getbbox(); sq = sq.crop(bb)
+sq = Image.open('src/ekorn2.png'); bb = sq.getbbox(); sq = sq.crop(bb)
 for W, q in [(1100, 84), (640, 78)]:
     sq.resize((W, round(sq.height*W/sq.width)), Image.LANCZOS).save(f'{OUT}/ekorn-{W}.webp', quality=q, method=6)
 print('squirrel bbox', bb, sq.size)
