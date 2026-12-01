@@ -7,7 +7,8 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 
 ## Post A · Utrykning til Vippa
 **Når:** så snart som mulig (3.–5. des). Første helg er i gang, og folk planlegger andre helg.
-**Bilder (karusell, 3):** `nan-osm-a-utrykning-01.png` (vår), `-02` (neonskiltet deres), `-03` (80 utstillere)
+**Bilder (karusell, 5):** `nan-osm-a-utrykning-01.png` (Nøtt-nød på Vippa?), `-02` (Vi er Lego og Barbora + sortimentet), `-03` (Cashewdrøm-gledespakken), `-04` (neonskiltet deres), `-05` (80 utstillere med dato, tider og inngang)
+**Alternativ til `-02`/`-03`:** `nan-osm-a-alt-sortiment-01.png` (produktkortene som på nettsiden)
 
 > Nøtt-nød på Vippa? Vi rykker ut. 🚨
 >

@@ -130,12 +130,38 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     <img class="flyer" src="${a("nan-ill-heltnotta-pakke-1024.webp")}" alt="">
     ${info(false)}
   </section>`,
+    `<section class="slide intro">
+      <div class="top"><span class="tag">Hvem er Nøttanrop?</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
+      <div class="two">
+        <div>
+          <h2 class="dark">Vi er Lego<br>og Barbora.</h2>
+          <p class="lead">Vi lager nøttepålegg for hånd på Nesodden. Steinkvernet, ristet av oss selv, og med en ingrediensliste så kort at den får plass på en julekortsnipp.</p>
+        </div>
+        <div class="arch"><img src="${a("nan-foto-lego-barbora.jpg")}" alt=""></div>
+      </div>
+      <ul class="sortiment">
+        <li style="--c:#ff7a2a"><b>Mandelykke</b><span>ristede mandler og salt</span></li>
+        <li style="--c:#e23c2e"><b>Sunntella</b><span>ristede hasselnøtter, rørsukker, kakao og salt</span></li>
+        <li style="--c:#bee6db"><b>Cashewdrøm</b><span>cashew, kokos, rørsukker og salt</span></li>
+        <li style="--c:#e2506e"><b>+ Jordbær og Matcha</b><span>Cashewdrøm med frukt og te. Nytt i år.</span></li>
+      </ul>
+      <p class="foot2">Uten palmeolje · uten tull · ${MARKED.sted} 12.–13.12.</p>
+    </section>`,
+    `<section class="slide pakke">
+      <img class="hero-foto" src="${a("nan-foto-gavepakke-cashewdrom.jpg")}" alt="">
+      <div class="pakke-body">
+        <div class="top"><span class="tag">Julegaven er løst</span><span class="tag ghost">3 × 230 g</span></div>
+        <h2 class="dark">Cashewdrøm-<br>gledespakken</h2>
+        <p class="lead">Original, Jordbær og Matcha i bærekartong med sløyfe. Klar til å legges under treet.</p>
+        <p class="foot2">Kjøp den på ${MARKED.sted} · ${MARKED.dager} · ${MARKED.tid}</p>
+      </div>
+    </section>`,
     osm("osm-foto-neon.webp", "#22080a", "#fbf7f3", true),
     plakat("osm-80-utstillere.webp", a("nan-ill-heltnotta-flyr-knekker-794.webp"))];
 
   // ── Post B · Hele gjengen ─────────────────────────────────────────────────
   const P = [
-    { key: "mandelykke", navn: "Mandelykke", linje: "100 % mandelsmør, 0 % tull.", bilde: a("nan-mandelykke-klistremerke-820.webp"), vekt: "Mandler · salt" },
+    { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: a("nan-mandelykke-klistremerke-820.webp"), vekt: "Mandler · salt" },
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-klistremerke-820.webp"), vekt: "Hasselnøtt · kakao" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-klistremerke-820.webp"), vekt: "Cashew · kokos" },
     { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: b("jar-jordbaer.jpg"), foto: true, vekt: "Nyhet" },
@@ -167,7 +193,26 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     `<section class="slide osm square" style="--bg:${OSM.rosa};--ink:${OSM.gronn}">
       <img class="sq" src="${a("osm/osm-julemarked-kvadrat.webp")}" alt="">
       <img class="hn hn-sq" src="${a("nan-ill-heltnotta-pakke-1024.webp")}" alt="">
+      <p class="kommer">Nøtta<br>kommer!</p>
       <div class="band">${oinfo}<img class="logo" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
+    </section>`];
+
+  // ── Alternativ: produktkortene slik de står på nettsiden ─────────────────
+  const KORT = [
+    { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: "nan-mandelykke-klistremerke-820.webp", skygge: "#663010" },
+    { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: "nan-sunntella-klistremerke-820.webp", skygge: "#5a1812" },
+    { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: "nan-cashewdrom-klistremerke-820.webp", skygge: "#4c5c57" },
+  ];
+  const ALT = [`<section class="slide kortside">
+      <div class="top"><span class="tag">Dette tar vi med til VIPPA</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
+      <h2 class="dark">Tre glass som<br>redder dagen.</h2>
+      <div class="kort-rad">${KORT.map((k) => { const w = WORLD[k.key]; return `<div class="kort" style="--skygge:${k.skygge}">
+          <div class="k-world" style="background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})"><img src="${a(k.bilde)}" alt="">${drip("#fbf7f3")}</div>
+          <div class="k-body"><h3>${k.navn}</h3><p>${k.linje}</p>
+            <div class="k-chips">${["Vegansk", "Håndlaget", "Kvernet på stein"].map((t) => `<span style="background:${w.pill};color:${w.ink};box-shadow:0 0 0 2px ${w.line}">${t}</span>`).join("")}</div></div>
+        </div>`; }).join("")}</div>
+      <p class="pluss">+ Cashewdrøm Jordbær og Matcha, og gledespakker til jul</p>
+      <p class="foot2">${MARKED.dager} · ${MARKED.tid} · ${MARKED.sted}</p>
     </section>`];
 
   // ── Post C · Siste helg ───────────────────────────────────────────────────
@@ -267,6 +312,39 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .osm.square .see{margin:0 48px 20px;font:600 96px/1 var(--display);color:var(--ink)}
   .osm.square .credit{flex:none}
 
+  .kommer{position:absolute;z-index:5;left:470px;top:560px;margin:0;font:600 92px/.92 var(--display);color:#fbf7f3;text-transform:uppercase;letter-spacing:-.01em;
+    background:#e23c2e;border:4px solid var(--key);border-radius:28px;padding:26px 36px 30px;transform:rotate(-7deg);box-shadow:12px 12px 0 var(--key)}
+  .logo-s{height:110px}
+  .intro{background:#fbf7f3}
+  .intro .two{display:grid;grid-template-columns:1fr 360px;gap:36px;margin-top:44px;align-items:start}
+  .intro h2{font-size:96px}
+  .intro .lead{font-size:33px;margin-top:26px}
+  .arch{width:360px;height:470px;border-radius:180px 180px 26px 26px;overflow:hidden;border:3px solid var(--key);box-shadow:12px 12px 0 var(--orange)}
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;transform:scale(1.06)}
+  .sortiment{list-style:none;margin:46px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+  .sortiment li{display:flex;flex-direction:column;gap:6px;padding:18px 26px;border-radius:20px;background:#f5e0c6;box-shadow:inset 10px 0 0 var(--c)}
+  .sortiment b{font:600 38px/1 var(--display);color:var(--brown)}
+  .sortiment span{font:400 27px/1.3 var(--body)}
+  .intro .foot2,.pakke .foot2,.kortside .foot2{margin-top:auto}
+  .pakke{padding:0;background:#fbf7f3}
+  .hero-foto{width:1080px;height:760px;object-fit:cover;object-position:50% 62%;display:block}
+  .pakke-body{flex:1;display:flex;flex-direction:column;padding:48px 72px 64px}
+  .pakke h2{font-size:100px;margin-top:34px}
+  .pakke .lead{font-size:34px;margin-top:24px}
+  .kortside{background:#f5e0c6}
+  .kortside h2{margin-top:44px;font-size:100px}
+  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+  .kort{background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
+  .k-world{position:relative;height:440px;overflow:hidden}
+  .k-world img{position:absolute;left:50%;top:34px;width:290px;transform:translateX(-50%) rotate(-3deg)}
+  .k-world .drip{position:absolute;left:0;bottom:-2px;width:100%;height:80px}
+  .k-body{padding:4px 20px 24px}
+  .k-body h3{margin:0;font:600 38px/1 var(--display);color:var(--brown)}
+  .k-body p{margin:12px 0 18px;font:400 24px/1.3 var(--body);min-height:62px}
+  .k-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .k-chips span{font:500 15px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:9px 11px;border-radius:999px}
+  .pluss{margin:40px 0 0;font:600 36px/1.2 var(--display);color:var(--brown)}
+
   /* C */
   .natt{background:linear-gradient(180deg,#31122a 0%,#7a2e68 20%,#b43024 52%,#ea766c 80%,#ffa169 100%)}
   .natt .ferje{position:absolute;width:620px;left:-40px;top:740px;transform:rotate(-4deg);z-index:2}
@@ -277,7 +355,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   const html = (slides) => `<!doctype html><html lang="no"><meta charset="utf-8"><style>${css}</style><body>${slides.join("\n")}</body></html>`;
 
   const browser = await chromium.launch();
-  for (const [name, slides] of [["a-utrykning", A], ["b-gjengen", B], ["c-siste-helg", C]]) {
+  for (const [name, slides] of [["a-utrykning", A], ["a-alt-sortiment", ALT], ["b-gjengen", B], ["c-siste-helg", C]]) {
     const f = path.join(BUILD, `${name}.html`);
     fs.writeFileSync(f, html(slides));
     const p = await browser.newPage({ viewport: { width: 1080, height: H }, deviceScaleFactor: 1 });
