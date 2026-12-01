@@ -20,20 +20,20 @@ Prices are never read from Webflow. A price change in Shopify is live on the sit
 5. **Stock:** set inventory per variant, or allow selling at 0 for preorders.
 6. Optional: Settings → Domains → connect `butikk.nottanrop.no`, so checkout doesn't show `9hf0uh-u7.myshopify.com`.
 
-## Webflow (site head, before the registered scripts)
+## Webflow (done 1 Dec 2026)
 
-```html
-<script>window.NAN_SHOP = { domain: '9hf0uh-u7.myshopify.com', token: 'PUBLIC-STOREFRONT-TOKEN' };</script>
-```
+Two registered site scripts:
 
-Then load `handlekurv.js` site-wide (footer), pinned to a commit:
+- `nanshopcfg` (head, inline): `window.NAN_SHOP = { domain: '9hf0uh-u7.myshopify.com', token: '<public Storefront token>', apen: false }`
+- `nanhandlekurv` (footer): `handlekurv.js` from jsDelivr, pinned to a commit, with an SRI hash.
 
-```html
-<script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/webflow/butikk/handlekurv.js" defer></script>
-```
+**Closed until `apen: true`.** Before that, `?butikk` on any URL previews the shop in that browser tab
+(`?butikk=av` ends the preview). To open the shop: set `apen:true` in `nanshopcfg` (new version), remove the
+`nanprelaunch` script, publish. To ship a new `handlekurv.js`: push, then register a new version of
+`nanhandlekurv` with the new commit URL and its `sha384` hash.
 
-When the shop opens, remove the `nanprelaunch` script (it hides Webflow's own cart and writes "Nettbutikken åpner …").
-Without a token, `handlekurv.js` does nothing, so it's safe to load before the shop opens.
+Shopify side: the Headless channel («Min Butikk Headless») holds the 7 products we sell. The public token is
+meant to sit in the page; never paste the private one anywhere.
 
 ## What is sold where
 
