@@ -76,3 +76,14 @@ Override without a new release: `window.NAN_SHOP.produkter = { … }`.
 ingredients and nutrition per 100 g sit in the four «Hva er i pakken?» cards; the per-100 g fields stay empty, and
 three rules at the end of the Produkter template's head code hide the empty nutrition column and label caption.
 Images: `art/gledespakke/lag.py` fans out the three jar stickers. Replace them with photos of the real packs.
+
+## Old-label jars and preorders (2 Dec 2026)
+
+- **Old sizes** (85 / 230 / 350 g, old prices) are back in Shopify while the last old-label jars sell. The cart shows them
+  in their own row, «Siste glass med gammel etikett», only while in stock; a sold-out old size disappears by itself.
+  Afterwards, delete or hide those variants in Shopify to tidy up. Listed under `gamle` in `PRODUKTER`.
+- **Preorder:** a variant with inventory policy «continue selling when out of stock» shows «forhåndsbestill» and a note
+  about small batches. On now: Cashewdrøm 250 g and 400 g, and both gift packs (they need Cashewdrøm). Shopify counts a
+  pack's stock from the jars in stock only, so the cart marks a pack as preorder when any jar inside it is.
+- Shopify reports «out of stock» in a cart as a warning, not an error; the cart now shows that message instead of
+  claiming the item was added.
