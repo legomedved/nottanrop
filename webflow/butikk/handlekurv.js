@@ -32,9 +32,9 @@
   /* Webflow slug -> Shopify handle, and the sizes that are for sale on the site.
      A size missing from Shopify is simply not shown; a size at 0 stock shows as "utsolgt". */
   var PRODUKTER = CFG.produkter || {
-    'mandelykke':              { handle: 'mandelykke',              storrelser: ['250g', '400g', '700g'] },
-    'sunntella':               { handle: 'sunntella',               storrelser: ['250g', '400g', '700g'] },
-    'cashewdrom':              { handle: 'cashewdrom',              storrelser: ['250g', '400g'] },
+    'mandelykke':              { handle: 'mandelykke',              storrelser: ['100g', '250g', '400g', '700g'] },
+    'sunntella':               { handle: 'sunntella',               storrelser: ['100g', '250g', '400g', '700g'] },
+    'cashewdrom':              { handle: 'cashewdrom',              storrelser: ['100g', '250g', '400g'] },
     'cashewdrom-med-jordbaer': { handle: 'cashewdrom-med-jordbaer', storrelser: ['100g', '250g'] },
     'cashewdrom-med-matcha':   { handle: 'cashewdrom-med-matcha',   storrelser: ['100g', '250g'] },
     'pistasjel':               { handle: 'pistasjkrem',             storrelser: ['100g', '250g'] },
