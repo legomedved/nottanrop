@@ -33,7 +33,7 @@ cream paper → grainy light on the water only → flat olive land plate (offset
 | `carousel/del2.js` | Carousel part 2, "Alt som er i glassene": all 12 ingredients of the 6 jars (`npm run carousel:del2`). Reads `ingredienser` in `src/notter.json`: confirmed `vaare` → globe route, otherwise "Venter på datablad" | Claude |
 | `carousel/lib.js` | Shared carousel parts: fonts, paper grain, globe snapshots, PNG export | Claude |
 | `carousel/art/` | Illustrations from Magnific (project "& nan - Nøttanrop") | — |
-| `carousel/out/` | The finished PNGs | — |
+| `carousel/out/` | The finished PNGs. **Not in git** (jsDelivr serves at most 50 MB per version); regenerate with the npm scripts | — |
 | `demo/index.html` | Local test page that imitates the Webflow page | — |
 
 ## Fact-check (25 Nov 2026)

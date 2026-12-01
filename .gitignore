@@ -13,3 +13,6 @@ art/notteverden/*-900.webp
 # intermediates: jar cut-outs (stickers are built from them) and B-variant mockups live in Magnific
 art/nye-glass/mockup/*-cut.webp
 art/nye-glass/mockup/*-b.webp
+
+# finished carousel PNGs: regenerate with npm run carousel / carousel:del2 (kept out of git for the jsDelivr 50 MB limit)
+carousel/out/
