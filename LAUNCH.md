@@ -109,3 +109,10 @@ Status 30 Nov, 23:58: the four domains are still on the coming-soon site, so the
 - [ ] Switch off `nanprelaunch` (the "Nettbutikken åpner" bar and hidden buy buttons) at go-live
 - [ ] Test orders: card, Vipps, pickup, refund, one real order end to end
 - [ ] Brevo: "Si ifra når vi åpner" list gets the opening email on 1 Dec
+
+## Om oss: the squirrel family (1 Dec)
+
+- [x] Lego, Barbora and Jakob as squirrels stand on top of their label cards ("Tre på etiketten"), with subtle GSAP life: breathing and sway; Lego's nutcracker "knekk", Barbora's notes and camera flash, Jakob's bounce on the ball. Tap or hover makes them react. Off for "reduce motion", paused off screen
+- [x] Script `nanekorn` 1.0.0 on the Om oss page only (`webflow/om-oss/ekorn.js`, images in `webflow/om-oss/ekorn/`, ~90 KB each)
+- [ ] Barbora approves her character before the site goes live on nottanrop.no
+- [ ] Later: video loops
