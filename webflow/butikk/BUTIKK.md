@@ -87,3 +87,18 @@ Images: `art/gledespakke/lag.py` fans out the three jar stickers. Replace them w
   pack's stock from the jars in stock only, so the cart marks a pack as preorder when any jar inside it is.
 - Shopify reports «out of stock» in a cart as a warning, not an error; the cart now shows that message instead of
   claiming the item was added.
+
+## Preorders from a planned batch (2 Dec 2026)
+
+One batch makes **25 × 230 g, 20 × 250 g, 16 × 350 g, 12 × 400 g or 8 × 700 g**, or a mix. Each jar uses a share of
+the batch: 230 g = 1/25, 250 g = 1/20, 350 g = 1/16, 400 g = 1/12, 700 g = 1/8. A mix fits when the shares add up
+to 1 or less. Example: 10 × 250 g + 6 × 400 g = 10/20 + 6/12 = 1 batch.
+
+To sell a batch before it's filled:
+1. Shopify → product → size: enter the planned number as stock. Keep «sell when out of stock» OFF (that's the cap).
+2. Tick **Forhåndsbestilling** on that size (variant metafield `custom.forhandsbestilling`, visible to the site).
+   The site shows «forhåndsbestill», the button says «Forhåndsbestill», and the small-batch note appears.
+   Gift packs containing that jar are labelled the same way, and share the same stock.
+3. When the jars are filled and labelled: untick Forhåndsbestilling. Same stock, sold as normal.
+
+Now: Cashewdrøm 250 g = 10 and 400 g = 6 planned, ticked.

@@ -117,7 +117,7 @@
       .then(function (data) { return userErr(data.cartLinesUpdate); });
   }
   function product(handle) {
-    return gql('query($h: String!) { product(handle: $h) { title variants(first: 20) { nodes { id title availableForSale currentlyNotInStock quantityAvailable price { amount currencyCode } components(first: 5) { nodes { productVariant { currentlyNotInStock } } } } } } }', { h: handle })
+    return gql('query($h: String!) { product(handle: $h) { title variants(first: 20) { nodes { id title availableForSale currentlyNotInStock quantityAvailable price { amount currencyCode } metafield(namespace: "custom", key: "forhandsbestilling") { value } components(first: 5) { nodes { productVariant { currentlyNotInStock metafield(namespace: "custom", key: "forhandsbestilling") { value } } } } } } } }', { h: handle })
       .then(function (data) { return data.product; })
       .catch(function () {
         // quantityAvailable needs an extra scope; retry without it
@@ -331,12 +331,15 @@
       var variants = finn(conf.storrelser).concat(gamle);
       if (!variants.length) return;
       var antNye = variants.length - gamle.length;
-      // a preorder: Shopify sells it out of stock. For a gift pack, Shopify counts only the jars in stock,
-      // so a pack is a preorder when any jar inside it is.
+      // a preorder: Shopify sells it out of stock, or it's planned-batch stock (tick box below). For a gift pack,
+      // Shopify counts only the jars in stock, so a pack is a preorder when any jar inside it is.
+      // The tick box «Forhåndsbestilling» (variant metafield custom.forhandsbestilling) marks planned-batch stock:
+      // it sells up to the planned number and is labelled as a preorder until the jars are filled.
+      function merket(v) { return !!(v && v.metafield && v.metafield.value === 'true'); }
       function forhand(v) {
         if (!v.availableForSale) return false;
-        if (v.currentlyNotInStock) return true;
-        return !!(v.components && v.components.nodes.some(function (c) { return c.productVariant && c.productVariant.currentlyNotInStock; }));
+        if (v.currentlyNotInStock || merket(v)) return true;
+        return !!(v.components && v.components.nodes.some(function (c) { var cv = c.productVariant; return cv && (cv.currentlyNotInStock || merket(cv)); }));
       }
 
       var box = el('div', 'nan-kjop');
