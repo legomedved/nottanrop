@@ -20,3 +20,5 @@ carousel/out/
 # Oslos Supermarked SoMe: render intermediates and finished PNGs (regenerate with node social/oslos-supermarked/render.js)
 social/*/build/
 social/*/out/
+# Oslos Supermarked visuals (Sandra Blikås): shared with exhibitors, not ours to redistribute from a public repo
+social/oslos-supermarked/art/osm/

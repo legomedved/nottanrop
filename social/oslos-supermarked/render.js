@@ -99,6 +99,15 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
       <p class="i-small">${MARKED.inngang}</p>
     </div>`;
 
+  // Oslos Supermarked's own visuals (Sandra Blikås): never recoloured or cropped into our art,
+  // only placed whole, with a thin Nøttanrop band in the image's own edge colour.
+  const OSM = { gronn: "#14342f", rosa: "#f2c6d7", korall: "#f296a5" };
+  const credit = `<span>Nøttanrop er med</span><span>${MARKED.dager.replace("desember", "des")} · VIPPA</span>`;
+  const osm = (file, bg, ink, cover = false) => `<section class="slide osm" style="--bg:${bg};--ink:${ink}">
+      <img class="${cover ? "cover" : "fit"}" src="${a("osm/" + file)}" alt="">
+      <p class="credit">${credit}</p>
+    </section>`;
+
   // ── Post A · Utrykning til Vippa ───────────────────────────────────────────
   const A = [`<section class="slide fjord">
     <img class="bg" src="${a("nan-bg-oslofjorden-vinter-1433.webp")}" alt="">
@@ -108,7 +117,9 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     <p class="lead l-light">Vi rykker ut. Fra Nesodden, over fjorden,<br>rett til julemarkedet.</p>
     <img class="flyer" src="${a("nan-ill-heltnotta-pakke-1024.webp")}" alt="">
     ${info(false)}
-  </section>`];
+  </section>`,
+    osm("osm-foto-neon.webp", "#22080a", "#fbf7f3", true),
+    osm("osm-80-utstillere.webp", OSM.rosa, OSM.gronn)];
 
   // ── Post B · Hele gjengen ─────────────────────────────────────────────────
   const P = [
@@ -118,7 +129,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: b("jar-jordbaer.jpg"), foto: true, vekt: "Nyhet" },
     { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Nyhet" },
   ];
-  const totalB = P.length + 2;
+  const totalB = P.length + 3;
   const B = [`<section class="slide gjeng">
       <div class="top"><span class="tag">${MARKED.navn} · VIPPA</span><span class="tag ghost">01 / ${pad(totalB)}</span></div>
       <h1 class="dark">Hele gjengen<br>kommer.</h1>
@@ -132,7 +143,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     </section>`,
     ...P.map((p, i) => productSlide({ ...p, i: i + 2, total: totalB })),
     `<section class="slide gave">
-      <div class="top"><span class="tag">Julegaven er løst</span><span class="tag ghost">${pad(totalB)} / ${pad(totalB)}</span></div>
+      <div class="top"><span class="tag">Julegaven er løst</span><span class="tag ghost">${pad(totalB - 1)} / ${pad(totalB)}</span></div>
       <h2 class="dark">Gavepakker</h2>
       <p class="lead">Tre glass i bærekartong. Ferdig innpakket nøtt-nød.</p>
       <div class="duo">
@@ -140,6 +151,13 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
         <figure class="tbd"><div class="ph">Foto kommer</div><figcaption>Helt nøtta-pakken<br><small>Mandelykke · Sunntella · Cashewdrøm</small></figcaption></figure>
       </div>
       <p class="foot2">${MARKED.dager} · ${MARKED.tid} · ${MARKED.sted}</p>
+    </section>`,
+    `<section class="slide osm square" style="--bg:${OSM.rosa};--ink:${OSM.gronn}">
+      <img class="sq" src="${a("osm/osm-julemarked-kvadrat.webp")}" alt="">
+      <div class="band">
+        <p class="see">Vi sees der.</p>
+        <p class="credit">${credit}</p>
+      </div>
     </section>`];
 
   // ── Post C · Siste helg ───────────────────────────────────────────────────
@@ -149,7 +167,9 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
       <img class="ferje" src="${a("nan-ill-ferje-jul-1072.webp")}" alt="">
       <img class="henger" src="${a("nan-ill-heltnotta-glass-800.webp")}" alt="">
       ${info(true)}
-    </section>`];
+    </section>`,
+    osm("osm-tidenes-hyggeligste.webp", OSM.gronn, "#fbf7f3"),
+    osm("osm-annerledes-edgy.webp", OSM.korall, OSM.gronn)];
 
   const css = `${fontCSS()}${BASE_CSS}
   h1{font:600 150px/.9 var(--display);letter-spacing:-.02em;margin:70px 0 0;position:relative;z-index:3}
@@ -206,6 +226,19 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   figcaption{font:600 40px/1.1 var(--display);margin-top:30px}
   figcaption small{font:400 26px/1.4 var(--body)}
   .foot2{margin:0;font:500 22px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+  /* Oslos Supermarked slides */
+  .osm{padding:0;background:var(--bg);color:var(--ink)}
+  .osm::after{display:none}
+  .osm .fit{width:1080px;height:1350px;display:block;flex:none}
+  .osm .cover{width:1080px;flex:1;min-height:0;object-fit:cover;object-position:50% 45%;display:block}
+  .osm .credit{flex:1;margin:0;display:flex;justify-content:space-between;align-items:center;padding:0 48px;
+    font:500 22px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);min-height:0;overflow:hidden}
+  .osm .cover + .credit{flex:none;height:90px;background:var(--bg)}
+  .osm.square .sq{width:1080px;height:1080px;display:block;flex:none}
+  .osm.square .band{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 0 10px}
+  .osm.square .see{margin:0 48px 20px;font:600 96px/1 var(--display);color:var(--ink)}
+  .osm.square .credit{flex:none}
 
   /* C */
   .natt{background:linear-gradient(180deg,#31122a 0%,#7a2e68 20%,#b43024 52%,#ea766c 80%,#ffa169 100%)}

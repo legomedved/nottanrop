@@ -7,7 +7,7 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 
 ## Post A · Utrykning til Vippa
 **Når:** så snart som mulig (3.–5. des). Første helg er i gang, og folk planlegger andre helg.
-**Bilde:** `nan-osm-a-utrykning-01.png`
+**Bilder (karusell, 3):** `nan-osm-a-utrykning-01.png` (vår), `-02` (neonskiltet deres), `-03` (80 utstillere)
 
 > Nøtt-nød på Vippa? Vi rykker ut. 🚨
 >
@@ -21,9 +21,9 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 >
 > #oslossupermarked #vippa #julemarked #nøttanrop #lagetvedoslofjorden #håndlaget #vegansk
 
-## Post B · Hele gjengen (karusell, 7 bilder)
+## Post B · Hele gjengen (karusell, 8 bilder)
 **Når:** 8.–10. des
-**Bilder:** `nan-osm-b-gjengen-01.png` til `-07.png`
+**Bilder:** `nan-osm-b-gjengen-01.png` til `-08.png` (siste er «Julemarked»-plakaten deres)
 
 > Hele gjengen kommer til Vippa. 🧡❤️🩵
 >
@@ -42,7 +42,7 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 
 ## Post C · I dag og i morgen
 **Når:** lørdag 12. des om morgenen (gjerne også som story søndag)
-**Bilde:** `nan-osm-c-siste-helg-01.png`
+**Bilder (karusell, 3):** `nan-osm-c-siste-helg-01.png` (vår), `-02` (Tidenes hyggeligste førjulstradisjon), `-03` (Et annerledes, edgy og koselig julemarked)
 
 > Julegaven som redder dagen. 🎁
 >
@@ -58,6 +58,9 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 > #oslossupermarked #vippa #julemarked #nøttanrop #handlelokalt
 
 ---
+
+### Oslos Supermarked sine bilder
+Visuell profil av Sandra Blikås, delt av arrangøren til utstillerne. De står urørt på egne lysbilder, med bare en tynn «Nøttanrop er med»-linje i bildets egen kantfarge. Filene ligger i `art/osm/`, men er holdt utenfor git, fordi repoet er offentlig (jsDelivr) og bildene ikke er våre å spre videre. Legg dem tilbake i `art/osm/` før du rendrer på nytt.
 
 ### Må sjekkes før publisering
 - **Priser** står ikke på bildene med vilje. Nettsiden (129/159/149 kr) og brand-dokumentet (99/149/119 kr) sier ulike ting. Hvilke priser gjelder på markedet?
