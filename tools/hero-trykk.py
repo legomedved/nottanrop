@@ -40,10 +40,14 @@ def export(tag, src, widths):
         # soften the sky cut by one pixel so the ink edge of the hills keeps its antialiasing
         a = cv2.GaussianBlur(rgba[...,3], (3,3), 0); rgba[...,3] = np.maximum(a, rgba[...,3]*0)
         Image.fromarray(rgba).save(f'{OUT}/{tag}-land-{W}.webp', quality=(80 if tag=='d' else 72), method=6)
+        Image.fromarray(rgba).save(f'{OUT}/{tag}-land-{W}.avif', quality=(52 if tag=='d' else 45), speed=2)
         if W == widths[0]:
-            def stencil(m, name):
-                z = np.zeros(m.shape, np.uint8)
-                Image.merge('RGBA', [Image.fromarray(z)]*3 + [Image.fromarray((m*255).astype(np.uint8))]).save(f'{OUT}/{tag}-{name}.webp', lossless=True, quality=100, method=6)
+            def stencil(m, name, lossless=False):
+                a = Image.fromarray((m*255).astype(np.uint8))
+                # binary at half size: a stencil only shows for 1.7 s while its plate slides in; then the full image takes over
+                if not lossless: a = a.resize((W//2, round(a.height/2)), Image.BOX).point(lambda v: 255 if v >= 110 else 0)
+                z = Image.new('L', a.size, 0); img = Image.merge('RGBA', [z, z, z, a])
+                img.save(f'{OUT}/{tag}-{name}.webp', lossless=True, quality=100, method=6)
             for k, m in plates.items(): stencil(m, 'plate-'+k)
             hsv = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2HSV)
             hh, ss, vv = hsv[...,0].astype(int)*2, hsv[...,1]/255, hsv[...,2]/255
@@ -53,7 +57,7 @@ def export(tag, src, widths):
             rng = np.random.default_rng(7); grp = rng.integers(0, 3, n)
             for g in range(3):
                 m = small[cc] & (grp[cc]==g); m = cv2.dilate(m.astype(np.uint8), np.ones((2,2),np.uint8)).astype(bool)
-                stencil(m, f'lys-{g}')
+                stencil(m, f'lys-{g}', lossless=True)   # tiny dots: stay sharp
             print(tag, 'windows', int(small.sum()))
             print(tag, 'horizon', int(np.argmax((~sky).any(axis=1))), 'of', im.height)
 
@@ -61,10 +65,13 @@ export('d', 'src/plate-dusk2.png', [2880, 1600])
 export('m', 'src/plate-mob2.png', [1200])
 
 # squirrel: canonical v2 cut-out
-sq = Image.open('src/ekorn2.png'); bb = sq.getbbox(); sq = sq.crop(bb)
+# with the real Mandelykke label (tools/hero-etikett.py)
+sq = Image.open('src/ekorn2-etikett.png'); bb = sq.getbbox(); sq = sq.crop(bb)
 for W, q in [(1100, 84), (640, 78)]:
-    sq.resize((W, round(sq.height*W/sq.width)), Image.LANCZOS).save(f'{OUT}/ekorn-{W}.webp', quality=q, method=6)
+    r = sq.resize((W, round(sq.height*W/sq.width)), Image.LANCZOS)
+    r.save(f'{OUT}/ekorn-{W}.webp', quality=q, method=6); r.save(f'{OUT}/ekorn-{W}.avif', quality=q-26, speed=2)
 print('squirrel bbox', bb, sq.size)
 fe = Image.open('src/ferje.png'); fe = fe.crop(fe.getbbox())
-fe.resize((420, round(fe.height*420/fe.width)), Image.LANCZOS).save(f'{OUT}/ferje-420.webp', quality=86, method=6)
+fe = fe.resize((300, round(fe.height*300/fe.width)), Image.LANCZOS)   # shown at ~46 css px wide, 3x on phones
+fe.save(f'{OUT}/ferje-300.webp', quality=82, method=6); fe.save(f'{OUT}/ferje-300.avif', quality=60, speed=2)
 print('ferry', fe.size)

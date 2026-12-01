@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hjem-hero · trykkeriet</title>
 <!-- Once per session: the press runs on the first visit, later visits get the finished print. -->
-<script>try{if(sessionStorage.getItem('nan-trykk'))document.documentElement.classList.add('trykt');else sessionStorage.setItem('nan-trykk','1')}catch(e){}
+<script>try{var c=navigator.connection;if(sessionStorage.getItem('nan-trykk')||(c&&c.saveData))document.documentElement.classList.add('trykt');else sessionStorage.setItem('nan-trykk','1')}catch(e){}
 if(/[?&]igjen\b/.test(location.search))document.documentElement.classList.remove('trykt');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Space+Mono:wght@400;700&display=swap">
-<link rel="preload" as="image" href="hero/d-land-1600.webp" imagesrcset="hero/d-land-1600.webp 1600w, hero/d-land-2880.webp 2880w" imagesizes="max(100vw, 1280px)" media="(min-width: 768px)">
-<link rel="preload" as="image" href="hero/m-land-1200.webp" media="(max-width: 767px)">
+<link rel="preload" as="image" type="image/avif" imagesrcset="hero/d-land-1600.avif 1600w, hero/d-land-2880.avif 2880w" imagesizes="max(100vw, 1280px)" media="(min-width: 768px)">
+<link rel="preload" as="image" type="image/avif" href="hero/m-land-1200.avif" media="(max-width: 767px)">
 <style>
 /* ===== Hjem-hero, «trykkeriet» (1 Dec 2026)
    The page is printed while it loads: paper → light plate (sky) → aqua → green → warm → paper/halftone → key ink,
@@ -69,8 +69,7 @@ img{display:block;max-width:100%}
   translate:-50% 0;transform:translate3d(var(--lx,0px),var(--ly,0px),0)}
 .land picture img,.land .plate,.land .lys{position:absolute;inset:0;width:100%;height:100%}
 .plate,.lys{background:var(--src) center/100% 100% no-repeat;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
-.land{--src:url(hero/d-land-1600.webp)}
-@media (min-width:768px) and (min-resolution:1.5dppx),(min-width:1700px){.land{--src:url(hero/d-land-2880.webp)}}
+/* --src is set from the script to the <picture>'s currentSrc, so the plates reuse the very file already loaded */
 .plate[data-p=papir]{--m:url(hero/d-plate-papir.webp)} .plate[data-p=aqua]{--m:url(hero/d-plate-aqua.webp)}
 .plate[data-p=gronn]{--m:url(hero/d-plate-gronn.webp)} .plate[data-p=varm]{--m:url(hero/d-plate-varm.webp)}
 .plate[data-p=ink]{--m:url(hero/d-plate-ink.webp)}
@@ -88,6 +87,7 @@ img{display:block;max-width:100%}
      only moves vertically, so the cut end can never show. It dips around that off-screen base. */
   transform-origin:100% 4%;transform:translate3d(0,var(--sy,0px),0)}
 .tre .del{position:absolute;inset:0;background:url(hero/ekorn-1100.webp) center/100% 100% no-repeat}
+@supports (background-image:image-set(url(x.avif) type("image/avif"))){.tre .del{background-image:image-set(url(hero/ekorn-1100.avif) type("image/avif"),url(hero/ekorn-1100.webp) type("image/webp"))}}
 .gren{clip-path:polygon(0 0,100% 0,100% 21%,54% 21%,53% 13.2%,44% 13.2%,44% 16.8%,33% 16.8%,33% 23%,29.5% 23%,29.5% 28%,0 28%)}
 .helt{clip-path:polygon(0 27.7%,29.2% 27.7%,29.2% 22.7%,32.7% 22.7%,32.7% 16.5%,43.7% 16.5%,43.7% 12.9%,53.3% 12.9%,54.3% 20.7%,100% 20.7%,100% 100%,0 100%);
   transform-origin:48% 11.5%;rotate:var(--sway,0deg);
@@ -121,7 +121,6 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
 /* ---------- phones: their own composition (codex §10) ---------- */
 @media (max-width:767px){
   .hero{--hz:max(31rem,63svh);--land-ar:1200/2133;--land-w:100vw;--land-hz:.5438}
-  .land{--src:url(hero/m-land-1200.webp)}
   .plate[data-p=papir]{--m:url(hero/m-plate-papir.webp)} .plate[data-p=aqua]{--m:url(hero/m-plate-aqua.webp)}
   .plate[data-p=gronn]{--m:url(hero/m-plate-gronn.webp)} .plate[data-p=varm]{--m:url(hero/m-plate-varm.webp)}
   .plate[data-p=ink]{--m:url(hero/m-plate-ink.webp)}
@@ -129,6 +128,7 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
   .ferje{left:59%;top:77%;width:7.5%;--fdx:-250%;--fdy:-400%}
   .tre{top:2.6rem;width:min(56vw,16rem)}
   .tre .del{background-image:url(hero/ekorn-640.webp)}
+  @supports (background-image:image-set(url(x.avif) type("image/avif"))){.tre .del{background-image:image-set(url(hero/ekorn-640.avif) type("image/avif"),url(hero/ekorn-640.webp) type("image/webp"))}}
   .copy{top:auto;bottom:calc(100% - var(--hz) + 1.4rem);padding:0 var(--gutter-r) 0 var(--gutter);max-width:none}
   .eyebrow{max-width:min(15rem,58vw)}
   h1{font-size:clamp(2.7rem,12.4vw,3.6rem)}
@@ -138,11 +138,14 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
 
 /* ================= the press run ================= */
 /* paper first: everything below is hidden until its plate is printed. Without JS nothing waits (no .js class). */
-.js:not(.trykt) .hero:not(.ferdig) .sky{clip-path:inset(0 0 100% 0);animation:rull .9s var(--ease) .15s forwards}
+.js:not(.trykt) .hero:not(.ferdig) .sky{clip-path:inset(0 0 100% 0)}
+.js:not(.trykt) .hero.trykker .sky{animation:rull .9s var(--ease) .15s forwards}
 @keyframes rull{to{clip-path:inset(0 0 0 0)}}
-.js:not(.trykt) .hero:not(.ferdig) .stars{opacity:0;animation:inn .8s ease 1s forwards}
+.js:not(.trykt) .hero:not(.ferdig) .stars{opacity:0}
+.js:not(.trykt) .hero.trykker .stars{animation:inn .8s ease 1s forwards}
 @keyframes inn{to{opacity:.55}}
-.js:not(.trykt) .hero:not(.ferdig) .plate{opacity:0;animation:register .62s var(--ease) forwards}
+.js:not(.trykt) .hero:not(.ferdig) .plate{opacity:0}
+.js:not(.trykt) .hero.trykker .plate{animation:register .62s var(--ease) forwards}
 .plate[data-p=papir]{--fx:-16px;--fy:9px;animation-delay:.42s!important}
 .plate[data-p=aqua]{--fx:18px;--fy:-11px;animation-delay:.62s!important}
 .plate[data-p=gronn]{--fx:-12px;--fy:-14px;animation-delay:.82s!important}
@@ -178,7 +181,9 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
 
   <div class="layer land" id="land">
     <picture>
+      <source media="(max-width: 767px)" type="image/avif" srcset="hero/m-land-1200.avif">
       <source media="(max-width: 767px)" srcset="hero/m-land-1200.webp">
+      <source type="image/avif" srcset="hero/d-land-1600.avif 1600w, hero/d-land-2880.avif 2880w" sizes="max(100vw, 1280px)">
       <img src="hero/d-land-1600.webp" srcset="hero/d-land-1600.webp 1600w, hero/d-land-2880.webp 2880w" sizes="max(100vw, 1280px)"
         alt="Oslofjorden i vinterskumring sett fra Nesodden mot Oslo: holmene med hytter, Hovedøya, Akershus festning, Rådhuset og Operaen, og Holmenkollbakken på åsen."
         fetchpriority="high" decoding="async">
@@ -186,7 +191,7 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
     <div class="plate" data-p="papir"></div><div class="plate" data-p="aqua"></div><div class="plate" data-p="gronn"></div>
     <div class="plate" data-p="varm"></div><div class="plate" data-p="ink"></div>
     <div class="lys" data-g="0"></div><div class="lys" data-g="1"></div><div class="lys" data-g="2"></div>
-    <div class="ferje" id="ferje"><img src="hero/ferje-420.webp" alt="" width="420" height="266"></div>
+    <div class="ferje" id="ferje"><picture><source type="image/avif" srcset="hero/ferje-300.avif"><img src="hero/ferje-300.webp" alt="" width="300" height="190"></picture></div>
   </div>
 
   <div class="layer tre" id="tre" role="img" aria-label="Ekornhelten Helt Nøtta henger i en grein over Oslofjorden i skumringen, med et glass Mandelykke.">
@@ -307,7 +312,16 @@ canvas.sno{position:absolute;inset:0;z-index:7;width:100%;height:100%;pointer-ev
   }
 
   if(seen||reduce){ hero.classList.add('ferdig'); after(); }
-  else press();
+  else {
+    // the press waits for its land (paper meanwhile); plates reuse the exact file the <picture> chose.
+    // On a very slow line it gives up after 2.5 s and shows the finished print as it arrives.
+    var landImg=hero.querySelector('.land picture img'), started=false;
+    var go=function(){ if(started) return; started=true;
+      if(landImg.currentSrc) document.getElementById('land').style.setProperty('--src','url("'+landImg.currentSrc+'")');
+      press(); };
+    (landImg.decode?landImg.decode():Promise.reject()).then(go,function(){ if(landImg.complete&&landImg.naturalWidth) go(); else landImg.addEventListener('load',go,{once:true}); });
+    setTimeout(function(){ if(!started){ started=true; finish(); } },2500);
+  }
 })();
 </script>
 </body>
