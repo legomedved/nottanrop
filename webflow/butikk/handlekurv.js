@@ -47,7 +47,8 @@
     'cashewdrom-med-jordbaer': { handle: 'cashewdrom-med-jordbaer', storrelser: ['100g', '250g'] },
     'cashewdrom-med-matcha':   { handle: 'cashewdrom-med-matcha',   storrelser: ['100g', '250g'] },
     'pistasjel':               { handle: 'pistasjkrem',             storrelser: ['100g', '250g'] },
-    'gledespakke':             { handle: 'gledespakke',             storrelser: ['3×250g', '3×400g'] }
+    'gledespakke':             { handle: 'gledespakke',             storrelser: ['3×250g', '3×400g'] },
+    'gledespakke-cashew':      { handle: 'gledespakke-cashew',      storrelser: ['3×250g'] }
   };
 
   /* ---------- Storefront API ---------- */

@@ -48,12 +48,13 @@ A size listed there but missing in Shopify is skipped. A size at 0 stock shows a
 | cashewdrom-med-jordbaer | cashewdrom-med-jordbaer | 100, 250 g | 119 / 179 |
 | cashewdrom-med-matcha | cashewdrom-med-matcha | 100, 250 g | 119 / 179 |
 | pistasjel | pistasjkrem | 100, 250 g | 189 / 309 |
-| gledespakke | gledespakke | 3×250, 3×400 g (Mandelykke, Sunntella, Cashewdrøm) | 399 / 609 |
+| gledespakke | gledespakke (Gledespakke Klassisk) | 3×250, 3×400 g (Mandelykke, Sunntella, Cashewdrøm) | 479 / 729 |
+| gledespakke-cashew | gledespakke-cashew | 3×250 g (Cashewdrøm, jordbær, matcha) | 529 |
 
 Prices live in Shopify; this table is only a note (1 Dec 2026). Rule used: scaled from the old per-gram price,
 nearest 9-ending, and a bigger jar is never dearer per gram.
 
-Gledespakke is a Shopify fixed bundle: each variant is made of one 250 g (or 400 g) Mandelykke, Sunntella and
+Both gift packs are Shopify fixed bundles (fixed price, priced from the old 3×230 g packs: 439 / 639 / 489). Klassisk: each variant is made of one 250 g (or 400 g) Mandelykke, Sunntella and
 Cashewdrøm. Shopify shows as many packs as the scarcest of the three jars allows, and a sold pack deducts all three.
 
 Jars: 100 g in Kaviár 0.125 (T.O. 66), 250 g in Sturz Rovný 0.277 (T.O. 66), 400 g in Sturz Vysoký Rovný 0.435 (T.O. 82),
