@@ -24,6 +24,7 @@ const WORLD = {
   sunntella:  { topp: "#ea766c", midt: "#e23c2e", bunn: "#b43024", tekst: "#fcf7f7", pill: "#fcebea", ink: "#5a1812", line: "#ea766c" },
   cashewdrom: { topp: "#f2faf7", midt: "#d1ede5", bunn: "#bee6db", tekst: "#394541", pill: "#f8fcfb", ink: "#394541", line: "#98b8af" },
   jordbaer:   { topp: "#eb849a", midt: "#e2506e", bunn: "#b54058", tekst: "#fefafb", pill: "#fcecef", ink: "#5a202c", line: "#eb849a" },
+  pistasj:    { topp: "#f0f1e1", midt: "#cdd29a", bunn: "#b8be6e", tekst: "#373921", pill: "#f7f8ef", ink: "#4a4c2c", line: "#cdd29a" },
   matcha:     { topp: "#e4ebd4", midt: "#a5be70", bunn: "#7fa233", tekst: "#26310f", pill: "#f1f5e9", ink: "#334114", line: "#a5be70" },
 };
 
@@ -130,7 +131,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     <img class="flyer" src="${a("nan-ill-heltnotta-pakke-1024.webp")}" alt="">
     ${info(false)}
   </section>`,
-    `<section class="slide intro">
+    `<section class="slide intro rosa">
       <div class="top"><span class="tag">Hvem er Nøttanrop?</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
       <div class="two">
         <div>
@@ -143,11 +144,11 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
         <li style="--c:#ff7a2a"><b>Mandelykke</b><span>ristede mandler og salt</span></li>
         <li style="--c:#e23c2e"><b>Sunntella</b><span>ristede hasselnøtter, rørsukker, kakao og salt</span></li>
         <li style="--c:#bee6db"><b>Cashewdrøm</b><span>cashew, kokos, rørsukker og salt</span></li>
-        <li style="--c:#e2506e"><b>+ Jordbær og Matcha</b><span>Cashewdrøm med frukt og te. Nytt i år.</span></li>
+        <li style="--c:#e2506e"><b>Absolutte nyheter: Jordbær og Pistasjel</b><span>Cashewdrøm med frysetørkede jordbær, og vår nye pistasjkrem</span></li>
       </ul>
       <p class="foot2">Uten palmeolje · uten tull · ${MARKED.sted} 12.–13.12.</p>
     </section>`,
-    `<section class="slide pakke">
+    `<section class="slide pakke rosa">
       <img class="hero-foto" src="${a("nan-foto-gavepakke-cashewdrom.jpg")}" alt="">
       <div class="pakke-body">
         <div class="top"><span class="tag">Julegaven er løst</span><span class="tag ghost">3 × 230 g</span></div>
@@ -164,8 +165,8 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: a("nan-mandelykke-klistremerke-820.webp"), vekt: "Mandler · salt" },
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-klistremerke-820.webp"), vekt: "Hasselnøtt · kakao" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-klistremerke-820.webp"), vekt: "Cashew · kokos" },
-    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: b("jar-jordbaer.jpg"), foto: true, vekt: "Nyhet" },
-    { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Nyhet" },
+    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: b("jar-jordbaer.jpg"), foto: true, vekt: "Absolutt nyhet" },
+    { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Cashew · matcha" },
   ];
   const totalB = P.length + 3;
   const B = [`<section class="slide gjeng">
@@ -203,15 +204,24 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: "nan-sunntella-klistremerke-820.webp", skygge: "#5a1812" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: "nan-cashewdrom-klistremerke-820.webp", skygge: "#4c5c57" },
   ];
-  const ALT = [`<section class="slide kortside">
+  const ALT = [`<section class="slide kortside rosa">
       <div class="top"><span class="tag">Dette tar vi med til VIPPA</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
-      <h2 class="dark">Tre glass som<br>redder dagen.</h2>
+      <h2 class="dark">Glass som<br>redder dagen.</h2>
       <div class="kort-rad">${KORT.map((k) => { const w = WORLD[k.key]; return `<div class="kort" style="--skygge:${k.skygge}">
           <div class="k-world" style="background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})"><img src="${a(k.bilde)}" alt="">${drip("#fbf7f3")}</div>
           <div class="k-body"><h3>${k.navn}</h3><p>${k.linje}</p>
             <div class="k-chips">${["Vegansk", "Håndlaget", "Kvernet på stein"].map((t) => `<span style="background:${w.pill};color:${w.ink};box-shadow:0 0 0 2px ${w.line}">${t}</span>`).join("")}</div></div>
         </div>`; }).join("")}</div>
-      <p class="pluss">+ Cashewdrøm Jordbær og Matcha, og gledespakker til jul</p>
+      <div class="nye">
+        <div class="ny" style="--c:#e2506e;--bg:linear-gradient(180deg,#eb849a,#e2506e 55%,#b54058)">
+          <div class="ny-bilde"><img class="ny-foto" src="${b("jar-jordbaer.jpg")}" alt=""></div>
+          <div><span class="badge">Absolutt nyhet</span><h3>Cashewdrøm<br>Jordbær</h3><p>Med 10&nbsp;% frysetørkede jordbær.</p></div>
+        </div>
+        <div class="ny" style="--c:#b8be6e;--bg:linear-gradient(180deg,#f0f1e1,#cdd29a 55%,#b8be6e)">
+          <div class="ny-bilde"><img class="ny-ill" src="${a("nan-ill-pistasj-512.webp")}" alt=""></div>
+          <div><span class="badge">Absolutt nyhet</span><h3>Pistasjel</h3><p>Pistasjkrem med kakaosmør og olivenolje.</p></div>
+        </div>
+      </div>
       <p class="foot2">${MARKED.dager} · ${MARKED.tid} · ${MARKED.sted}</p>
     </section>`];
 
@@ -332,11 +342,11 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .pakke h2{font-size:100px;margin-top:34px}
   .pakke .lead{font-size:34px;margin-top:24px}
   .kortside{background:#f5e0c6}
-  .kortside h2{margin-top:44px;font-size:100px}
-  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+  .kortside h2{margin-top:30px;font-size:88px}
+  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
   .kort{background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
-  .k-world{position:relative;height:440px;overflow:hidden}
-  .k-world img{position:absolute;left:50%;top:34px;width:290px;transform:translateX(-50%) rotate(-3deg)}
+  .k-world{position:relative;height:330px;overflow:hidden}
+  .k-world img{position:absolute;left:50%;top:22px;width:240px;transform:translateX(-50%) rotate(-3deg)}
   .k-world .drip{position:absolute;left:0;bottom:-2px;width:100%;height:80px}
   .k-body{padding:4px 20px 24px}
   .k-body h3{margin:0;font:600 38px/1 var(--display);color:var(--brown)}
@@ -344,6 +354,23 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .k-chips{display:flex;flex-wrap:wrap;gap:8px}
   .k-chips span{font:500 15px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:9px 11px;border-radius:999px}
   .pluss{margin:40px 0 0;font:600 36px/1.2 var(--display);color:var(--brown)}
+
+  /* their pink + pine green on our extra slides */
+  .rosa{background:#f2c6d7!important;color:#14342f}
+  .rosa > h2,.rosa .two h2,.rosa .pakke-body h2,.rosa .lead,.rosa .foot2,.rosa .pluss{color:#14342f}
+  .rosa .tag{background:#14342f;color:#fbf7f3}
+  .rosa .tag.ghost{background:transparent;color:#14342f;box-shadow:inset 0 0 0 2.5px #14342f}
+  .rosa .sortiment li{background:#fbf7f3}
+  .rosa .sortiment b{color:#14342f}
+  .rosa .arch{box-shadow:12px 12px 0 #14342f}
+  .nye{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+  .ny{display:flex;gap:20px;align-items:center;background:#fbf7f3;border:3px solid var(--key);border-radius:26px;padding:16px 20px 16px 16px;box-shadow:8px 10px 0 #14342f}
+  .ny-bilde{flex:none;width:150px;height:190px;border-radius:18px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+  .ny-foto{width:118px;height:168px;object-fit:cover;border-radius:12px;border:4px solid #fff}
+  .ny-ill{width:140px}
+  .ny h3{margin:12px 0 8px;font:600 36px/1 var(--display);color:var(--brown)}
+  .ny p{margin:0;font:400 21px/1.3 var(--body)}
+  .badge{display:inline-block;font:500 16px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;background:#e23c2e;color:#fbf7f3;padding:9px 12px;border-radius:999px;transform:rotate(-3deg)}
 
   /* C */
   .natt{background:linear-gradient(180deg,#31122a 0%,#7a2e68 20%,#b43024 52%,#ea766c 80%,#ffa169 100%)}
