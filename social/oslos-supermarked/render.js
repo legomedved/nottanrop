@@ -136,7 +136,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
       <div class="two">
         <div>
           <h2 class="dark">Vi er Lego<br>og Barbora.</h2>
-          <p class="lead">Vi lager nøttepålegg for hånd på Nesodden. Steinkvernet, ristet av oss selv, og med en ingrediensliste så kort at den får plass på en julekortsnipp.</p>
+          <p class="lead">Vi lager nøttepålegg for hånd på Vinterbro. Steinkvernet, ristet av oss selv, og med en ingrediensliste så kort at den får plass på en julekortsnipp.</p>
         </div>
         <div class="arch"><img src="${a("nan-foto-lego-barbora.jpg")}" alt=""></div>
       </div>
@@ -165,7 +165,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: a("nan-mandelykke-klistremerke-820.webp"), vekt: "Mandler · salt" },
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-klistremerke-820.webp"), vekt: "Hasselnøtt · kakao" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-klistremerke-820.webp"), vekt: "Cashew · kokos" },
-    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: b("jar-jordbaer.jpg"), foto: true, vekt: "Absolutt nyhet" },
+    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: a("nan-foto-jordbaer-glass.jpg"), foto: true, vekt: "Absolutt nyhet" },
     { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Cashew · matcha" },
   ];
   const totalB = P.length + 3;
@@ -214,11 +214,11 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
         </div>`; }).join("")}</div>
       <div class="nye">
         <div class="ny" style="--c:#e2506e;--bg:linear-gradient(180deg,#eb849a,#e2506e 55%,#b54058)">
-          <div class="ny-bilde"><img class="ny-foto" src="${b("jar-jordbaer.jpg")}" alt=""></div>
+          <div class="ny-bilde"><img class="ny-foto" src="${a("nan-foto-jordbaer-glass.jpg")}" alt=""></div>
           <div><span class="badge">Absolutt nyhet</span><h3>Cashewdrøm<br>Jordbær</h3><p>Med 10&nbsp;% frysetørkede jordbær.</p></div>
         </div>
         <div class="ny" style="--c:#b8be6e;--bg:linear-gradient(180deg,#f0f1e1,#cdd29a 55%,#b8be6e)">
-          <div class="ny-bilde"><img class="ny-ill" src="${a("nan-ill-pistasj-512.webp")}" alt=""></div>
+          <div class="ny-bilde"><img class="ny-foto" src="${a("nan-foto-pistasjel-glass.jpg")}" alt=""></div>
           <div><span class="badge">Absolutt nyhet</span><h3>Pistasjel</h3><p>Pistasjkrem med kakaosmør og olivenolje.</p></div>
         </div>
       </div>
@@ -339,8 +339,8 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .pakke{padding:0;background:#fbf7f3}
   .hero-foto{width:1080px;height:760px;object-fit:cover;object-position:50% 62%;display:block}
   .pakke-body{flex:1;display:flex;flex-direction:column;padding:48px 72px 64px}
-  .pakke h2{font-size:100px;margin-top:34px}
-  .pakke .lead{font-size:34px;margin-top:24px}
+  .pakke h2{font-size:100px;margin-top:44px}
+  .pakke .lead{font-size:34px;margin-top:44px}
   .kortside{background:#f5e0c6}
   .kortside h2{margin-top:30px;font-size:88px}
   .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
@@ -366,7 +366,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .nye{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
   .ny{display:flex;gap:20px;align-items:center;background:#fbf7f3;border:3px solid var(--key);border-radius:26px;padding:16px 20px 16px 16px;box-shadow:8px 10px 0 #14342f}
   .ny-bilde{flex:none;width:150px;height:190px;border-radius:18px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
-  .ny-foto{width:118px;height:168px;object-fit:cover;border-radius:12px;border:4px solid #fff}
+  .ny-foto{width:124px;height:170px;object-fit:cover;object-position:50% 55%;border-radius:12px;border:4px solid #fff}
   .ny-ill{width:140px}
   .ny h3{margin:12px 0 8px;font:600 36px/1 var(--display);color:var(--brown)}
   .ny p{margin:0;font:400 21px/1.3 var(--body)}
