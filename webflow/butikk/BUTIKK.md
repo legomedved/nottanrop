@@ -69,3 +69,10 @@ Override without a new release: `window.NAN_SHOP.produkter = { … }`.
 - Any link to `#kurv` (e.g. a nav item in the Designer) opens the cart.
 - `?kurv` in a URL logs every Storefront call in the console.
 - From other scripts: `NanKurv.open()`, `NanKurv.add(variantGid, qty)`.
+
+## Gift pack pages (1 Dec 2026)
+
+`/produkt/gledespakke` and `/produkt/gledespakke-cashew` are items in the CMS «Produkter», like the jars. Each jar's
+ingredients and nutrition per 100 g sit in the four «Hva er i pakken?» cards; the per-100 g fields stay empty, and
+three rules at the end of the Produkter template's head code hide the empty nutrition column and label caption.
+Images: `art/gledespakke/lag.py` fans out the three jar stickers. Replace them with photos of the real packs.
