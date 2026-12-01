@@ -91,3 +91,10 @@ npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-lo
 - `webflow/heroes-nv/embed-nv-art.html`: the Nøtteverden hero routes, now 7: + kakao · Brasil, matcha · Japan, jordbær · Slovakia.
 - `art/notteverden/`: 43 new illustrations (900 px) for the Nøtteverden CMS, plus 512/160 px in the usual places for the globe. `manifest.json` lists the Magnific ids and four flagged ones (barunott, bunya-nott, karuka, marcona-mandel).
 - Globe: new group «Snart i et glass» (`kommer` in `notter.json`) for kastanje, valnøtt, mango, ananas, solbær, açaí, vanilje. The new fruit entries are `verifisert: false` until someone fact-checks them.
+
+## Spleis-speilet (Dec 2026): the campaign mirrored on the site
+
+- `webflow/spleis/spleis.js`: two embeds that read the same data. `<div data-nan-spleis></div>` is the full section: a jar that fills to the goal, the total, the thank-you note and *Anropsloggen* (every gift is an "anrop", newest first). `<div data-nan-spleis="band"></div>` is a slim band for the whole site (sum, bar, link). Options: `data-nan-spleis-belop="nei"` hides individual amounts, `data-nan-spleis-vis="12"` sets how many show before "Vis alle". Test page: `prototype/spleis.html`.
+- `data/spleis.json`: the data. It is read from raw.githubusercontent (≈5 min cache) and re-read every 2 min. `takk` is our own thank-you note. **It holds made-up example data right now** (`"eksempel": true` shows a red "Eksempeldata · ikke publiser" pill).
+- `tools/spleis-hent.js`: fetches Spleis and writes `data/spleis.json`. **Not connected yet**: Spleis's data format hasn't been verified (spleis.no was unreachable from the build environment). See the steps at the top of the file. It refuses to guess.
+- Only supporters who are public on Spleis get a name; everyone else is "Anonym helt".

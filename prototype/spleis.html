@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spleis-speilet – testside</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 700; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2); }
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "DM Sans"; font-weight: 700; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2); }
+  @font-face { font-family: "Space Mono"; font-weight: 700; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf7f3; }
+  /* imitates a Webflow section */
+  .section-spleis { padding: clamp(64px, 10vw, 128px) 16px; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .rest { height: 60vh; display: grid; place-items: center; color: #c49a6c; font-family: "DM Sans", sans-serif; }
+</style>
+</head>
+<body>
+<div data-nan-spleis="band" data-nan-spleis-src="../data/spleis.json" data-nan-spleis-lenke="#spleis"></div>
+<div class="rest">(resten av forsiden)</div>
+<section class="section-spleis" id="spleis">
+  <div class="container">
+    <div data-nan-spleis data-nan-spleis-src="../data/spleis.json" data-nan-spleis-vis="5"></div>
+  </div>
+</section>
+<script src="../webflow/spleis/spleis.js"></script>
+</body>
+</html>
