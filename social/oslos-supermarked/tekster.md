@@ -1,0 +1,67 @@
+# Oslos Supermarked · VIPPA · 12.–13. desember 2026
+
+Tre poster til Instagram/Facebook. Bildene: `out/nan-osm-*.png` (1080 × 1440, 3:4). For 4:5, kjør `SLIDE_H=1350 node social/oslos-supermarked/render.js`.
+Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
+
+---
+
+## Post A · Utrykning til Vippa
+**Når:** så snart som mulig (3.–5. des). Første helg er i gang, og folk planlegger andre helg.
+**Bilde:** `nan-osm-a-utrykning-01.png`
+
+> Nøtt-nød på Vippa? Vi rykker ut. 🚨
+>
+> Helt Nøtta har pakket glassene, og vi tar dem med fra Nesodden over fjorden til julemarkedet til @oslossupermarked på @vippaoslo.
+>
+> 📍 VIPPA, Vippetangen
+> 🗓 Lørdag 12. og søndag 13. desember
+> 🕛 Kl. 12–18, med gratis inngang første og siste time
+>
+> Kom og smak deg fram til din favoritt. Vi står der med skjeen klar.
+>
+> #oslossupermarked #vippa #julemarked #nøttanrop #lagetvedoslofjorden #håndlaget #vegansk
+
+## Post B · Hele gjengen (karusell, 7 bilder)
+**Når:** 8.–10. des
+**Bilder:** `nan-osm-b-gjengen-01.png` til `-07.png`
+
+> Hele gjengen kommer til Vippa. 🧡❤️🩵
+>
+> Sveip og møt dem:
+> 🧡 Mandelykke: 100 % mandelsmør, 0 % tull.
+> ❤️ Sunntella: hasselnøttpålegg uten drama.
+> 🩵 Cashewdrøm: cashew-kokos pålegg som redder dagen.
+> 🍓 Cashewdrøm Jordbær, og
+> 🍵 Cashewdrøm Matcha, våre to nye.
+>
+> Alt er håndlaget og kvernet på stein, uten palmeolje, ved Oslofjorden. Til slutt: gavepakkene, med tre glass i bærekartong.
+>
+> Vi ses på @oslossupermarked på @vippaoslo, lørdag 12. og søndag 13. desember, kl. 12–18.
+>
+> #oslossupermarked #vippa #julegave #nøttesmør #mandelsmør #vegansk #nøttanrop
+
+## Post C · I dag og i morgen
+**Når:** lørdag 12. des om morgenen (gjerne også som story søndag)
+**Bilde:** `nan-osm-c-siste-helg-01.png`
+
+> Julegaven som redder dagen. 🎁
+>
+> I dag og i morgen står vi på julemarkedet til @oslossupermarked på @vippaoslo, sammen med kunstnere, kaffebrennere og håndverkere som lager ting som tar tid. Det er sånn vi også vil lage pålegg.
+>
+> Ta med noen du er glad i, og et handlenett.
+>
+> 📍 VIPPA, Vippetangen · kl. 12–18
+> Gratis inngang første og siste time.
+>
+> Ved nøtt-nød, ring oss. Eller enda bedre: kom innom.
+>
+> #oslossupermarked #vippa #julemarked #nøttanrop #handlelokalt
+
+---
+
+### Må sjekkes før publisering
+- **Priser** står ikke på bildene med vilje. Nettsiden (129/159/149 kr) og brand-dokumentet (99/149/119 kr) sier ulike ting. Hvilke priser gjelder på markedet?
+- **Helt nøtta-gavepakken:** bilde 7 har en plassholder («Foto kommer»). Bytt ut `.tbd` i `render.js` når fotoet er klart.
+- **Jordbær og Matcha** er klippet ut av gavepakke-fotoet, fordi de ennå ikke har drip-klistremerker. Lag klistremerker av dem senere for å matche de tre andre.
+- **«Kom og smak»** i post A forutsetter at dere har smaksprøver på standen. Stryk setningen hvis dere ikke har det.
+- **Fonten** er Fraunces som stand-in, fordi Recoleta ikke ligger i `fonts-local/` i dette miljøet. Kjør på nytt lokalt med Recoleta for å få endelig typografi.

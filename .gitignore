@@ -16,3 +16,7 @@ art/nye-glass/mockup/*-b.webp
 
 # finished carousel PNGs: regenerate with npm run carousel / carousel:del2 (kept out of git for the jsDelivr 50 MB limit)
 carousel/out/
+
+# Oslos Supermarked SoMe: render intermediates and finished PNGs (regenerate with node social/oslos-supermarked/render.js)
+social/*/build/
+social/*/out/
