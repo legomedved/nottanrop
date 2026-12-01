@@ -1,0 +1,358 @@
+/* Nøttanrop · handlekurv.js
+ * Webflow is the shop window; Shopify is the till.
+ *
+ * - Product pages (/produkt/<slug>): the hero's action row (.section-produkt-hero_actions) gets
+ *   size chips with live Shopify prices, a quantity stepper and "Legg i kurven".
+ * - Every page: a cart pill (bottom right, appears once something is in the cart) and a drawer.
+ * - "Til kassen" sends the buyer to Shopify's own checkout (cart.checkoutUrl).
+ *
+ * Prices, stock and the cart itself live in Shopify (Storefront API). Nothing about price is
+ * trusted from the page. The cart id is kept in localStorage, so the cart survives a reload.
+ *
+ * Config: window.NAN_SHOP = { domain, token } set before this script (Webflow site head), or the
+ * defaults below. The Storefront token is a *public* token, made to sit in a web page.
+ *
+ * Debug: ?kurv in the URL logs every Storefront call.
+ */
+(function () {
+  'use strict';
+  if (window.NanKurv) return;
+  function gram(t) { return String(t).replace(/(\d)\s*g$/i, '$1 g'); }
+
+  var CFG = window.NAN_SHOP || {};
+  var DOMAIN = CFG.domain || '9hf0uh-u7.myshopify.com';
+  var TOKEN = CFG.token || '';
+  var API = 'https://' + DOMAIN + '/api/2025-10/graphql.json';
+  var KEY = 'nan-kurv-id';
+  var DEBUG = /[?&]kurv/.test(location.search);
+  var d = document;
+  // no token yet = shop not connected: change nothing on the page
+  if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
+
+  /* Webflow slug -> Shopify handle, and the sizes that are for sale on the site.
+     A size missing from Shopify is simply not shown; a size at 0 stock shows as "utsolgt". */
+  var PRODUKTER = CFG.produkter || {
+    'mandelykke':              { handle: 'mandelykke',              storrelser: ['230g', '350g', '700g'] },
+    'sunntella':               { handle: 'sunntella',               storrelser: ['230g', '350g', '700g'] },
+    'cashewdrom':              { handle: 'cashewdrom',              storrelser: ['230g', '350g'] },
+    'cashewdrom-med-jordbaer': { handle: 'cashewdrom-med-jordbaer', storrelser: ['230g', '350g'] },
+    'cashewdrom-med-matcha':   { handle: 'cashewdrom-med-matcha',   storrelser: ['230g', '350g'] },
+    'pistasjel':               { handle: 'pistasjkrem',             storrelser: ['100g', '230g'] },
+    'gledespakke':             { handle: 'gledespakke',             storrelser: ['230g', '350g'] }
+  };
+
+  /* ---------- Storefront API ---------- */
+  var LINES = 'id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } } ' +
+    'lines(first: 50) { nodes { id quantity cost { totalAmount { amount currencyCode } } ' +
+    'merchandise { ... on ProductVariant { id title product { title handle } image { url(transform: { maxWidth: 160 }) altText } } } } }';
+
+  function gql(query, variables) {
+    if (!TOKEN) return Promise.reject(new Error('Mangler Storefront-token (window.NAN_SHOP.token)'));
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': TOKEN },
+      body: JSON.stringify({ query: query, variables: variables || {} })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (DEBUG) console.log('[kurv]', query.slice(0, 40), variables, j);
+      if (j.errors && j.errors.length) throw new Error(j.errors[0].message);
+      return j.data;
+    });
+  }
+  function userErr(res) {
+    var e = res && res.userErrors && res.userErrors[0];
+    if (e) throw new Error(e.message);
+    return res.cart;
+  }
+
+  var cart = null;
+  function getId() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function setId(id) { try { id ? localStorage.setItem(KEY, id) : localStorage.removeItem(KEY); } catch (e) {} }
+
+  function load() {
+    var id = getId();
+    if (!id) return Promise.resolve(null);
+    return gql('query($id: ID!) { cart(id: $id) { ' + LINES + ' } }', { id: id }).then(function (data) {
+      // a cart that was checked out (or expired) comes back null: start fresh next time
+      if (!data.cart) setId(null);
+      return data.cart;
+    });
+  }
+  function add(variantId, qty) {
+    var id = getId(), lines = [{ merchandiseId: variantId, quantity: qty }];
+    var p = id
+      ? gql('mutation($id: ID!, $lines: [CartLineInput!]!) { cartLinesAdd(cartId: $id, lines: $lines) { cart { ' + LINES + ' } userErrors { message } } }', { id: id, lines: lines })
+          .then(function (data) { return userErr(data.cartLinesAdd); })
+      : Promise.resolve(null);
+    return p.then(function (c) {
+      if (c) return c;
+      return gql('mutation($lines: [CartLineInput!]!) { cartCreate(input: { lines: $lines }) { cart { ' + LINES + ' } userErrors { message } } }', { lines: lines })
+        .then(function (data) { var nc = userErr(data.cartCreate); setId(nc.id); return nc; });
+    });
+  }
+  function update(lineId, qty) {
+    var id = getId();
+    if (qty < 1) {
+      return gql('mutation($id: ID!, $ids: [ID!]!) { cartLinesRemove(cartId: $id, lineIds: $ids) { cart { ' + LINES + ' } userErrors { message } } }', { id: id, ids: [lineId] })
+        .then(function (data) { return userErr(data.cartLinesRemove); });
+    }
+    return gql('mutation($id: ID!, $lines: [CartLineUpdateInput!]!) { cartLinesUpdate(cartId: $id, lines: $lines) { cart { ' + LINES + ' } userErrors { message } } }', { id: id, lines: [{ id: lineId, quantity: qty }] })
+      .then(function (data) { return userErr(data.cartLinesUpdate); });
+  }
+  function product(handle) {
+    return gql('query($h: String!) { product(handle: $h) { title variants(first: 10) { nodes { id title availableForSale quantityAvailable price { amount currencyCode } } } } }', { h: handle })
+      .then(function (data) { return data.product; })
+      .catch(function () {
+        // quantityAvailable needs an extra scope; retry without it
+        return gql('query($h: String!) { product(handle: $h) { title variants(first: 10) { nodes { id title availableForSale price { amount currencyCode } } } } }', { h: handle })
+          .then(function (data) { return data.product; });
+      });
+  }
+
+  /* ---------- helpers ---------- */
+  function kr(m) {
+    var n = Math.round(parseFloat(m.amount));
+    return n.toLocaleString('nb-NO') + ' kr';
+  }
+  function el(tag, cls, html) { var e = d.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- styles: 1965 print, cream paper, brown key ink, orange plate ---------- */
+  var CSS = [
+    ':root{--k-ink:#4c240c;--k-paper:#fffcfb;--k-cream:#fbf3e8;--k-orange:#ff7a2a;--k-red:#e23c2e}',
+    '.nan-kjop{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}',
+    '.nan-kjop_label{font:700 .78rem/1 Dmmono,"DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0}',
+    '.nan-kjop_sizes{display:flex;flex-wrap:wrap;gap:.6rem;border:0;padding:0;margin:0}',
+    '.nan-kjop_size{position:relative;cursor:pointer}',
+    '.nan-kjop_size input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}',
+    '.nan-kjop_size span{display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:5.5rem;min-height:44px;padding:.6rem .9rem;border:2.5px solid currentColor;border-radius:999px;font:700 1rem/1 Dmmono,"DM Mono",monospace;background:rgba(255,252,251,.18);transition:background-color .2s,color .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}',
+    '.nan-kjop_size small{font-size:.78rem;font-weight:400;opacity:.9}',
+    '.nan-kjop_size input:checked+span{background:var(--k-ink);color:var(--k-paper);border-color:var(--k-ink);box-shadow:3px 3px 0 var(--k-orange);transform:rotate(-1.5deg)}',
+    '.nan-kjop_size input:focus-visible+span{outline:3px solid var(--k-ink);outline-offset:3px}',
+    '.nan-kjop_size input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}',
+    '.nan-kjop_row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}',
+    '.nan-antall{display:inline-flex;align-items:center;border:2.5px solid currentColor;border-radius:999px;min-height:48px}',
+    '.nan-antall button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font:700 1.2rem/1 Dmmono,"DM Mono",monospace;border-radius:50%}',
+    '.nan-antall button:focus-visible{outline:3px solid currentColor;outline-offset:-3px}',
+    '.nan-antall output{min-width:2ch;text-align:center;font:700 1rem/1 Dmmono,"DM Mono",monospace}',
+    '.nan-kjop_add{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:.85rem 1.6rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1.05rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}',
+    '.nan-kjop_add:hover{transform:translate(-1px,-2px) rotate(-.6deg);box-shadow:6px 6px 0 var(--k-orange)}',
+    '.nan-kjop_add:focus-visible{outline:3px solid var(--k-ink);outline-offset:4px}',
+    '.nan-kjop_add[disabled]{opacity:.55;cursor:wait}',
+    '.nan-kjop_msg{margin:0;font:400 .9rem/1.35 Dmmono,"DM Mono",monospace;min-height:1.35em}',
+    /* cart pill */
+    '.nan-kurv-knapp{all:unset;box-sizing:border-box;position:fixed;right:1.2rem;bottom:1.2rem;z-index:2147483100;cursor:pointer;display:none;align-items:center;gap:.55rem;min-height:52px;padding:.7rem 1.2rem .7rem 1rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange),0 12px 28px rgba(36,21,5,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}',
+    '.nan-kurv-knapp.is-on{display:inline-flex}',
+    '.nan-kurv-knapp:hover{transform:translateY(-2px) rotate(-1deg)}',
+    '.nan-kurv-knapp:focus-visible{outline:3px solid var(--k-orange);outline-offset:4px}',
+    '.nan-kurv-knapp b{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;padding:0 .35rem;border-radius:999px;background:var(--k-orange);color:var(--k-ink);font-size:.9rem}',
+    '.nan-kurv-knapp.is-bump{animation:nanKurvBump .6s cubic-bezier(.34,1.56,.64,1)}',
+    '@keyframes nanKurvBump{30%{transform:scale(1.12) rotate(-4deg)}}',
+    /* drawer */
+    '.nan-kurv{position:fixed;inset:0;z-index:2147483200;display:none}',
+    '.nan-kurv.is-open{display:block}',
+    '.nan-kurv_bg{position:absolute;inset:0;background:rgba(27,17,8,.45)}',
+    '.nan-kurv_panel{position:absolute;top:0;right:0;bottom:0;width:min(26rem,100%);display:flex;flex-direction:column;background:var(--k-cream) var(--nan-grain,none) 0 0/220px 220px;color:var(--k-ink);box-shadow:-8px 0 0 var(--k-orange),-20px 0 50px rgba(27,17,8,.35);animation:nanKurvInn .45s cubic-bezier(.18,.84,.24,1)}',
+    '@keyframes nanKurvInn{from{transform:translateX(100%)}}',
+    '.nan-kurv_head{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.4rem 1rem;border-bottom:3px solid var(--k-ink)}',
+    '.nan-kurv_head h2{margin:0;font:700 2rem/1 Recoleta,Georgia,serif;text-shadow:3px 2px 0 rgba(226,60,46,.35)}',
+    '.nan-kurv_close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:700 1.6rem/1 Dmmono,monospace}',
+    '.nan-kurv_close:focus-visible{outline:3px solid var(--k-ink)}',
+    '.nan-kurv_list{flex:1;overflow:auto;list-style:none;margin:0;padding:.6rem 1.4rem}',
+    '.nan-kurv_line{display:grid;grid-template-columns:3.6rem 1fr auto;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1.5px dashed rgba(76,36,12,.35)}',
+    '.nan-kurv_line img{width:3.6rem;height:3.6rem;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(2px 3px 0 rgba(43,22,8,.2))}',
+    '.nan-kurv_line h3{margin:0 0 .2rem;font:700 1.1rem/1.15 Recoleta,Georgia,serif}',
+    '.nan-kurv_line p{margin:0;font:400 .85rem/1.3 Dmmono,"DM Mono",monospace}',
+    '.nan-kurv_line .nan-antall{min-height:40px;margin-top:.45rem;border-width:2px}',
+    '.nan-kurv_line .nan-antall button{width:38px;height:38px}',
+    '.nan-kurv_sum{font:700 1rem/1 Dmmono,"DM Mono",monospace;white-space:nowrap}',
+    '.nan-kurv_tom{padding:2.4rem 0;text-align:center;font:400 1rem/1.5 Dmmono,"DM Mono",monospace}',
+    '.nan-kurv_foot{padding:1.2rem 1.4rem 1.6rem;border-top:3px solid var(--k-ink);display:flex;flex-direction:column;gap:.8rem}',
+    '.nan-kurv_total{display:flex;justify-content:space-between;font:700 1.15rem/1 Dmmono,"DM Mono",monospace}',
+    '.nan-kurv_note{margin:0;font:400 .8rem/1.35 Dmmono,"DM Mono",monospace;opacity:.8}',
+    '.nan-kurv_kasse{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:54px;padding:1rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1.1rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange)}',
+    '.nan-kurv_kasse:focus-visible{outline:3px solid var(--k-ink);outline-offset:4px}',
+    '.nan-kurv_kasse[aria-disabled=true]{opacity:.5;pointer-events:none}',
+    '.nan-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
+    '@media (max-width:479px){.nan-kurv-knapp{right:.8rem;bottom:.8rem}}',
+    '@media (prefers-reduced-motion:reduce){.nan-kurv_panel,.nan-kurv-knapp.is-bump{animation:none}.nan-kjop_size span,.nan-kjop_add,.nan-kurv-knapp{transition:none}}',
+    /* the pre-launch "Si ifra" row is not needed once the shop is open */
+    'html.nan-butikk-apen .nan-soon{display:none!important}'
+  ].join('');
+
+  /* ---------- the cart drawer ---------- */
+  var live, pill, drawer, list, totalEl, kasse, lastFocus;
+
+  function stepper(qty, label, onChange) {
+    var w = el('div', 'nan-antall');
+    w.setAttribute('role', 'group'); w.setAttribute('aria-label', label);
+    var minus = el('button', '', '&minus;'), out = el('output', '', String(qty)), plus = el('button', '', '+');
+    minus.type = plus.type = 'button';
+    minus.setAttribute('aria-label', 'Én mindre'); plus.setAttribute('aria-label', 'Én til');
+    minus.onclick = function () { onChange(-1, out); }; plus.onclick = function () { onChange(1, out); };
+    w.appendChild(minus); w.appendChild(out); w.appendChild(plus);
+    return w;
+  }
+
+  function buildShell() {
+    var st = el('style'); st.id = 'nan-kurv-css'; st.textContent = CSS; d.head.appendChild(st);
+    d.documentElement.classList.add('nan-butikk-apen');
+
+    live = el('div', 'nan-sr'); live.setAttribute('aria-live', 'polite'); d.body.appendChild(live);
+
+    pill = el('button', 'nan-kurv-knapp', 'Kurven <b>0</b>');
+    pill.type = 'button'; pill.setAttribute('aria-haspopup', 'dialog');
+    pill.onclick = open;
+    d.body.appendChild(pill);
+
+    drawer = el('div', 'nan-kurv');
+    drawer.innerHTML =
+      '<div class="nan-kurv_bg" data-lukk></div>' +
+      '<section class="nan-kurv_panel" role="dialog" aria-modal="true" aria-labelledby="nan-kurv-tittel">' +
+        '<header class="nan-kurv_head"><h2 id="nan-kurv-tittel">Kurven</h2>' +
+        '<button type="button" class="nan-kurv_close" data-lukk aria-label="Lukk kurven">&times;</button></header>' +
+        '<ul class="nan-kurv_list"></ul>' +
+        '<footer class="nan-kurv_foot">' +
+          '<div class="nan-kurv_total"><span>Sum</span><span data-sum>0 kr</span></div>' +
+          '<p class="nan-kurv_note">Frakt regnes ut i kassen. Du betaler hos Shopify, trygt og kryptert.</p>' +
+          '<a class="nan-kurv_kasse" href="#">Til kassen</a>' +
+        '</footer>' +
+      '</section>';
+    d.body.appendChild(drawer);
+    list = drawer.querySelector('.nan-kurv_list');
+    totalEl = drawer.querySelector('[data-sum]');
+    kasse = drawer.querySelector('.nan-kurv_kasse');
+    drawer.addEventListener('click', function (e) { if (e.target.closest('[data-lukk]')) close(); });
+    drawer.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { // keep focus inside the dialog
+        var f = drawer.querySelectorAll('button,a[href]:not([aria-disabled=true])');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    // any link to #kurv (e.g. a nav item in the Designer) opens the cart
+    d.addEventListener('click', function (e) { var a = e.target.closest('a[href="#kurv"]'); if (a) { e.preventDefault(); open(); } });
+  }
+
+  function open() {
+    lastFocus = d.activeElement;
+    drawer.classList.add('is-open');
+    d.documentElement.style.overflow = 'hidden';
+    drawer.querySelector('.nan-kurv_close').focus();
+  }
+  function close() {
+    drawer.classList.remove('is-open');
+    d.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function render(c) {
+    cart = c;
+    var n = c ? c.totalQuantity : 0;
+    pill.querySelector('b').textContent = n;
+    pill.setAttribute('aria-label', 'Åpne kurven, ' + n + ' glass');
+    pill.classList.toggle('is-on', n > 0);
+    list.innerHTML = '';
+    if (!n) {
+      list.innerHTML = '<li class="nan-kurv_tom">Kurven er tom.<br>Ved nøtt-nød: velg et glass.</li>';
+      totalEl.textContent = '0 kr';
+      kasse.setAttribute('aria-disabled', 'true'); kasse.href = '#';
+      return;
+    }
+    c.lines.nodes.forEach(function (ln) {
+      var m = ln.merchandise, li = el('li', 'nan-kurv_line');
+      li.innerHTML = (m.image ? '<img src="' + esc(m.image.url) + '" alt="">' : '<span></span>') +
+        '<div><h3>' + esc(m.product.title) + '</h3><p>' + esc(gram(m.title)) + '</p></div>' +
+        '<span class="nan-kurv_sum">' + kr(ln.cost.totalAmount) + '</span>';
+      li.children[1].appendChild(stepper(ln.quantity, 'Antall ' + m.product.title + ' ' + gram(m.title), function (delta) {
+        busy(true);
+        update(ln.id, ln.quantity + delta).then(function (nc) {
+          render(nc); say(m.product.title + ' ' + gram(m.title) + ': ' + (ln.quantity + delta) + ' i kurven.');
+          var b = drawer.querySelector('.nan-kurv_close'); if (b) b.focus();
+        }).catch(fail).then(function () { busy(false); });
+      }));
+      list.appendChild(li);
+    });
+    totalEl.textContent = kr(c.cost.subtotalAmount);
+    kasse.removeAttribute('aria-disabled');
+    kasse.href = c.checkoutUrl;
+  }
+  function busy(on) { drawer.querySelector('.nan-kurv_panel').setAttribute('aria-busy', on ? 'true' : 'false'); }
+  function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+  function fail(err) { console.warn('[kurv]', err); say('Noe gikk galt med kurven. Prøv igjen, eller ring oss.'); }
+  function bump() { if (reduce) return; pill.classList.remove('is-bump'); void pill.offsetWidth; pill.classList.add('is-bump'); }
+
+  /* ---------- product page: size chips + add ---------- */
+  function productPage() {
+    var m = location.pathname.toLowerCase().match(/^\/produkt\/([^\/?#]+)/);
+    var host = d.querySelector('.section-produkt-hero_actions');
+    if (!m || !host) return;
+    var conf = PRODUKTER[m[1]];
+    if (!conf) return;
+
+    product(conf.handle).then(function (p) {
+      if (!p) return; // not on the Headless channel yet: leave the page as it is
+      var variants = conf.storrelser.map(function (s) {
+        return p.variants.nodes.filter(function (v) { return v.title.replace(/\s/g, '').toLowerCase() === s; })[0];
+      }).filter(Boolean);
+      if (!variants.length) return;
+
+      var box = el('div', 'nan-kjop');
+      var name = 'nan-str-' + m[1];
+      var html = '<p class="nan-kjop_label" id="' + name + '-l">Velg størrelse</p><fieldset class="nan-kjop_sizes" aria-labelledby="' + name + '-l">';
+      var first = -1;
+      variants.forEach(function (v, i) {
+        var ok = v.availableForSale;
+        if (ok && first < 0) first = i;
+        html += '<label class="nan-kjop_size"><input type="radio" name="' + name + '" value="' + i + '"' + (ok ? '' : ' disabled') + '>' +
+          '<span>' + esc(gram(v.title)) + '<small>' + (ok ? kr(v.price) : 'utsolgt') + '</small></span></label>';
+      });
+      html += '</fieldset>';
+      box.innerHTML = html;
+      var row = el('div', 'nan-kjop_row'), qty = 1;
+      var addBtn = el('button', 'nan-kjop_add', 'Legg i kurven');
+      addBtn.type = 'button';
+      row.appendChild(stepper(1, 'Antall glass', function (delta, out) { qty = Math.max(1, Math.min(24, qty + delta)); out.textContent = qty; }));
+      row.appendChild(addBtn);
+      box.appendChild(row);
+      var msg = el('p', 'nan-kjop_msg'); msg.setAttribute('aria-live', 'polite'); box.appendChild(msg);
+
+      var radios = box.querySelectorAll('input');
+      if (first < 0) {
+        addBtn.disabled = true; addBtn.textContent = 'Utsolgt akkurat nå';
+      } else radios[first].checked = true;
+
+      addBtn.onclick = function () {
+        var sel = box.querySelector('input:checked'); if (!sel) return;
+        var v = variants[+sel.value];
+        addBtn.disabled = true; msg.textContent = '';
+        add(v.id, qty).then(function (c) {
+          render(c); bump();
+          msg.innerHTML = qty + ' × ' + esc(p.title) + ' ' + esc(gram(v.title)) + ' ligger i kurven. <a href="#kurv">Se kurven</a>';
+        }).catch(function (e) {
+          fail(e);
+          msg.textContent = /stock|lager|available/i.test(e.message) ? 'Vi har ikke så mange på lager. Prøv færre.' : 'Det gikk ikke. Prøv igjen om litt.';
+        }).then(function () { addBtn.disabled = false; });
+      };
+
+      // replace the pre-launch button, keep "finn en forhandler"
+      var old = host.querySelector('.section-produkt-hero_button');
+      if (old) old.style.display = 'none';
+      host.insertBefore(box, host.firstChild);
+    }).catch(function (e) { if (DEBUG) console.warn('[kurv] produkt', e); });
+  }
+
+  function start() {
+    buildShell();
+    render(null);
+    load().then(function (c) { if (c) render(c); }).catch(function (e) { if (DEBUG) console.warn('[kurv]', e); });
+    productPage();
+    // returning from Shopify checkout: the cart is spent once the order is placed
+    window.addEventListener('pageshow', function (e) { if (e.persisted) load().then(render).catch(function () {}); });
+  }
+
+  window.NanKurv = { open: open, close: close, add: function (v, q) { return add(v, q || 1).then(function (c) { render(c); bump(); return c; }); } };
+  d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', start) : start();
+})();
