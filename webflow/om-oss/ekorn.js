@@ -1,5 +1,5 @@
 /*
- * Nøttanrop Om oss: ekornfamilien 1.0.0
+ * Nøttanrop Om oss: ekornfamilien 1.1.0
  *
  * Puts the squirrel versions of Lego, Barbora and Jakob on top of their cards
  * ("Tre på etiketten") and gives them a little life with GSAP:
@@ -164,6 +164,7 @@
       if (!synlig) return;
       klokke += dt / 1000;
       hendelser.forEach(function (h) {
+        if (!h.f.synlig) return;
         if (klokke >= h.neste) {
           effekter[h.f.def.effekt](h.f);
           if (h.f.def.id === 'barbora' && Math.random() < 0.35) g.delayedCall(1.2, function () { effekter.blits(h.f); });
@@ -173,17 +174,39 @@
     }
     g.ticker.add(tikk);
 
+    // Each character appears and moves when its own card is on screen. On phones
+    // the cards stack into one tall column, so watching the whole column did not work.
+    function vis(f, i) {
+      if (f.inne) return;
+      f.inne = true;
+      g.to(f.kropp, { opacity: 1, y: 0, duration: 0.8, delay: 0.1 + (window.innerWidth > 767 ? i * 0.18 : 0), ease: 'back.out(1.6)' });
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      figurer.forEach(function (f, i) { f.synlig = true; vis(f, i); timelines[i].play(); });
+      synlig = true;
+      return;
+    }
+
     var io = new IntersectionObserver(function (entries) {
-      synlig = entries[0].isIntersecting;
-      if (synlig && !fyrt) {
-        fyrt = true;
-        figurer.forEach(function (f, i) {
-          g.to(f.kropp, { opacity: 1, y: 0, duration: 0.8, delay: 0.15 + i * 0.18, ease: 'back.out(1.6)' });
-        });
-      }
-      timelines.forEach(function (t) { synlig ? t.play() : t.pause(); });
-    }, { threshold: 0.15 });
-    io.observe(wrap);
+      entries.forEach(function (e) {
+        var i = figurer.findIndex(function (f) { return f.fig.parentElement === e.target; });
+        if (i < 0) return;
+        var f = figurer[i];
+        f.synlig = e.isIntersecting;
+        if (f.synlig) { vis(f, i); timelines[i].play(); } else timelines[i].pause();
+      });
+      synlig = figurer.some(function (f) { return f.synlig; });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    figurer.forEach(function (f) { io.observe(f.fig.parentElement); });
+
+    // Safety net: anything still hidden 4 s after its card was first seen is shown.
+    setInterval(function () {
+      figurer.forEach(function (f, i) {
+        var r = f.fig.parentElement.getBoundingClientRect();
+        if (!f.inne && r.top < window.innerHeight && r.bottom > 0) vis(f, i);
+      });
+    }, 4000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
