@@ -88,10 +88,15 @@ Status 30 Nov, 23:58: the four domains are still on the coming-soon site, so the
 
 - [x] All three products were set as not shippable (checkout would not ask for an address). Now shippable
 - [x] Sunntella 350 g showed a placeholder image (`dummy.png`). Now the Sunntella jar
-- [x] Decided 30 Nov: all products stay visible; the ones not for sale yet are teasers. Already in place: the 5 with "kommer snart" (Solbær, Chillimangaro, Hjernetrim, Kastanjetta, Pistasjel) show a "Kommer snart" badge on /produkter and "Si ifra når vi åpner" on their page
-- [ ] 🔴 Cashewdrøm med matcha and med jordbær are not marked "kommer snart" but have no Webflow product, so they cannot be bought: mark them as teasers or add them to the shop
-- [ ] 🟡 Teaser cards still show "Fra 99 kr"; product pages show a stray "No items found." (empty list)
-- [ ] 🔴 Decide the checkout: Webflow has 230 g and 350 g only, but the product data also holds Shopify variant IDs for 85 g and 700 g, and "pris fra/til" ranges (79–409 kr) that include those sizes. Pick one checkout, and make the price ranges match the sizes on sale
+- [x] Decided 1 Dec: sales run in **Shopify** (store 9hf0uh-u7.myshopify.com). Webflow shows the products; the Webflow shop is not used, so the site plan can be CMS instead of Ecommerce
+- [x] For sale: Mandelykke and Sunntella 230 / 350 / 700 g, Cashewdrøm 230 / 350 g. Everything else is a teaser ("Kommer snart" + "Si ifra når vi åpner"), now including Cashewdrøm med matcha and med jordbær. Teaser cards keep "Fra … kr"
+- [x] Price ranges corrected to the sizes on sale: Mandelykke 119–329, Sunntella 149–409, Cashewdrøm 139–209 kr (staged, not yet published)
+- [x] `webflow/site/handel.js`: size choice + "Kjøp" button on the three product pages, straight to Shopify checkout. Tested on staging with `?handel`. Off (`AKTIV = false`) until Shopify is ready
+- [ ] 🔴 Pistasjel (100 g + 230 g) stays a teaser until it has a final ingredient list and nutrition values: its page still says "Planlagt, ikke endelig". Shopify has it as "Pistasjkrem", draft, in 85 g + 230 g
+- [ ] 🔴 Shopify: every variant has stock 0 and "don't sell when out of stock", so nothing can be bought. Enter stock
+- [ ] 🔴 Shopify: the products are not published to the "Nettbutikk" sales channel, which the checkout links need
+- [ ] 🔴 Shopify: payments (Shopify Payments / Vipps / Klarna), shipping rates (PostNord 99 kr, free over 1 200 kr, pickup Nessetveien 75), store name ("Min butikk"), order emails in Norwegian
+- [ ] Go-live: register `handel.js` with `AKTIV = true`, remove the "Nettbutikken åpner" bar (`nanprelaunch`), publish, one real test order
 - [ ] 🟡 SKU weights are empty: fine for flat PostNord 99 kr, needed for weight-based shipping
 - [ ] 🟡 The 350 g SKUs of Cashewdrøm and Mandelykke show the 230 g jar photo
 
