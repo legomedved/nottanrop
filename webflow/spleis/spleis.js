@@ -57,7 +57,6 @@
     /* the jar */
     "@media (min-width:768px){.nan-sp__jar{position:sticky;top:96px}}" +
     ".nan-sp__jar svg{width:100%;height:auto;display:block;overflow:visible}" +
-    ".nan-sp__fill{transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}" +
     ".nan-sp__plate{transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .9s}" +
     /* band */
     ".nan-sp--band{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:var(--sp-almond);border-bottom:2px solid var(--sp-ink);font-size:.95rem}" +
@@ -95,10 +94,8 @@
       '<g clip-path="url(#' + id + 'c)">' +
       // misregistered colour plate: arrives 6px off and slides into register
       '<g class="nan-sp__plate" style="transform:translate(6px,4px)">' +
-      '<g class="nan-sp__fill" style="transform:translateY(210px)">' +
-      '<path d="M30 76 Q70 66 120 76 T210 74 V300 H30 Z" fill="#c49a6c"/>' +
-      '<path d="M30 76 Q70 66 120 76 T210 74 V86 Q160 94 120 86 T30 88 Z" fill="#f5e0c6" opacity=".7"/>' +
-      "</g></g>" +
+      '<g class="nan-sp__fill"></g>' +
+      "</g>" +
       '<rect x="0" y="0" width="240" height="300" fill="url(#' + id + 'h)" mask="url(#' + id + 'm)" opacity=".35"/>' +
       "</g>" +
       // key ink
@@ -108,22 +105,42 @@
       // the siren on the lid, the brand's lighthouse
       '<path d="M108 40 V30 Q108 18 120 18 Q132 18 132 30 V40 Z" fill="#e23c2e" stroke="#1b1108" stroke-width="4" stroke-linejoin="round"/>' +
       '<path d="M120 4 V10 M98 14 L102 19 M142 14 L138 19" stroke="#1b1108" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<rect x="72" y="150" width="96" height="56" rx="6" fill="#fbf7f3" stroke="#1b1108" stroke-width="3"/>' +
-      '<text class="nan-sp__jarpct" x="120" y="186" text-anchor="middle" font-family="Space Mono,ui-monospace,monospace" font-weight="700" font-size="22" fill="#5a3a1c">0 %</text>' +
+      '<rect x="72" y="100" width="96" height="56" rx="6" fill="#fbf7f3" stroke="#1b1108" stroke-width="3"/>' +
+      '<text class="nan-sp__jarn" x="120" y="130" text-anchor="middle" font-family="Recoleta,Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#5a3a1c">0</text>' +
+      '<text x="120" y="148" text-anchor="middle" font-family="Space Mono,ui-monospace,monospace" font-weight="700" font-size="11" letter-spacing="1.5" fill="#5a3a1c">ANROP</text>' +
       "</svg>";
     return w;
   }
 
-  function setJar(root, p) {
-    var fill = root.querySelector(".nan-sp__fill"), plate = root.querySelector(".nan-sp__plate"), t = root.querySelector(".nan-sp__jarpct");
+  // One layer of spread per anrop, oldest at the bottom, the newest in orange on top.
+  // The jar counts company, not money: the money is in the bar and the sum beside it.
+  // Layers are 8 units thick until they would overflow, then they get thinner, so the jar never spills.
+  function setJar(root, bidrag) {
+    var fill = root.querySelector(".nan-sp__fill"), plate = root.querySelector(".nan-sp__plate"), t = root.querySelector(".nan-sp__jarn");
     if (!fill) return;
-    // empty jar: surface at y=284 (offset 210); full: at y=74 (offset 0)
+    var NS = "http://www.w3.org/2000/svg", n = bidrag.length, h = n ? Math.min(8, 186 / n) : 0;
+    var oldest = bidrag.slice().reverse();
+    fill.textContent = "";
+    oldest.forEach(function (b, i) {
+      var y = 284 - (i + 1) * h, w = (i % 2 ? -1 : 1) * Math.min(3, h * 0.4);
+      var g = document.createElementNS(NS, "path");
+      // wavy top edge, alternating direction like spoonfuls settling
+      g.setAttribute("d", "M30 " + (y + w) + " Q75 " + (y - w) + " 120 " + (y + w) + " T210 " + (y + w) + " V300 H30 Z");
+      g.setAttribute("fill", i === n - 1 ? "#ff7a2a" : b.navn ? (i % 2 ? "#b8895a" : "#c49a6c") : "#f5e0c6");
+      g.setAttribute("stroke", "#5a3a1c"); g.setAttribute("stroke-opacity", ".35"); g.setAttribute("stroke-width", "1");
+      if (!reduce) {
+        g.style.transition = "transform .7s cubic-bezier(.2,.9,.3,1.2) " + (i * 0.06).toFixed(2) + "s, opacity .3s " + (i * 0.06).toFixed(2) + "s";
+        g.style.transform = "translateY(-120px)"; g.style.opacity = "0";
+      }
+      // each layer fills down to the bottom, so paint top-down: the lower layer covers the rest of the one above
+      fill.insertBefore(g, fill.firstChild);
+    });
     var go = function () {
-      fill.style.transform = "translateY(" + Math.round(210 * (1 - p)) + "px)";
+      [].forEach.call(fill.children, function (g) { g.style.transform = "none"; g.style.opacity = "1"; });
       plate.style.transform = "translate(0,0)";
     };
     if (reduce) go(); else requestAnimationFrame(function () { requestAnimationFrame(go); });
-    t.textContent = Math.round(p * 100) + " %";
+    t.textContent = String(n);
   }
 
   function when(iso) {
@@ -209,7 +226,7 @@
     txt.appendChild(root._live);
     wrap.appendChild(txt);
     root.appendChild(wrap);
-    setJar(root, p);
+    setJar(root, bidrag);
     requestAnimationFrame(function () { fillBar.style.width = Math.round(p * 1000) / 10 + "%"; });
   }
 
