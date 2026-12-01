@@ -111,7 +111,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   // Their visual + the practical facts, our logo and Helt Nøtta flying through.
   const oinfo = `<div class="oinfo">
       <p class="o-date">12.–13.12.</p>
-      <p class="o-row"><span>Kl. 12–18</span><span>VIPPA · Vippetangen</span></p>
+      <p class="o-row"><span>Kl. 12–18</span><span>VIPPA<span class="long"> · Vippetangen</span></span></p>
       <p class="o-fee">Gratis inngang første og siste time, ellers 49 kr</p>
     </div>`;
   const plakat = (file, squirrel) => `<section class="slide osm plakat" style="--bg:${OSM.rosa};--ink:${OSM.gronn}">
@@ -131,7 +131,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
     ${info(false)}
   </section>`,
     osm("osm-foto-neon.webp", "#22080a", "#fbf7f3", true),
-    plakat("osm-80-utstillere.webp", url(path.resolve(DIR, "../../carousel/art/nan-ill-heltnotta-flyr-tom-1024.webp")))];
+    plakat("osm-80-utstillere.webp", a("nan-ill-heltnotta-flyr-knekker-794.webp"))];
 
   // ── Post B · Hele gjengen ─────────────────────────────────────────────────
   const P = [
@@ -249,18 +249,21 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .osm.square .band{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 0 10px}
   .osm .band{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 56px}
   .osm .logo{width:270px;flex:none}
-  .osm.square .logo{width:230px}
+  .osm.square .logo{width:300px}
+  .osm.square .o-date{font-size:84px;white-space:nowrap}
+  .osm.square .oinfo{width:440px}
+  .osm.square .o-row .long{display:none}
   .oinfo p{margin:0;color:var(--ink)}
   .o-date{font:600 104px/1 var(--display);letter-spacing:-.01em}
   .o-row{display:flex;gap:12px;margin:18px 0 16px!important}
-  .o-row span{font:500 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fbf7f3;padding:13px 18px;border-radius:999px}
+  .o-row > span{font:500 24px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fbf7f3;padding:13px 18px;border-radius:999px}
   .o-fee{font:500 27px/1.3 var(--body)}
   .hn{position:absolute;z-index:4;filter:drop-shadow(6px 10px 0 rgba(20,52,47,.18))}
   .osm.plakat .pl{position:absolute;left:97px;top:0;width:886px;height:1107px}
   .osm.plakat .band{position:absolute;left:0;right:0;bottom:0;height:${H - 1080}px}
-  .osm.plakat .hn-pl{width:470px;left:-10px;top:40px;transform:rotate(-8deg)}
-  .osm.square .band{flex:1;flex-direction:row-reverse;align-items:flex-end;justify-content:flex-end;gap:44px;padding:0 56px 52px}
-  .osm.square .hn-sq{width:330px;right:-14px;top:985px;transform:rotate(-10deg)}
+  .osm.plakat .hn-pl{width:440px;left:0;top:30px;transform:rotate(-6deg)}
+  .osm.square .band{flex:1;flex-direction:row;align-items:center;justify-content:flex-end;gap:36px;padding:0 44px 0 260px}
+  .osm.square .hn-sq{width:900px;left:-370px;top:620px;transform:rotate(-38deg);filter:drop-shadow(10px 16px 0 rgba(20,52,47,.28))}
   .osm.square .see{margin:0 48px 20px;font:600 96px/1 var(--display);color:var(--ink)}
   .osm.square .credit{flex:none}
 
