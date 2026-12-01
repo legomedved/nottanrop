@@ -9,8 +9,8 @@
  * Prices, stock and the cart itself live in Shopify (Storefront API). Nothing about price is
  * trusted from the page. The cart id is kept in localStorage, so the cart survives a reload.
  *
- * Config: window.NAN_SHOP = { domain, token } set before this script (Webflow site head), or the
- * defaults below. The Storefront token is a *public* token, made to sit in a web page.
+ * Config: window.NAN_SHOP = { domain, token, apen } set before this script (registered script
+ * "nanshopcfg" in the Webflow head). apen: false keeps the shop closed; ?butikk previews it. The Storefront token is a *public* token, made to sit in a web page.
  *
  * Debug: ?kurv in the URL logs every Storefront call.
  */
@@ -28,6 +28,15 @@
   var d = document;
   // no token yet = shop not connected: change nothing on the page
   if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
+  // the shop opens with window.NAN_SHOP.apen = true. Before that, ?butikk on any URL previews it for this tab
+  // (?butikk=av turns the preview off again).
+  var PREVIEW = 'nan-butikk-forhandsvisning';
+  try {
+    if (/[?&]butikk=av/.test(location.search)) sessionStorage.removeItem(PREVIEW);
+    else if (/[?&]butikk/.test(location.search)) sessionStorage.setItem(PREVIEW, '1');
+  } catch (e) {}
+  var preview = false; try { preview = sessionStorage.getItem(PREVIEW) === '1'; } catch (e) {}
+  if (!CFG.apen && !preview) return;
 
   /* Webflow slug -> Shopify handle, and the sizes that are for sale on the site.
      A size missing from Shopify is simply not shown; a size at 0 stock shows as "utsolgt". */
