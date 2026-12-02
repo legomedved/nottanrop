@@ -20,11 +20,11 @@ function slippTeppe() { document.documentElement.classList.remove("nvf-venter");
 function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
 
 // Helt Nøtta lives in the hero whether the film plays, is skipped or never runs. ?lek=leken (or window.NAN_HELTNOTTA_LEK)
-// picks the playful variant; rolig until Lego picks.
+// picks the variant; leken (Lego, gate 1, 2026-12-02).
 function bosett(hero, etter) {
   const svg = hero && hero.querySelector(".nh-nv__art svg");
   if (!svg || svg.querySelector(".nvf-heltnotta")) return null;
-  const lek = new URLSearchParams(location.search).get("lek") || window.NAN_HELTNOTTA_LEK || "rolig";
+  const lek = new URLSearchParams(location.search).get("lek") || window.NAN_HELTNOTTA_LEK || "leken";
   const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return bosettHeltNotta(svg, { base: BASE(), reduce, lek, etter });
 }

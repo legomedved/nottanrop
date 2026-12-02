@@ -1,10 +1,10 @@
 {
-  "_om": "Nøtteverden film, gate 1 sketches (2026-12-02). Magnific project '& nan - Nøttanrop', model gpt-2-6. Files in assets/notteverden-film/. Status: sketch, waiting for Lego.",
+  "_om": "Nøtteverden film, gate 1 sketches (2026-12-02). Magnific project '& nan - Nøttanrop', model gpt-2-6. Files in assets/notteverden-film/. Status: gate 1 passed (Lego 2026-12-02: all good, bread redrawn organic, leken).",
   "skisser": {
-    "bie-desktop": { "magnific": "ksobGr816B", "refs": ["tCGBUdhmZJ", "8a2dgeWIrU"], "fil": "skisse/nan-film-bie-desktop.webp", "punkt": [45.5, 50], "qa": "blossom centre left of middle; punkt set to it" },
-    "bie-mobil": { "magnific": "xStkYlOjfW", "refs": ["tCGBUdhmZJ", "8a2dgeWIrU"], "fil": "skisse/nan-film-bie-mobil.webp", "punkt": [50, 46] },
-    "brod-desktop": { "magnific": "Do9TrBUpcl", "refs": ["s7vrcQal8e"], "fil": "skisse/nan-film-brod-desktop.webp", "punkt": [49, 43] },
-    "brod-mobil": { "magnific": "UPElD4Rwny", "refs": ["s7vrcQal8e"], "fil": "skisse/nan-film-brod-mobil.webp", "punkt": [50, 44] },
+    "bie-desktop": { "magnific": "Lwhr8TwswO", "forrige": "ksobGr816B (orange background)", "refs": ["ksobGr816B"], "fil": "skisse/nan-film-bie-desktop.webp", "punkt": [50, 55.5], "qa": "gate 1: background to pale aqua (Lego accepted the push-back on four orange shots)" },
+    "bie-mobil": { "magnific": "MB40JjMDCm", "forrige": "xStkYlOjfW", "refs": ["xStkYlOjfW"], "fil": "skisse/nan-film-bie-mobil.webp", "punkt": [47.6, 47] },
+    "brod-desktop": { "magnific": "EbTaYPyuuO", "alternativ": "Lwhr8YlswO", "forrige": "Do9TrBUpcl (Lego: generic, inorganic swirl)", "refs": ["Do9TrBUpcl", "s7vrcQal8e"], "fil": "skisse/nan-film-brod-desktop.webp", "punkt": [48.5, 38.5], "qa": "hand-spread with a knife, organic edge" },
+    "brod-mobil": { "magnific": "KLBqpArkqp", "alternativ": "ksobeAv16B", "forrige": "UPElD4Rwny", "refs": ["UPElD4Rwny", "s7vrcQal8e"], "fil": "skisse/nan-film-brod-mobil.webp", "punkt": [50, 44] },
     "heltnotta-desktop": { "magnific": "IfABUEWtvE", "refs": ["UPaLbD3wny", "vQGX7Vca47", "s7myK7Ql8e", "8a2dgeWIrU"], "fil": "skisse/nan-film-heltnotta-desktop.webp", "punkt": [62, 40] },
     "heltnotta-mobil": { "magnific": "6A14hWfiJO", "alternativ": "yiq7oAYPW9", "forkastet": "EbTa917uuO (head cropped off, frame line)", "refs": ["UPaLbD3wny", "vQGX7Vca47", "s7myK7Ql8e", "8a2dgeWIrU"], "fil": "skisse/nan-film-heltnotta-mobil.webp", "punkt": [58, 32] },
     "sky-band": { "magnific": "s7vxTqAl8e", "kilde": "s7vx0iCl8e (cut out with background removal)", "refs": ["79QSpwxJAL (stratosphere hero, uploaded)"], "fil": "skisse/nan-film-sky-band.webp" }

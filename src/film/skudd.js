@@ -23,9 +23,9 @@ const bilde = (navn) => ({
 
 export const SKUDD = [
   // punkt: the blossom's round centre (the shape the bread's swirl matches)
-  { id: "bie", varighet: 2.5, format: F, fokus: MIDT, punkt: { desktop: [45.5, 50], mobil: [50, 46] }, lag: bilde("bie") },
+  { id: "bie", varighet: 2.5, format: F, fokus: MIDT, punkt: { desktop: [50, 55.5], mobil: [47.6, 47] }, lag: bilde("bie") },
   // punkt: the centre of the swirl
-  { id: "brod", varighet: 1.8, inn: "form", format: F, fokus: MIDT, punkt: { desktop: [49, 43], mobil: [50, 44] }, lag: bilde("brod") },
+  { id: "brod", varighet: 1.8, inn: "form", format: F, fokus: MIDT, punkt: { desktop: [48.5, 38.5], mobil: [50, 44] }, lag: bilde("brod") },
   // the Mandelykke kitchen, flattened by tools/film-kjokken.js. punkt: the same bread on the table (we pull back from it);
   // ut: Helt Nøtta in the window (we push through to him)
   { id: "kjokken", varighet: 1.5, inn: "trekk", format: { desktop: 1344 / 752, mobil: 752 / 1546 }, fokus: MIDT,
