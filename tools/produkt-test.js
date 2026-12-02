@@ -1,0 +1,112 @@
+/* Checks for the product universe (src/produktunivers.js) on the local prototype page.
+   Run: node tools/produkt-test.js <out-dir> [--url <live page>]
+   Exits 1 if any check fails. Screenshots go to <out-dir>. */
+const fs = require("fs"), path = require("path"), http = require("http");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..");
+const out = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : ".";
+const urlArg = process.argv.indexOf("--url") > 0 ? process.argv[process.argv.indexOf("--url") + 1] : null;
+fs.mkdirSync(out, { recursive: true });
+
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json" };
+function serve() {
+  return new Promise((res) => {
+    const s = http.createServer((req, rsp) => {
+      const f = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
+      rsp.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" });
+      fs.createReadStream(f).pipe(rsp);
+    }).listen(0, () => res(s));
+  });
+}
+
+let fails = 0;
+function check(name, ok, detail) {
+  console.log((ok ? "ok   " : "FAIL ") + name + (ok || detail === undefined ? "" : "  → " + JSON.stringify(detail)));
+  if (!ok) fails++;
+}
+
+(async () => {
+  const srv = await serve();
+  const base = urlArg || "http://localhost:" + srv.address().port + "/prototype/produktunivers.html";
+  const page = (p) => (urlArg ? base : base + "?p=" + p);
+  const b = await chromium.launch();
+
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: vp });
+    const p = await ctx.newPage();
+    p.on("pageerror", (e) => check(crop + ": no page errors", false, e.message));
+    await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.waitForTimeout(3000);
+    const r = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero");
+      const stage = hero.querySelector(".nan-pu-stage");
+      const sticker = hero.querySelector(".section-produkt-hero_media img");
+      const btn = hero.querySelector(".section-produkt-hero_button");
+      const text = hero.querySelector(".section-produkt-hero_text").getBoundingClientRect();
+      const jar = stage && stage.querySelector('[data-lag="glass"]');
+      const jr = jar && jar.getBoundingClientRect();
+      // the real ink extent of the text (a heading can run past its box), against every scene layer except the full-width room
+      const ink = (() => { const rg = document.createRange(); rg.selectNodeContents(hero.querySelector(".section-produkt-hero_text")); const q = rg.getBoundingClientRect(); return q; })();
+      const hit = stage ? [...stage.querySelectorAll("[data-lag]")].filter((n) => !/rom|agner/.test(n.dataset.lag)).map((n) => [n.dataset.lag, n.getBoundingClientRect()])
+        .filter(([, q]) => !(ink.right <= q.left || q.right <= ink.left || ink.bottom <= q.top || q.bottom <= ink.top)).map(([id]) => id) : [];
+      const P = window.NanProduktunivers && window.NanProduktunivers.produkter.mandelykke;
+      return {
+        stage: !!stage, layers: stage ? stage.querySelectorAll("[data-lag]").length : 0,
+        expected: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].length : -1,
+        stickerHidden: sticker ? getComputedStyle(sticker).display === "none" || sticker.closest("[hidden]") !== null || getComputedStyle(sticker.parentElement).display === "none" : true,
+        sw: document.documentElement.scrollWidth, iw: innerWidth, btnH: btn ? btn.getBoundingClientRect().height : 0,
+        hit,
+        overlap: jr ? !(text.right <= jr.left || jr.right <= text.left || text.bottom <= jr.top || jr.bottom <= text.top) : null,
+      };
+    });
+    check(crop + ": stage mounted", r.stage, r);
+    check(crop + ": one node per layer in the config", r.layers > 0 && r.layers === r.expected, r);
+    check(crop + ": sticker image hidden when the scene is mounted", r.stickerHidden, r);
+    check(crop + ": no sideways scroll", r.sw <= r.iw, r);
+    check(crop + ": buy button at least 44 px tall", r.btnH >= 44, r);
+    check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
+    if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
+    await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // art fails to load: text, button and the sky gradient are still there
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.route(/assets\/produktunivers\//, (r) => r.abort());
+    await p.goto(page("mandelykke"), { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2600);
+    const r = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero");
+      const vis = (el) => { if (!el) return false; const b = el.getBoundingClientRect(), s = getComputedStyle(el); return b.width > 0 && b.height > 0 && s.visibility !== "hidden" && +s.opacity > 0.5; };
+      return { name: vis(hero.querySelector("h1")), btn: vis(hero.querySelector(".section-produkt-hero_button")), bg: getComputedStyle(hero).backgroundImage };
+    });
+    check("no art: name visible", r.name, r);
+    check("no art: buy button visible", r.btn, r);
+    check("no art: sky gradient behind the text", /gradient/.test(r.bg), r);
+    await p.screenshot({ path: path.join(out, "pu-uten-kunst.png") });
+    await ctx.close();
+  }
+
+  // a jar with no config keeps the template's own hero
+  if (!urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(page("finnesikke"), { waitUntil: "load" });
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero"), img = hero.querySelector(".section-produkt-hero_media img");
+      return { stage: !!hero.querySelector(".nan-pu-stage"), sticker: img.getBoundingClientRect().width > 0 && getComputedStyle(img).display !== "none" };
+    });
+    check("unknown slug: no stage", !r.stage, r);
+    check("unknown slug: sticker visible", r.sticker, r);
+    await ctx.close();
+  }
+
+  await b.close(); srv.close();
+  console.log(fails ? fails + " check(s) failed" : "all checks passed");
+  process.exit(fails ? 1 : 0);
+})();

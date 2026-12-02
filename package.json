@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "description": "Interaktivt nøttekart for nøttanrop.no",
   "scripts": {
-    "build": "npm run build:globus && npm run build:butikkart",
+    "build": "npm run build:globus && npm run build:butikkart && npm run build:produkt",
     "carousel": "node carousel/render.js",
     "carousel:del2": "node carousel/del2.js",
     "build:globus": "esbuild src/nottekart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/nottekart.min.js",
-    "build:butikkart": "esbuild src/butikkart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/butikkart.min.js"
+    "build:butikkart": "esbuild src/butikkart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/butikkart.min.js",
+    "build:produkt": "esbuild src/produktunivers.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/produktunivers.min.js",
+    "test:produkt": "node tools/produkt-test.js ${OUT:-/tmp/pu}"
   },
   "repository": {
     "type": "git",

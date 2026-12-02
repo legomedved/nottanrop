@@ -1,0 +1,21 @@
+/* Produktuniverset hero. Only active when the script found a config for the jar (.nan-pu on the section);
+   otherwise the Webflow template's own hero stays as it is. */
+.section-produkt-hero.nan-pu {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100svh, 980px);
+  /* dusk over the fjord: the sky is CSS, so the text has a background even before (or without) the art */
+  background: linear-gradient(180deg, #f6c3ad 0%, #ffb48a 34%, #ffd3b8 62%, #fbf7f3 100%);
+}
+.nan-pu .nan-pu-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.nan-pu .nan-pu-lag { position: absolute; }
+.nan-pu .nan-pu-lag img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nan-pu .nan-pu-lag--cover img { object-fit: cover; }
+.nan-pu .nan-pu-lag img.nan-pu-feil { visibility: hidden; }
+.nan-pu .section-produkt-hero_container { position: relative; z-index: 2; display: block; min-height: inherit; }
+.nan-pu .section-produkt-hero_media { display: none; }
+.nan-pu .section-produkt-hero_text { max-width: 38%; }
+.nan-pu .section-produkt-hero_button { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 767px) {
+  .nan-pu .section-produkt-hero_text { max-width: none; }
+}

@@ -1,0 +1,67 @@
+/*
+  Produktuniverset: each product page is a small world (spec: docs/superpowers/specs/2026-12-02-produktunivers-design.md).
+  Webflow renders the sections and the CMS text; this script builds the jar's layered hero scene.
+  DOM contract (product template /produkt/<slug>):
+    .section-produkt-hero[data-nan-produkt]          (slug; falls back to the last path segment)
+      .section-produkt-hero_text                     (name, line, .section-produkt-hero_button)
+      .section-produkt-hero_media img                (the drip sticker: the fallback when there is no config)
+  A jar without an entry in src/produkter.js is left untouched.
+*/
+import css from "./produktunivers.css";
+import { PRODUKTER } from "./produkter.js";
+
+const scriptSrc = document.currentScript && document.currentScript.src;
+const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
+const MOBIL = "(max-width: 767px)";
+const VENT_MS = 2500;
+
+function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
+
+function crop() { return window.matchMedia(MOBIL).matches ? "mobil" : "desktop"; }
+
+function bygg(stage, cfg, hvilken) {
+  stage.textContent = "";
+  const layers = {}, loads = [];
+  cfg.lag[hvilken].forEach((l) => {
+    const box = el("div", "nan-pu-lag" + (l.fit === "cover" ? " nan-pu-lag--cover" : ""), stage);
+    box.setAttribute("data-lag", l.id);
+    box.style.cssText = `left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%;z-index:${l.z}`;
+    const img = el("img", "", box); img.alt = ""; img.decoding = "async";
+    loads.push(new Promise((res) => {
+      img.onload = res;
+      img.onerror = () => { img.classList.add("nan-pu-feil"); res(); };
+    }));
+    img.src = BASE() + l.src;
+    layers[l.id] = box;
+  });
+  return { layers, loaded: Promise.all(loads) };
+}
+
+export function mountHero(section, cfg, opts) {
+  if (!document.getElementById("nan-pu-css")) { const s = el("style"); s.id = "nan-pu-css"; s.textContent = css; document.head.appendChild(s); }
+  section.classList.add("nan-pu");
+  const stage = el("div", "nan-pu-stage");
+  stage.setAttribute("role", "img");
+  stage.setAttribute("aria-label", cfg.alt);
+  section.insertBefore(stage, section.firstChild);
+  let naa = crop();
+  const first = bygg(stage, cfg, naa);
+  const api = { stage, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
+  api.ready = Promise.race([first.loaded, new Promise((r) => setTimeout(r, VENT_MS))]);
+  window.addEventListener("resize", () => {
+    const ny = crop(); if (ny === naa) return;
+    naa = ny; api.crop = ny; api.layers = bygg(stage, cfg, ny).layers;
+  });
+  return api;
+}
+
+export function boot() {
+  const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
+  const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
+  const cfg = PRODUKTER[slug]; if (!cfg) return null;
+  hero.__nanPu = true;
+  return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+}
+
+window.NanProduktunivers = { boot, mountHero, produkter: PRODUKTER };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

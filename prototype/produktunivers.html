@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktuniverset – testside</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 700; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2); }
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "Space Mono"; font-weight: 400; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf7f3; font-family: "DM Sans", system-ui, sans-serif; color: #4c240c; }
+  /* imitates the rebuilt Webflow product template hero (Task 7 builds the real one) */
+  .section-produkt-hero { background: linear-gradient(#ffe4d4, #fff1e9); padding: 96px 32px 64px; }
+  .section-produkt-hero_container { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .section-produkt-hero_eyebrow { font: 400 14px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; }
+  .section-produkt-hero_heading { font: 700 clamp(52px, 7vw, 104px)/.95 "Fraunces", Georgia, serif; color: #1b1108; margin: 16px 0; }
+  .section-produkt-hero_lead { font-size: 21px; margin: 0 0 24px; }
+  .section-produkt-hero_button { background: #1b1108; color: #fbf7f3; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
+  .section-produkt-hero_media img { width: min(360px, 70%); }
+  @media (max-width: 767px) { .section-produkt-hero { padding: 88px 20px 40px; } .section-produkt-hero_container { grid-template-columns: 1fr; } .section-produkt-hero_lead { font-size: 18px; } }
+  .rest { height: 60vh; display: grid; place-items: center; color: #c49a6c; font-family: "Space Mono"; }
+</style>
+</head>
+<body>
+<section class="section-produkt-hero" id="hero">
+  <div class="section-produkt-hero_container">
+    <div class="section-produkt-hero_text">
+      <div class="section-produkt-hero_eyebrow">Håndlaget ved Oslofjorden</div>
+      <h1 class="section-produkt-hero_heading" id="navn">Mandelykke</h1>
+      <p class="section-produkt-hero_lead" id="kort">100% mandelsmør, 0% tull.</p>
+      <a class="section-produkt-hero_button" href="#">Kjøp</a>
+    </div>
+    <div class="section-produkt-hero_media"><img id="glass" src="https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c03fb_6b086ddd4f39a731ff8aa3c0_nan-mandelykke-klistremerke-820.webp" alt="Mandelykke"></div>
+  </div>
+</section>
+<div class="rest">(resten av produktsiden)</div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  var slug = new URLSearchParams(location.search).get("p") || "mandelykke";
+  document.getElementById("hero").setAttribute("data-nan-produkt", slug);
+  window.NAN_PU_BASE = "../";
+</script>
+<script src="../dist/produktunivers.min.js"></script>
+</body>
+</html>
