@@ -105,10 +105,16 @@
         "fil": "assets/produktunivers/mandelykke/nan-hero-mandelykke-heltnotta.webp"
       },
       "glass": {
-        "magnific": "Do9cTRNpcl",
-        "utklipp": "8a2eBnhIrU",
+        "magnific": "N2kPnow6D9",
+        "alternativ": "lJaj4cygv9",
+        "referanser": [
+          "YMwGeOQWeC (Bricol Organic 0.41 photo)",
+          "vQYtqTva47 (Bricol drawing: 85.4 x 94.5 mm, T.O. 82 Deep)",
+          "w4ul82r7EI (newest label, 250 g mock-up)",
+          "Do9cTRNpcl (style: the first jar redraw)"
+        ],
         "fil": "assets/produktunivers/mandelykke/nan-hero-mandelykke-glass.webp",
-        "note": "the current 350 g jar, drawn ~18 % smaller than in v2. To be redrawn from a photo of the new 400 g jar (Lego)."
+        "note": "the new 400 g jar. The generator invented its own logo (a woman with a horn); the real logo mark and wordmark (art/nye-glass/src) were laid in by hand, printed by multiply with grain. Background keyed by flood fill. Sized against the bread slice: jar 85 mm vs slice ~110 mm."
       },
       "felt": {
         "magnific": "8a2dgeWIrU",
@@ -140,7 +146,7 @@
         "brun_ikke_svart": "delvis: the jar lid is near-black (it is black in real life)",
         "lys_oppe_venstre": "ja: plate, knife and jar shadows fall to the right",
         "voksen": "ja",
-        "ingen_ai_tekst": "delvis: the jar's lettering is redrawn and correct, but not the real label file; the 400 g redraw will lay in the real label",
+        "ingen_ai_tekst": "ja: the lettering is correct and the real logo mark and wordmark are laid in",
         "aksent_kun_med_produkt": "ja (the hero holds the jar); field and bee plates use no #FF7A2A",
         "kontrast": "ja: brown heading on the orange wall, the window kept clear of the text",
         "alt_tekst": "ja (Norwegian, in src/produkter.js)",
