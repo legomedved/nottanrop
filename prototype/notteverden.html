@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nøtteverden – testside for filmen</title>
+<script>
+  // the real head snippet, as Webflow will have it (sync on purpose: it must run before the first paint)
+  (function () { var x = new XMLHttpRequest(); x.open("GET", "../webflow/notteverden-film/head.html", false); x.send(); document.write(x.responseText); })();
+</script>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 700; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2); }
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "Space Mono"; font-weight: 400; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2); }
+  @font-face { font-family: "Space Mono"; font-weight: 700; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-700-normal.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf7f3; font-family: "DM Sans", system-ui, sans-serif; color: #1b1108; }
+  /* imitates the live Nøtteverden hero (computed styles read from www.nottanrop.no/notteverden, 2 Dec 2026) */
+  .nav { position: fixed; inset: 0 0 auto 0; height: 100px; z-index: 10; background: rgba(62,91,87,.55); color: #fffcfb; display: flex; align-items: center; padding: 0 60px; font: 700 18px "Space Mono"; }
+  .nh-nv { position: relative; height: 100vh; padding-top: 131px; overflow: hidden; z-index: 3; background: #3e5b57; color: #fffcfb; }
+  .nh-nv__art { position: absolute; top: 7%; height: 100%; aspect-ratio: 2 / 1; left: calc(50% - 84.76vh); z-index: 0; }
+  .nh-nv__img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .nh-nv__art .w-embed, .nh-nv__art svg { position: absolute; width: 100%; height: 100%; display: block; }
+  .nh-nv .route { fill: none; stroke: #fffcfb; stroke-width: 2.6px; stroke-dasharray: 3 13; stroke-linecap: round; }
+  .nh-nv .route-ink { fill: none; stroke: #1b1108; stroke-width: 5.5px; stroke-dasharray: 3 13; stroke-linecap: round; transform: translate(3px, 2px); }
+  .nh-nv .tag rect { fill: #fbf7f3; stroke: #1b1108; stroke-width: 2.5px; }
+  .nh-nv .tag text { font: 700 19px "Space Mono", monospace; letter-spacing: 2.28px; fill: #1b1108; }
+  .nh-nv .tag tspan { fill: #cc6121; }
+  .nh-wrap { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  .nh-nv__copy { position: relative; z-index: 3; max-width: 704px; padding-top: 27px; }
+  .nh-nv__kicker { font: 400 12px/1.4 "Space Mono", monospace; text-transform: uppercase; color: #d1ede5; margin: 0; }
+  .nh-nv__title { font: 700 clamp(54px, 9vw, 130px)/.95 Recoleta, "Fraunces", Georgia, serif; letter-spacing: -.01em; margin: 10px 0 16px; text-shadow: 3px 3px 0 #1f3533; }
+  .nh-nv__alt { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 12.8px "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #d1ede5; }
+  .rest { height: 80vh; display: grid; place-items: center; color: #c49a6c; font-family: "Space Mono"; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="#" style="color:inherit">Nøttanrop</a></div>
+<section class="nh-hero nh-nv">
+  <div class="nh-nv__art">
+    <img src="nv/nan-hero-notteverden-stratosfaere-2000.webp" loading="lazy" alt="Nord-Europa sett fra stratosfæren i dagslys: jordas krumning, norskekysten, Østersjøen og skybånd over havet, tegnet som et trykk fra 1960-tallet." class="nh-nv__img">
+    <div class="w-embed"><svg viewBox="0 0 2048 1024" aria-hidden="true"><path id="nh-r1" class="route-ink" d="M-80 640 C 160 300 640 380 868 812"/><path class="route" d="M-80 640 C 160 300 640 380 868 812"/><path class="route-ink" d="M2130 1080 C 1900 560 1180 520 868 812"/><path class="route" d="M2130 1080 C 1900 560 1180 520 868 812"/><path id="nh-r3" class="route-ink" d="M2130 760 C 1820 330 1120 360 868 812"/><path class="route" d="M2130 760 C 1820 330 1120 360 868 812"/><path class="route-ink" d="M2130 920 C 1760 440 1160 430 868 812"/><path class="route" d="M2130 920 C 1760 440 1160 430 868 812"/><g class="tag far" transform="translate(330 470) rotate(-4)"><rect x="0" y="-26" width="312" height="40" rx="20"/><text x="18" y="1"><tspan>MANDEL</tspan> · CALIFORNIA</text></g><g class="tag far" transform="translate(1290 405) rotate(3)"><rect x="0" y="-26" width="300" height="40" rx="20"/><text x="18" y="1"><tspan>CASHEW</tspan> · INDIA</text></g><g class="tag far" transform="translate(1250 525) rotate(-2)"><rect x="0" y="-26" width="356" height="40" rx="20"/><text x="18" y="1"><tspan>HASSELNØTT</tspan> · TYRKIA</text></g><g class="tag far" transform="translate(1310 645) rotate(2)"><rect x="0" y="-26" width="334" height="40" rx="20"/><text x="18" y="1"><tspan>KOKOS</tspan> · SRI LANKA</text></g><g class="mover"><image href="https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/6b07b35725f740d9e75dde4a_nan-ill-mandel-240.webp" width="64" height="64" x="-32" y="-32"><animateMotion dur="13s" repeatCount="indefinite" rotate="auto"><mpath href="#nh-r1"/></animateMotion></image></g><g class="mover"><image href="https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/6b07b358244666ded0739925_nan-ill-cashew-240.webp" width="64" height="64" x="-32" y="-32"><animateMotion dur="16s" begin="-5s" repeatCount="indefinite"><mpath href="#nh-r3"/></animateMotion></image></g><path id="nh-r5" class="route-ink" d="M-80 770 C 220 600 600 700 868 812"/><path class="route" d="M-80 770 C 220 600 600 700 868 812"/><path id="nh-r6" class="route-ink" d="M2130 560 C 1760 150 1020 230 868 812"/><path class="route" d="M2130 560 C 1760 150 1020 230 868 812"/><path id="nh-r7" class="route-ink" d="M1640 1100 C 1420 760 1060 690 868 812"/><path class="route" d="M1640 1100 C 1420 760 1060 690 868 812"/><g class="tag far" transform="translate(60 660) rotate(-3)"><rect x="0" y="-26" width="250" height="40" rx="20"/><text x="18" y="1"><tspan>KAKAO</tspan> · BRASIL</text></g><g class="tag far" transform="translate(1370 265) rotate(3)"><rect x="0" y="-26" width="256" height="40" rx="20"/><text x="18" y="1"><tspan>MATCHA</tspan> · JAPAN</text></g><g class="tag far" transform="translate(1000 735) rotate(-2)"><rect x="0" y="-26" width="306" height="40" rx="20"/><text x="18" y="1"><tspan>JORDBÆR</tspan> · SLOVAKIA</text></g><g class="mover"><image href="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@7c2c6519d8786edc69a9110b012b260a3bd3355a/assets/nan-ill-kakao-160.webp" width="64" height="64" x="-32" y="-32"><animateMotion dur="15s" begin="-9s" repeatCount="indefinite"><mpath href="#nh-r5"/></animateMotion></image></g><g class="mover"><image href="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@7c2c6519d8786edc69a9110b012b260a3bd3355a/assets/nan-ill-matcha-160.webp" width="64" height="64" x="-32" y="-32"><animateMotion dur="19s" begin="-3s" repeatCount="indefinite"><mpath href="#nh-r6"/></animateMotion></image></g><g class="mover"><image href="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@7c2c6519d8786edc69a9110b012b260a3bd3355a/assets/nan-ill-jordbaer-160.webp" width="56" height="56" x="-28" y="-28"><animateMotion dur="9s" begin="-6s" repeatCount="indefinite"><mpath href="#nh-r7"/></animateMotion></image></g><g transform="translate(868 812)"><circle class="pulse" r="26" fill="#FF7A2A" opacity=".3"><animate attributeName="r" values="12;40;12" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="3s" repeatCount="indefinite"/></circle><circle r="12" fill="#FF7A2A" stroke="#1B1108" stroke-width="3.5"/><g class="tag" transform="translate(-92 -78)"><rect x="0" y="-26" width="184" height="40" rx="20"/><text x="92" y="1" text-anchor="middle">VINTERBRO</text></g></g></svg></div>
+  </div>
+  <div class="nh-wrap"><div class="nh-nv__copy">
+    <p class="nh-mono nh-nv__kicker">11 råvarer fra 9 land</p>
+    <h1 class="nh-nv__title">Nøtteverden</h1>
+    <div class="nh-nv__alt"><div class="nh-nv__item">Mandel</div><div class="nh-nv__item">Hasselnøtt</div><div class="nh-nv__item">Cashew</div><div class="nh-nv__item">Kokos</div></div>
+  </div></div>
+</section>
+<div class="rest">(resten av Nøtteverden-siden)</div>
+<script>if (/[?&]uten-hero/.test(location.search)) document.querySelector(".nh-nv").remove();</script>
+<script src="nv/gsap/gsap.min.js"></script>
+<script src="nv/gsap/MotionPathPlugin.min.js"></script>
+<script src="nv/gsap/DrawSVGPlugin.min.js"></script>
+<script>window.gsap && gsap.registerPlugin(window.MotionPathPlugin, window.DrawSVGPlugin); window.NAN_FILM_BASE = "../";</script>
+<script src="../dist/notteverdenfilm.min.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<!-- Nøtteverden film: decides before the first paint whether the film plays, and if so keeps the page hidden
+     until the film covers it. Same rules as src/film/vakt.js. Lifts by itself after 3.5 s if the film script never arrives. -->
+<style>html.nvf-venter{background:#fbf7f3}html.nvf-venter body{visibility:hidden}</style>
+<script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&]film=0/.test(q))return;var s=window.sessionStorage.getItem("nan-nvfilm-sett");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!/[?&]film=1/.test(q)){if(s)return;var c=navigator.connection;if(c&&c.saveData)return}h.classList.add("nvf-venter");setTimeout(function(){h.classList.remove("nvf-venter")},3500)}catch(e){}})();</script>
