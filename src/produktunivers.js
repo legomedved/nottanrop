@@ -1,7 +1,7 @@
 /*
   Produktuniverset: each product page is a small world (spec: docs/superpowers/specs/2026-12-02-produktunivers-design.md).
   Webflow renders the sections and the CMS text; this script builds the jar's layered hero scene.
-  DOM contract (product template /produkt/<slug>):
+  DOM contract (product template /product/<slug>):
     .section-produkt-hero[data-nan-produkt]          (slug; falls back to the last path segment)
       .section-produkt-hero_text                     (name, line, .section-produkt-hero_button)
       .section-produkt-hero_media img                (the drip sticker: the fallback when there is no config)

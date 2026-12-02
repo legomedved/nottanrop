@@ -1,6 +1,6 @@
 # Nøtteverden film: from one blossom to the whole world (design)
 
-Date: 2026-12-02 · Status: draft for Lego's approval · Related: `docs/superpowers/specs/2026-12-02-produktunivers-design.md` (print language, Mandelykke kitchen)
+Date: 2026-12-02 · Status: approved by Lego (2026-12-02) · Related: `docs/superpowers/specs/2026-12-02-produktunivers-design.md` (print language, Mandelykke kitchen)
 
 ## Intent
 
@@ -39,7 +39,7 @@ It should feel serene, not like a trailer. People who come to Nøtteverden have 
 | 2 | **The bread.** …which becomes the round swirl of golden-brown Mandelykke on a slice of bread (match cut on the shape). Close, warm, the orange kitchen. | 1.8 | NEW still plate | Pull back… |
 | 2b | **The kitchen.** …to the Mandelykke kitchen: table, jar, the window with California and Helt Nøtta in the sky. | 1.5 | EXISTS: the Mandelykke hero art (room, California, Nesodden plate, Helt Nøtta, jar) | Push through the window towards Helt Nøtta… |
 | 3 | **Helt Nøtta.** He fills the frame, flying with the parcel, the almond orchard far below him. | 2.0 | NEW still plate (Helt Nøtta and orchard as separate layers for depth) | He climbs; a band of printed cloud wipes across… |
-| 4 | **The high sky.** …and we come out above the clouds: the bare stratosphere view of the Nøtteverden hero. Helt Nøtta glides down towards Vinterbro, shrinks, and becomes the orange Vinterbro dot. | 2.5 | EXISTS: `nan-hero-notteverden-stratosfaere-2000.webp`; NEW: one transparent cloud-band plate | The film fades out over the live hero; then the live routes draw in (California first) and the tags appear. |
+| 4 | **The high sky.** …and we come out above the clouds: the bare stratosphere view of the Nøtteverden hero. Helt Nøtta glides down over the routes and stays: he is part of the Nøtteverden hero from now on. | 2.5 | EXISTS: `nan-hero-notteverden-stratosfaere-2000.webp`; NEW: one transparent cloud-band plate | The film fades out over the live hero; then the live routes draw in (California first) and the tags appear. |
 
 Shot 2b is my addition: the kitchen window is the door from the bread to Helt Nøtta, and it reuses the Mandelykke art we already have. Shots 4 and 5 of the earlier sketch are one shot, because the Nøtteverden hero already is the high-sky view.
 
@@ -59,7 +59,8 @@ Timings are a starting point and are set in one place (the shot list), so they c
 - **No flash of the hero before the film:** a tiny snippet in the page's head decides before the first paint whether the film will play (not seen this visit, no reduced motion, no data saver) and, if so, covers the page until the film has mounted. If the film script never arrives, the cover lifts by itself after a short timeout.
 - **Hand-off:** the last frame is the bare stratosphere picture (no routes, no tags, no Helt Nøtta), positioned from the live hero image's actual rendered size and crop (read at runtime), so the fade-out has nothing to jump. *(My call after the builder check.)*
   - While the film plays, the script hides the live hero's route layer (the SVG from `webflow/heroes-nv/embed-nv-art.html`) with a class. After the fade, it draws the routes in (California first, with GSAP's DrawSVG, which the site already loads) and fades the tags in. The embed itself is not edited. At rest, and for anyone who skips or doesn't get the film, the hero is exactly as today.
-  - Helt Nøtta is not part of the live hero, so he doesn't stay: he becomes the Vinterbro dot before the fade.
+  - Helt Nøtta lives in the Nøtteverden hero for good (Lego: he serves the world). Now and then he flies along a route, following a nut, and comes back; it is playful, never busy. The script adds him to the live hero (the embed is still not edited), so he is there whether the film played, was skipped or never ran. With reduced motion he rests in one place. The film's last frame shows him where the live hero's Helt Nøtta starts, so the hand-off still has nothing to jump.
+  - How playful, and on which routes: tried out in the sketches (gate 1) with two or three variants for Lego to pick from.
   - The hero fills the screen under a see-through nav, so the film is full-screen too. The nav, the hero text and the drips at the bottom appear during the fade; no extra camera move.
 - **Preloading:** the film starts only when shot 1 is ready (picture, plus video if it loads in time; the still alone is fine). The wing video is only fetched on wide screens on a good connection (not on save-data or slow `navigator.connection`); everyone else gets the still bee. *(My call.)* Later shots load while earlier ones play. If a shot isn't ready when it's due, the film skips ahead to the end and hands off; it never waits on screen.
 - **Skip:** a visible "Hopp over" button (keyboard-focusable, min 44 px) from the first frame. Escape, a scroll or a swipe also skip. Skipping jumps to the hand-off at once.
@@ -87,7 +88,7 @@ Files live in `assets/notteverden-film/`, named `nan-<type>-<subject>-<variant>-
 ## Calls I made after the builder check (check these)
 
 1. The film ends on the bare stratosphere picture; the live routes then draw in and the tags appear. The script hides and reveals them; the embed is not edited.
-2. Helt Nøtta becomes the Vinterbro dot at the end, because he isn't in the live hero. (Alternative: add him to the live hero for good.)
+2. Helt Nøtta stays in the live hero for good (decided by Lego), added by the script.
 3. Nav, hero text and drips appear during the fade; the film is full-screen like the hero.
 4. Weight is a target: about 600–800 KB on mobile, the wing video only on wide screens with a good connection, the kitchen as one flattened export.
 

@@ -31,7 +31,7 @@ The universe is not about a spread. It is about how much has to go right for one
 
 - **A. One template, story as content only.** Every page has the same sections and the same opening; only the CMS text and art change. Rejected: it repeats the card grid's sameness. Mandelykke could not be quieter than Sunntella.
 - **B. Six handcrafted pages.** Rejected by Lego: too much to keep on top of, and it fights Webflow's single product template.
-- **C. One shared spine, a signature for each jar.** **Chosen [Lego].** One template with fixed section slots. A script config for each jar decides which slots it shows, its opening animation, its light and how strong its print is. Text lives in the CMS; art and choreography live in the script. This extends what already exists: `webflow/produkt-hero/produkt-hero.js` already holds a config for each jar, matched by slug, on `/produkt/<slug>`.
+- **C. One shared spine, a signature for each jar.** **Chosen [Lego].** One template with fixed section slots. A script config for each jar decides which slots it shows, its opening animation, its light and how strong its print is. Text lives in the CMS; art and choreography live in the script. This extends what already exists: `webflow/produkt-hero/produkt-hero.js` already holds a config for each jar, matched by slug, on `/product/<slug>`.
 
 ## 4. The spine (slots)
 
