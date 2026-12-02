@@ -1,5 +1,5 @@
 {
-  "_les_meg": "Magnific project «& nan - Nøttanrop». Sketches for the Task 2 gate; final art (Task 4) only after Lego's yes.",
+  "_les_meg": "Magnific project «& nan - Nøttanrop». Sketches for the Task 2 gate (Lego said yes to v2); final art (Task 4) under «endelig».",
   "mandelykke": {
     "skisse": {
       "desktop": {
@@ -69,6 +69,82 @@
         "magnific": "UPaLbD3wny",
         "fra": "1lXqvjQr4r (flying with parcel)",
         "fil": "…heltnotta.webp"
+      }
+    },
+    "endelig": {
+      "rom_desktop": {
+        "magnific": "s7vrcQal8e",
+        "fra": "UPELgbYwny (edit: knife leans on the plate rim)",
+        "fil": "assets/produktunivers/mandelykke/nan-hero-mandelykke-rom-desktop.webp",
+        "note": "panes flat cyan, keyed to alpha"
+      },
+      "rom_mobil": {
+        "magnific": "Cq0hPXBEEy",
+        "fra": "VXPY0ZgMMU (same edit)",
+        "fil": "assets/produktunivers/mandelykke/nan-hero-mandelykke-rom-mobil.webp",
+        "note": "wall extended 202 px upward (mirrored), panes keyed"
+      },
+      "california": {
+        "magnific": "JNFglXbOq4",
+        "fil": [
+          "assets/produktunivers/mandelykke/nan-hero-mandelykke-california-desktop.webp",
+          "assets/produktunivers/mandelykke/nan-hero-mandelykke-california-mobil.webp"
+        ]
+      },
+      "fjordplate": {
+        "magnific": "JNFSejEOq4",
+        "alternativ": "Lwh1WqcswO",
+        "fil": [
+          "assets/produktunivers/mandelykke/nan-hero-mandelykke-fjordplate-desktop.webp",
+          "assets/produktunivers/mandelykke/nan-hero-mandelykke-fjordplate-mobil.webp"
+        ],
+        "note": "thin one-ink line plate, cropped to the drawing, ink x2.0, multiplied into the calm sky of the upper panes (over the whole window it drowned in the orchard)"
+      },
+      "heltnotta": {
+        "magnific": "UPaLbD3wny",
+        "fil": "assets/produktunivers/mandelykke/nan-hero-mandelykke-heltnotta.webp"
+      },
+      "glass": {
+        "magnific": "Do9cTRNpcl",
+        "utklipp": "8a2eBnhIrU",
+        "fil": "assets/produktunivers/mandelykke/nan-hero-mandelykke-glass.webp",
+        "note": "the current 350 g jar, drawn ~18 % smaller than in v2. To be redrawn from a photo of the new 400 g jar (Lego)."
+      },
+      "felt": {
+        "magnific": "8a2dgeWIrU",
+        "alternativ": "gOfjTjOSXO",
+        "fil": [
+          "assets/produktunivers/mandelykke/nan-ill-mandelhage-felt-1344.webp",
+          "assets/produktunivers/mandelykke/nan-ill-mandelhage-felt-768.webp"
+        ],
+        "note": "Central Valley orchard in bloom with beehives, 21:9"
+      },
+      "skapning": {
+        "magnific": "tCGBUdhmZJ",
+        "utklipp": "Do90sYQpcl",
+        "alternativ": "cpJzqAh0eP",
+        "fil": [
+          "assets/produktunivers/mandelykke/nan-ill-honningbie-780.webp",
+          "assets/produktunivers/mandelykke/nan-ill-honningbie-480.webp"
+        ],
+        "note": "honeybee on almond blossom, field-guide plate, transparent"
+      },
+      "vekt": {
+        "mobil_hero_kb": 293,
+        "budsjett_kb": 350,
+        "storste_fil_kb": 191
+      },
+      "qa_codex_13": {
+        "trykt_ikke_rendret": "ja: grain, dots, the fjord plate rests 2/1.5 px off register",
+        "kun_merkevarefarger": "delvis: the room and the orchard carry more than 4 inks (blue mountains, greens). Not quantised; reads as limited-palette print. Flagged for Lego.",
+        "brun_ikke_svart": "delvis: the jar lid is near-black (it is black in real life)",
+        "lys_oppe_venstre": "ja: plate, knife and jar shadows fall to the right",
+        "voksen": "ja",
+        "ingen_ai_tekst": "delvis: the jar's lettering is redrawn and correct, but not the real label file; the 400 g redraw will lay in the real label",
+        "aksent_kun_med_produkt": "ja (the hero holds the jar); field and bee plates use no #FF7A2A",
+        "kontrast": "ja: brown heading on the orange wall, the window kept clear of the text",
+        "alt_tekst": "ja (Norwegian, in src/produkter.js)",
+        "eksport_navn": "ja: section 12 sizes, nan-<type>-<subject>-<variant>-<size>"
       }
     }
   }
