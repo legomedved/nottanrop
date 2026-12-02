@@ -4,6 +4,7 @@
 #nvf .nvf-skudd { position: absolute; inset: 0; overflow: hidden; }
 #nvf .nvf-plate { position: absolute; transform-origin: 0 0; }
 #nvf .nvf-lag { position: absolute; }
+#nvf .nvf-lag picture { display: contents; }
 #nvf .nvf-lag img, #nvf .nvf-lag video { display: block; width: 100%; height: 100%; object-fit: contain; }
 #nvf .nvf-lag--cover img, #nvf .nvf-lag--cover video { object-fit: cover; }
 #nvf .nvf-hopp {

@@ -9,7 +9,7 @@ const out = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[
 const urlArg = process.argv.indexOf("--url") > 0 ? process.argv[process.argv.indexOf("--url") + 1] : null;
 fs.mkdirSync(out, { recursive: true });
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json", ".webm": "video/webm", ".mp4": "video/mp4" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".avif": "image/avif", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json", ".webm": "video/webm", ".mp4": "video/mp4" };
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((req, rsp) => {
@@ -315,6 +315,37 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     await p.waitForTimeout(1200);
     await p.screenshot({ path: path.join(out, "helt-leken-flyr.png") });
     await ctx.close();
+  }
+
+  // ---- Task 6: final art (the wing loop was dropped: the body moved and the wings smeared, see the manifest) ----
+  const ART = "/assets/notteverden-film/";
+  async function hentFilm(vp, navn) {
+    const { ctx, p } = await side({ navn, vp });
+    const filer = [], vent = [];
+    p.on("response", (r) => { const u = new URL(r.url()).pathname; if (u.includes(ART)) vent.push(r.body().then((b) => filer.push({ u, n: b.length }), () => {})); });
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(4600); // into the kitchen: bee, bread, kitchen and Helt Nøtta have been asked for
+    const valgt = await p.evaluate(() => [...document.querySelectorAll("#nvf .nvf-skudd")].map((s) => ({ id: s.dataset.skudd, lag: [...s.querySelectorAll("[data-lag]")].map((l) => l.dataset.lag), bilder: [...s.querySelectorAll("img")].map((i) => i.currentSrc) })));
+    await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 15000 }).catch(() => {});
+    await Promise.all(vent);
+    await ctx.close();
+    return { filer, valgt };
+  }
+  {
+    const m = await hentFilm(MOBIL, "t6-mobil");
+    check("mobile 390×844: no .webm/.mp4 requested", !m.filer.some((f) => /\.(webm|mp4)$/.test(f.u)), m.filer.map((f) => f.u));
+    const sum = m.filer.reduce((s, f) => s + f.n, 0);
+    console.log("     mobile film bytes: " + (sum / 1024).toFixed(0) + " KB in " + m.filer.length + " files");
+    check("mobile film bytes ≤1.2 MB", sum > 0 && sum <= 1.2 * 1024 * 1024, sum);
+    const d = await hentFilm(DESKTOP, "t6-desktop");
+    const stills = d.valgt.filter((s) => ["bie", "brod", "kjokken", "heltnotta"].includes(s.id)).flatMap((s) => s.bilder);
+    check("desktop (AVIF browser): every film still is the .avif final", stills.length >= 5 && stills.every((u) => /\/assets\/notteverden-film\/[^/]+\.avif$/.test(new URL(u).pathname)), stills);
+    check("no sketch is requested any more", !d.filer.concat(m.filer).some((f) => f.u.includes(ART + "skisse/")), d.filer.map((f) => f.u));
+    const h = d.valgt.find((s) => s.id === "heltnotta");
+    check("Helt Nøtta's shot is two layers: the empty sky (bak) and him (motiv)", !!h && h.lag.join() === "bak,motiv", h);
+    const store = fs.readdirSync(path.join(ROOT, "assets/notteverden-film")).filter((f) => fs.statSync(path.join(ROOT, "assets/notteverden-film", f)).isFile() && !/\.(webm|mp4)$/.test(f))
+      .map((f) => ({ f, kb: Math.round(fs.statSync(path.join(ROOT, "assets/notteverden-film", f)).size / 1024) })).filter((x) => x.kb > 200);
+    check("every file under assets/notteverden-film/ (not skisse/) ≤200 KB", store.length === 0, store);
   }
 
   check("no page errors", errs.length === 0, errs);

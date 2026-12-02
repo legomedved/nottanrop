@@ -126,7 +126,8 @@ export function spillFilm(rot, skudd, opts) {
     });
   }
 
-  // a scale capped so the shot's picture is never drawn past 2x its own pixels (the film's stills are all NATUR wide);
+  // a scale capped so the shot's picture is never drawn past 2x its own pixels. NATUR is the narrowest still (the kitchen,
+  // 1344 / 752; the finals are 1600 / 900): the cap stays where Lego approved the motion at gate 2;
   // never below 1, so the shot still covers the screen
   const NATUR = { desktop: 1344, mobil: 752 };
   const tak = (b, s) => Math.max(1, Math.min(s, 2 / (b.plate.offsetWidth / NATUR[crop])));

@@ -1,5 +1,5 @@
 /* Flattens the Mandelykke kitchen (the product hero's layers from src/produkter.js, placed by src/plate.js) into one
-   picture per crop for the Nøtteverden film's kitchen shot: assets/notteverden-film/nan-film-kjokken-{desktop,mobil}.webp.
+   picture per crop for the Nøtteverden film's kitchen shot: assets/notteverden-film/nan-film-kjokken-{desktop,mobil}.{avif,webp}.
    The sky behind the window is the product hero's CSS gradient (src/produktunivers.css), so it is painted behind the layers.
    Renders at the plate's native size (the room picture's own pixels), so nothing is resampled twice.
    Run: node tools/film-kjokken.js   (needs esbuild, playwright and python3 with Pillow) */
@@ -8,7 +8,7 @@ const esbuild = require("esbuild");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, ".."), UT = path.join(ROOT, "assets/notteverden-film");
 const MAAL = { desktop: [1344, 752], mobil: [752, 1546] };
-const MAKS_KB = 200;
+const MAKS_KB = 195;
 
 (async () => {
   fs.mkdirSync(UT, { recursive: true });
@@ -40,7 +40,11 @@ for q in (82, 76, 70, 64):
     im.save(sys.argv[2], "WEBP", quality=q, method=6)
     if os.path.getsize(sys.argv[2]) <= ${MAKS_KB} * 1024: break
 print(os.path.basename(sys.argv[2]), im.size, os.path.getsize(sys.argv[2]) // 1024, "KB", "q", q)
-`, png, webp], { stdio: "inherit" });
+for q in range(64, 49, -2):
+    im.save(sys.argv[3], "AVIF", quality=q)
+    if os.path.getsize(sys.argv[3]) <= ${MAKS_KB} * 1024: break
+print(os.path.basename(sys.argv[3]), im.size, os.path.getsize(sys.argv[3]) // 1024, "KB", "q", q)
+`, png, webp, webp.replace(/\.webp$/, ".avif")], { stdio: "inherit" });
     fs.unlinkSync(png);
   }
   await b.close(); srv.close();

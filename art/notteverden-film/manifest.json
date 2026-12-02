@@ -1,14 +1,136 @@
 {
-  "_om": "Nøtteverden film, gate 1 sketches (2026-12-02). Magnific project '& nan - Nøttanrop', model gpt-2-6. Files in assets/notteverden-film/. Status: gate 1 passed (Lego 2026-12-02: all good, bread redrawn organic, leken).",
+  "_om": "Nøtteverden film (2026-12-02). Magnific project '& nan - Nøttanrop', model gpt-2-6. Gate 1 passed (bread redrawn organic, leken), gate 2 passed (kitchen 2.2 s). Task 6: final art in assets/notteverden-film/ (sketches retired; the 'skisser' ids below are the approved sources).",
   "skisser": {
-    "bie-desktop": { "magnific": "Lwhr8TwswO", "forrige": "ksobGr816B (orange background)", "refs": ["ksobGr816B"], "fil": "skisse/nan-film-bie-desktop.webp", "punkt": [50, 55.5], "qa": "gate 1: background to pale aqua (Lego accepted the push-back on four orange shots)" },
-    "bie-mobil": { "magnific": "MB40JjMDCm", "forrige": "xStkYlOjfW", "refs": ["xStkYlOjfW"], "fil": "skisse/nan-film-bie-mobil.webp", "punkt": [47.6, 47] },
-    "brod-desktop": { "magnific": "EbTaYPyuuO", "alternativ": "Lwhr8YlswO", "forrige": "Do9TrBUpcl (Lego: generic, inorganic swirl)", "refs": ["Do9TrBUpcl", "s7vrcQal8e"], "fil": "skisse/nan-film-brod-desktop.webp", "punkt": [48.5, 38.5], "qa": "hand-spread with a knife, organic edge" },
-    "brod-mobil": { "magnific": "KLBqpArkqp", "alternativ": "ksobeAv16B", "forrige": "UPElD4Rwny", "refs": ["UPElD4Rwny", "s7vrcQal8e"], "fil": "skisse/nan-film-brod-mobil.webp", "punkt": [50, 44] },
-    "heltnotta-desktop": { "magnific": "IfABUEWtvE", "refs": ["UPaLbD3wny", "vQGX7Vca47", "s7myK7Ql8e", "8a2dgeWIrU"], "fil": "skisse/nan-film-heltnotta-desktop.webp", "punkt": [62, 40] },
-    "heltnotta-mobil": { "magnific": "6A14hWfiJO", "alternativ": "yiq7oAYPW9", "forkastet": "EbTa917uuO (head cropped off, frame line)", "refs": ["UPaLbD3wny", "vQGX7Vca47", "s7myK7Ql8e", "8a2dgeWIrU"], "fil": "skisse/nan-film-heltnotta-mobil.webp", "punkt": [58, 32] },
-    "sky-band": { "magnific": "s7vxTqAl8e", "kilde": "s7vx0iCl8e (cut out with background removal)", "refs": ["79QSpwxJAL (stratosphere hero, uploaded)"], "fil": "skisse/nan-film-sky-band.webp" }
+    "bie-desktop": {
+      "magnific": "Lwhr8TwswO",
+      "forrige": "ksobGr816B (orange background)",
+      "refs": [
+        "ksobGr816B"
+      ],
+      "fil": "(retired) skisse/nan-film-bie-desktop.webp",
+      "punkt": [
+        50,
+        55.5
+      ],
+      "qa": "gate 1: background to pale aqua (Lego accepted the push-back on four orange shots)"
+    },
+    "bie-mobil": {
+      "magnific": "MB40JjMDCm",
+      "forrige": "xStkYlOjfW",
+      "refs": [
+        "xStkYlOjfW"
+      ],
+      "fil": "(retired) skisse/nan-film-bie-mobil.webp",
+      "punkt": [
+        47.6,
+        47
+      ]
+    },
+    "brod-desktop": {
+      "magnific": "EbTaYPyuuO",
+      "alternativ": "Lwhr8YlswO",
+      "forrige": "Do9TrBUpcl (Lego: generic, inorganic swirl)",
+      "refs": [
+        "Do9TrBUpcl",
+        "s7vrcQal8e"
+      ],
+      "fil": "(retired) skisse/nan-film-brod-desktop.webp",
+      "punkt": [
+        48.5,
+        38.5
+      ],
+      "qa": "hand-spread with a knife, organic edge"
+    },
+    "brod-mobil": {
+      "magnific": "KLBqpArkqp",
+      "alternativ": "ksobeAv16B",
+      "forrige": "UPElD4Rwny",
+      "refs": [
+        "UPElD4Rwny",
+        "s7vrcQal8e"
+      ],
+      "fil": "(retired) skisse/nan-film-brod-mobil.webp",
+      "punkt": [
+        50,
+        44
+      ]
+    },
+    "heltnotta-desktop": {
+      "magnific": "IfABUEWtvE",
+      "refs": [
+        "UPaLbD3wny",
+        "vQGX7Vca47",
+        "s7myK7Ql8e",
+        "8a2dgeWIrU"
+      ],
+      "fil": "(retired) skisse/nan-film-heltnotta-desktop.webp",
+      "punkt": [
+        62,
+        40
+      ]
+    },
+    "heltnotta-mobil": {
+      "magnific": "6A14hWfiJO",
+      "alternativ": "yiq7oAYPW9",
+      "forkastet": "EbTa917uuO (head cropped off, frame line)",
+      "refs": [
+        "UPaLbD3wny",
+        "vQGX7Vca47",
+        "s7myK7Ql8e",
+        "8a2dgeWIrU"
+      ],
+      "fil": "(retired) skisse/nan-film-heltnotta-mobil.webp",
+      "punkt": [
+        58,
+        32
+      ]
+    },
+    "sky-band": {
+      "magnific": "s7vxTqAl8e",
+      "kilde": "s7vx0iCl8e (cut out with background removal)",
+      "refs": [
+        "79QSpwxJAL (stratosphere hero, uploaded)"
+      ],
+      "fil": "nan-film-sky-band.webp (moved out of skisse/, unchanged: 127 KB)"
+    }
   },
-  "kjokken": { "verktoy": "tools/film-kjokken.js", "filer": ["nan-film-kjokken-desktop.webp (192 KB)", "nan-film-kjokken-mobil.webp (177 KB)"], "kilde": "Mandelykke hero layers, src/produkter.js" },
-  "vekt": "Sketch stills are 191-302 KB each at q62 (the risograph grain is expensive); the final art (plan Task 6) must reach <=200 KB: lighter grain plate, AVIF, or smaller desktop width."
+  "kjokken": {
+    "verktoy": "tools/film-kjokken.js",
+    "filer": [
+      "nan-film-kjokken-desktop.webp (192 KB)",
+      "nan-film-kjokken-mobil.webp (177 KB)"
+    ],
+    "kilde": "Mandelykke hero layers, src/produkter.js"
+  },
+  "vekt": "Solved in Task 6: AVIF (see finale.filer).",
+  "finale": {
+    "verktoy": "python3 tools/film-finale.py <masters-folder> (masters named as in its docstring); the kitchen: node tools/film-kjokken.js",
+    "mastere": {
+      "_hvordan": "Magnific upscale ultra-sublime 2x, grain 0 (the most faithful mode): registration and colour unchanged (blurred difference 2.4/255), the halftone dots come out crisp",
+      "bie-desktop": "ovZdB3M829",
+      "bie-mobil": "P3bJyql42C",
+      "brod-desktop": "ksobKo816B",
+      "brod-mobil": "Xm3pdRRBfo",
+      "heltnotta-desktop": "VXPcT9xMMU",
+      "heltnotta-mobil": "u5VfEpWQLD",
+      "heltnotta-bak-desktop": "TdyW0NzVNR (from the empty-sky plate 6A14PsqiJO)",
+      "heltnotta-bak-mobil": "gOfLlH0SXO (from YMwGA4SWeC)",
+      "heltnotta-maske": "0eOYn4jTfW (desktop), fHchmMiCDY (mobil): background removal kept the orchard; the script keeps the largest piece above it"
+    },
+    "filer": "nan-film-{bie,brod,kjokken,heltnotta-bak,heltnotta-motiv}-{desktop,mobil}.{avif,webp}: AVIF 1600 / 900 wide (kitchen 1344 / 752), q54-64; WebP fallback q60, narrower where needed to stay <=195 KB (bee: 968 / 592 wide). Every file <=195 KB; mobile film 931 KB measured by tools/film-test.js",
+    "dybde": "Helt Nøtta's shot is two layers: the empty dusk sky (bak) and him (motiv, dybde -0.5: he keeps flying right). Plate format is the masters' own 1344:752 so the two register exactly",
+    "vingeloop": "DROPPED (plan Task 6 step 2 rule). Kling 2.5 from the bee still (YMwGAA9WeC, start = end frame): background and petals held (0.2/255 frame-to-frame), but the body shifted and the head was redrawn between frames, and the wings smeared into motion blur (against 'no blur'). The bee shot stays a still with its push-in; the video rule and the desktop video check fall away with it",
+    "qa_codex_13": {
+      "trykt_ikke_rendret": "ja: ink, halftone and offset intact; the upscale sharpened the dots. The risograph grain reads a little cleaner than in the sketches (grain 0 in the upscale): Lego to judge on staging",
+      "kun_merkevarefarger": "delvis: the orchard shots carry more than 4 inks (blue mountains, greens), as Mandelykke's kitchen already does; not quantised",
+      "brun_ikke_svart": "delvis: the jar lid in the kitchen is near-black (real lid, inherited from Mandelykke); bee and Helt Nøtta inks are brown",
+      "lys_oppe_venstre": "delvis: bread and kitchen shadows fall lower right; the bee and Helt Nøtta shots were not measured shadow by shadow",
+      "voksen": "ja",
+      "ingen_ai_tekst": "ja: no lettering in bee, bread or Helt Nøtta; the kitchen jar carries the real label from the Mandelykke layers",
+      "aksent_kun_med_produkt": "ja: the Mandelykke orange is in the bread and kitchen shots, where the product is; the bee is on pale aqua",
+      "kontrast": "ja: no text on the art; the 'Hopp over' pill carries its own background",
+      "alt_tekst": "ikke relevant: the film is decorative and aria-hidden; the hero under it keeps its own alt text",
+      "eksport_navn": "delvis: names follow the plan (nan-film-<shot>-<crop>), not section 12's nan-<type>- form; density is ~1.1x on a 1440 px screen, not 2x, because the 200 KB rule wins"
+    }
+  }
 }

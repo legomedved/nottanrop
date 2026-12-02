@@ -14,12 +14,15 @@ import { KUNST, HVILE } from "./heltnotta.js";
 
 const F = { desktop: 16 / 9, mobil: 9 / 16 };
 const MIDT = { desktop: [50, 50], mobil: [50, 50] };
-const S = "assets/notteverden-film/skisse/nan-film-";
-// one flat picture per crop for the sketches (gate 1); the final art (Task 6) splits subject and background for depth
+const S = "assets/notteverden-film/nan-film-";
+// the final stills (tools/film-finale.py): AVIF first, WebP for browsers without it
+const fil = (navn) => ({ src: S + navn + ".webp", avif: S + navn + ".avif" });
 const bilde = (navn) => ({
-  desktop: [{ id: "bilde", src: S + navn + "-desktop.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
-  mobil: [{ id: "bilde", src: S + navn + "-mobil.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
+  desktop: [{ id: "bilde", ...fil(navn + "-desktop"), z: 1, box: [0, 0, 100, 100], fit: "cover" }],
+  mobil: [{ id: "bilde", ...fil(navn + "-mobil"), z: 1, box: [0, 0, 100, 100], fit: "cover" }],
 });
+// the masters' own format (1344 × 752), so the background and Helt Nøtta's box register exactly
+const PLATE = { desktop: 1344 / 752, mobil: 752 / 1344 };
 
 export const SKUDD = [
   // punkt: the blossom's round centre (the shape the bread's swirl matches)
@@ -31,12 +34,19 @@ export const SKUDD = [
   { id: "kjokken", varighet: 2.2, inn: "trekk", format: { desktop: 1344 / 752, mobil: 752 / 1546 }, fokus: MIDT,
     punkt: { desktop: [55, 78], mobil: [25, 88] }, ut: { desktop: [85.5, 13.4], mobil: [69, 47.4] },
     vindu: { desktop: [53.5, -1, 42.8, 57.5], mobil: [16, 42.4, 68.6, 27.5] }, // the window opening (the California layer's box)
-    lag: {
-      desktop: [{ id: "bilde", src: "assets/notteverden-film/nan-film-kjokken-desktop.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
-      mobil: [{ id: "bilde", src: "assets/notteverden-film/nan-film-kjokken-mobil.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
-    } },
-  // punkt: his chest emblem
-  { id: "heltnotta", varighet: 2.0, inn: "vindu", format: F, fokus: MIDT, punkt: { desktop: [62, 40], mobil: [58, 32] }, lag: bilde("heltnotta") },
+    lag: bilde("kjokken") },
+  // punkt: his chest emblem. Two layers: the empty dusk sky over the orchard (bak) and Helt Nøtta (motiv, box printed by
+  // tools/film-finale.py), who snaps in and keeps flying forward a little (dybde < 0: he drifts right, the way he faces)
+  { id: "heltnotta", varighet: 2.0, inn: "vindu", format: PLATE, fokus: MIDT, punkt: { desktop: [62, 40], mobil: [58, 32] }, lag: {
+    desktop: [
+      { id: "bak", ...fil("heltnotta-bak-desktop"), z: 1, box: [0, 0, 100, 100], fit: "cover" },
+      { id: "motiv", ...fil("heltnotta-motiv-desktop"), z: 2, box: [7.062, 1.117, 82.312, 66.927], dybde: -0.5 },
+    ],
+    mobil: [
+      { id: "bak", ...fil("heltnotta-bak-mobil"), z: 1, box: [0, 0, 100, 100], fit: "cover" },
+      { id: "motiv", ...fil("heltnotta-motiv-mobil"), z: 2, box: [2.111, 8.266, 96.0, 42.946], dybde: -0.5 },
+    ],
+  } },
   // Helt Nøtta glides down into his rest place in the hero; the box is his rest rect in the hero SVG's viewBox, as % of the
   // picture (the picture and the SVG share the same 2:1 box). fra: where he comes from, in % of the picture.
   { id: "himmel", varighet: 2.5, inn: "sky", hero: true, sky: S + "sky-band.webp", lag: (() => {
