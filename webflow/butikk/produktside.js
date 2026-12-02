@@ -34,6 +34,7 @@
     '.nan-smuler a{color:inherit;-webkit-text-fill-color:currentColor;text-decoration:none;border-bottom:1.5px solid transparent;transition:border-color .2s}' +
     '.nan-smuler a:hover,.nan-smuler a:focus-visible{border-bottom-color:currentColor}' +
     '.nan-smuler [aria-current]{opacity:1;font-weight:500}' +
+    '@media (max-width:479px){.nan-smuler li:first-child{display:none}.nan-smuler li:nth-child(2)::before{display:none}}' +
     '.nan-relatert{padding:5rem 0 6rem;position:relative}' +
     '.nan-relatert_topp{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:2.5rem}' +
     '.nan-relatert_eyebrow{font-family:Dmmono,"DM Mono",monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem;opacity:.8}' +
@@ -116,6 +117,13 @@
     return ut.join('\n');
   }
 
+  // Gavepakkene har ingen egen verden; på /produkter står de i «mango» (siden). Samme farger her,
+  // ellers arver de produktsidens verden.
+  var MANGO = { topp: '#ffeed3', midt: '#ffc86d', bunn: '#ffb02e', tekst: '#4c350e' };
+  function nøytral(a) {
+    for (var k in MANGO) a.style.setProperty('--_verdener---verden-' + k, MANGO[k]);
+  }
+
   function bygg(doc) {
     var valg = PAR[SLUG];
     if (!valg) return;
@@ -126,6 +134,7 @@
       a = document.importNode(a, true);
       a.setAttribute('href', '/produkt/' + s);
       if (VERDEN[s]) a.classList.add('verden-' + VERDEN[s]);
+      else nøytral(a);
       var cta = a.querySelector('.produkt-kort_cta');
       if (cta && /^gledespakke/.test(s)) cta.textContent = 'Se pakken →';
       kort.push(a);
