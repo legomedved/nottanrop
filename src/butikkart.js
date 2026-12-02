@@ -607,6 +607,8 @@ class Butikkart {
       const b = el("button", { type: "button", class: "bk-btn bk-btn-ghost" }, act);
       b.innerHTML = `Les mer om stedet <span aria-hidden="true">↓</span>`;
       b.addEventListener("click", () => {
+        const mer = s.el.querySelector('.fh-stop_toggle[aria-expanded="false"]'); // the page folds the details under "Mer info"
+        if (mer) mer.click();
         s.el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
         s.el.classList.add("bk-flash");
         setTimeout(() => s.el.classList.remove("bk-flash"), 2600);
