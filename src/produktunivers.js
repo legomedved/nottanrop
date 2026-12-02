@@ -34,7 +34,7 @@ function bygg(stage, cfg, hvilken) {
   cfg.lag[hvilken].forEach((l) => {
     const box = el("div", "nan-pu-lag" + (l.fit === "cover" ? " nan-pu-lag--cover" : ""), plate);
     box.setAttribute("data-lag", l.id);
-    box.style.cssText = `left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%;z-index:${l.z}`;
+    box.style.cssText = `left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%;z-index:${l.z}` + (l.blend ? `;mix-blend-mode:${l.blend}` : "");
     const img = el("img", "", box); img.alt = ""; img.decoding = "async";
     loads.push(new Promise((res) => {
       img.onload = res;

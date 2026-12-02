@@ -5,7 +5,7 @@
 
   format: the art's width/height per crop. The art sits on a plate of that format that covers the hero
   (like object-fit: cover), anchored at fokus [x%, y%].
-  Layer: { id, src (relative to the repo root), z, box: [x, y, w, h] in % of the plate, fit: "contain" | "cover" }
+  Layer: { id, src (relative to the repo root), z, box: [x, y, w, h] in % of the plate, fit: "contain" | "cover", blend?: CSS mix-blend-mode for an overprinted ink plate }
   id "glass" is the jar. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
 */
 const S = "assets/produktunivers/mandelykke/skisse/nan-skisse-mandelykke-";
@@ -20,17 +20,24 @@ export const PRODUKTER = {
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: "agner",
     alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet.",
-    // sketch for Lego's review (Task 2 gate): the scene is one plate, the jar is cut out on top of it
-    format: { desktop: 1344 / 752, mobil: 752 / 1344 },
+    // sketch v2 for Lego's review (Task 2 gate): the room with an empty window; behind it California,
+    // the Nesodden plate overprinted in one aqua ink (multiply), and Helt Nøtta small in the sky; the jar is the real Mandelykke jar redrawn in print style
+    format: { desktop: 1344 / 752, mobil: 752 / 1546 },
     fokus: { desktop: [72, 50], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "rom", src: S + "rom-desktop.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: S + "glass-desktop.webp", z: 4, box: [71.06, 47.21, 17.11, 37.9] },
+        { id: "california", src: S + "california.webp", z: 1, box: [53.5, -1, 42.8, 57.5], fit: "cover" },
+        { id: "fjordplate", src: S + "fjordplate.webp", z: 2, box: [53.5, -1, 42.8, 57.5], fit: "cover", blend: "multiply" },
+        { id: "heltnotta", src: S + "heltnotta.webp", z: 3, box: [82, 9, 7, 8.83] },
+        { id: "rom", src: S + "rom3-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: S + "glass3.webp", z: 5, box: [66.2, 41, 14.58, 40] },
       ],
       mobil: [
-        { id: "rom", src: S + "rom-mobil.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: S + "glass-mobil.webp", z: 4, box: [41.89, 67.34, 34.57, 19.72] },
+        { id: "california", src: S + "california.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
+        { id: "fjordplate", src: S + "fjordplate.webp", z: 2, box: [16, 42.4, 68.6, 27.5], fit: "cover", blend: "multiply" },
+        { id: "heltnotta", src: S + "heltnotta.webp", z: 3, box: [62, 45, 14, 4.8] },
+        { id: "rom", src: S + "rom3-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: S + "glass3.webp", z: 5, box: [43, 68, 24.1, 18] },
       ],
     },
   },

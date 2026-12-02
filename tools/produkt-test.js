@@ -58,6 +58,8 @@ function check(name, ok, detail) {
         stickerHidden: sticker ? getComputedStyle(sticker).display === "none" || sticker.closest("[hidden]") !== null || getComputedStyle(sticker.parentElement).display === "none" : true,
         sw: document.documentElement.scrollWidth, iw: innerWidth, btnH: btn ? btn.getBoundingClientRect().height : 0,
         hit,
+        heroH: hero.getBoundingClientRect().height, vh: innerHeight,
+        blends: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].filter((l) => l.blend).map((l) => { const n = stage && stage.querySelector('[data-lag="' + l.id + '"]'); return [l.id, l.blend, n ? getComputedStyle(n).mixBlendMode : null]; }) : [],
         plate: (() => { const pl = stage && stage.querySelector(".nan-pu-plate"); if (!pl) return null; const a = pl.getBoundingClientRect(), b = stage.getBoundingClientRect();
           return { ratio: a.width / a.height, want: P ? P.format[innerWidth < 768 ? "mobil" : "desktop"] : 0, covers: a.left <= b.left + 0.5 && a.top <= b.top + 0.5 && a.right >= b.right - 0.5 && a.bottom >= b.bottom - 0.5 }; })(),
         overlap: jr ? !(text.right <= jr.left || jr.right <= text.left || text.bottom <= jr.top || jr.bottom <= text.top) : null,
@@ -69,6 +71,8 @@ function check(name, ok, detail) {
     check(crop + ": no sideways scroll", r.sw <= r.iw, r);
     check(crop + ": buy button at least 44 px tall", r.btnH >= 44, r);
     check(crop + ": art plate keeps its format and covers the hero", !!r.plate && Math.abs(r.plate.ratio / r.plate.want - 1) < 0.01 && r.plate.covers, r.plate);
+    check(crop + ": overprinted plates blend as configured", r.blends.length > 0 && r.blends.every(([, want, got]) => want === got), r.blends);
+    check(crop + ": hero fills the screen, no taller", Math.abs(r.heroH - Math.min(r.vh, 980)) <= 1, [r.heroH, r.vh]);
     check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
     if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
     await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
