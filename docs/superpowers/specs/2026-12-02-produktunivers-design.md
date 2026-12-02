@@ -60,7 +60,8 @@ Slots: Hero · Hour · Field · Creature · Ingredients and why (almond and salt
 
 ### 5.2 Hero
 - **Scene:** a friend's kitchen table on an ordinary Tuesday at dusk. One jar with a hand-tied tag, one knife, one slice, and the fjord in the window. **[proposal]**
-- **Double exposure:** the fjord in the window is printed over the almond landscape where the jar's almonds grow. Lego wants "a timeless landscape with traces of cultures". **[Lego]** `notter.json` says California, Central Valley (*antatt*). The drawn landscape follows the confirmed origin. **[verify]** If unconfirmed at build time, use the Mediterranean almond hills, labelled as the almond's homeland, not ours.
+- **Double exposure:** the fjord in the window is printed over the almond landscape where the jar's almonds grow: **California, Central Valley**, confirmed by Lego on 2 Dec 2026. The almonds now come from a new supplier, not Eldorado, and are organic. **[Lego]** Lego wants "a timeless landscape with traces of cultures". **[Lego]**
+- **The jar is drawn into the scene**, standing on the table in perspective, not the flat sticker. The hero becomes a full scene; the name, line and buy button sit in the dusk sky. **The Webflow hero layout is rebuilt for this.** **[Lego]** The drip sticker keeps its role on the product cards.
 - **Helt Nøtta:** at most a small cameo, for example a cape corner at the window, or him delivering the gift jar in the distance over the fjord. Never the subject. **[proposal]**
 - **Opening animation:** roasted almonds tumble into the frame. Their skins and chaff lift off as printed plates and drift up and away, then the double exposure registers (plates slide into register, as in Nøtteverden), and the jar remains. It replaces Mandelykke's current "thrown pieces" config. No blur: ink speed lines and offset plates, per the codex. With `prefers-reduced-motion`, the final frame only. **[proposal]**
 
@@ -70,9 +71,10 @@ Slots: Hero · Hour · Field · Creature · Ingredients and why (almond and salt
 - **Creature:** the honeybee. Fact to source: how far almond orchards depend on bee pollination. **[verify]**
 - **Ingredients and why:** almond ("the whole taste"), salt ("so you can taste it"). The copy is placeholder and needs Lego's voice.
 - **Process:** roast, separate the chaff, grind. The "extra jar" belongs here: Barbora's overfilled blender.
-- **Shadow:** if the origin is California, it's almond orchards and water, honestly and briefly, with a source. **[verify]** Lego approves the wording.
+- **Shadow:** California's almond orchards and water, honestly and briefly, with a source. **[verify]** Lego approves the wording. The organic almonds can be part of the answer, but see the next point.
+- **The word "organic" [verify before use]:** the product isn't certified. Whether an uncertified product may say "økologiske mandler" anywhere, even in the ingredient list, must be checked against Mattilsynet's / Debio's rules first. Until then, the page doesn't say it.
 - **Recipe:** "En helt vanlig tirsdag" (a perfectly ordinary Tuesday), an everyday lunch.
-- **Gift:** "Ta med et glass" (bring a jar), **only** if Nøttanrop actually offers gift wrapping or a card. Otherwise this becomes the line under the hero, without a button.
+- **Gift:** gift wrapping isn't offered today, so "Ta med et glass" (bring a jar) is a **line of text, no button**, for the pilot. Later the gift wrapping becomes the mycelium tube: one design for one jar or three, reusable (the packaging project). Then the line becomes an add-to-cart option. **[Lego]**
 
 ### 5.4 Copy
 All copy in Norwegian. The hero tagline is a placeholder until Lego writes it. Alt text: one sentence that describes the scene.
@@ -103,7 +105,7 @@ All copy in Norwegian. The hero tagline is a placeholder until Lego writes it. A
 ## 9. Calls made after the builder check (Claude's, correctable)
 
 - **Order of work:** sketches before production. The hero scene and opening are shown to Lego as rough mockups (a local prototype) before any expensive Magnific production. The final art follows only after he approves.
-- **Staged launch:** the pilot can go live when the hero, hour, ingredients, process and recipe are ready. A slot whose facts aren't sourced yet (creature fact, shadow, field fact) is hidden, not filled with guesses. If the origin is unconfirmed, the shadow slot is left out.
+- **Staged launch:** the pilot can go live when the hero, hour, ingredients, process and recipe are ready. A slot whose facts aren't sourced yet (creature fact, shadow, field fact) is hidden, not filled with guesses.
 - **Fact research:** Claude researches and cites sources; Lego approves the wording.
 - **Hour strip:** shows the six jars in section 2. Links go to their current pages, even if those still use the old template. Products outside the six (gift packs, upcoming jars, Hjernetrim in `produkt-hero.js`) don't appear in the strip this round.
 
