@@ -252,11 +252,13 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
   }
   {
     const { ctx, p } = await side({ navn: "uten-kjokken", route: /nan-film-kjokken/ });
-    const t0 = Date.now();
     await p.goto(url(), { waitUntil: "domcontentloaded" });
+    // counted from the film's own start (a live page takes longer than the local one to get there)
+    await p.waitForFunction(() => { const o = document.getElementById("nvf"); return !o || o.dataset.start; }, null, { timeout: 8000 }).catch(() => {});
+    const t0 = Date.now();
     await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 13000 }).catch(() => {});
     const s = (Date.now() - t0) / 1000;
-    check("shot 3 (kitchen) blocked: the film hands off early, before 12.5 s", s < 6 && (await overlay(p)) === null, s);
+    check("shot 3 (kitchen) blocked: the film hands off at the kitchen, within 6 s of its start", s < 6 && (await overlay(p)) === null, s);
     await ctx.close();
   }
   {
@@ -324,7 +326,9 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     const filer = [], vent = [];
     p.on("response", (r) => { const u = new URL(r.url()).pathname; if (u.includes(ART)) vent.push(r.body().then((b) => filer.push({ u, n: b.length }), () => {})); });
     await p.goto(url(), { waitUntil: "domcontentloaded" });
-    await p.waitForTimeout(4600); // into the kitchen: bee, bread, kitchen and Helt Nøtta have been asked for
+    // into the kitchen, and every still of bee, bread, kitchen and Helt Nøtta has its source chosen
+    await p.waitForFunction(() => { const o = document.getElementById("nvf"); if (!o) return true; if (o.dataset.skudd !== "kjokken") return false;
+      return [...o.querySelectorAll(".nvf-skudd:not([data-skudd=himmel]) img")].every((i) => i.currentSrc); }, null, { timeout: 12000, polling: 50 }).catch(() => {});
     const valgt = await p.evaluate(() => [...document.querySelectorAll("#nvf .nvf-skudd")].map((s) => ({ id: s.dataset.skudd, lag: [...s.querySelectorAll("[data-lag]")].map((l) => l.dataset.lag), bilder: [...s.querySelectorAll("img")].map((i) => i.currentSrc) })));
     await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 15000 }).catch(() => {});
     await Promise.all(vent);
@@ -339,7 +343,7 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     check("mobile film bytes ≤1.2 MB", sum > 0 && sum <= 1.2 * 1024 * 1024, sum);
     const d = await hentFilm(DESKTOP, "t6-desktop");
     const stills = d.valgt.filter((s) => ["bie", "brod", "kjokken", "heltnotta"].includes(s.id)).flatMap((s) => s.bilder);
-    check("desktop (AVIF browser): every film still is the .avif final", stills.length >= 5 && stills.every((u) => /\/assets\/notteverden-film\/[^/]+\.avif$/.test(new URL(u).pathname)), stills);
+    check("desktop (AVIF browser): every film still is the .avif final", stills.length >= 5 && stills.every((u) => u && /\/assets\/notteverden-film\/[^/]+\.avif$/.test(new URL(u).pathname)), stills);
     check("no sketch is requested any more", !d.filer.concat(m.filer).some((f) => f.u.includes(ART + "skisse/")), d.filer.map((f) => f.u));
     const h = d.valgt.find((s) => s.id === "heltnotta");
     check("Helt Nøtta's shot is two layers: the empty sky (bak) and him (motiv)", !!h && h.lag.join() === "bak,motiv", h);

@@ -10,7 +10,8 @@ import { sluttRamme, skjulRuter, tegnRuter } from "./overlevering.js";
 
 const UT_MS = 600;            // the overlay's fade-out at the hand-off
 const VENT_START_MS = 1500;   // shot 1 must be ready by then, or the film hands off at once
-const BORTE_MS = 1000;        // tab hidden longer than this: hand off on return
+const BORTE_MS = 1000;
+const FORUT = 2;              // shots whose pictures are requested ahead of the one on screen        // tab hidden longer than this: hand off on return
 const MOBIL = "(max-width: 767px)";
 const VINTERBRO = [868 / 2048, 812 / 1024]; // where the routes meet, in the hero SVG's viewBox
 
@@ -107,6 +108,11 @@ export function spillFilm(rot, skudd, opts) {
       svar(hvordan);
     }, UT_MS);
   }
+  // pictures are requested FORUT shots ahead of the one on screen: one shot ahead left the kitchen only the bread's 1.8 s
+  // to arrive on a real network (staging, 2026-12-02); the bytes are the same, they are only asked for earlier
+  function forut(i) {
+    for (let j = i + 1; j <= i + FORUT && j < byggde.length; j++) { byggde[j].last(); if (byggde[j].k.sky) skyLast(); }
+  }
   function hopp() { slutt("hoppet"); }
   function synlig() {
     if (document.hidden) skjultFra = performance.now();
@@ -146,7 +152,7 @@ export function spillFilm(rot, skudd, opts) {
     tl = gsap.timeline({ paused: true, onComplete: () => slutt("slutt") });
     byggde.forEach((b, i) => {
       const c = cues[i], neste = cues[i + 1] !== undefined ? cues[i + 1] : lengde;
-      tl.call(() => { rot.dataset.skudd = b.k.id; if (byggde[i + 1]) { byggde[i + 1].last(); if (byggde[i + 1].k.sky) skyLast(); } }, null, c);
+      tl.call(() => { rot.dataset.skudd = b.k.id; forut(i); }, null, c);
       if (i === 0) { inn(b, 0); tl.to(b.node, { scale: tak(b, 1.25), duration: neste - 0.5, ease: "sine.inOut" }, 0); return; }
       const a = byggde[i - 1], dx = a.U[0] - b.P[0], dy = a.U[1] - b.P[1];
       const sjekk = (at) => tl.call(() => { if (!b.klar || (b.k.inn === "sky" && !skyKlar)) hopp(); }, null, at);
@@ -203,8 +209,7 @@ export function spillFilm(rot, skudd, opts) {
   skjulRuter(opts.svg);
   window.addEventListener("resize", hopp);
   document.addEventListener("visibilitychange", synlig);
-  byggde[0].last();
-  if (byggde[1]) byggde[1].last();
+  forut(-1);
   himmel.last(); // the page loads this picture anyway; asking now means it is there for any hand-off
   const start = performance.now();
   (function vent() {
