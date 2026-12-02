@@ -19,6 +19,8 @@ export const PRODUKTER = {
     aksent: "#FF7A2A",
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: "agner",
+    // plates that stay a little out of register at rest (px), like every printed asset
+    hvile: { fjordplate: [2, 1.5] },
     alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet.",
     // sketch v2 for Lego's review (Task 2 gate): the room with an empty window; behind it California,
     // the Nesodden plate overprinted in one aqua ink (multiply), and Helt Nøtta small in the sky; the jar is the real Mandelykke jar redrawn in print style

@@ -21,3 +21,7 @@
 @media (max-width: 767px) {
   .nan-pu .section-produkt-hero_text { max-width: none; }
 }
+/* the opening's loose pieces: almonds and their chaff (camel, with the orange plate printed 2 px off) */
+.nan-pu .nan-pu-mandel, .nan-pu .nan-pu-agn { position: absolute; left: 0; top: 0; z-index: 6; will-change: transform; }
+.nan-pu .nan-pu-mandel { background: center / contain no-repeat; }
+.nan-pu .nan-pu-agn { background: #c49a6c; border-radius: 50% 40% 55% 45%; border: 1.5px solid #5a3a1c; box-shadow: 2px 1.5px 0 rgba(255, 122, 42, .55); }

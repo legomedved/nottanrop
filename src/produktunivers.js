@@ -9,6 +9,7 @@
 */
 import css from "./produktunivers.css";
 import { PRODUKTER } from "./produkter.js";
+import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 
 const scriptSrc = document.currentScript && document.currentScript.src;
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
@@ -57,10 +58,19 @@ export function mountHero(section, cfg, opts) {
   const first = bygg(stage, cfg, naa);
   const api = { stage, plate: first.plate, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
   api.ready = Promise.race([first.loaded, new Promise((r) => setTimeout(r, VENT_MS))]);
+  const aapning = !api.reduce && window.gsap && cfg.aapning && AAPNINGER[cfg.aapning];
+  if (aapning) {
+    api.tl = aapning(stage, api.layers, cfg, { base: BASE() });
+    api.ready.then(() => { if (api.tl) api.tl.play(); });
+  } else finalFrame(api.layers, cfg);
+  // a resize stops the opening and shows the final frame for the new size
   window.addEventListener("resize", () => {
+    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel")); ryddLost(stage); }
     const ny = crop();
-    if (ny === naa) return legg(stage, api.plate, cfg, ny);
-    naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers;
+    if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; }
+    else legg(stage, api.plate, cfg, ny);
+    if (window.gsap) window.gsap.set(Object.values(api.layers), { clearProps: "transform,opacity" });
+    finalFrame(api.layers, cfg);
   });
   return api;
 }
@@ -73,5 +83,5 @@ export function boot() {
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
 
-window.NanProduktunivers = { boot, mountHero, produkter: PRODUKTER };
+window.NanProduktunivers = { boot, mountHero, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
