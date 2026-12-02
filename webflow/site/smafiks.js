@@ -9,11 +9,13 @@
  * 3. Same-page anchor links (#glassene, #dognet …): one tap is enough in
  *    Safari. We handle the jump ourselves in the capture phase so Webflow's
  *    scroll animation and CSS scroll-behavior can't fight each other.
+ * 4. Om oss: a label card whose back has no photo yet shows that person's
+ *    squirrel and «Foto av … kommer». Put a real image in and this steps aside.
  */
 (function () {
   "use strict";
   if (window.NanSmafiks) return;
-  window.NanSmafiks = { v: "1.0.0" };
+  window.NanSmafiks = { v: "1.1.0" };
 
   var css =
     /* 1 – strike */
@@ -24,12 +26,43 @@
     /* 2 – kjøkken hero */
     ".verden-kjokken h1.why-donutland-hero{text-shadow:.035em .035em 0 #1b1108,0 0 .25em rgba(27,17,8,.55),0 0 .7em rgba(27,17,8,.35)}" +
     /* 3 – no double-tap-zoom ambiguity on anchor buttons */
-    "a[href^='#']{touch-action:manipulation}[data-nan-anker]:focus{outline:none}";
+    "a[href^='#']{touch-action:manipulation}[data-nan-anker]:focus{outline:none}" +
+    /* 4 – Om oss: an empty label back shows the squirrel until the real photo is in */
+    ".oo-label__back .nan-ekorn-bak{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:.8rem;margin:0;height:100%;min-height:0;box-sizing:border-box;padding:1.6rem 1.2rem 1.4rem;" +
+    "background:radial-gradient(circle at 50% 42%,#fff1e9 0,#f5e0c6 62%)}" +
+    ".oo-label__back .nan-ekorn-bak img{width:auto;max-width:78%;height:100%;max-height:100%;min-height:0;object-fit:contain;" +
+    "transform:rotate(-4deg);filter:drop-shadow(4px 6px 0 rgba(90,58,28,.18))}" +
+    ".nan-ekorn-bak p{margin:0;font:700 .72rem/1.45 'Space Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5a3a1c;text-align:center}";
 
   var st = document.createElement("style");
   st.id = "nan-smafiks";
   st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
+
+  /* 4 – fill empty label backs (Om oss) with that card's own squirrel */
+  function ekornBak() {
+    document.querySelectorAll(".oo-label").forEach(function (l) {
+      var bak = l.querySelector(".oo-label__back");
+      if (!bak || bak.querySelector("img") || bak.textContent.trim()) return;
+      var ekorn = [].slice.call(l.querySelectorAll("img")).filter(function (i) { return /ekorn/i.test(i.src); })[0];
+      if (!ekorn) return;
+      var navn = (l.querySelector(".oo-label__name") || {}).textContent || "";
+      var fig = document.createElement("figure");
+      fig.className = "nan-ekorn-bak";
+      var img = document.createElement("img");
+      img.src = ekorn.currentSrc || ekorn.src;
+      img.alt = ekorn.alt || ("" + navn + " som ekorn");
+      img.loading = "lazy";
+      var p = document.createElement("p");
+      p.textContent = "Foto av " + navn.trim() + " kommer. Inntil da: ekornet.";
+      fig.appendChild(img);
+      fig.appendChild(p);
+      bak.appendChild(fig);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ekornBak);
+  else ekornBak();
+  window.addEventListener("load", ekornBak);
 
   /* 3 – anchors */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
