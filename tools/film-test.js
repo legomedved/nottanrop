@@ -181,6 +181,20 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
         if (o && o.dataset.start) window.__start = +o.dataset.start;
         if (!o && window.__start && !window.__varighet) window.__varighet = (performance.now() - window.__start) / 1000;
       }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-start"] });
+      // every frame: some fully opaque, unclipped shot covers the whole screen (no paper, no box edges)
+      window.__hull = [];
+      const dekket = () => {
+        const o = document.getElementById("nvf");
+        if (o && o.dataset.start && o.style.opacity !== "0") {
+          const ok = [...o.querySelectorAll(".nvf-skudd")].some((n) => {
+            const cs = getComputedStyle(n), r = n.getBoundingClientRect();
+            return +cs.opacity >= 0.99 && (cs.clipPath === "none" || !cs.clipPath) && r.left <= 0.5 && r.top <= 0.5 && r.right >= innerWidth - 0.5 && r.bottom >= innerHeight - 0.5;
+          });
+          if (!ok && window.__hull.length < 5) window.__hull.push({ t: +((performance.now() - +o.dataset.start) / 1000).toFixed(2), skudd: o.dataset.skudd });
+        }
+        if (!window.__varighet) requestAnimationFrame(dekket);
+      };
+      requestAnimationFrame(dekket);
       window.__storst = 0;
       const maal = () => { document.querySelectorAll("#nvf img").forEach((i) => { if (i.naturalWidth) window.__storst = Math.max(window.__storst, i.getBoundingClientRect().width / i.naturalWidth); }); requestAnimationFrame(maal); };
       requestAnimationFrame(maal);
@@ -199,6 +213,8 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     const ids = t.skudd.map((x) => x.id);
     check(navn + ": shots in order bie, brod, kjokken, heltnotta, himmel", ids.join() === "bie,brod,kjokken,heltnotta,himmel", ids);
     check(navn + ": each shot starts on its cue (±0.4 s)", t.skudd.every((x) => Math.abs(x.t - forventet[x.id]) <= 0.4), t.skudd);
+    const hull = await p.evaluate(() => window.__hull);
+    check(navn + ": on every frame a whole, opaque shot covers the screen (no paper or box edge shows)", hull.length === 0, hull);
     if (navn === "desktop") {
       const varighet = await p.evaluate(() => window.__varighet);
       check("film runs 10–12.5 s, then the overlay is removed", varighet >= 10 && varighet <= 12.5, varighet);

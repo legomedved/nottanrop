@@ -3,9 +3,9 @@
   Shot: { id, varighet (s), format {desktop, mobil} (art width/height), fokus {desktop, mobil} [x%, y%],
           lag {desktop: Layer[], mobil: Layer[]} (see src/plate.js), punkt {desktop, mobil} [x%, y%] of the plate:
           the match point the cut flies into or out of (ut, optional: a different point to leave by), inn: how the shot arrives:
-          "form" (match cut on a shape: the old shot flies into its punkt, the new one grows out of it),
+          "form" (match cut on a round shape, as an iris: the new shot opens out of the old shot's round centre),
           "trekk" (pull back: the new shot starts close on its punkt and pulls out),
-          "vindu" (push through: the old shot pushes into its punkt, the new one opens from it),
+          "vindu" (through the window: the old shot pushes towards its ut point, the new one opens out of its vindu box),
           "sky" (a band of printed cloud wipes up the screen and the shot is swapped behind it) }
   The last shot, himmel, has no art of its own: it is the live hero picture (hero: true), placed exactly where the page draws it.
   sky (on the shot that arrives by "sky"): the cloud band picture, stacked into a bank that wipes up the screen.
@@ -30,6 +30,7 @@ export const SKUDD = [
   // ut: Helt Nøtta in the window (we push through to him)
   { id: "kjokken", varighet: 1.5, inn: "trekk", format: { desktop: 1344 / 752, mobil: 752 / 1546 }, fokus: MIDT,
     punkt: { desktop: [55, 78], mobil: [25, 88] }, ut: { desktop: [85.5, 13.4], mobil: [69, 47.4] },
+    vindu: { desktop: [53.5, -1, 42.8, 57.5], mobil: [16, 42.4, 68.6, 27.5] }, // the window opening (the California layer's box)
     lag: {
       desktop: [{ id: "bilde", src: "assets/notteverden-film/nan-film-kjokken-desktop.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
       mobil: [{ id: "bilde", src: "assets/notteverden-film/nan-film-kjokken-mobil.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],

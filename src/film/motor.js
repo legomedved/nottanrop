@@ -38,6 +38,9 @@ export function spillFilm(rot, skudd, opts) {
     let lag, P;
     if (k.hero) {
       plasserHimmel(plate, opts.heroImg);
+      // around the picture: the hero's own background (on the live page the see-through nav sits over it), not paper
+      const bg = opts.hero && getComputedStyle(opts.hero).backgroundColor;
+      if (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent") node.style.background = bg;
       lag = [{ id: "bilde", src: opts.heroImg.currentSrc || opts.heroImg.src, z: 1, box: [0, 0, 100, 100], fit: "cover" }].concat(k.lag ? k.lag[crop] : []);
       const s = opts.svg && opts.svg.getBoundingClientRect();
       P = s && s.width ? [s.left + VINTERBRO[0] * s.width, s.top + VINTERBRO[1] * s.height] : [plate.offsetLeft + plate.offsetWidth / 2, plate.offsetTop + plate.offsetHeight / 2];
@@ -49,14 +52,19 @@ export function spillFilm(rot, skudd, opts) {
     const b = byggLag(plate, lag, opts.base, { klasse: "nvf-lag", utsett: true });
     const U = !k.hero && k.ut ? [plate.offsetLeft + plate.offsetWidth * k.ut[crop][0] / 100, plate.offsetTop + plate.offsetHeight * k.ut[crop][1] / 100] : P;
     const byggd = { k, node, plate, P, U, layers: b.layers, last: b.last, klar: false };
-    b.loaded.then(() => { byggd.klar = !plate.querySelector(".nan-pu-feil"); }); // a picture that failed is not ready
+    // ready = every picture loaded and decoded (a shot hidden at opacity 0 is not decoded by the browser, so a hard cut
+    // to it would show one blank frame); a picture that failed is not ready
+    b.loaded.then(() => {
+      if (plate.querySelector(".nan-pu-feil")) return;
+      return Promise.all([...plate.querySelectorAll("img")].map((im) => (im.decode ? im.decode().catch(() => {}) : null))).then(() => { byggd.klar = true; });
+    });
     gsap.set(node, { opacity: i === 0 ? 1 : 0, transformOrigin: `${P[0]}px ${P[1]}px` });
     return byggd;
   });
   // the cloud bank: the band picture stacked with overlaps until it is taller than the screen; opaque where the bands overlap
   const W = window.innerWidth, skyK = skudd.find((k) => k.sky);
   const sky = el("div", "nvf-sky", scene);
-  const bw = Math.max(W * 1.1, H * 1.2), bh = bw * 576 / 1344, steg = bh * 0.42, antall = Math.ceil((H * 1.4) / steg) + 1;
+  const bw = Math.max(W * 1.1, H * 1.2), bh = bw * 576 / 1344, steg = bh * 0.42, antall = Math.ceil((H * 2.4) / steg) + 1;
   sky.style.cssText = `position:absolute;left:${(W - bw) / 2}px;width:${bw}px;height:${steg * (antall - 1) + bh}px;top:0;z-index:50`;
   let skyKlar = !skyK, skyLast = () => {};
   if (skyK) {
@@ -66,7 +74,7 @@ export function spillFilm(rot, skudd, opts) {
       im.style.cssText = `position:absolute;left:0;top:${j * steg}px;width:${bw}px;height:${bh}px`;
       bilder.push(im);
     }
-    bilder[0].onload = () => { skyKlar = true; };
+    bilder[0].onload = () => { bilder[0].decode().catch(() => {}).then(() => { skyKlar = true; }); };
     skyLast = () => bilder.forEach((im) => { if (!im.src) im.src = opts.base + skyK.sky; });
   }
   gsap.set(sky, { y: H * 1.05 });
@@ -118,44 +126,75 @@ export function spillFilm(rot, skudd, opts) {
     });
   }
 
+  // a scale capped so the shot's picture is never drawn past 2x its own pixels (the film's stills are all NATUR wide);
+  // never below 1, so the shot still covers the screen
+  const NATUR = { desktop: 1344, mobil: 752 };
+  const tak = (b, s) => Math.max(1, Math.min(s, 2 / (b.plate.offsetWidth / NATUR[crop])));
+
+  // the offset (dx, dy) clamped so a shot at scale s (about its punkt) still covers the whole screen. The shot clips to
+  // its own box (overflow hidden), so it is the box that has to cover, not the (larger) plate inside it
+  function dekk(b, s, dx, dy) {
+    const [px, py] = b.P;
+    const L = 0, T = 0, R = b.node.clientWidth, B = b.node.clientHeight;
+    const kl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const m = 2; // px of overlap past every edge, so subpixel rounding never leaves a hairline of paper
+    return [kl(dx, W + m - px - s * (R - px), -m - px - s * (L - px)), kl(dy, H + m - py - s * (B - py), -m - py - s * (T - py))];
+  }
+
   function bygg() {
     tl = gsap.timeline({ paused: true, onComplete: () => slutt("slutt") });
     byggde.forEach((b, i) => {
       const c = cues[i], neste = cues[i + 1] !== undefined ? cues[i + 1] : lengde;
       tl.call(() => { rot.dataset.skudd = b.k.id; if (byggde[i + 1]) { byggde[i + 1].last(); if (byggde[i + 1].k.sky) skyLast(); } }, null, c);
-      if (i === 0) { inn(b, 0); tl.to(b.node, { scale: 1.25, duration: neste - 0.5, ease: "sine.inOut" }, 0); return; }
+      if (i === 0) { inn(b, 0); tl.to(b.node, { scale: tak(b, 1.25), duration: neste - 0.5, ease: "sine.inOut" }, 0); return; }
       const a = byggde[i - 1], dx = a.U[0] - b.P[0], dy = a.U[1] - b.P[1];
       const sjekk = (at) => tl.call(() => { if (!b.klar || (b.k.inn === "sky" && !skyKlar)) hopp(); }, null, at);
       // the old shot leaves by its exit point: move its transform origin there while it sits at scale 1
-      if (a.U !== a.P) tl.set(a.node, { transformOrigin: `${a.U[0]}px ${a.U[1]}px` }, c - (b.k.inn === "vindu" ? 0.71 : 0.51));
+      if (a.U !== a.P) tl.set(a.node, { transformOrigin: `${a.U[0]}px ${a.U[1]}px` }, c - (b.k.inn === "vindu" ? 0.81 : 0.91));
       if (b.k.inn === "form") {
-        sjekk(c - 0.5);
-        tl.to(a.node, { scale: 1.7, duration: 0.5, ease: "power2.in" }, c - 0.5).to(a.node, { opacity: 0, duration: 0.35, ease: "none" }, c - 0.35);
-        tl.set(b.node, { x: dx, y: dy, scale: 0.55 }, c - 0.36).to(b.node, { opacity: 1, duration: 0.35, ease: "none" }, c - 0.35)
-          .to(b.node, { x: 0, y: 0, scale: 1, duration: 0.9, ease: "power2.out" }, c - 0.35)
-          .to(b.node, { scale: 1.06, duration: Math.max(0.1, neste - c - 1.05), ease: "sine.inOut" }, c + 0.55);
-        inn(b, c - 0.35);
-      } else if (b.k.inn === "trekk") {
-        sjekk(c - 0.5);
-        tl.to(a.node, { scale: 0.4, duration: 0.6, ease: "power2.inOut" }, c - 0.5).to(a.node, { opacity: 0, duration: 0.35, ease: "none" }, c - 0.25);
-        tl.set(b.node, { x: dx, y: dy, scale: 1.6 }, c - 0.51).to(b.node, { opacity: 1, duration: 0.3, ease: "none" }, c - 0.5)
-          .to(b.node, { x: 0, y: 0, scale: 1, duration: 1.0, ease: "power2.inOut" }, c - 0.5);
-        inn(b, c - 0.5);
-      } else if (b.k.inn === "vindu") {
-        sjekk(c - 0.7);
-        tl.to(a.node, { scale: 1.6, duration: 0.7, ease: "power2.in" }, c - 0.7).to(a.node, { opacity: 0, duration: 0.3, ease: "none" }, c - 0.3);
-        tl.set(b.node, { x: dx, y: dy, scale: 0.6 }, c - 0.31).to(b.node, { opacity: 1, duration: 0.3, ease: "none" }, c - 0.3)
-          .to(b.node, { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.out" }, c - 0.3)
-          .to(b.node, { scale: 1.08, duration: Math.max(0.1, neste - c - 1.4), ease: "sine.inOut" }, c + 0.5);
-        inn(b, c - 0.3);
-      } else { // "sky": the cloud band wipes up; the shot is swapped while it covers the screen
+        // match cut on a round shape, as an iris: the old shot pushes into its round centre, and the new shot opens out of
+        // that circle, its own round shape (the swirl) sitting where the old one was; the old shot stays under it, opaque
         sjekk(c - 0.9);
-        tl.to(a.node, { y: -H * 0.35, scale: 0.85, duration: 0.9, ease: "power1.in" }, c - 0.9);
+        const r0 = Math.min(W, H) * 0.11, s0 = 1.2, R = Math.hypot(W, H);
+        const sirkel = (r) => `circle(${r / s0}px at ${b.P[0]}px ${b.P[1]}px)`;
+        tl.to(a.node, { scale: tak(a, 1.6), duration: 0.9, ease: "power2.in" }, c - 0.9);
+        tl.set(b.node, { opacity: 1, x: dx, y: dy, scale: s0, clipPath: sirkel(r0) }, c - 0.3)
+          .to(b.node, { clipPath: `circle(${R * 1.2}px at ${b.P[0]}px ${b.P[1]}px)`, duration: 0.8, ease: "power2.in" }, c - 0.3)
+          .to(b.node, { x: 0, y: 0, scale: 1, duration: 1.0, ease: "power2.inOut" }, c - 0.3)
+          .set(b.node, { clipPath: "none" }, c + 0.72).set(a.node, { opacity: 0 }, c + 0.72)
+          .to(b.node, { scale: 1.05, duration: Math.max(0.1, neste - c - 0.7), ease: "sine.inOut" }, c + 0.7);
+        inn(b, c - 0.3);
+      } else if (b.k.inn === "trekk") {
+        // pull back: the new shot arrives close on the same thing (the bread on its table) and pulls out to the room;
+        // it always covers the screen. A hard cut, no dissolve: print, not video
+        sjekk(c - 0.4);
+        const s0 = tak(b, 1.9), [x0, y0] = dekk(b, s0, dx, dy);
+        tl.set(b.node, { x: x0, y: y0, scale: s0, opacity: 1 }, c - 0.3).set(a.node, { opacity: 0 }, c - 0.3)
+          .to(b.node, { x: 0, y: 0, scale: 1, duration: 0.95, ease: "power2.inOut" }, c - 0.3); // done before the next push starts
+        inn(b, c - 0.3);
+      } else if (b.k.inn === "vindu") {
+        // through the window: the old shot pushes towards its window, and the new shot opens out of the window pane
+        sjekk(c - 0.8);
+        const v = a.k.vindu ? a.k.vindu[crop] : [40, 30, 20, 20], pl = a.plate;
+        const rekt = [pl.offsetLeft + pl.offsetWidth * v[0] / 100, pl.offsetTop + pl.offsetHeight * v[1] / 100, pl.offsetWidth * v[2] / 100, pl.offsetHeight * v[3] / 100];
+        const sp = Math.max(1, Math.min(tak(a, 1.9), (0.85 * W) / rekt[2], (0.85 * H) / rekt[3]));
+        const ut = (x, i) => a.U[i] + sp * (x - a.U[i]); // where a point of the old shot lands after the push
+        const L = ut(rekt[0], 0), T = ut(rekt[1], 1), Rr = ut(rekt[0] + rekt[2], 0), B = ut(rekt[1] + rekt[3], 1);
+        tl.to(a.node, { scale: sp, duration: 0.8, ease: "power2.in" }, c - 0.8);
+        tl.set(b.node, { opacity: 1, x: 0, y: 0, scale: 1, clipPath: `inset(${Math.max(0, T)}px ${Math.max(0, W - Rr)}px ${Math.max(0, H - B)}px ${Math.max(0, L)}px)` }, c - 0.05)
+          .to(b.node, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.7, ease: "power2.inOut" }, c - 0.05)
+          .set(b.node, { clipPath: "none" }, c + 0.7).set(a.node, { opacity: 0 }, c + 0.7)
+          .to(b.node, { scale: 1.08, duration: Math.max(0.1, neste - c - 0.2), ease: "sine.inOut" }, c);
+        inn(b, c - 0.05);
+      } else { // "sky": the cloud band wipes up; the shot is swapped while it covers the screen
+        sjekk(c - 1.0);
+        // the bank is tall enough to cover the whole screen from about c-0.4 to c; the swap sits in the middle of that
+        tl.to(a.node, { scale: "+=0.06", duration: 1.0, ease: "power1.in" }, c - 1.0); // never smaller than the screen
         const sh = sky.offsetHeight;
-        tl.to(sky, { y: -sh * 1.02, duration: 1.3, ease: "power1.inOut" }, c - 0.8);
-        tl.set(a.node, { opacity: 0 }, c - 0.15).set(b.node, { opacity: 1, scale: 1.25 }, c - 0.15)
-          .to(b.node, { scale: 1, duration: neste - c + 0.15, ease: "power2.out" }, c - 0.15);
-        inn(b, c - 0.15);
+        tl.to(sky, { y: -sh * 1.02, duration: 1.6, ease: "power1.inOut" }, c - 1.0);
+        tl.set(a.node, { opacity: 0 }, c - 0.2).set(b.node, { opacity: 1, scale: 1.25 }, c - 0.2)
+          .to(b.node, { scale: 1, duration: neste - c + 0.2, ease: "power2.out" }, c - 0.2);
+        inn(b, c - 0.2);
       }
     });
   }
