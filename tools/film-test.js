@@ -135,6 +135,121 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     await ctx.close();
   }
 
+  // ---- Task 2: shot engine, hand-off, route reveal ----
+  // the drawn rect of the hero picture, worked out here independently of the film's own sluttRamme
+  const tegnet = (p) => p.evaluate(() => {
+    const img = document.querySelector(".nh-nv__img"), b = img.getBoundingClientRect(), cs = getComputedStyle(img);
+    const nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw) return { left: b.left, top: b.top, width: b.width, height: b.height };
+    const s = cs.objectFit === "contain" ? Math.min(b.width / nw, b.height / nh) : Math.max(b.width / nw, b.height / nh);
+    const w = nw * s, h = nh * s, [px, py] = cs.objectPosition.split(" ").map((v) => parseFloat(v) / 100);
+    return { left: b.left + (b.width - w) * px, top: b.top + (b.height - h) * py, width: w, height: h };
+  });
+  const sistRamme = (p) => p.waitForFunction(() => {
+    const o = document.getElementById("nvf");
+    if (!o || o.style.opacity !== "0") return false;
+    const r = o.querySelector('.nvf-skudd[data-skudd="himmel"] .nvf-plate').getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height };
+  }, null, { timeout: 15000, polling: "raf" }).then((h) => h.jsonValue());
+  const ruter = (p) => p.evaluate(() => {
+    const hero = document.querySelector(".nh-nv");
+    const opasitet = [...hero.querySelectorAll(".route, .route-ink, .tag, .mover")].map((n) => +(+getComputedStyle(n).opacity).toFixed(2));
+    return { skjult: hero.classList.contains("nvf-ruter-skjult"), masker: hero.querySelectorAll("mask[id^=nvf-m], [mask]").length, opasitet };
+  });
+  // the routes as the page shows them without the film: what the hand-off must end on
+  let fasitRuter;
+  { const { ctx, p } = await side({ navn: "fasit" }); await p.goto(url("film=0"), { waitUntil: "load" }); fasitRuter = (await ruter(p)).opasitet.join(); await ctx.close(); }
+  const somUten = (r) => !r.skjult && r.masker === 0 && r.opasitet.join() === fasitRuter;
+  const nesten = (a, b) => ["left", "top", "width", "height"].every((k) => Math.abs(a[k] - b[k]) <= 1);
+
+  for (const [navn, vp] of [["desktop", DESKTOP], ["mobil", MOBIL]]) {
+    const { ctx, p } = await side({ navn: "film-" + navn, vp });
+    await p.addInitScript(() => {
+      window.__skudd = [];
+      new MutationObserver(() => {
+        const o = document.getElementById("nvf");
+        if (!o || !o.dataset.start || !o.dataset.skudd) return;
+        const sist = window.__skudd[window.__skudd.length - 1];
+        if (!sist || sist.id !== o.dataset.skudd) window.__skudd.push({ id: o.dataset.skudd, t: (performance.now() - +o.dataset.start) / 1000 });
+      }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-skudd", "data-start"] });
+      new MutationObserver(() => {
+        const o = document.getElementById("nvf");
+        if (o && o.dataset.start) window.__start = +o.dataset.start;
+        if (!o && window.__start && !window.__varighet) window.__varighet = (performance.now() - window.__start) / 1000;
+      }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-start"] });
+      window.__storst = 0;
+      const maal = () => { document.querySelectorAll("#nvf img").forEach((i) => { if (i.naturalWidth) window.__storst = Math.max(window.__storst, i.getBoundingClientRect().width / i.naturalWidth); }); requestAnimationFrame(maal); };
+      requestAnimationFrame(maal);
+    });
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(5000);
+    if (navn === "desktop") check("routes hidden during the film", (await ruter(p)).skjult);
+    await p.screenshot({ path: path.join(out, "film-5000-" + navn + ".png") });
+    const ramme = await sistRamme(p);
+    const fasit = await tegnet(p);
+    check(navn + ": last frame is the hero picture exactly where the page draws it (±1 px)", nesten(ramme, fasit), { ramme, fasit });
+    await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 5000 });
+    const t = await p.evaluate(() => ({ skudd: window.__skudd }));
+    const forventet = { bie: 0, brod: 2.5, kjokken: 4.3, heltnotta: 5.8, himmel: 7.8 };
+    const ids = t.skudd.map((x) => x.id);
+    check(navn + ": shots in order bie, brod, kjokken, heltnotta, himmel", ids.join() === "bie,brod,kjokken,heltnotta,himmel", ids);
+    check(navn + ": each shot starts on its cue (±0.4 s)", t.skudd.every((x) => Math.abs(x.t - forventet[x.id]) <= 0.4), t.skudd);
+    if (navn === "desktop") {
+      const varighet = await p.evaluate(() => window.__varighet);
+      check("film runs 10–12.5 s, then the overlay is removed", varighet >= 10 && varighet <= 12.5, varighet);
+      await p.waitForTimeout(2500);
+      const r = await ruter(p);
+      check("routes drawn in ~2.5 s after the hand-off: exactly as the page without the film", somUten(r), { r, fasitRuter });
+      const storst = await p.evaluate(() => window.__storst);
+      check("no picture in the film drawn at more than 2.1× its natural size", storst <= 2.1, storst);
+    }
+    await ctx.close();
+  }
+
+  {
+    const { ctx, p } = await side({ navn: "hopp-2s" });
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => { const o = document.getElementById("nvf"); return o && o.dataset.start; }, null, { timeout: 5000 });
+    await p.waitForTimeout(2000);
+    await p.click("#nvf .nvf-hopp");
+    await p.waitForTimeout(3000);
+    const r = await ruter(p);
+    check("skip at 2 s: overlay gone and routes fully drawn within 3 s", (await overlay(p)) === null && somUten(r), r);
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await side({ navn: "uten-bilde", route: /stratosfaere/ });
+    const t0 = Date.now();
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => !document.getElementById("nvf") && !document.documentElement.classList.contains("nvf-venter"), null, { timeout: 13000 }).catch(() => {});
+    const s = (Date.now() - t0) / 1000;
+    check("hero picture blocked: film still ends before 12.5 s, page shown", s < 12.5 && (await overlay(p)) === null && !(await venter(p)), s);
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await side({ navn: "resize" });
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => { const o = document.getElementById("nvf"); return o && o.dataset.start; }, null, { timeout: 5000 });
+    await p.waitForTimeout(4000);
+    await p.setViewportSize({ width: 1100, height: 800 });
+    await p.waitForTimeout(700);
+    check("resize mid-film: overlay gone within 700 ms", (await overlay(p)) === null);
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await side({ navn: "skjult-fane" });
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => { const o = document.getElementById("nvf"); return o && o.dataset.start; }, null, { timeout: 5000 });
+    await p.waitForTimeout(1000);
+    const sett = (h) => p.evaluate((h) => { Object.defineProperty(document, "hidden", { configurable: true, get: () => h }); Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (h ? "hidden" : "visible") }); document.dispatchEvent(new Event("visibilitychange")); }, h);
+    await sett(true);
+    await p.waitForTimeout(1500);
+    await sett(false);
+    await p.waitForTimeout(700);
+    check("tab hidden 1.5 s mid-film: overlay gone within 700 ms of coming back", (await overlay(p)) === null);
+    await ctx.close();
+  }
+
   check("no page errors", errs.length === 0, errs);
   await b.close(); srv.close();
   console.log(fails ? fails + " check(s) failed" : "all checks passed");

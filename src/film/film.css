@@ -1,6 +1,6 @@
 /* Nøtteverden film overlay. Above everything, including the nav; visible even while the head snippet hides the body. */
 #nvf { position: fixed; inset: 0; z-index: 2147483000; visibility: visible; background: #fbf7f3; overflow: hidden; }
-#nvf .nvf-scene { position: absolute; inset: 0; overflow: hidden; }
+#nvf .nvf-scene { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; } /* its own stacking context: no shot layer can rise above the skip button */
 #nvf .nvf-skudd { position: absolute; inset: 0; overflow: hidden; }
 #nvf .nvf-plate { position: absolute; transform-origin: 0 0; }
 #nvf .nvf-lag { position: absolute; }

@@ -10,6 +10,7 @@
 import css from "./produktunivers.css";
 import { PRODUKTER } from "./produkter.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
+import { legg as leggPlate, byggLag } from "./plate.js";
 
 const scriptSrc = document.currentScript && document.currentScript.src;
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
@@ -21,30 +22,14 @@ function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) 
 function crop() { return window.matchMedia(MOBIL).matches ? "mobil" : "desktop"; }
 
 // size the plate like object-fit: cover, anchored at the jar's focus point
-function legg(stage, plate, cfg, hvilken) {
-  const W = stage.clientWidth, H = stage.clientHeight, f = cfg.format[hvilken], fo = cfg.fokus[hvilken];
-  const w = Math.max(W, H * f), h = w / f;
-  plate.style.cssText = `width:${w}px;height:${h}px;left:${(W - w) * fo[0] / 100}px;top:${(H - h) * fo[1] / 100}px`;
-}
+function legg(stage, plate, cfg, hvilken) { leggPlate(stage, plate, cfg.format[hvilken], cfg.fokus[hvilken]); }
 
 function bygg(stage, cfg, hvilken) {
   stage.textContent = "";
   const plate = el("div", "nan-pu-plate", stage);
   legg(stage, plate, cfg, hvilken);
-  const layers = {}, loads = [];
-  cfg.lag[hvilken].forEach((l) => {
-    const box = el("div", "nan-pu-lag" + (l.fit === "cover" ? " nan-pu-lag--cover" : ""), plate);
-    box.setAttribute("data-lag", l.id);
-    box.style.cssText = `left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%;z-index:${l.z}` + (l.blend ? `;mix-blend-mode:${l.blend}` : "");
-    const img = el("img", "", box); img.alt = ""; img.decoding = "async";
-    loads.push(new Promise((res) => {
-      img.onload = res;
-      img.onerror = () => { img.classList.add("nan-pu-feil"); res(); };
-    }));
-    img.src = BASE() + l.src;
-    layers[l.id] = box;
-  });
-  return { plate, layers, loaded: Promise.all(loads) };
+  const { layers, loaded } = byggLag(plate, cfg.lag[hvilken], BASE());
+  return { plate, layers, loaded };
 }
 
 export function mountHero(section, cfg, opts) {

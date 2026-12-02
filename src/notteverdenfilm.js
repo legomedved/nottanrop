@@ -21,7 +21,7 @@ function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) 
 export function boot() {
   if (document.getElementById("nvf")) return null;
   const hero = document.querySelector(".nh-nv");
-  if (!hero || !skalSpille(window)) { slippTeppe(); return null; }
+  if (!hero || !window.gsap || !skalSpille(window)) { slippTeppe(); return null; }
   if (!document.getElementById("nvf-css")) { const s = el("style"); s.id = "nvf-css"; s.textContent = css; document.head.appendChild(s); }
 
   const rot = el("div");
