@@ -1,0 +1,161 @@
+# Handover: from the nut globe to a shop map of Norway
+
+Written 2 Dec 2026 at the end of the session "Nøttanrop interactive world map". It's for the next session that builds the **Norwegian shop map**: read this first, then `README.md`.
+
+---
+
+## 1. What we built (and what you can reuse)
+
+### The globe ("Nøttekart")
+- **Where it runs:** the Nøtteverden page on nottanrop-26.webflow.io (staging). nottanrop.no has not been published yet.
+- **What it is:** one script (`dist/nottekart.min.js`, about 50 KB gzipped, map included). It's built from `src/nottekart.js`, `src/nottekart.css` and `src/notter.json` with esbuild (`npm run build`).
+- **Stack:**
+  - d3-geo orthographic projection;
+  - world-atlas 110m (globe) and 10m (Oslofjord inset, built by `tools/inset.js`);
+  - no framework, plain SVG.
+- **Print stack** (art direction, `nottanrop-art-direction` skill §2), the part to reuse:
+  1. cream paper;
+  2. grainy light on water only;
+  3. flat land plate misregistered +2.2/+1.6;
+  4. key ink `#1b1108` (never black);
+  5. 45° halftone on the shadow side;
+  6. risograph grain **tiled at native size** (stretched grain looked cloudy, fixed 26 Nov).
+- **Signature moves:**
+  - **Utrykning (call-out):** Helt Nøtta flies the ingredient home along a dashed great-circle route, and the siren on Vinterbro blinks on landing. Things we don't sell get a dotted "distance only" line and no hero.
+  - **Rubber stamps** per entry: *Ekte nøtt*, *Ikke nøtt*, *Omstridt*, *Ingrediens*.
+  - **Specimen plate:** the ingredient's drawing on a cream plate with a hard accent shadow.
+  - **"The print registers itself":** on each pick, the colour plates slide from about 10 px off into register.
+  - **Atlas furniture:**
+    - a cartouche, "Skoleatlas for nøtt-nød · Målestokk 1 : ∞";
+    - an Oslofjord inset (real coastline);
+    - on phones, the title strip beside the site's menu button.
+  - **Dusk glow** on the sunlit edge only (upper left).
+  - **Nøttemånen:** a hazelnut on a tilted, classroom-tellurium orbit. It passes behind the globe, and clicking it opens the hazelnut. *"Den eneste ekte nøtta i glassene våre får gå i bane."*
+- **Behaviour:**
+  - GSAP ScrollTrigger entrance;
+  - drag to turn;
+  - the globe stays pinned while you read the card on mobile;
+  - opacity-only reveals so keyboard focus works;
+  - honours `prefers-reduced-motion`;
+  - animations pause off-screen;
+  - CSS shield `.nk :where(...)` against Webflow's global styles.
+- **Data model** (`src/notter.json`): one entry per nut or ingredient, with:
+  - `id`, `navn`, `latin`, `farge`, `opphav` (origin), `stempel` (stamp), `botanikk`, `historie`, `vits` (joke), `fakta[]`;
+  - `produkter[]`: which jars it's in;
+  - `vaare` (where **our** batch comes from, never guessed);
+  - `kommer` ("Snart i et glass", coming soon);
+  - `kilder[]`: sources that were actually opened;
+  - `verifisert`;
+  - `side`: link to the CMS page.
+
+### Hosting and deploy (works, keep it)
+1. Push to GitHub (`legomedved/nottanrop`, public).
+2. jsDelivr serves `cdn.jsdelivr.net/gh/legomedved/nottanrop@<full commit SHA>/dist/...`. Pin the **full SHA**: tag pushes are blocked, and `@main` changes under you.
+3. The Webflow page footer code loads the pinned script. Change the hash, then publish **to the webflow.io subdomain only** (at most 1 publish per minute).
+4. **The jsDelivr limit is 50 MB per version.** The repo is at about 14 MB tracked since the carousel PNGs left git. Keep big media out of git.
+
+### ⚠ Several sessions share this repo and this Webflow site
+On 30 Nov another session published its globe branch over a newer one, and the moon vanished. **Rule:** build on `main`, merge `origin/main` before you repin any footer, and check what the page loads before and after you publish:
+
+```
+curl -sL https://nottanrop-26.webflow.io/<page> | grep -o 'nottanrop@[0-9a-f]*'
+```
+
+### Instagram carousels
+- `npm run carousel` (part 1, "Nøtt eller bedrager?") and `npm run carousel:del2` (part 2, "Alt som er i glassene").
+- Playwright renders 1080×1440 PNGs. Add `SLIDE_H=1350` for 4:5 (Meta Business Suite).
+- The PNGs are not in git; regenerate them.
+- The licensed fonts live in git-ignored `fonts-local/`: Recoleta SemiBold, DM Sans, DM Mono.
+
+### Honesty rules (the brand's spine, built into the code)
+- Never guess an origin. A pin is an assumed point in a country, so distances are rounded: "≈ 8 400 km i luftlinje".
+- Every fact needs an opened source in `kilder`. An unverified card says "Utkast".
+- Products we're developing appear as "Snart i et glass", never as available.
+
+---
+
+## 2. The range as of 2 Dec 2026
+
+| Product | Base | Colour token |
+|---|---|---|
+| Mandelykke | almonds (California), salt | orange `#FF7A2A` |
+| Sunntella | hazelnuts (Turkey), cocoa (Brazil), cane sugar, salt | red `#E23C2E` |
+| Cashewdrøm (+ med matcha, + med jordbær) | cashew (India), coconut (Sri Lanka); matcha (Japan); strawberry (grown in Slovakia, packed in Czech Republic) | aqua / matcha / jordbaer |
+| Pistasjkrem | pistachio (Turkey, first batches), cocoa butter (Peru), olive oil (Greece), cane sugar, salt (Italy) | pistasj `#B8BE6E` |
+| Kastanjetta, Chillimangaro, Solbær | in development (another session owns these) | — |
+| **Pekanpai** (new, named 1 Dec) | roasted pecan + **coconut sugar** (less humidity) | **`pekanpai` `#A9642F`** "roasted amber": light world, dark ink |
+| **Paradoks** (new, named 1 Dec) | Brazil nuts + dates, a paste | **`paradoks` `#84302A`** "date mahogany": deep world, cream ink |
+
+- **Ramps** were built with the brand maths:
+  - white = 97 % white, lightest = 89 %, lighter = 79 %, light = 30 % white;
+  - dark ×0.8, darker ×0.4, darkest ×0.3.
+- **The two new ramps, white → darkest:**
+  - pekanpai: `#fcfaf9 #f6eee8 #edded3 #c3926d #a9642f #875026 #442813 #331e0e`
+  - paradoks: `#fbf9f9 #f1e8e8 #e5d4d2 #a96e6a #84302a #6a2622 #351311 #280e0d`
+- **Not yet in Webflow:** neither ramp has been added. Follow the 4 steps in the `nottanrop-brand` skill.
+
+**Paradoks, verified facts** (Wikipedia "Brazil nut", 2024 data):
+- They're seeds, not nuts.
+- Brazil + Bolivia harvest 87 % of world production. Bolivia had 54 % of the world's **export value**, and Bolivia and Peru export most of the shelled kernels.
+- The tree bears fruit almost only in pristine rainforest, pollinated by large wild bees, and agoutis bury the seeds that become new trees.
+- Almost all of it is harvested wild.
+
+**Safe tagline:** *"Ikke en nøtt. Ofte ikke fra Brasil. Helt nydelig."* Our own Brazil-nut and date origins: **ask the supplier**.
+
+---
+
+## 3. The new brief: a shop map of Norway
+
+**The goal, in Lego's words:** a map as close to the real Norway as it gets, with the shops on it, so people don't have to scroll through a list. They see where to buy on a live map, in a witty, funny way.
+
+### Proposed approach (to discuss and decide in the next session)
+
+**Geography: Kartverket open data**, the official Norwegian mapping authority, licensed CC BY 4.0. It gives the real coastline with every fjord and island, plus county and municipality borders. Simplify it at build time (mapshaper) to a small TopoJSON. *To verify:* the exact dataset (e.g. N250 or N1000 for the national view, finer data for city zooms) and the file size after simplification.
+
+**Projection:** UTM zone 33 (EPSG:25833), the projection Norwegians know from official maps. Norway looks "right" in it, not stretched as in web Mercator.
+
+**Rendering:** the same print stack as the globe, so the shop map and the globe are siblings.
+- One-colour land plate, ink coastline, halftone;
+- the fjord in the aqua ramp;
+- d3-zoom for smooth zoom;
+- one script on jsDelivr, the same deploy routine as the globe.
+
+**The choice to make: "live map" vs. "printed map".**
+- (a) **Fully custom print-style map** with zoom: on brand, light and fast, but street-level detail stops at what we draw.
+- (b) **Real map tiles** for street level, e.g. Kartverket's free cache tiles or MapLibre, tinted towards cream and brown: true "live map" detail, but heavier and harder to keep in the risograph look.
+- (c) **Hybrid (my recommendation):** our printed Norway for the overview and region zoom. Each shop card gets "Vis vei", which opens Apple or Google Maps for the last metre. People already trust those apps for directions, and our map stays art.
+
+**Shop data:** a Webflow CMS collection "Forhandlere" (retailers), so Barbora can add a shop without code. Fields:
+- name, address, postcode, place;
+- type: butikk / kafé / marked / REKO;
+- which jars it stocks;
+- "last confirmed" date;
+- link.
+
+A build script turns addresses into coordinates with Kartverket's address API (Geonorge; *to verify*: endpoint and terms). It runs once per update, not per visitor.
+
+**Interaction ideas, in the same voice as the globe:**
+- **"Nærmeste utrykning"** (nearest call-out): the visitor shares their location (opt-in only) or types a postcode. Helt Nøtta flies from Vinterbro to the nearest shop, reusing the globe's flight code, and the card says how far away the shop is.
+  - **Witty units:** *"≈ 2 400 skjeer unna"* (about 2,400 spoons away) or *"en kort sykkeltur med nøtt-nød"* (a short bike ride with nut emergency). Keep the real km too.
+- **Clusters** where shops are dense, Oslofjord first: a siren badge with a count, *"17 glass i Oslo-området"*. Clicking it zooms in.
+- **Product filter chips:** "Hvor får jeg Paradoks?" filters the map to shops stocking that jar.
+- **Stamps per shop:** *Fast stasjon* (always stocked), *Torgdag* (market days), *REKO-ring*, *Snart her* (coming soon).
+- **Empty regions:** *"Ingen glass i Finnmark ennå. Kjenner du en butikk? Tips oss →"* This doubles as lead generation.
+- **Accessibility:** the same shops as a plain list (searchable, keyboard-friendly) next to or under the map. The map is the fun; the list is the guarantee.
+- **Helt Nøtta at signature moments only:** the nearest-shop flight and the empty-region tip. Not on every pin.
+
+### Questions to answer in the next session
+1. How many shops now, and how many expected in a year? That decides clusters vs. plain pins.
+2. Who keeps the list up to date: Barbora in the CMS, or an import from a spreadsheet?
+3. Which page does it go on: its own "Finn oss" page, the shop page, or both?
+4. Live tiles or printed map (option a, b or c above)?
+5. Opening hours and stock per shop: worth the upkeep, or just a link to the shop?
+6. Markets and REKO rings with dates: show only upcoming dates?
+
+### Open items carried over from this session
+- Publish the globe to nottanrop.no when ready. So far only staging.
+- Two JavaScript errors from Webflow's own site code (on the homepage too): clean up in the Designer.
+- Make Helt Nøtta's flying pose less steep (an illustration round).
+- Get the origins of the Brazil nuts and dates (Paradoks), and of the pecan (Pekanpai), from the suppliers.
+- Add the `pekanpai` and `paradoks` colour families to Webflow and put both on the globe under "Snart i et glass". Coordinate with the session that owns Kastanjetta, Chillimangaro and Solbær.
+- The Norganic draft email (pistachio, cocoa butter, olive oil origins) is still unsent in Gmail. Pistachio is now settled as Turkey.
