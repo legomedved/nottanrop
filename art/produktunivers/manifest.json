@@ -1,0 +1,15 @@
+{
+  "_les_meg": "Magnific project «& nan - Nøttanrop». Sketches for the Task 2 gate; final art (Task 4) only after Lego's yes.",
+  "mandelykke": {
+    "skisse": {
+      "desktop": { "magnific": "O6HS6rEynm", "alternativ": "1l8qlf4r4r", "modell": "gpt-2-6", "referanser": ["DoPSdsDpcl (label scene, style)", "P3HhKth42C (real jar)"], "fil": "assets/produktunivers/mandelykke/skisse/nan-skisse-mandelykke-rom-desktop.webp" },
+      "mobil": { "magnific": "lJarJ5cgv9", "alternativ": "gOfxO5lSXO", "modell": "gpt-2-6", "referanser": ["DoPSdsDpcl", "P3HhKth42C"], "fil": "assets/produktunivers/mandelykke/skisse/nan-skisse-mandelykke-rom-mobil.webp" },
+      "notater": [
+        "The jar is cut out of the same picture and laid on top (glass-*.webp), so the opening can work on it later.",
+        "Calm area for text is ~38 % of the width on desktop; the final prompt should ask for 50 %.",
+        "The double exposure came out as orchard in front of the fjord, not two overprinted plates. True plates need the window drawn as two separate layers in the final art.",
+        "Label left blank on purpose: the real label is laid in at final art."
+      ]
+    }
+  }
+}

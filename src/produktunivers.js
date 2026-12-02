@@ -19,11 +19,20 @@ function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) 
 
 function crop() { return window.matchMedia(MOBIL).matches ? "mobil" : "desktop"; }
 
+// size the plate like object-fit: cover, anchored at the jar's focus point
+function legg(stage, plate, cfg, hvilken) {
+  const W = stage.clientWidth, H = stage.clientHeight, f = cfg.format[hvilken], fo = cfg.fokus[hvilken];
+  const w = Math.max(W, H * f), h = w / f;
+  plate.style.cssText = `width:${w}px;height:${h}px;left:${(W - w) * fo[0] / 100}px;top:${(H - h) * fo[1] / 100}px`;
+}
+
 function bygg(stage, cfg, hvilken) {
   stage.textContent = "";
+  const plate = el("div", "nan-pu-plate", stage);
+  legg(stage, plate, cfg, hvilken);
   const layers = {}, loads = [];
   cfg.lag[hvilken].forEach((l) => {
-    const box = el("div", "nan-pu-lag" + (l.fit === "cover" ? " nan-pu-lag--cover" : ""), stage);
+    const box = el("div", "nan-pu-lag" + (l.fit === "cover" ? " nan-pu-lag--cover" : ""), plate);
     box.setAttribute("data-lag", l.id);
     box.style.cssText = `left:${l.box[0]}%;top:${l.box[1]}%;width:${l.box[2]}%;height:${l.box[3]}%;z-index:${l.z}`;
     const img = el("img", "", box); img.alt = ""; img.decoding = "async";
@@ -34,7 +43,7 @@ function bygg(stage, cfg, hvilken) {
     img.src = BASE() + l.src;
     layers[l.id] = box;
   });
-  return { layers, loaded: Promise.all(loads) };
+  return { plate, layers, loaded: Promise.all(loads) };
 }
 
 export function mountHero(section, cfg, opts) {
@@ -46,11 +55,12 @@ export function mountHero(section, cfg, opts) {
   section.insertBefore(stage, section.firstChild);
   let naa = crop();
   const first = bygg(stage, cfg, naa);
-  const api = { stage, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
+  const api = { stage, plate: first.plate, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
   api.ready = Promise.race([first.loaded, new Promise((r) => setTimeout(r, VENT_MS))]);
   window.addEventListener("resize", () => {
-    const ny = crop(); if (ny === naa) return;
-    naa = ny; api.crop = ny; api.layers = bygg(stage, cfg, ny).layers;
+    const ny = crop();
+    if (ny === naa) return legg(stage, api.plate, cfg, ny);
+    naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers;
   });
   return api;
 }

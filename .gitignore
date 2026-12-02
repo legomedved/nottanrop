@@ -17,3 +17,5 @@ art/nye-glass/mockup/*-b.webp
 # finished carousel PNGs: regenerate with npm run carousel / carousel:del2 (kept out of git for the jsDelivr 50 MB limit)
 carousel/out/
 .superpowers/
+# review screenshots for Lego: regenerated, not tracked
+docs/produktunivers/*.jpg

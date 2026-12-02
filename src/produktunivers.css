@@ -8,6 +8,8 @@
   background: linear-gradient(180deg, #f6c3ad 0%, #ffb48a 34%, #ffd3b8 62%, #fbf7f3 100%);
 }
 .nan-pu .nan-pu-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.nan-pu .nan-pu-stage { overflow: hidden; }
+.nan-pu .nan-pu-plate { position: absolute; }
 .nan-pu .nan-pu-lag { position: absolute; }
 .nan-pu .nan-pu-lag img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .nan-pu .nan-pu-lag--cover img { object-fit: cover; }
