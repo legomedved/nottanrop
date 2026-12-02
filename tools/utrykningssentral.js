@@ -50,7 +50,7 @@ console.log(`          <!-- UTRYKNINGSSENTRALEN (retning B): forhandlerne som st
           <div style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 28% 78%,#3A2410,#24170B 58%,#1B1108);border:2px solid #1B1108;border-radius:6px;padding:34px;box-shadow:5px 5px 0 #FF7A2A;margin-bottom:26px;color:#FBF7F3">
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:8px">
               <div style="${mono};font-size:11px;letter-spacing:2px;color:#FFA169">UTRYKNINGSSENTRALEN · NESSETVEIEN 75, VINTERBRO</div>
-              <a href="https://nottanrop-26.webflow.io/forhandlere" target="_blank" rel="noopener" style="${mono};font-size:11px;letter-spacing:1px;color:#1B1108;background:#FF7A2A;text-decoration:none;padding:8px 13px;border-radius:999px">Se kartet på nettsiden →</a>
+              <a href="https://nottanrop-staging.webflow.io/forhandlere" target="_blank" rel="noopener" style="${mono};font-size:11px;letter-spacing:1px;color:#1B1108;background:#FF7A2A;text-decoration:none;padding:8px 13px;border-radius:999px">Se kartet på nettsiden →</a>
             </div>
             <h2 style="${serif};font-weight:700;font-size:44px;line-height:0.98;letter-spacing:-0.02em;margin:0 0 6px;color:#FBF7F3">${shops.length} stasjoner i drift.</h2>
             <div style="font-size:15px;line-height:1.5;color:#D9BE9C;max-width:560px;margin-bottom:22px">Ved nøtt-nød: kjør til nærmeste. ${nye} er nye i høst, én bod er i prøvedrift, og nord for ${nord.sted.split(",")[0]} er det ingen dekning ennå.</div>
