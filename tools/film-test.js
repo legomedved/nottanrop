@@ -209,7 +209,7 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     check(navn + ": the film's Helt Nøtta lands exactly on the resident Helt Nøtta (±2 px)", !!ramme.helt && !!ramme.beboer && ["left", "top", "width", "height"].every((k) => Math.abs(ramme.helt[k] - ramme.beboer[k]) <= 2), { helt: ramme.helt, beboer: ramme.beboer });
     await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 5000 });
     const t = await p.evaluate(() => ({ skudd: window.__skudd }));
-    const forventet = { bie: 0, brod: 2.5, kjokken: 4.3, heltnotta: 5.8, himmel: 7.8 };
+    const forventet = { bie: 0, brod: 2.5, kjokken: 4.3, heltnotta: 6.5, himmel: 8.5 };
     const ids = t.skudd.map((x) => x.id);
     check(navn + ": shots in order bie, brod, kjokken, heltnotta, himmel", ids.join() === "bie,brod,kjokken,heltnotta,himmel", ids);
     check(navn + ": each shot starts on its cue (±0.4 s)", t.skudd.every((x) => Math.abs(x.t - forventet[x.id]) <= 0.4), t.skudd);

@@ -28,7 +28,7 @@ export const SKUDD = [
   { id: "brod", varighet: 1.8, inn: "form", format: F, fokus: MIDT, punkt: { desktop: [48.5, 38.5], mobil: [50, 44] }, lag: bilde("brod") },
   // the Mandelykke kitchen, flattened by tools/film-kjokken.js. punkt: the same bread on the table (we pull back from it);
   // ut: Helt Nøtta in the window (we push through to him)
-  { id: "kjokken", varighet: 1.5, inn: "trekk", format: { desktop: 1344 / 752, mobil: 752 / 1546 }, fokus: MIDT,
+  { id: "kjokken", varighet: 2.2, inn: "trekk", format: { desktop: 1344 / 752, mobil: 752 / 1546 }, fokus: MIDT,
     punkt: { desktop: [55, 78], mobil: [25, 88] }, ut: { desktop: [85.5, 13.4], mobil: [69, 47.4] },
     vindu: { desktop: [53.5, -1, 42.8, 57.5], mobil: [16, 42.4, 68.6, 27.5] }, // the window opening (the California layer's box)
     lag: {
