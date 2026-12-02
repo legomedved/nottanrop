@@ -148,8 +148,11 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
   const sistRamme = (p) => p.waitForFunction(() => {
     const o = document.getElementById("nvf");
     if (!o || o.style.opacity !== "0") return false;
-    const r = o.querySelector('.nvf-skudd[data-skudd="himmel"] .nvf-plate').getBoundingClientRect();
-    return { left: r.left, top: r.top, width: r.width, height: r.height };
+    const rekt = (n) => { if (!n) return null; const r = n.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
+    const r = rekt(o.querySelector('.nvf-skudd[data-skudd="himmel"] .nvf-plate'));
+    r.helt = rekt(o.querySelector('.nvf-skudd[data-skudd="himmel"] [data-lag="heltnotta"]'));
+    r.beboer = rekt(document.querySelector(".nh-nv svg image.nvf-heltnotta"));
+    return r;
   }, null, { timeout: 15000, polling: "raf" }).then((h) => h.jsonValue());
   const ruter = (p) => p.evaluate(() => {
     const hero = document.querySelector(".nh-nv");
@@ -160,6 +163,7 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
   let fasitRuter;
   { const { ctx, p } = await side({ navn: "fasit" }); await p.goto(url("film=0"), { waitUntil: "load" }); fasitRuter = (await ruter(p)).opasitet.join(); await ctx.close(); }
   const somUten = (r) => !r.skjult && r.masker === 0 && r.opasitet.join() === fasitRuter;
+  const beboere = (p) => p.evaluate(() => document.querySelectorAll(".nh-nv .nh-nv__art svg image.nvf-heltnotta").length);
   const nesten = (a, b) => ["left", "top", "width", "height"].every((k) => Math.abs(a[k] - b[k]) <= 1);
 
   for (const [navn, vp] of [["desktop", DESKTOP], ["mobil", MOBIL]]) {
@@ -188,6 +192,7 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     const ramme = await sistRamme(p);
     const fasit = await tegnet(p);
     check(navn + ": last frame is the hero picture exactly where the page draws it (±1 px)", nesten(ramme, fasit), { ramme, fasit });
+    check(navn + ": the film's Helt Nøtta lands exactly on the resident Helt Nøtta (±2 px)", !!ramme.helt && !!ramme.beboer && ["left", "top", "width", "height"].every((k) => Math.abs(ramme.helt[k] - ramme.beboer[k]) <= 2), { helt: ramme.helt, beboer: ramme.beboer });
     await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 5000 });
     const t = await p.evaluate(() => ({ skudd: window.__skudd }));
     const forventet = { bie: 0, brod: 2.5, kjokken: 4.3, heltnotta: 5.8, himmel: 7.8 };
@@ -197,7 +202,9 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     if (navn === "desktop") {
       const varighet = await p.evaluate(() => window.__varighet);
       check("film runs 10–12.5 s, then the overlay is removed", varighet >= 10 && varighet <= 12.5, varighet);
-      await p.waitForTimeout(2500);
+      await p.waitForTimeout(1000);
+      check("after the film: one Helt Nøtta lives in the hero", (await beboere(p)) === 1);
+      await p.waitForTimeout(1500);
       const r = await ruter(p);
       check("routes drawn in ~2.5 s after the hand-off: exactly as the page without the film", somUten(r), { r, fasitRuter });
       const storst = await p.evaluate(() => window.__storst);
@@ -215,6 +222,7 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     await p.waitForTimeout(3000);
     const r = await ruter(p);
     check("skip at 2 s: overlay gone and routes fully drawn within 3 s", (await overlay(p)) === null && somUten(r), r);
+    check("after a skip: one Helt Nøtta lives in the hero", (await beboere(p)) === 1);
     await ctx.close();
   }
   {
@@ -247,6 +255,40 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     await sett(false);
     await p.waitForTimeout(700);
     check("tab hidden 1.5 s mid-film: overlay gone within 700 ms of coming back", (await overlay(p)) === null);
+    await ctx.close();
+  }
+
+  // ---- Task 3: Helt Nøtta lives in the hero ----
+  const hvor = (p) => p.evaluate(() => { const n = document.querySelector(".nh-nv svg image.nvf-heltnotta"); const m = n.transform.baseVal.consolidate(); return m ? { e: m.matrix.e, f: m.matrix.f, a: m.matrix.a } : null; });
+  {
+    const { ctx, p } = await side({ navn: "film0-helt" });
+    await p.goto(url("film=0"), { waitUntil: "load" });
+    await p.waitForTimeout(1000);
+    check("?film=0: one Helt Nøtta lives in the hero", (await beboere(p)) === 1);
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await side({ navn: "reduce-helt", reduce: true });
+    await p.goto(url(), { waitUntil: "load" });
+    await p.waitForTimeout(1000);
+    check("reduced motion: one Helt Nøtta lives in the hero", (await beboere(p)) === 1);
+    const for_ = await hvor(p);
+    await p.waitForTimeout(3000);
+    const etter = await hvor(p);
+    check("reduced motion: his transform unchanged over 3 s", JSON.stringify(for_) === JSON.stringify(etter), { for_, etter });
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await side({ navn: "leken" });
+    await p.goto(url("film=0&lek=leken"), { waitUntil: "load" });
+    const hvile = await hvor(p);
+    const dro = await p.waitForFunction((h) => {
+      const m = document.querySelector(".nh-nv svg image.nvf-heltnotta").transform.baseVal.consolidate().matrix;
+      return Math.hypot(m.e - h.e, m.f - h.f) > 40;
+    }, hvile, { timeout: 17000, polling: 100 }).then(() => true, () => false);
+    check("leken: he leaves his rest place within 17 s", dro);
+    await p.waitForTimeout(1200);
+    await p.screenshot({ path: path.join(out, "helt-leken-flyr.png") });
     await ctx.close();
   }
 

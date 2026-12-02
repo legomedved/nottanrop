@@ -8,6 +8,7 @@ import css from "./film/film.css";
 import { skalSpille, merkSett } from "./film/vakt.js";
 import { spillFilm } from "./film/motor.js";
 import { SKUDD } from "./film/skudd.js";
+import { bosettHeltNotta } from "./film/heltnotta.js";
 
 const VERSJON = "0.1.0";
 const scriptSrc = document.currentScript && document.currentScript.src;
@@ -18,10 +19,20 @@ function slippTeppe() { document.documentElement.classList.remove("nvf-venter");
 
 function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
 
+// Helt Nøtta lives in the hero whether the film plays, is skipped or never runs. ?lek=leken (or window.NAN_HELTNOTTA_LEK)
+// picks the playful variant; rolig until Lego picks.
+function bosett(hero, etter) {
+  const svg = hero && hero.querySelector(".nh-nv__art svg");
+  if (!svg || svg.querySelector(".nvf-heltnotta")) return null;
+  const lek = new URLSearchParams(location.search).get("lek") || window.NAN_HELTNOTTA_LEK || "rolig";
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  return bosettHeltNotta(svg, { base: BASE(), reduce, lek, etter });
+}
+
 export function boot() {
   if (document.getElementById("nvf")) return null;
   const hero = document.querySelector(".nh-nv");
-  if (!hero || !window.gsap || !skalSpille(window)) { slippTeppe(); return null; }
+  if (!hero || !window.gsap || !skalSpille(window)) { bosett(hero); slippTeppe(); return null; }
   if (!document.getElementById("nvf-css")) { const s = el("style"); s.id = "nvf-css"; s.textContent = css; document.head.appendChild(s); }
 
   const rot = el("div");
@@ -39,6 +50,7 @@ export function boot() {
     heroImg: hero.querySelector(".nh-nv__img"),
     svg: hero.querySelector(".nh-nv__art svg"),
   });
+  bosett(hero, api.ferdig);
   const hopp = () => api.hopp();
   const tast = (e) => { if (HOPP_TASTER.includes(e.key) || (e.key === " " && e.target !== knapp)) hopp(); };
   knapp.addEventListener("click", hopp);

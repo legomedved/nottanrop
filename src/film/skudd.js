@@ -10,6 +10,8 @@
   The last shot, himmel, has no art of its own: it is the live hero picture (hero: true), placed exactly where the page draws it.
   Placeholder colours until the sketches (plan Task 4).
 */
+import { KUNST, HVILE } from "./heltnotta.js";
+
 const F = { desktop: 16 / 9, mobil: 9 / 16 };
 const MIDT = { desktop: [50, 50], mobil: [50, 50] };
 const ark = (bak, motiv, mb) => ({
@@ -26,7 +28,13 @@ export const SKUDD = [
     lag: ark("#ff7a2a", "#5a3a1c", { desktop: [55, 72, 14, 10], mobil: [15, 80, 30, 8] }) },
   { id: "heltnotta", varighet: 2.0, inn: "vindu", format: F, fokus: MIDT, punkt: { desktop: [50, 40], mobil: [50, 40] },
     lag: ark("#f6c3ad", "#c0501e", { desktop: [40, 25, 20, 30], mobil: [25, 30, 50, 20] }) },
-  { id: "himmel", varighet: 2.5, inn: "sky", hero: true },
+  // Helt Nøtta glides down into his rest place in the hero; the box is his rest rect in the hero SVG's viewBox, as % of the
+  // picture (the picture and the SVG share the same 2:1 box). fra: where he comes from, in % of the picture.
+  { id: "himmel", varighet: 2.5, inn: "sky", hero: true, lag: (() => {
+    const l = [{ id: "heltnotta", src: KUNST, z: 2, fra: [14, -22],
+      box: [((HVILE.x - HVILE.w / 2) / 2048) * 100, ((HVILE.y - HVILE.h / 2) / 1024) * 100, (HVILE.w / 2048) * 100, (HVILE.h / 1024) * 100] }];
+    return { desktop: l, mobil: l };
+  })() },
 ];
 
 export const LENGDE = SKUDD.reduce((s, k) => s + k.varighet, 0);

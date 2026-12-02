@@ -94,6 +94,10 @@ export function spillFilm(rot, skudd, opts) {
   function inn(b, at) {
     Object.entries(b.layers).forEach(([id, n]) => {
       const l = (b.k.lag ? b.k.lag[crop] : []).find((x) => x.id === id);
+      if (l && l.fra) { // this layer travels in from elsewhere (in % of the plate) and lands as the shot ends
+        tl.fromTo(n, { x: (l.fra[0] * b.plate.offsetWidth) / 100, y: (l.fra[1] * b.plate.offsetHeight) / 100 }, { x: 0, y: 0, duration: b.k.varighet - 0.3, ease: "power2.out", immediateRender: false }, at);
+        return;
+      }
       if (id !== "bak" && id !== "bilde") tl.fromTo(n, { x: 10, y: -8 }, { x: 0, y: 0, duration: 0.6, ease: "back.out(2.4)", immediateRender: false }, at + 0.1);
       if (l && l.dybde) tl.to(n, { xPercent: -l.dybde * 3, duration: b.k.varighet + 0.5, ease: "none" }, at);
     });
