@@ -26,6 +26,7 @@
   var KEY = 'nan-kurv-id';
   var DEBUG = /[?&]kurv/.test(location.search);
   var d = document;
+  var IKON = 'https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/6b07a266bc2385a2b0ec70c1_nan-ill-ikon-kurv-240.webp'; // the basket, from the illustration set
   // no token yet = shop not connected: change nothing on the page
   if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
   // the shop opens with window.NAN_SHOP.apen = true. Before that, ?butikk on any URL previews it for this tab
@@ -165,9 +166,11 @@
     '.nan-kjop_forhand{margin:0;max-width:34rem;font:400 .9rem/1.45 Dmmono,"DM Mono",monospace;padding:.7rem .9rem;border:2px dashed currentColor;border-radius:.9rem}',
     '.nan-kjop_forhand[hidden]{display:none}',
     '.nan-kjop_msg{margin:0;font:400 .9rem/1.35 Dmmono,"DM Mono",monospace;min-height:1.35em}',
+    '.nan-kjop_msg a{color:inherit!important;-webkit-text-fill-color:currentColor;text-decoration:underline;text-underline-offset:3px;font-weight:700}',
     /* cart pill */
     '.nan-kurv-knapp{all:unset;box-sizing:border-box;position:fixed;right:1.2rem;bottom:1.2rem;z-index:2147483100;cursor:pointer;display:none;align-items:center;gap:.55rem;min-height:52px;padding:.7rem 1.2rem .7rem 1rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange),0 12px 28px rgba(36,21,5,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}',
     '.nan-kurv-knapp.is-on{display:inline-flex}',
+    '.nan-kurv-knapp.is-on.is-nav{display:none}',
     '.nan-kurv-knapp:hover{transform:translateY(-2px) rotate(-1deg)}',
     '.nan-kurv-knapp:focus-visible{outline:3px solid var(--k-orange);outline-offset:4px}',
     '.nan-kurv-knapp b{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;padding:0 .35rem;border-radius:999px;background:var(--k-orange);color:var(--k-ink);font-size:.9rem}',
@@ -177,7 +180,7 @@
     '.nan-kurv{position:fixed;inset:0;z-index:2147483200;display:none}',
     '.nan-kurv.is-open{display:block}',
     '.nan-kurv_bg{position:absolute;inset:0;background:rgba(27,17,8,.45)}',
-    '.nan-kurv_panel{position:absolute;top:0;right:0;bottom:0;width:min(26rem,100%);display:flex;flex-direction:column;background:var(--k-cream) var(--nan-grain,none) 0 0/220px 220px;color:var(--k-ink);box-shadow:-8px 0 0 var(--k-orange),-20px 0 50px rgba(27,17,8,.35);animation:nanKurvInn .45s cubic-bezier(.18,.84,.24,1)}',
+    '.nan-kurv_panel{position:absolute;top:0;right:0;bottom:0;width:min(26rem,100%);display:flex;flex-direction:column;isolation:isolate;background:var(--k-cream);color:var(--k-ink);box-shadow:-8px 0 0 var(--k-orange),-20px 0 50px rgba(27,17,8,.35);animation:nanKurvInn .45s cubic-bezier(.18,.84,.24,1)}',
     '@keyframes nanKurvInn{from{transform:translateX(100%)}}',
     '.nan-kurv_head{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 1.4rem 1rem;border-bottom:3px solid var(--k-ink)}',
     '.nan-kurv_head h2{margin:0;font:700 2rem/1 Recoleta,Georgia,serif;text-shadow:3px 2px 0 rgba(226,60,46,.35)}',
@@ -191,10 +194,32 @@
     '.nan-kurv_line .nan-antall{min-height:40px;margin-top:.45rem;border-width:2px}',
     '.nan-kurv_line .nan-antall button{width:38px;height:38px}',
     '.nan-kurv_sum{font:700 1rem/1 Dmmono,"DM Mono",monospace;white-space:nowrap}',
+    '.nan-kurv_panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--nan-grain,none) 0 0/220px 220px;opacity:.16;mix-blend-mode:multiply}',
+    '.nan-kurv_head h2{display:flex;align-items:center;gap:.55rem}',
+    '.nan-kurv_head h2 img{width:2.6rem;height:2.6rem;transform:rotate(-6deg)}',
     '.nan-kurv_tom{padding:2.4rem 0;text-align:center;font:400 1rem/1.5 Dmmono,"DM Mono",monospace}',
+    '.nan-kurv_tom img{display:block;width:7.5rem;height:7.5rem;margin:0 auto 1rem;transform:rotate(-5deg)}',
+    '.nan-kurv_tom a{color:inherit}',
     '.nan-kurv_foot{padding:1.2rem 1.4rem 1.6rem;border-top:3px solid var(--k-ink);display:flex;flex-direction:column;gap:.8rem}',
     '.nan-kurv_total{display:flex;justify-content:space-between;font:700 1.15rem/1 Dmmono,"DM Mono",monospace}',
-    '.nan-kurv_note{margin:0;font:400 .8rem/1.35 Dmmono,"DM Mono",monospace;opacity:.8}',
+    '.nan-kurv_note{margin:0;font:400 .8rem/1.4 Dmmono,"DM Mono",monospace;color:var(--k-ink)}',
+    /* the basket in the menu: Webflow's old cart button (nav-cart_button), now opening this cart */
+    'html .w-commerce-commercecartwrapper{display:block!important}',
+    'html .w-commerce-commercecartcontainerwrapper{display:none!important}',
+    '.nan-nav-kurv{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:3.6rem;height:3.6rem;margin-right:.75rem;border-radius:999px;background:#fff6f0;box-shadow:0 6px 18px rgba(90,58,28,.18);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}',
+    '.nan-nav-kurv:hover{transform:translateY(-2px) rotate(-6deg)}',
+    '.nan-nav-kurv:focus-visible{outline:3px solid var(--k-ink);outline-offset:3px}',
+    '.nan-nav-kurv .nav-cart_icon-wrapper{width:2.5rem;height:2.5rem;margin:0}',
+    '.nan-nav-kurv .nav-cart_icon-wrapper img{width:100%;height:100%;object-fit:contain}',
+    '.nan-nav-kurv .nav-cart_quantity-text{position:absolute;top:-.25rem;right:-.3rem;min-width:1.45rem;height:1.45rem;padding:0 .35rem;border-radius:999px;display:grid;place-items:center;background:var(--k-orange);color:var(--k-ink);font:700 .78rem/1 Dmmono,"DM Mono",monospace;box-shadow:2px 2px 0 var(--k-ink);margin:0}',
+    '.nan-nav-kurv[data-tom] .nav-cart_quantity-text{display:none}',
+    '.nan-nav-kurv.is-bump{animation:nanKurvBump .6s cubic-bezier(.34,1.56,.64,1)}',
+    '@media (max-width:767px){.nan-nav-kurv{width:2.55rem;height:2.55rem;margin-right:0;box-shadow:0 4px 12px rgba(90,58,28,.18)}.nan-nav-kurv .nav-cart_icon-wrapper{width:1.8rem;height:1.8rem}.nan-nav-kurv .nav-cart_quantity-text{top:-.35rem;right:-.45rem;min-width:1.25rem;height:1.25rem;font-size:.7rem}}',
+    /* narrow phones: the centred logo leaves no room for both pills, so Kontakt (also in the menu) steps aside for the basket */
+    '@media (max-width:419px){html.nan-har-navkurv .nav-contact_button-wrapper>.inverse_button{display:none!important}}',
+    /* the hero's action row: buy box first, "Finn en forhandler" under it */
+    '.section-produkt-hero_actions:has(.nan-kjop){flex-direction:column;align-items:flex-start;gap:1.4rem}',
+    '.nan-kurv-knapp img{width:1.6rem;height:1.6rem;margin:-.2rem 0}',
     '.nan-kurv_kasse{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:54px;padding:1rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1.1rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange)}',
     '.nan-kurv_kasse:focus-visible{outline:3px solid var(--k-ink);outline-offset:4px}',
     '.nan-kurv_kasse[aria-disabled=true]{opacity:.5;pointer-events:none}',
@@ -206,7 +231,7 @@
   ].join('');
 
   /* ---------- the cart drawer ---------- */
-  var live, pill, drawer, list, totalEl, kasse, lastFocus;
+  var live, pill, drawer, list, totalEl, kasse, lastFocus, navKurv, navCount, navSynlig = false;
 
   function stepper(qty, label, onChange) {
     var w = el('div', 'nan-antall');
@@ -225,7 +250,7 @@
 
     live = el('div', 'nan-sr'); live.setAttribute('aria-live', 'polite'); d.body.appendChild(live);
 
-    pill = el('button', 'nan-kurv-knapp', 'Kurven <b>0</b>');
+    pill = el('button', 'nan-kurv-knapp', '<img src="' + IKON + '" alt="">Kurven <b>0</b>');
     pill.type = 'button'; pill.setAttribute('aria-haspopup', 'dialog');
     pill.onclick = open;
     d.body.appendChild(pill);
@@ -234,7 +259,7 @@
     drawer.innerHTML =
       '<div class="nan-kurv_bg" data-lukk></div>' +
       '<section class="nan-kurv_panel" role="dialog" aria-modal="true" aria-labelledby="nan-kurv-tittel">' +
-        '<header class="nan-kurv_head"><h2 id="nan-kurv-tittel">Kurven</h2>' +
+        '<header class="nan-kurv_head"><h2 id="nan-kurv-tittel"><img src="' + IKON + '" alt="">Kurven</h2>' +
         '<button type="button" class="nan-kurv_close" data-lukk aria-label="Lukk kurven">&times;</button></header>' +
         '<ul class="nan-kurv_list"></ul>' +
         '<footer class="nan-kurv_foot">' +
@@ -257,6 +282,16 @@
         else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
+    // the basket in the menu: take over Webflow's (unused) cart button
+    navKurv = d.querySelector('.w-commerce-commercecartopenlink');
+    if (navKurv) {
+      navKurv.removeAttribute('data-node-type'); // so Webflow's own commerce script leaves it alone
+      navKurv.classList.add('nan-nav-kurv'); d.documentElement.classList.add('nan-har-navkurv'); navKurv.setAttribute('href', '#kurv');
+      navCount = navKurv.querySelector('.nav-cart_quantity-text');
+      if (navCount) navCount.classList.remove('w-commerce-commercecartopenlinkcount');
+      d.addEventListener('click', function (e) { if (e.target.closest('.nan-nav-kurv')) { e.preventDefault(); e.stopImmediatePropagation(); open(); } }, true);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { navSynlig = es[0].isIntersecting; pill.classList.toggle('is-nav', navSynlig); }).observe(navKurv);
+    }
     // any link to #kurv (e.g. a nav item in the Designer) opens the cart
     d.addEventListener('click', function (e) { var a = e.target.closest('a[href="#kurv"]'); if (a) { e.preventDefault(); open(); } });
   }
@@ -279,9 +314,14 @@
     pill.querySelector('b').textContent = n;
     pill.setAttribute('aria-label', 'Åpne kurven, ' + n + ' glass');
     pill.classList.toggle('is-on', n > 0);
+    if (navKurv) {
+      if (navCount) navCount.textContent = n;
+      navKurv.toggleAttribute('data-tom', !n);
+      navKurv.setAttribute('aria-label', n ? 'Åpne kurven, ' + n + ' glass' : 'Åpne kurven, den er tom');
+    }
     list.innerHTML = '';
     if (!n) {
-      list.innerHTML = '<li class="nan-kurv_tom">Kurven er tom.<br>Ved nøtt-nød: velg et glass.</li>';
+      list.innerHTML = '<li class="nan-kurv_tom"><img src="' + IKON + '" alt="">Kurven er tom.<br>Ved nøtt-nød: <a href="/produkter">velg et glass</a>.</li>';
       totalEl.textContent = '0 kr';
       kasse.setAttribute('aria-disabled', 'true'); kasse.href = '#';
       return;
@@ -307,7 +347,7 @@
   function busy(on) { drawer.querySelector('.nan-kurv_panel').setAttribute('aria-busy', on ? 'true' : 'false'); }
   function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
   function fail(err) { console.warn('[kurv]', err); say('Noe gikk galt med kurven. Prøv igjen, eller ring oss.'); }
-  function bump() { if (reduce) return; pill.classList.remove('is-bump'); void pill.offsetWidth; pill.classList.add('is-bump'); }
+  function bump() { if (reduce) return; [pill, navKurv].forEach(function (b) { if (!b) return; b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); }); }
 
   /* ---------- product page: size chips + add ---------- */
   /* Product page: the hero's action row. Anywhere else: an element with data-nan-kjop="<slug>"
