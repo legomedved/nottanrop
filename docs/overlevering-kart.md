@@ -210,3 +210,9 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 **Still open:**
 - Dashboard in direction B (Utrykningssentralen): not started. Which dashboard, and where does it live?
 - Kitchen location: the map uses Vinterbro (as the globe does); the CMS text for Fager Bakst says production happens there.
+
+### Settled 2 Dec (later): the kitchen
+- **Nessetveien 75, 1407 Vinterbro** (59.7296, 10.7335, from Kartverket's address register). Set in `src/notter.json` (`hjem`), `src/butikkart.js` (`HJEM`) and `tools/inset.js`; both maps rebuilt and live on staging (commit 6340ab0).
+- The Fager Bakst CMS text now says Nøttanrop *started* in the bakery's kitchen at night and is made on Vinterbro today (matches the Om oss page).
+- **Left to fix by hand:** the Forhandlere page's JSON-LD (page settings → schema markup) still has the old Fager Bakst sentence, "kjøkkenet der Nøttanrop blir til". Change "blir" to "ble".
+- **Dashboard (direction B):** not started. Lego means the dashboard that covers Ramen & Pho, Nøttanrop and the other projects; it has not been located from this session.
