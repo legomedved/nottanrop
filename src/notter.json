@@ -1,5 +1,5 @@
 {
-  "_les_meg": "UTKAST. Alle fakta har verifisert:false til noen har sjekket kildene og fylt inn 'kilder'. 'vaare' = hvor VÅRE råvarer kommer fra; null betyr ikke bekreftet ennå. Ikke gjett her. 'stempel' er dommen som stemples på kortet: ekte | bedrager | omstridt | ingrediens. Våre leverandører (fra næringsdeklarasjonene): Eldorado (mandler, hasselnøtter, cashew, kokos), Freia (kakaopulver), Dansukker (rørsukker). 'fakta' = ekstra 'Visste du?'-fakta. 'kilder' = sider som faktisk er åpnet og lest ved faktasjekk 2026-11-25 (Wikipedia/SNL). 'verifisert' = alle påstander bekreftet mot disse.",
+  "_les_meg": "UTKAST. Alle fakta har verifisert:false til noen har sjekket kildene og fylt inn 'kilder'. 'vaare' = hvor VÅRE råvarer kommer fra; null betyr ikke bekreftet ennå. Ikke gjett her. 'stempel' er dommen som stemples på kortet: ekte | bedrager | omstridt | ingrediens. Våre leverandører (fra næringsdeklarasjonene): Eldorado (hasselnøtter, cashew, kokos), mandlene fra en ny leverandør (California, bekreftet av Lego 2026-12-02; leverandørnavn nevnes ikke), Freia (kakaopulver), Dansukker (rørsukker). 'fakta' = ekstra 'Visste du?'-fakta. 'kilder' = sider som faktisk er åpnet og lest ved faktasjekk 2026-11-25 (Wikipedia/SNL). 'verifisert' = alle påstander bekreftet mot disse.",
   "hjem": {
     "sted": "Oslofjorden",
     "notat": "Laget på Vinterbro · grunnlagt på Nesodden",
@@ -29,7 +29,7 @@
         "land": "California, USA",
         "lat": 37.0,
         "lon": -120.5,
-        "region": "Central Valley (antatt)"
+        "region": "Central Valley"
       },
       "verifisert": true,
       "kilder": [
@@ -1466,7 +1466,7 @@
         "land": "California, USA",
         "lat": 37.0,
         "lon": -120.5,
-        "region": "Central Valley (antatt)"
+        "region": "Central Valley"
       },
       "farge": "orange",
       "tekst": "Mandlene i Mandelykke kommer fra California.",

@@ -44,7 +44,7 @@ Each card shows the sources under **Faktasjekket**. To add a fact: add a source 
 
 ## Our own ingredients
 
-From the nutrition declarations: **Eldorado** (almonds, hazelnuts, cashews, coconut), **Freia** (cocoa powder),
+From the nutrition declarations: **Eldorado** (hazelnuts, cashews, coconut); almonds now come from a new supplier, origin California, Central Valley (confirmed 2 Dec 2026; supplier names are never shown on the site), **Freia** (cocoa powder),
 **Dansukker** (cane sugar). Growing countries confirmed so far: matcha (Japan), strawberries (grown in Slovakia,
 packed in Czech Republic), cocoa (Brazil). The rest: read the country of origin off the Eldorado bags and add it to `vaare`.
 
