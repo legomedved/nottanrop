@@ -159,3 +159,23 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 - Get the origins of the Brazil nuts and dates (Paradoks), and of the pecan (Pekanpai), from the suppliers.
 - Add the `pekanpai` and `paradoks` colour families to Webflow and put both on the globe under "Snart i et glass". Coordinate with the session that owns Kastanjetta, Chillimangaro and Solbær.
 - The Norganic draft email (pistachio, cocoa butter, olive oil origins) is still unsent in Gmail. Pistachio is now settled as Turkey.
+
+---
+
+## 4. Update 2 Dec: decisions and first sketches
+
+- **Decided:** a hybrid map (our printed Norway, plus "Vis vei" to Apple or Google Maps). All the fun suggestions are in.
+- **Shops:** the Webflow CMS collection "Forhandlere" (`6af990b3f772377c64c0ca2b`) has 14 items, and each has `koordinater` ("lat, lon") already filled in. Hokholt Gård is "prøvedrift" (on trial).
+- **Two sketch directions** in `docs/butikkart/`, built on real geography (Natural Earth 1:10m, transverse Mercator centred on 15°E; swap for Kartverket in production) and the real 14 shops. Scripts are in `tools/butikkart-skisse/`.
+  - **A, Skoleatlas:** a sibling of the globe.
+    - Cream paper, aqua sea with halftone, olive Norway plate, neighbours in almond.
+    - An **Oslofjord loupe** for the dense cluster: "9 glass på én fjord".
+    - Helt Nøtta flying to Jæren.
+    - A "Nærmeste utrykning" card: "≈ 69 000 skjeer lagt etter hverandre".
+    - A dashed "Tips oss" box for the empty north.
+  - **B, Utrykningssentralen:** a 1960s dispatch room after dark.
+    - Brown-black board, cream coastline with an orange glow.
+    - Radar rings at 100/250/400 km from the kitchen, and a sweep searching north.
+    - Shops as glowing siren lights, and a dispatch log sorted by distance.
+    - "14 stasjoner i drift."
+- **Unresolved and important:** the CMS text for Fager Bakst says Nøttanrop is **produced at Fager Bakst on Fagerstrand** (the bakery kitchen, at night). The globe says "Laget på Vinterbro" and puts the siren on Vinterbro. Settle which is true before either map ships.
