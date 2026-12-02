@@ -116,3 +116,54 @@ html .products-hero_section.kl-on{
    the module never arrives, and the old hero shows again. */
 html.kl-js .products-hero_section:not(.kl-on){background:#E9CFAE!important;background-image:none!important}
 html.kl-js .products-hero_section:not(.kl-on) > :not(.products-hero_drip-wrapper){visibility:hidden}
+
+/* ===== Anmeldelser as reader letters (Leserbrev), same paste-up as the hero =====
+   The illustration in the middle is replaced by the real stall (riso clipping) with the real tasting tray taped on;
+   each review becomes a clipped letter on newsprint: torn edge, tape, serif quote, typed signature, the jar as a
+   small stamp, and the product's colour as a misregistered spot plate behind the paper. Text stays Webflow's (CMS). */
+.reviews_section.kl-anm .reviews-section_image-wrapper{border:0!important;box-shadow:none!important;border-radius:0!important;background:none!important;overflow:visible!important;position:relative}
+.reviews_section.kl-anm .reviews-section_image-wrapper > img{display:none!important}
+.kl-anm-bod{display:block;width:100%;height:auto;rotate:-1.5deg;filter:drop-shadow(8px 10px 0 color-mix(in srgb,#1B1108 22%,transparent))}
+.kl-anm-smak{position:absolute;z-index:3;left:24%;bottom:-17%;width:56%;rotate:4deg;filter:drop-shadow(6px 8px 0 color-mix(in srgb,#1B1108 24%,transparent))}
+.kl-anm-smak img,.kl-anm-bod img{width:100%;height:auto;display:block;max-width:none}
+.kl-anm-tape{position:absolute;z-index:2;width:34%;height:22px;background:color-mix(in srgb,#F5E0C6 72%,transparent);left:33%;top:-10px;rotate:-3deg;
+  clip-path:polygon(0 8%,4% 0,9% 12%,14% 0,100% 0,96% 14%,100% 30%,95% 48%,100% 66%,96% 82%,100% 100%,0 100%,5% 80%,0 62%,4% 44%,0 26%)}
+.kl-anm-smak .kl-anm-tape{width:40%;left:-8%;top:8%;rotate:-40deg}
+.kl-anm-mast{display:block;margin:0 auto .6rem;width:max-content;max-width:100%;border-block:2px solid #1B1108;padding:.3rem .2rem;
+  font:700 .72rem/1.2 Dmmono,"Space Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#5A3A1C}
+
+/* the letter */
+.reviews_section.kl-anm .review-rectangle-box-wrapper{
+  --kl-tone:#FF7A2A; background:none!important; border:0!important; border-radius:0!important; box-shadow:none!important;
+  padding:1.5rem 1.6rem 1.3rem!important; isolation:isolate; overflow:visible!important;
+  /* the product colour as a second plate, out of register; on the card so the torn paper's clip does not cut it */
+  filter:drop-shadow(6px 7px 0 var(--kl-tone)) drop-shadow(3px 4px 0 color-mix(in srgb,#1B1108 26%,transparent))!important}
+.reviews_section.kl-anm .review-rectangle-box-wrapper.sunntella{--kl-tone:#E23C2E}
+.reviews_section.kl-anm .review-rectangle-box-wrapper.cashewdrom{--kl-tone:#98B8AF}
+/* paper, torn, with the product colour printed as a second plate peeking out down-right (no drip any more) */
+.reviews_section.kl-anm .review-rectangle-box-wrapper::before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  height:auto!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important;transform:none!important;
+  background:#FBF7F3 var(--nan-grain) 0 0/220px 220px!important;background-blend-mode:soft-light!important;clip-path:var(--tear);filter:none!important}
+.reviews_section.kl-anm .review-rectangle-box-wrapper::after{content:"";position:absolute;z-index:2;width:28%;height:20px;left:36%;top:-9px;rotate:var(--kl-tr,-3deg);
+  background:color-mix(in srgb,#F5E0C6 74%,transparent);
+  clip-path:polygon(0 8%,4% 0,9% 12%,14% 0,100% 0,96% 14%,100% 30%,95% 48%,100% 66%,96% 82%,100% 100%,0 100%,5% 80%,0 62%,4% 44%,0 26%)}
+.reviews_section.kl-anm .review-rectangle-box-wrapper:nth-child(even)::after{--kl-tr:4deg;left:30%}
+.reviews_section.kl-anm .review-rectangle-box-wrapper .paragraph{font:italic 400 clamp(1rem,1.15vw,1.12rem)/1.45 "Libre Caslon Text",Georgia,serif!important;color:#2A1A0C!important;margin-bottom:.55rem!important}
+.reviews_section.kl-anm .review-rectangle-box-wrapper .review-name-state{font:700 .8rem/1.2 Dmmono,"Space Mono",monospace!important;letter-spacing:.06em!important;
+  text-transform:uppercase;color:#1B1108!important}
+.reviews_section.kl-anm .review-rectangle-box-wrapper .review-name-state::before{content:"— "}
+/* the jar is a small stamp now, not a photo frame */
+.reviews_section.kl-anm .review-rectangle-box-wrapper .review-rectangle-review-box{width:3.2rem!important;height:3.9rem;rotate:-8deg;filter:drop-shadow(2px 3px 0 rgba(43,22,8,.25))!important}
+.reviews_section.kl-anm .reviews-section_image-wrapper{transform:none}
+@media (min-width:992px){.reviews_section.kl-anm .review-rectangle-box-wrapper{width:21rem!important}
+  .reviews_section.kl-anm .review-rectangle-box-wrapper._01,.reviews_section.kl-anm .review-rectangle-box-wrapper._05,.reviews_section.kl-anm .review-rectangle-box-wrapper._03{margin-left:-2.5rem}
+  .reviews_section.kl-anm .review-rectangle-box-wrapper._02,.reviews_section.kl-anm .review-rectangle-box-wrapper._06,.reviews_section.kl-anm .review-rectangle-box-wrapper._04{margin-right:-2.5rem}
+  .reviews_section.kl-anm .reviews-section_component{padding-bottom:7rem}}
+@media (max-width:767px){
+  .kl-anm-smak{left:auto;right:-2%;bottom:-8%;width:56%}
+  .reviews_section.kl-anm .reviews-section_image-wrapper{margin-bottom:4rem!important}
+  .reviews_section.kl-anm .review-rectangle-box-wrapper{padding:1.4rem 1.3rem 1.1rem!important;margin-top:1.6rem}
+  /* the jar stamp sits on the letter's corner instead of above the text */
+  .reviews_section.kl-anm .review-content-flexbox-horizontal{position:static!important}
+  .reviews_section.kl-anm .review-rectangle-box-wrapper .review-content-block:first-child{position:absolute;right:.9rem;top:-1.4rem;z-index:3}
+}

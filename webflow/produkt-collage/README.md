@@ -16,3 +16,11 @@ stay editable in the Designer. The kiosk poster and the three jar images in the 
 The newspaper column is decoration (aria-hidden) and is exempt from the site's 12 px text floor; captions are not.
 
 Weight: ≈ 219 KB for the module and all art (AVIF, WebP fallback).
+
+## Anmeldelser as reader letters (2 Dec 2026)
+
+The same module restyles the reviews section on /produkter (`.reviews_section`): the julemarked illustration is
+replaced by the real stall (Lego under the bulbs, riso clipping `anm-bod`) with the real tasting tray taped on
+(`anm-smak`, natural colour: it is a product shot). Each review is a clipped letter on newsprint: torn edge, tape,
+serif quote, typed signature, the jar as a small stamp, and the product colour as an off-register plate. The quotes
+and names are still Webflow's own content.

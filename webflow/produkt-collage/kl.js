@@ -81,3 +81,27 @@
       if(!raf) raf=requestAnimationFrame(function(){ raf=0; bits.forEach(function(b){ var z=+b.dataset.z||1; b.style.setProperty('--px',(mx*z*-3).toFixed(1)+'px'); b.style.setProperty('--py',(my*z*-2.4).toFixed(1)+'px'); }); }); });
   }
 })();
+
+/* ===== Anmeldelser → reader letters ===== */
+(function(){
+  var d=document, sec=d.querySelector('.reviews_section'); if(!sec||sec.classList.contains('kl-anm')) return;
+  var me=[].slice.call(d.scripts).filter(function(s){return /produkt-collage\/kl\.js/.test(s.src)})[0];
+  var IMG=(me&&me.src?me.src.replace(/[^/]*$/,''):'')+'img/';
+  function pic(n,w,h,alt){ return '<picture><source type="image/avif" srcset="'+IMG+n+'.avif"><img src="'+IMG+n+'.webp" alt="'+alt+'" width="'+w+'" height="'+h+'" loading="lazy" decoding="async"></picture>'; }
+  var wrap=sec.querySelector('.reviews-section_image-wrapper');
+  if(wrap){
+    wrap.insertAdjacentHTML('beforeend',
+      '<div class="kl-anm-bod">'+pic('anm-bod',592,719,'Lego bak boden på julemarkedet, under lyspærer, med glassene på bordet.')+'<span class="kl-anm-tape" aria-hidden="true"></span></div>'+
+      '<div class="kl-anm-smak">'+pic('anm-smak',484,302,'Smaksprøvebrettet med Mandelykke, Sunntella og Cashewdrøm, og en gaveeske med tre glass.')+'<span class="kl-anm-tape" aria-hidden="true"></span></div>');
+  }
+  var h=sec.querySelector('.home-intro_heading-wrapper');
+  if(h) h.insertAdjacentHTML('afterbegin','<span class="kl-anm-mast" aria-hidden="true">Nøttanrop · Leserbrev</span>');
+  function tear(seed){ var s=seed*9301+49297, r=function(){ s=(s*16807)%2147483647; return s/2147483647; }, p=[], i, n=22;
+    for(i=0;i<=n;i++) p.push((i/n*100).toFixed(1)+'% '+(r()*2.2).toFixed(2)+'%');
+    for(i=0;i<=n;i++) p.push((100-r()*1).toFixed(2)+'% '+(i/n*100).toFixed(1)+'%');
+    for(i=n;i>=0;i--) p.push((i/n*100).toFixed(1)+'% '+(100-r()*2.4).toFixed(2)+'%');
+    for(i=n;i>=0;i--) p.push((r()*1).toFixed(2)+'% '+(i/n*100).toFixed(1)+'%');
+    return 'polygon('+p.join(',')+')'; }
+  [].forEach.call(sec.querySelectorAll('.review-rectangle-box-wrapper'),function(c,i){ c.style.setProperty('--tear',tear(31+i*7)); });
+  sec.classList.add('kl-anm');
+})();

@@ -36,12 +36,12 @@ def halftone(dark, cell, angle, ss=3):
     Mi = cv2.getRotationMatrix2D((D/2, D/2), -angle, 1); back = cv2.warpAffine(full, Mi, (D, D))
     return back[oy:oy+H, ox:ox+W]
 
-def riso(img, spot, cell=6, contrast=1.25, spot_amt=.9, reg=(2, 1)):
+def riso(img, spot, cell=6, contrast=1.25, spot_amt=.9, reg=(2, 1), lift=1.0):
     a = np.asarray(img.convert('RGB')).astype(np.float32) / 255
     lum = (a @ [.299, .587, .114])
     lo, hi = np.percentile(lum, 2), np.percentile(lum, 98)                # levels: use the full range
     lum = np.clip((lum - lo) / max(hi - lo, 1e-3), 0, 1)
-    lum = np.clip((lum - .5) * contrast + .5, 0, 1)
+    lum = np.clip((lum - .5) * contrast + .5, 0, 1) ** lift              # lift < 1 opens up dark photos
     # key plate: only shadows and line; spot plate: the mid-tones and the warm colours of the photo
     key = np.clip((.58 - lum) / .58, 0, 1) ** 1.15
     hsv = cv2.cvtColor((a*255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
@@ -116,3 +116,10 @@ for n in ('mandelykke', 'sunntella', 'cashewdrom'):
     s = s.resize((340, round(s.height * 340 / s.width)), Image.LANCZOS)   # shown ≤ 170 css px wide
     s.save(f'{OUT}/glass-{n}.webp', quality=86, method=6); s.save(f'{OUT}/glass-{n}.avif', quality=58, speed=4)
     print('glass', n, s.size)
+
+# ---- Anmeldelser (reader letters) on /produkter: the real stall instead of the illustration ----
+# Lego behind the stall at a Christmas market, under bare bulbs (nottanrop-1-7)
+clipping(R+'nottanrop-1-7.webp', (240, 520, 1365, 1900), 560, 'anm-bod', spot='orange', cell=5, seed=21, border=16, contrast=1.0, lift=.62, spot_amt=.8)
+# the tasting tray: Mandelykke, Sunntella, Cashewdrøm and the «Smaksprøve» sign (omoss-06-hand-til-hand-1)
+# a product shot: natural colour, cut out like a magazine photo (codex §8)
+clipping(R+'omoss-06-hand-til-hand-1.jpg', (60, 160, 1560, 1068), 460, 'anm-smak', spot=None, seed=23, shape='scissor')
