@@ -184,3 +184,29 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 - **Website shop map: direction A, Skoleatlas.**
 - **Dashboard: direction B, Utrykningssentralen.**
 - **The big build:** both, aligned with the website, scheduled for **3 Dec 2026, 12:00 Oslo time**, when the weekly usage limit resets.
+
+---
+
+## 5. Built 2 Dec 2026: shop map and postcard hero (live on staging)
+
+**Page:** `/forhandlere` on nottanrop-26.webflow.io (page id `693eb2bc3e42b68a1bb206e7`). Not on nottanrop.no yet.
+
+**One script does both:** `dist/butikkart.min.js` (about 62 KB gzipped, map of Norway included), built from `src/butikkart.js` + `src/fh-hero.js` with `npm run build:butikkart`. It is applied to the page as the **registered hosted script `nanbutikkart`** (Webflow site scripts), not in the page's freeform code. To update:
+1. Build, commit, push to `main`.
+2. Register a new version with the new commit hash and its SRI hash: `echo "sha384-$(openssl dgst -sha384 -binary dist/butikkart.min.js | openssl base64 -A)"`.
+3. Apply that version to the page, then publish to the webflow.io subdomain.
+
+**Shop map (direction A, Skoleatlas):**
+- Inserts itself before `#fh-rute`. Reads the shops from the page's own CMS list (`.fh-stop`), so a new shop in the CMS shows up without code.
+- Coordinates come from, in order: a `.fh-stop_koord` element in the card (not on the page yet), the page's JSON-LD, then the snapshot `src/butikker.json`. **To do in the Designer:** add a hidden text element bound to the CMS field *Koordinater* with class `fh-stop_koord` inside the collection item, and one bound to *Status* with class `fh-stop_status`. Until then a brand-new shop is listed but gets no pin unless the JSON-LD is updated too.
+- Geography: Natural Earth 1:10m via `tools/norge.js` → `src/norge.json`, transverse Mercator on 15°E. Kartverket data would give a finer coast (the fjords are coarse when zoomed far in).
+- Features: zoom and pan, clusters with counts, the Oslofjord loupe (wide screens), category chips, a distance list, a card per shop with stamp, hours, address, "Vis vei" and "Les mer" (scrolls to the shop in the page list and opens it).
+- "Nærmeste utrykning": postcode lookup through Kartverket's open address API (`ws.geonorge.no`, CORS open, no key), or the browser's position (opt-in). Helt Nøtta flies from the kitchen to the nearest shop. Distances are straight-line and rounded; the spoon count assumes 15 cm per spoon.
+- Product filter ("Hvor får jeg Paradoks?") is **not built**: the CMS fields *Produkter i hylla* / *i hylla* are empty for all shops.
+- Tests: `node tools/butikkart-test.js <out-dir>` and `node tools/fh-hero-test.js <out-dir>` load the staging page with the local build.
+
+**Hero v2, "Postkort fra hyllene":** three shops as printed postcards (Fredheim, Haneborg, Schrader) fanned over a halftone dusk sun; each opens its shop on the map. Images in `assets/forhandlere/` (1200 × 800 webp). The Haneborg and Schrader drawings were generated in Magnific from the shops' CMS descriptions in the Fredheim hero's style: **they are not drawn from photos of the real places**. Redraw from real photos when available, keeping the file names. Without the script, the old hero shows.
+
+**Still open:**
+- Dashboard in direction B (Utrykningssentralen): not started. Which dashboard, and where does it live?
+- Kitchen location: the map uses Vinterbro (as the globe does); the CMS text for Fager Bakst says production happens there.
