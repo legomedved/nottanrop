@@ -1681,7 +1681,7 @@
       "bilde": "nan-ill-glass-160.webp",
       "undertittel": "Tomme glass med stor utferdstrang",
       "ingress": "Hvert eneste glass vi fyller, har vært på biltur gjennom halve Europa før det kommer til kjøkkenet.",
-      "historie": "Glassene starter i Horné Srnie i Slovakia. Dachser henter dem, kjører via terminalen i Bratislava og videre gjennom Tyskland til Langenhagen ved Hannover. Derfra går turen nordover gjennom Danmark og Sverige til Dachser på Vinterbro, et steinkast fra kjøkkenet.",
+      "historie": "Glassene starter i Horné Srnie i Slovakia. Dachser henter dem, kjører via terminalen i Bratislava og videre gjennom Tyskland til Langenhagen ved Hannover. Derfra går turen nordover til Kolding i Danmark, over Øresundsbroen og opp gjennom Sverige til Dachser på Vinterbro, et steinkast fra kjøkkenet.",
       "vits": "Et tomt glass med flere stempler i passet enn de fleste av oss.",
       "frakt": "Dachser",
       "kilde": "Vår egen fraktrute (oppgitt av Nøttanrop, 2. des. 2026)",
@@ -1710,9 +1710,17 @@
           "notat": "Dachser, ved Hannover"
         },
         {
-          "via": "Danmark",
-          "lat": 55.6,
-          "lon": 12.4
+          "sted": "Kolding",
+          "land": "Danmark",
+          "lat": 55.49,
+          "lon": 9.47,
+          "notat": "Dachser",
+          "etikett": "venstre"
+        },
+        {
+          "via": "Øresundsbroen",
+          "lat": 55.575,
+          "lon": 12.83
         },
         {
           "via": "Sverige",
@@ -1730,16 +1738,16 @@
     },
     {
       "id": "spectra11",
-      "navn": "Melangeren Spectra 11",
+      "navn": "Spectra 11",
       "farge": "orange",
       "stempel": "reise",
       "bilde": "nan-ill-melanger-160.webp",
       "undertittel": "Steinkverna som gjør nøtter til smør",
       "ingress": "Ikke bare råvarene reiser. Maskinen som kverner dem, kom enda lenger.",
-      "historie": "Spectra 11 er en melanger: en ståltrommel med granittsteiner som kverner nøttene sakte til smør. Den er laget i India og kjøpt av Malach, som selger Spectra. Den og reservedelene reiste fra India til Brno, og videre med Dachser fra Brno gjennom Tyskland og helt til Norge.",
+      "historie": "Spectra 11 er en melanger: en ståltrommel med granittsteiner som kverner nøttene sakte til smør. Den er laget av Spectra i India, og vi kjøpte den av Maláč i Brno, som selger Spectra. Maskinen og reservedelene reiste fra India til Brno, og videre med Dachser fra Brno gjennom Tyskland og helt til Norge.",
       "vits": "Har reist lenger enn noen nøtt i glassene, og er den eneste som aldri blir spist.",
       "frakt": "Dachser fra Brno",
-      "kilde": "Vår egen fraktrute (oppgitt av Nøttanrop, 2. des. 2026)",
+      "kilde": "Vår egen fraktrute (oppgitt av Nøttanrop, 2. des. 2026). Maláč s.r.o., Matlachova 35, Brno (malac.cz).",
       "omtrentlig": true,
       "etapper": [
         {
@@ -1747,14 +1755,14 @@
           "land": "India",
           "lat": 11.017,
           "lon": 76.956,
-          "notat": "Laget her (by antatt: Coimbatore)"
+          "notat": "Laget av Spectra (byen er ikke oppgitt, pinnen står omtrentlig)"
         },
         {
           "sted": "Brno",
           "land": "Tsjekkia",
           "lat": 49.195,
           "lon": 16.608,
-          "notat": "Dachser Brno"
+          "notat": "Maláč, så Dachser Brno"
         },
         {
           "via": "Tyskland",
@@ -1770,6 +1778,56 @@
           "via": "Sverige",
           "lat": 57.7,
           "lon": 11.97
+        },
+        {
+          "sted": "Vinterbro",
+          "land": "Norge",
+          "lat": 59.7296,
+          "lon": 10.7335,
+          "notat": "Kjøkkenet"
+        }
+      ]
+    },
+    {
+      "id": "spectra25",
+      "navn": "Spectra 25",
+      "farge": "brown",
+      "stempel": "reise",
+      "bilde": "nan-ill-melanger-160.webp",
+      "undertittel": "Storebroren, fra en kakaomaker i Numedal",
+      "ingress": "Den store melangeren kjøpte vi av Myrvann i Rollag. En god handel som tok oss et steg videre, og fine folk å handle med.",
+      "historie": "Myrvann kjøpte sin Spectra 25 direkte fra Spectra i India. Myrvann røster, kverner og støper kakao i Rollag i Numedal, og har gjort det siden 2021. Da den skulle bli vår, hentet vi den selv: over fjorden, gjennom Drammen og opp Numedal, og hjem igjen samme vei.",
+      "vits": "Først kverna den kakao i Numedal. Nå kverner den nøtter ved Oslofjorden. Den klager ikke.",
+      "frakt": "Vi hentet den selv",
+      "kilde": "Oppgitt av Nøttanrop, 2. des. 2026. Myrvann: Cacaoisme AS, Neset 2, 3626 Rollag (myrvann.no).",
+      "omtrentlig": true,
+      "etapper": [
+        {
+          "sted": "India",
+          "land": "India",
+          "lat": 11.017,
+          "lon": 76.956,
+          "notat": "Laget av Spectra (byen er ikke oppgitt, pinnen står omtrentlig)"
+        },
+        {
+          "sted": "Rollag",
+          "land": "Norge",
+          "lat": 59.9839,
+          "lon": 9.296,
+          "notat": "Myrvann, Neset 2",
+          "etikett": "venstre"
+        },
+        {
+          "sted": "Drammen",
+          "land": "Norge",
+          "lat": 59.744,
+          "lon": 10.204,
+          "notat": "På vei hjem"
+        },
+        {
+          "via": "over Oslofjorden",
+          "lat": 59.66,
+          "lon": 10.58
         },
         {
           "sted": "Vinterbro",
