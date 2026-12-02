@@ -40,16 +40,43 @@ const TAGS = ["Vegansk", "Håndlaget", "Kvernet på stein", "Uten palmeolje", "L
 
 // The site's drip edge: cream paper eating up into the colour, with a few long drops.
 // The world's colour dripping DOWN into the cream (same direction as the jar sticker drips).
-function dripDown(fill, cls = "drip") {
-  const base = 26, drops = [[70, 52], [190, 96], [300, 38], [420, 120], [540, 64], [650, 104], [770, 44], [880, 88], [1000, 58]];
-  let d = `M0,0 L1080,0 L1080,${base} `;
-  drops.slice().reverse().forEach(([x, len]) => {
-    d += `L${x + 30},${base} C${x + 20},${base} ${x + 15},${base + len * .3} ${x + 14},${base + len} `
-       + `C${x + 13},${base + len + 20} ${x - 13},${base + len + 20} ${x - 14},${base + len} `
-       + `C${x - 15},${base + len * .3} ${x - 20},${base} ${x - 30},${base} `;
+function rng(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let x = Math.imul(t ^ (t >>> 15), 1 | t); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+// Hand-poured edge: a slightly sagging line with a few drops of uneven spacing, width and length, each ending in a heavier bulb.
+function dripDown(fill, { W = 1080, n = 6, seed = 1, maxLen = 100, cls = "drip" } = {}) {
+  const R = rng(seed * 7919), yb = 20, k = W / 1080 < .5 ? .62 : 1;
+  const drops = [];
+  for (let i = 0; i < n; i++) {
+    const slot = W / n, x = slot * (i + .2 + R() * .6);
+    const big = R() > .45, len = (big ? .55 + R() * .45 : .22 + R() * .2) * maxLen;
+    const neck = (big ? 11 + R() * 7 : 7 + R() * 4) * k, bulb = neck + (big ? 5 + R() * 5 : 2 + R() * 2) * k;
+    drops.push({ x, len: Math.max(len, bulb * 2.2), neck, bulb });
+  }
+  let d = `M0,0 L${W},0 L${W},${yb} `, cx = W;
+  drops.slice().reverse().forEach(({ x, len, neck, bulb }) => {
+    const sh = 16 * k, sag = (R() * 14 - 3) * k, y = yb + len;
+    d += `Q${(cx + x + neck + sh) / 2},${yb + sag} ${x + neck + sh},${yb} `
+       + `C${x + neck + 3},${yb} ${x + neck},${yb + 9} ${x + neck},${yb + len * .5} `
+       + `C${x + neck},${yb + len * .8} ${x + bulb},${y - bulb * .7} ${x + bulb},${y} `
+       + `A${bulb},${bulb} 0 0 1 ${x - bulb},${y} `
+       + `C${x - bulb},${y - bulb * .7} ${x - neck},${yb + len * .8} ${x - neck},${yb + len * .5} `
+       + `C${x - neck},${yb + 9} ${x - neck - 3},${yb} ${x - neck - sh},${yb} `;
+    cx = x - neck - sh;
   });
-  d += `L0,${base} Z`;
-  return `<svg class="${cls}" viewBox="0 0 1080 170" preserveAspectRatio="none"><path d="${d}" fill="${fill}"/></svg>`;
+  d += `Q${cx / 2},${yb + 8 * k} 0,${yb} Z`;
+  const H = Math.ceil(yb + maxLen + 20);
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path d="${d}" fill="${fill}"/></svg>`;
+}
+
+// What the world is made of: pale ingredient silhouettes scattered over the colour, halftone gathering toward the bottom.
+const RAVARE = { mandelykke: ["mandel"], sunntella: ["hasselnott", "kakao"], cashewdrom: ["cashew", "kokos"],
+  jordbaer: ["jordbaer", "cashew"], pistasj: ["pistasj"], matcha: ["matcha", "cashew"] };
+const SIL = { mandelykke: "#ffe4d4", sunntella: "#f9d8d5", jordbaer: "#f9dae1", cashewdrom: "#98b8af", pistasj: "#939858", matcha: "#668229" };
+const SPOTS = [[8, 9, 20, -18], [80, 6, 17, 22], [50, 24, 14, 160], [3, 48, 18, 35], [88, 40, 21, -30], [22, 78, 17, 200], [70, 80, 19, 12], [45, 92, 15, -50], [94, 74, 14, 80], [30, 30, 12, 95]];
+function worldBg(key, count = SPOTS.length) {
+  const ing = RAVARE[key], w = WORLD[key];
+  return `<div class="wbg">${SPOTS.slice(0, count).map(([x, y, sz, rot], i) =>
+    `<img src="${url(path.join(__dirname, "build", `sil-${ing[i % ing.length]}-${SIL[key].slice(1)}.png`))}" alt="" style="left:${x}%;top:${y}%;width:${sz}%;transform:translate(-50%,-50%) rotate(${rot}deg)">`).join("")}
+    <i class="tone" style="--ink:${w.ink}"></i></div>`;
 }
 
 function drip(fill) {
@@ -73,13 +100,14 @@ function productSlide({ key, navn, linje, bilde, foto, vekt, i, total, nyhet, br
   const img = foto
     ? `<div class="foto${bred ? " bred" : ""}" style="--c:${w.midt}"><img src="${bilde}" alt=""></div>`
     : `<img class="sticker" src="${bilde}" alt="">`;
-  return `<section class="slide prod" style="--topp:${w.topp};--midt:${w.midt};--bunn:${w.bunn};--tekst:${w.tekst};--line:${w.line}">
+  return `<section class="slide prod" style="--topp:${w.topp};--midt:${w.midt};--bunn:${w.bunn};--tekst:${w.tekst};--line:${w.line};--ink:${w.ink}">
     <div class="world">
+      ${worldBg(key)}
       <div class="top"><span class="tag" style="background:${w.ink};color:${w.pill}">${vekt}</span><span class="tag ghost" style="color:${w.tekst};box-shadow:inset 0 0 0 2.5px ${w.tekst}">${pad(i)} / ${pad(total)}</span></div>
       ${img}
       ${nyhet ? `<p class="nyhet">Nyhet!</p>` : ""}
     </div>
-    ${dripDown(w.bunn)}
+    ${dripDown(w.bunn, { seed: i })}
     <div class="body">
       <h2>${navn}</h2>
       <p class="linje">${linje}</p>
@@ -106,6 +134,19 @@ im.crop((1300, 625, 1660, 1275)).save(sys.argv[3], quality=90)
 im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
 `, photo, path.join(BUILD, "jar-jordbaer.jpg"), path.join(BUILD, "jar-matcha.jpg"), path.join(BUILD, "jar-original.jpg")]);
   const b = (f) => url(path.join(BUILD, f));
+  const sil = [];
+  Object.keys(RAVARE).forEach((k) => RAVARE[k].forEach((ing) => sil.push(`${ing}:${SIL[k].slice(1)}`)));
+  execFileSync("python3", ["-I", "-c", `
+import sys
+from PIL import Image
+src, out = sys.argv[1], sys.argv[2]
+for item in sys.argv[3:]:
+    ing, hx = item.split(":")
+    im = Image.open(f"{src}/nan-ill-{ing}-512.webp").convert("RGBA")
+    flat = Image.new("RGBA", im.size, tuple(int(hx[i:i+2], 16) for i in (0, 2, 4)) + (0,))
+    flat.putalpha(im.getchannel("A"))
+    flat.save(f"{out}/sil-{ing}-{hx}.png")
+`, path.resolve(DIR, "../../carousel/art/notter"), BUILD, ...sil]);
 
   const info = (dark) => `<div class="info ${dark ? "dark" : ""}">
       <p class="i-navn">${MARKED.navn}</p>
@@ -176,9 +217,9 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
 
   // ── Post B · Hele gjengen ─────────────────────────────────────────────────
   const P = [
-    { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: a("nan-mandelykke-klistremerke-820.webp"), vekt: "Mandler · salt" },
-    { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-klistremerke-820.webp"), vekt: "Hasselnøtt · kakao" },
-    { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-klistremerke-820.webp"), vekt: "Cashew · kokos" },
+    { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: a("nan-mandelykke-glass-ren-651.webp"), vekt: "Mandler · salt" },
+    { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-glass-ren-653.webp"), vekt: "Hasselnøtt · kakao" },
+    { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-glass-ren-652.webp"), vekt: "Cashew · kokos" },
     { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: a("nan-foto-jordbaer-glass.jpg"), foto: true, nyhet: true, vekt: "Cashew · jordbær" },
     { key: "pistasj", navn: "Pistasjel", linje: "Pistasjkrem med kakaosmør og olivenolje.", bilde: a("nan-foto-pistasjel-glass.jpg"), foto: true, bred: true, nyhet: true, vekt: "Pistasj · 100 g" },
     { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Cashew · matcha" },
@@ -215,15 +256,15 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
 
   // ── Alternativ: produktkortene slik de står på nettsiden ─────────────────
   const KORT = [
-    { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: "nan-mandelykke-klistremerke-820.webp", skygge: "#663010" },
-    { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: "nan-sunntella-klistremerke-820.webp", skygge: "#5a1812" },
-    { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: "nan-cashewdrom-klistremerke-820.webp", skygge: "#4c5c57" },
+    { key: "mandelykke", navn: "Mandelykke", linje: "100&nbsp;% mandelsmør, 0&nbsp;% tull.", bilde: "nan-mandelykke-glass-ren-651.webp", skygge: "#663010" },
+    { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: "nan-sunntella-glass-ren-653.webp", skygge: "#5a1812" },
+    { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: "nan-cashewdrom-glass-ren-652.webp", skygge: "#4c5c57" },
   ];
   const ALT = [`<section class="slide kortside rosa">
       <div class="top"><span class="tag">Dette tar vi med til VIPPA</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
       <h2 class="dark">Glass som<br>redder dagen.</h2>
       <div class="kort-rad">${KORT.map((k) => { const w = WORLD[k.key]; return `<div class="kort" style="--skygge:${k.skygge}">
-          <div class="k-world" style="background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})"><img src="${a(k.bilde)}" alt=""></div>${dripDown(w.bunn, "k-drip")}
+          <div class="k-world" style="--ink:${w.ink};background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})">${worldBg(k.key, 7)}<img class="glass" src="${a(k.bilde)}" alt=""></div>${dripDown(w.bunn, { W: 290, n: 3, seed: k.navn.length, maxLen: 44, cls: "k-drip" })}
           <div class="k-body"><h3>${k.navn}</h3><p>${k.linje}</p>
             <div class="k-chips">${["Vegansk", "Håndlaget", "Kvernet på stein"].map((t) => `<span style="background:${w.pill};color:${w.ink};box-shadow:0 0 0 2px ${w.line}">${t}</span>`).join("")}</div></div>
         </div>`; }).join("")}</div>
@@ -275,13 +316,13 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .gjeng .row img:nth-child(2){width:440px;z-index:2}
   .swipe{margin:0;font:500 24px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
   .prod{padding:0;background:#fbf7f3}
-  .prod .world{position:relative;overflow:hidden;flex:none;height:840px;padding:72px 72px 0;background:linear-gradient(180deg,var(--topp),var(--midt) 55%,var(--bunn))}
-  .prod .sticker{position:absolute;left:50%;top:120px;width:520px;transform:translateX(-50%) rotate(-3deg);z-index:2}
-  .prod .foto{position:absolute;left:50%;top:170px;width:400px;height:600px;transform:translateX(-50%) rotate(-3deg);z-index:2;
-        background:#fff;padding:16px;border-radius:44px;box-shadow:0 0 0 18px var(--c),10px 14px 0 18px rgba(27,17,8,.18)}
+  .prod .world{position:relative;overflow:hidden;flex:none;height:810px;padding:72px 72px 0;background:linear-gradient(180deg,var(--topp),var(--midt) 55%,var(--bunn))}
+  .prod .sticker{position:absolute;left:50%;top:136px;width:424px;transform:translateX(-50%) rotate(-3deg);z-index:2;filter:drop-shadow(14px 16px 0 var(--ink))}
+  .prod .foto{position:absolute;left:50%;top:150px;width:400px;height:590px;transform:translateX(-50%) rotate(-3deg);z-index:2;
+        background:#fff;padding:16px;border-radius:44px;box-shadow:14px 16px 0 var(--ink)}
   .prod .foto img{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block}
-  .prod .drip{position:absolute;left:0;right:0;top:838px;width:100%;height:92px;z-index:3}
-  .prod .body{padding:0 72px 72px;flex:1;display:flex;flex-direction:column;position:relative;z-index:4;margin-top:80px}
+  .prod .drip{position:absolute;left:0;top:808px;z-index:3}
+  .prod .body{padding:0 72px 72px;flex:1;display:flex;flex-direction:column;position:relative;z-index:4;margin-top:112px}
   .prod h2{color:var(--brown)}
   .linje{font:400 38px/1.3 var(--body);margin:22px 0 32px}
   .chips{display:flex;flex-wrap:wrap;gap:16px 14px}
@@ -351,8 +392,8 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
   .kort{position:relative;background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
   .k-world{position:relative;height:500px;overflow:hidden;flex:none}
-  .k-world img{position:absolute;left:50%;top:50px;width:310px;transform:translateX(-50%) rotate(-3deg)}
-  .k-drip{display:block;width:100%;height:56px;margin-top:-1px;position:relative;z-index:2}
+  .k-world .glass{position:absolute;left:50%;top:62px;width:236px;transform:translateX(-50%) rotate(-3deg);z-index:2;filter:drop-shadow(7px 8px 0 var(--ink))}
+  .k-drip{display:block;width:100%;height:auto;margin:-1px 0 -8px;position:relative;z-index:2}
   .k-body{position:relative;z-index:3}
   .k-body{padding:4px 20px 24px}
   .k-body h3{margin:6px 0 0;font:600 40px/1 var(--display);color:var(--brown)}
@@ -378,7 +419,12 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .ny p{margin:0;font:400 21px/1.3 var(--body)}
   .badge{display:inline-block;font:500 16px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;background:#e23c2e;color:#fbf7f3;padding:9px 12px;border-radius:999px;transform:rotate(-3deg)}
 
-  .prod .foto.bred{width:560px;height:560px;top:190px}
+  .prod .foto.bred{width:540px;height:540px;top:170px}
+  .wbg{position:absolute;inset:0;overflow:hidden}
+  .wbg img{position:absolute;opacity:.34;filter:none}
+  .wbg .tone{position:absolute;inset:0;background-image:radial-gradient(var(--ink) 1.7px,transparent 2.1px),radial-gradient(var(--ink) 1.7px,transparent 2.1px);background-size:13px 13px;background-position:0 0,6.5px 6.5px;
+    opacity:.2;-webkit-mask-image:linear-gradient(180deg,transparent 38%,#000 100%);mask-image:linear-gradient(180deg,transparent 38%,#000 100%)}
+  .k-world .wbg .tone{background-size:9px 9px;background-position:0 0,4.5px 4.5px}
   .nyhet{position:absolute;z-index:4;right:56px;top:150px;margin:0;font:600 104px/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;
     color:#e23c2e;background:#fbf7f3;border:5px solid var(--key);border-radius:30px;padding:22px 34px 28px;transform:rotate(8deg);box-shadow:12px 12px 0 var(--key)}
 
