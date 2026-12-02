@@ -1,0 +1,75 @@
+{
+ "_les_meg": "Reserve for butikkartet: koordinater og status fra CMS-samlingen Forhandlere (2. des. 2026). Siden selv er kilden; dette brukes bare når siden mangler en verdi.",
+ "butikker": {
+  "Hole Gardsutsalg": {
+   "lat": 58.7984,
+   "lon": 5.5979,
+   "status": "Ny"
+  },
+  "Fredheim Gårdsutsalg": {
+   "lat": 60.7145,
+   "lon": 11.1263,
+   "status": "Aktiv"
+  },
+  "Matfatet": {
+   "lat": 60.885,
+   "lon": 10.9415,
+   "status": "Aktiv"
+  },
+  "Lindesnes Gård": {
+   "lat": 58.0685,
+   "lon": 7.283,
+   "status": "Ny"
+  },
+  "Søndeled Gårdsbakeri": {
+   "lat": 58.7628,
+   "lon": 9.0851,
+   "status": "Ny"
+  },
+  "Torghandleriet": {
+   "lat": 58.8704,
+   "lon": 9.412,
+   "status": "Aktiv"
+  },
+  "Møyland Gårdsbutikk": {
+   "lat": 59.3034,
+   "lon": 10.1681,
+   "status": "Aktiv"
+  },
+  "Røeds Delikatesse": {
+   "lat": 59.4269,
+   "lon": 10.5986,
+   "status": "Aktiv"
+  },
+  "Romeriksmat": {
+   "lat": 60.1425,
+   "lon": 11.1691,
+   "status": "Aktiv"
+  },
+  "Øverland Andelslandbruk": {
+   "lat": 59.9315,
+   "lon": 10.5628,
+   "status": "Aktiv"
+  },
+  "Haneborg Gård": {
+   "lat": 59.6876,
+   "lon": 10.6755,
+   "status": "Aktiv"
+  },
+  "Hokholt Gård": {
+   "lat": 59.7704,
+   "lon": 10.6694,
+   "status": "Prøveperiode"
+  },
+  "Gårdsbutikken på Schrader Gartneri": {
+   "lat": 59.8262,
+   "lon": 10.6746,
+   "status": "Aktiv"
+  },
+  "Fager Bakst": {
+   "lat": 59.7473,
+   "lon": 10.6129,
+   "status": "Aktiv"
+  }
+ }
+}
