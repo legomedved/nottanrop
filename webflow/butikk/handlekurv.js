@@ -145,6 +145,8 @@
     '.nan-kjop_size input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}',
     '.nan-kjop_size span{display:flex;flex-direction:column;align-items:center;gap:.15rem;min-width:5.5rem;min-height:44px;padding:.6rem .9rem;border:2.5px solid currentColor;border-radius:999px;font:700 1rem/1 Dmmono,"DM Mono",monospace;background:rgba(255,252,251,.18);transition:background-color .2s,color .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}',
     '.nan-kjop_size small{font-size:.78rem;font-weight:400;opacity:.9}',
+    /* lansering.js recolours small hero text inline after load; text-fill-color keeps the chosen chip readable */
+    '.nan-kjop_size input:checked+span,.nan-kjop_size input:checked+span small{-webkit-text-fill-color:#fffcfb}',
     '.nan-kjop_size input:checked+span{background:var(--k-ink);color:var(--k-paper);border-color:var(--k-ink);box-shadow:3px 3px 0 var(--k-orange);transform:rotate(-1.5deg)}',
     '.nan-kjop_size input:focus-visible+span{outline:3px solid var(--k-ink);outline-offset:3px}',
     '.nan-kjop_size input:disabled+span{opacity:.45;text-decoration:line-through;cursor:not-allowed}',
