@@ -11,7 +11,7 @@ const src = fs.readFileSync(path.join(__dirname, "../dist/butikkart.min.js"), "u
     p.on("pageerror", (e) => { if (!/Unexpected token|l is not a function/.test(e.message)) console.log(n, "ERR", e.message); });
     await p.route("https://lokal.test/**", (r) => { const f = path.join(__dirname, "..", new URL(r.request().url()).pathname); fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort(); });
     await p.route(/butikkart\.min\.js/, (r) => r.abort()); // the published build, if any
-    await p.goto("https://nottanrop-26.webflow.io/forhandlere", { waitUntil: "networkidle" });
+    await p.goto("https://nottanrop-staging.webflow.io/forhandlere", { waitUntil: "networkidle" });
     await p.evaluate(() => { document.querySelectorAll(".bk-seksjon, .pk").forEach((e) => e.remove()); document.querySelector(".fh-hero").classList.remove("fh-hero--postkort"); });
     await p.addScriptTag({ content: src });
     await p.waitForTimeout(2500);

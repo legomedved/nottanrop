@@ -7,7 +7,7 @@ Written 2 Dec 2026 at the end of the session "Nøttanrop interactive world map".
 ## 1. What we built (and what you can reuse)
 
 ### The globe ("Nøttekart")
-- **Where it runs:** the Nøtteverden page on nottanrop-26.webflow.io (staging). nottanrop.no has not been published yet.
+- **Where it runs:** the Nøtteverden page on nottanrop-staging.webflow.io (staging). nottanrop.no has not been published yet.
 - **What it is:** one script (`dist/nottekart.min.js`, about 50 KB gzipped, map included). It's built from `src/nottekart.js`, `src/nottekart.css` and `src/notter.json` with esbuild (`npm run build`).
 - **Stack:**
   - d3-geo orthographic projection;
@@ -58,7 +58,7 @@ Written 2 Dec 2026 at the end of the session "Nøttanrop interactive world map".
 On 30 Nov another session published its globe branch over a newer one, and the moon vanished. **Rule:** build on `main`, merge `origin/main` before you repin any footer, and check what the page loads before and after you publish:
 
 ```
-curl -sL https://nottanrop-26.webflow.io/<page> | grep -o 'nottanrop@[0-9a-f]*'
+curl -sL https://nottanrop-staging.webflow.io/<page> | grep -o 'nottanrop@[0-9a-f]*'
 ```
 
 ### Instagram carousels
@@ -189,7 +189,7 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 
 ## 5. Built 2 Dec 2026: shop map and postcard hero (live on staging)
 
-**Page:** `/forhandlere` on nottanrop-26.webflow.io (page id `693eb2bc3e42b68a1bb206e7`). Not on nottanrop.no yet.
+**Page:** `/forhandlere` on nottanrop-staging.webflow.io (page id `693eb2bc3e42b68a1bb206e7`). Not on nottanrop.no yet.
 
 **One script does both:** `dist/butikkart.min.js` (about 62 KB gzipped, map of Norway included), built from `src/butikkart.js` + `src/fh-hero.js` with `npm run build:butikkart`. It is applied to the page as the **registered hosted script `nanbutikkart`** (Webflow site scripts), not in the page's freeform code. To update:
 1. Build, commit, push to `main`.
