@@ -1,0 +1,118 @@
+/* ===== Produkter-hero «klipp og lim» (Webflow) — prototype: prototype/produkt-collage.html, art: tools/produkt-collage.py
+   Takes over .products-hero_section on /produkter. kl.js builds the board and moves Webflow's own heading, line and
+   button into the headline clipping, so they stay editable in the Designer. The old kiosk poster and the three jar
+   images are hidden (the jars are on the board now, as drip stickers). */
+html .products-hero_section.kl-on{
+  --kl-paper:#FBF7F3; --kl-almond:#F5E0C6; --kl-kraft:#E9CFAE; --kl-ink:#1B1108; --kl-brown:#5A3A1C;
+  --kl-orange:#FF7A2A; --kl-orange-dark:#CC6121; --kl-red:#E23C2E; --kl-ease:cubic-bezier(.2,.8,.2,1);
+  --kl-display:Recoleta,Fraunces,Georgia,serif; --kl-mono:Dmmono,"Space Mono",ui-monospace,monospace; --kl-news:"Libre Caslon Text",Georgia,serif;
+  position:relative; overflow:hidden; isolation:isolate; height:auto!important; min-height:0!important;
+  display:block!important; padding-top:0!important;
+  background-color:var(--kl-kraft)!important;
+  background-image:radial-gradient(60% 70% at 78% 30%,color-mix(in srgb,#FF7A2A 16%,transparent),transparent 70%)!important;
+  background-size:auto!important; background-repeat:no-repeat!important; background-blend-mode:normal!important;
+}
+.products-hero_section.kl-on > .products-hero_image-1,.products-hero_section.kl-on > .products-hero_image-2,
+.products-hero_section.kl-on > .products-hero_image-3,.products-hero_section.kl-on > .products-hero_illustration-wrapper,
+.products-hero_section.kl-on > .main_container{display:none!important}
+.products-hero_section.kl-on::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background:radial-gradient(circle,color-mix(in srgb,#CC6121 55%,transparent) 1.6px,transparent 2.1px) 0 0/11px 11px;
+  -webkit-mask:radial-gradient(42% 52% at 80% 34%,#000 0,transparent 70%);mask:radial-gradient(42% 52% at 80% 34%,#000 0,transparent 70%)}
+.kl-grain{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.14;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .106 0 0 0 0 .067 0 0 0 0 .031 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.kl-grid{position:relative;z-index:2;box-sizing:border-box;width:100%;max-width:1440px;margin:0 auto;padding:clamp(8rem,11vw,10rem) max(16px,4vw) clamp(2rem,4vw,3rem);
+  display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:clamp(1rem,3vw,3rem);align-items:center}
+
+/* the headline clipping (Webflow's .products-hero_content-wrapper, moved in) */
+.kl-tittel{position:relative;z-index:5;isolation:isolate;padding:clamp(1.6rem,3vw,2.6rem) clamp(1.4rem,3vw,2.6rem) clamp(1.8rem,3vw,2.6rem);rotate:-1.6deg;color:var(--kl-ink)}
+.kl-tittel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kl-paper);clip-path:var(--tear);
+  filter:drop-shadow(6px 8px 0 color-mix(in srgb,var(--kl-ink) 22%,transparent))}
+.kl-tittel .products-hero_content-wrapper,.kl-tittel .products-hero_heading-block,.kl-tittel .products-hero_heading-wrapper,
+.kl-tittel .products-hero_content-block,.kl-tittel .products-hero_paragraph-wrapper,.kl-tittel .products-hero_button-wrapper{
+  display:block!important;overflow:visible!important;position:static!important;transform:none!important;opacity:1!important;width:auto!important;max-width:none!important;
+  margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;rotate:none!important;text-align:left!important}
+.kl-mast{display:flex;justify-content:space-between;gap:1rem;border-block:2px solid var(--kl-ink);padding:.35rem 0;font:700 .68rem/1.2 var(--kl-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--kl-brown)}
+.kl-tittel .products-hero_heading-text{margin:.9rem 0 0!important;font:800 clamp(3rem,4.9vw,5.6rem)/.9 var(--kl-display)!important;letter-spacing:-.035em!important;
+  color:var(--kl-ink)!important;position:relative;isolation:isolate;transform:none!important;opacity:1!important}
+.kl-tittel .products-hero_heading-text::before{content:attr(data-t);position:absolute;inset:0;color:var(--kl-orange);z-index:-1;transform:translate(.035em,.025em)}
+.kl-tittel .products-hero_paragraph-text{margin:1rem 0 0!important;font:italic 400 clamp(1.1rem,1.5vw,1.35rem)/1.4 var(--kl-news)!important;color:var(--kl-brown)!important;
+  max-width:24rem;transform:none!important;opacity:1!important}
+.kl-tittel .inverse_button{display:inline-flex!important;align-items:center;gap:.6rem;margin-top:1.5rem!important;padding:.95rem 1.5rem!important;border-radius:999px!important;
+  background:var(--kl-orange)!important;background-image:none!important;color:var(--kl-ink)!important;font:700 1rem/1 var(--kl-mono)!important;
+  box-shadow:4px 5px 0 var(--kl-ink)!important;transform:none!important;rotate:none!important;opacity:1!important;transition:transform .2s var(--kl-ease),box-shadow .2s var(--kl-ease)}
+.kl-tittel .inverse_button:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 7px 0 var(--kl-ink)!important}
+.kl-tittel .inverse_button:focus-visible{outline:3px solid var(--kl-red);outline-offset:4px}
+.kl-stempel{position:absolute;right:-1.6rem;top:-2.2rem;width:clamp(5.5rem,8vw,7.5rem);rotate:-12deg;color:var(--kl-red);mix-blend-mode:multiply;opacity:.9;z-index:9}
+.kl-stempel svg{width:100%;height:auto;display:block}
+
+/* the board: pieces placed in % of a 100 × 86 box, so it scales as one */
+.kl-brett{position:relative;width:100%;aspect-ratio:100/86;container-type:inline-size;margin-block:1rem 2rem}
+.kl-bit{position:absolute;margin:0;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r,0deg);transform:translate3d(var(--px,0px),var(--py,0px),0);
+  filter:drop-shadow(.45cqw .6cqw 0 color-mix(in srgb,var(--kl-ink) 24%,transparent))}
+.kl-bit img{width:100%;height:auto;max-width:none;display:block}
+.kl-tape{position:absolute;width:30%;height:1.9cqw;min-height:12px;background:color-mix(in srgb,var(--kl-almond) 72%,transparent);
+  left:var(--tx,35%);top:var(--ty,-1cqw);rotate:var(--tr,-4deg);box-shadow:0 1px 0 color-mix(in srgb,var(--kl-ink) 10%,transparent);
+  clip-path:polygon(0 8%,4% 0,9% 12%,14% 0,100% 0,96% 14%,100% 30%,95% 48%,100% 66%,96% 82%,100% 100%,0 100%,5% 80%,0 62%,4% 44%,0 26%)}
+.kl-lapp,.kl-lapp *{font-size:inherit}
+.kl-lapp{position:absolute;z-index:8;left:var(--lx,4%);top:var(--ly,100%);rotate:var(--lr,1.5deg);background:var(--kl-paper);color:var(--kl-ink);width:max-content;max-width:var(--lw,30cqw);
+  font:700 1.32cqw/1.25 var(--kl-mono);letter-spacing:.02em;padding:.55cqw 1cqw .5cqw;box-shadow:.3cqw .35cqw 0 color-mix(in srgb,var(--kl-ink) 20%,transparent)}
+.kl-lapp b{display:inline-block;margin-right:.6cqw;background:var(--kl-ink);color:var(--kl-paper);border-radius:50%;width:1.9cqw;height:1.9cqw;line-height:1.9cqw;text-align:center;font-size:1.2cqw}
+.kl-lapp em{font-style:normal;color:var(--kl-orange-dark)}
+.kl-avis{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r);isolation:isolate;color:color-mix(in srgb,var(--kl-ink) 78%,var(--kl-paper));
+  padding:1.6cqw 1.8cqw 2cqw;font:400 1.02cqw/1.42 var(--kl-news);text-align:justify;hyphens:auto;columns:2;column-gap:1.6cqw;overflow-wrap:anywhere}
+.kl-avis::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kl-paper);clip-path:var(--tear);filter:drop-shadow(.4cqw .5cqw 0 color-mix(in srgb,var(--kl-ink) 18%,transparent))}
+.kl-avis h2{column-span:all;margin:0 0 .9cqw;font:800 2.6cqw/1 var(--kl-display);letter-spacing:-.02em;color:var(--kl-ink);text-align:left;border-bottom:.18cqw solid var(--kl-ink);padding-bottom:.7cqw}
+/* decoration (aria-hidden): exempt from the site's 12 px floor on purpose, it is a newsprint texture you can lean in to read */
+.kl-avis p{margin:0 0 .8cqw!important;font:inherit!important;font-size:inherit!important;color:inherit!important;line-height:inherit!important}
+.kl-avis p:first-of-type::first-letter{float:left;font:800 3.4cqw/.8 var(--kl-display);margin:.2cqw .5cqw 0 0;color:var(--kl-orange-dark)}
+.kl-rute{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:7}
+.kl-rute path{fill:none;stroke:var(--kl-ink);stroke-width:.45;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+
+.kl-avis{--x:0%;--y:1%;--w:40%;--r:-3deg;z-index:1}
+.kl-lego{--x:42%;--y:3%;--w:16%;--r:5deg;z-index:2}
+.kl-kiosk{--x:61%;--y:0%;--w:37%;--r:3.5deg;z-index:2}
+.kl-notter{--x:1%;--y:45%;--w:22%;--r:-6deg;z-index:3}
+.kl-melanger{--x:22%;--y:30%;--w:35%;--r:-3deg;z-index:4}
+.kl-g1{--x:57%;--y:52%;--w:15%;--r:-7deg;z-index:6}
+.kl-g2{--x:70%;--y:54%;--w:15.5%;--r:2deg;z-index:7}
+.kl-g3{--x:83%;--y:52%;--w:15%;--r:8deg;z-index:6}
+
+@media (max-width:860px){
+  .kl-grid{grid-template-columns:minmax(0,1fr);padding-top:7rem;gap:2rem}
+  .kl-tittel{max-width:34rem}
+  .kl-brett{aspect-ratio:100/182}
+  .kl-avis{--x:0%;--y:0%;--w:50%;--r:-3deg;font-size:2.5cqw;columns:1;padding:2.6cqw 3cqw}
+  .kl-avis h2{font-size:4.6cqw}
+  .kl-avis p:first-of-type::first-letter{font-size:6cqw}
+  .kl-avis p:nth-of-type(n+2){display:none!important}
+  .kl-avis p:first-of-type{display:-webkit-box!important;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+  .kl-kiosk{--x:51%;--y:0%;--w:49%}
+  .kl-kiosk .kl-lapp{--lx:4%!important;--lw:46cqw!important}
+  .kl-notter{--x:0%;--y:31%;--w:34%}
+  .kl-lego{--x:70%;--y:35%;--w:29%;--r:6deg}
+  .kl-lego .kl-lapp{--lx:24%!important;--ly:95%!important}
+  .kl-melanger{--x:29%;--y:40%;--w:46%}
+  .kl-melanger .kl-lapp{--lx:4%!important;--lw:44cqw!important}
+  .kl-g1{--x:3%;--y:73%;--w:28%}
+  .kl-g2{--x:36%;--y:74.5%;--w:28.5%}
+  .kl-g3{--x:69%;--y:73%;--w:28%}
+  .kl-rute{display:none}
+  .kl-lapp{--lw:44cqw;font-size:2.3cqw;padding:1.2cqw 1.8cqw 1.1cqw}
+  .kl-lapp b{width:3.2cqw;height:3.2cqw;line-height:3.2cqw;font-size:2cqw;margin-right:1cqw}
+  .kl-tape{height:3cqw}
+}
+
+/* paste-up: hidden until kl.js lays them down */
+.kl-js .kl-on:not(.kl-limt) :is(.kl-bit,.kl-avis,.kl-tittel,.kl-stempel){opacity:0}
+.kl-js .kl-on:not(.kl-limt) .kl-rute path{stroke-dashoffset:1}
+@media (prefers-reduced-motion:reduce){
+  .kl-js .kl-on:not(.kl-limt) :is(.kl-bit,.kl-avis,.kl-tittel,.kl-stempel){opacity:1}
+  .kl-js .kl-on:not(.kl-limt) .kl-rute path{stroke-dashoffset:0}
+  .kl-tittel .inverse_button{transition:none}
+}
+
+/* before kl.js has run: no flash of the old poster; kraft paper already. The head snippet drops .kl-js after 4 s if
+   the module never arrives, and the old hero shows again. */
+html.kl-js .products-hero_section:not(.kl-on){background:#E9CFAE!important;background-image:none!important}
+html.kl-js .products-hero_section:not(.kl-on) > :not(.products-hero_drip-wrapper){visibility:hidden}

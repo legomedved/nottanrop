@@ -95,24 +95,24 @@ def clipping(src, box, width, name, spot='orange', cell=6, border=12, shape='tor
     else:
         img = sheet; img.putalpha(torn_mask(W, H, rough=8, seed=seed, scissor=(shape == 'scissor')))
         # the torn edge shows the paper's fibre: a lighter rim where the photo meets the tear
-    img.save(f'{OUT}/{name}.webp', quality=82, method=6)
-    img.save(f'{OUT}/{name}.avif', quality=58, speed=4)
+    img.save(f'{OUT}/{name}.webp', quality=78, method=6)
+    img.save(f'{OUT}/{name}.avif', quality=52, speed=4)
     print(name, img.size)
 
 R = 'raw/'
 # 1 · the nuts, roasted and coarse-ground (Om oss: «De stekes i ovnen … forkverner vi dem»)
-clipping(R+'omoss-08-tregere-1.jpg', (0, 300, 900, 1300), 520, 'klipp-notter', spot='orange', cell=5, seed=3, spot_amt=.75)
+clipping(R+'omoss-08-tregere-1.jpg', (0, 300, 900, 1300), 380, 'klipp-notter', spot='orange', cell=4, seed=3, spot_amt=.75)
 # 2 · the melanger: steel drum, granite, the butter folding over (round, scissor-cut)
-clipping(R+'omoss-08-tregere-3.jpg', (0, 260, 1200, 1460), 760, 'klipp-melanger', spot='orange', cell=6, shape='circle', seed=11, border=16, contrast=1.05)
+clipping(R+'omoss-08-tregere-3.jpg', (0, 260, 1200, 1460), 580, 'klipp-melanger', spot='orange', cell=5, shape='circle', seed=11, border=16, contrast=1.05)
 # 3 · Lego at the night shift
-clipping(R+'omoss-11-lego-1.jpg', (0, 380, 900, 1500), 480, 'klipp-lego', spot='aqua', cell=5, seed=5, shape='scissor', contrast=1.1)
+clipping(R+'omoss-11-lego-1.jpg', (0, 380, 900, 1500), 320, 'klipp-lego', spot='aqua', cell=4, seed=5, shape='scissor', contrast=1.1)
 # Kiosken på Nesset: our own illustration, cut out of the poster (no riso: it is already printed art)
 k = Image.open(R + 'kiosk-full.webp').convert('RGB').crop((1010, 200, 2010, 1080))
 k.save('raw/kiosk-crop.png')
-clipping('raw/kiosk-crop.png', (0, 0, 1000, 880), 680, 'klipp-kiosken', spot=None, seed=8, border=14)
+clipping('raw/kiosk-crop.png', (0, 0, 1000, 880), 600, 'klipp-kiosken', spot=None, seed=8, border=14)
 # the jars: full-colour drip stickers, trimmed
 for n in ('mandelykke', 'sunntella', 'cashewdrom'):
     s = Image.open(R + f'st-{n}.png').convert('RGBA'); s = s.crop(s.getbbox())
-    s = s.resize((560, round(s.height * 560 / s.width)), Image.LANCZOS)
-    s.save(f'{OUT}/glass-{n}.webp', quality=86, method=6); s.save(f'{OUT}/glass-{n}.avif', quality=62, speed=4)
+    s = s.resize((340, round(s.height * 340 / s.width)), Image.LANCZOS)   # shown ≤ 170 css px wide
+    s.save(f'{OUT}/glass-{n}.webp', quality=86, method=6); s.save(f'{OUT}/glass-{n}.avif', quality=58, speed=4)
     print('glass', n, s.size)
