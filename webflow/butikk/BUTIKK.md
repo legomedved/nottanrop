@@ -106,8 +106,8 @@ Now: Cashewdrøm 250 g = 10 and 400 g = 6 planned, ticked.
 ## Menu basket, breadcrumbs, «Passer godt med» (2 Dec 2026)
 
 - `handlekurv.js` 1.4.0 takes over Webflow's own nav cart button (`.w-commerce-commercecartopenlink`, the basket
-  illustration) and makes it open our drawer, with an orange count badge. The floating pill shows only when the menu
-  basket is scrolled out of view. On phones under 420 px the «Kontakt» pill steps aside for the basket (it's in the menu).
+  illustration) and makes it open our drawer, with an orange count badge. When the menu scrolls away, a round floating
+  basket takes its place top right, mirroring the floating menu button (1.4.1). On phones under 420 px the «Kontakt» pill steps aside for the basket (it's in the menu).
 - `produktside.js` (`nanproduktside`, footer): breadcrumbs (Forsiden › Produkter › name, plus BreadcrumbList JSON-LD)
   above the hero eyebrow, and a «Passer godt med» section (gift packs: «Du vil kanskje også like») with three cards.
   The cards are fetched from /produkter, so they follow the CMS and the card design there. Pairings: `PAR` at the top.

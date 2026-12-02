@@ -3,7 +3,8 @@
  *
  * - Product pages (/produkt/<slug>): the hero's action row (.section-produkt-hero_actions) gets
  *   size chips with live Shopify prices, a quantity stepper and "Legg i kurven".
- * - Every page: a cart pill (bottom right, appears once something is in the cart) and a drawer.
+ * - Every page: a round floating basket (top right, mirroring the menu button; shown once something is in the cart
+ *   and the menu basket has scrolled away) and a drawer.
  * - "Til kassen" sends the buyer to Shopify's own checkout (cart.checkoutUrl).
  *
  * Prices, stock and the cart itself live in Shopify (Storefront API). Nothing about price is
@@ -168,12 +169,13 @@
     '.nan-kjop_msg{margin:0;font:400 .9rem/1.35 Dmmono,"DM Mono",monospace;min-height:1.35em}',
     '.nan-kjop_msg a{color:inherit!important;-webkit-text-fill-color:currentColor;text-decoration:underline;text-underline-offset:3px;font-weight:700}',
     /* cart pill */
-    '.nan-kurv-knapp{all:unset;box-sizing:border-box;position:fixed;right:1.2rem;bottom:1.2rem;z-index:2147483100;cursor:pointer;display:none;align-items:center;gap:.55rem;min-height:52px;padding:.7rem 1.2rem .7rem 1rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange),0 12px 28px rgba(36,21,5,.3);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}',
-    '.nan-kurv-knapp.is-on{display:inline-flex}',
-    '.nan-kurv-knapp.is-on.is-nav{display:none}',
-    '.nan-kurv-knapp:hover{transform:translateY(-2px) rotate(-1deg)}',
-    '.nan-kurv-knapp:focus-visible{outline:3px solid var(--k-orange);outline-offset:4px}',
-    '.nan-kurv-knapp b{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;padding:0 .35rem;border-radius:999px;background:var(--k-orange);color:var(--k-ink);font-size:.9rem}',
+    '.nan-kurv-knapp{all:unset;box-sizing:border-box;position:fixed;right:58px;top:16px;z-index:2147483100;cursor:pointer;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;background:#fffcfb;box-shadow:0 6px 18px rgba(90,58,28,.18);opacity:0;visibility:hidden;transform:translateY(-14px) scale(.85);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s linear .45s}',
+    '.nan-kurv-knapp.is-on:not(.is-nav){opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s}',
+    '.nan-kurv-knapp.is-on:not(.is-nav):hover{transform:translateY(-2px) rotate(-6deg)}',
+    '.nan-kurv-knapp:focus-visible{outline:3px solid var(--k-ink);outline-offset:3px}',
+    '.nan-kurv-knapp img{width:36px;height:36px;object-fit:contain;margin:0}',
+    '.nan-kurv-knapp b{position:absolute;top:-4px;right:-6px;min-width:1.35rem;height:1.35rem;padding:0 .3rem;border-radius:999px;display:grid;place-items:center;background:var(--k-orange);color:var(--k-ink);font:700 .75rem/1 Dmmono,"DM Mono",monospace;box-shadow:2px 2px 0 var(--k-ink)}',
+    '@media (max-width:767px){.nan-kurv-knapp{right:16px;top:12px;width:48px;height:48px}.nan-kurv-knapp img{width:32px;height:32px}}',
     '.nan-kurv-knapp.is-bump{animation:nanKurvBump .6s cubic-bezier(.34,1.56,.64,1)}',
     '@keyframes nanKurvBump{30%{transform:scale(1.12) rotate(-4deg)}}',
     /* drawer */
@@ -219,12 +221,10 @@
     '@media (max-width:419px){html.nan-har-navkurv .nav-contact_button-wrapper>.inverse_button{display:none!important}}',
     /* the hero's action row: buy box first, "Finn en forhandler" under it */
     '.section-produkt-hero_actions:has(.nan-kjop){flex-direction:column;align-items:flex-start;gap:1.4rem}',
-    '.nan-kurv-knapp img{width:1.6rem;height:1.6rem;margin:-.2rem 0}',
     '.nan-kurv_kasse{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:54px;padding:1rem;border-radius:999px;background:var(--k-ink);color:var(--k-paper);font:700 1.1rem/1 Dmmono,"DM Mono",monospace;box-shadow:4px 4px 0 var(--k-orange)}',
     '.nan-kurv_kasse:focus-visible{outline:3px solid var(--k-ink);outline-offset:4px}',
     '.nan-kurv_kasse[aria-disabled=true]{opacity:.5;pointer-events:none}',
     '.nan-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-    '@media (max-width:479px){.nan-kurv-knapp{right:.8rem;bottom:.8rem}}',
     '@media (prefers-reduced-motion:reduce){.nan-kurv_panel,.nan-kurv-knapp.is-bump{animation:none}.nan-kjop_size span,.nan-kjop_add,.nan-kurv-knapp{transition:none}}',
     /* the pre-launch "Si ifra" row is not needed once the shop is open */
     'html.nan-butikk-apen .nan-soon{display:none!important}'
@@ -250,7 +250,7 @@
 
     live = el('div', 'nan-sr'); live.setAttribute('aria-live', 'polite'); d.body.appendChild(live);
 
-    pill = el('button', 'nan-kurv-knapp', '<img src="' + IKON + '" alt="">Kurven <b>0</b>');
+    pill = el('button', 'nan-kurv-knapp', '<img src="' + IKON + '" alt=""><span class="nan-sr">Kurven</span><b>0</b>');
     pill.type = 'button'; pill.setAttribute('aria-haspopup', 'dialog');
     pill.onclick = open;
     d.body.appendChild(pill);
