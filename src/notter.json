@@ -1671,5 +1671,114 @@
       "overskrift": "Havsalt er sjøvann minus vannet.",
       "overskrift_kilde": "https://en.wikipedia.org/wiki/Sea_salt"
     }
+  ],
+  "reiser": [
+    {
+      "id": "glassene",
+      "navn": "Glassene",
+      "farge": "green",
+      "stempel": "reise",
+      "bilde": "nan-ill-glass-160.webp",
+      "undertittel": "Tomme glass med stor utferdstrang",
+      "ingress": "Hvert eneste glass vi fyller, har vært på biltur gjennom halve Europa før det kommer til kjøkkenet.",
+      "historie": "Glassene starter i Horné Srnie i Slovakia. Dachser henter dem, kjører via terminalen i Bratislava og videre gjennom Tyskland til Langenhagen ved Hannover. Derfra går turen nordover gjennom Danmark og Sverige til Dachser på Vinterbro, et steinkast fra kjøkkenet.",
+      "vits": "Et tomt glass med flere stempler i passet enn de fleste av oss.",
+      "frakt": "Dachser",
+      "kilde": "Vår egen fraktrute (oppgitt av Nøttanrop, 2. des. 2026)",
+      "omtrentlig": true,
+      "etapper": [
+        {
+          "sted": "Horné Srnie",
+          "land": "Slovakia",
+          "lat": 48.98,
+          "lon": 18.1,
+          "notat": "Glassene starter her"
+        },
+        {
+          "sted": "Bratislava",
+          "land": "Slovakia",
+          "lat": 48.144,
+          "lon": 17.11,
+          "notat": "Dachser",
+          "etikett": "venstre"
+        },
+        {
+          "sted": "Langenhagen",
+          "land": "Tyskland",
+          "lat": 52.439,
+          "lon": 9.74,
+          "notat": "Dachser, ved Hannover"
+        },
+        {
+          "via": "Danmark",
+          "lat": 55.6,
+          "lon": 12.4
+        },
+        {
+          "via": "Sverige",
+          "lat": 57.7,
+          "lon": 11.97
+        },
+        {
+          "sted": "Vinterbro",
+          "land": "Norge",
+          "lat": 59.7296,
+          "lon": 10.7335,
+          "notat": "Dachser Vinterbro, så kjøkkenet"
+        }
+      ]
+    },
+    {
+      "id": "spectra11",
+      "navn": "Melangeren Spectra 11",
+      "farge": "orange",
+      "stempel": "reise",
+      "bilde": "nan-ill-melanger-160.webp",
+      "undertittel": "Steinkverna som gjør nøtter til smør",
+      "ingress": "Ikke bare råvarene reiser. Maskinen som kverner dem, kom enda lenger.",
+      "historie": "Spectra 11 er en melanger: en ståltrommel med granittsteiner som kverner nøttene sakte til smør. Den er laget i India og kjøpt av Malach, som selger Spectra. Den og reservedelene reiste fra India til Brno, og videre med Dachser fra Brno gjennom Tyskland og helt til Norge.",
+      "vits": "Har reist lenger enn noen nøtt i glassene, og er den eneste som aldri blir spist.",
+      "frakt": "Dachser fra Brno",
+      "kilde": "Vår egen fraktrute (oppgitt av Nøttanrop, 2. des. 2026)",
+      "omtrentlig": true,
+      "etapper": [
+        {
+          "sted": "India",
+          "land": "India",
+          "lat": 11.017,
+          "lon": 76.956,
+          "notat": "Laget her (by antatt: Coimbatore)"
+        },
+        {
+          "sted": "Brno",
+          "land": "Tsjekkia",
+          "lat": 49.195,
+          "lon": 16.608,
+          "notat": "Dachser Brno"
+        },
+        {
+          "via": "Tyskland",
+          "lat": 52.0,
+          "lon": 11.0
+        },
+        {
+          "via": "Danmark",
+          "lat": 55.6,
+          "lon": 12.4
+        },
+        {
+          "via": "Sverige",
+          "lat": 57.7,
+          "lon": 11.97
+        },
+        {
+          "sted": "Vinterbro",
+          "land": "Norge",
+          "lat": 59.7296,
+          "lon": 10.7335,
+          "notat": "Kjøkkenet"
+        }
+      ]
+    }
   ]
 }

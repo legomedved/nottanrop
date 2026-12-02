@@ -298,3 +298,14 @@
 .nk-moon-nut { cursor: pointer; }
 .nk-moon-plate { fill: var(--nk-cream); stroke: var(--nk-key); stroke-width: 2; filter: drop-shadow(3px 3px 0 #e23c2e); }
 .nk-moon-nut:hover .nk-moon-plate, .nk-moon-nut:focus-visible .nk-moon-plate { filter: drop-shadow(4px 4px 0 #e23c2e) drop-shadow(0 0 0 #fff); stroke-width: 2.6; }
+
+/* ---- journeys: stops along the route, and the etappe list ------------------------ */
+.nk-stop text { font: 500 11px/1 var(--nk-mono); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--nk-key); paint-order: stroke; stroke: rgba(251, 247, 243, 0.9); stroke-width: 3.5px; stroke-linejoin: round; }
+.nk-stamp-reise { color: #cc6121; transform: rotate(-4deg); }
+.nk .nk-etapper ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; counter-reset: etappe; border-left: 2px dashed #cc6121; margin-left: 0.45rem; padding-left: 1.1rem; }
+.nk .nk-etapper li { position: relative; padding-left: 0; font-size: 0.93rem; line-height: 1.45; }
+.nk .nk-etapper li::before { content: ""; position: absolute; left: calc(-1.1rem - 6px); top: 0.42em; width: 10px; height: 10px; border-radius: 0; background: var(--nk-cream); border: 1.6px solid var(--nk-key); color: transparent; }
+.nk .nk-etapper li b { font-weight: 600; color: var(--nk-key); }
+.nk .nk-etapper li.is-via { opacity: 0.7; font-style: italic; }
+.nk .nk-etapper li.is-via::before { width: 6px; height: 6px; left: calc(-1.1rem - 4px); top: 0.55em; border-radius: 50%; background: #cc6121; border: 0; }
+.nk .nk-note { color: var(--nk-brown); opacity: 0.75; }
