@@ -540,7 +540,7 @@ class Nottekart {
     const ol = el("ol", {}, f);
     for (const e of n.etapper) {
       const li = el("li", { class: e.sted ? "" : "is-via" }, ol);
-      if (e.sted) { el("b", {}, li).textContent = e.sted; li.appendChild(document.createTextNode(` · ${e.land}${e.notat ? ` · ${e.notat}` : ""}`)); }
+      if (e.sted) { el("b", {}, li).textContent = e.sted; li.appendChild(document.createTextNode(`${e.land && e.land !== e.sted ? ` · ${e.land}` : ""}${e.notat ? ` · ${e.notat}` : ""}`)); }
       else li.textContent = `via ${e.via}`;
     }
     const dl = el("dl", { class: "nk-ours" }, c);

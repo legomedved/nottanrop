@@ -1714,7 +1714,6 @@
           "land": "Danmark",
           "lat": 55.49,
           "lon": 9.47,
-          "notat": "Dachser",
           "etikett": "venstre"
         },
         {
@@ -1825,7 +1824,7 @@
           "notat": "På vei hjem"
         },
         {
-          "via": "over Oslofjorden",
+          "via": "Oslofjorden",
           "lat": 59.66,
           "lon": 10.58
         },
