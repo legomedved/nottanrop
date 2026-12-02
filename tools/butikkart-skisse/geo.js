@@ -13,10 +13,10 @@ const p=d3.geoPath(proj).digits(1);
 const shops=JSON.parse(fs.readFileSync(path.join(__dirname,'shops.json')));
 const out={W,H,norway:p(mainland),nb:nb.map(f=>p(f)).join(''),grat:p(d3.geoGraticule().step([5,2])()),
  shops:shops.map(s=>({...s,xy:proj([s.lon,s.lat]).map(v=>+v.toFixed(1))})),
- home:proj([10.77,59.74]).map(v=>+v.toFixed(1)), scale:proj.scale()};
+ home:proj([10.7335,59.7296]).map(v=>+v.toFixed(1)), scale:proj.scale()};
 // lupe (Oslofjord zoom) projection: same projection, zoomed
 const lupe=d3.geoTransverseMercator().rotate([-15,0]).fitExtent([[0,0],[360,360]],{type:'MultiPoint',coordinates:[[10.2,59.25],[11.3,60.2]]});
 const lp=d3.geoPath(lupe).digits(1);
-out.lupe={d:lp(mainland), shops:shops.map(s=>({...s,xy:lupe([s.lon,s.lat]).map(v=>+v.toFixed(1))})), home:lupe([10.77,59.74])};
+out.lupe={d:lp(mainland), shops:shops.map(s=>({...s,xy:lupe([s.lon,s.lat]).map(v=>+v.toFixed(1))})), home:lupe([10.7335,59.7296])};
 fs.writeFileSync(path.join(__dirname,`geo-${W}x${H}.json`),JSON.stringify(out));
 console.log('ok', out.norway.length, 'chars');

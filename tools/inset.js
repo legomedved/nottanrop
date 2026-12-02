@@ -16,7 +16,7 @@ const out = {
   steder: {
     oslo: r(proj([10.75, 59.912])),
     nesodden: [124, 84], // label on the peninsula itself (the 1:10m coast is coarse, so the town point lands in the water)
-    vinterbro: r(proj([10.77, 59.74])),
+    vinterbro: r(proj([10.7335, 59.7296])), // the kitchen: Nessetveien 75
   },
 };
 fs.writeFileSync(path.join(__dirname, "../src/oslofjord.json"), JSON.stringify(out));

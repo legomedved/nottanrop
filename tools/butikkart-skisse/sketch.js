@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path'); const {chromium}=require('playwrigh
 const D=__dirname, G=JSON.parse(fs.readFileSync(path.join(D,'geo-1080x1350.json')));
 const F=f=>'file:///home/user/nottanrop/fonts-local/'+f, A=f=>'file:///home/user/nottanrop/assets/'+f;
 const km=(a,b)=>{const r=Math.PI/180,d=Math.acos(Math.sin(a.lat*r)*Math.sin(b.lat*r)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.cos((a.lon-b.lon)*r));return d*6371;};
-const HOME={lat:59.74,lon:10.77}, OSLO={lat:59.911,lon:10.753};
+const HOME={lat:59.7296,lon:10.7335}, OSLO={lat:59.911,lon:10.753};
 const shops=G.shops.map(s=>({...s,km:km(HOME,s)})).sort((a,b)=>a.km-b.km);
 const near=G.shops.map(s=>({...s,k:km(OSLO,s)})).sort((a,b)=>a.k-b.k)[0];
 const spoons=Math.round(near.k*1000/0.15/1000)*1000;

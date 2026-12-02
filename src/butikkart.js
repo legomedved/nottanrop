@@ -27,7 +27,7 @@ const KEY = "#1b1108";
 const SVGNS = "http://www.w3.org/2000/svg";
 const W = norge.w, H = norge.h;
 // Kjøkkenet: samme punkt som `hjem` i src/notter.json (globusen).
-const HJEM = { navn: "Kjøkkenet", sted: "Vinterbro", lat: 59.74, lon: 10.77 };
+const HJEM = { navn: "Kjøkkenet", sted: "Vinterbro", adresse: "Nessetveien 75, 1407 Vinterbro", lat: 59.7296, lon: 10.7335 };
 const FJORD = [10.68, 59.72]; // midt i Oslofjord-lupen
 const SKJE = 0.15; // en skje er ca. 15 cm
 const proj = geoTransverseMercator().rotate([-15, 0]).scale(norge.scale).translate(norge.translate);
