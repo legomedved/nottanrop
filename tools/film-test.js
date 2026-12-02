@@ -235,6 +235,15 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     await ctx.close();
   }
   {
+    const { ctx, p } = await side({ navn: "uten-kjokken", route: /nan-film-kjokken/ });
+    const t0 = Date.now();
+    await p.goto(url(), { waitUntil: "domcontentloaded" });
+    await p.waitForFunction(() => !document.getElementById("nvf"), null, { timeout: 13000 }).catch(() => {});
+    const s = (Date.now() - t0) / 1000;
+    check("shot 3 (kitchen) blocked: the film hands off early, before 12.5 s", s < 6 && (await overlay(p)) === null, s);
+    await ctx.close();
+  }
+  {
     const { ctx, p } = await side({ navn: "resize" });
     await p.goto(url(), { waitUntil: "domcontentloaded" });
     await p.waitForFunction(() => { const o = document.getElementById("nvf"); return o && o.dataset.start; }, null, { timeout: 5000 });

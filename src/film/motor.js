@@ -47,13 +47,28 @@ export function spillFilm(rot, skudd, opts) {
       P = [plate.offsetLeft + plate.offsetWidth * k.punkt[crop][0] / 100, plate.offsetTop + plate.offsetHeight * k.punkt[crop][1] / 100];
     }
     const b = byggLag(plate, lag, opts.base, { klasse: "nvf-lag", utsett: true });
-    const byggd = { k, node, plate, P, layers: b.layers, last: b.last, klar: false };
-    b.loaded.then(() => { byggd.klar = true; });
+    const U = !k.hero && k.ut ? [plate.offsetLeft + plate.offsetWidth * k.ut[crop][0] / 100, plate.offsetTop + plate.offsetHeight * k.ut[crop][1] / 100] : P;
+    const byggd = { k, node, plate, P, U, layers: b.layers, last: b.last, klar: false };
+    b.loaded.then(() => { byggd.klar = !plate.querySelector(".nan-pu-feil"); }); // a picture that failed is not ready
     gsap.set(node, { opacity: i === 0 ? 1 : 0, transformOrigin: `${P[0]}px ${P[1]}px` });
     return byggd;
   });
+  // the cloud bank: the band picture stacked with overlaps until it is taller than the screen; opaque where the bands overlap
+  const W = window.innerWidth, skyK = skudd.find((k) => k.sky);
   const sky = el("div", "nvf-sky", scene);
-  sky.style.cssText = `position:absolute;left:-5%;width:110%;height:${Math.round(H * 1.4)}px;top:0;z-index:50;background:#fbf7f3;border-radius:45% 55% 0 0 / 90px 120px 0 0;box-shadow:0 -6px 0 #d1ede5`;
+  const bw = Math.max(W * 1.1, H * 1.2), bh = bw * 576 / 1344, steg = bh * 0.42, antall = Math.ceil((H * 1.4) / steg) + 1;
+  sky.style.cssText = `position:absolute;left:${(W - bw) / 2}px;width:${bw}px;height:${steg * (antall - 1) + bh}px;top:0;z-index:50`;
+  let skyKlar = !skyK, skyLast = () => {};
+  if (skyK) {
+    const bilder = [];
+    for (let j = 0; j < antall; j++) {
+      const im = el("img", "", sky); im.alt = ""; im.decoding = "async";
+      im.style.cssText = `position:absolute;left:0;top:${j * steg}px;width:${bw}px;height:${bh}px`;
+      bilder.push(im);
+    }
+    bilder[0].onload = () => { skyKlar = true; };
+    skyLast = () => bilder.forEach((im) => { if (!im.src) im.src = opts.base + skyK.sky; });
+  }
   gsap.set(sky, { y: H * 1.05 });
 
   const cues = [];
@@ -107,10 +122,12 @@ export function spillFilm(rot, skudd, opts) {
     tl = gsap.timeline({ paused: true, onComplete: () => slutt("slutt") });
     byggde.forEach((b, i) => {
       const c = cues[i], neste = cues[i + 1] !== undefined ? cues[i + 1] : lengde;
-      tl.call(() => { rot.dataset.skudd = b.k.id; if (byggde[i + 1]) byggde[i + 1].last(); }, null, c);
+      tl.call(() => { rot.dataset.skudd = b.k.id; if (byggde[i + 1]) { byggde[i + 1].last(); if (byggde[i + 1].k.sky) skyLast(); } }, null, c);
       if (i === 0) { inn(b, 0); tl.to(b.node, { scale: 1.25, duration: neste - 0.5, ease: "sine.inOut" }, 0); return; }
-      const a = byggde[i - 1], dx = a.P[0] - b.P[0], dy = a.P[1] - b.P[1];
-      const sjekk = (at) => tl.call(() => { if (!b.klar) hopp(); }, null, at);
+      const a = byggde[i - 1], dx = a.U[0] - b.P[0], dy = a.U[1] - b.P[1];
+      const sjekk = (at) => tl.call(() => { if (!b.klar || (b.k.inn === "sky" && !skyKlar)) hopp(); }, null, at);
+      // the old shot leaves by its exit point: move its transform origin there while it sits at scale 1
+      if (a.U !== a.P) tl.set(a.node, { transformOrigin: `${a.U[0]}px ${a.U[1]}px` }, c - (b.k.inn === "vindu" ? 0.71 : 0.51));
       if (b.k.inn === "form") {
         sjekk(c - 0.5);
         tl.to(a.node, { scale: 1.7, duration: 0.5, ease: "power2.in" }, c - 0.5).to(a.node, { opacity: 0, duration: 0.35, ease: "none" }, c - 0.35);
@@ -134,7 +151,8 @@ export function spillFilm(rot, skudd, opts) {
       } else { // "sky": the cloud band wipes up; the shot is swapped while it covers the screen
         sjekk(c - 0.9);
         tl.to(a.node, { y: -H * 0.35, scale: 0.85, duration: 0.9, ease: "power1.in" }, c - 0.9);
-        tl.to(sky, { y: -H * 1.5, duration: 1.3, ease: "power1.inOut" }, c - 0.8);
+        const sh = sky.offsetHeight;
+        tl.to(sky, { y: -sh * 1.02, duration: 1.3, ease: "power1.inOut" }, c - 0.8);
         tl.set(a.node, { opacity: 0 }, c - 0.15).set(b.node, { opacity: 1, scale: 1.25 }, c - 0.15)
           .to(b.node, { scale: 1, duration: neste - c + 0.15, ease: "power2.out" }, c - 0.15);
         inn(b, c - 0.15);

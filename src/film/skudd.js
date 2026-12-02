@@ -2,35 +2,43 @@
   The shot list: the film is whatever this list says. Lego's order: bee, bread, kitchen, Helt Nøtta, high sky.
   Shot: { id, varighet (s), format {desktop, mobil} (art width/height), fokus {desktop, mobil} [x%, y%],
           lag {desktop: Layer[], mobil: Layer[]} (see src/plate.js), punkt {desktop, mobil} [x%, y%] of the plate:
-          the match point the cut flies into or out of, inn: how the shot arrives:
+          the match point the cut flies into or out of (ut, optional: a different point to leave by), inn: how the shot arrives:
           "form" (match cut on a shape: the old shot flies into its punkt, the new one grows out of it),
           "trekk" (pull back: the new shot starts close on its punkt and pulls out),
           "vindu" (push through: the old shot pushes into its punkt, the new one opens from it),
           "sky" (a band of printed cloud wipes up the screen and the shot is swapped behind it) }
   The last shot, himmel, has no art of its own: it is the live hero picture (hero: true), placed exactly where the page draws it.
-  Placeholder colours until the sketches (plan Task 4).
+  sky (on the shot that arrives by "sky"): the cloud band picture, stacked into a bank that wipes up the screen.
 */
 import { KUNST, HVILE } from "./heltnotta.js";
 
 const F = { desktop: 16 / 9, mobil: 9 / 16 };
 const MIDT = { desktop: [50, 50], mobil: [50, 50] };
-const ark = (bak, motiv, mb) => ({
-  desktop: [{ id: "bak", farge: bak, z: 1, box: [0, 0, 100, 100] }, { id: "motiv", farge: motiv, z: 2, box: mb.desktop, dybde: 0.5 }],
-  mobil: [{ id: "bak", farge: bak, z: 1, box: [0, 0, 100, 100] }, { id: "motiv", farge: motiv, z: 2, box: mb.mobil, dybde: 0.5 }],
+const S = "assets/notteverden-film/skisse/nan-film-";
+// one flat picture per crop for the sketches (gate 1); the final art (Task 6) splits subject and background for depth
+const bilde = (navn) => ({
+  desktop: [{ id: "bilde", src: S + navn + "-desktop.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
+  mobil: [{ id: "bilde", src: S + navn + "-mobil.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
 });
 
 export const SKUDD = [
-  { id: "bie", varighet: 2.5, format: F, fokus: MIDT, punkt: { desktop: [48, 52], mobil: [50, 50] },
-    lag: ark("#f4d6a8", "#d89a3a", { desktop: [38, 32, 20, 40], mobil: [25, 38, 50, 24] }) },
-  { id: "brod", varighet: 1.8, inn: "form", format: F, fokus: MIDT, punkt: { desktop: [50, 50], mobil: [50, 50] },
-    lag: ark("#e8a25a", "#8a4a1e", { desktop: [35, 30, 30, 40], mobil: [15, 38, 70, 24] }) },
-  { id: "kjokken", varighet: 1.5, inn: "trekk", format: F, fokus: MIDT, punkt: { desktop: [62, 78], mobil: [30, 85] },
-    lag: ark("#ff7a2a", "#5a3a1c", { desktop: [55, 72, 14, 10], mobil: [15, 80, 30, 8] }) },
-  { id: "heltnotta", varighet: 2.0, inn: "vindu", format: F, fokus: MIDT, punkt: { desktop: [50, 40], mobil: [50, 40] },
-    lag: ark("#f6c3ad", "#c0501e", { desktop: [40, 25, 20, 30], mobil: [25, 30, 50, 20] }) },
+  // punkt: the blossom's round centre (the shape the bread's swirl matches)
+  { id: "bie", varighet: 2.5, format: F, fokus: MIDT, punkt: { desktop: [45.5, 50], mobil: [50, 46] }, lag: bilde("bie") },
+  // punkt: the centre of the swirl
+  { id: "brod", varighet: 1.8, inn: "form", format: F, fokus: MIDT, punkt: { desktop: [49, 43], mobil: [50, 44] }, lag: bilde("brod") },
+  // the Mandelykke kitchen, flattened by tools/film-kjokken.js. punkt: the same bread on the table (we pull back from it);
+  // ut: Helt Nøtta in the window (we push through to him)
+  { id: "kjokken", varighet: 1.5, inn: "trekk", format: { desktop: 1344 / 752, mobil: 752 / 1546 }, fokus: MIDT,
+    punkt: { desktop: [55, 78], mobil: [25, 88] }, ut: { desktop: [85.5, 13.4], mobil: [69, 47.4] },
+    lag: {
+      desktop: [{ id: "bilde", src: "assets/notteverden-film/nan-film-kjokken-desktop.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
+      mobil: [{ id: "bilde", src: "assets/notteverden-film/nan-film-kjokken-mobil.webp", z: 1, box: [0, 0, 100, 100], fit: "cover" }],
+    } },
+  // punkt: his chest emblem
+  { id: "heltnotta", varighet: 2.0, inn: "vindu", format: F, fokus: MIDT, punkt: { desktop: [62, 40], mobil: [58, 32] }, lag: bilde("heltnotta") },
   // Helt Nøtta glides down into his rest place in the hero; the box is his rest rect in the hero SVG's viewBox, as % of the
   // picture (the picture and the SVG share the same 2:1 box). fra: where he comes from, in % of the picture.
-  { id: "himmel", varighet: 2.5, inn: "sky", hero: true, lag: (() => {
+  { id: "himmel", varighet: 2.5, inn: "sky", hero: true, sky: S + "sky-band.webp", lag: (() => {
     const l = [{ id: "heltnotta", src: KUNST, z: 2, fra: [14, -22],
       box: [((HVILE.x - HVILE.w / 2) / 2048) * 100, ((HVILE.y - HVILE.h / 2) / 1024) * 100, (HVILE.w / 2048) * 100, (HVILE.h / 1024) * 100] }];
     return { desktop: l, mobil: l };

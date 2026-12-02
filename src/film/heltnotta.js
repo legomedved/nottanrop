@@ -1,6 +1,7 @@
 /*
   Helt Nøtta lives in the Nøtteverden hero (Lego: "he serves the world"). He rests in the sky above Vinterbro; now and then
   he flies out to meet a nut on one of the routes, flies in with it to Vinterbro, and goes back to his place.
+  rolig: every 18–30 s, straight and calm. leken: every 9–16 s, with a barrel roll on the way home and a bounce on landing.
   bosettHeltNotta(svg, { base, reduce, lek: "rolig" | "leken", etter?: Promise }) → { node: SVGImageElement, stopp() }
   etter: he only starts flying once it resolves (the film's hand-off), so the film's last frame and his rest place match.
 */
@@ -28,6 +29,7 @@ export function bosettHeltNotta(svg, opts) {
   gsap.set(node, { x: HVILE.x, y: HVILE.y, scaleX: 1, transformOrigin: "50% 50%" });
 
   const [min, maks] = PAUSE[opts.lek] || PAUSE.rolig;
+  let forste = window.NAN_HELTNOTTA_FORSTE != null ? +window.NAN_HELTNOTTA_FORSTE : null; // review aid: seconds to the first flight
   const retning = (fra, til) => (til < fra ? -1 : 1); // he is drawn facing right; flying left he is mirrored
   function fly() {
     if (stoppet) return;
@@ -44,10 +46,16 @@ export function bosettHeltNotta(svg, opts) {
       .to(node, { scaleX: retning(inn.x, HVILE.x), duration: 0.25 }, 4.15)
       .to(node, { x: HVILE.x, y: HVILE.y, duration: 1.6, ease: "sine.inOut" }, 4.2) // and home
       .to(node, { scaleX: 1, duration: 0.25 }, 5.8);
+    if (opts.lek === "leken") { // a barrel roll on the way home, and a little bounce when he lands
+      tur.to(node, { rotation: "+=360", duration: 0.9, ease: "power1.inOut" }, 4.5)
+        .to(node, { y: HVILE.y + 10, duration: 0.18, ease: "power1.out" }, 5.8)
+        .to(node, { y: HVILE.y, duration: 0.5, ease: "back.out(3)" }, 5.98);
+    }
   }
   function planlegg() {
     if (stoppet) return;
-    neste = gsap.delayedCall(min + Math.random() * (maks - min), fly);
+    neste = gsap.delayedCall(forste != null ? forste : min + Math.random() * (maks - min), fly);
+    forste = null;
   }
   Promise.resolve(opts.etter).then(() => {
     if (stoppet) return;

@@ -1,0 +1,14 @@
+{
+  "_om": "Nøtteverden film, gate 1 sketches (2026-12-02). Magnific project '& nan - Nøttanrop', model gpt-2-6. Files in assets/notteverden-film/. Status: sketch, waiting for Lego.",
+  "skisser": {
+    "bie-desktop": { "magnific": "ksobGr816B", "refs": ["tCGBUdhmZJ", "8a2dgeWIrU"], "fil": "skisse/nan-film-bie-desktop.webp", "punkt": [45.5, 50], "qa": "blossom centre left of middle; punkt set to it" },
+    "bie-mobil": { "magnific": "xStkYlOjfW", "refs": ["tCGBUdhmZJ", "8a2dgeWIrU"], "fil": "skisse/nan-film-bie-mobil.webp", "punkt": [50, 46] },
+    "brod-desktop": { "magnific": "Do9TrBUpcl", "refs": ["s7vrcQal8e"], "fil": "skisse/nan-film-brod-desktop.webp", "punkt": [49, 43] },
+    "brod-mobil": { "magnific": "UPElD4Rwny", "refs": ["s7vrcQal8e"], "fil": "skisse/nan-film-brod-mobil.webp", "punkt": [50, 44] },
+    "heltnotta-desktop": { "magnific": "IfABUEWtvE", "refs": ["UPaLbD3wny", "vQGX7Vca47", "s7myK7Ql8e", "8a2dgeWIrU"], "fil": "skisse/nan-film-heltnotta-desktop.webp", "punkt": [62, 40] },
+    "heltnotta-mobil": { "magnific": "6A14hWfiJO", "alternativ": "yiq7oAYPW9", "forkastet": "EbTa917uuO (head cropped off, frame line)", "refs": ["UPaLbD3wny", "vQGX7Vca47", "s7myK7Ql8e", "8a2dgeWIrU"], "fil": "skisse/nan-film-heltnotta-mobil.webp", "punkt": [58, 32] },
+    "sky-band": { "magnific": "s7vxTqAl8e", "kilde": "s7vx0iCl8e (cut out with background removal)", "refs": ["79QSpwxJAL (stratosphere hero, uploaded)"], "fil": "skisse/nan-film-sky-band.webp" }
+  },
+  "kjokken": { "verktoy": "tools/film-kjokken.js", "filer": ["nan-film-kjokken-desktop.webp (192 KB)", "nan-film-kjokken-mobil.webp (177 KB)"], "kilde": "Mandelykke hero layers, src/produkter.js" },
+  "vekt": "Sketch stills are 191-302 KB each at q62 (the risograph grain is expensive); the final art (plan Task 6) must reach <=200 KB: lighter grain plate, AVIF, or smaller desktop width."
+}
