@@ -179,3 +179,8 @@ A build script turns addresses into coordinates with Kartverket's address API (G
     - Shops as glowing siren lights, and a dispatch log sorted by distance.
     - "14 stasjoner i drift."
 - **Unresolved and important:** the CMS text for Fager Bakst says Nøttanrop is **produced at Fager Bakst on Fagerstrand** (the bakery kitchen, at night). The globe says "Laget på Vinterbro" and puts the siren on Vinterbro. Settle which is true before either map ships.
+
+### Decided 2 Dec (later)
+- **Website shop map: direction A, Skoleatlas.**
+- **Dashboard: direction B, Utrykningssentralen.**
+- **The big build:** both, aligned with the website, scheduled for **3 Dec 2026, 12:00 Oslo time**, when the weekly usage limit resets.
