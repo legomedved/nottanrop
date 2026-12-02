@@ -143,3 +143,19 @@ for k, (s, p, h) in EMAILS.items():
     meta[k] = {"subject": s, "preview": p, "bytes": len(h.encode())}
 json.dump(meta, open("email/out/meta.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(meta, ensure_ascii=False, indent=1))
+
+# 0. Double opt-in confirmation (Brevo form). {{ doubleoptin }} is Brevo's confirmation link.
+s0 = "Bekreft påmeldingen til Nøttanrop"
+p0 = "Ett klikk til, så er du med. Lenken bekrefter at det var du som meldte deg på."
+doi = page(s0, p0, [
+    header(),
+    section(
+        f'<h1 data-role="headline" style="{H1}">Ett klikk til</h1>'
+        f'<p data-role="body-text" style="{P}">Hei,</p>'
+        f'<p style="{P}">noen, forhåpentligvis du, meldte seg på nyhetsbrevet til Nøttanrop med denne adressen. Trykk på knappen for å bekrefte, så er du med.</p>'
+        + button("Ja, meld meg på", "{{ doubleoptin }}")
+        + f'<p style="{P}margin:24px 0 0;font-size:14px;color:#6B5A4A;">Var det ikke deg? Da kan du se bort fra denne e-posten. Du blir ikke lagt til uten å bekrefte.</p>'),
+    section(f'<p style="{P}margin:0;">Varm hilsen fra fjorden,<br>Barbora og Lubomir</p>'),
+    f'<tr><td style="background-color:#F1ECE6;padding:24px 40px 24px 40px;text-align:center;"><p style="margin:0;font-family:{SANS};font-size:12px;line-height:1.6;color:#6B5A4A;text-align:center;">Nøttanrop · Ramen &amp; Pho AS, Nessetveien 75, 1407 Vinterbro</p></td></tr>',
+])
+open("email/out/00-bekreft.html", "w").write(doi)
