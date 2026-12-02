@@ -1,5 +1,5 @@
 /* Butikkart v0.1 — «skoleatlas», søsken av Nøttekartet. All classes prefixed .bk- so nothing clashes with Webflow. */
-.bk-seksjon { background: #fbf7f3; padding: clamp(3rem, 7vw, 6rem) clamp(16px, 4vw, 3rem); }
+.bk-seksjon { background: #fbf7f3; scroll-margin-top: 1rem; padding: clamp(3rem, 7vw, 6rem) clamp(16px, 4vw, 3rem); }
 .bk {
   --bk-cream: #fbf7f3; --bk-almond: #f5e0c6; --bk-camel: #c49a6c; --bk-brown: #5a3a1c; --bk-key: #1b1108;
   --bk-red: #e23c2e; --bk-orange: #ff7a2a; --bk-orange-dark: #cc6121;
@@ -8,7 +8,7 @@
   --bk-mono: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace;
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "map head" "map body";
   grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 4vw, 4.5rem); row-gap: 1.4rem; align-items: start;
-  max-width: 1240px; margin: 0 auto; color: var(--bk-brown); font-family: var(--bk-body); text-align: left;
+  max-width: 1240px; margin: 0 auto; scroll-margin-top: 5rem; color: var(--bk-brown); font-family: var(--bk-body); text-align: left;
 }
 .bk > * { min-width: 0; }
 .bk-head { grid-area: head; } .bk-stage { grid-area: map; } .bk-body { grid-area: body; }

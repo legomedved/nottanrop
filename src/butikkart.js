@@ -21,6 +21,7 @@ import { geoTransverseMercator } from "d3-geo";
 import norge from "./norge.json";
 import reserve from "./butikker.json";
 import css from "./butikkart.css";
+import { heroInit } from "./fh-hero.js";
 
 const KEY = "#1b1108";
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -666,6 +667,7 @@ function init() {
   }
   const instances = roots.map((r) => new Butikkart(r, assets));
   window.Butikkart = { instances };
+  try { heroInit(assets, instances[0]); } catch (e) { /* the hero is a bonus; the old one stays if this fails */ }
   window.dispatchEvent(new CustomEvent("butikkart:ready", { detail: instances }));
 }
 

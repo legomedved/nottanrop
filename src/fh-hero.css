@@ -1,0 +1,61 @@
+/* Forhandlere hero v2 — «Postkort fra hyllene». Progressive: without the script the old hero stays. */
+.fh-hero.fh-hero--postkort {
+  display: grid !important; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: center; column-gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(6.5rem, 14vh, 9rem) clamp(16px, 5vw, 4.5rem) clamp(9rem, 17vw, 13rem) !important; min-height: min(100vh, 60rem);
+  background: linear-gradient(180deg, #ffe4d4 0%, #fff1e9 38%, #f5e0c6 100%) !important; isolation: isolate;
+}
+.fh-hero--postkort .fh-hero_collage > * { display: none !important; }
+.fh-hero--postkort .fh-hero_collage { z-index: -1 !important; overflow: hidden; }
+/* a low dusk sun, printed: flat disc plus halftone, and paper grain over everything */
+.fh-hero--postkort .fh-hero_collage::before {
+  content: ""; position: absolute; right: -6vw; top: 8%; width: min(62vw, 58rem); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #ffa169 0 62%, transparent 62.5%);
+  -webkit-mask-image: radial-gradient(circle, #000 0 55%, rgba(0, 0, 0, 0.55) 70%); mask-image: radial-gradient(circle, #000 0 55%, rgba(0, 0, 0, 0.55) 70%);
+  opacity: 0.55;
+}
+.fh-hero--postkort .fh-hero_collage::after {
+  content: ""; position: absolute; inset: 0; opacity: 0.28; mix-blend-mode: multiply;
+  background-image: radial-gradient(#4c240c 1.1px, transparent 1.3px); background-size: 7px 7px; transform: rotate(0.001deg);
+  -webkit-mask-image: linear-gradient(115deg, transparent 45%, #000 100%); mask-image: linear-gradient(115deg, transparent 45%, #000 100%);
+}
+.fh-hero--postkort .fh-hero_content { margin: 0 0 0 auto !important; position: relative; z-index: 2; }
+
+.pk { position: relative; z-index: 1; --pk-key: #1b1108; --pk-cream: #fbf7f3; --pk-brown: #5a3a1c;
+  --pk-display: "Recoleta", "Fraunces", Georgia, serif; --pk-mono: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace; }
+.pk-fan { position: relative; height: clamp(25rem, 41vw, 36rem); }
+.pk .pk-card {
+  position: absolute; width: clamp(15rem, 27vw, 25rem); padding: 0.6rem 0.6rem 0; margin: 0; cursor: pointer; text-align: left;
+  background: var(--pk-cream); border: 2.5px solid var(--pk-key); border-radius: 0.5rem; box-shadow: 9px 10px 0 rgba(76, 36, 12, 0.28);
+  transform: translateY(var(--pk-y, 0px)) rotate(var(--pk-r)); transform-origin: 50% 60%; transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+  animation: pk-deal 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards; font: inherit; color: var(--pk-brown);
+}
+.pk .pk-card:nth-child(1) { left: 0; top: 30%; --pk-r: -8deg; z-index: 1; animation-delay: 0.15s; }
+.pk .pk-card:nth-child(2) { left: 50%; margin-left: calc(clamp(15rem, 27vw, 25rem) / -2); top: 0; --pk-r: 2.5deg; z-index: 2; animation-delay: 0.3s; }
+.pk .pk-card:nth-child(3) { right: 0; top: 43%; --pk-r: 8deg; z-index: 3; animation-delay: 0.45s; }
+.pk .pk-card:hover, .pk .pk-card:focus-visible { transform: translateY(-14px) rotate(0deg) scale(1.05); z-index: 9; box-shadow: 14px 16px 0 rgba(76, 36, 12, 0.3); }
+.pk .pk-card:focus-visible { outline: 4px solid #ff7a2a; outline-offset: 4px; }
+@keyframes pk-deal { from { opacity: 0; transform: translateY(70px) rotate(0deg) scale(0.94); } }
+.pk .pk-card img { display: block; width: 100% !important; max-width: none; height: auto !important; aspect-ratio: 3 / 2; object-fit: cover; border: 1.5px solid var(--pk-key); border-radius: 0.2rem; background: #f5e0c6; }
+.pk-cap { display: grid; gap: 0.1rem; padding: 0.6rem 0.2rem 0.75rem; }
+.pk .pk-cap small { font: 500 0.68rem/1.2 var(--pk-mono); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.pk .pk-cap b { font: 600 clamp(1.15rem, 1.7vw, 1.55rem)/1.05 var(--pk-display); color: var(--pk-key); letter-spacing: -0.01em; }
+.pk-mark { position: absolute; right: -0.9rem; top: -1.1rem; width: clamp(4.2rem, 6.4vw, 5.6rem); height: auto; transform: rotate(14deg); opacity: 0.9; mix-blend-mode: multiply; pointer-events: none; }
+.pk .pk-foot { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem;
+  font: 500 0.78rem/1.3 var(--pk-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pk-brown); text-align: center; }
+.pk .pk-foot a { color: var(--pk-cream); background: var(--pk-key); text-decoration: none; padding: 0.8em 1.15em; border-radius: 999px; box-shadow: 3px 3px 0 #ff7a2a; white-space: nowrap; }
+.pk .pk-foot a:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 3px; }
+
+@media (max-width: 991px) {
+  .fh-hero.fh-hero--postkort { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; min-height: 0; padding-top: 6rem !important; }
+  .fh-hero--postkort .fh-hero_content { margin: 0 auto !important; }
+  .fh-hero--postkort .fh-hero_collage::before { width: 120vw; right: -40vw; top: 30%; }
+  /* a row of postcards to swipe through */
+  .pk-fan { height: auto; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * clamp(16px, 5vw, 4.5rem)); padding: 1.6rem clamp(16px, 5vw, 4.5rem) 1.4rem; scrollbar-width: none; }
+  .pk-fan::-webkit-scrollbar { display: none; }
+  .pk .pk-card, .pk .pk-card:nth-child(n) { position: relative; inset: auto; margin: 0; flex: none; width: min(76vw, 22rem); scroll-snap-align: center; }
+  .pk .pk-card:nth-child(1) { --pk-r: -2deg; } .pk .pk-card:nth-child(2) { --pk-r: 1.5deg; } .pk .pk-card:nth-child(3) { --pk-r: -1.5deg; }
+  .pk .pk-card:hover, .pk .pk-card:focus-visible { transform: rotate(0deg); }
+  .pk-mark { right: -0.4rem; top: -0.9rem; }
+  .pk .pk-foot { margin-top: 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pk .pk-card { animation: none; transition: none; } }
