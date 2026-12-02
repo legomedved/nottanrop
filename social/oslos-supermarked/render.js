@@ -39,6 +39,19 @@ const MARKED = {
 const TAGS = ["Vegansk", "Håndlaget", "Kvernet på stein", "Uten palmeolje", "Laget ved Oslofjorden"];
 
 // The site's drip edge: cream paper eating up into the colour, with a few long drops.
+// The world's colour dripping DOWN into the cream (same direction as the jar sticker drips).
+function dripDown(fill, cls = "drip") {
+  const base = 26, drops = [[70, 52], [190, 96], [300, 38], [420, 120], [540, 64], [650, 104], [770, 44], [880, 88], [1000, 58]];
+  let d = `M0,0 L1080,0 L1080,${base} `;
+  drops.slice().reverse().forEach(([x, len]) => {
+    d += `L${x + 30},${base} C${x + 20},${base} ${x + 15},${base + len * .3} ${x + 14},${base + len} `
+       + `C${x + 13},${base + len + 20} ${x - 13},${base + len + 20} ${x - 14},${base + len} `
+       + `C${x - 15},${base + len * .3} ${x - 20},${base} ${x - 30},${base} `;
+  });
+  d += `L0,${base} Z`;
+  return `<svg class="${cls}" viewBox="0 0 1080 170" preserveAspectRatio="none"><path d="${d}" fill="${fill}"/></svg>`;
+}
+
 function drip(fill) {
   const w = 1080, base = 120, drops = [[90, 40], [210, 92], [330, 30], [450, 70], [560, 120], [690, 46], [800, 84], [930, 36], [1020, 64]];
   let d = `M0,${base} `;
@@ -65,8 +78,8 @@ function productSlide({ key, navn, linje, bilde, foto, vekt, i, total, nyhet, br
       <div class="top"><span class="tag" style="background:${w.ink};color:${w.pill}">${vekt}</span><span class="tag ghost" style="color:${w.tekst};box-shadow:inset 0 0 0 2.5px ${w.tekst}">${pad(i)} / ${pad(total)}</span></div>
       ${img}
       ${nyhet ? `<p class="nyhet">Nyhet!</p>` : ""}
-      ${drip("#fbf7f3")}
     </div>
+    ${dripDown(w.bunn)}
     <div class="body">
       <h2>${navn}</h2>
       <p class="linje">${linje}</p>
@@ -210,7 +223,7 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
       <div class="top"><span class="tag">Dette tar vi med til VIPPA</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
       <h2 class="dark">Glass som<br>redder dagen.</h2>
       <div class="kort-rad">${KORT.map((k) => { const w = WORLD[k.key]; return `<div class="kort" style="--skygge:${k.skygge}">
-          <div class="k-world" style="background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})"><img src="${a(k.bilde)}" alt="">${drip("#fbf7f3")}</div>
+          <div class="k-world" style="background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})"><img src="${a(k.bilde)}" alt=""></div>${dripDown(w.bunn, "k-drip")}
           <div class="k-body"><h3>${k.navn}</h3><p>${k.linje}</p>
             <div class="k-chips">${["Vegansk", "Håndlaget", "Kvernet på stein"].map((t) => `<span style="background:${w.pill};color:${w.ink};box-shadow:0 0 0 2px ${w.line}">${t}</span>`).join("")}</div></div>
         </div>`; }).join("")}</div>
@@ -262,13 +275,13 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .gjeng .row img:nth-child(2){width:440px;z-index:2}
   .swipe{margin:0;font:500 24px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
   .prod{padding:0;background:#fbf7f3}
-  .prod .world{position:relative;overflow:hidden;height:940px;padding:72px 72px 0;background:linear-gradient(180deg,var(--topp),var(--midt) 55%,var(--bunn))}
+  .prod .world{position:relative;overflow:hidden;flex:none;height:840px;padding:72px 72px 0;background:linear-gradient(180deg,var(--topp),var(--midt) 55%,var(--bunn))}
   .prod .sticker{position:absolute;left:50%;top:120px;width:520px;transform:translateX(-50%) rotate(-3deg);z-index:2}
   .prod .foto{position:absolute;left:50%;top:170px;width:400px;height:600px;transform:translateX(-50%) rotate(-3deg);z-index:2;
         background:#fff;padding:16px;border-radius:44px;box-shadow:0 0 0 18px var(--c),10px 14px 0 18px rgba(27,17,8,.18)}
   .prod .foto img{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block}
-  .prod .drip{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:200px;z-index:3}
-  .prod .body{padding:0 72px 72px;flex:1;display:flex;flex-direction:column;position:relative;z-index:4;margin-top:-30px}
+  .prod .drip{position:absolute;left:0;right:0;top:838px;width:100%;height:92px;z-index:3}
+  .prod .body{padding:0 72px 72px;flex:1;display:flex;flex-direction:column;position:relative;z-index:4;margin-top:80px}
   .prod h2{color:var(--brown)}
   .linje{font:400 38px/1.3 var(--body);margin:22px 0 32px}
   .chips{display:flex;flex-wrap:wrap;gap:16px 14px}
@@ -336,10 +349,11 @@ im.crop((800, 610, 1165, 1260)).save(sys.argv[4], quality=90)
   .kortside{background:#f5e0c6}
   .kortside h2{margin-top:44px;font-size:100px}
   .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
-  .kort{background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
-  .k-world{position:relative;height:580px;overflow:hidden}
+  .kort{position:relative;background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
+  .k-world{position:relative;height:500px;overflow:hidden;flex:none}
   .k-world img{position:absolute;left:50%;top:50px;width:310px;transform:translateX(-50%) rotate(-3deg)}
-  .k-world .drip{position:absolute;left:0;bottom:-2px;width:100%;height:80px}
+  .k-drip{display:block;width:100%;height:56px;margin-top:-1px;position:relative;z-index:2}
+  .k-body{position:relative;z-index:3}
   .k-body{padding:4px 20px 24px}
   .k-body h3{margin:6px 0 0;font:600 40px/1 var(--display);color:var(--brown)}
   .k-body p{margin:12px 0 18px;font:400 24px/1.3 var(--body);min-height:62px}
