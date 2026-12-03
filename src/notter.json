@@ -62,7 +62,7 @@
       "fakta": [
         {
           "tekst": "Ville mandler er bitre og giftige: de inneholder amygdalin, som blir til blåsyre. Den søte mandelen oppstod trolig ved én mutasjon, og det var den som ble dyrket.",
-          "kilder": []
+          "kilder": [{"title": "Sánchez-Pérez et al., Science 2019: Mutation of a bHLH transcription factor allowed almond domestication (abstract, PubMed 31197015)", "url": "https://pubmed.ncbi.nlm.nih.gov/31197015/", "apnet": true}]
         },
         {
           "tekst": "Howard Carter fant mandler i Tutankhamons grav. Faraoen ville tydeligvis ha snacks i etterlivet.",

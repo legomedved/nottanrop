@@ -42,9 +42,12 @@ It is 3 December. Lego: is the shop open? Then "Kjøp" + price, and the note goe
 | Eyebrow | Feltet | — |
 | Heading | Central Valley, California | [Lego] 2 Dec 2026: the almonds come from California, Central Valley |
 | Text | Mandlene våre vokser i Central Valley i California. Over halvparten av verdens mandler kommer derfra. | origin [Lego]; share [notter.json] (Wikipedia: Almond, SNL: mandel, both opened) |
-| Optional fact | Ville mandler er bitre og giftige. Den søte mandelen vi spiser, oppstod trolig ved én mutasjon. | **[KILDE MANGLER]** (Sánchez-Pérez et al., *Science* 2019, doi:10.1126/science.aav8197; not opened, blocked). Hidden until read. |
+| Optional fact | Ville mandler er bitre og giftige. Den søte mandelen vi spiser, skyldes én liten mutasjon i ett gen, fant forskere i 2019, og det var den som ble dyrket. | Sánchez-Pérez et al., *Science* 364:1095 (2019), doi:10.1126/science.aav8197; abstract read on PubMed 31197015: «Wild almond species accumulate the bitter and toxic cyanogenic diglucoside amygdalin. Almond domestication was enabled by the selection of genotypes harboring sweet kernels.» … «A nonsynonymous point mutation (Leu to Phe) in the dimerization domain of bHLH2 … resulting in the sweet kernel trait.» |
 
-`data-nan-kilde`: https://snl.no/mandel (the share). The optional fact is its own element with `data-nan-kilde=""` until sourced.
+`data-nan-kilde`: https://snl.no/mandel (the share). The optional fact: https://pubmed.ncbi.nlm.nih.gov/31197015/ (also added to
+`mandel.fakta` in `src/notter.json`). Wording kept careful: one study ("fant forskere"), "bitre og giftige", not "deadly";
+the gene sits in a cluster of five, so not "one gene decides the taste". When and where almonds were domesticated: no
+source read, so not said.
 
 **Three numbers disagree on the live site** for California's share: "over halvparten" (this page's card), "det meste
 av verdens mandler" (Opphavet text) and "80%" (the old `/product/` page). Only "over halvparten" has an opened
@@ -115,13 +118,29 @@ If Nøttekjøkkenet has a Mandelykke recipe, link it instead.
 
 ---
 
-## "Økologisk"
+## "Økologisk": answered, not on the page
 
-Not on the page. Spec 2: "No 'økologisk' (organic) until certified." The research question was whether an uncertified
-producer may write "økologiske mandler", even in the ingredient list. **Not answered:** Lovdata, EUR-Lex, Mattilsynet
-and Debio could not be opened from this session. The unchecked working reading [inference, not sourced]: anyone who
-processes or labels an organic product must be under control (Debio), so until Nøttanrop is certified, no organic
-wording anywhere, the ingredient list included. Ask Debio directly.
+**Until Debio certifies Nøttanrop: no "økologisk", "øko" or "bio" anywhere**: not on the label, not in the ingredient
+list, not on the product page, not in marketing, and no Ø-mark or EU logo. Grinding, packing and labelling are
+processing, so the shop exemptions don't apply, and online sales are never exempt.
+
+Sources (read 3 Dec 2026; the key Mattilsynet lines checked twice):
+- Mattilsynet, *Hvem er kontrollpliktig etter økologiforskriften*: «Hvis dere produserer og/eller omsetter … bearbeidete
+  produkter …, må dere være tilknyttet kontrollordningen og ha en gyldig sertifisering fra Debio.» · «"Bearbeiding"
+  omfatter også merking av produkter … Hvis dere ompakker og merker maten, kan dere derfor ikke unntas»
+  https://www.mattilsynet.no/mat-og-drikke/matproduksjon/okologisk-mat/veiledning-for-okologiske-naeringsmidler/hvem-er-kontrollpliktig-etter-okologiforskriften
+- Mattilsynet, *Når kan du bruke betegnelsen "økologisk"*: «Bare produkter som er laget etter økologiregelverket kan
+  merkes eller markedsføres som økologiske.» For the ingredient list: «Kontrollorganets kodenummer skal angis.»
+  https://www.mattilsynet.no/mat-og-drikke/matproduksjon/okologisk-mat/veiledning-for-okologiske-naeringsmidler/nar-kan-du-bruke-betegnelsen-okologisk-i-okologisk-naeringsmiddelproduksjon
+- Regulation (EU) 2018/848 (Norwegian EEA text on Lovdata), art. 30(1)–(2), 30(5)(b), 32(1)(a), 3(44), 34(2), 35(2), 35(8):
+  https://lovdata.no/static/NLX3/32018r0848.pdf · økologiforskriften §§ 2, 5, 6: https://lovdata.no/dokument/SF/forskrift/2022-06-11-1171
+- Debio, *Merkeguide*: «Markedsføring av produkter med henvisning til økologisk produksjon kan kun skje når hele
+  produksjonen og håndteringsprosessen er godkjent av Debio.» https://debio.no/content/uploads/2025/12/Merkeguide.pdf
+
+Also risky: hinting at it, e.g. "mandler fra en økologisk sertifisert leverandør" (art. 30(2) bans wording that suggests
+the ingredients comply). How far that reaches for a neutral sourcing line is the open point: ask Debio, and apply for
+approval at the same time. Once certified, "økologisk" in the ingredient list needs the percentage and code NO-ØKO-01.
+Not legal advice.
 
 ## Also seen (other jars, not this page)
 
