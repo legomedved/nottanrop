@@ -51,6 +51,8 @@
    '.footer-section_svg-drip{height:100%}'+
    // cut-out mode, when the last section paints nothing (Om oss: the fixed night sky shows through the holes)
    '.footer-section_svg-wrapper.nan-cut::before{content:none}'+
+   // under mode: the last section carries its own drops over the strip (a gradient or grain can't be matched by one colour)
+   '.footer-section_svg-wrapper.nan-under::before{content:none}'+
    '.footer-section_svg-wrapper.nan-cut{-webkit-mask:var(--nan-drip-under) var(--nan-drip-x,0px) 0/'+TW+' '+H+' repeat-x,linear-gradient(#000,#000) 0 '+H+'/100% 100% no-repeat;mask:var(--nan-drip-under) var(--nan-drip-x,0px) 0/'+TW+' '+H+' repeat-x,linear-gradient(#000,#000) 0 '+H+'/100% 100% no-repeat}'+
    // Om oss: the fjord strip drips down into the night (fade at the top kept)
    '.oo-shore{-webkit-mask:var(--nan-drip) var(--nan-drip-x,0px) 100%/'+TW+' '+H+' repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - '+H+' + 1px) no-repeat,linear-gradient(180deg,transparent 0,#000 22%) 0 0/100% 100% no-repeat!important;'+
@@ -122,7 +124,7 @@
   var applied=[];
   // inline styles we touch are saved and put back on reset (Webflow writes CMS colours inline)
   function set(a,el,prop,val){ a.undo.push([el,prop,el.style.getPropertyValue(prop),el.style.getPropertyPriority(prop)]); el.style.setProperty(prop,val,'important'); }
-  function reset(){ applied.slice().reverse().forEach(function(a){ a.el.classList.remove('nan-drips','nan-cut');
+  function reset(){ applied.slice().reverse().forEach(function(a){ a.el.classList.remove('nan-drips','nan-cut','nan-under');
     a.undo.reverse().forEach(function(u){ if(u[2]) u[0].style.setProperty(u[1],u[2],u[3]); else u[0].style.removeProperty(u[1]); }); }); applied=[]; }
   // built-in: the hero already leaves room for the drip at its bottom (nh- heroes)
   function drip(el,key,next,builtIn){
@@ -175,20 +177,26 @@
       }
     }
     // a drip lies over the section below it, so when sections drip one into the next, the upper one must stay on top
-    var chain=[].slice.call(D.querySelectorAll('.nan-drips'));
-    chain.forEach(function(el,k){ var a=applied.filter(function(x){ return x.el===el; })[0]; if(a) set(a,el,'z-index',String(3+chain.length-1-k)); });
     // last section melts into the footer
     var fw=D.querySelector('.footer-section_svg-wrapper'), tl=pw?tail():[], last=tl.length?tl[tl.length-1]:pw&&lastShown(pw);
     if(fw && last){ var c=edgeColour(last,'bottom'), f={el:fw,undo:[]};   // the same reader as the seams: a soft radial wash no longer hides the colour
       // the last section paints nothing and shares the footer's backdrop: cut the drops out of the footer instead,
       // so whatever is behind both (the page, Om oss' fixed night sky) shows through, colour-exact
-      if(c===null && behind(last)===behind(fw)){ fw.classList.add('nan-cut'); }
+      var lc=getComputedStyle(last), la=getComputedStyle(last,'::after'), lb=last.getBoundingClientRect().bottom,
+          shaded=/gradient/.test(lc.backgroundImage) || (la.content!=='none' && la.mixBlendMode==='multiply'),
+          hangs=[].some.call(last.querySelectorAll('*'),function(n){ var r=n.getBoundingClientRect(); return r.height>0 && r.bottom>lb+2 && getComputedStyle(n).position!=='fixed'; });
+      // a shaded last section (gradient, grain) drips itself over the strip, so its ink runs on into the drops
+      if(shaded && c && c!=='keep' && !hangs && !last.classList.contains('nan-drips') && !last.querySelector('.oo-shore')){ drip(last,'#f',null,false); fw.classList.add('nan-under'); }
+      else if(c===null && behind(last)===behind(fw)){ fw.classList.add('nan-cut'); }
       else { if(!c||c==='keep') c=behind(last); set(f,fw,'--nan-seam',c); }
       set(f,fw,'--nan-drip-x','calc('+TW+' * -'+seed(path+'#f').toFixed(3)+')');
       // the footer's content may ride up over the drip strip; grow the strip so the drops are never cut
       var nx=fw.nextElementSibling, over=nx ? Math.ceil(fw.getBoundingClientRect().bottom - nx.getBoundingClientRect().top) : 0;
       if(over>0) set(f,fw,'height','calc('+H+' + '+over+'px)');
       applied.push(f); }
+    // upper drips lie over lower ones: each dripping section gets a higher layer than the next
+    var chain=[].slice.call(D.querySelectorAll('.nan-drips'));
+    chain.forEach(function(el,k){ var a=applied.filter(function(x){ return x.el===el; })[0]; if(a) set(a,el,'z-index',String(3+chain.length-1-k)); });
     var shore=D.querySelector('.oo-shore'); if(shore) offset(shore,'#s');
     D.querySelectorAll('.product-proof_wave-up,.product-proof_wave-down').forEach(function(w,i){ offset(w,'#w'+i); });
     D.querySelectorAll('.review-rectangle-box-wrapper,.section-produkt_card,.produkt-kort_bilde').forEach(function(c,i){ c.style.setProperty('--nan-drip-x','-'+Math.round(seed(path+'#c'+i)*700)+'px'); });
@@ -198,4 +206,9 @@
   var w=innerWidth; addEventListener('resize',function(){ if(innerWidth!==w){ w=innerWidth; later(); } });
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',run); else run();
   addEventListener('load',run);
+  // sections that other scripts add later (Passer godt med on product pages) change which seams exist: look again
+  if(window.MutationObserver){ var mo=new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var n=[].slice.call(ms[i].addedNodes).concat([].slice.call(ms[i].removedNodes));
+      for(var j=0;j<n.length;j++){ if(n[j].nodeType===1 && (n[j].tagName==='SECTION' || /section/.test(n[j].className||''))){ later(); return; } } } });
+    var watch=function(){ mo.observe(D.body,{childList:true}); var w=D.querySelector('.page_wrapper'); if(w){ mo.observe(w,{childList:true}); var m=w.querySelector('main,.main-wrapper,.main_wrapper'); if(m) mo.observe(m,{childList:true}); } };
+    if(D.body) watch(); else D.addEventListener('DOMContentLoaded',watch); }
 })();
