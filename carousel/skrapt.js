@@ -29,7 +29,7 @@ const kmIng = withOrigin.reduce((s, x) => s + dist(x.vaare, HOME), 0);
 const kmIngRounded = Math.round(kmIng / 1000) * 1000;
 const laps = (kmIng / 40075).toFixed(1).replace(".", ",");
 const farthest = withOrigin.reduce((a, b) => (dist(a.vaare, HOME) > dist(b.vaare, HOME) ? a : b));
-const JARS = ["Mandelykke", "Sunntella", "Cashewdrøm", "Cashewdrøm med matcha", "Cashewdrøm med jordbær", "Pistasjkrem"];
+const JARS = ["Mandelykke", "Sunntella", "Cashewdrøm", "Cashewdrøm med matcha", "Cashewdrøm med jordbær", "Pistasjel"];
 const inAll = ING.filter((x) => x.i.length === JARS.length);
 const runnerUp = ING.filter((x) => x.i.length === JARS.length - 1);
 const glass = reise("glassene"), sp11 = reise("spectra11"), sp25 = reise("spectra25");
@@ -72,7 +72,10 @@ slides.push(`<section class="slide s-intro">
     <p class="big o">Vi også.</p>
     <p class="big">La oss ta en titt i glasset.</p>
   </div>
-  <div class="spoon"></div>
+  <svg class="spoon" viewBox="0 0 200 720" aria-hidden="true">
+    <path d="M100 8C46 8 14 64 14 132c0 62 34 108 70 122l-6 430c0 18 9 28 22 28s22-10 22-28l-6-430c36-14 70-60 70-122C186 64 154 8 100 8z"/>
+    <path class="dollop" d="M48 120c10-34 40-52 62-46 14-16 44-8 50 16 18 10 18 38 0 50-16 26-82 30-104 4-14-4-16-18-8-24z"/>
+  </svg>
   <p class="foot mono">Alle tall er regnet ut fra våre egne data. Ingenting gjettet.</p>
 </section>`);
 
@@ -95,7 +98,7 @@ const TRACKS = [
   { n: "Cashewdrøm", c: ACCENT.green, t: "Originalversjonen" },
   { n: "Cashewdrøm <em>(feat. Matcha)</em>", c: ACCENT.matcha, t: "Zen-remiks" },
   { n: "Cashewdrøm <em>(feat. Jordbær)</em>", c: ACCENT.jordbaer, t: "Sommer-remiks" },
-  { n: "Pistasjkrem", c: ACCENT.pistasj, t: "Arbeidstittel. Navnet kommer." },
+  { n: "Pistasjel", c: ACCENT.pistasj, t: "Ny singel. Endelig med navn." },
 ];
 slides.push(`<section class="slide s-album">
   ${top(4)}
@@ -148,7 +151,7 @@ const TYPES = [
   ["Cashewdrøm", ACCENT.green, "Drømmeren", "Har kokos i håret og ingen planer."],
   ["Med matcha", ACCENT.matcha, "Zen-munken", "Puster inn. Smører ut."],
   ["Med jordbær", ACCENT.jordbaer, "Den søte", "Sommer i glasset, også i desember."],
-  ["Pistasjkrem", ACCENT.pistasj, "Den hete", "Kan bokstavelig talt ta fyr."],
+  ["Pistasjel", ACCENT.pistasj, "Den hete", "Grønn, glad og litt farlig."],
 ];
 slides.push(`<section class="slide s-types">
   ${top(8)}
@@ -187,10 +190,11 @@ slides.push(`<section class="slide s-outro">
 const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${fontCSS()}${BASE_CSS}
 .slide::before{content:"Utkast · ikke publiser";white-space:nowrap;position:absolute;z-index:8;bottom:26px;right:72px;
   font:500 18px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:9px 14px;border-radius:999px}
-.kicker{margin:56px 0 0;font-size:26px;opacity:.85}
+.tag{font-size:26px;padding:15px 22px}
+.kicker{margin:56px 0 0;font-size:32px;opacity:.9}
 .lead{font-size:36px;max-width:900px}
 .lead b{font-weight:700}
-.foot{margin-top:auto;font-size:19px;opacity:.7;max-width:820px;margin-bottom:24px}
+.foot{margin-top:auto;font-size:27px;line-height:1.35;opacity:.8;max-width:820px;margin-bottom:24px}
 .number{font:600 230px/.9 var(--display);letter-spacing:-.04em;margin:10px 0 18px}
 .number small{font-size:.3em;letter-spacing:0;margin-left:16px}
 .number.small{font-size:150px;margin:24px 0 8px}
@@ -208,7 +212,7 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-cover .mega{color:var(--key)}
 .s-cover .mega span{display:inline-block;background:var(--key);color:var(--orange);padding:0 26px 22px;border-radius:24px;transform:rotate(-3deg);margin-top:18px}
 .s-cover .lead{margin-top:30px;font-size:38px;font-weight:500}
-.s-cover .swipe{position:absolute;right:72px;top:130px;z-index:3;font-size:24px}
+.s-cover .swipe{position:absolute;right:72px;top:130px;z-index:3;font-size:30px}
 .s-cover .tag.ghost{box-shadow:inset 0 0 0 2.5px var(--key);color:var(--key)}
 
 /* 02 intro – dark brown, stacked */
@@ -217,8 +221,8 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .intro-type{margin-top:auto;margin-bottom:auto}
 .intro-type .big{font:600 112px/.98 var(--display);letter-spacing:-.025em;margin:0 0 26px}
 .intro-type .big.o{color:var(--orange);transform:rotate(-2deg);transform-origin:left}
-.s-intro .spoon{position:absolute;right:-120px;bottom:120px;width:460px;height:150px;background:var(--almond);border-radius:999px 80px 80px 999px;transform:rotate(-24deg);opacity:.14}
-.s-intro .spoon::after{content:"";position:absolute;left:-120px;top:-60px;width:270px;height:270px;border-radius:50%;background:inherit}
+.s-intro .spoon{position:absolute;right:40px;bottom:-140px;width:300px;transform:rotate(28deg);fill:var(--almond);opacity:.22}
+.s-intro .spoon .dollop{fill:var(--orange)}
 
 /* 03 km – almond, giant number */
 .s-km{background:var(--almond)}
@@ -251,8 +255,8 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .tracks .dot{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px var(--key)}
 .tracks .tn{font:600 46px/1.02 var(--display)}
 .tracks .tn em{font-style:normal;color:color-mix(in srgb, var(--c) 70%, var(--key))}
-.tracks small{display:block;font:400 22px/1.3 var(--body);margin-top:6px;opacity:.8}
-.tracks .len{font-size:22px;opacity:.7}
+.tracks small{display:block;font:400 28px/1.3 var(--body);margin-top:6px;opacity:.8}
+.tracks .len{font-size:26px;opacity:.75}
 
 /* 06 plot twist – Sunntella red (hazelnut is the real one) */
 .s-twist{background:var(--red);color:var(--cream)}
@@ -263,7 +267,7 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .lineup figure{margin:0;text-align:center;width:180px}
 .lineup img{width:150px;height:150px;object-fit:contain}
 .lineup .fake img{filter:grayscale(1) contrast(.8);opacity:.6}
-.lineup .fake figcaption{text-decoration:line-through;opacity:.75;font-size:19px}
+.lineup .fake figcaption{text-decoration:line-through;opacity:.8;font-size:23px}
 .lineup .real{width:250px}
 .lineup .real img{width:230px;height:230px;background:var(--cream);border-radius:50%;padding:22px;box-shadow:0 0 0 6px var(--key), 12px 12px 0 6px var(--key)}
 .lineup .real figcaption{background:var(--cream);color:var(--red);font-size:22px;padding:10px 12px;border-radius:999px;margin-top:22px}
@@ -275,7 +279,7 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-genre .genre{font:600 190px/.86 var(--display);letter-spacing:-.04em;margin:20px -72px 40px;padding:40px 72px 56px;
   background:var(--orange);color:var(--key);position:relative;border-top:28px solid transparent;border-bottom:28px solid transparent;
   border-image:${stripes("var(--key)", "var(--orange)")} 28 0 stretch}
-.s-genre .sub{font-size:22px;margin:0 0 10px;opacity:.7}
+.s-genre .sub{font-size:28px;margin:0 0 10px;opacity:.8}
 .subs{margin:0;padding:0;list-style:none}
 .subs li{font:500 38px/1.25 var(--body);padding:16px 0;border-bottom:2.5px solid var(--key)}
 .subs li::before{content:"♪";color:var(--orange);margin-right:18px;font-weight:700}
@@ -305,7 +309,7 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-shops .number{color:var(--orange)}
 .s-shops .number small{color:var(--cream)}
 .shoplist{list-style:none;padding:0;margin:36px 0 0;columns:2;column-gap:40px}
-.shoplist li{font:500 26px/1.2 var(--body);padding:10px 0;border-bottom:1.5px solid rgba(251,247,243,.3);break-inside:avoid}
+.shoplist li{font:500 30px/1.2 var(--body);padding:10px 0;border-bottom:1.5px solid rgba(251,247,243,.3);break-inside:avoid}
 .shoplist li.new::after{content:"Ny";font:500 15px/1 var(--mono);text-transform:uppercase;background:var(--orange);color:var(--key);padding:5px 9px;border-radius:999px;margin-left:10px;vertical-align:middle}
 
 /* 11 personality grid */
@@ -313,9 +317,9 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-types .title{font-size:120px;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .type{background:color-mix(in srgb, var(--c) 30%, var(--cream));border:3px solid var(--key);border-radius:26px;padding:22px 26px 24px;box-shadow:8px 8px 0 var(--c)}
-.type span{font-size:17px;opacity:.75}
+.type span{font-size:21px;opacity:.8}
 .type h3{font:600 48px/1 var(--display);margin:8px 0 8px}
-.type p{margin:0;font:400 22px/1.3 var(--body)}
+.type p{margin:0;font:400 27px/1.3 var(--body)}
 .cta-line{margin-top:auto;margin-bottom:60px;font:600 44px/1.1 var(--display);color:var(--orange)}
 
 /* 12 blanks */
@@ -332,7 +336,7 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .dict{margin:auto 0;border-top:6px solid var(--orange);border-bottom:6px solid var(--orange);padding:50px 0}
 .dict h2{font:600 140px/.95 var(--display);letter-spacing:-.03em;margin:0}
 .dict .pos{font-size:28px;color:var(--orange);margin:24px 0 6px}
-.dict .forms{font-size:22px;opacity:.7;margin:0 0 36px}
+.dict .forms{font-size:26px;opacity:.75;margin:0 0 36px}
 .dict .def{font:400 40px/1.3 var(--body);margin:0 0 26px}
 .dict .ex{font:italic 400 38px/1.3 var(--body);margin:0;padding-left:26px;border-left:5px solid var(--camel)}
 .s-word .foot{margin-top:0}
