@@ -49,6 +49,49 @@ const top = (i) => `<div class="top">${brandTag}${pager(i)}</div>`;
 const ill = (id) => art(`notter/nan-ill-${id}-512.webp`);
 const stripes = (c1, c2) => `repeating-linear-gradient(-45deg, ${c1} 0 34px, ${c2} 34px 68px)`;
 
+// print-stack helpers (art direction §2): halftone dots at 45°, ink in brown-darkest, colour plate offset +5/+4
+const halftone = (id, c = "#1b1108", pitch = 9, r = 2) => `<pattern id="${id}" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="${pitch / 2}" cy="${pitch / 2}" r="${r}" fill="${c}"/></pattern>`;
+
+// shop map: same projection and land path as the site's butikkart
+const { geoTransverseMercator } = require("d3-geo");
+const NORGE = JSON.parse(fs.readFileSync(path.join(ROOT, "src/norge.json"), "utf8"));
+const proj = geoTransverseMercator().rotate([-15, 0]).scale(NORGE.scale).translate(NORGE.translate);
+const shopPts = Object.entries(SHOPS).map(([navn, v]) => ({ navn, ny: v.status === "Ny", p: proj([v.lon, v.lat]) }));
+const homeP = proj([HOME.lon, HOME.lat]);
+const mapBox = (() => {
+  // fixed frame over southern Norway, so the coast reads as a coast and the border is not cut flat
+  const c = [[4.6, 61.4], [12.4, 61.4], [4.6, 57.8], [12.4, 57.8]].map((ll) => proj(ll));
+  const xs = c.map((p) => p[0]), ys = c.map((p) => p[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0;
+  return `${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+})();
+const shopMap = `<svg class="map" viewBox="${mapBox}" aria-hidden="true">
+  <defs>${halftone("ht-map", "#24170b", 4.5, 0.9)}</defs>
+  <path d="${NORGE.land}" fill="#c49a6c" transform="translate(2.2 1.6)"/>
+  <path d="${NORGE.land}" fill="#f5e0c6"/>
+  <path d="${NORGE.land}" fill="url(#ht-map)" opacity=".28"/>
+  <path d="${NORGE.land}" fill="none" stroke="#1b1108" stroke-width=".9" stroke-linejoin="round"/>
+  ${shopPts.map((d) => `<g transform="translate(${d.p[0].toFixed(1)} ${d.p[1].toFixed(1)})"><circle r="6.5" fill="#1b1108" transform="translate(1.4 1.2)"/><circle r="6.5" fill="${d.ny ? "#e23c2e" : "#ff7a2a"}" stroke="#1b1108" stroke-width="1.4"/></g>`).join("")}
+  <g transform="translate(${homeP[0].toFixed(1)} ${homeP[1].toFixed(1)})"><path d="M0-13 3.4-4 13-4 5.3 1.7 8.2 11 0 5.4-8.2 11-5.3 1.7-13-4-3.4-4z" fill="#fbf7f3" stroke="#1b1108" stroke-width="1.4"/></g>
+</svg>`;
+
+// spoon with a dollop, built as a print: almond plate (offset), halftone shade, ink contour
+const SPOON = "M110 10C52 10 18 70 18 142c0 66 36 114 74 130l-7 440c0 19 10 30 25 30s25-11 25-30l-7-440c38-16 74-64 74-130C202 70 168 10 110 10z";
+const DOLLOP = "M50 128c8-36 42-58 66-50 16-18 50-8 56 18 20 12 18 44-2 56-18 28-90 32-114 4-16-4-16-20-6-28z";
+const spoonArt = `<svg class="spoon" viewBox="0 0 230 760" aria-hidden="true">
+  <defs>${halftone("ht-spoon", "#1b1108", 10, 2.3)}
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2=".25"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#fff"/></linearGradient>
+    <mask id="shade-m"><rect width="230" height="760" fill="url(#shade)"/></mask></defs>
+  <path d="${SPOON}" fill="#f5e0c6" transform="translate(7 5)"/>
+  <path d="${SPOON}" fill="url(#ht-spoon)" mask="url(#shade-m)" opacity=".55"/>
+  <path d="${DOLLOP}" fill="#ff7a2a" transform="translate(6 4)"/>
+  <path d="${DOLLOP}" fill="url(#ht-spoon)" mask="url(#shade-m)" opacity=".5"/>
+  <path d="${SPOON}" fill="none" stroke="#1b1108" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="${DOLLOP}" fill="none" stroke="#1b1108" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M62 104c6-14 18-24 30-28" fill="none" stroke="#fbf7f3" stroke-width="6" stroke-linecap="round"/>
+  <path d="M104 330l-2 330" fill="none" stroke="#fbf7f3" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+</svg>`;
+
 const slides = [];
 
 // 01 · cover
@@ -72,10 +115,7 @@ slides.push(`<section class="slide s-intro">
     <p class="big o">Vi også.</p>
     <p class="big">La oss ta en titt i glasset.</p>
   </div>
-  <svg class="spoon" viewBox="0 0 200 720" aria-hidden="true">
-    <path d="M100 8C46 8 14 64 14 132c0 62 34 108 70 122l-6 430c0 18 9 28 22 28s22-10 22-28l-6-430c36-14 70-60 70-122C186 64 154 8 100 8z"/>
-    <path class="dollop" d="M48 120c10-34 40-52 62-46 14-16 44-8 50 16 18 10 18 38 0 50-16 26-82 30-104 4-14-4-16-18-8-24z"/>
-  </svg>
+  ${spoonArt}
 </section>`);
 
 // 04 · top artist: salt
@@ -86,24 +126,24 @@ slides.push(`<section class="slide s-artist">
   <div class="disc"><img src="${ill(headliner.id)}" alt=""></div>
   <h2 class="name">${headliner.navn}.</h2>
   <p class="lead">I <b>alle ${JARS.length}</b> glassene. Ingen andre klarte det.<br>Ikke engang ${runnerUp.map((x) => x.navn.toLowerCase()).join(" og ")} (${JARS.length - 1}/${JARS.length}).</p>
-  <div class="meter">${JARS.map(() => `<i></i>`).join("")}<span class="mono">${JARS.length}/${JARS.length}</span></div>
+  <div class="meter">${[ACCENT.orange, ACCENT.red, ACCENT.green, ACCENT.matcha, ACCENT.jordbaer, ACCENT.pistasj].map((c) => `<i style="--c:${c}"><b></b></i>`).join("")}<span class="mono">${JARS.length}/${JARS.length}</span></div>
   <p class="foot mono">«${headliner.overskrift}»</p>
 </section>`);
 
 // 05 · the album: tracklist
 const TRACKS = [
-  { n: "Mandelykke", c: ACCENT.orange, t: "100% mandelsmør, 0% tull" },
-  { n: "Sunntella", c: ACCENT.red, t: "Hasselnøtt pålegg uten drama" },
-  { n: "Cashewdrøm", c: ACCENT.green, t: "Originalversjonen" },
-  { n: "Cashewdrøm <em>(feat. Matcha)</em>", c: ACCENT.matcha, t: "Zen-remiks" },
-  { n: "Cashewdrøm <em>(feat. Jordbær)</em>", c: ACCENT.jordbaer, t: "Sommer-remiks" },
-  { n: "Pistasjel", c: ACCENT.pistasj, t: "Ny singel. Endelig med navn." },
+  { n: "Mandelykke", c: ACCENT.orange, ing: "mandel", t: "100% mandelsmør, 0% tull" },
+  { n: "Sunntella", c: ACCENT.red, ing: "hasselnott", t: "Hasselnøtt pålegg uten drama" },
+  { n: "Cashewdrøm", c: ACCENT.green, ing: "cashew", t: "Originalversjonen" },
+  { n: "Cashewdrøm <em>(feat. Matcha)</em>", c: ACCENT.matcha, ing: "matcha", t: "Zen-remiks" },
+  { n: "Cashewdrøm <em>(feat. Jordbær)</em>", c: ACCENT.jordbaer, ing: "jordbaer", t: "Sommer-remiks" },
+  { n: "Pistasjel", c: ACCENT.pistasj, ing: "pistasj", t: "Pistasjstorm (extended mix)" },
 ];
 slides.push(`<section class="slide s-album">
   ${top(4)}
   <p class="kicker mono">Årets album</p>
   <h2 class="title">Ved nøtt-nød<br><span>(Deluxe)</span></h2>
-  <ol class="tracks">${TRACKS.map((t, i) => `<li style="--c:${t.c}"><span class="no mono">${i + 1}</span><span class="dot"></span><span class="tn">${t.n}<small>${t.t}</small></span><span class="len mono">230 g</span></li>`).join("")}</ol>
+  <ol class="tracks">${TRACKS.map((t, i) => `<li style="--c:${t.c}"><span class="no mono">${i + 1}</span><span class="dot"><img src="${ill(t.ing)}" alt=""></span><span class="tn">${t.n}<small>${t.t}</small></span><span class="len mono">230 g</span></li>`).join("")}</ol>
 </section>`);
 
 // 06 · plot twist
@@ -125,10 +165,9 @@ slides.push(`<section class="slide s-genre">
   <h2 class="genre">Akutt<br>nøtt-nød</h2>
   <p class="mono sub">Undersjangre du hørte mest på</p>
   <ul class="subs">
-    <li>Søndagsmorgen uten pålegg</li>
-    <li>Skje rett i glasset, stående ved kjøkkenbenken</li>
-    <li>«Bare én skje til» (lo-fi, 14 min)</li>
-    <li>Gjemt bak havregrynet så ingen andre finner det</li>
+    ${[["Søndagsmorgen uten pålegg", "2:47"], ["Skje rett i glasset, stående ved benken", "0:58"],
+       ["«Bare én skje til» (lo-fi)", "14:00"], ["Gjemt bak havregrynet så ingen finner det", "∞"]]
+      .map(([t, d], i) => `<li><span class="mono n">${pad(i + 1)}</span><span>${t}</span><span class="mono d">${d}</span></li>`).join("")}
   </ul>
   <p class="foot mono">Sjangeren er oppdiktet. Følelsen er ekte.</p>
 </section>`);
@@ -139,11 +178,13 @@ slides.push(`<section class="slide s-shops">
   <p class="kicker mono">Du fant oss i</p>
   <h2 class="number">${shopList.length}<small>butikker</small></h2>
   <p class="lead">Fra ${south.navn} i sør til ${north.navn} i nord. ${nye} av dem er helt nye.</p>
-  <ul class="shoplist">${shopList.map((s) => `<li class="${s.status === "Ny" ? "new" : ""}">${s.navn}</li>`).join("")}</ul>
+  <div class="shops-body">${shopMap}<ul class="shoplist">${shopList.map((s) => `<li class="${s.status === "Ny" ? "new" : ""}">${s.navn}</li>`).join("")}</ul></div>
+  <p class="legend mono"><i class="o"></i>Butikk <i class="r"></i>Ny i 2026 <i class="s">★</i>Kjøkkenet</p>
   <p class="foot mono">Takk til hver eneste hylle som ga oss plass.</p>
 </section>`);
 
 // 11 · personality
+const TYPE_ING = ["mandel", "hasselnott", "cashew", "matcha", "jordbaer", "pistasj"];
 const TYPES = [
   ["Mandelykke", ACCENT.orange, "Den ærlige", "To ingredienser. Null forklaring."],
   ["Sunntella", ACCENT.red, "Den dramafrie", "Sjokolade uten følelsesmessig bagasje."],
@@ -156,14 +197,15 @@ slides.push(`<section class="slide s-types">
   ${top(8)}
   <p class="kicker mono">Din nøtte-personlighet</p>
   <h2 class="title">Hvem er du?</h2>
-  <div class="grid">${TYPES.map(([p, c, t, d]) => `<div class="type" style="--c:${c}"><span class="mono">${p}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
-  <p class="cta-line">Skriv typen din i kommentarfeltet 👇</p>
+  <div class="grid">${TYPES.map(([p, c, t, d], i) => `<div class="type" style="--c:${c}"><img class="stk" src="${ill(TYPE_ING[i])}" alt=""><span class="mono">${p}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
+  <p class="cta-line">Skriv typen din i kommentarfeltet <span class="arrow">↓</span></p>
 </section>`);
 
 // 12 · word of the year
 slides.push(`<section class="slide s-word">
   ${top(9)}
   <p class="kicker mono">Årets ord</p>
+  <figure class="fig"><div><img src="${ill("mandel")}" alt=""></div><figcaption class="mono">Fig. 1 · mandel, rett før lykken</figcaption></figure>
   <div class="dict">
     <h2>å mandelykke</h2>
     <p class="mono pos">verb · man·del·yk·ke</p>
@@ -220,8 +262,8 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .intro-type{margin-top:auto;margin-bottom:auto}
 .intro-type .big{font:600 112px/.98 var(--display);letter-spacing:-.025em;margin:0 0 26px}
 .intro-type .big.o{color:var(--orange);transform:rotate(-2deg);transform-origin:left}
-.s-intro .spoon{position:absolute;right:40px;bottom:-140px;width:300px;transform:rotate(28deg);fill:var(--almond);opacity:.22}
-.s-intro .spoon .dollop{fill:var(--orange)}
+.s-intro .spoon{position:absolute;right:90px;bottom:-330px;width:250px;transform:rotate(16deg)}
+
 
 /* 03 km – almond, giant number */
 .s-km{background:var(--almond)}
@@ -240,8 +282,12 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-artist .disc img{width:200px;height:200px;object-fit:contain;position:relative;z-index:1}
 .s-artist .name{text-align:center;margin:30px 0 14px}
 .s-artist .lead{text-align:center;margin:0 auto;font-size:32px}
-.meter{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:30px}
-.meter i{width:74px;height:22px;background:var(--key);border-radius:999px}
+.meter{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:30px}
+.meter i{position:relative;width:62px;height:78px;border:3.5px solid var(--key);border-radius:10px 10px 16px 16px;background:var(--cream);margin-top:14px;
+  box-shadow:4px 3px 0 color-mix(in srgb, var(--c) 80%, var(--key))}
+.meter i::before{content:"";position:absolute;left:-6px;right:-6px;top:-17px;height:14px;background:var(--key);border-radius:5px}
+.meter i b{position:absolute;left:0;right:0;top:22px;height:26px;background:var(--c);border-top:3px solid var(--key);border-bottom:3px solid var(--key)}
+.meter i b::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;background:var(--cream);transform:rotate(45deg);box-shadow:0 0 0 2px var(--key)}
 .meter span{margin-left:12px;font-size:28px}
 .s-artist .foot{text-align:center;margin-left:auto;margin-right:auto}
 
@@ -249,9 +295,10 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-album{background:var(--cream)}
 .s-album .title span{color:var(--orange);font-size:.55em}
 .tracks{list-style:none;padding:0;margin:0;border-top:3px solid var(--key)}
-.tracks li{display:grid;grid-template-columns:50px 40px 1fr auto;align-items:center;gap:16px;padding:22px 0;border-bottom:3px solid var(--key)}
+.tracks li{display:grid;grid-template-columns:40px 92px 1fr auto;align-items:center;gap:16px;padding:22px 0;border-bottom:3px solid var(--key)}
 .tracks .no{font-size:28px;opacity:.6}
-.tracks .dot{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2.5px var(--key)}
+.tracks .dot{width:78px;height:78px;border-radius:50%;background:var(--c);border:3px solid var(--key);box-shadow:4px 3px 0 var(--key);display:grid;place-items:center}
+.tracks .dot img{width:62px;height:62px;object-fit:contain;filter:drop-shadow(1px 1px 0 rgba(27,17,8,.35))}
 .tracks .tn{font:600 46px/1.02 var(--display)}
 .tracks .tn em{font-style:normal;color:color-mix(in srgb, var(--c) 70%, var(--key))}
 .tracks small{display:block;font:400 28px/1.3 var(--body);margin-top:6px;opacity:.8}
@@ -280,8 +327,10 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
   border-image:${stripes("var(--key)", "var(--orange)")} 28 0 stretch}
 .s-genre .sub{font-size:28px;margin:0 0 10px;opacity:.8}
 .subs{margin:0;padding:0;list-style:none}
-.subs li{font:500 38px/1.25 var(--body);padding:16px 0;border-bottom:2.5px solid var(--key)}
-.subs li::before{content:"♪";color:var(--orange);margin-right:18px;font-weight:700}
+.subs li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:baseline;font:500 36px/1.25 var(--body);padding:18px 0;border-bottom:2.5px solid var(--key)}
+.subs .n{font-size:24px;color:#cc6121}
+.subs .d{font-size:26px;opacity:.75}
+
 
 /* 08 glass – Cashewdrøm aqua (glassene sin farge i datasettet) */
 .s-glass{background:${ACCENT.green};color:var(--key)}
@@ -307,16 +356,23 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-shops .tag{background:var(--cream);color:var(--brown)} .s-shops .tag.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2.5px var(--cream)}
 .s-shops .number{color:var(--orange)}
 .s-shops .number small{color:var(--cream)}
-.shoplist{list-style:none;padding:0;margin:36px 0 0;columns:2;column-gap:40px}
-.shoplist li{font:500 30px/1.2 var(--body);padding:10px 0;border-bottom:1.5px solid rgba(251,247,243,.3);break-inside:avoid}
-.shoplist li.new::after{content:"Ny";font:500 15px/1 var(--mono);text-transform:uppercase;background:var(--orange);color:var(--key);padding:5px 9px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.shops-body{display:grid;grid-template-columns:560px 1fr;gap:30px;align-items:center;margin-top:30px}
+.map{width:100%;height:auto;display:block;border:3px solid #c49a6c;border-radius:22px;background:#482e16}
+.shoplist{list-style:none;padding:0;margin:0}
+.legend{display:flex;gap:16px;align-items:center;font-size:21px;margin:22px 0 0}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--key);margin-right:-6px}
+.legend .o{background:var(--orange)} .legend .r{background:var(--red)} .legend .s{border:0;width:auto;height:auto;font-style:normal;color:var(--cream);margin-right:-8px}
+.shoplist li{font:500 23px/1.2 var(--body);padding:7px 0;border-bottom:1.5px solid rgba(251,247,243,.3);break-inside:avoid}
+.shoplist li.new::after{content:"Ny";font:500 15px/1 var(--mono);text-transform:uppercase;background:var(--red);color:var(--cream);padding:5px 9px;border-radius:999px;margin-left:10px;vertical-align:middle}
 
 /* 11 personality grid */
 .s-types{background:var(--cream)}
 .s-types .title{font-size:120px;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.type{background:color-mix(in srgb, var(--c) 30%, var(--cream));border:3px solid var(--key);border-radius:26px;padding:22px 26px 24px;box-shadow:8px 8px 0 var(--c)}
+.type{position:relative;background:color-mix(in srgb, var(--c) 30%, var(--cream));border:3px solid var(--key);border-radius:26px;padding:22px 26px 24px;box-shadow:8px 8px 0 var(--c)}
 .type span{font-size:21px;opacity:.8}
+.type .stk{position:absolute;right:-12px;top:-22px;width:92px;height:92px;object-fit:contain;transform:rotate(10deg);filter:drop-shadow(3px 3px 0 rgba(27,17,8,.3))}
+.cta-line .arrow{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--key);color:var(--cream);font:500 32px/1 var(--mono);vertical-align:middle;margin-left:10px;box-shadow:4px 3px 0 var(--orange)}
 .type h3{font:600 48px/1 var(--display);margin:8px 0 8px}
 .type p{margin:0;font:400 27px/1.3 var(--body)}
 .cta-line{margin-top:auto;margin-bottom:60px;font:600 44px/1.1 var(--display);color:var(--orange)}
@@ -339,6 +395,11 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .dict .def{font:400 40px/1.3 var(--body);margin:0 0 26px}
 .dict .ex{font:italic 400 38px/1.3 var(--body);margin:0;padding-left:26px;border-left:5px solid var(--camel)}
 .s-word .foot{margin-top:0}
+.fig{margin:40px 0 0 auto;text-align:center;width:300px}
+.fig div{width:230px;height:230px;margin:0 auto;border-radius:50%;background:var(--almond);border:3px solid var(--key);box-shadow:6px 5px 0 var(--orange);display:grid;place-items:center}
+.fig img{width:170px;transform:rotate(-12deg)}
+.fig figcaption{font-size:19px;margin-top:16px;opacity:.8}
+.s-word .dict{margin-top:30px}
 
 /* 13 outro – fjord at dusk */
 .s-outro{background:url(${art("nan-bg-oslofjorden-skumring-1080.webp")}) center/cover;color:var(--key)}
@@ -349,7 +410,7 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .s-outro .tagline{font:600 64px/1 var(--display);margin:0 0 30px;color:var(--brown)}
 
 ${H < 1440 ? `.mega{font-size:220px}.number{font-size:200px}.name{font-size:120px}.s-artist .disc{width:440px;height:440px}
-  .tracks li{padding:16px 0}.s-genre .genre{font-size:160px}.subs li{font-size:34px;padding:12px 0}
+  .tracks li{padding:12px 0}.s-genre .genre{font-size:160px}.subs li{font-size:32px;padding:12px 0}
   .grid{gap:14px}.type h3{font-size:42px}.s-types .title{font-size:100px}.ledger b{font-size:110px}.s-outro .phone{width:440px}` : ""}
 </style><body>${slides.join("\n")}</body></html>`;
 
