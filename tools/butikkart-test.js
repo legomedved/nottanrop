@@ -10,7 +10,7 @@ const src = fs.readFileSync(path.join(__dirname, "../dist/butikkart.min.js"), "u
   for (const [n, vp] of [["desk", { width: 1440, height: 950 }], ["mob", { width: 390, height: 844 }]]) {
     const p = await b.newPage({ viewport: vp });
     p.on("pageerror", (e) => { if (!/Unexpected token|l is not a function/.test(e.message)) console.log(n, "ERR", e.message); });
-    await p.goto("https://nottanrop-26.webflow.io/forhandlere", { waitUntil: "networkidle" });
+    await p.goto("https://nottanrop-staging.webflow.io/forhandlere", { waitUntil: "networkidle" });
     await p.addScriptTag({ content: src });
     await p.waitForTimeout(800);
     const info = await p.evaluate(() => { const k = Butikkart.instances[0]; return { shops: k.shops.length, onMap: k.onMap.length, sw: document.documentElement.scrollWidth, first: k.shops[0] && { ...k.shops[0], el: undefined, xy: undefined } }; });

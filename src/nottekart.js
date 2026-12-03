@@ -38,8 +38,27 @@ const STEMPEL = {
   bedrager: "Ikke nøtt",
   omstridt: "Omstridt",
   ingrediens: "Ingrediens",
+  reise: "Reiserute",
 };
 
+// Journeys: not ingredients but the things around them (the jars, the melanger), flown along every stop.
+for (const r of data.reiser || []) {
+  const a = r.etapper[0];
+  data.notter.push({ ...r, reise: true, produkter: [], opphav: { sted: a.sted, lat: a.lat, lon: a.lon } });
+}
+// A polyline of great-circle legs as one interpolator 0..1, evenly paced by distance.
+function legs(points) {
+  const segs = [], len = [];
+  for (let i = 1; i < points.length; i++) { segs.push(geoInterpolate(points[i - 1], points[i])); len.push(geoDistance(points[i - 1], points[i])); }
+  const total = len.reduce((a, b) => a + b, 0);
+  const f = (t) => {
+    let d = Math.max(0, Math.min(1, t)) * total;
+    for (let i = 0; i < segs.length; i++) { if (d <= len[i] || i === segs.length - 1) return segs[i](len[i] ? Math.min(1, d / len[i]) : 1); d -= len[i]; }
+    return points[points.length - 1];
+  };
+  f.total = total;
+  return f;
+}
 const SVGNS = "http://www.w3.org/2000/svg";
 const S = 600; // viewBox size
 const R0 = S / 2 - 16; // globe radius; the rest is room for the dusk glow
@@ -237,6 +256,7 @@ class Nottekart {
     this.gSource = svg("g", { class: "nk-source" }, this.svg); // where OUR batch comes from, when it differs from the origin
     svg("rect", { x: -6, y: -6, width: 12, height: 12, transform: "rotate(45)", fill: "#fbf7f3", stroke: KEY, "stroke-width": 2 }, this.gSource);
     svg("circle", { r: 2.4, fill: "#cc6121" }, this.gSource);
+    this.gStops = svg("g", { class: "nk-stops", "aria-hidden": "true" }, this.svg); // the stops of a journey
     this.gHome = svg("g", { class: "nk-home" }, this.svg);
     this.gHero = svg("g", { class: "nk-hero" }, this.svg);
     this.gRim = svg("path", { class: "nk-rim" }, this.svg);
@@ -266,7 +286,10 @@ class Nottekart {
       const ours = n.produkter.length > 0;
       const g = svg("g", { class: `nk-mark ${ours ? "is-ours" : ""}`, "aria-hidden": "true" }, this.gMarks);
       svg("circle", { class: "nk-pulse", r: 11, fill: base }, g);
-      if (ours) {
+      if (n.reise) {
+        svg("rect", { x: -6.5, y: -6.5, width: 13, height: 13, transform: "rotate(45)", fill: "#fbf7f3", stroke: base, "stroke-width": 3.5 }, g);
+        svg("rect", { x: -9, y: -9, width: 18, height: 18, transform: "rotate(45)", fill: "none", stroke: KEY, "stroke-width": 1.4 }, g);
+      } else if (ours) {
         svg("circle", { r: 8.5, fill: "#fbf7f3", stroke: base, "stroke-width": 4.5 }, g);
         svg("circle", { r: 11, fill: "none", stroke: KEY, "stroke-width": 1.6 }, g);
       } else {
@@ -302,8 +325,9 @@ class Nottekart {
     for (const [title, list] of [
       ["I glassene våre", data.notter.filter((n) => n.produkter.length && !n.glass)],
       ["Resten av glasset", data.notter.filter((n) => n.glass)],
+      ["Reisen til kjøkkenet", data.notter.filter((n) => n.reise)],
       ["Snart i et glass", data.notter.filter((n) => !n.produkter.length && n.kommer)],
-      ["Resten av nøtteverden (og noen bedragere)", data.notter.filter((n) => !n.produkter.length && !n.kommer)],
+      ["Resten av nøtteverden (og noen bedragere)", data.notter.filter((n) => !n.produkter.length && !n.kommer && !n.reise)],
     ]) {
       el("p", { class: "nk-label" }, nav).textContent = title;
       const ul = el("ul", {}, nav);
@@ -368,6 +392,7 @@ class Nottekart {
     this.gInk.setAttribute("d", l);
     for (const { n, g } of this.marks) this.place(g, [n.opphav.lon, n.opphav.lat]);
     this.place(this.gHome, HOME);
+    for (const s of this.stops || []) this.place(s.g, s.at);
     if (this.sourceAt) this.place(this.gSource, this.sourceAt); else this.gSource.style.display = "none";
     this.renderFlight();
   }
@@ -431,19 +456,21 @@ class Nottekart {
     const src = n.vaare || n.opphav;
     this.sourceAt = n.vaare && (n.vaare.lat !== n.opphav.lat || n.vaare.lon !== n.opphav.lon) ? [n.vaare.lon, n.vaare.lat] : null;
     const from = [src.lon, src.lat];
-    const interp = geoInterpolate(from, HOME);
-    const km = Math.round(geoDistance(from, HOME) * 6371);
+    const interp = n.reise ? legs(n.etapper.map((e) => [e.lon, e.lat])) : geoInterpolate(from, HOME);
+    const km = Math.round((n.reise ? interp.total : geoDistance(from, HOME)) * 6371);
+    this.setStops(n);
     this.renderCard(n, km);
     if (animate) this.register();
     this.root.dispatchEvent(new CustomEvent("nottekart:select", { bubbles: true, detail: { id, km } }));
 
     // frame the trip: centre between origin and home, unless it's half the planet away
-    const far = geoDistance(from, HOME) > 2.2;
-    const centre = far ? geoInterpolate(from, HOME)(0.2) : interp(0.5);
-    const ours = n.produkter.length > 0; // only what's in our jars gets an utrykning (and a hero)
+    const far = !n.reise && geoDistance(from, HOME) > 2.2;
+    // journeys sit a little toward their start, so the far end isn't under the inset in the corner
+    const centre = far ? geoInterpolate(from, HOME)(0.2) : interp(n.reise ? 0.38 : 0.5);
+    const ours = n.produkter.length > 0 || !!n.reise; // only what's in our jars (or carries them) gets an utrykning
     this.flight = { interp, t: 0, flying: false, ours };
     this.gRoute.classList.toggle("is-distance", !ours);
-    if (ours) this.cargo.setAttribute("href", `${this.assets}nan-ill-${n.id}-160.webp`);
+    if (ours) this.cargo.setAttribute("href", `${this.assets}${n.bilde || `nan-ill-${n.id}-160.webp`}`);
     this.gRouteUnder.classList.toggle("is-distance", !ours);
     const still = !animate || reduceMotion();
     await this.rotateTo(centre, still ? 0 : 900);
@@ -451,7 +478,7 @@ class Nottekart {
     if (still) { this.flight.t = 1; this.render(); return; }
 
     // the flight
-    const dur = ours ? Math.min(3200, 1400 + km / 6) : 900;
+    const dur = n.reise ? Math.min(6500, 2600 + km / 3) : ours ? Math.min(3200, 1400 + km / 6) : 900;
     const t0 = performance.now();
     this.flight.flying = ours;
     const step = (now) => {
@@ -468,6 +495,7 @@ class Nottekart {
   // For tools (the carousel): draw a route from any point home, with any cargo, frozen at flight progress t.
   async showRoute(from, cargoHref, t = 1) {
     this.token = {}; this.userTook = true; this.idle = false;
+    this.setStops(null);
     for (const { g } of this.marks) g.classList.remove("is-active");
     const interp = geoInterpolate(from, HOME);
     this.sourceAt = from;
@@ -503,6 +531,43 @@ class Nottekart {
     this.card.classList.add("nk-reg");
   }
 
+  renderJourney(c, n, km) {
+    el("p", { class: "nk-botany" }, c).textContent = n.ingress;
+    el("p", { class: "nk-story" }, c).textContent = n.historie;
+    if (n.vits) el("blockquote", { class: "nk-wit" }, c).textContent = n.vits;
+    const f = el("div", { class: "nk-facts nk-etapper" }, c);
+    el("p", { class: "nk-label" }, f).textContent = "Etappene";
+    const ol = el("ol", {}, f);
+    for (const e of n.etapper) {
+      const li = el("li", { class: e.sted ? "" : "is-via" }, ol);
+      if (e.sted) { el("b", {}, li).textContent = e.sted; li.appendChild(document.createTextNode(`${e.land && e.land !== e.sted ? ` · ${e.land}` : ""}${e.notat ? ` · ${e.notat}` : ""}`)); }
+      else li.textContent = `via ${e.via}`;
+    }
+    const dl = el("dl", { class: "nk-ours" }, c);
+    const row = (k, v) => { el("dt", {}, dl).textContent = k; el("dd", {}, dl).textContent = v; };
+    row("Reisen", `${approxKm(km)}, etappe for etappe i luftlinje`);
+    if (n.frakt) row("Fraktet av", n.frakt);
+    row("Hjemme", data.hjem.notat);
+    if (n.kilde) row("Kilde", n.kilde);
+    if (n.omtrentlig) el("p", { class: "nk-draft nk-note" }, c).textContent = "Veien mellom stoppene er tegnet omtrentlig";
+  }
+
+  // Labelled stops along a journey: a small ink square and a mono label, like a timetable on a map.
+  setStops(n) {
+    this.gStops.innerHTML = "";
+    this.stops = [];
+    if (!n || !n.reise) return;
+    for (const e of n.etapper) {
+      if (!e.sted || e === n.etapper[n.etapper.length - 1]) continue; // via points are shape only; home has the siren
+      const g = svg("g", { class: "nk-stop" }, this.gStops);
+      svg("rect", { x: -4, y: -4, width: 8, height: 8, fill: "#fbf7f3", stroke: KEY, "stroke-width": 1.6 }, g);
+      const left = e.etikett === "venstre";
+      const t = svg("text", { x: left ? -9 : 9, y: left ? 12 : 4, "text-anchor": left ? "end" : "start" }, g);
+      t.textContent = e.sted;
+      this.stops.push({ g, at: [e.lon, e.lat] });
+    }
+  }
+
   goTo(id) { this.select(id); }
 
   renderCard(n, km) {
@@ -513,7 +578,7 @@ class Nottekart {
     c.dataset.stempel = n.stempel;
 
     const top = el("div", { class: "nk-card-top" }, c);
-    el("span", { class: "nk-tag" }, top).textContent = `${n.produkter.length ? "Utrykning" : "Oppslag"} nr. ${nr}/${total}`;
+    el("span", { class: "nk-tag" }, top).textContent = `${n.reise ? "Reiserute" : n.produkter.length ? "Utrykning" : "Oppslag"} nr. ${nr}/${total}`;
     el("span", { class: "nk-tag nk-tag-ghost" }, top).textContent = fmtCoord(n.opphav.lat, n.opphav.lon);
 
     const stamp = el("p", { class: `nk-stamp nk-stamp-${n.stempel}` }, c);
@@ -522,13 +587,14 @@ class Nottekart {
     const head = el("div", { class: "nk-head" }, c);
     const name = el("div", { class: "nk-name" }, head);
     el("h3", { class: "nk-title" }, name).textContent = n.navn;
-    el("p", { class: "nk-latin" }, name).textContent = n.opphav.sted ? `${n.latin} · ${n.opphav.sted}` : n.latin;
-    if (ART.has(n.id)) {
+    el("p", { class: "nk-latin" }, name).textContent = n.reise ? n.undertittel : n.opphav.sted ? `${n.latin} · ${n.opphav.sted}` : n.latin;
+    if (ART.has(n.id) || n.bilde) {
       const plate = el("figure", { class: "nk-plate-fig" }, head);
-      el("img", { src: `${this.assets}nan-ill-${n.id}-160.webp`, alt: "", width: 160, height: 160, decoding: "async" }, plate);
+      el("img", { src: `${this.assets}${n.bilde || `nan-ill-${n.id}-160.webp`}`, alt: "", width: 160, height: 160, decoding: "async" }, plate);
       plate.appendChild(stamp); // the stamp lands on the plate's edge
       c.classList.add("has-plate");
     }
+    if (n.reise) { this.renderJourney(c, n, km); return; }
     el("p", { class: "nk-botany" }, c).textContent = n.botanikk;
     el("p", { class: "nk-story" }, c).textContent = n.historie;
     if (n.vits) el("blockquote", { class: "nk-wit" }, c).textContent = n.vits;
