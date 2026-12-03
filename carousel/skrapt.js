@@ -41,7 +41,7 @@ const south = shopList.reduce((a, b) => (a.lat < b.lat ? a : b));
 const north = shopList.reduce((a, b) => (a.lat > b.lat ? a : b));
 const ekte = data.notter.filter((n) => n.stempel === "ekte" && ING.some((x) => x.id === n.id));
 
-const TOTAL = 13;
+const TOTAL = 9;
 const pad = (n) => String(n).padStart(2, "0");
 const pager = (i, ghost = true) => `<span class="tag${ghost ? " ghost" : ""}">${pad(i)} / ${pad(TOTAL)}</span>`;
 const brandTag = `<span class="tag">Skrapt 2026</span>`;
@@ -76,21 +76,10 @@ slides.push(`<section class="slide s-intro">
   <p class="foot mono">Alle tall er regnet ut fra våre egne data. Ingenting gjettet.</p>
 </section>`);
 
-// 03 · km
-slides.push(`<section class="slide s-km">
-  ${top(3)}
-  <p class="kicker mono">Ingrediensene våre reiste til sammen</p>
-  <h2 class="number">≈&nbsp;${nb(kmIngRounded)}<small>km</small></h2>
-  <p class="lead">i luftlinje fra gården til glasset. Det er <b>${laps} ganger rundt jorda.</b></p>
-  <div class="row-chips">${withOrigin.map((x) => `<span class="chip"><img src="${ill(x.id)}" alt="">${x.vaare.land.replace(", USA", "")}</span>`).join("")}</div>
-  <p class="punch">Vi syklet ikke.</p>
-  <p class="foot mono">${withOrigin.length} ingredienser × luftlinje til ${HOME.sted}. Lengst unna: ${farthest.navn.toLowerCase()} fra ${farthest.vaare.land}.</p>
-</section>`);
-
 // 04 · top artist: salt
 const headliner = inAll[0];
 slides.push(`<section class="slide s-artist">
-  ${top(4)}
+  ${top(3)}
   <p class="kicker mono">Årets mest spilte ingrediens</p>
   <div class="disc"><img src="${ill(headliner.id)}" alt=""></div>
   <h2 class="name">${headliner.navn}.</h2>
@@ -109,7 +98,7 @@ const TRACKS = [
   { n: "Pistasjkrem", c: ACCENT.pistasj, t: "Arbeidstittel. Navnet kommer." },
 ];
 slides.push(`<section class="slide s-album">
-  ${top(5)}
+  ${top(4)}
   <p class="kicker mono">Årets album</p>
   <h2 class="title">Ved nøtt-nød<br><span>(Deluxe)</span></h2>
   <ol class="tracks">${TRACKS.map((t, i) => `<li style="--c:${t.c}"><span class="no mono">${i + 1}</span><span class="dot"></span><span class="tn">${t.n}<small>${t.t}</small></span><span class="len mono">230 g</span></li>`).join("")}</ol>
@@ -120,7 +109,7 @@ slides.push(`<section class="slide s-album">
 
 // 06 · plot twist
 slides.push(`<section class="slide s-twist">
-  ${top(6)}
+  ${top(5)}
   <p class="kicker mono">Årets plot twist</p>
   <h2 class="say">Bare <span>${ekte.length === 1 ? "én" : ekte.length}</span> av nøttene våre er en ekte nøtt.</h2>
   <div class="lineup">
@@ -132,7 +121,7 @@ slides.push(`<section class="slide s-twist">
 
 // 07 · top genre
 slides.push(`<section class="slide s-genre">
-  ${top(7)}
+  ${top(6)}
   <p class="kicker mono">Din toppsjanger</p>
   <h2 class="genre">Akutt<br>nøtt-nød</h2>
   <p class="mono sub">Undersjangre du hørte mest på</p>
@@ -145,35 +134,9 @@ slides.push(`<section class="slide s-genre">
   <p class="foot mono">Sjangeren er oppdiktet. Følelsen er ekte.</p>
 </section>`);
 
-// 08 · most travelled: an empty jar
-const stops = glass.etapper.map((e) => e.sted || e.via);
-slides.push(`<section class="slide s-glass">
-  ${top(8)}
-  <p class="kicker mono">Årets mest bereiste</p>
-  <h2 class="name">Et tomt glass.</h2>
-  <div class="passport">
-    <img src="${art("../../assets/nan-ill-glass-160.webp")}" alt="">
-    <ol>${stops.map((s) => `<li class="mono">${s}</li>`).join("")}</ol>
-  </div>
-  <p class="number small">≈&nbsp;${nb(kmGlass)}<small>km</small></p>
-  <p class="lead">${glass.vits}</p>
-</section>`);
-
-// 09 · hardest workers: two stone grinders
-slides.push(`<section class="slide s-machines">
-  ${top(9)}
-  <p class="kicker mono">Årets hardest arbeidende</p>
-  <h2 class="name">To steinkverner.</h2>
-  <div class="duo">
-    <div class="m"><img src="${art("../../assets/nan-ill-melanger-160.webp")}" alt=""><h3>Spectra 11</h3><p class="mono">India → Brno → oss</p><p class="mono">≈ ${nb(kmSp11)} km</p></div>
-    <div class="m"><img src="${art("../../assets/nan-ill-melanger-160.webp")}" alt=""><h3>Spectra 25</h3><p class="mono">Kakao i Numedal → nøtter ved fjorden</p><p class="mono">hentet selv</p></div>
-  </div>
-  <div class="stat"><span class="mono">Antall klager i 2026</span><b>0</b></div>
-</section>`);
-
 // 10 · shops
 slides.push(`<section class="slide s-shops">
-  ${top(10)}
+  ${top(7)}
   <p class="kicker mono">Du fant oss i</p>
   <h2 class="number">${shopList.length}<small>butikker</small></h2>
   <p class="lead">Fra ${south.navn} i sør til ${north.navn} i nord. ${nye} av dem er helt nye.</p>
@@ -191,29 +154,16 @@ const TYPES = [
   ["Pistasjkrem", ACCENT.pistasj, "Den hete", "Kan bokstavelig talt ta fyr."],
 ];
 slides.push(`<section class="slide s-types">
-  ${top(11)}
+  ${top(8)}
   <p class="kicker mono">Din nøtte-personlighet</p>
   <h2 class="title">Hvem er du?</h2>
   <div class="grid">${TYPES.map(([p, c, t, d]) => `<div class="type" style="--c:${c}"><span class="mono">${p}</span><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>
   <p class="cta-line">Skriv typen din i kommentarfeltet 👇</p>
 </section>`);
 
-// 12 · the numbers we don't guess
-slides.push(`<section class="slide s-blank">
-  ${top(12)}
-  <p class="kicker mono">Tallene vi ikke gjetter på</p>
-  <div class="ledger">
-    <div><b class="blank">____</b><span>glass fylt for hånd</span></div>
-    <div><b class="blank">____</b><span>kilo nøtter kvernet</span></div>
-    <div><b>1</b><span>kjøkken ved Oslofjorden</span></div>
-    <div><b>∞</b><span>skjeer slikket rene (anslag)</span></div>
-  </div>
-  <p class="stamp">Fyll inn før publisering</p>
-</section>`);
-
 // 13 · outro
 slides.push(`<section class="slide s-outro">
-  ${top(13)}
+  ${top(9)}
   <h2 class="mega">Ses i<br>2027.</h2>
   <p class="lead">Takk for at du skrapte glasset helt rent i år.</p>
   <img class="phone" src="${art("nan-ill-heltnotta-telefon-800.webp")}" alt="">

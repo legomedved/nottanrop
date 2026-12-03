@@ -31,7 +31,7 @@ cream paper → grainy light on the water only → flat olive land plate (offset
 | `dist/nottekart.min.js` | The finished file Webflow loads. **Generated, so don't edit it** | — |
 | `carousel/render.js` | Carousel part 1, "Nøtt eller bedrager?" (`npm run carousel`) | Claude |
 | `carousel/del2.js` | Carousel part 2, "Alt som er i glassene": all 12 ingredients of the 6 jars (`npm run carousel:del2`). Reads `ingredienser` in `src/notter.json`: confirmed `vaare` → globe route, otherwise "Venter på datablad" | Claude |
-| `carousel/skrapt.js` | «Skrapt 2026»: the year in review in the style of a streaming-service year recap (`npm run carousel:skrapt`). Every number is computed from `src/notter.json` and `src/butikker.json`; sales figures are left blank with a «Fyll inn» stamp | Claude |
+| `carousel/skrapt.js` | «Skrapt 2026»: 9-slide year in review in the style of a streaming-service year recap (`npm run carousel:skrapt`). Every number is computed from `src/notter.json` and `src/butikker.json`; sales figures are left blank with a «Fyll inn» stamp | Claude |
 | `carousel/lib.js` | Shared carousel parts: fonts, paper grain, globe snapshots, PNG export | Claude |
 | `carousel/art/` | Illustrations from Magnific (project "& nan - Nøttanrop") | — |
 | `carousel/out/` | The finished PNGs. **Not in git** (jsDelivr serves at most 50 MB per version); regenerate with the npm scripts | — |
