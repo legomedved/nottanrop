@@ -36,7 +36,7 @@ html.lv-aktiv .fh-rute { display: none !important; }
 /* the postcard */
 .lv-kort {
   position: relative; margin: 0; overflow: hidden; isolation: isolate;
-  background: #fff1e9; border: 2px solid var(--lv-ink); border-radius: 6px;
+  background: #f5e0c6; border: 2px solid var(--lv-ink); border-radius: 9px 5px 11px 6px / 6px 10px 5px 9px;
   box-shadow: 8px 10px 0 var(--lv-ink); transform: rotate(1.2deg);
 }
 .lv-kort::before { /* airmail edge, the same stripe as Nøttpost in the footer */
@@ -46,12 +46,13 @@ html.lv-aktiv .fh-rute { display: none !important; }
 }
 .lv-kort::after { /* riso grain over the print */
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background-image: var(--nan-grain, none); background-size: 220px; mix-blend-mode: soft-light; opacity: .55;
+  background-image: var(--nan-grain, none); background-size: 220px; mix-blend-mode: multiply; opacity: .18;
 }
 .lv-svg { display: block; width: 100%; height: auto; }
 .lv-svg .lv-mono { font-family: var(--lv-mono); font-weight: 500; }
 .lv-svg .lv-kritt { font-family: var(--lv-display); font-weight: 700; font-style: italic; letter-spacing: -.01em; }
 .lv-svg .lv-stempel { mix-blend-mode: multiply; }
+.lv-svg .lv-skilt { font-family: var(--lv-display); font-weight: 700; }
 
 @media (max-width: 991px) {
   .lv-wrap { grid-template-columns: 1fr; }
