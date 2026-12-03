@@ -66,15 +66,17 @@ export const PRODUKTER = {
     // Helt Nøtta is the same flying cut-out (codex: he flies). The jar is the Mandelykke 400 g jar redrawn as Sunntella; its label
     // is inferred from the Mandelykke label (the new Sunntella label has not been seen): swap when it has.
     // Weight: the mobile crop's layers total about 340 KB (budget 350).
-    format: { desktop: 1344 / 752, mobil: 752 / 1546 },
-    fokus: { desktop: [20, 50], mobil: [50, 100] },
+    // desktop: the room was widened (3 Dec) so the text column sits on bare wall at every width, as on Mandelykke: the
+    // window and table take the right ~55 %, anchored right (fokus x 100) and to the top (y 0, Helt Nøtta clear of the nav)
+    format: { desktop: 1600 / 1049, mobil: 752 / 1546 },
+    fokus: { desktop: [100, 0], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "svartehavet", src: S + "svartehavet-desktop.webp", z: 1, box: [51.5, -1, 45.5, 52], fit: "cover" },
-        { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [51.5, -3, 45.5, 30], fit: "cover", blend: "multiply" },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [84, 8, 7, 8.8] },
+        { id: "svartehavet", src: S + "svartehavet-desktop.webp", z: 1, box: [66, -1, 31.6, 52.5], fit: "cover" },
+        { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [66, -1, 31.6, 33], fit: "cover", blend: "multiply" },
+        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [70.5, 15.5, 7, 9] },
         { id: "rom", src: S + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: S + "glass.webp", z: 5, box: [63.5, 47, 14, 25.8] },
+        { id: "glass", src: S + "glass.webp", z: 5, box: [74.1, 48.7, 9.9, 15.6] },
       ],
       mobil: [
         { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },

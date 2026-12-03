@@ -229,6 +229,25 @@ function check(name, ok, detail) {
           n.style.background = "#ff7a2a"; P.blekk(document); const b = n.getAttribute("data-nan-blekk"); n.style.background = f; P.blekk(document); return [a, b]; })(),
       };
     });
+    // a jar whose Produktunivers CMS item is not published yet (staging before Lego approves the copy): the hero runs,
+    // the template keeps its own sections, and the spine checks do not apply
+    const egen = await p.evaluate(() => !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'));
+    if (!egen) {
+      if (crop === "desktop") {
+        const f = await p.evaluate(() => {
+          const vis = (n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return !!e && !e.hidden && e.getBoundingClientRect().height > 0; };
+          return { stage: !!document.querySelector(".nan-pu-stage"), historie: vis("historie"), ingredienser: vis("ingredienser"), time: vis("time"), felt: vis("felt"), items: document.querySelectorAll("[data-nan-univers]").length };
+        });
+        console.log("note: no Produktunivers item for " + SLUG + " on this page; checking the fallback instead of the spine");
+        check("no CMS item yet: the hero still runs", f.stage, f);
+        check("no CMS item yet: the template's own sections stay (ingredienser, historie)", f.historie && f.ingredienser, f);
+        check("no CMS item yet: no other jar's sections show", !f.time && !f.felt && f.items === 0, f);
+        check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
+        check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella), not the others", JSON.stringify(u.ph) === "[-1,-1,0]", u.ph);
+      }
+      await ctx.close();
+      continue;
+    }
     if (crop === "desktop") {
       check("univers: only this jar's CMS item is kept", u.others === 0, u.others);
       check("univers: spine order after the hero, Kort sagt after the spine", u.vis[0] === "hero" && JSON.stringify(u.vis.slice(1, 1 + u.ventet.length)) === JSON.stringify(u.ventet) && /^(kortsagt|section-produkt-smak)$/.test(u.vis[1 + u.ventet.length]), [u.vis, u.ventet]);
