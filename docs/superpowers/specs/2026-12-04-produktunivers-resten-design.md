@@ -43,8 +43,8 @@ is for Lego to ask the importer. "Fra Vietnam" holds either way; a drawn Vietnam
 A plain Saturday-morning breakfast in his childhood, in the post-Soviet years: bread, butter, an unexpected jar of real
 hazelnut spread and homemade raspberry jam. Simple, and dignified. Revive it in Norway: a waffle instead of the slice,
 and the real thing in the jar, no fillers. Sunday morning, when people go out into nature to reconnect, the morning you
-fill yourself with proper energy before the hike. It's also a statement in a polite market: 88 % hazelnuts, a little
-cocoa, a trace of sugar, 24 hours on the stone.
+fill yourself with proper energy before the hike. It's also a statement in a polite market: 88 % hazelnuts, then a
+little cane sugar, cocoa and a pinch of salt (order by weight, Lego 3 Dec), 24 hours on the stone.
 
 ### 5.2 Hour
 **Søndag morgen** (unchanged in the day strip). **[Lego]**
@@ -92,6 +92,21 @@ health claims, no health statistics. The Spanish olive/hazelnut soil story only 
 Exact composition and crops; the opening's timings within the codex; how the recipe plates read on a phone; the copy
 drafts (Lego approves).
 
-## 6. The other jars
+## 6. Helt Nøtta: more than flying (Lego, 3 Dec)
+
+"He doesn't need to stay always the same … he can be probably just standing on the branch … he doesn't necessarily
+have to fly all the time. Let's give him more situations, more actions." **[Lego]** This loosens the codex's "always
+flying, hanging, or in a superhero leap" (art direction section 5); the codex skill itself is to be updated by Lego.
+Character, face, cape and dose stay as they are.
+
+Action sheet (Magnific 5jBJL60Kxe), six non-flying situations, for Lego to pick from **[proposal]**: (1) lookout on a
+pine branch over the fjord; (2) cracking a hazelnut with the orange nutcracker on a window sill; (3) tasting the cream
+from a spoon at a stone mill (drawn as a hand quern; ours is a stone melanger, so the final would redraw it); (4)
+holding a jar up to the light like a jeweller; (5) on the bow of the Nesodden ferry, heading for Oslo (the ferry rule
+holds); (6) resting against a pine on a svaberg at dusk with a nut. Per jar, he gets the action that fits its story,
+not the same flight every time. First use: Mandelykke, where he now sits up under the menu on a 1440 screen **[observed
+in the staging screenshot, not measured]**.
+
+## 7. The other jars
 
 Captured in the first spec (section 8) and Lego's 2 Dec story; each gets its own section here when its turn comes.

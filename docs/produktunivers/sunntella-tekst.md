@@ -76,14 +76,16 @@ p. 210–211; the county figure is a personal communication, and the data is fro
 | Ingredient | Why (one line) | Source |
 |---|---|---|
 | Hasselnøtter (88 %) | Nesten hele glasset. Vi rister dem selv. | 88 % [etikett, old 230 g label]; roasting [side] [bekreft] |
+| Rørsukker | Så kakaoen ikke blir bitter. | [side] ("Uraffinert rørsukker balanserer kakaoens bitterhet") |
 | Kakao | Det er her den mørke smaken bor. | [side] |
-| Rørsukker | Litt, så kakaoen ikke blir bitter. | [side] ("Uraffinert rørsukker balanserer kakaoens bitterhet") |
 | Havsalt | En klype. | [etikett] |
 | Heading | Fire ting. Det er alt. | [side] ("Fire ingredienser. Det er alt.") |
 
 **Lego, 3 Dec:** "88 % sits in the ingredient list too"; the order must go by weight, and the numbers are to be
-restructured for the new sizes (100/250/400/700 g). **Waiting for:** the new 250 g label or the recipe by weight,
-which settles the order of cocoa and sugar.
+restructured for the new sizes (100/250/400/700 g).
+**Settled [Lego, 3 Dec]:** the recipe is unchanged, so the order is the old label's: hasselnøtter (88 %), rørsukker,
+kakao, havsalt. The product item's ingredient list, the "Ingredienser" panel and the order of the four ingredient
+cards were corrected and the item published the same day. Per-size numbers wait for the new labels.
 
 **Storage, settled [Lego, 3 Dec], live the same day on all eight product items** (`panel-2-tekst`): room temperature,
 dry and dark, away from sun and sudden temperature changes; stir the oil back in now and then; always a clean spoon;
@@ -93,7 +95,7 @@ label, and the label's promise is the one we stand behind. The label's own "Best
 honestly, if Lego wants a line for it.
 
 **Earlier flags [bekreft]:**
-1. **Order.** The page says "Hasselnøtter, kakao, rørsukker, havsalt". The old label (230 g, the image on the page)
+1. **Order (settled, see above).** The page said "Hasselnøtter, kakao, rørsukker, havsalt". The old label (230 g, the image on the page)
    says "Ristede hasselnøtter, rørsukker, kakao, havsalt". Ingredients must be listed by falling weight (Mattilsynet,
    *Ingrediensliste og mengdeangivelse*), so one of them is wrong. The new label (100/250/400/700 g) decides.
 2. **88 % in the list.** Hazelnut is in the name and highlighted on the label, so its percentage belongs in the
@@ -111,7 +113,7 @@ honestly, if Lego wants a line for it.
 | Eyebrow | Slik lages det | — |
 | Heading | Et døgn på stein | utkast |
 | Text 1 | Vi rister hasselnøttene selv. Så går de på stein i rundt 24 timer, til de slipper oljen sin og blir til krem. | 24 hours [Lego, 2 Dec; side: "rundt 24 timer på stein"]; roasting [side] [bekreft] |
-| Text 2 | Kakao, litt rørsukker og en klype salt. Mer skal det ikke være. | [etikett] |
+| Text 2 | Rørsukker, kakao og en klype salt. Mer skal det ikke være. | [etikett; order: Lego, 3 Dec] |
 
 ## 7. Skyggesiden (`skygge`): the harvest. Lego approves the wording
 
@@ -144,8 +146,24 @@ Notes for Lego:
 | Text 1 | Stek vaflene. Et tynt lag Sunntella på ett hjerte, bringebærsyltetøy på det neste. Brett sammen, spis, og ta på deg sekken. | utkast (no claims) |
 | Text 2, optional | Vafler har vært skrevet om i Norge siden 1700-tallet, og spises gjerne med syltetøy og rømme, eller smør og brunost. Dette er vår variant. | SNL «vaffel» (upd. 25 Nov 2024): «Vafler finnes omtalt i kilder fra 1700-tallet.» · «Vafler serveres gjerne med syltetøy og rømme eller smør og brunost.» |
 
-Open: the batter. Nøttanrop is plant-based, and an ordinary waffle batter has egg and milk. Lego (3 Dec): find a
-plant-based one from a good recipe site; credit and link it, or adapt it in our own words. Research running.
+**The batter (read 3 Dec).** Nøttanrop is plant-based; an ordinary waffle batter has egg and milk. Two plant-based
+recipes, both read in full:
+
+- **Wilfa, "Vegan waffle"** (wilfa.com/blogs/oppskrifter/vegan-vaffel; Wilfa is a Norwegian maker of waffle irons, not
+  a competitor). "Makes 5 large waffles": 4 dl soy milk, 1 tbsp apple cider vinegar, 0.75 dl sunflower oil or other
+  neutral oil, 1/2 dl sugar, 1.5 tsp baking powder, 1/2 tsp cardamom, 1 pinch salt, 3 dl wheat flour. Method: soy milk
+  and vinegar stand about 5 minutes to thicken; whisk in the rest; rest the batter at least 5 minutes (keeps a day in
+  the fridge); grease the iron if needed.
+- **The Vegan Planet Kitchen, "Vegan Norwegian Waffles – Vegan Vafler"** (Mike McDonald, 23 May 2022), heart-shaped,
+  serves 4: 300 ml plant-based milk, 100 ml plant-based greek yoghurt, 5 ml lemon juice, 240 g all-purpose flour, 15 g
+  baking powder, 2 g salt, 5 g cardamom powder, 20 g agave syrup, 60 g unsalted vegan butter (melted), 3 g vanilla.
+- The Conscious Plant Kitchen's waffle reads as a Belgian-style waffle (search only, not read); Lazy Cat Kitchen has
+  no waffle recipe that search could find. **[inference]** "Crazy Cat Kitchen" in Lego's note is taken to mean Lazy Cat
+  Kitchen.
+
+**Proposal:** Wilfa's as the base: Norwegian, pantry ingredients only (no vegan butter or yoghurt to buy), cardamom,
+made by people who make heart irons. On the page: the recipe in our own words, with the amounts, and "Røren er Wilfas
+veganske vaffelrøre" with a link. Lego decides; he may also have a family batter he'd rather use.
 
 ## 9. Gave (`gave`)
 
