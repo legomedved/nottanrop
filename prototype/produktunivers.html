@@ -9,7 +9,7 @@
   @font-face { font-family: "DM Sans"; font-weight: 400; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2); }
   @font-face { font-family: "Space Mono"; font-weight: 400; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2); }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #fbf7f3; font-family: "DM Sans", system-ui, sans-serif; color: #4c240c; }
+  body { margin: 0; background: #fffcfb; font-family: "DM Sans", system-ui, sans-serif; color: #4c240c; }
   /* imitates the rebuilt Webflow product template hero (Task 7 builds the real one) */
   .section-produkt-hero { background: linear-gradient(#ffe4d4, #fff1e9); padding: 96px 32px 64px; }
   .section-produkt-hero_container { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
@@ -31,6 +31,12 @@
   .ingr img { width: 80px; height: 80px; }
   @media (max-width: 767px) { .slot { padding: 48px 20px; } }
   .nan-pu-ny { display: none; } /* as the Webflow class */
+  /* the Webflow template's section type, as its CSS gives it (Space Mono stands in for Dmmono, Fraunces for Recoleta) */
+  .section-produkt_container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-produkt_label { font: 400 .8rem "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .8rem; }
+  .section-produkt_heading { font: 700 3.4rem/1.05 "Fraunces", Georgia, serif; letter-spacing: -.01em; color: #663010; margin: 0 0 2.1rem; }
+  .section-produkt_big-text { max-width: 46rem; margin: 0; font-size: 1.5rem; line-height: 1.45; }
+  @media (max-width: 767px) { .section-produkt_heading { font-size: 2.4rem; } .section-produkt_big-text { font-size: 1.2rem; } .section-produkt_container { padding: 0 20px; } }
 </style>
 </head>
 <body>
@@ -68,39 +74,41 @@
     <section class="slot nan-pu-ny" data-nan-slot="time"><h2>(Sunntellas time: skal fjernes på Mandelykke)</h2><div data-nan-timer></div></section>
   </div>
   <div data-nan-univers="mandelykke">
-    <section class="slot nan-pu-ny" data-nan-slot="time">
-      <div class="eyebrow">Tirsdag i skumringen</div>
-      <h2>Hvert glass har sin time</h2>
-      <div data-nan-timer></div>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="time">
+      <div class="section-produkt_container"><div class="section-produkt_label">Timen</div>
+      <h2 class="section-produkt_heading">Hvert glass har sin time</h2>
+      <p class="section-produkt_big-text">(eksempeltekst) Seks glass, seks tider på døgnet.</p>
+      <div data-nan-timer></div></div>
     </section>
-    <section class="slot nan-pu-ny" data-nan-slot="felt" data-nan-kilde="https://snl.no/mandel">
-      <div class="eyebrow">Feltet</div>
-      <h2>Central Valley, California</h2>
-      <p>(eksempeltekst) Mandlene vokser i California, i Central Valley.</p>
-      <div class="plate-kommer">felt-plate kommer</div>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="felt" data-nan-kilde="https://snl.no/mandel">
+      <div class="section-produkt_container"><div class="section-produkt_label">Feltet</div>
+      <h2 class="section-produkt_heading">Central Valley, California</h2>
+      <p class="section-produkt_big-text">(eksempeltekst) Mandlene vokser i California, i Central Valley.</p></div>
     </section>
-    <section class="slot nan-pu-ny" data-nan-slot="skapning" data-nan-kilde="">
-      <div class="eyebrow">Skapningen</div>
-      <h2>Honningbien</h2>
-      <p>(skjult til faktaen har en kilde)</p>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="skapning" data-nan-kilde="">
+      <div class="section-produkt_container"><div class="section-produkt_label">Skapningen</div>
+      <h2 class="section-produkt_heading">Honningbien</h2>
+      <p class="section-produkt_big-text">(skjult til faktaen har en kilde)</p></div>
     </section>
-    <section class="slot nan-pu-ny" data-nan-slot="prosess">
-      <div class="eyebrow">Slik lages det</div>
-      <h2>Ristet, skilt, kvernet</h2>
-      <p>(eksempeltekst) Så går de på stein i elleve timer, om natten.</p>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="prosess">
+      <div class="section-produkt_container"><div class="section-produkt_label">Slik lages det</div>
+      <h2 class="section-produkt_heading">Ristet, skilt, kvernet</h2>
+      <div class="section-produkt_big-text w-richtext"><p>(eksempeltekst) Så går de på stein i elleve timer, om natten.</p></div></div>
     </section>
-    <section class="slot nan-pu-ny" data-nan-slot="skygge" data-nan-kilde="">
-      <h2>Skyggesiden</h2>
-      <p>(skjult til teksten har en kilde)</p>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="skygge" data-nan-kilde="https://example.org/kilde">
+      <div class="section-produkt_container"><div class="section-produkt_label">Skyggesiden</div>
+      <h2 class="section-produkt_heading">Det koster vann</h2>
+      <div class="section-produkt_big-text w-richtext"><p>(eksempeltekst)</p></div></div>
     </section>
-    <section class="slot nan-pu-ny" data-nan-slot="oppskrift">
-      <div class="eyebrow">Oppskrift</div>
-      <h2>En helt vanlig tirsdag</h2>
-      <p>(eksempeltekst)</p>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="oppskrift">
+      <div class="section-produkt_container"><div class="section-produkt_label">Oppskrift</div>
+      <h2 class="section-produkt_heading">En helt vanlig tirsdag</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
     </section>
-    <section class="slot nan-pu-ny" data-nan-slot="gave">
-      <h2>Ta med et glass</h2>
-      <p>(eksempeltekst, ingen knapp)</p>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="gave">
+      <div class="section-produkt_container"><div class="section-produkt_label">Gave</div>
+      <h2 class="section-produkt_heading">Ta med et glass</h2>
+      <p class="section-produkt_big-text">(eksempeltekst, ingen knapp)</p></div>
     </section>
   </div>
 </div>

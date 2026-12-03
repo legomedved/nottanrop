@@ -166,6 +166,23 @@ export function kildeLenker(root) {
   });
 }
 
+// The world band (prosess) takes the jar's world colour. Brown ink holds on a light world; on a dark one
+// (blåbær, solbær) the ink turns cream. Measured, not listed, so a new world needs nothing here.
+export function lysstyrke(farge) {
+  const m = String(farge).match(/rgba?\(([^)]+)\)/), c = String(farge).match(/color\(srgb ([^)]+)\)/);
+  const v = m ? m[1].split(/[ ,]+/).slice(0, 3).map((x) => +x / 255) : c ? c[1].split(" ").slice(0, 3).map(Number) : null;
+  if (!v || v.some(isNaN)) return null;
+  const lin = v.map((x) => (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+export function blekk(root) {
+  root.querySelectorAll('.nan-pu-seksjon[data-nan-slot="prosess"]').forEach((n) => {
+    const l = lysstyrke(getComputedStyle(n).backgroundColor);
+    // whichever ink gives more contrast: brown-darkest and cream cross at a band luminance of about .185
+    if (l !== null && l < 0.185) n.setAttribute("data-nan-blekk", "lys"); else n.removeAttribute("data-nan-blekk");
+  });
+}
+
 export function boot() {
   if (!aktiv(location, window)) return null;
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
@@ -176,6 +193,7 @@ export function boot() {
   applySlots(document, cfg);
   ordne(hero, cfg, document);
   kildeLenker(document);
+  blekk(document);
   document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
@@ -184,5 +202,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

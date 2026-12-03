@@ -203,6 +203,16 @@ function check(name, ok, detail) {
         gate: [P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, {}), P.aktiv({ hostname: "nottanrop.no", protocol: "https:" }, {}),
           P.aktiv({ hostname: "nottanrop-staging.webflow.io", protocol: "https:" }, {}), P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, { NAN_PU_PAA: true })],
         ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella")] : null,
+        // rhythm: each shown spine section's paper, and the contrast of its heading and text on it
+        ark: [...document.querySelectorAll(".nan-pu-seksjon[data-nan-slot]")].filter((n) => !n.hidden).map((n) => {
+          const bg = getComputedStyle(n).backgroundColor, L = P.lysstyrke(bg);
+          const kon = (e) => { if (!e) return null; const l = P.lysstyrke(getComputedStyle(e).color); return Math.round((Math.max(L, l) + 0.05) / (Math.min(L, l) + 0.05) * 10) / 10; };
+          return [n.getAttribute("data-nan-slot"), bg, kon(n.querySelector(".section-produkt_heading")), kon(n.querySelector(".section-produkt_big-text, p:not(.nan-pu-kilde)")), kon(n.querySelector(".section-produkt_label"))];
+        }),
+        body: getComputedStyle(document.body).backgroundColor,
+        moerk: (() => { const n = document.querySelector('[data-nan-slot="prosess"]'); if (!n) return null; const f = n.style.background;
+          n.style.background = "#7a2e68"; P.blekk(document); const a = n.getAttribute("data-nan-blekk");
+          n.style.background = "#ff7a2a"; P.blekk(document); const b = n.getAttribute("data-nan-blekk"); n.style.background = f; P.blekk(document); return [a, b]; })(),
       };
     });
     if (crop === "desktop") {
@@ -213,6 +223,13 @@ function check(name, ok, detail) {
       check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
       check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
       check("gate: produkt-hero.js steps aside for Mandelykke only", JSON.stringify(u.ph) === "[-1,0]", u.ph);
+      check("rhythm: heading, text and label on every spine sheet reach 4.5:1", u.ark.every((a) => a.slice(2).every((k) => k === null || k >= 4.5)), u.ark);
+      // a neighbouring sheet is either the same colour or clearly another one: no near-match that makes a hairline seam
+      const rgb = (c) => (String(c).match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      const naer = u.ark.slice(1).map((a, i) => [u.ark[i][0] + ">" + a[0], Math.max(...rgb(a[1]).map((v, j) => Math.abs(v - rgb(u.ark[i][1])[j])))]).filter(([, d]) => d > 0 && d < 12);
+      check("rhythm: no near-match colours between neighbouring sheets", naer.length === 0, naer);
+      check("rhythm: the spine is not one long cream scroll (at least four papers)", new Set(u.ark.map((a) => a[1])).size >= 4, u.ark.map((a) => a[0] + " " + a[1]));
+      check("rhythm: the world band switches to cream ink on a dark world, brown on orange", JSON.stringify(u.moerk) === '["lys",null]', u.moerk);
     }
     if (crop === "desktop") {
       check("slots: a slot outside the jar's list is hidden (not just transparent)", r.outside, r);
