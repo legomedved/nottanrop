@@ -77,7 +77,7 @@ export function heroInit(assets, kart) {
   foot.className = "pk-foot";
   foot.innerHTML = `<span>${kort.length} av ${shops.length} hyller. Resten står på kartet.</span><a href="#butikkart">Finn din nærmeste <span aria-hidden="true">↓</span></a>`;
   pk.appendChild(foot);
-  hero.insertAdjacentHTML("beforeend", sol());
+  pk.insertAdjacentHTML("afterbegin", sol()); // inside the postcard block, so it moves with the cards
   hero.appendChild(pk);
   hero.classList.add("fh-hero--postkort");
   if (!kart.root.id) kart.root.id = "butikkart";

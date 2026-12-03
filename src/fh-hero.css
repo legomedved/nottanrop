@@ -15,8 +15,10 @@
 }
 /* the postmark sun (fh-hero.js) replaces the plain disc */
 .fh-hero--postkort .fh-hero_collage::before { content: none; }
-.fh-hero--postkort .pk-sol { --d: min(53vw, 50rem); position: absolute; z-index: -1; pointer-events: none; width: calc(var(--d) * 1.62); height: auto;
-  right: calc(28vw - var(--d) / 2); top: calc(47% - var(--d) / 2); overflow: visible; }
+/* sized and placed against the postcard block (a size container), not the hero, whose height the drips change */
+.pk { container-type: inline-size; }
+.fh-hero--postkort .pk-sol { --d: 103cqw; position: absolute; z-index: -1; pointer-events: none; width: calc(var(--d) * 1.62); height: auto; max-width: none;
+  right: calc(44.8cqw - var(--d) / 2); top: calc(40.3cqw - var(--d) / 2); overflow: visible; }
 .pk-sol-trykk { transform-box: fill-box; }
 @media (prefers-reduced-motion: no-preference) {
   .pk-sol { animation: pk-stempel 0.5s 0.75s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; transform-origin: 69% 50%; }
@@ -57,7 +59,7 @@
 @media (max-width: 991px) {
   .fh-hero.fh-hero--postkort { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; min-height: 0; padding-top: 6rem !important; }
   .fh-hero--postkort .fh-hero_content { margin: 0 auto !important; }
-  .fh-hero--postkort .pk-sol { --d: min(110vw, 46rem); right: calc(32vw - var(--d) / 2); top: auto; bottom: 3%; }
+  .fh-hero--postkort .pk-sol { --d: min(110vw, 46rem); right: calc(28vw - var(--d) / 2); top: calc(42% - var(--d) / 2); }
   .pk-sol-bolger { display: none; }
   /* a row of postcards to swipe through */
   .pk-fan { height: auto; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * clamp(16px, 5vw, 4.5rem)); padding: 1.6rem clamp(16px, 5vw, 4.5rem) 1.4rem; scrollbar-width: none; }
