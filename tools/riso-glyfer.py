@@ -46,8 +46,8 @@ def glyph(title, seed, d):
             f'<g filter="url(#{fid})"><path d="{wobbly(24, 24, 19.2, seed, amp=.9)}" fill="{BROWN}"/>{st}</g></svg>')
 
 files = {
-    "nan-ico-ned-riso.svg": glyph("Vis svaret", 41, "M15.6 20.4 Q20 25.2 24 28.8 Q28.3 24.7 32.6 20.5"),
-    "nan-ico-opp-riso.svg": glyph("Skjul svaret", 47, "M15.6 27.6 Q20 22.8 24 19.2 Q28.3 23.3 32.6 27.5"),
+    "nan-ico-ned-riso.svg": glyph("Vis svaret", 41, "M16.2 20.2 L24.2 28.4 L31.8 20.6"),
+    "nan-ico-opp-riso.svg": glyph("Skjul svaret", 47, "M16.2 27.8 L24.2 19.6 L31.8 27.4"),
 }
 for n, s in files.items():
     open(os.path.join(OUT, n), "w").write(s)
