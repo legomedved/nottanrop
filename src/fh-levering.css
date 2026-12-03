@@ -1,0 +1,62 @@
+/* Forhandlere — «Siste utrykning» (src/fh-levering.js) */
+html.lv-aktiv .fh-rute { display: none !important; }
+
+.lv {
+  --lv-ink: #1b1108; --lv-brown: #5a3a1c; --lv-red: #e23c2e; --lv-orange: #ff7a2a;
+  --lv-display: "Recoleta", "Fraunces", Georgia, serif;
+  --lv-body: "Dmsans Variablefont Opsz Wght", "DM Sans", Inter, system-ui, sans-serif;
+  --lv-mono: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace;
+  background: #fbf7f3; color: var(--lv-brown); scroll-margin-top: 5rem;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(16px, 4vw, 3rem) clamp(4rem, 8vw, 7rem);
+}
+.lv-wrap {
+  max-width: 1240px; margin: 0 auto; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem);
+}
+.lv-eyebrow {
+  margin: 0 0 .9rem; font: 500 .78rem/1.3 var(--lv-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lv-red);
+  display: flex; align-items: center; gap: .7rem;
+}
+.lv-eyebrow::before { content: ""; width: 2.2rem; height: 0; border-top: 2px solid var(--lv-orange); border-bottom: 2px solid var(--lv-red); padding-top: 3px; }
+.lv-tittel {
+  margin: 0 0 1.1rem; font-family: var(--lv-display); font-weight: 700; color: var(--lv-ink);
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance;
+}
+.lv-lead { margin: 0 0 1.8rem; font: 400 1.08rem/1.55 var(--lv-body); max-width: 30rem; color: var(--lv-brown); }
+.lv-lenke {
+  display: inline-flex; align-items: center; gap: .5rem; text-decoration: none;
+  font: 700 1rem/1 var(--lv-mono); letter-spacing: .02em; color: var(--lv-ink);
+  background: var(--lv-orange); border: 2px solid var(--lv-ink); border-radius: 999px;
+  padding: .95rem 1.4rem; box-shadow: 4px 5px 0 var(--lv-ink); transform: rotate(-1.5deg);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.lv-lenke:hover { transform: rotate(0) translate(-1px, -2px); box-shadow: 6px 7px 0 var(--lv-ink); }
+.lv-lenke:focus-visible { outline: 3px solid var(--lv-red); outline-offset: 4px; }
+
+/* the postcard */
+.lv-kort {
+  position: relative; margin: 0; overflow: hidden; isolation: isolate;
+  background: #fff1e9; border: 2px solid var(--lv-ink); border-radius: 6px;
+  box-shadow: 8px 10px 0 var(--lv-ink); transform: rotate(1.2deg);
+}
+.lv-kort::before { /* airmail edge, the same stripe as Nøttpost in the footer */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; z-index: 2;
+  background: repeating-linear-gradient(-45deg, #e23c2e 0 12px, #fbf7f3 12px 18px, #5a3a1c 18px 30px, #fbf7f3 30px 36px);
+  border-top: 2px solid var(--lv-ink);
+}
+.lv-kort::after { /* riso grain over the print */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image: var(--nan-grain, none); background-size: 220px; mix-blend-mode: soft-light; opacity: .55;
+}
+.lv-svg { display: block; width: 100%; height: auto; }
+.lv-svg .lv-mono { font-family: var(--lv-mono); font-weight: 500; }
+.lv-svg .lv-kritt { font-family: var(--lv-display); font-weight: 700; font-style: italic; letter-spacing: -.01em; }
+.lv-svg .lv-stempel { mix-blend-mode: multiply; }
+
+@media (max-width: 991px) {
+  .lv-wrap { grid-template-columns: 1fr; }
+  .lv-tekst { max-width: 34rem; }
+}
+@media (max-width: 479px) {
+  .lv-kort { box-shadow: 5px 6px 0 var(--lv-ink); transform: rotate(.8deg); }
+}
