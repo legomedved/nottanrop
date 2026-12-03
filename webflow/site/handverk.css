@@ -339,7 +339,7 @@ html .bk-ctl-txt { border-radius: .7em .45em .8em .5em / .5em .8em .45em .7em !i
 
 /* FAQ toggles: the generic chevron in a red circle becomes a riso glyph (tools/riso-glyfer.py) */
 html:root body .faq-card_heading-circle {
-  background: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@018201266b58b72b37a4586a4494499b8bd5b276/webflow/site/ikoner/nan-ico-ned-riso.svg") center / 118% no-repeat !important;
+  background: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@68155d03bf37f69e912ccec0c7d82e6b74ccb10b/webflow/site/ikoner/nan-ico-ned-riso.svg") center / 118% no-repeat !important;
   background-color: transparent !important;
   border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
   transition: transform .4s cubic-bezier(.3,1.5,.5,1);
@@ -347,7 +347,7 @@ html:root body .faq-card_heading-circle {
 html:root body .faq-card_heading-circle > img { opacity: 0 !important; }
 html:root body .faq-card_dropdown-toggle.w--open .faq-card_heading-circle,
 html:root body .w--open > .faq-card_dropdown-toggle .faq-card_heading-circle {
-  background-image: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@018201266b58b72b37a4586a4494499b8bd5b276/webflow/site/ikoner/nan-ico-opp-riso.svg") !important; transform: rotate(-8deg);
+  background-image: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@68155d03bf37f69e912ccec0c7d82e6b74ccb10b/webflow/site/ikoner/nan-ico-opp-riso.svg") !important; transform: rotate(-8deg);
 }
 html:root body .faq-card_dropdown-toggle:hover .faq-card_heading-circle { transform: rotate(-10deg) scale(1.06); }
 /* the question slips: cut by hand, not by a radius tool */
