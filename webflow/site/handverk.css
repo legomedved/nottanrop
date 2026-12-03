@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Håndverk — the crafted, printed layer on shared site parts.
+   Loaded once, site-wide, from an embed inside the Footer component.
+   1. FAQ teaser ("Red FAQ" component): riso print, red → brown
+   2. Nøttpost: the newsletter as a postcard
+   3. Footer: 1960s print (sunburst, ruled titles, ticket payment marks)
+   4. Om oss: «Bilag 1 · Markedsdag»
+   5. Buttons and toggles, printed (hand-cut edges, speckled ink, riso chevrons)
+   6. «Utforsk mer» cards, printed (flat plates, halftone, numbered)
+   7. One card, one field, two buttons: the house shapes (Forhandlere first)
+   8. The house shapes on every page (cards, notes, dark boxes, fields)
+   9. Buttons: one family (primary, paper, dark, chip)
+   Palette: red #E23C2E, red-dark #B43024, orange #FF7A2A, brown #5A3A1C,
+            brown-darker #24170b, ink #1b1108, almond #F5E0C6, cream #FBF7F3
+   ========================================================================== */
+
+/* -------------------------------------------------- 1. FAQ teaser */
+html .faq_section {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: #FBF7F3;
+  padding-top: clamp(7rem, 12vw, 11rem) !important;
+  padding-bottom: clamp(5rem, 9vw, 8rem) !important;
+  background-color: #9A2B1E !important;
+  background-image:
+    radial-gradient(38rem 26rem at 8% 18%, rgba(255,122,42,.55), rgba(255,122,42,0) 70%),
+    radial-gradient(30rem 30rem at 96% 70%, rgba(36,23,11,.55), rgba(36,23,11,0) 70%),
+    linear-gradient(176deg, #E23C2E 0%, #C9352A 24%, #9A2B1E 50%, #6A3218 76%, #3E2512 100%) !important;
+}
+/* cream from the section above drips down into the red */
+html .faq_section::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; z-index: 0; pointer-events: none;
+  height: clamp(64px, 9.77vw, 180px);
+  background: var(--_color-schemes---body-bg, #FBF7F3);
+  -webkit-mask: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/693eb2bc3e42b68a1bb209fe_white-wave-svg%201.webp") center bottom / 100% 100% no-repeat;
+          mask: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/693eb2bc3e42b68a1bb209fe_white-wave-svg%201.webp") center bottom / 100% 100% no-repeat;
+  transform: rotate(180deg);
+}
+/* paper grain + a halftone dot field that thickens towards the brown */
+html .faq_section::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    var(--nan-grain) 0 0 / 200px 200px repeat,
+    radial-gradient(circle, rgba(27,17,8,.32) 1.1px, transparent 1.6px) 0 0 / 9px 9px;
+  -webkit-mask: linear-gradient(180deg, transparent 0 30%, #000 100%), linear-gradient(#000 0 0);
+          mask: linear-gradient(180deg, transparent 0 30%, #000 100%), linear-gradient(#000 0 0);
+  -webkit-mask-size: 100% 100%, 0 0; mask-size: 100% 100%, 0 0;
+  mix-blend-mode: multiply; opacity: .55;
+}
+html .faq_section > .main_container { position: relative; z-index: 1; }
+/* when a coloured hero sits right above (FAQ page), it already drips into us: no cream drip of our own */
+html :is(.section.hot-pink, .section.red, .legal_hero) + .faq_section::before { display: none; }
+/* …and that red drip needs a ground that is not red: the section starts in brown ink (3.12) */
+html :is(.section.hot-pink, .section.red, .legal_hero) + .faq_section {
+  padding-top: clamp(6.5rem, 10vw, 9rem) !important;
+  background-color: #4A2E16 !important;
+  background-image:
+    radial-gradient(34rem 22rem at 10% 34%, rgba(255,122,42,.28), rgba(255,122,42,0) 70%),
+    radial-gradient(30rem 30rem at 96% 72%, rgba(226,60,46,.22), rgba(226,60,46,0) 70%),
+    linear-gradient(180deg, #5A3A1C 0%, #4A2E16 46%, #2E1C0C 100%) !important; }
+html :is(.section.hot-pink, .section.red, .legal_hero) + .faq_section::after {
+  -webkit-mask: none; mask: none; opacity: .4; }
+
+html .faq_section .section-heading_text {
+  color: #FBF7F3 !important;
+  text-shadow: 3px 3px 0 #FF7A2A, 6px 6px 0 rgba(27,17,8,.55);
+  transform: rotate(-1.2deg); transform-origin: 0 50%;
+}
+html .faq_section .big-paragraph { color: #FFF1E9 !important; max-width: 36rem; }
+html .faq_section .section-heading_button-wrapper .button {
+  background: #FBF7F3 !important; color: #1b1108 !important;
+  border: 2px solid #1b1108; box-shadow: 4px 5px 0 #1b1108 !important;
+  transform: rotate(3deg); transition: transform .3s cubic-bezier(.3,1.5,.5,1);
+}
+html .faq_section .section-heading_button-wrapper .button:hover { transform: rotate(0) translateY(-2px); }
+
+/* the photo becomes a two-plate riso print: grey key on cream paper,
+   red ink in the darks running to brown at the bottom, misregistered orange plate behind */
+html .faq_section .faq-section_image-block { padding: 1.2rem 1.2rem 0 0; }
+html .faq_section .faq-section_image-wrapper {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #FBF3E8; border-radius: 3px;
+  transform: rotate(-2.2deg);
+  box-shadow: -14px 16px 0 #FF7A2A, -14px 16px 0 2px rgba(27,17,8,.25);
+}
+html .faq_section .faq-section_image-wrapper > img {
+  filter: grayscale(1) contrast(1.32) brightness(1.04) !important;
+  mix-blend-mode: multiply;
+}
+html .faq_section .faq-section_image-wrapper::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, #E23C2E 0%, #B43024 45%, #5A3A1C 100%);
+  mix-blend-mode: screen;
+}
+html .faq_section .faq-section_image-wrapper::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    var(--nan-grain) 0 0 / 180px 180px,
+    radial-gradient(circle, rgba(27,17,8,.5) .9px, transparent 1.4px) 0 0 / 5px 5px;
+  mix-blend-mode: multiply; opacity: .35;
+}
+/* a strip of masking tape holds the print */
+html .faq_section .faq-section_image-block::before {
+  content: ""; position: absolute; z-index: 4; top: .1rem; left: 38%;
+  width: 7.5rem; height: 2.1rem; transform: rotate(-6deg);
+  background: rgba(245,224,198,.82);
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 .3rem, #000 .32rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 .3rem, #000 .32rem) right / 51% 100% no-repeat;
+  box-shadow: 0 2px 6px rgba(27,17,8,.25);
+}
+
+/* questions as loose paper slips, not a stack of identical cards */
+html .faq_section .faq-section_cl { gap: .9rem !important; }
+html .faq_section .faq-card_heading-block {
+  position: relative; isolation: isolate;
+  background: #FBF7F3 !important; color: #24170b;
+  border: 2px solid #1b1108 !important; border-radius: .9rem !important;
+  box-shadow: 5px 6px 0 #1b1108 !important;
+  transition: transform .35s cubic-bezier(.3,1.5,.5,1), box-shadow .3s ease;
+}
+html .faq_section .faq-card_heading-block::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--nan-grain) 0 0 / 180px 180px; opacity: .5; mix-blend-mode: soft-light;
+}
+html .faq_section .faq-section_cli:nth-child(4n+1) .faq_card { transform: translateX(0) rotate(-.7deg); }
+html .faq_section .faq-section_cli:nth-child(4n+2) .faq_card { transform: translateX(1.6rem) rotate(.5deg); }
+html .faq_section .faq-section_cli:nth-child(4n+3) .faq_card { transform: translateX(.5rem) rotate(-.3deg); }
+html .faq_section .faq-section_cli:nth-child(4n+4) .faq_card { transform: translateX(2.4rem) rotate(.8deg); }
+html .faq_section .faq-section_cli:nth-child(4n+2) .faq-card_heading-block { background: #F5E0C6 !important; }
+html .faq_section .faq-section_cli:nth-child(4n+4) .faq-card_heading-block { background: #FFE4D4 !important; }
+html .faq_section .faq-card_dropdown-toggle:hover .faq-card_heading-block { transform: translateY(-3px) rotate(-.4deg); box-shadow: 7px 9px 0 #1b1108 !important; }
+html .faq_section .faq-card_heading-text { color: #24170b !important; }
+html .faq_section .faq-card_answer { background: transparent !important; }
+html .faq_section .faq-answer_paragraph-wrapper {
+  margin: .5rem 0 .4rem 1.2rem; padding: 1.1rem 1.3rem;
+  background: #FFF1E9; color: #24170b; border-radius: .6rem;
+  border-left: 4px solid #FF7A2A;
+}
+html .faq_section .faq-answer_paragraph-wrapper :is(p, li, a) { color: #24170b !important; }
+html .faq_section .faq-card_heading-circle { flex: none; }
+
+html .faq_section .faq-more {
+  display: inline-flex; margin-top: 1.6rem;
+  background: #FF7A2A !important; color: #1b1108 !important;
+  border: 2px solid #1b1108; box-shadow: 4px 5px 0 #1b1108;
+  transform: rotate(-1.5deg); transition: transform .3s cubic-bezier(.3,1.5,.5,1);
+}
+html .faq_section .faq-more:hover { transform: rotate(0) translateY(-2px); }
+html .faq_section :is(.button, .faq-more, .faq-card_dropdown-toggle):focus-visible { outline: 3px solid #FBF7F3; outline-offset: 4px; }
+
+@media (max-width: 767px) {
+  html .faq_section .faq-section_cli .faq_card { transform: rotate(var(--r, 0deg)) !important; }
+  html .faq_section .faq-section_cli:nth-child(2n) .faq_card { --r: .5deg; }
+  html .faq_section .faq-section_cli:nth-child(2n+1) .faq_card { --r: -.5deg; }
+  html .faq_section .faq-section_image-wrapper { box-shadow: -8px 10px 0 #FF7A2A; }
+  html .faq_section .faq-section_image-block { position: relative !important; top: auto !important; padding: 0; margin: .6rem .5rem 2.4rem .8rem; height: auto !important; max-height: none !important; }
+  html .faq_section .faq-section_image-wrapper { height: auto !important; aspect-ratio: 4 / 3; }
+  html .faq_section .faq-section_image-block::before { top: -1rem; }
+}
+
+/* -------------------------------------------------- 2. Nøttpost postcard */
+html .footer-section_newsletter-grid {
+  position: relative; isolation: isolate;
+  background: #FBF7F3; color: #24170b;
+  border-radius: 4px; padding: clamp(1.6rem, 3vw, 2.6rem) !important;
+  box-shadow: 8px 10px 0 #1b1108, 0 24px 40px rgba(27,17,8,.25);
+  transform: rotate(-1deg);
+  max-width: 72rem; margin-left: auto; margin-right: auto;
+}
+html .footer-section_newsletter-grid::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background:
+    repeating-linear-gradient(-45deg, #E23C2E 0 10px, #FBF7F3 10px 18px, #5A3A1C 18px 28px, #FBF7F3 28px 36px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 9px no-repeat, linear-gradient(#000 0 0) bottom / 100% 9px no-repeat;
+          mask: linear-gradient(#000 0 0) top / 100% 9px no-repeat, linear-gradient(#000 0 0) bottom / 100% 9px no-repeat;
+}
+html .footer-newsletter_content-wrapper { position: relative; }
+html .footer-newsletter_content-wrapper::before {
+  content: "Postkort \00B7  Nøttpost"; display: block; margin-bottom: .9rem;
+  font: 700 .72rem/1 Dmmono, "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  color: #B43024;
+}
+html .footer-newsletter_heading-text {
+  color: #24170b !important; font-size: clamp(1.9rem, 3vw, 2.6rem) !important; line-height: 1.02 !important;
+  text-shadow: 2px 2px 0 rgba(255,122,42,.45);
+}
+html .footer-newsletter_paragraph-text { color: #4c240c !important; font-size: 1.05rem; }
+/* the address side of the card */
+html .footer-newsletter_component {
+  position: relative; padding-left: clamp(1.2rem, 3vw, 2.6rem);
+  border-left: 2px dashed rgba(90,58,28,.45);
+  padding-top: 6.6rem;
+}
+html .footer-newsletter_component::before {
+  content: ""; position: absolute; top: -.4rem; right: .2rem; width: 4.6rem; height: 5.6rem;
+  transform: rotate(4deg);
+  background: #FF7A2A url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69b2d57d69a1549538c6b3c7_%26%20nan%20logo%20500px.png") center / 70% no-repeat;
+  padding: 6px; background-clip: content-box; background-origin: content-box;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle, #0000 3.2px, #000 3.7px) -5px -5px / 10px 10px round;
+          mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle, #0000 3.2px, #000 3.7px) -5px -5px / 10px 10px round;
+  box-sizing: border-box;
+  filter: drop-shadow(0 2px 2px rgba(27,17,8,.3));
+}
+html .footer-newsletter_component::after {
+  content: ""; position: absolute; top: .3rem; right: 3rem; width: 7.4rem; height: 4.6rem;
+  transform: rotate(-12deg); pointer-events: none; mix-blend-mode: multiply; opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 148 92'%3E%3Cg fill='none' stroke='%23B43024' stroke-width='2'%3E%3Ccircle cx='46' cy='46' r='38'/%3E%3Ccircle cx='46' cy='46' r='29'/%3E%3Cpath d='M86 30q8-6 16 0t16 0t16 0M86 46q8-6 16 0t16 0t16 0M86 62q8-6 16 0t16 0t16 0'/%3E%3C/g%3E%3Cdefs%3E%3Cpath id='r' d='M46 46m-33.5 0a33.5 33.5 0 1 1 67 0a33.5 33.5 0 1 1 -67 0'/%3E%3C/defs%3E%3Ctext font-family='monospace' font-size='8.4' font-weight='700' letter-spacing='1.6' fill='%23B43024'%3E%3CtextPath href='%23r'%3ENØTTPOST · OSLOFJORDEN · %3C/textPath%3E%3C/text%3E%3Ctext x='46' y='50' text-anchor='middle' font-family='monospace' font-size='10' font-weight='700' fill='%23B43024'%3E2026%3C/text%3E%3C/svg%3E") center / contain no-repeat;
+}
+html .footer-newsletter_form-content {
+  background: transparent !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 0 !important; gap: 1rem; align-items: flex-end;
+}
+html .footer-newsletter_input-field {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  border-bottom: 2px dotted #5A3A1C !important;
+  color: #1b1108 !important; font-size: 1rem !important; padding-left: .2rem !important;
+  box-shadow: none !important;
+}
+html .footer-newsletter_input-field::placeholder { color: #7a5a3c !important; opacity: 1; }
+html .footer-newsletter_input-field:focus { border-bottom-style: solid !important; border-bottom-color: #E23C2E !important; outline: none; }
+html .footer-newsletter_form .button,
+html .footer-form_button-wrapper .button {
+  background: #FF7A2A !important; color: #1b1108 !important;
+  border: 2px solid #1b1108 !important; border-radius: 999px !important;
+  box-shadow: 3px 4px 0 #1b1108 !important; text-shadow: none !important;
+  transform: rotate(-2deg); transition: transform .3s cubic-bezier(.3,1.5,.5,1);
+}
+html .footer-newsletter_form .button:hover,
+html .footer-form_button-wrapper .button:hover { transform: rotate(0) translateY(-2px); }
+html .footer-newsletter_form .button:focus-visible { outline: 3px solid #E23C2E; outline-offset: 3px; }
+html body .footer-newsletter_form .nan-consent,
+html body .footer-newsletter_form .nan-consent a { color: #4c240c !important; font-size: .84rem !important; }
+html .footer-newsletter_form :is(.success-message, .error-message) { background: #FFF1E9 !important; color: #24170b !important; border-radius: .6rem; }
+@media (max-width: 767px) {
+  html .footer-newsletter_component { border-left: 0; border-top: 2px dashed rgba(90,58,28,.45); padding-left: 0; margin-top: 1.4rem; }
+  html .footer-section_newsletter-grid { transform: rotate(-.6deg); }
+}
+
+/* -------------------------------------------------- 3. Footer, 1960s print */
+html body .footer-section_bg-overlay {
+  background-image:
+    repeating-conic-gradient(from -90deg at 50% 118%, rgba(255,161,105,.1) 0 3.5deg, rgba(255,161,105,0) 3.5deg 9deg),
+    radial-gradient(90% 60% at 85% 100%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%),
+    linear-gradient(180deg, var(--w-mid) 0%, var(--w-bot) 100%) !important;
+}
+html .footer-title_text { position: relative; }
+html .footer-title_text::after {
+  content: ""; display: block; width: 2.4rem; height: 3px; margin-top: .55rem;
+  border-top: 2px solid #FF7A2A; border-bottom: 1px solid #FF7A2A;
+}
+html .footer-link_text { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; transition: text-decoration-color .25s ease; }
+html .footer-link:hover .footer-link_text,
+html .footer-link:focus-visible .footer-link_text { text-decoration-color: #FF7A2A; text-decoration-style: wavy; text-decoration-thickness: 1.5px; }
+
+/* payment marks: printed tickets, one ink, slightly off-square */
+html [data-betaling="vipps"] { display: none !important; }
+html .footer-payments_heading-text {
+  font: 700 .74rem/1.2 Dmmono, "Space Mono", monospace !important;
+  letter-spacing: .14em; text-transform: uppercase; color: #FFA169 !important;
+}
+html .footer-payments_icons-grid {
+  display: flex !important; flex-wrap: wrap; gap: .7rem !important;
+  filter: drop-shadow(2px 3px 0 rgba(27,17,8,.6));
+}
+html .footer-payments_icon {
+  position: relative; isolation: isolate;
+  width: 4.6rem !important; height: 3rem !important; padding: .5rem .55rem !important;
+  background: #F5E0C6 !important; border-radius: 2px !important;
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 .38rem, #000 .41rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 .38rem, #000 .41rem) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, #0000 .38rem, #000 .41rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 .38rem, #000 .41rem) right / 51% 100% no-repeat;
+  transform: rotate(var(--t, 0deg));
+}
+html .footer-payments_icon:nth-child(odd) { --t: -2deg; }
+html .footer-payments_icon:nth-child(even) { --t: 1.6deg; }
+html .footer-payments_icon img { filter: grayscale(1) contrast(2.2) brightness(.62) sepia(.75) saturate(1.6) hue-rotate(-8deg); mix-blend-mode: multiply; }
+html .footer-payments_icon::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--nan-grain) 0 0 / 120px 120px; mix-blend-mode: multiply; opacity: .18;
+}
+
+/* -------------------------------------------------- 4. Om oss: «Bilag 1 · Markedsdag» */
+/* The market-stand illustration under the label cards: a print taped to the sheet. */
+html [data-oo-marked] {
+  position: relative; max-width: 1100px; margin: clamp(3.5rem, 7vw, 6rem) auto 0; padding: 14px 14px 0;
+  background: #FBF3E8; border: 2px solid #1b1108; box-shadow: 10px 12px 0 #1b1108;
+  transform: rotate(-.7deg);
+}
+html [data-oo-marked] img {
+  display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover;
+  border: 1.5px solid #1b1108; filter: none !important;
+}
+html [data-oo-marked]::before, html [data-oo-marked]::after { /* masking tape on the top corners */
+  content: ""; position: absolute; top: -14px; width: 118px; height: 30px; z-index: 2; pointer-events: none;
+  background: rgba(245, 224, 198, .82); box-shadow: 0 1px 0 rgba(27, 17, 8, .18);
+  -webkit-mask: linear-gradient(90deg, #0000 0 2px, #000 2px calc(100% - 2px), #0000 0) 0 0 / 100% 100%;
+}
+html [data-oo-marked]::before { left: 34px; transform: rotate(-4deg); }
+html [data-oo-marked]::after { left: 47%; transform: rotate(2.5deg); width: 92px; }
+html [data-oo-marked-merke] {
+  position: absolute; top: -18px; right: 26px; z-index: 3;
+  font: 500 .74rem/1 "Dmmono", "DM Mono", "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  color: #1b1108; background: #FF7A2A; border: 2px solid #1b1108; padding: .5rem .8rem; transform: rotate(3deg);
+}
+html [data-oo-marked-tekst] {
+  margin: 0; padding: .95rem .3rem 1.05rem; display: flex; gap: .8rem; align-items: baseline;
+  font: 400 .92rem/1.45 "Dmmono", "DM Mono", "Space Mono", monospace; color: #5a3a1c; text-align: left;
+}
+html [data-oo-marked-tekst]::before { content: "\2116  1"; color: #E23C2E; white-space: nowrap; }
+@media (max-width: 767px) {
+  html [data-oo-marked] { padding: 9px 9px 0; box-shadow: 6px 7px 0 #1b1108; transform: rotate(-.5deg); }
+  html [data-oo-marked] img { aspect-ratio: 4 / 3; object-position: 62% 50%; }
+  html [data-oo-marked]::after { display: none; }
+  html [data-oo-marked-merke] { right: 14px; font-size: .66rem; }
+  html [data-oo-marked-tekst] { font-size: .8rem; }
+}
+
+
+/* -------------------------------------------------- 5. Buttons and toggles, printed (3.12) */
+/* Every pill on the site was the same vector capsule. Now they are printed:
+   a hand-cut edge (no two corners alike), ink speckled with paper showing through,
+   the hard shadow is the key plate printed off register; pressed, it snaps into register. */
+html {
+  --nan-speck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .93 0 0 0 -40 12.6'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.45'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+html :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nan-kjop_add, .product-cms_button,
+         .bk-btn:not(.bk-btn-ghost), .bk-chip, .nk-chip, .nk-more, .nl-more, .fh-bli_btn, .fh-hero_scroll, .nan-sp__cta,
+         .nvf-hopp, .bk-ctl-txt, .nan-emne, .inverse_button.w-button,
+         .faq_section .section-heading_button-wrapper .button) {
+  border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
+  background-image: var(--nan-speck) !important;
+  background-size: 140px 140px !important;
+  background-repeat: repeat !important;
+}
+html :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .nan-kjop_add, .nk-more, .nl-more, .nan-sp__cta, .inverse_button.w-button,
+         .faq_section .section-heading_button-wrapper .button):active {
+  transform: translate(3px, 4px) rotate(0) !important; box-shadow: 0 0 0 #1b1108 !important;
+  transition-duration: .08s !important;
+}
+html .bk-ctl-txt { border-radius: .7em .45em .8em .5em / .5em .8em .45em .7em !important; }
+
+/* FAQ toggles: the generic chevron in a red circle becomes a riso glyph (tools/riso-glyfer.py) */
+html:root body .faq-card_heading-circle {
+  background: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@68155d03bf37f69e912ccec0c7d82e6b74ccb10b/webflow/site/ikoner/nan-ico-ned-riso.svg") center / 118% no-repeat !important;
+  background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  transition: transform .4s cubic-bezier(.3,1.5,.5,1);
+}
+html:root body .faq-card_heading-circle > img { opacity: 0 !important; }
+html:root body .faq-card_dropdown-toggle.w--open .faq-card_heading-circle,
+html:root body .w--open > .faq-card_dropdown-toggle .faq-card_heading-circle {
+  background-image: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@68155d03bf37f69e912ccec0c7d82e6b74ccb10b/webflow/site/ikoner/nan-ico-opp-riso.svg") !important; transform: rotate(-8deg);
+}
+html:root body .faq-card_dropdown-toggle:hover .faq-card_heading-circle { transform: rotate(-10deg) scale(1.06); }
+/* the question slips: cut by hand, not by a radius tool */
+html .faq_section .faq-card_heading-block { border-radius: 16px 9px 14px 8px / 9px 15px 8px 13px !important; }
+html .faq_section .faq-section_cli:nth-child(2n) .faq-card_heading-block { border-radius: 9px 15px 8px 16px / 14px 8px 15px 9px !important; }
+html .faq_section .faq-answer_paragraph-wrapper { border-radius: 4px 10px 6px 12px / 10px 5px 12px 6px; }
+
+/* -------------------------------------------------- 6. «Utforsk mer», printed (3.12) */
+/* The Ressurser cards (cloned by nanutforsk): no glossy gradient, no sticker nuts.
+   One flat riso plate per world on speckled paper, a halftone screen in the deep tone,
+   ink text, the title double-printed in the world's colour, a booklet number in mono,
+   and the stamp printed with grain like the rest of the poster. */
+html .section-utforsk_grid { counter-reset: utforsk; }
+html .section-utforsk_grid > .nav-dropdown_card {
+  counter-increment: utforsk;
+  background: var(--w-top, #F5E0C6) var(--nan-speck) 0 0 / 140px 140px !important;
+  color: #1b1108 !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: 7px 12px 6px 10px / 11px 6px 12px 7px !important;
+  box-shadow: 6px 7px 0 #1b1108 !important;
+}
+html .section-utforsk_grid > .nav-dropdown_card:nth-child(2n) { border-radius: 12px 6px 10px 7px / 6px 11px 7px 12px !important; }
+html .section-utforsk_grid > .nav-dropdown_card::before { /* halftone screen: dots in the deep tone, densest bottom-right */
+  background: radial-gradient(circle, var(--w-mid, #C49A6C) 1.25px, transparent 1.75px) 0 0 / 7px 7px !important;
+  opacity: .85 !important; mix-blend-mode: multiply !important;
+  -webkit-mask: radial-gradient(120% 90% at 100% 100%, #000 0, rgba(0,0,0,.55) 35%, transparent 70%) !important;
+          mask: radial-gradient(120% 90% at 100% 100%, #000 0, rgba(0,0,0,.55) 35%, transparent 70%) !important;
+}
+html .section-utforsk_grid > .nav-dropdown_card::after { opacity: .22 !important; mix-blend-mode: multiply !important; }
+html .section-utforsk_grid > .nav-dropdown_card:hover { box-shadow: 9px 11px 0 #1b1108 !important; }
+html .section-utforsk_grid > .nav-dropdown_card:active { transform: translate(4px, 5px) !important; box-shadow: 1px 1px 0 #1b1108 !important; }
+html .section-utforsk_grid .nav-card_heading-text {
+  color: #1b1108 !important;
+  text-shadow: 2px 2px 0 var(--w-mid, #FF7A2A);
+}
+html .section-utforsk_grid .nav-card_paragraph-text { color: #3a2410 !important; }
+html .section-utforsk_grid .nav-card_content-wrapper { display: flex !important; flex-direction: column !important; }
+html .section-utforsk_grid .nav-card_content-wrapper::before { /* booklet number over a double rule, as on the footer titles */
+  content: "Nº " counter(utforsk, decimal-leading-zero); order: -1;
+  display: block; width: max-content; margin-bottom: .6rem; padding-bottom: .5rem;
+  font: 500 .72rem/1 "Dmmono", "DM Mono", "Space Mono", monospace; letter-spacing: .16em; color: #B43024;
+  background: linear-gradient(#FF7A2A, #FF7A2A) 0 100% / 2.2rem 1px no-repeat,
+              linear-gradient(#FF7A2A, #FF7A2A) 0 calc(100% - 3px) / 2.2rem 2px no-repeat;
+}
+html .section-utforsk_grid .nav-card_content-wrapper > :is(.nav-card_heading-wrapper, .nav-card_heading-text) { order: 1; }
+html .section-utforsk_grid .nav-card_content-wrapper > :is(.nav-card_paragraph-wrapper, .nav-card_paragraph-text) { order: 2; margin-top: .3rem; }
+/* the stamp: grain and a screen over the illustration, so it is printed, not rendered */
+html .section-utforsk_grid .nav-card_icon-wrapper { position: relative; }
+html .section-utforsk_grid .nav-card_icon-wrapper > img { filter: saturate(.86) contrast(1.06); }
+html .section-utforsk_grid .nav-card_icon-wrapper::after {
+  content: ""; position: absolute; inset: 9px; pointer-events: none;
+  background: var(--nan-grain) 0 0 / 180px 180px, radial-gradient(circle, rgba(27,17,8,.45) .8px, transparent 1.3px) 0 0 / 4px 4px;
+  mix-blend-mode: multiply; opacity: .28;
+}
+html .section-utforsk_grid .nav-card_stempel { mix-blend-mode: multiply; opacity: .7; filter: contrast(1.1); }
+
+
+/* -------------------------------------------------- 7. One card, one field, two buttons (3.12) */
+/* The house shapes. Every card: speckled paper, 2 px key ink, the same hand-cut corners,
+   a hard ink plate 6/7 px down-right. Every field: a paper slip, mono label.
+   Buttons: orange (primary) or paper (secondary), both hand-cut and speckled (see 5). */
+html {
+  --nan-kort-r: 12px 7px 14px 8px / 8px 13px 7px 12px;
+  --nan-kort-r2: 7px 13px 8px 14px / 13px 8px 12px 7px;
+  --nan-felt-r: 9px 5px 10px 6px / 6px 10px 5px 9px;
+}
+html:root:root body :is(.fh-bli_step, .fh-pris_form, .section-oppskrift-teaser_card) {
+  background: #FBF7F3 var(--nan-speck) 0 0 / 140px 140px !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r) !important;
+  box-shadow: 6px 7px 0 #1b1108 !important;
+}
+html:root:root body :is(.fh-bli_step:nth-child(2n), .section-oppskrift-teaser_card:nth-child(2n)) { border-radius: var(--nan-kort-r2) !important; }
+html:root:root body .fh-bli_step { transform: rotate(var(--r, -.6deg)); }
+html:root:root body .fh-bli_step:nth-child(2) { --r: .5deg; } html .fh-bli_step:nth-child(3) { --r: -.3deg; }
+/* on the dark red-brown ground the ink plate vanishes: print it in orange instead */
+html:root:root body .fh-bli .fh-bli_step { box-shadow: 6px 7px 0 #FF7A2A !important; }
+html:root:root body .fh-bli_step::before, html .fh-bli_step::after { display: none !important; }
+/* step numbers: «Nº 1» over a double rule, the booklet numbering used on Utforsk */
+html:root:root body .fh-bli_num {
+  font: 500 .78rem/1 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .16em !important;
+  color: #B43024 !important; margin: 0 0 1rem !important; padding-bottom: .55rem;
+  width: max-content;
+  background: linear-gradient(#FF7A2A, #FF7A2A) 0 100% / 2.2rem 1px no-repeat,
+              linear-gradient(#FF7A2A, #FF7A2A) 0 calc(100% - 3px) / 2.2rem 2px no-repeat;
+}
+html:root:root body .fh-bli_num::before { content: "Nº "; }
+html:root:root body .fh-bli_step-title { color: #1b1108 !important; }
+html:root:root body .fh-bli_step-text { color: #3a2410 !important; }
+
+/* «Neste steg»: not a dashed mint box but the ticket stub from the menu (notched, perforated) */
+html:root:root body .fh-bli_portal {
+  position: relative; isolation: isolate;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: clamp(1.6rem, 3vw, 2.4rem) clamp(2.2rem, 5vw, 3.6rem) !important;
+  filter: drop-shadow(6px 7px 0 #FF7A2A);
+}
+html:root:root body .fh-bli_portal::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: #F5E0C6 var(--nan-speck) 0 0 / 140px 140px;
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 1rem, #000 1.04rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 1rem, #000 1.04rem) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, #0000 1rem, #000 1.04rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 1rem, #000 1.04rem) right / 51% 100% no-repeat;
+}
+html:root:root body .fh-bli_portal::after { /* perforation where the stub tears off */
+  content: ""; position: absolute; top: 1.2rem; bottom: 1.2rem; right: clamp(5rem, 12vw, 9rem); width: 2px;
+  background: radial-gradient(circle, #43120d 1.4px, transparent 1.9px) 50% 0 / 2px 8px repeat-y;
+}
+html:root:root body .fh-bli_portal :is(.fh-bli_portal-title, .fh-bli_portal-text) { color: #1b1108 !important; max-width: 44rem; }
+html:root:root body .fh-bli_portal .fh-eyebrow { color: #B43024 !important; }
+
+/* the two buttons */
+html:root:root body .fh-bli_actions { gap: 1rem 1.2rem !important; }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit) {
+  font: 700 .95rem/1 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .02em !important;
+  padding: 1rem 1.5rem !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important;
+  transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body .fh-bli_btn { background-color: #FF7A2A !important; color: #1b1108 !important; box-shadow: 4px 5px 0 #FBF7F3 !important; transform: rotate(-1.2deg); }
+html:root:root body .fh-bli_btn-ghost { background-color: #FBF7F3 !important; color: #1b1108 !important; box-shadow: 4px 5px 0 #FF7A2A !important; }
+html:root:root body .fh-bli_btn-ghost:nth-child(3) { transform: rotate(.8deg); }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost):hover { transform: rotate(0) translateY(-2px); }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):active { transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important; }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):focus-visible { outline: 3px solid #FF7A2A; outline-offset: 4px; }
+
+/* fields: paper slips, mono labels, focus prints the orange plate off register */
+html:root:root body .fh-pris_form { padding: clamp(1.6rem, 3vw, 2.4rem) !important; transform: rotate(.6deg); }
+html:root:root body :is(.fh-pris_label, .footer-newsletter_form label) {
+  font: 500 .74rem/1.2 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .14em !important;
+  text-transform: uppercase; color: #B43024 !important; margin: 0 0 .5rem !important;
+}
+html:root:root body .fh-pris_input {
+  height: auto !important; min-height: 3.1rem; margin-bottom: 1.3rem !important;
+  background: #FFFCFB !important; color: #1b1108 !important;
+  border: 2px solid #1b1108 !important; border-radius: var(--nan-felt-r) !important;
+  box-shadow: 3px 3px 0 rgba(27,17,8,.18) !important;
+  font: 400 1rem/1.3 "Dmsans Variablefont Opsz Wght", "DM Sans", sans-serif !important;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+html:root:root body .fh-pris_input::placeholder { color: #9a7d62; }
+html:root:root body .fh-pris_input:focus { outline: none !important; box-shadow: 4px 4px 0 #FF7A2A !important; transform: translate(-1px, -1px); }
+html:root:root body .fh-pris_submit {
+  width: 100%; margin-top: .4rem;
+  background-color: #5A3A1C !important; color: #FBF7F3 !important; box-shadow: 4px 5px 0 #FF7A2A !important;
+}
+html:root:root body .fh-pris_submit:hover { transform: translateY(-2px); }
+
+/* -------------------------------------------------- 8. The house shapes on every page (3.12) */
+/* One card for the whole site, from section 7: speckled paper, 2 px key ink, hand-cut corners,
+   a hard plate 6/7 px down-right (ink on light grounds, orange on dark). Objects that are things
+   in their own right (postcards, polaroids, jar labels, the Om oss comic panels, Bilag 1) keep
+   their own shape; product cards and pages belong to the product work. */
+html:root:root body :is(.section-enkel_card, .product-proof_card, .nv_type, .nv_card, .hj-kanal, .hj-lapp, .oo-fact,
+         .collection-card, .legal_table-wrap, .legal_form, .nut_taste, .nut_facts, .nk-opp_ingredienser,
+         .pk-card, .bk-card, .nk-card, .nl-box, .nk-inset, .fh-hero_content, .fh-stop_card, .section-anmeldelser_card) {
+  background-color: #FBF7F3 !important;
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important; background-blend-mode: normal !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r) !important;
+  box-shadow: 6px 7px 0 #1b1108 !important;
+}
+/* kort.css v1 printed these as halftone plates on a pseudo-element: one plate now, the hard one */
+html:root:root body :is(.product-proof_card, .hj-kanal, .oo-fact, .nv_type, .fh-bli_step, .hj-lapp)::after,
+html:root:root body .section-enkel_card::before { display: none !important; }
+/* slight variation, same press: the three channels print their plate in the colour they were drawn with */
+html:root:root body .hj-kanal { box-shadow: 8px 9px 0 var(--kanal-plate, #1b1108) !important; }
+html:root:root body .hj-kanal.is-online { --kanal-plate: #FF7A2A; }
+html:root:root body .hj-kanal.is-butikk { --kanal-plate: #E23C2E; }
+html:root:root body .hj-kanal.is-marked { --kanal-plate: #98B8AF; }
+/* tinted notes keep their own paper colour, printed on the same press */
+html:root:root body :is(.legal_summary, .nut_rich, .nk-opp_tips, .fn-next, .bk-tip) {
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important; background-blend-mode: normal !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r2) !important;
+  box-shadow: 5px 6px 0 #1b1108 !important;
+}
+html:root:root body .legal_summary { background-color: #F5E0C6 !important; }
+html:root:root body .nk-opp_tips { background-color: #FFE4D4 !important; }
+/* dark boxes: ink edge, orange plate */
+html:root:root body :is(.legal_help, .section-enkel_cta) {
+  background-image: none !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r) !important;
+  box-shadow: 6px 7px 0 #FF7A2A !important;
+}
+/* the shopping list and the map keep their accent plate, on the house corners */
+html:root:root body .nk-opp_ingredienser { box-shadow: 6px 7px 0 #FF7A2A !important; }
+html:root:root body .bk-orb { border: 2px solid #1b1108 !important; border-radius: var(--nan-kort-r) !important; }
+/* every other card in a row is cut by another hand */
+html:root:root body :is(.section-enkel_card, .product-proof_card, .nv_type, .nv_card, .hj-kanal, .hj-lapp, .oo-fact,
+         .collection-card, .pk-card, .nk-card, .section-anmeldelser_card):nth-child(2n),
+html:root:root body .w-dyn-item:nth-child(2n) > :is(.nv_card, .collection-card, .section-oppskrift-teaser_card) { border-radius: var(--nan-kort-r2) !important; }
+/* inner pictures follow the cut instead of squaring off inside it */
+html:root:root body :is(.nv_card, .collection-card, .pk-card, .nk-card, .section-oppskrift-teaser_card) { overflow: hidden; }
+/* cards that are links lift off the plate, and press into it */
+html:root:root body :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card, .nv_card:has(> a:only-child)) {
+  transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card):hover {
+  transform: translate(-2px, -3px) !important; box-shadow: 9px 10px 0 #1b1108 !important;
+}
+html:root:root body :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card):active {
+  transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important;
+}
+/* fields: the paper slip from section 7 */
+html:root:root body :is(.nl-q, .bk-sok input, .legal_form :is(input, textarea)) {
+  background: #FFFCFB !important; color: #1b1108 !important;
+  border: 2px solid #1b1108 !important; border-radius: var(--nan-felt-r) !important;
+  box-shadow: 3px 3px 0 rgba(27,17,8,.18) !important;
+}
+html:root:root body :is(.nl-q, .bk-sok input):focus { outline: none !important; box-shadow: 4px 4px 0 #FF7A2A !important; }
+
+/* -------------------------------------------------- 9. Buttons: one family (3.12) */
+/* Section 5 gave every pill a hand-cut edge; this gives them one voice. Four kinds only:
+   PRIMARY  orange (or red) ink, key-ink edge, ink plate       → the thing to do
+   PAPER    cream, key-ink edge, ink plate                     → the other thing
+   DARK     brown, key-ink edge, orange plate                  → quiet actions on light paper
+   CHIP     filters and tags: thin ink edge, no plate, flat
+   All in DM Mono. On dark grounds the plate turns cream (primary) or orange (paper).
+   Product page buttons belong to the product work and are left alone. */
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nvf-hopp, .nut_back, .nan-sp__more,
+  .oo-label__flip, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt) {
+  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important;
+  font-weight: 700 !important; letter-spacing: .02em !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important;
+  box-shadow: 4px 5px 0 #1b1108 !important;
+  text-decoration: none !important;
+}
+/* primary */
+html:root:root body :is(.section-enkel_button, .nan-sp__cta, .nk-opp_cta, .legal_btn:not(.legal_btn-ghost), .nl-more) {
+  background-color: #FF7A2A !important; color: #1b1108 !important;
+}
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nan-sp__cta, .nk-opp_cta,
+  .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nl-more) { font-size: .92rem !important; }
+/* paper */
+html:root:root body :is(.nvf-hopp, .nut_back, .nan-sp__more, .oo-label__flip, .legal_btn-ghost, .bk-ctl-txt) {
+  background-color: #FBF7F3 !important; color: #1b1108 !important;
+}
+/* dark */
+html:root:root body :is(.nk-more, .bk-btn:not(.bk-btn-ghost), .fh-hero_scroll, .fh-pris_submit) {
+  background-color: #5A3A1C !important; color: #FBF7F3 !important; box-shadow: 4px 5px 0 #FF7A2A !important;
+}
+/* on dark grounds the ink plate disappears: primary prints cream, paper prints orange */
+html:root:root body :is(.section-enkel_cta, .legal_help, .fh-bli) :is(.section-enkel_button, .legal_btn:not(.legal_btn-ghost), .fh-bli_btn) {
+  box-shadow: 4px 5px 0 #FBF7F3 !important;
+}
+html:root:root body :is(.section-enkel_cta, .legal_help, .fh-bli) :is(.legal_btn-ghost, .fh-bli_btn-ghost) {
+  box-shadow: 4px 5px 0 #FF7A2A !important;
+}
+/* hover lifts, press prints (snaps into register) */
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll) {
+  transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body :is(.section-enkel_button, .nl-more, .nan-sp__cta, .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back,
+  .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll):hover { transform: translateY(-2px); }
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nvf-hopp, .nut_back, .nan-sp__more,
+  .oo-label__flip, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt):active {
+  transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important;
+}
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt):focus-visible {
+  outline: 3px solid #FF7A2A !important; outline-offset: 4px !important;
+}
+/* chips: filters and tags */
+html:root:root body :is(.bk-chip, .nk-chip, .nan-emne, .nl-sort button, .nl-types button, .nl-reset, .nh-pill, .nh-tag) {
+  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; letter-spacing: .03em !important;
+  border: 1.5px solid #1b1108 !important;
+  border-radius: 1.2em .8em 1.1em .9em / .9em 1.2em .8em 1.1em !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .faq_section :is(.faq-card_heading-block, .button, .faq-more),
+  html .footer-newsletter_form .button,
+  html :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card, .section-enkel_button, .nl-more, .nan-sp__cta,
+    .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll) { transition: none !important; }
+}

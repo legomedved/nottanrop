@@ -22,6 +22,7 @@ import norge from "./norge.json";
 import reserve from "./butikker.json";
 import css from "./butikkart.css";
 import { heroInit } from "./fh-hero.js";
+import { leveringInit } from "./fh-levering.js";
 
 const KEY = "#1b1108";
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -604,7 +605,7 @@ class Butikkart {
     if (s.kart) a(s.kart, `Vis vei <span aria-hidden="true">→</span>`, "", true);
     if (s.ring) a(s.ring, "Ring", "bk-btn-ghost");
     if (s.nettside) a(s.nettside, "Nettside", "bk-btn-ghost", true);
-    if (s.el) {
+    if (s.el && s.el.offsetParent !== null) { // the old list may be hidden (fh-levering): then there is nothing to scroll to
       const b = el("button", { type: "button", class: "bk-btn bk-btn-ghost" }, act);
       b.innerHTML = `Les mer om stedet <span aria-hidden="true">↓</span>`;
       b.addEventListener("click", () => {
@@ -668,6 +669,7 @@ function init() {
   const instances = roots.map((r) => new Butikkart(r, assets));
   window.Butikkart = { instances };
   try { heroInit(assets, instances[0]); } catch (e) { /* the hero is a bonus; the old one stays if this fails */ }
+  try { leveringInit(assets); } catch (e) { /* the delivery scene is a bonus; the old list stays if this fails */ }
   window.dispatchEvent(new CustomEvent("butikkart:ready", { detail: instances }));
 }
 
