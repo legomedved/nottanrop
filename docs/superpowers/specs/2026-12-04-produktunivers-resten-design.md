@@ -76,7 +76,7 @@ health claims, no health statistics. The Spanish olive/hazelnut soil story only 
 
 ### 5.6 Sketches and facts (3 Dec)
 - Sketch #3 picked by Lego; redrawn in Sunntella's reds with the cup (Magnific nVwBKrXYQD, lJf6eBLgv9, MB9vsUrDCm,
-  lJf6eosgv9). Claude's pick R2 (lJf6eBLgv9); awaiting Lego. For the final: wall coral, table brick, cream objects, so
+  lJf6eosgv9). Claude's pick R2 (lJf6eBLgv9); **approved [Lego, 3 Dec]**. For the final: wall coral, table brick, cream objects, so
   the reds step instead of merging; the window as two plates so the Black Sea terraces read. **[proposal]**
 - Facts researched with sources; the draft copy, every line with its quote, is `docs/produktunivers/sunntella-tekst.md`.
   The nøttekråke is real and hazel is its favourite food (SNL). Skygge: Turkish hazelnuts are on the US 2024 child

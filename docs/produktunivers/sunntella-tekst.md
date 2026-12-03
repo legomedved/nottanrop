@@ -29,12 +29,12 @@ Source labels: **[Lego]** said or confirmed by Lego · **[etikett]** the jar's l
 |---|---|---|
 | Eyebrow | Søndag morgen | the spine; [Lego, 4 Dec] |
 | Heading | En lørdag jeg husker | utkast |
-| Text | Da jeg var liten, sto det en lørdag morgen et glass hasselnøttkrem på frokostbordet, helt uventet. Brød, smør, mammas bringebærsyltetøy, og det glasset. Det var sjelden, og derfor husker jeg det. Nå steker vi vafler på søndag, før turen, og glasset er vårt eget. | [Lego, 4 Dec]: the memory; **draft words, for Lego to rewrite in his own** |
+| Text | Da jeg var liten, sto det en lørdag morgen et glass hasselnøttkrem på frokostbordet, helt uventet. Brød, smør, mammas bringebærsyltetøy, og det glasset. Alt annet på bordet var hjemmelaget. Det var sjelden, og derfor husker jeg det. Nå steker vi vafler på søndag, før turen, og glasset er vårt eget. | [Lego, 4 Dec]: the memory; the jam was his mother's, "very local, homemade everything" [Lego, 3 Dec]. **Draft words, for Lego to rewrite in his own** |
 
 Notes:
 - The memory was a **Saturday**; the scene is **Sunday** ("the Sunday fits better", Lego). The draft keeps both, so the
   memory stays true.
-- "Mammas" is my guess at whose jam it was [inference]. Lego to correct.
+- "Mammas": confirmed [Lego, 3 Dec].
 - Left out of the memory on purpose: the cheaper, filler-heavy spreads of those years (a nameless comparison, against
   the rule) and the brand that was in the jar.
 
@@ -81,7 +81,18 @@ p. 210–211; the county figure is a personal communication, and the data is fro
 | Havsalt | En klype. | [etikett] |
 | Heading | Fire ting. Det er alt. | [side] ("Fire ingredienser. Det er alt.") |
 
-**To confirm with Lego before this goes anywhere [bekreft]:**
+**Lego, 3 Dec:** "88 % sits in the ingredient list too"; the order must go by weight, and the numbers are to be
+restructured for the new sizes (100/250/400/700 g). **Waiting for:** the new 250 g label or the recipe by weight,
+which settles the order of cocoa and sugar.
+
+**Storage, settled [Lego, 3 Dec], live the same day on all eight product items** (`panel-2-tekst`): room temperature,
+dry and dark, away from sun and sudden temperature changes; stir the oil back in now and then; always a clean spoon;
+"Åpnet: 3 måneder" as on the label. "Keep cool after opening" was template residue and is gone everywhere.
+Lego's own experience is that opened jars keep far longer (a year and more). Not on the page: it goes beyond the
+label, and the label's promise is the one we stand behind. The label's own "Best før (ofte god etter)" says it
+honestly, if Lego wants a line for it.
+
+**Earlier flags [bekreft]:**
 1. **Order.** The page says "Hasselnøtter, kakao, rørsukker, havsalt". The old label (230 g, the image on the page)
    says "Ristede hasselnøtter, rørsukker, kakao, havsalt". Ingredients must be listed by falling weight (Mattilsynet,
    *Ingrediensliste og mengdeangivelse*), so one of them is wrong. The new label (100/250/400/700 g) decides.
@@ -133,8 +144,8 @@ Notes for Lego:
 | Text 1 | Stek vaflene. Et tynt lag Sunntella på ett hjerte, bringebærsyltetøy på det neste. Brett sammen, spis, og ta på deg sekken. | utkast (no claims) |
 | Text 2, optional | Vafler har vært skrevet om i Norge siden 1700-tallet, og spises gjerne med syltetøy og rømme, eller smør og brunost. Dette er vår variant. | SNL «vaffel» (upd. 25 Nov 2024): «Vafler finnes omtalt i kilder fra 1700-tallet.» · «Vafler serveres gjerne med syltetøy og rømme eller smør og brunost.» |
 
-Open: the batter. Nøttanrop is plant-based, and an ordinary waffle batter has egg and milk. Either Lego gives his own
-batter (if it's plant-based, so much the better) or the card stays at serving it, as above.
+Open: the batter. Nøttanrop is plant-based, and an ordinary waffle batter has egg and milk. Lego (3 Dec): find a
+plant-based one from a good recipe site; credit and link it, or adapt it in our own words. Research running.
 
 ## 9. Gave (`gave`)
 
@@ -148,9 +159,11 @@ batter (if it's plant-based, so much the better) or the card stays at serving it
 ## Not used, and why
 
 - **Spain: hazel planted after the olives failed, restoring the soil** (Lego's story): no source found in English,
-  Spanish or Catalan. If Lego wants it, it can only be told as his own story, not as fact.
-- **25 March as "vaffeldagen"**: only Norwegian Wikipedia, citing a news item. Not used.
-- **"Søndagstur", "Ut på tur, aldri sur"**: no source. The scene shows the hike; the copy doesn't need to name it.
+  Spanish or Catalan on the first pass. Second, deeper pass running (3 Dec): the 1956 frost, Reus and Baix Camp.
+- **25 March as "vaffeldagen"**: only Norwegian Wikipedia, citing a news item. Being researched (3 Dec): why the
+  date, and whether it is Norwegian or Swedish.
+- **"Ut på tur, aldri sur"**: Lego wants it ("a claim that belongs there"). It is a saying, used as a saying, so it
+  needs no source; its origin is being researched. Place: the gave or oppskrift slot, or the hero's line.
 - **How many nuts a nøttekråke hides in a season**: the figure (50,000–60,000, Haftorn 1956) could not be opened.
 - **70–80 % of Norwegians walk in the woods** (SNL «friluftsliv», self-reported, 2020): true and sourced, but a
   statistic the page doesn't need.
