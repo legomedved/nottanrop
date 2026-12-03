@@ -158,10 +158,10 @@
         "Cashewdrøm med jordbær"
       ],
       "vaare": {
-        "land": "India",
-        "lat": 12.0,
-        "lon": 76.0,
-        "region": "Sør-India (antatt)"
+        "land": "Vietnam",
+        "lat": 11.6,
+        "lon": 106.9,
+        "region": "Sørøst-Vietnam (antatt)"
       },
       "verifisert": true,
       "kilder": [
@@ -302,13 +302,13 @@
       "historie": "Vokser vilt fra nordøst-Iran til Sentral-Asia. Skallet sprekker opp av seg selv når nøtta er moden.",
       "vits": "Åpner seg av seg selv. Mer enn man kan si om de fleste.",
       "produkter": [
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
-        "land": "Tyrkia",
-        "lat": 37.1,
-        "lon": 37.4,
-        "region": "Gaziantep (antatt)"
+        "land": "Iran",
+        "lat": 30.4,
+        "lon": 56.0,
+        "region": "Kerman (antatt)"
       },
       "verifisert": true,
       "kilder": [
@@ -1111,7 +1111,7 @@
         "Cashewdrøm",
         "Cashewdrøm med matcha",
         "Cashewdrøm med jordbær",
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Brasil",
@@ -1148,10 +1148,10 @@
       "stempel": "ingrediens",
       "glass": true,
       "botanikk": "Fettet som presses ut av kakaobønnene.",
-      "historie": "Kakaosmøret i pistasjkremen kommer fra Peru.",
+      "historie": "Kakaosmøret i Pistasjel kommer fra Peru.",
       "vits": "Smør fra en bønne. Ingen ku har vært involvert.",
       "produkter": [
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Peru",
@@ -1191,7 +1191,7 @@
       "historie": "Økologisk extra virgin olivenolje fra Hellas.",
       "vits": "Enda en steinfrukt i glasset. Bedragerne er overalt.",
       "produkter": [
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Hellas",
@@ -1236,7 +1236,7 @@
         "Cashewdrøm",
         "Cashewdrøm med matcha",
         "Cashewdrøm med jordbær",
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Italia",
@@ -1514,7 +1514,7 @@
         "Cashewdrøm",
         "Cashewdrøm med matcha",
         "Cashewdrøm med jordbær",
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Brasil",
@@ -1536,13 +1536,13 @@
         "Cashewdrøm med jordbær"
       ],
       "vaare": {
-        "land": "India",
-        "lat": 12.0,
-        "lon": 76.0,
-        "region": "Sør-India (antatt)"
+        "land": "Vietnam",
+        "lat": 11.6,
+        "lon": 106.9,
+        "region": "Sørøst-Vietnam (antatt)"
       },
       "farge": "green",
-      "tekst": "Portugiserne tok cashewen fra Brasil til India på 1500-tallet. Derfra kommer vår.",
+      "tekst": "Cashewen i Cashewdrøm kommer fra Vietnam.",
       "overskrift": "I familie med giftsumak. Derfor selges den nesten aldri med skall.",
       "overskrift_kilde": "notter.cashew.fakta/historie"
     },
@@ -1602,16 +1602,16 @@
       "id": "pistasj",
       "navn": "Pistasj",
       "i": [
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
-        "land": "Tyrkia",
-        "lat": 37.1,
-        "lon": 37.4,
-        "region": "Gaziantep (antatt)"
+        "land": "Iran",
+        "lat": 30.4,
+        "lon": 56.0,
+        "region": "Kerman (antatt)"
       },
       "farge": "pistasj",
-      "tekst": "Pistasjene i de første glassene av pistasjkremen kommer fra Tyrkia.",
+      "tekst": "Pistasjene i Pistasjel kommer fra Iran.",
       "overskrift": "I store mengder kan pistasj varme seg selv opp. I verste fall tar den fyr.",
       "overskrift_kilde": "notter.pistasj.fakta"
     },
@@ -1619,7 +1619,7 @@
       "id": "kakaosmor",
       "navn": "Kakaosmør",
       "i": [
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Peru",
@@ -1628,7 +1628,7 @@
         "region": "San Martín (antatt)"
       },
       "farge": "brown",
-      "tekst": "Kakaosmøret i pistasjkremen kommer fra Peru.",
+      "tekst": "Kakaosmøret i Pistasjel kommer fra Peru.",
       "overskrift": "Smelter ved 34–38 grader. Rett under kroppstemperatur.",
       "overskrift_kilde": "https://en.wikipedia.org/wiki/Cocoa_butter"
     },
@@ -1636,7 +1636,7 @@
       "id": "olivenolje",
       "navn": "Olivenolje",
       "i": [
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Hellas",
@@ -1658,7 +1658,7 @@
         "Cashewdrøm",
         "Cashewdrøm med matcha",
         "Cashewdrøm med jordbær",
-        "Pistasjkrem"
+        "Pistasjel"
       ],
       "vaare": {
         "land": "Italia",

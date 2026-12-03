@@ -80,8 +80,8 @@ curl -sL https://nottanrop-staging.webflow.io/<page> | grep -o 'nottanrop@[0-9a-
 |---|---|---|
 | Mandelykke | almonds (California), salt | orange `#FF7A2A` |
 | Sunntella | hazelnuts (Turkey), cocoa (Brazil), cane sugar, salt | red `#E23C2E` |
-| Cashewdrøm (+ med matcha, + med jordbær) | cashew (India), coconut (Sri Lanka); matcha (Japan); strawberry (grown in Slovakia, packed in Czech Republic) | aqua / matcha / jordbaer |
-| Pistasjkrem | pistachio (Turkey, first batches), cocoa butter (Peru), olive oil (Greece), cane sugar, salt (Italy) | pistasj `#B8BE6E` |
+| Cashewdrøm (+ med matcha, + med jordbær) | cashew (Vietnam; was India, changed by Lego Dec 2026), coconut (Sri Lanka); matcha (Japan); strawberry (grown in Slovakia, packed in Czech Republic) | aqua / matcha / jordbaer |
+| Pistasjel (formerly Pistasjkrem) | pistachio (Iran; was Turkey, changed by Lego Dec 2026), cocoa butter (Peru), olive oil (Greece), cane sugar, salt (Italy) | pistasj `#B8BE6E` |
 | Kastanjetta, Chillimangaro, Solbær | in development (another session owns these) | — |
 | **Pekanpai** (new, named 1 Dec) | roasted pecan + **coconut sugar** (less humidity) | **`pekanpai` `#A9642F`** "roasted amber": light world, dark ink |
 | **Paradoks** (new, named 1 Dec) | Brazil nuts + dates, a paste | **`paradoks` `#84302A`** "date mahogany": deep world, cream ink |
@@ -158,7 +158,7 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 - Make Helt Nøtta's flying pose less steep (an illustration round).
 - Get the origins of the Brazil nuts and dates (Paradoks), and of the pecan (Pekanpai), from the suppliers.
 - Add the `pekanpai` and `paradoks` colour families to Webflow and put both on the globe under "Snart i et glass". Coordinate with the session that owns Kastanjetta, Chillimangaro and Solbær.
-- The Norganic draft email (pistachio, cocoa butter, olive oil origins) is still unsent in Gmail. Pistachio is now settled as Turkey.
+- The Norganic draft email (pistachio, cocoa butter, olive oil origins) is still unsent in Gmail. Pistachio is now settled as Iran (Lego, Dec 2026; earlier Turkey).
 
 ---
 
