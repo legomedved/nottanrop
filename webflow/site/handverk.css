@@ -41,6 +41,12 @@ html .faq_section::after {
   mix-blend-mode: multiply; opacity: .55;
 }
 html .faq_section > .main_container { position: relative; z-index: 1; }
+/* when a coloured hero sits right above (FAQ page), it already drips into us: no cream drip of our own */
+html :is(.section.hot-pink, .section.red, .legal_hero) + .faq_section::before { display: none; }
+html :is(.section.hot-pink, .section.red, .legal_hero) + .faq_section { padding-top: clamp(3rem, 6vw, 5rem) !important; background-image:
+    radial-gradient(38rem 26rem at 8% 18%, rgba(255,122,42,.45), rgba(255,122,42,0) 70%),
+    radial-gradient(30rem 30rem at 96% 70%, rgba(36,23,11,.55), rgba(36,23,11,0) 70%),
+    linear-gradient(180deg, var(--w-mid, #E23C2E) 0%, #C9352A 14%, #9A2B1E 45%, #6A3218 76%, #3E2512 100%) !important; }
 
 html .faq_section .section-heading_text {
   color: #FBF7F3 !important;
@@ -89,7 +95,6 @@ html .faq_section .faq-section_image-block::before {
                 radial-gradient(circle at 100% 50%, #0000 .3rem, #000 .32rem) right / 51% 100% no-repeat;
   box-shadow: 0 2px 6px rgba(27,17,8,.25);
 }
-html .faq_section .faq-section_image-block { position: relative; }
 
 /* questions as loose paper slips, not a stack of identical cards */
 html .faq_section .faq-section_cl { gap: .9rem !important; }
@@ -135,6 +140,9 @@ html .faq_section :is(.button, .faq-more, .faq-card_dropdown-toggle):focus-visib
   html .faq_section .faq-section_cli:nth-child(2n) .faq_card { --r: .5deg; }
   html .faq_section .faq-section_cli:nth-child(2n+1) .faq_card { --r: -.5deg; }
   html .faq_section .faq-section_image-wrapper { box-shadow: -8px 10px 0 #FF7A2A; }
+  html .faq_section .faq-section_image-block { position: relative !important; top: auto !important; padding: 0; margin: .6rem .5rem 2.4rem .8rem; height: auto !important; max-height: none !important; }
+  html .faq_section .faq-section_image-wrapper { height: auto !important; aspect-ratio: 4 / 3; }
+  html .faq_section .faq-section_image-block::before { top: -1rem; }
 }
 
 /* -------------------------------------------------- 2. Nøttpost postcard */
