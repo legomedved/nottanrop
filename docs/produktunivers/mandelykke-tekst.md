@@ -8,8 +8,7 @@ Rules applied: no fact without a source; no "kilde til protein"; no "økologisk"
 no health or nutrition claims beyond the label.
 
 Source labels: **[Lego]** said or confirmed by Lego · **[notter.json]** in the Nøtteverden ledger with sources that were
-opened (`src/notter.json`, `mandel`) · **[etikett]** the jar's label · **[KILDE MANGLER]** needs a source that this
-session could not open (the environment's network blocks the sites; see the end).
+opened (`src/notter.json`, `mandel`) · **[etikett]** the jar's label · **[KILDE MANGLER]** needs a source that is not yet read.
 
 ---
 
@@ -53,15 +52,20 @@ source read, so not said.
 av verdens mandler" (Opphavet text) and "80%" (the old `/product/` page). Only "over halvparten" has an opened
 source in the ledger. Proposal: use "over halvparten" everywhere.
 
-## 4. Skapningen (`skapning`): hidden until sourced
+## 4. Skapningen (`skapning`): sourced; shown once Lego approves
 
 | Line | Text | Source |
 |---|---|---|
 | Eyebrow | Skapningen | — |
 | Heading | Honningbien | — |
-| Text | Mandeltrærne trenger bier for å bære frukt. Hver vår kjøres [ANTALL] bikuber inn i mandellundene i California. | **[KILDE MANGLER]** (USDA / UC Davis / Almond Board; blocked) |
+| Text 1 | De fleste mandeltrær kan ikke befrukte seg selv. Bier må bære pollen fra tre til tre, ellers blir det ingen mandler. | UC ANR, *The Bee Gardener*, «No Bees, No Almonds» (2018): «the flower is self-infertile, so pollen must be transferred between plants by bees for nuts to be produced. Simply put: no bees, no almonds.» https://ucanr.edu/blog/bee-gardener/article/no-bees-no-almonds · "De fleste": self-fertile varieties such as Independence exist, and bees still raise their yield: UC ANR *Bug Squad* (2024): «access to honey bee pollination significantly improves nut set and whole tree yields» https://ucanr.edu/blog/bug-squad/article/researchers-announce-findings-self-compatible-almond-variety |
+| Text 2 | Hver vår trenger mandellundene i California mer enn en million bikuber, omtrent én kube per to mål. | «California's almond orchards need more than a million honey bee colonies every season» (UC ANR *Bug Squad*, 2024, above) · «Two honey bee hives per acre of almond trees is required for good pollination» (UC ANR 2018, above; 1 acre ≈ 4 mål) |
 
-`data-nan-kilde=""` → the section stays hidden.
+`data-nan-kilde`: https://ucanr.edu/blog/bee-gardener/article/no-bees-no-almonds
+
+Left out: the share of all US hives that go to the almond bloom (USDA ERS gives 60–75 %, but from 2014) and newer
+colony counts (about 2.7 million in 2024, not opened). Numbers like these need their year beside them, and the page is
+better without them.
 
 ## 5. Ingredienser (`ingredienser`): replaces "Hva er inni glasset?" and the duplicate "Ingredienser" card
 
@@ -156,8 +160,8 @@ Not legal advice.
   Lego's call; not changed.
 - The old ecommerce pages `/product/<slug>` (3 jars) still answer with 200 and carry older copy, also with Nutella.
 
-## Sources that could not be opened (network)
+## Sources: how they were read
 
-To finish 3, 4, 7 and "Økologisk", these hosts need to be allowed in the environment's network settings:
-pubmed.ncbi.nlm.nih.gov, www.science.org, doi.org, www.sciencedirect.com, water.ca.gov, www.usgs.gov, ucanr.edu,
-www.almonds.com, lovdata.no, eur-lex.europa.eu, www.mattilsynet.no, debio.no.
+All sources were read in full on 3 Dec 2026 (curl; the key quotes checked a second time). The environment's network
+was widened for this (Lovdata, EUR-Lex, Mattilsynet, Debio, PubMed, UC ANR, USDA and a few more). Still unreadable from
+here: the Almond Board (almonds.org), ScienceDirect, water.ca.gov and USGS. Nothing from them is used.
