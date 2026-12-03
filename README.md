@@ -4,7 +4,7 @@ One source of truth, two outputs:
 
 ```
 src/notter.json  ──►  dist/nottekart.min.js   (the globe on the Webflow Nøtteverden page)
-                 └──►  carousel/out/*.png      (Instagram carousel, 1080 × 1440)
+                 └──►  carousel/out/*.png      (social carousel, 1080 × 1350, 4:5 by default)
 ```
 
 Fix a fact once in `notter.json`, rebuild, and it's fixed on the site and on Insta.
@@ -81,6 +81,7 @@ Weight: script about 43 KB compressed (map included), plus 27 KB for Helt nøtta
 ```
 npm install
 npm run build       # the globe
+SLIDE_H=1440 npm run carousel:skrapt   # 3:4 in-app variant → carousel/out/1440/
 npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-local/ – never committed, it's licensed)
 ```
 

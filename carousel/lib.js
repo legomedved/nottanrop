@@ -4,9 +4,10 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
 const BUILD = path.join(__dirname, "build");
-// SLIDE_H=1350 renders the 4:5 feed format (Meta Business Suite); default 1440 is 3:4.
-const H = Number(process.env.SLIDE_H || 1440);
-const OUT = path.join(__dirname, "out", H === 1440 ? "" : `${H}`);
+// Default is the 4:5 feed format, 1080 × 1350 (Meta Business Suite and most schedulers).
+// SLIDE_H=1440 renders the 3:4 in-app Instagram format into out/1440/.
+const H = Number(process.env.SLIDE_H || 1350);
+const OUT = path.join(__dirname, "out", H === 1350 ? "" : `${H}`);
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, "src/notter.json"), "utf8"));
 const HOME = data.hjem;
 const url = (p) => "file://" + p;
