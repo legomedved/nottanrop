@@ -53,7 +53,7 @@ console.log(`          <!-- UTRYKNINGSSENTRALEN (retning B): forhandlerne som st
               <a href="https://nottanrop-staging.webflow.io/forhandlere" target="_blank" rel="noopener" style="${mono};font-size:11px;letter-spacing:1px;color:#1B1108;background:#FF7A2A;text-decoration:none;padding:8px 13px;border-radius:999px">Se kartet på nettsiden →</a>
             </div>
             <h2 style="${serif};font-weight:700;font-size:44px;line-height:0.98;letter-spacing:-0.02em;margin:0 0 6px;color:#FBF7F3">${shops.length} stasjoner i drift.</h2>
-            <div style="font-size:15px;line-height:1.5;color:#D9BE9C;max-width:560px;margin-bottom:22px">Ved nøtt-nød: kjør til nærmeste. ${nye} er nye i høst, én bod er i prøvedrift, og nord for ${nord.sted.split(",")[0]} er det ingen dekning ennå.</div>
+            <div style="font-size:15px;line-height:1.5;color:#D9BE9C;max-width:560px;margin-bottom:22px">Ved nøtt-nød: kjør til nærmeste. ${nye} er nye i høst, og nord for ${nord.sted.split(",")[0]} er det ingen dekning ennå.</div>
             <div style="display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start">
               <div style="flex:1 1 320px;max-width:460px;min-width:0">
                 ${svg.replace(/\n/g, "")}
@@ -66,7 +66,7 @@ console.log(`          <!-- UTRYKNINGSSENTRALEN (retning B): forhandlerne som st
                 <div style="display:flex;flex-direction:column;border-top:1.5px solid rgba(251,247,243,0.45)">
 ${rows}
                 </div>
-                <div style="${mono};font-size:10.5px;line-height:1.6;color:#C49A6C;margin-top:14px">Kilde: Forhandlere i Webflow CMS, 2. des. 2026. Avstandene er regnet i luftlinje fra kjøkkenet.</div>
+                <div style="${mono};font-size:10.5px;line-height:1.6;color:#C49A6C;margin-top:14px">Kilde: Forhandlere i Webflow CMS, 3. des. 2026. Avstandene er regnet i luftlinje fra kjøkkenet.</div>
               </div>
             </div>
           </div>

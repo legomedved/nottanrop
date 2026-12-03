@@ -1,5 +1,5 @@
 {
- "_les_meg": "Reserve for butikkartet: koordinater og status fra CMS-samlingen Forhandlere (2. des. 2026). Siden selv er kilden; dette brukes bare når siden mangler en verdi.",
+ "_les_meg": "Reserve for butikkartet: koordinater og status fra CMS-samlingen Forhandlere (3. des. 2026). Siden selv er kilden; dette brukes bare når siden mangler en verdi.",
  "butikker": {
   "Hole Gardsutsalg": {
    "lat": 58.7984,
@@ -55,11 +55,6 @@
    "lat": 59.6876,
    "lon": 10.6755,
    "status": "Aktiv"
-  },
-  "Hokholt Gård": {
-   "lat": 59.7704,
-   "lon": 10.6694,
-   "status": "Prøveperiode"
   },
   "Gårdsbutikken på Schrader Gartneri": {
    "lat": 59.8262,
