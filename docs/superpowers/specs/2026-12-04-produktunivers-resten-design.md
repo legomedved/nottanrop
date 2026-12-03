@@ -81,6 +81,12 @@ health claims, no health statistics. The Spanish olive/hazelnut soil story only 
 - Facts researched with sources; the draft copy, every line with its quote, is `docs/produktunivers/sunntella-tekst.md`.
   The nøttekråke is real and hazel is its favourite food (SNL). Skygge: Turkish hazelnuts are on the US 2024 child
   labour list; the draft states it with sources, for Lego's wording.
+- Final art on staging (3 Dec): room (wool hat removed), Black Sea plate, the shared fjord plate, Helt Nøtta, the jar.
+  Desktop was recomposed after the first staging look: the rucksack and the table sat under the text column and its
+  small links on laptop widths, and Helt Nøtta landed off-screen. The desktop room is cropped past the door and gear and
+  extended (more wall and floor), with the window and table anchored right, as on Mandelykke. The hike gear stays in
+  the mobile crop. **[builder's call, spec 5.7]** The jar label is drawn from the Mandelykke label and needs the real
+  Sunntella label once Lego has it. **[inference]**
 
 ### 5.7 Left to the builder
 Exact composition and crops; the opening's timings within the codex; how the recipe plates read on a phone; the copy
