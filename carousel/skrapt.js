@@ -229,8 +229,7 @@ slides.push(`<section class="slide s-outro">
 </section>`);
 
 const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${fontCSS()}${BASE_CSS}
-.slide::before{content:"Utkast · ikke publiser";white-space:nowrap;position:absolute;z-index:8;bottom:26px;right:72px;
-  font:500 18px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;padding:9px 14px;border-radius:999px}
+/* final: no draft label (approved 3 Dec 2026) */
 .tag{font-size:26px;padding:15px 22px}
 .kicker{margin:56px 0 0;font-size:32px;opacity:.9}
 .lead{font-size:36px;max-width:900px}
