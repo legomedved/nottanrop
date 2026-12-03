@@ -207,6 +207,8 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 
 **Hero v2, "Postkort fra hyllene":** three shops as printed postcards (Fredheim, Haneborg, Schrader) fanned over a halftone dusk sun; each opens its shop on the map. Images in `assets/forhandlere/` (1200 × 800 webp). The Haneborg and Schrader drawings were generated in Magnific from the shops' CMS descriptions in the Fredheim hero's style: **they are not drawn from photos of the real places**. Redraw from real photos when available, keeping the file names. Without the script, the old hero shows.
 
+**Postmark sun (3 Dec 2026, nanbutikkart 0.5.1, commit afbf175):** the plain peach disc is now a postmark drawn in `sol()` in `src/fh-hero.js`. It has an orange-light disc with halftone on its shadow side, a red double ring printed slightly out of register, «HILSEN FRA HYLLA» on the arc the cards leave open, and wavy cancellation lines on desktop. It sits inside `.pk` (a size container) and is placed in `cqw`, so it follows the cards, not the hero height (the drips change that). The bundle was built on top of the delivery scene from the handverk branch (merged). **Whoever rebuilds `dist/butikkart.min.js` next must build from a tree that has both `fh-levering` and this sun,** or one of them disappears.
+
 **Still open:**
 - Dashboard in direction B (Utrykningssentralen): not started. Which dashboard, and where does it live?
 - Kitchen location: the map uses Vinterbro (as the globe does); the CMS text for Fager Bakst says production happens there.
