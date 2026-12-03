@@ -92,6 +92,15 @@ npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-lo
 - `art/notteverden/`: 43 new illustrations (900 px) for the Nøtteverden CMS, plus 512/160 px in the usual places for the globe. `manifest.json` lists the Magnific ids and four flagged ones (barunott, bunya-nott, karuka, marcona-mandel).
 - Globe: new group «Snart i et glass» (`kommer` in `notter.json`) for kastanje, valnøtt, mango, ananas, solbær, açaí, vanilje. The new fruit entries are `verifisert: false` until someone fact-checks them.
 
+## Delekort (Dec 2026): what a shared link looks like
+
+Every page has its own og:image, 1200 × 630 JPG, in the «Helt nøtta» print style: the page's illustration in a brown-black ink frame, the colour plate slipped a few px (misregistration), risograph grain, and a caption box built like the jar label (accent bands, kicker with the siren dot, Recoleta title, the real logotype, never AI lettering).
+
+- `art/og/render.js`: `node art/og/render.js` renders all cards to `art/og/out/` (git-ignored), `node art/og/render.js hjem faq` only those. Edit text, crop (`pos`), label side and accent in `KORT`. A long single word steps the title size down until it fits; a label taller than the card prints a warning. Needs the fonts in `fonts-local/`.
+- `art/og/src/`: the art. 12 new Magnific scenes, 3 cut from existing Webflow heroes; ids in `art/og/manifest.json`.
+- Webflow: uploaded as assets and set as each page's Open Graph image, including CMS templates (fallback per collection, list in the manifest). To change one: re-render, upload, and point the page at the new asset (Page settings → Open Graph image).
+- Social sites cache previews. After a change, re-scrape in Facebook's Sharing Debugger and LinkedIn's Post Inspector.
+
 ## Spleis-speilet (Dec 2026): the campaign mirrored on the site
 
 Campaign: [spleis.no/project/513075](https://www.spleis.no/project/513075) «Nødanrop for Nøttanrop».

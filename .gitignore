@@ -16,3 +16,6 @@ art/nye-glass/mockup/*-b.webp
 
 # finished carousel PNGs: regenerate with npm run carousel / carousel:del2 (kept out of git for the jsDelivr 50 MB limit)
 carousel/out/
+
+# share cards: regenerate with node art/og/render.js (the live copies are Webflow assets, see art/og/manifest.json)
+art/og/out/

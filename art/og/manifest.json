@@ -1,0 +1,37 @@
+{
+  "_": "Delekort (og:image). Source art per card: Magnific creation ids (project «& nan - Nøttanrop») or the Webflow hero it was cut from. Webflow asset ids are what each page's Open Graph setting points at.",
+  "kilder": {
+    "hjem":           { "magnific": "5jB7lg9Kxe", "fra": "P35ny1G42C (expanded 512 px of sky to the left so the label clears the jar)" },
+    "produkter":      { "magnific": "s7a69bRl8e" },
+    "om-oss":         { "magnific": "cpOIWiZ0eP" },
+    "kontakt":        { "magnific": "rgty1bextc" },
+    "faq":            { "magnific": "ks8Jkx216B" },
+    "allergen":       { "magnific": "s7aNsOfl8e" },
+    "presse":         { "magnific": "CqTxCLhEEy" },
+    "samarbeid":      { "magnific": "fH0rfUsCDY" },
+    "investor":       { "magnific": "gOCig0xSXO" },
+    "praktisk":       { "magnific": "DoNaDLypcl", "brukt_av": ["kjopsvilkar", "angrerett", "personvern", "cookies"] },
+    "notteverden":    { "magnific": "SyE3S8hUb8" },
+    "404":            { "magnific": "ks8JkdQ16B" },
+    "forhandlere":    { "webflow": "nan-hero-forhandlere-fredheim-2x.webp" },
+    "nottekjokkenet": { "webflow": "nan-hero-nottekjokkenet-vinter-1440.webp" },
+    "fjordnotater":   { "webflow": "nan-hero-fjordnotat-hallangspollen.webp" }
+  },
+  "webflow_assets": {
+    "hjem": "6b1177d95a8c51c878fb094d", "produkter": "6b1177ded24f493a7c12c144", "om-oss": "6b1177ddd24f493a7c12c115",
+    "forhandlere": "6b1177d95b8ddfc581f1fa18", "notteverden": "6b1177dd26acdc54de540b22", "nottekjokkenet": "6b1177dd9bcf290a7d88ad90",
+    "fjordnotater": "6b1177d98d6ff5f0b370fdd3", "faq": "6b1177d8266117ac7cb3589f", "kontakt": "6b1177dc36af670a4e3379a3",
+    "samarbeid": "6b1177de26acdc54de540b7f", "presse": "6b1177dedab6e5dd994fc35e", "allergener": "6b1177d8d96e0e67957471cb",
+    "investor-b2b": "6b1177d9815702977aba276a", "kjopsvilkar": "6b1177da2d0504f20261eb6e", "angrerett": "6b1177d8356b47c4597c5f27",
+    "personvern": "6b1177dea84bdd535381d36a", "cookies": "6b1177d85a8c51c878fb092f", "404": "6b1177d8815702977aba271a"
+  },
+  "maler": {
+    "Produkter Template, Produktunivers Template, anmeldelser Template": "produkter",
+    "Forhandlere Template": "forhandlere",
+    "FAQ Template": "faq",
+    "nøtteverden Template, ingredienser Template": "notteverden",
+    "nøttekjøkkenet Template, oppskriftstagger, vanskelighetsgrader, bruksomrader": "nottekjokkenet",
+    "Kasse, Checkout (PayPal), Ordrebekreftelse, Password": "hjem",
+    "urørt": "fjordnotater Template (binds each note's hero-image), oppskriftskategorier Template (thumbnail-2), the old e-commerce Products/Categories/SKUs templates"
+  }
+}
