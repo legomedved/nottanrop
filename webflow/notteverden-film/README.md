@@ -33,3 +33,5 @@ classes `nh-nv`, `nh-nv__img` and `nh-nv__art` (with the routes SVG inside).
   jsDelivr cache (that run found the kitchen arriving late on mobile; pictures are now requested two shots ahead).
   Webflow's own site bundle throws `l is not a function` on every page (also on the live site, also without the film);
   it is not the film's, and the check notes it instead of failing on it.
+- 2026-12-03: live (gate 3, Lego's yes): published to nottanrop.no, www.nottanrop.no, xn--nttanrop-54a.no and www, at
+  `b851a34`. `tools/film-test.js --url https://www.nottanrop.no/notteverden`: all 47 checks pass, run twice.
