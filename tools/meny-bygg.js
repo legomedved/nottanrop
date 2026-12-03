@@ -10,13 +10,18 @@ const dir = path.join(rot, "webflow/meny");
 const kilde = fs.readFileSync(path.join(dir, "meny.html"), "utf8");
 const css = fs.readFileSync(path.join(dir, "meny.css"), "utf8");
 
+let nr = 0; // each inlined copy gets its own ids: a closed dropdown is display:none, and ids inside it can't be borrowed
 const ikon = (navn) => {
-  const f = path.join(dir, "ikoner", `nan-ico-${navn}-48.svg`);
+  const n = `${navn.replace(/^nan-/, "")}-${++nr}`;
+  const f = path.join(dir, "ikoner", `${navn}.svg`);
   return fs.readFileSync(f, "utf8").trim()
     .replace("<svg ", '<svg aria-hidden="true" focusable="false" ')
-    .replace(/<title>.*?<\/title>/, "");
+    .replace(/<title>.*?<\/title>/, "")
+    // every inlined file gets its own filter ids, so two glyphs never share one
+    .replace(/id="([^"]+)"/g, (_, id) => `id="${n}-${id}"`)
+    .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${n}-${id})`);
 };
-const fyll = (s) => s.replace(/\{\{ikon:([a-z-]+)\}\}/g, (_, n) => ikon(n));
+const fyll = (s) => s.replace(/\{\{fil:([a-z-]+)\}\}/g, (_, n) => ikon(n));
 const del = (navn) => {
   const m = kilde.match(new RegExp(`<!-- DEL ${navn} -->([\\s\\S]*?)<!-- /DEL -->`));
   if (!m) throw new Error(`Fant ikke DEL ${navn}`);

@@ -1,6 +1,11 @@
-/* Nøttanrop · meny (proposal, 3 Dec 2026)
-   "Innholdet": the menu as the contents page of a printed booklet.
-   Cream paper, brown-black ink, one hard offset shadow, a few line icons.
+/* Nøttanrop · meny (proposal v2, 3 Dec 2026)
+   "Innholdet": the menu as the contents page of a printed 1960s booklet,
+   in the same Håndverk language as the FAQ teaser, Nøttpost and the footer
+   (webflow/site/handverk.css) and the «klipp og lim» products hero:
+     riso emblems (two plates, off register, speckled ink)   tools/meny-ikoner.py
+     riso UI glyphs for close and arrows                      tools/ikon-riso.py
+     ink border + hard 4–8 px offset shadow, double rules, wavy underline on hover,
+     the nøtt-nød line cut as a ticket stub, product names double-printed in their own colour.
    Two parts share this file:
      .nm-ark      the Ressurser dropdown (desktop)
      .nm-meny     the fullscreen menu (all widths)
@@ -11,142 +16,155 @@
   --nm-paper: #FBF7F3;
   --nm-almond: #F5E0C6;
   --nm-brown: #5A3A1C;
-  --nm-camel: #C49A6C;
   --nm-orange: #FF7A2A;
   --nm-orange-d: #CC6121;
-  --nm-red: #E23C2E;
-  --nm-aqua: #BEE6DB;
+  --nm-red-d: #B43024;
+  --nm-ease: cubic-bezier(.2,.8,.2,1);
+  --nm-spring: cubic-bezier(.3,1.5,.5,1);
   --nm-display: "Recoleta", "Fraunces", Georgia, serif;
   --nm-body: "DM Sans", "Dmsans Variablefont Opsz Wght", system-ui, sans-serif;
-  --nm-mono: "Space Mono", "Dmmono", ui-monospace, Menlo, monospace;
-  --ico-ink: var(--nm-ink);
+  --nm-mono: "Dmmono", "Space Mono", ui-monospace, Menlo, monospace;
   color: var(--nm-ink);
   font-family: var(--nm-body);
   -webkit-font-smoothing: antialiased;
 }
 .nm-ark *, .nm-meny * { box-sizing: border-box; }
 .nm-ark a, .nm-meny a { color: inherit; text-decoration: none; }
-.nm-ark svg, .nm-meny svg { display: block; flex: none; }
+.nm-ark svg, .nm-meny svg { display: block; flex: none; overflow: visible; }
+.nm-ark p, .nm-meny p { margin: 0; }
 
-/* shared bits ------------------------------------------------------------ */
+/* ---- shared ----------------------------------------------------------- */
+
+/* label: mono, red-brown, double rule underneath (the footer titles' rule) */
 .nm-etikett {
-  display: flex; align-items: center; gap: .6rem;
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.2rem !important;
   font: 700 .72rem/1 var(--nm-mono);
   letter-spacing: .14em; text-transform: uppercase;
-  color: var(--nm-orange-d);
+  color: var(--nm-red-d);
 }
-.nm-etikett::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; }
+.nm-etikett::after {
+  content: ""; display: block; width: 2.4rem; height: 3px; margin-top: .55rem;
+  border-top: 2px solid var(--nm-orange); border-bottom: 1px solid var(--nm-orange);
+}
 
-.nm-lenke { position: relative; display: inline-block; }
-.nm-lenke::after { /* the ink underline that draws itself */
-  content: ""; position: absolute; left: 0; right: 0; bottom: -.08em; height: 2px;
-  background: var(--nm-orange); transform: scaleX(0); transform-origin: left;
-  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+/* links: a wavy orange underline, as in the footer */
+.nm-lenke {
+  text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px; text-underline-offset: .28em;
+  transition: text-decoration-color .25s ease;
 }
-a:hover > .nm-lenke::after, a:focus-visible > .nm-lenke::after,
-a.nm-lenke:hover::after, a.nm-lenke:focus-visible::after,
-a[aria-current="page"] > .nm-lenke::after, a.nm-lenke[aria-current="page"]::after { transform: scaleX(1); }
+a:hover > .nm-lenke, a:focus-visible > .nm-lenke, a:hover .nm-utforsk_tittel .nm-lenke,
+a.nm-lenke:hover, a.nm-lenke:focus-visible,
+a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
+  text-decoration-color: var(--nm-orange); text-decoration-style: wavy;
+}
 .nm-ark a:focus-visible, .nm-meny a:focus-visible, .nm-meny button:focus-visible {
   outline: 3px solid var(--nm-orange); outline-offset: 4px; border-radius: 4px;
 }
 
-.nm-nod { /* Ved nøtt-nød strip */
-  display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem;
+/* Utforsk rows: emblem + title + one line */
+.nm-utforsk { display: grid; gap: .2rem; }
+.nm-utforsk_rad {
+  display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center;
+  padding: .45rem .6rem .45rem .2rem; margin-left: -.2rem; border-radius: .9rem;
+}
+.nm-utforsk_rad > svg { width: 4rem; height: 4rem; transition: transform .45s var(--nm-spring); }
+.nm-utforsk_rad:nth-child(1) > svg { transform: rotate(-4deg); }
+.nm-utforsk_rad:nth-child(2) > svg { transform: rotate(3deg); }
+.nm-utforsk_rad:nth-child(3) > svg { transform: rotate(-2deg); }
+.nm-utforsk_rad:hover > svg, .nm-utforsk_rad:focus-visible > svg { transform: rotate(0) scale(1.08) translateY(-2px); }
+.nm-utforsk_tittel { display: block; font: 600 1.4rem/1.1 var(--nm-display); }
+.nm-utforsk_tekst { display: block; margin-top: .25rem; font-size: .92rem; line-height: 1.35; color: var(--nm-brown); }
+
+.nm-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.nm-liste a { font: 600 1.14rem/1.15 var(--nm-display); }
+
+/* Ved nøtt-nød: a ticket stub, notched at both ends, perforated where it tears off */
+.nm-nod {
+  position: relative; isolation: isolate;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem;
+  padding: .9rem 2.2rem;
+}
+.nm-nod::before { /* the ticket */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--nm-almond);
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 .7rem, #000 .74rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 .7rem, #000 .74rem) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, #0000 .7rem, #000 .74rem) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 .7rem, #000 .74rem) right / 51% 100% no-repeat;
+}
+.nm-nod::after { /* perforation */
+  content: ""; position: absolute; left: 1.2rem; right: 1.2rem; top: 0; height: 2px;
+  background: radial-gradient(circle, var(--nm-paper) 1.4px, transparent 1.9px) 0 50% / 8px 2px repeat-x;
 }
 .nm-nod_tittel {
-  display: flex; align-items: center; gap: .7rem; margin: 0;
-  font: 600 1.2rem/1.1 var(--nm-display); color: var(--nm-ink);
+  display: flex; align-items: center; gap: .6rem;
+  font: 600 1.25rem/1.1 var(--nm-display); color: var(--nm-ink);
 }
-.nm-nod_tittel svg { width: 2rem; height: 2rem; }
+.nm-nod_tittel > svg { width: 2.6rem; height: 2.6rem; margin: -.4rem 0; transform: rotate(-6deg); }
 .nm-nod_lenker { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-left: auto; }
 .nm-nod_lenke {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font: 700 .82rem/1 var(--nm-mono); letter-spacing: .04em; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: .55rem;
+  font: 700 .86rem/1 var(--nm-mono); letter-spacing: .03em; white-space: nowrap;
 }
-.nm-nod_lenke svg { width: 1.6rem; height: 1.6rem; }
+.nm-nod_lenke > svg { width: 2.2rem; height: 2.2rem; transition: transform .35s var(--nm-spring); }
+.nm-nod_lenke:hover > svg { transform: rotate(-10deg) scale(1.06); }
 
 /* =========================================================================
-   1. Ressurser dropdown
+   1. Ressurser dropdown: a sheet of paper laid on the page
    ========================================================================= */
 .nm-ark {
-  position: relative; isolation: isolate;
-  width: min(68rem, calc(100vw - 4rem));
-  padding: 2rem 2.2rem 0;
-  border: 2.5px solid var(--nm-ink);
-  border-radius: 6px 5px 7px 5px;
+  position: relative;
+  width: min(66rem, calc(100vw - 4rem));
+  padding: 1.9rem 2.2rem 1.4rem;
+  background: var(--nm-paper);
+  border: 2px solid var(--nm-ink);
+  border-radius: 4px;
+  box-shadow: 8px 10px 0 var(--nm-ink), 0 24px 40px rgba(27,17,8,.25);
 }
-.nm-ark::before, .nm-ark::after {
-  content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: inherit;
-}
-.nm-ark::before { /* halftone shadow, the same move as the cards on the home page */
-  inset: -2.5px;
-  background: radial-gradient(circle, var(--nm-ink) 0 1.3px, transparent 1.8px) 0 0 / 7px 7px;
-  transform: translate(10px, 10px); opacity: .55;
-}
-.nm-ark::after { inset: 0; background: var(--nm-paper); } /* the paper, painted over the dots */
 .nm-ark_grid {
-  display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 0 2.4rem;
-  padding-bottom: 1.8rem;
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 0 2.4rem;
+  padding-bottom: 1.6rem;
 }
-.nm-ark_kol + .nm-ark_kol { border-left: 1.5px dashed rgba(27,17,8,.22); padding-left: 2.4rem; }
-
-.nm-utforsk { display: grid; gap: .35rem; }
-.nm-utforsk_rad {
-  display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: center;
-  padding: .7rem .8rem .7rem .5rem; margin-left: -.5rem; border-radius: 6px;
-  transition: background-color .25s ease;
-}
-.nm-utforsk_rad:hover, .nm-utforsk_rad:focus-visible { background: var(--nm-almond); }
-.nm-utforsk_rad svg { width: 3rem; height: 3rem; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
-.nm-utforsk_rad:hover svg { transform: rotate(-6deg) translateY(-2px); }
-.nm-utforsk_tittel { display: block; font: 600 1.35rem/1.1 var(--nm-display); }
-.nm-utforsk_tekst { display: block; margin-top: .25rem; font-size: .9rem; line-height: 1.35; color: var(--nm-brown); }
-
-.nm-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
-.nm-liste a { font: 600 1.12rem/1.15 var(--nm-display); }
-
-.nm-ark .nm-nod {
-  margin: 0 -2.2rem; padding: 1.05rem 2.2rem;
-  border-top: 2.5px solid var(--nm-ink);
-  background: var(--nm-almond);
-  border-radius: 0 0 5px 5px;
-}
+.nm-ark_kol + .nm-ark_kol { border-left: 2px dashed rgba(90,58,28,.35); padding-left: 2.4rem; }
+.nm-ark .nm-nod { margin: 0 -.8rem; }
 
 /* =========================================================================
    2. Fullscreen menu
    ========================================================================= */
 .nm-meny {
+  --pad: clamp(1.25rem, 4.2vw, 4.4rem);
   position: fixed; inset: 0; z-index: 9000;
   display: flex; flex-direction: column;
   overflow-y: auto; overscroll-behavior: contain;
   background: var(--nm-paper);
-  padding: clamp(1.25rem, 3vw, 2.6rem) clamp(1.25rem, 4.2vw, 4.4rem) 0;
+  padding: clamp(1.1rem, 2.6vw, 2.2rem) var(--pad) clamp(1.1rem, 2.4vw, 2rem);
 }
 .nm-meny[hidden] { display: none; }
 
-.nm-meny_topp {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding-bottom: clamp(1rem, 2vw, 1.6rem);
-  border-bottom: 2.5px solid var(--nm-ink);
-}
-.nm-meny_logo { /* the real logotype, inked brown-black */
+.nm-meny_topp { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nm-meny_logo { /* the real logotype, in key ink */
   display: block; height: clamp(1.6rem, 2.2vw, 2.2rem); aspect-ratio: 1272 / 184;
   background: var(--nm-ink);
   -webkit-mask: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69b2d5b0ef9f7635b3a95c63_nan-logo_final-beige.svg") left center / contain no-repeat;
           mask: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69b2d5b0ef9f7635b3a95c63_nan-logo_final-beige.svg") left center / contain no-repeat;
 }
 .nm-meny_lukk {
-  display: inline-flex; align-items: center; gap: .6rem;
-  padding: .7rem 1.1rem .7rem 1.2rem; border-radius: 999px;
-  background: var(--nm-paper); color: var(--nm-ink);
-  border: 2.5px solid var(--nm-ink); box-shadow: 4px 4px 0 var(--nm-ink);
-  font: 700 .82rem/1 var(--nm-mono); letter-spacing: .08em; text-transform: uppercase;
-  cursor: pointer; transition: transform .2s, box-shadow .2s;
+  display: inline-flex; align-items: center; gap: .7rem;
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--nm-ink);
+  font: 700 .8rem/1 var(--nm-mono); letter-spacing: .14em; text-transform: uppercase;
 }
-.nm-meny_lukk:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--nm-ink); }
-.nm-meny_lukk:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--nm-ink); }
-.nm-meny_lukk svg { width: 1rem; height: 1rem; }
+.nm-meny_lukk:focus-visible { border-radius: 999px; }
+.nm-meny_lukk > svg { width: 3.4rem; height: 3.4rem; transition: transform .4s var(--nm-spring); }
+.nm-meny_lukk:hover > svg { transform: rotate(90deg); }
+
+/* the mast: two rules with a line of mono between, like the paste-up headline */
+.nm-mast {
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin-top: clamp(.9rem, 2vw, 1.4rem) !important;
+  padding: .4rem 0; border-block: 2px solid var(--nm-ink);
+  font: 700 .68rem/1.2 var(--nm-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--nm-brown);
+}
 
 .nm-meny_grid {
   flex: 1;
@@ -154,104 +172,110 @@ a[aria-current="page"] > .nm-lenke::after, a.nm-lenke[aria-current="page"]::afte
   align-content: center;
   padding: clamp(1.8rem, 5vh, 4rem) 0;
 }
-.nm-meny_kol + .nm-meny_kol { border-left: 1.5px dashed rgba(27,17,8,.22); padding-left: clamp(2rem, 4vw, 4.5rem); }
+.nm-meny_kol + .nm-meny_kol { border-left: 2px dashed rgba(90,58,28,.35); padding-left: clamp(2rem, 4vw, 4.5rem); }
 
-/* Glassene: the products, big, each with its lid colour */
-.nm-glass { list-style: none; margin: 0 0 2rem; padding: 0; }
-.nm-glass li + li { border-top: 1.5px solid rgba(27,17,8,.14); }
+/* Glassene: the products, big, each with its lid */
+.nm-glass { list-style: none; margin: 0 0 2.2rem; padding: 0; }
+.nm-glass li + li { border-top: 1.5px solid rgba(90,58,28,.22); }
 .nm-glass a {
-  display: flex; align-items: center; gap: clamp(.8rem, 1.4vw, 1.2rem);
-  padding: clamp(.55rem, 1.3vh, .9rem) 0;
+  display: flex; align-items: flex-start; gap: clamp(.9rem, 1.5vw, 1.3rem);
+  padding: clamp(.6rem, 1.5vh, 1rem) 0;
 }
+/* the lid: accent plate, with the ink ring printed a little off it */
 .nm-lokk {
-  flex: none; width: clamp(1.15rem, 1.6vw, 1.5rem); aspect-ratio: 1; border-radius: 50%;
-  background: var(--a); border: 2.5px solid var(--nm-ink);
-  box-shadow: 2px 2px 0 var(--nm-ink);
-  transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+  position: relative; flex: none;
+  width: clamp(1.25rem, 1.7vw, 1.6rem); aspect-ratio: 1;
+  margin-top: clamp(.55rem, 1.45vw, 1.45rem); /* centred on the name's x-height, not on name + tagline */
+  border-radius: 51% 49% 52% 48% / 49% 52% 48% 51%;
+  background: var(--a);
+  transition: transform .5s var(--nm-spring);
 }
-.nm-glass a:hover .nm-lokk { transform: rotate(160deg) scale(1.12); }
-.nm-glass_navn { font: 600 clamp(2rem, 4.2vw, 4.4rem)/1 var(--nm-display); letter-spacing: -.01em; }
-.nm-glass_navn.nm-lenke::after { background: var(--a); height: 3px; bottom: -.04em; }
-.nm-glass_linje {
-  margin-left: auto; padding-left: 1rem; text-align: right;
-  font: 400 .78rem/1.3 var(--nm-mono); color: var(--nm-brown);
-  opacity: 0; transform: translateX(-.4rem); transition: opacity .3s, transform .3s;
+.nm-lokk::after {
+  content: ""; position: absolute; inset: 0; border-radius: 48% 52% 49% 51% / 52% 48% 51% 49%;
+  border: 2.5px solid var(--nm-ink); transform: translate(-2px, -1.5px);
 }
-.nm-glass a:hover .nm-glass_linje, .nm-glass a:focus-visible .nm-glass_linje { opacity: 1; transform: none; }
+.nm-glass a:hover .nm-lokk { transform: rotate(160deg); }
+/* the name: on hover the product's colour plate prints under it, off register */
+.nm-glass_navn {
+  position: relative; isolation: isolate;
+  font: 600 clamp(2rem, 4.2vw, 4.4rem)/1 var(--nm-display); letter-spacing: -.02em;
+}
+.nm-glass_navn::before {
+  content: attr(data-t); position: absolute; inset: 0; z-index: -1;
+  color: var(--a); transform: translate(0, 0); opacity: 0;
+  transition: transform .4s var(--nm-ease), opacity .2s;
+}
+.nm-glass a:hover .nm-glass_navn::before, .nm-glass a:focus-visible .nm-glass_navn::before {
+  opacity: 1; transform: translate(.045em, .035em);
+}
+.nm-glass_tekst { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.nm-glass_linje { font: 400 .78rem/1.3 var(--nm-mono); letter-spacing: .02em; color: var(--nm-brown); }
 
-.nm-knapp { /* = hj-knapp on the home page */
-  display: inline-flex; align-items: center; gap: .6rem;
-  padding: .85rem 1.25rem; border-radius: 999px;
+/* the button: as the FAQ teaser's, slightly crooked until touched */
+.nm-knapp {
+  display: inline-flex; align-items: center; gap: .7rem;
+  padding: .45rem .5rem .45rem 1.3rem; border-radius: 999px;
   background: var(--nm-orange); color: var(--nm-ink) !important;
-  font: 700 .86rem/1 var(--nm-mono); white-space: nowrap;
-  border: 2.5px solid var(--nm-ink); box-shadow: 4px 4px 0 var(--nm-ink);
-  transition: transform .2s, box-shadow .2s;
+  font: 700 .88rem/1 var(--nm-mono); white-space: nowrap;
+  border: 2px solid var(--nm-ink); box-shadow: 4px 5px 0 var(--nm-ink);
+  transform: rotate(-1.5deg); transition: transform .3s var(--nm-spring), box-shadow .3s;
 }
-.nm-knapp:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--nm-ink); }
-.nm-knapp:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--nm-ink); }
-.nm-knapp span[aria-hidden] { transition: transform .25s; }
-.nm-knapp:hover span[aria-hidden] { transform: translateX(3px); }
+.nm-knapp > svg { width: 2.3rem; height: 2.3rem; }
+.nm-knapp:hover { transform: rotate(0) translateY(-2px); box-shadow: 5px 7px 0 var(--nm-ink); }
 
-/* Utforsk: the three places to wander */
-.nm-meny .nm-utforsk { gap: clamp(.4rem, 1.4vh, 1rem); }
-.nm-meny .nm-utforsk_rad { grid-template-columns: 3.4rem 1fr; padding: .6rem .8rem .6rem .5rem; }
-.nm-meny .nm-utforsk_rad svg { width: 3.4rem; height: 3.4rem; }
+.nm-meny .nm-utforsk { gap: clamp(.3rem, 1.2vh, .8rem); }
+.nm-meny .nm-utforsk_rad { grid-template-columns: 4.6rem 1fr; }
+.nm-meny .nm-utforsk_rad > svg { width: 4.6rem; height: 4.6rem; }
 .nm-meny .nm-utforsk_tittel { font-size: clamp(1.5rem, 2vw, 2rem); }
 .nm-meny .nm-utforsk_tekst { font-size: .95rem; }
 
-/* Nøttanrop + Praktisk: plain lists */
 .nm-meny .nm-liste { gap: .7rem; }
 .nm-meny .nm-liste a { font-size: clamp(1.15rem, 1.35vw, 1.4rem); }
 .nm-gruppe + .nm-gruppe { margin-top: 2.2rem; }
 
-/* bottom: Ved nøtt-nød + legal */
-.nm-meny_bunn {
-  margin: 0 calc(-1 * clamp(1.25rem, 4.2vw, 4.4rem));
-  padding: 1.2rem clamp(1.25rem, 4.2vw, 4.4rem) 1.4rem;
-  border-top: 2.5px solid var(--nm-ink);
-  background: var(--nm-almond);
-}
+.nm-meny_bunn .nm-nod { margin: 0 calc(-1 * var(--pad) / 2); }
 .nm-meny_juss {
-  display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .9rem; padding-top: .8rem;
-  border-top: 1.5px dashed rgba(27,17,8,.22);
+  display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; margin-top: .9rem; padding: 0 .3rem;
   font: 400 .72rem/1.3 var(--nm-mono); color: var(--nm-brown);
 }
-.nm-meny_juss a:hover { color: var(--nm-ink); text-decoration: underline; text-underline-offset: .2em; }
+.nm-meny_juss a:hover { color: var(--nm-ink); text-decoration: underline wavy var(--nm-orange); text-underline-offset: .25em; }
 
 /* entrance: the sheet is laid down, then the ink arrives */
 @media (prefers-reduced-motion: no-preference) {
-  .nm-meny.is-apen { animation: nmArk .45s cubic-bezier(.2,.8,.2,1) both; }
-  .nm-meny.is-apen .nm-meny_kol { animation: nmInn .5s cubic-bezier(.2,.8,.2,1) both; }
+  .nm-meny.is-apen { animation: nmArk .45s var(--nm-ease) both; }
+  .nm-meny.is-apen .nm-meny_kol { animation: nmInn .5s var(--nm-ease) both; }
   .nm-meny.is-apen .nm-meny_kol:nth-child(2) { animation-delay: .06s; }
   .nm-meny.is-apen .nm-meny_kol:nth-child(3) { animation-delay: .12s; }
-  .nm-ark.is-apen { animation: nmInn .3s cubic-bezier(.2,.8,.2,1) both; }
+  .nm-ark.is-apen { animation: nmInn .3s var(--nm-ease) both; }
 }
 @keyframes nmArk { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes nmInn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* ---- tablet ---- */
 @media (max-width: 991px) {
-  .nm-meny_grid { grid-template-columns: 1fr 1fr; gap: 2.4rem 2.4rem; }
+  .nm-meny_grid { grid-template-columns: 1fr 1fr; gap: 2.4rem; }
   .nm-meny_kol:first-child { grid-column: 1 / -1; }
   .nm-meny_kol + .nm-meny_kol { border-left: 0; padding-left: 0; }
-  .nm-meny_kol:nth-child(3) { border-left: 1.5px dashed rgba(27,17,8,.22); padding-left: 2.4rem; }
-  .nm-glass_linje { opacity: 1; transform: none; }
+  .nm-meny_kol:nth-child(3) { border-left: 2px dashed rgba(90,58,28,.35); padding-left: 2.4rem; }
 }
 /* ---- phone ---- */
 @media (max-width: 767px) {
-  .nm-meny_grid { grid-template-columns: 1fr; gap: 2.2rem; padding: 1.6rem 0 2rem; }
+  .nm-meny_grid { grid-template-columns: 1fr; gap: 2rem; padding: 1.6rem 0 2rem; align-content: start; }
   .nm-meny_kol:nth-child(3) { border-left: 0; padding-left: 0; }
-  .nm-meny_kol + .nm-meny_kol { border-top: 1.5px dashed rgba(27,17,8,.22); padding-top: 1.8rem; }
-  .nm-glass { margin-bottom: 1.4rem; }
-  .nm-glass_navn { font-size: 2.1rem; }
-  .nm-glass_linje { display: none; }
-  .nm-meny .nm-utforsk_rad { grid-template-columns: 2.8rem 1fr; }
-  .nm-meny .nm-utforsk_rad svg { width: 2.8rem; height: 2.8rem; }
+  .nm-meny_kol + .nm-meny_kol { border-top: 2px dashed rgba(90,58,28,.35); padding-top: 1.8rem; }
+  .nm-glass { margin-bottom: 1.6rem; }
+  .nm-glass_navn { font-size: 2.15rem; }
+  .nm-lokk { margin-top: .6rem; }
+  .nm-glass_linje { font-size: .72rem; }
+  .nm-meny .nm-utforsk_rad { grid-template-columns: 3.6rem 1fr; }
+  .nm-meny .nm-utforsk_rad > svg { width: 3.6rem; height: 3.6rem; }
   .nm-meny .nm-utforsk_tittel { font-size: 1.45rem; }
   .nm-meny_kol.nm-meny_sma { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
   .nm-meny_sma .nm-gruppe + .nm-gruppe { margin-top: 0; }
-  .nm-meny_lukk span { display: none; }
-  .nm-meny_lukk { padding: .75rem; }
+  .nm-meny_lukk > span { display: none; }
+  .nm-meny_lukk > svg { width: 3rem; height: 3rem; }
+  .nm-mast span + span { display: none; }
+  .nm-nod { padding: 1rem 1.6rem; }
   .nm-nod_lenker { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 <!-- Nøttanrop · meny (proposal, 3 Dec 2026). Source markup.
-     {{ikon:name}} is replaced with webflow/meny/ikoner/nan-ico-<name>-48.svg by tools/meny-bygg.js.
+     {{fil:name}} is replaced with webflow/meny/ikoner/<name>.svg (inlined) by tools/meny-bygg.js.
      Two parts, split by the DEL markers: the Ressurser dropdown and the fullscreen menu. -->
 
 <!-- DEL ressurser -->
@@ -9,17 +9,17 @@
       <p class="nm-etikett">Utforsk</p>
       <div class="nm-utforsk">
         <a class="nm-utforsk_rad" href="/notteverden">
-          {{ikon:notteverden}}
+          {{fil:nan-emb-notteverden}}
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
           <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
         </a>
         <a class="nm-utforsk_rad" href="/nottekjokkenet">
-          {{ikon:kjokken}}
+          {{fil:nan-emb-kjokken}}
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
           <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
         </a>
         <a class="nm-utforsk_rad" href="/fjordnotater">
-          {{ikon:fjordnotater}}
+          {{fil:nan-emb-fjordnotater}}
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Fjordnotater</span></span>
           <span class="nm-utforsk_tekst">Små tekster fra Oslofjorden</span></span>
         </a>
@@ -43,10 +43,10 @@
     </div>
   </div>
   <div class="nm-nod">
-    <p class="nm-nod_tittel">{{ikon:sirene}} Ved nøtt-nød – ring oss.</p>
+    <p class="nm-nod_tittel">{{fil:nan-emb-sirene}} Ved nøtt-nød – ring oss.</p>
     <div class="nm-nod_lenker">
-      <a class="nm-nod_lenke" href="tel:+4792970305">{{ikon:ring}}<span class="nm-lenke">929 70 305</span></a>
-      <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{ikon:epost}}<span class="nm-lenke">hei@nottanrop.no</span></a>
+      <a class="nm-nod_lenke" href="tel:+4792970305">{{fil:nan-ico-ring-riso}}<span class="nm-lenke">929 70 305</span></a>
+      <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{fil:nan-ico-epost-riso}}<span class="nm-lenke">hei@nottanrop.no</span></a>
     </div>
   </div>
 </div>
@@ -58,36 +58,38 @@
     <a href="/" aria-label="Nøttanrop, til forsiden"><span class="nm-meny_logo" aria-hidden="true"></span></a>
     <button class="nm-meny_lukk" type="button" data-nm-lukk>
       <span>Lukk</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      {{fil:nan-ico-lukk-riso}}
     </button>
   </div>
+
+  <p class="nm-mast" aria-hidden="true"><span>Innhold</span><span>Nøttanrop · Est. 2025</span></p>
 
   <nav class="nm-meny_grid" aria-label="Hovedmeny">
     <div class="nm-meny_kol">
       <p class="nm-etikett">Glassene</p>
       <ul class="nm-glass">
-        <li><a href="/product/mandelykke" style="--a:#FF7A2A"><span class="nm-lokk"></span><span class="nm-glass_navn nm-lenke">Mandelykke</span><span class="nm-glass_linje">100% mandelsmør, 0% tull</span></a></li>
-        <li><a href="/product/cashewdrom" style="--a:#BEE6DB"><span class="nm-lokk"></span><span class="nm-glass_navn nm-lenke">Cashewdrøm</span><span class="nm-glass_linje">Cashew-kokos pålegg som redder dagen</span></a></li>
-        <li><a href="/product/sunntella" style="--a:#E23C2E"><span class="nm-lokk"></span><span class="nm-glass_navn nm-lenke">Sunntella</span><span class="nm-glass_linje">Hasselnøtt pålegg uten drama</span></a></li>
+        <li><a href="/product/mandelykke" style="--a:#FF7A2A"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Mandelykke">Mandelykke</span><span class="nm-glass_linje">100% mandelsmør, 0% tull</span></span></a></li>
+        <li><a href="/product/cashewdrom" style="--a:#BEE6DB"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Cashewdrøm">Cashewdrøm</span><span class="nm-glass_linje">Cashew-kokos pålegg som redder dagen</span></span></a></li>
+        <li><a href="/product/sunntella" style="--a:#E23C2E"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Sunntella">Sunntella</span><span class="nm-glass_linje">Hasselnøtt pålegg uten drama</span></span></a></li>
       </ul>
-      <a class="nm-knapp" href="/produkter">Alle glass og gledespakker <span aria-hidden="true">→</span></a>
+      <a class="nm-knapp" href="/produkter">Alle glass og gledespakker {{fil:nan-ico-hoyre-riso}}</a>
     </div>
 
     <div class="nm-meny_kol">
       <p class="nm-etikett">Utforsk</p>
       <div class="nm-utforsk">
         <a class="nm-utforsk_rad" href="/notteverden">
-          {{ikon:notteverden}}
+          {{fil:nan-emb-notteverden}}
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
           <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
         </a>
         <a class="nm-utforsk_rad" href="/nottekjokkenet">
-          {{ikon:kjokken}}
+          {{fil:nan-emb-kjokken}}
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
           <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
         </a>
         <a class="nm-utforsk_rad" href="/fjordnotater">
-          {{ikon:fjordnotater}}
+          {{fil:nan-emb-fjordnotater}}
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Fjordnotater</span></span>
           <span class="nm-utforsk_tekst">Små tekster fra Oslofjorden</span></span>
         </a>
@@ -118,10 +120,10 @@
 
   <div class="nm-meny_bunn">
     <div class="nm-nod">
-      <p class="nm-nod_tittel">{{ikon:sirene}} Ved nøtt-nød – ring oss.</p>
+      <p class="nm-nod_tittel">{{fil:nan-emb-sirene}} Ved nøtt-nød – ring oss.</p>
       <div class="nm-nod_lenker">
-        <a class="nm-nod_lenke" href="tel:+4792970305">{{ikon:ring}}<span class="nm-lenke">929 70 305</span></a>
-        <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{ikon:epost}}<span class="nm-lenke">hei@nottanrop.no</span></a>
+        <a class="nm-nod_lenke" href="tel:+4792970305">{{fil:nan-ico-ring-riso}}<span class="nm-lenke">929 70 305</span></a>
+        <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{fil:nan-ico-epost-riso}}<span class="nm-lenke">hei@nottanrop.no</span></a>
       </div>
     </div>
     <div class="nm-meny_juss">
