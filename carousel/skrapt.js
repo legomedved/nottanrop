@@ -76,7 +76,6 @@ slides.push(`<section class="slide s-intro">
     <path d="M100 8C46 8 14 64 14 132c0 62 34 108 70 122l-6 430c0 18 9 28 22 28s22-10 22-28l-6-430c36-14 70-60 70-122C186 64 154 8 100 8z"/>
     <path class="dollop" d="M48 120c10-34 40-52 62-46 14-16 44-8 50 16 18 10 18 38 0 50-16 26-82 30-104 4-14-4-16-18-8-24z"/>
   </svg>
-  <p class="foot mono">Alle tall er regnet ut fra våre egne data. Ingenting gjettet.</p>
 </section>`);
 
 // 04 · top artist: salt
