@@ -178,7 +178,7 @@ veganske vaffelrøre" with a link. Lego decides; he may also have a family batte
 
 - **Spain: Reus, the vines and the hazel** (Lego's half-remembered story; sourced 3 Dec, all pages read, key quotes
   re-checked). Not Sunntella copy as it stands: our hazelnuts are from Turkey, so this is a story about hazel, not
-  about our nuts. A candidate for Nøtteverden or the hazelnut ingredient page, if Lego wants it.
+  about our nuts. Lego (3 Dec): use it where it matters more; drafted in `hasselnott-notteverden.md`.
   - Reus (Camp de Tarragona) was a centre of the brandy trade: «el primer centre de cotització, i els altres eren París
     i Londres, d'on la dita de "Reus, París i Londres"» (ca.wikipedia «Reus»); academic support: Colomé-Ferrer &
     Ferrer Alòs, *Revista de Historia Industrial* 79 (2020).
