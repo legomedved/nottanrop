@@ -1,0 +1,135 @@
+<!-- Nøttanrop · meny (proposal, 3 Dec 2026). Source markup.
+     {{ikon:name}} is replaced with webflow/meny/ikoner/nan-ico-<name>-48.svg by tools/meny-bygg.js.
+     Two parts, split by the DEL markers: the Ressurser dropdown and the fullscreen menu. -->
+
+<!-- DEL ressurser -->
+<div class="nm-ark" role="presentation">
+  <div class="nm-ark_grid">
+    <div class="nm-ark_kol">
+      <p class="nm-etikett">Utforsk</p>
+      <div class="nm-utforsk">
+        <a class="nm-utforsk_rad" href="/notteverden">
+          {{ikon:notteverden}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
+          <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/nottekjokkenet">
+          {{ikon:kjokken}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
+          <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/fjordnotater">
+          {{ikon:fjordnotater}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Fjordnotater</span></span>
+          <span class="nm-utforsk_tekst">Små tekster fra Oslofjorden</span></span>
+        </a>
+      </div>
+    </div>
+    <div class="nm-ark_kol">
+      <p class="nm-etikett">Praktisk</p>
+      <ul class="nm-liste">
+        <li><a class="nm-lenke" href="/faq">Spørsmål og svar</a></li>
+        <li><a class="nm-lenke" href="/allergeninformasjon">Allergeninformasjon</a></li>
+        <li><a class="nm-lenke" href="/kontakt-oss">Kontaktskjema</a></li>
+      </ul>
+    </div>
+    <div class="nm-ark_kol">
+      <p class="nm-etikett">For bedrifter</p>
+      <ul class="nm-liste">
+        <li><a class="nm-lenke" href="/samarbeid">Samarbeid</a></li>
+        <li><a class="nm-lenke" href="/presse">Presse</a></li>
+        <li><a class="nm-lenke" href="/investor-b2b">Investor og B2B</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nm-nod">
+    <p class="nm-nod_tittel">{{ikon:sirene}} Ved nøtt-nød – ring oss.</p>
+    <div class="nm-nod_lenker">
+      <a class="nm-nod_lenke" href="tel:+4792970305">{{ikon:ring}}<span class="nm-lenke">929 70 305</span></a>
+      <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{ikon:epost}}<span class="nm-lenke">hei@nottanrop.no</span></a>
+    </div>
+  </div>
+</div>
+<!-- /DEL -->
+
+<!-- DEL fullskjerm -->
+<div class="nm-meny" id="nm-meny" role="dialog" aria-modal="true" aria-label="Meny" hidden>
+  <div class="nm-meny_topp">
+    <a href="/" aria-label="Nøttanrop, til forsiden"><span class="nm-meny_logo" aria-hidden="true"></span></a>
+    <button class="nm-meny_lukk" type="button" data-nm-lukk>
+      <span>Lukk</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <nav class="nm-meny_grid" aria-label="Hovedmeny">
+    <div class="nm-meny_kol">
+      <p class="nm-etikett">Glassene</p>
+      <ul class="nm-glass">
+        <li><a href="/product/mandelykke" style="--a:#FF7A2A"><span class="nm-lokk"></span><span class="nm-glass_navn nm-lenke">Mandelykke</span><span class="nm-glass_linje">100% mandelsmør, 0% tull</span></a></li>
+        <li><a href="/product/cashewdrom" style="--a:#BEE6DB"><span class="nm-lokk"></span><span class="nm-glass_navn nm-lenke">Cashewdrøm</span><span class="nm-glass_linje">Cashew-kokos pålegg som redder dagen</span></a></li>
+        <li><a href="/product/sunntella" style="--a:#E23C2E"><span class="nm-lokk"></span><span class="nm-glass_navn nm-lenke">Sunntella</span><span class="nm-glass_linje">Hasselnøtt pålegg uten drama</span></a></li>
+      </ul>
+      <a class="nm-knapp" href="/produkter">Alle glass og gledespakker <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="nm-meny_kol">
+      <p class="nm-etikett">Utforsk</p>
+      <div class="nm-utforsk">
+        <a class="nm-utforsk_rad" href="/notteverden">
+          {{ikon:notteverden}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
+          <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/nottekjokkenet">
+          {{ikon:kjokken}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
+          <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/fjordnotater">
+          {{ikon:fjordnotater}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Fjordnotater</span></span>
+          <span class="nm-utforsk_tekst">Små tekster fra Oslofjorden</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nm-meny_kol nm-meny_sma">
+      <div class="nm-gruppe">
+        <p class="nm-etikett">Nøttanrop</p>
+        <ul class="nm-liste">
+          <li><a class="nm-lenke" href="/om-oss">Om oss</a></li>
+          <li><a class="nm-lenke" href="/forhandlere">Forhandlere</a></li>
+          <li><a class="nm-lenke" href="/samarbeid">Samarbeid</a></li>
+          <li><a class="nm-lenke" href="/presse">Presse</a></li>
+          <li><a class="nm-lenke" href="/investor-b2b">Investor og B2B</a></li>
+        </ul>
+      </div>
+      <div class="nm-gruppe">
+        <p class="nm-etikett">Praktisk</p>
+        <ul class="nm-liste">
+          <li><a class="nm-lenke" href="/faq">Spørsmål og svar</a></li>
+          <li><a class="nm-lenke" href="/allergeninformasjon">Allergener</a></li>
+          <li><a class="nm-lenke" href="/kontakt-oss">Kontakt oss</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nm-meny_bunn">
+    <div class="nm-nod">
+      <p class="nm-nod_tittel">{{ikon:sirene}} Ved nøtt-nød – ring oss.</p>
+      <div class="nm-nod_lenker">
+        <a class="nm-nod_lenke" href="tel:+4792970305">{{ikon:ring}}<span class="nm-lenke">929 70 305</span></a>
+        <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{ikon:epost}}<span class="nm-lenke">hei@nottanrop.no</span></a>
+      </div>
+    </div>
+    <div class="nm-meny_juss">
+      <a href="/kjopsvilkar">Kjøpsvilkår</a>
+      <a href="/angrerett">Angrerett</a>
+      <a href="/personvernerklaering">Personvern</a>
+      <a href="/cookies">Informasjonskapsler</a>
+    </div>
+  </div>
+</div>
+<!-- /DEL -->
