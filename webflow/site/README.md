@@ -37,3 +37,5 @@ template SVGs, the home mask PNG and `drip-seams.js` / nanfix7.
 **To change it:** edit `drips.js`, commit and push, then point the registered script at the new commit
 (new version + SRI hash: `openssl dgst -sha384 -binary drips.js | openssl base64 -A`), then publish.
 `drip-seams.js` and `nanfix7-1.0.0.js` (on the older branch) are history.
+
+- **v3.1 (3 Dec):** the footer seam uses the same edge reader as the section seams, so a soft radial wash on the last section no longer hides its colour. Kontakt: the FAQ's brown now drips into the red footer instead of a cream band. Checked against all 99 sitemap pages: only Kontakt changes visibly.

@@ -179,7 +179,7 @@
     chain.forEach(function(el,k){ var a=applied.filter(function(x){ return x.el===el; })[0]; if(a) set(a,el,'z-index',String(3+chain.length-1-k)); });
     // last section melts into the footer
     var fw=D.querySelector('.footer-section_svg-wrapper'), tl=pw?tail():[], last=tl.length?tl[tl.length-1]:pw&&lastShown(pw);
-    if(fw && last){ var c=edgeColour(last), f={el:fw,undo:[]};
+    if(fw && last){ var c=edgeColour(last,'bottom'), f={el:fw,undo:[]};   // the same reader as the seams: a soft radial wash no longer hides the colour
       // the last section paints nothing and shares the footer's backdrop: cut the drops out of the footer instead,
       // so whatever is behind both (the page, Om oss' fixed night sky) shows through, colour-exact
       if(c===null && behind(last)===behind(fw)){ fw.classList.add('nan-cut'); }
