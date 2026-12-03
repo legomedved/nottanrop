@@ -20,6 +20,16 @@
   .section-produkt-hero_media img { width: min(360px, 70%); }
   @media (max-width: 767px) { .section-produkt-hero { padding: 88px 20px 40px; } .section-produkt-hero_container { grid-template-columns: 1fr; } .section-produkt-hero_lead { font-size: 18px; } }
   .rest { height: 60vh; display: grid; place-items: center; color: #c49a6c; font-family: "Space Mono"; }
+  /* the spine's sections, as Webflow will render them (Task 7 builds the real ones); text is sample text, not approved copy */
+  .slot { max-width: 1120px; margin: 0 auto; padding: 72px 32px; }
+  .slot h2 { font: 700 clamp(30px, 4vw, 48px)/1.05 "Fraunces", Georgia, serif; color: #1b1108; margin: 0 0 16px; }
+  .slot p { font-size: 18px; line-height: 1.55; max-width: 60ch; margin: 0 0 12px; }
+  .slot .eyebrow { font: 400 13px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: #cc6121; margin-bottom: 14px; }
+  .slot .plate-kommer { aspect-ratio: 16 / 7; border: 2px dashed #c49a6c; border-radius: 12px 7px 14px 8px; display: grid; place-items: center; font: 400 13px "Space Mono"; color: #c49a6c; margin-top: 20px; }
+  .ingr { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 24px; }
+  .ingr div { display: flex; gap: 16px; align-items: center; max-width: 380px; }
+  .ingr img { width: 80px; height: 80px; }
+  @media (max-width: 767px) { .slot { padding: 48px 20px; } }
 </style>
 </head>
 <body>
@@ -33,6 +43,53 @@
     </div>
     <div class="section-produkt-hero_media"><img id="glass" src="https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c03fb_6b086ddd4f39a731ff8aa3c0_nan-mandelykke-klistremerke-820.webp" alt="Mandelykke"></div>
   </div>
+</section>
+<section class="slot" data-nan-slot="time">
+  <div class="eyebrow">Tirsdag i skumringen</div>
+  <h2>Hver krukke har sin time</h2>
+  <div data-nan-timer></div>
+</section>
+<section class="slot" data-nan-slot="felt" data-nan-kilde="#utkast">
+  <div class="eyebrow">Feltet</div>
+  <h2>Mandeltrærne i Central Valley</h2>
+  <p>(eksempeltekst) Mandlene vokser i California, i Central Valley.</p>
+  <div class="plate-kommer">felt-plate kommer</div>
+</section>
+<section class="slot" data-nan-slot="skapning" data-nan-kilde="">
+  <div class="eyebrow">Skapningen</div>
+  <h2>Honningbien</h2>
+  <p>(skjult til faktaen har en kilde)</p>
+  <div class="plate-kommer">feltguide-plate kommer</div>
+</section>
+<section class="slot" data-nan-slot="smak">
+  <h2>Smaken</h2>
+  <p>(en seksjon Mandelykke ikke bruker: skal være skjult)</p>
+</section>
+<section class="slot" data-nan-slot="ingredienser">
+  <div class="eyebrow">Ingredienser</div>
+  <h2>To ting. Det er alt.</h2>
+  <div class="ingr">
+    <div><img src="../assets/nan-ill-mandel-160.webp" alt=""><p><b>Mandel.</b> (eksempeltekst) Hele smaken.</p></div>
+    <div><img src="../assets/nan-ill-salt-160.webp" alt=""><p><b>Salt.</b> (eksempeltekst) Så du kjenner den.</p></div>
+  </div>
+</section>
+<section class="slot" data-nan-slot="prosess">
+  <div class="eyebrow">Slik lages det</div>
+  <h2>Ristet, skilt, kvernet</h2>
+  <p>(eksempeltekst) Så går de på stein i rundt 11 timer, om natten.</p>
+</section>
+<section class="slot" data-nan-slot="skygge" data-nan-kilde="">
+  <h2>Skyggesiden</h2>
+  <p>(skjult til teksten har en kilde og Legos ja)</p>
+</section>
+<section class="slot" data-nan-slot="oppskrift">
+  <div class="eyebrow">Oppskrift</div>
+  <h2>En helt vanlig tirsdag</h2>
+  <p>(eksempeltekst)</p>
+</section>
+<section class="slot" data-nan-slot="gave">
+  <h2>Ta med et glass</h2>
+  <p>(eksempeltekst, ingen knapp)</p>
 </section>
 <div class="rest">(resten av produktsiden)</div>
 <script src="../node_modules/gsap/dist/gsap.min.js"></script>

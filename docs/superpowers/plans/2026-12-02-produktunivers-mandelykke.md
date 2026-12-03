@@ -131,7 +131,7 @@
 **Interfaces:**
 - Produces: `export const TIMER = [{ slug, navn, time, etikett }]`, six entries in this order: sunntella "Søndag morgen", cashewdrom-med-matcha "Morgentåke", cashewdrom-med-jordbaer "Midtsommer, middag", pistasjel "Gyllen time", mandelykke "Tirsdag i skumringen", cashewdrom "Klokka to om natta". The product slugs must be checked against the live Webflow CMS slugs. The labels are placeholders for Lego's voice.
 - Produces: `applySlots(root: Document, cfg: JarConfig): { shown: string[], hidden: string[] }`. It hides `[data-nan-slot]` elements whose name isn't in `cfg.slots`, or that have a `data-nan-kilde` attribute with an empty value. Hidden means removed from layout and from the accessibility tree (the `hidden` attribute), not just made transparent.
-- Produces: `renderTimer(el: HTMLElement, currentSlug: string): void`. It draws a horizontal strip of the six hours; the current jar is marked with `aria-current="page"`, and the others are links to `/product/<slug>`.
+- Produces: `renderTimer(el: HTMLElement, currentSlug: string): void`. It draws a horizontal strip of the six hours; the current jar is marked with `aria-current="page"`, and the others are links to `/produkt/<slug>`.
 - Mandelykke's `slots`: `["hero","time","felt","skapning","ingredienser","prosess","skygge","oppskrift","gave"]`.
 
 - [ ] **Step 1: Write the failing checks:**
@@ -161,14 +161,14 @@
 ### Task 7: Webflow: rebuild the product template, wire up, staging
 
 **Files:**
-- Modify (Webflow, via MCP): the product template `/product/<slug>`, CMS fields
+- Modify (Webflow, via MCP): the product template `/produkt/<slug>` (the "Produkter" CMS collection; the site links there, not to the old ecommerce template `/product/<slug>`), CMS fields
 - Modify: `webflow/produkt-hero/produkt-hero.js`: remove the `mandelykke` entry
 - Create: `webflow/produktunivers/README.md`: how to add a jar (config entry, art, slots), embed snippet
 
 - [ ] **Step 1:** Read the live template via the Webflow MCP: call `webflow_guide_tool` first, then the categories it lists. Map slots 1–9 onto the existing sections. Note which existing section becomes which slot, and which CMS fields are missing. Show the mapping to Lego before changing anything.
 - [ ] **Step 2: Rebuild the hero section to match the DOM contract in Task 1.** That means a full-bleed scene with the text in the sky. The sticker `img` stays as the fallback. Add `data-nan-slot` and `data-nan-kilde` attributes, bound to CMS fields where the text lives. Replace the duplicate "Ingredienser" card with the `ingredienser` slot.
 - [ ] **Step 3:** Load the bundle site-wide after GSAP, through jsDelivr at a pinned commit, as with `nottekart`. Other jars have no config, so they keep the old hero and the old script. Publish to **staging** only.
-- [ ] **Step 4: Run** `node tools/produkt-test.js scratch/ --url https://nottanrop-staging.webflow.io/product/mandelykke` (add a `--url` flag to the checks) and expect a pass. Also check the Sunntella page on staging still looks unchanged.
+- [ ] **Step 4: Run** `node tools/produkt-test.js scratch/ --url https://nottanrop-staging.webflow.io/produkt/mandelykke` (add a `--url` flag to the checks) and expect a pass. Also check the Sunntella page on staging still looks unchanged.
 - [ ] **Step 5: STOP.** Send Lego the staging link. Publish to production only on his yes. Commit "Produktunivers: Mandelykke live on the rebuilt template".
 
 ### Task 8: Lessons back into the system

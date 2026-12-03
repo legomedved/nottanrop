@@ -1,14 +1,18 @@
 /*
   Produktuniverset: each product page is a small world (spec: docs/superpowers/specs/2026-12-02-produktunivers-design.md).
   Webflow renders the sections and the CMS text; this script builds the jar's layered hero scene.
-  DOM contract (product template /product/<slug>):
+  DOM contract (product template /produkt/<slug>, the "Produkter" CMS collection; /product/<slug> is the old ecommerce template):
     .section-produkt-hero[data-nan-produkt]          (slug; falls back to the last path segment)
       .section-produkt-hero_text                     (name, line, .section-produkt-hero_button)
       .section-produkt-hero_media img                (the drip sticker: the fallback when there is no config)
-  A jar without an entry in src/produkter.js is left untouched.
+    [data-nan-slot="<name>"]                          (the spine's sections; a name outside cfg.slots is hidden)
+      [data-nan-kilde="<url>"]                        (on a slot whose fact needs a source: empty = hidden)
+    [data-nan-timer]                                  (an empty element, inside the "time" slot: the day strip is drawn here)
+  A jar without an entry in src/produkter.js is left untouched (its slots too).
 */
 import css from "./produktunivers.css";
 import { PRODUKTER } from "./produkter.js";
+import { TIMER } from "./timer.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
 
@@ -33,7 +37,7 @@ function bygg(stage, cfg, hvilken) {
 }
 
 export function mountHero(section, cfg, opts) {
-  if (!document.getElementById("nan-pu-css")) { const s = el("style"); s.id = "nan-pu-css"; s.textContent = css; document.head.appendChild(s); }
+  stil();
   section.classList.add("nan-pu");
   const stage = el("div", "nan-pu-stage");
   stage.setAttribute("role", "img");
@@ -60,13 +64,55 @@ export function mountHero(section, cfg, opts) {
   return api;
 }
 
+function stil() { if (!document.getElementById("nan-pu-css")) { const s = el("style"); s.id = "nan-pu-css"; s.textContent = css; document.head.appendChild(s); } }
+
+// The spine: show only the jar's slots, and none whose source is missing (data-nan-kilde present but empty).
+// Hidden = the hidden attribute (out of layout and out of the accessibility tree); the CSS makes it win over Webflow's display.
+export function applySlots(root, cfg) {
+  stil();
+  const res = { shown: [], hidden: [] };
+  root.querySelectorAll("[data-nan-slot]").forEach((n) => {
+    const navn = n.getAttribute("data-nan-slot");
+    const utenKilde = n.hasAttribute("data-nan-kilde") && !n.getAttribute("data-nan-kilde").trim();
+    const skjul = cfg.slots.indexOf(navn) < 0 || utenKilde;
+    n.hidden = skjul;
+    res[skjul ? "hidden" : "shown"].push(navn);
+  });
+  return res;
+}
+
+// The day strip: the six hours in order; this jar is marked, the others link to their pages.
+export function renderTimer(mount, currentSlug) {
+  stil();
+  mount.textContent = "";
+  mount.classList.add("nan-pu-timer");
+  const ol = el("ol", "nan-pu-timer_liste", mount);
+  ol.setAttribute("aria-label", "Dagen i seks glass");
+  TIMER.forEach((t) => {
+    const li = el("li", "nan-pu-timer_time", ol);
+    const a = el("a", "nan-pu-timer_lenke", li);
+    a.href = "/produkt/" + t.slug;
+    if (t.slug === currentSlug) { a.setAttribute("aria-current", "page"); li.classList.add("is-naa"); }
+    const himmel = el("span", "nan-pu-timer_himmel", a);
+    himmel.setAttribute("aria-hidden", "true");
+    himmel.style.background = "linear-gradient(180deg," + t.himmel[0] + "," + t.himmel[1] + ")";
+    el("span", "nan-pu-timer_etikett", a).textContent = t.etikett;
+    el("span", "nan-pu-timer_navn", a).textContent = t.navn;
+  });
+  // on a narrow screen, start the strip at this jar's hour (scrolls the strip only, never the page)
+  const naa = ol.querySelector(".is-naa");
+  if (naa) requestAnimationFrame(() => { if (ol.scrollWidth > ol.clientWidth) ol.scrollLeft = Math.max(0, naa.offsetLeft - ol.offsetLeft - 4); });
+}
+
 export function boot() {
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
   const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
   const cfg = PRODUKTER[slug]; if (!cfg) return null;
   hero.__nanPu = true;
+  applySlots(document, cfg);
+  document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
 
-window.NanProduktunivers = { boot, mountHero, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

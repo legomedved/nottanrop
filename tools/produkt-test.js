@@ -153,6 +153,60 @@ function check(name, ok, detail) {
     await ctx.close();
   }
 
+  // the spine: which slots show, the source gate, the day strip (Task 5)
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: vp });
+    const p = await ctx.newPage();
+    await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(() => {
+      const slot = (n) => document.querySelector('[data-nan-slot="' + n + '"]');
+      const gone = (n) => { const e = slot(n); return !!e && e.hidden && e.getBoundingClientRect().height === 0; };
+      const strip = document.querySelector("[data-nan-timer]");
+      const items = strip ? [...strip.querySelectorAll("li")] : [];
+      const cur = strip ? [...strip.querySelectorAll('[aria-current="page"]')] : [];
+      const links = strip ? [...strip.querySelectorAll("a[href]")].filter((a) => !a.hasAttribute("aria-current")).map((a) => a.getAttribute("href")) : [];
+      const sc = strip && strip.querySelector("ol");
+      return {
+        outside: !!slot("smak") && gone("smak"),
+        uten: !!slot("skapning") && gone("skapning"),
+        med: !!slot("felt") && !slot("felt").hidden,
+        shown: !!slot("oppskrift") && !slot("oppskrift").hidden && !!slot("gave") && !slot("gave").hidden,
+        items: items.length, cur: cur.map((c) => c.textContent), links,
+        stripScrolls: sc ? sc.scrollWidth > sc.clientWidth : null,
+        sw: document.documentElement.scrollWidth, iw: innerWidth,
+        curInView: (() => { const c = strip && strip.querySelector('[aria-current="page"]'); if (!c || !sc) return null; const a = c.getBoundingClientRect(), o = sc.getBoundingClientRect(); return a.left >= o.left - 1 && a.right <= o.right + 1; })(),
+        scrollY: scrollY,
+        gaveButton: slot("gave") ? slot("gave").querySelectorAll("a, button").length : -1,
+      };
+    });
+    if (crop === "desktop") {
+      check("slots: a slot outside the jar's list is hidden (not just transparent)", r.outside, r);
+      check("slots: a slot with an empty source (data-nan-kilde=\"\") is hidden", r.uten, r);
+      check("slots: a slot with a source is shown", r.med, r);
+      check("slots: listed slots without a source gate stay", r.shown, r);
+      check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
+      check("day strip: six hours", r.items === 6, r.items);
+      check("day strip: exactly one current, Mandelykke", r.cur.length === 1 && /Mandelykke/.test(r.cur[0]), r.cur);
+      check("day strip: the five others link to /produkt/<slug>", r.links.length === 5 && r.links.every((h) => /^\/produkt\/[a-z-]+$/.test(h)) && !r.links.includes("/produkt/mandelykke"), r.links);
+      // the source gate is live: give skapning a source and run the gate again
+      const r2 = await p.evaluate(() => {
+        const e = document.querySelector('[data-nan-slot="skapning"]');
+        e.setAttribute("data-nan-kilde", "https://example.org/kilde");
+        const res = window.NanProduktunivers.applySlots(document, window.NanProduktunivers.produkter.mandelykke);
+        return { hidden: e.hidden, res };
+      });
+      check("slots: skapning with a source URL is shown", r2.hidden === false && r2.res.shown.includes("skapning") && r2.res.hidden.includes("smak"), r2);
+    } else {
+      check("mobil: day strip scrolls inside itself", r.stripScrolls === true, r);
+      check("mobil: spine adds no sideways page scroll", r.sw <= r.iw, [r.sw, r.iw]);
+      check("mobil: the strip starts at this jar's hour, without scrolling the page", r.curInView === true && r.scrollY === 0, [r.curInView, r.scrollY]);
+    }
+    await p.evaluate(() => { const s = document.querySelector("[data-nan-timer]"); if (s) s.scrollIntoView(); });
+    await p.screenshot({ path: path.join(out, "pu-timer-" + crop + ".png") });
+    await ctx.close();
+  }
+
   await b.close(); srv.close();
   console.log(fails ? fails + " check(s) failed" : "all checks passed");
   process.exit(fails ? 1 : 0);
