@@ -41,7 +41,7 @@ const south = shopList.reduce((a, b) => (a.lat < b.lat ? a : b));
 const north = shopList.reduce((a, b) => (a.lat > b.lat ? a : b));
 const ekte = data.notter.filter((n) => n.stempel === "ekte" && ING.some((x) => x.id === n.id));
 
-const TOTAL = 9;
+const TOTAL = 10;
 const pad = (n) => String(n).padStart(2, "0");
 const pager = (i, ghost = true) => `<span class="tag${ghost ? " ghost" : ""}">${pad(i)} / ${pad(TOTAL)}</span>`;
 const brandTag = `<span class="tag">Skrapt 2026</span>`;
@@ -147,7 +147,7 @@ const TYPES = [
   ["Sunntella", ACCENT.red, "Den dramafrie", "Sjokolade uten følelsesmessig bagasje."],
   ["Cashewdrøm", ACCENT.green, "Drømmeren", "Har kokos i håret og ingen planer."],
   ["Med matcha", ACCENT.matcha, "Zen-munken", "Puster inn. Smører ut."],
-  ["Med jordbær", ACCENT.jordbaer, "Den søte", "Prikkene utenpå er de egentlige fruktene."],
+  ["Med jordbær", ACCENT.jordbaer, "Den søte", "Sommer i glasset, også i desember."],
   ["Pistasjkrem", ACCENT.pistasj, "Den hete", "Kan bokstavelig talt ta fyr."],
 ];
 slides.push(`<section class="slide s-types">
@@ -158,9 +158,23 @@ slides.push(`<section class="slide s-types">
   <p class="cta-line">Skriv typen din i kommentarfeltet 👇</p>
 </section>`);
 
+// 12 · word of the year
+slides.push(`<section class="slide s-word">
+  ${top(9)}
+  <p class="kicker mono">Årets ord</p>
+  <div class="dict">
+    <h2>å mandelykke</h2>
+    <p class="mono pos">verb · man·del·yk·ke</p>
+    <p class="mono forms">mandelykker · mandelykket · har mandelykket</p>
+    <p class="def"><b>1.</b> å sitte i ro og spise mandelsmør rett fra glasset, gjerne uten å si noe.</p>
+    <p class="ex">«Hun satt og mandelykket hele kvelden.»</p>
+  </div>
+  <p class="foot mono">Ikke i Bokmålsordboka. Ennå.</p>
+</section>`);
+
 // 13 · outro
 slides.push(`<section class="slide s-outro">
-  ${top(9)}
+  ${top(10)}
   <h2 class="mega">Ses i<br>2027.</h2>
   <p class="lead">Takk for at du skrapte glasset helt rent i år.</p>
   <img class="phone" src="${art("nan-ill-heltnotta-telefon-800.webp")}" alt="">
@@ -312,6 +326,16 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .ledger b.blank{color:var(--red);letter-spacing:-.05em}
 .ledger span{font:500 34px/1.2 var(--body)}
 .s-blank .stamp{align-self:flex-end;margin:auto 10px 80px 0;color:var(--red);z-index:4}
+
+/* word of the year – dictionary */
+.s-word{background:var(--cream)}
+.dict{margin:auto 0;border-top:6px solid var(--orange);border-bottom:6px solid var(--orange);padding:50px 0}
+.dict h2{font:600 140px/.95 var(--display);letter-spacing:-.03em;margin:0}
+.dict .pos{font-size:28px;color:var(--orange);margin:24px 0 6px}
+.dict .forms{font-size:22px;opacity:.7;margin:0 0 36px}
+.dict .def{font:400 40px/1.3 var(--body);margin:0 0 26px}
+.dict .ex{font:italic 400 38px/1.3 var(--body);margin:0;padding-left:26px;border-left:5px solid var(--camel)}
+.s-word .foot{margin-top:0}
 
 /* 13 outro – fjord at dusk */
 .s-outro{background:url(${art("nan-bg-oslofjorden-skumring-1080.webp")}) center/cover;color:var(--key)}
