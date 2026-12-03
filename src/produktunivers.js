@@ -112,7 +112,9 @@ export function renderTimer(mount, currentSlug) {
     if (t.slug === currentSlug) { a.setAttribute("aria-current", "page"); li.classList.add("is-naa"); }
     const himmel = el("span", "nan-pu-timer_himmel", a);
     himmel.setAttribute("aria-hidden", "true");
-    himmel.style.background = "linear-gradient(180deg," + t.himmel[0] + "," + t.himmel[1] + ")";
+    // the hour's printed sky (one fjord view in six lights); the gradient shows while it loads, or if it can't
+    const fallback = "linear-gradient(180deg," + t.himmel[0] + "," + t.himmel[1] + ")";
+    himmel.style.background = "center / cover no-repeat url(\"" + BASE() + "assets/produktunivers/timer/nan-ill-time-" + t.time + "-480.webp\"), " + fallback;
     el("span", "nan-pu-timer_etikett", a).textContent = t.etikett;
     el("span", "nan-pu-timer_navn", a).textContent = t.navn;
   });

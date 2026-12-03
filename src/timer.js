@@ -3,7 +3,9 @@
   slug: the Webflow CMS slug in the "Produkter" collection; the pages live at /produkt/<slug> (checked 2026-12-03).
   time: the id the jar's config in src/produkter.js points to (cfg.time).
   etikett: the label under the jar's name. Placeholders for Lego's voice.
-  himmel: the sky of that hour, top and bottom, for the swatch in the day strip (the light column of the spec's table).
+  himmel: the sky of that hour, top and bottom: the swatch's fallback while (or if) the printed sky doesn't load.
+  The printed skies: assets/produktunivers/timer/nan-ill-time-<time>-480.webp, one Oslofjord view in six lights
+  (Magnific, project "& nan - Nøttanrop", 3 Dec 2026; master view lJaldzEgv9).
   Products outside the six (gift packs, upcoming jars) are not in the strip this round (spec 9).
 */
 export const TIMER = [
