@@ -8,6 +8,8 @@
    5. Buttons and toggles, printed (hand-cut edges, speckled ink, riso chevrons)
    6. «Utforsk mer» cards, printed (flat plates, halftone, numbered)
    7. One card, one field, two buttons: the house shapes (Forhandlere first)
+   8. The house shapes on every page (cards, notes, dark boxes, fields)
+   9. Buttons: one family (primary, paper, dark, chip)
    Palette: red #E23C2E, red-dark #B43024, orange #FF7A2A, brown #5A3A1C,
             brown-darker #24170b, ink #1b1108, almond #F5E0C6, cream #FBF7F3
    ========================================================================== */
@@ -414,38 +416,38 @@ html {
   --nan-kort-r2: 7px 13px 8px 14px / 13px 8px 12px 7px;
   --nan-felt-r: 9px 5px 10px 6px / 6px 10px 5px 9px;
 }
-html :is(.fh-bli_step, .fh-pris_form, .section-oppskrift-teaser_card) {
+html:root:root body :is(.fh-bli_step, .fh-pris_form, .section-oppskrift-teaser_card) {
   background: #FBF7F3 var(--nan-speck) 0 0 / 140px 140px !important;
   border: 2px solid #1b1108 !important;
   border-radius: var(--nan-kort-r) !important;
   box-shadow: 6px 7px 0 #1b1108 !important;
 }
-html :is(.fh-bli_step:nth-child(2n), .section-oppskrift-teaser_card:nth-child(2n)) { border-radius: var(--nan-kort-r2) !important; }
-html .fh-bli_step { transform: rotate(var(--r, -.6deg)); }
-html .fh-bli_step:nth-child(2) { --r: .5deg; } html .fh-bli_step:nth-child(3) { --r: -.3deg; }
+html:root:root body :is(.fh-bli_step:nth-child(2n), .section-oppskrift-teaser_card:nth-child(2n)) { border-radius: var(--nan-kort-r2) !important; }
+html:root:root body .fh-bli_step { transform: rotate(var(--r, -.6deg)); }
+html:root:root body .fh-bli_step:nth-child(2) { --r: .5deg; } html .fh-bli_step:nth-child(3) { --r: -.3deg; }
 /* on the dark red-brown ground the ink plate vanishes: print it in orange instead */
-html .fh-bli .fh-bli_step { box-shadow: 6px 7px 0 #FF7A2A !important; }
-html .fh-bli_step::before, html .fh-bli_step::after { display: none !important; }
+html:root:root body .fh-bli .fh-bli_step { box-shadow: 6px 7px 0 #FF7A2A !important; }
+html:root:root body .fh-bli_step::before, html .fh-bli_step::after { display: none !important; }
 /* step numbers: «Nº 1» over a double rule, the booklet numbering used on Utforsk */
-html .fh-bli_num {
+html:root:root body .fh-bli_num {
   font: 500 .78rem/1 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .16em !important;
   color: #B43024 !important; margin: 0 0 1rem !important; padding-bottom: .55rem;
   width: max-content;
   background: linear-gradient(#FF7A2A, #FF7A2A) 0 100% / 2.2rem 1px no-repeat,
               linear-gradient(#FF7A2A, #FF7A2A) 0 calc(100% - 3px) / 2.2rem 2px no-repeat;
 }
-html .fh-bli_num::before { content: "Nº "; }
-html .fh-bli_step-title { color: #1b1108 !important; }
-html .fh-bli_step-text { color: #3a2410 !important; }
+html:root:root body .fh-bli_num::before { content: "Nº "; }
+html:root:root body .fh-bli_step-title { color: #1b1108 !important; }
+html:root:root body .fh-bli_step-text { color: #3a2410 !important; }
 
 /* «Neste steg»: not a dashed mint box but the ticket stub from the menu (notched, perforated) */
-html .fh-bli_portal {
+html:root:root body .fh-bli_portal {
   position: relative; isolation: isolate;
   background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
   padding: clamp(1.6rem, 3vw, 2.4rem) clamp(2.2rem, 5vw, 3.6rem) !important;
   filter: drop-shadow(6px 7px 0 #FF7A2A);
 }
-html .fh-bli_portal::before {
+html:root:root body .fh-bli_portal::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: #F5E0C6 var(--nan-speck) 0 0 / 140px 140px;
   -webkit-mask: radial-gradient(circle at 0 50%, #0000 1rem, #000 1.04rem) left / 51% 100% no-repeat,
@@ -453,16 +455,16 @@ html .fh-bli_portal::before {
           mask: radial-gradient(circle at 0 50%, #0000 1rem, #000 1.04rem) left / 51% 100% no-repeat,
                 radial-gradient(circle at 100% 50%, #0000 1rem, #000 1.04rem) right / 51% 100% no-repeat;
 }
-html .fh-bli_portal::after { /* perforation where the stub tears off */
+html:root:root body .fh-bli_portal::after { /* perforation where the stub tears off */
   content: ""; position: absolute; top: 1.2rem; bottom: 1.2rem; right: clamp(5rem, 12vw, 9rem); width: 2px;
   background: radial-gradient(circle, #43120d 1.4px, transparent 1.9px) 50% 0 / 2px 8px repeat-y;
 }
-html .fh-bli_portal :is(.fh-bli_portal-title, .fh-bli_portal-text) { color: #1b1108 !important; max-width: 44rem; }
-html .fh-bli_portal .fh-eyebrow { color: #B43024 !important; }
+html:root:root body .fh-bli_portal :is(.fh-bli_portal-title, .fh-bli_portal-text) { color: #1b1108 !important; max-width: 44rem; }
+html:root:root body .fh-bli_portal .fh-eyebrow { color: #B43024 !important; }
 
 /* the two buttons */
-html .fh-bli_actions { gap: 1rem 1.2rem !important; }
-html :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit) {
+html:root:root body .fh-bli_actions { gap: 1rem 1.2rem !important; }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit) {
   font: 700 .95rem/1 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .02em !important;
   padding: 1rem 1.5rem !important;
   border: 2px solid #1b1108 !important;
@@ -470,20 +472,20 @@ html :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit) {
   background-image: var(--nan-speck) !important; background-size: 140px 140px !important;
   transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
 }
-html .fh-bli_btn { background-color: #FF7A2A !important; color: #1b1108 !important; box-shadow: 4px 5px 0 #FBF7F3 !important; transform: rotate(-1.2deg); }
-html .fh-bli_btn-ghost { background-color: #FBF7F3 !important; color: #1b1108 !important; box-shadow: 4px 5px 0 #FF7A2A !important; }
-html .fh-bli_btn-ghost:nth-child(3) { transform: rotate(.8deg); }
-html :is(.fh-bli_btn, .fh-bli_btn-ghost):hover { transform: rotate(0) translateY(-2px); }
-html :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):active { transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important; }
-html :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):focus-visible { outline: 3px solid #FF7A2A; outline-offset: 4px; }
+html:root:root body .fh-bli_btn { background-color: #FF7A2A !important; color: #1b1108 !important; box-shadow: 4px 5px 0 #FBF7F3 !important; transform: rotate(-1.2deg); }
+html:root:root body .fh-bli_btn-ghost { background-color: #FBF7F3 !important; color: #1b1108 !important; box-shadow: 4px 5px 0 #FF7A2A !important; }
+html:root:root body .fh-bli_btn-ghost:nth-child(3) { transform: rotate(.8deg); }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost):hover { transform: rotate(0) translateY(-2px); }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):active { transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important; }
+html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):focus-visible { outline: 3px solid #FF7A2A; outline-offset: 4px; }
 
 /* fields: paper slips, mono labels, focus prints the orange plate off register */
-html .fh-pris_form { padding: clamp(1.6rem, 3vw, 2.4rem) !important; transform: rotate(.6deg); }
-html :is(.fh-pris_label, .footer-newsletter_form label) {
+html:root:root body .fh-pris_form { padding: clamp(1.6rem, 3vw, 2.4rem) !important; transform: rotate(.6deg); }
+html:root:root body :is(.fh-pris_label, .footer-newsletter_form label) {
   font: 500 .74rem/1.2 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .14em !important;
   text-transform: uppercase; color: #B43024 !important; margin: 0 0 .5rem !important;
 }
-html .fh-pris_input {
+html:root:root body .fh-pris_input {
   height: auto !important; min-height: 3.1rem; margin-bottom: 1.3rem !important;
   background: #FFFCFB !important; color: #1b1108 !important;
   border: 2px solid #1b1108 !important; border-radius: var(--nan-felt-r) !important;
@@ -491,15 +493,146 @@ html .fh-pris_input {
   font: 400 1rem/1.3 "Dmsans Variablefont Opsz Wght", "DM Sans", sans-serif !important;
   transition: box-shadow .2s ease, transform .2s ease;
 }
-html .fh-pris_input::placeholder { color: #9a7d62; }
-html .fh-pris_input:focus { outline: none !important; box-shadow: 4px 4px 0 #FF7A2A !important; transform: translate(-1px, -1px); }
-html .fh-pris_submit {
+html:root:root body .fh-pris_input::placeholder { color: #9a7d62; }
+html:root:root body .fh-pris_input:focus { outline: none !important; box-shadow: 4px 4px 0 #FF7A2A !important; transform: translate(-1px, -1px); }
+html:root:root body .fh-pris_submit {
   width: 100%; margin-top: .4rem;
   background-color: #5A3A1C !important; color: #FBF7F3 !important; box-shadow: 4px 5px 0 #FF7A2A !important;
 }
-html .fh-pris_submit:hover { transform: translateY(-2px); }
+html:root:root body .fh-pris_submit:hover { transform: translateY(-2px); }
+
+/* -------------------------------------------------- 8. The house shapes on every page (3.12) */
+/* One card for the whole site, from section 7: speckled paper, 2 px key ink, hand-cut corners,
+   a hard plate 6/7 px down-right (ink on light grounds, orange on dark). Objects that are things
+   in their own right (postcards, polaroids, jar labels, the Om oss comic panels, Bilag 1) keep
+   their own shape; product cards and pages belong to the product work. */
+html:root:root body :is(.section-enkel_card, .product-proof_card, .nv_type, .nv_card, .hj-kanal, .hj-lapp, .oo-fact,
+         .collection-card, .legal_table-wrap, .legal_form, .nut_taste, .nut_facts, .nk-opp_ingredienser,
+         .pk-card, .bk-card, .nk-card, .nl-box, .nk-inset, .fh-hero_content, .fh-stop_card, .section-anmeldelser_card) {
+  background-color: #FBF7F3 !important;
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important; background-blend-mode: normal !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r) !important;
+  box-shadow: 6px 7px 0 #1b1108 !important;
+}
+/* kort.css v1 printed these as halftone plates on a pseudo-element: one plate now, the hard one */
+html:root:root body :is(.product-proof_card, .hj-kanal, .oo-fact, .nv_type, .fh-bli_step, .hj-lapp)::after,
+html:root:root body .section-enkel_card::before { display: none !important; }
+/* slight variation, same press: the three channels print their plate in the colour they were drawn with */
+html:root:root body .hj-kanal { box-shadow: 8px 9px 0 var(--kanal-plate, #1b1108) !important; }
+html:root:root body .hj-kanal.is-online { --kanal-plate: #FF7A2A; }
+html:root:root body .hj-kanal.is-butikk { --kanal-plate: #E23C2E; }
+html:root:root body .hj-kanal.is-marked { --kanal-plate: #98B8AF; }
+/* tinted notes keep their own paper colour, printed on the same press */
+html:root:root body :is(.legal_summary, .nut_rich, .nk-opp_tips, .fn-next, .bk-tip) {
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important; background-blend-mode: normal !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r2) !important;
+  box-shadow: 5px 6px 0 #1b1108 !important;
+}
+html:root:root body .legal_summary { background-color: #F5E0C6 !important; }
+html:root:root body .nk-opp_tips { background-color: #FFE4D4 !important; }
+/* dark boxes: ink edge, orange plate */
+html:root:root body :is(.legal_help, .section-enkel_cta) {
+  background-image: none !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: var(--nan-kort-r) !important;
+  box-shadow: 6px 7px 0 #FF7A2A !important;
+}
+/* the shopping list and the map keep their accent plate, on the house corners */
+html:root:root body .nk-opp_ingredienser { box-shadow: 6px 7px 0 #FF7A2A !important; }
+html:root:root body .bk-orb { border: 2px solid #1b1108 !important; border-radius: var(--nan-kort-r) !important; }
+/* every other card in a row is cut by another hand */
+html:root:root body :is(.section-enkel_card, .product-proof_card, .nv_type, .nv_card, .hj-kanal, .hj-lapp, .oo-fact,
+         .collection-card, .pk-card, .nk-card, .section-anmeldelser_card):nth-child(2n),
+html:root:root body .w-dyn-item:nth-child(2n) > :is(.nv_card, .collection-card, .section-oppskrift-teaser_card) { border-radius: var(--nan-kort-r2) !important; }
+/* inner pictures follow the cut instead of squaring off inside it */
+html:root:root body :is(.nv_card, .collection-card, .pk-card, .nk-card, .section-oppskrift-teaser_card) { overflow: hidden; }
+/* cards that are links lift off the plate, and press into it */
+html:root:root body :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card, .nv_card:has(> a:only-child)) {
+  transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card):hover {
+  transform: translate(-2px, -3px) !important; box-shadow: 9px 10px 0 #1b1108 !important;
+}
+html:root:root body :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card):active {
+  transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important;
+}
+/* fields: the paper slip from section 7 */
+html:root:root body :is(.nl-q, .bk-sok input, .legal_form :is(input, textarea)) {
+  background: #FFFCFB !important; color: #1b1108 !important;
+  border: 2px solid #1b1108 !important; border-radius: var(--nan-felt-r) !important;
+  box-shadow: 3px 3px 0 rgba(27,17,8,.18) !important;
+}
+html:root:root body :is(.nl-q, .bk-sok input):focus { outline: none !important; box-shadow: 4px 4px 0 #FF7A2A !important; }
+
+/* -------------------------------------------------- 9. Buttons: one family (3.12) */
+/* Section 5 gave every pill a hand-cut edge; this gives them one voice. Four kinds only:
+   PRIMARY  orange (or red) ink, key-ink edge, ink plate       → the thing to do
+   PAPER    cream, key-ink edge, ink plate                     → the other thing
+   DARK     brown, key-ink edge, orange plate                  → quiet actions on light paper
+   CHIP     filters and tags: thin ink edge, no plate, flat
+   All in DM Mono. On dark grounds the plate turns cream (primary) or orange (paper).
+   Product page buttons belong to the product work and are left alone. */
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nvf-hopp, .nut_back, .nan-sp__more,
+  .oo-label__flip, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt) {
+  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important;
+  font-weight: 700 !important; letter-spacing: .02em !important;
+  border: 2px solid #1b1108 !important;
+  border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
+  background-image: var(--nan-speck) !important; background-size: 140px 140px !important;
+  box-shadow: 4px 5px 0 #1b1108 !important;
+  text-decoration: none !important;
+}
+/* primary */
+html:root:root body :is(.section-enkel_button, .nan-sp__cta, .nk-opp_cta, .legal_btn:not(.legal_btn-ghost), .nl-more) {
+  background-color: #FF7A2A !important; color: #1b1108 !important;
+}
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nan-sp__cta, .nk-opp_cta,
+  .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nl-more) { font-size: .92rem !important; }
+/* paper */
+html:root:root body :is(.nvf-hopp, .nut_back, .nan-sp__more, .oo-label__flip, .legal_btn-ghost, .bk-ctl-txt) {
+  background-color: #FBF7F3 !important; color: #1b1108 !important;
+}
+/* dark */
+html:root:root body :is(.nk-more, .bk-btn:not(.bk-btn-ghost), .fh-hero_scroll, .fh-pris_submit) {
+  background-color: #5A3A1C !important; color: #FBF7F3 !important; box-shadow: 4px 5px 0 #FF7A2A !important;
+}
+/* on dark grounds the ink plate disappears: primary prints cream, paper prints orange */
+html:root:root body :is(.section-enkel_cta, .legal_help, .fh-bli) :is(.section-enkel_button, .legal_btn:not(.legal_btn-ghost), .fh-bli_btn) {
+  box-shadow: 4px 5px 0 #FBF7F3 !important;
+}
+html:root:root body :is(.section-enkel_cta, .legal_help, .fh-bli) :is(.legal_btn-ghost, .fh-bli_btn-ghost) {
+  box-shadow: 4px 5px 0 #FF7A2A !important;
+}
+/* hover lifts, press prints (snaps into register) */
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll) {
+  transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body :is(.section-enkel_button, .nl-more, .nan-sp__cta, .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back,
+  .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll):hover { transform: translateY(-2px); }
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nvf-hopp, .nut_back, .nan-sp__more,
+  .oo-label__flip, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt):active {
+  transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important;
+}
+html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
+  .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt):focus-visible {
+  outline: 3px solid #FF7A2A !important; outline-offset: 4px !important;
+}
+/* chips: filters and tags */
+html:root:root body :is(.bk-chip, .nk-chip, .nan-emne, .nl-sort button, .nl-types button, .nl-reset, .nh-pill, .nh-tag) {
+  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; letter-spacing: .03em !important;
+  border: 1.5px solid #1b1108 !important;
+  border-radius: 1.2em .8em 1.1em .9em / .9em 1.2em .8em 1.1em !important;
+  box-shadow: none !important;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html .faq_section :is(.faq-card_heading-block, .button, .faq-more),
-  html .footer-newsletter_form .button { transition: none; }
+  html .footer-newsletter_form .button,
+  html :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card, .section-enkel_button, .nl-more, .nan-sp__cta,
+    .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll) { transition: none !important; }
 }
