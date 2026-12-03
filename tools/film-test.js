@@ -39,7 +39,7 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     const ctx = await b.newContext({ viewport: opts.vp || DESKTOP, reducedMotion: opts.reduce ? "reduce" : "no-preference" });
     if (opts.init) await ctx.addInitScript(opts.init);
     const p = await ctx.newPage();
-    p.on("pageerror", (e) => errs.push((opts.navn || "?") + ": " + e.message));
+    p.on("pageerror", (e) => errs.push({ m: (opts.navn || "?") + ": " + e.message, webflow: /website-files\.com\/[^/]+\/js\//.test(String(e.stack).split("\n")[1] || "") }));
     if (opts.route) await p.route(opts.route, (r) => r.abort());
     return { ctx, p };
   }
@@ -352,7 +352,10 @@ const DESKTOP = { width: 1440, height: 900 }, MOBIL = { width: 390, height: 844 
     check("every file under assets/notteverden-film/ (not skisse/) ≤200 KB", store.length === 0, store);
   }
 
-  check("no page errors", errs.length === 0, errs);
+  // on a live page, errors thrown by Webflow's own site bundle are not the film's (they happen on pages without it too)
+  const webflowFeil = [...new Set(errs.filter((e) => e.webflow).map((e) => e.m.replace(/^[^:]*: /, "")))];
+  if (webflowFeil.length) console.log("     note: errors from Webflow's own site bundle, not the film: " + JSON.stringify(webflowFeil));
+  check("no page errors", errs.filter((e) => !e.webflow).length === 0, errs.filter((e) => !e.webflow).map((e) => e.m));
   await b.close(); srv.close();
   console.log(fails ? fails + " check(s) failed" : "all checks passed");
   process.exit(fails ? 1 : 0);
