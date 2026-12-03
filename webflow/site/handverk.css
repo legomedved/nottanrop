@@ -10,6 +10,7 @@
    7. One card, one field, two buttons: the house shapes (Forhandlere first)
    8. The house shapes on every page (cards, notes, dark boxes, fields)
    9. Buttons: one family (primary, paper, dark, chip)
+  10. Fjordnotat «Kommer neste»: the box is a link (fjordnotat.js adds .is-lenke and the cue)
    Palette: red #E23C2E, red-dark #B43024, orange #FF7A2A, brown #5A3A1C,
             brown-darker #24170b, ink #1b1108, almond #F5E0C6, cream #FBF7F3
    ========================================================================== */
@@ -642,9 +643,29 @@ html:root:root body :is(.bk-chip, .nk-chip, .nan-emne, .nl-sort button, .nl-type
   box-shadow: none !important;
 }
 
+/* ============ 10. Fjordnotat «Kommer neste» / «Neste notat» ============
+   fjordnotat.js adds a.fn-next-cue; its ::after stretches over the whole note, so the box is one link. */
+html:root:root body .fn-next.is-lenke { position: relative; transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important; }
+html:root:root body .fn-next.is-lenke:hover { transform: translate(-2px, -3px); box-shadow: 8px 9px 0 #1b1108 !important; }
+html:root:root body .fn-next.is-lenke:active { transform: translate(3px, 4px); box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important; }
+html:root:root body .fn-next.is-lenke:has(.fn-next-cue:focus-visible) { outline: 3px solid #FF7A2A; outline-offset: 5px; }
+html:root:root body .fn-next-cue {
+  display: inline-block; align-self: flex-start; justify-self: start; width: auto !important; margin-top: .9rem; padding: .45em 1em .5em;
+  font: 700 .82rem/1.2 "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; letter-spacing: .04em;
+  color: #1b1108 !important; text-decoration: none !important;
+  background: #FF7A2A; border: 2px solid #1b1108;
+  border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em;
+  box-shadow: 3px 4px 0 #1b1108;
+}
+html:root:root body .fn-next-cue::after { content: ""; position: absolute; inset: 0; border-radius: var(--nan-kort-r2); }
+html:root:root body .fn-next-cue:focus-visible { outline: none; }
+html:root:root body .fn-next.is-lenke:hover .fn-next-cue { background: #FFA169; }
+@media (max-width: 767px) { html:root:root body .fn-next-cue { font-size: 15px !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   html .faq_section :is(.faq-card_heading-block, .button, .faq-more),
   html .footer-newsletter_form .button,
+  html .fn-next.is-lenke,
   html :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card, .section-enkel_button, .nl-more, .nan-sp__cta,
     .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll) { transition: none !important; }
 }
