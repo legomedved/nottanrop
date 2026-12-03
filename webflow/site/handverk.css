@@ -13,6 +13,7 @@
   10. Fjordnotat «Kommer neste»: the box is a link (fjordnotat.js adds .is-lenke and the cue)
   11. Breathing room: the button under the home «Hvorfor» cards gets air before the drip
   12. Nøtta på Insta: posts printed as snapshots (insta.js builds .nan-ig from the Behold feed)
+  13. Kontakt: the three contact cards (Ring / E-post / Besøk) join the house cards
    Palette: red #E23C2E, red-dark #B43024, orange #FF7A2A, brown #5A3A1C,
             brown-darker #24170b, ink #1b1108, almond #F5E0C6, cream #FBF7F3
    ========================================================================== */
@@ -749,6 +750,39 @@ html:root:root body .insta-feed_section .section-heading_button-wrapper .button 
 }
 html:root:root body .insta-feed_section .section-heading_button-wrapper .button:hover { transform: translateY(-2px); }
 html:root:root body .insta-feed_section .section-heading_button-wrapper .button:active { transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; }
+
+/* ============ 13. Kontakt: contact cards ============
+   Same press as the house cards: speckled paper, ink edge, hand-cut corners, one plate colour each
+   (Ring = nøtt-nød red, E-post = orange, Besøk = aqua), a slight tilt; the icon sits on an inked stamp. */
+html:root:root body a.contact_card {
+  --kk-plate: #E23C2E; --kk-tilt: -.8deg;
+  background: #FBF7F3 var(--nan-speck) 0 0 / 140px 140px !important; background-blend-mode: normal !important;
+  border: 2px solid #1b1108 !important; border-radius: var(--nan-kort-r) !important;
+  box-shadow: 7px 8px 0 var(--kk-plate) !important;
+  transform: rotate(var(--kk-tilt));
+  transition: transform .35s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body a.contact_card:nth-child(2) { --kk-plate: #FF7A2A; --kk-tilt: .6deg; border-radius: var(--nan-kort-r2) !important; }
+html:root:root body a.contact_card:nth-child(3) { --kk-plate: #98B8AF; --kk-tilt: -.4deg; }
+html:root:root body a.contact_card:hover { transform: rotate(0deg) translate(-2px, -4px); box-shadow: 10px 12px 0 var(--kk-plate) !important; }
+html:root:root body a.contact_card:active { transform: rotate(0deg) translate(3px, 4px); box-shadow: 0 0 0 transparent !important; transition-duration: .08s !important; }
+html:root:root body a.contact_card:focus-visible { outline: 3px solid #FF7A2A !important; outline-offset: 6px !important; }
+html:root:root body a.contact_card .contact-card_icon {
+  background: #F5E0C6 var(--nan-speck) 0 0 / 90px 90px !important;
+  border: 2px solid #1b1108 !important; border-radius: 50% !important;
+  box-shadow: 3px 4px 0 var(--kk-plate) !important;
+  transform: rotate(calc(var(--kk-tilt) * -6));
+  transition: transform .45s cubic-bezier(.3,1.5,.5,1);
+}
+html:root:root body a.contact_card:hover .contact-card_icon { transform: rotate(calc(var(--kk-tilt) * 6)) scale(1.06); }
+html:root:root body a.contact_card .contact-card_heading-text { color: #1b1108 !important; }
+html:root:root body a.contact_card .contact-card_description-text {
+  color: #1b1108 !important; text-decoration: underline; text-decoration-thickness: 2px;
+  text-underline-offset: .28em; text-decoration-color: var(--kk-plate);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root:root body a.contact_card, html:root:root body a.contact_card .contact-card_icon { transition: none !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html .faq_section :is(.faq-card_heading-block, .button, .faq-more),
