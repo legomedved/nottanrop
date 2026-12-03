@@ -59,6 +59,15 @@ export function mountHero(section, cfg, opts) {
     api.tl = aapning(stage, api.layers, cfg, { base: BASE() });
     api.ready.then(() => { if (api.tl) api.tl.play(); });
   } else finalFrame(api.layers, cfg);
+  // the hero can grow after mount (the shop's size buttons arrive later, fonts swap): keep the plate covering the stage
+  if (window.ResizeObserver) {
+    let sist = [stage.clientWidth, stage.clientHeight];
+    new ResizeObserver(() => {
+      const naaMaal = [stage.clientWidth, stage.clientHeight];
+      if (Math.abs(naaMaal[0] - sist[0]) < 1 && Math.abs(naaMaal[1] - sist[1]) < 1) return;
+      sist = naaMaal; legg(stage, api.plate, cfg, api.crop);
+    }).observe(stage);
+  }
   // a resize stops the opening and shows the final frame for the new size
   window.addEventListener("resize", () => {
     if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel")); ryddLost(stage); }

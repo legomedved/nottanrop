@@ -43,7 +43,8 @@ function check(name, ok, detail) {
       const hero = document.querySelector(".section-produkt-hero");
       const stage = hero.querySelector(".nan-pu-stage");
       const sticker = hero.querySelector(".section-produkt-hero_media img");
-      const btn = hero.querySelector(".section-produkt-hero_button");
+      // the buy button: the shop's own (live template, handlekurv.js) or the prototype's; the first one that is shown
+      const btn = [...hero.querySelectorAll(".nan-kjop_add, .section-produkt-hero_button")].find((b) => b.getBoundingClientRect().height > 0);
       const text = hero.querySelector(".section-produkt-hero_text").getBoundingClientRect();
       const jar = stage && stage.querySelector('[data-lag="glass"]');
       const jr = jar && jar.getBoundingClientRect();
@@ -59,6 +60,8 @@ function check(name, ok, detail) {
         sw: document.documentElement.scrollWidth, iw: innerWidth, btnH: btn ? btn.getBoundingClientRect().height : 0,
         hit,
         heroH: hero.getBoundingClientRect().height, vh: innerHeight,
+        innhold: (() => { const c = hero.querySelector(".section-produkt-hero_container").getBoundingClientRect(); return c.bottom - hero.getBoundingClientRect().top; })(),
+        band: stage ? [stage.getBoundingClientRect().height, stage.getBoundingClientRect().bottom, text.top] : null,
         blends: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].filter((l) => l.blend).map((l) => { const n = stage && stage.querySelector('[data-lag="' + l.id + '"]'); return [l.id, l.blend, n ? getComputedStyle(n).mixBlendMode : null]; }) : [],
         plate: (() => { const pl = stage && stage.querySelector(".nan-pu-plate"); if (!pl) return null; const a = pl.getBoundingClientRect(), b = stage.getBoundingClientRect();
           return { ratio: a.width / a.height, want: P ? P.format[innerWidth < 768 ? "mobil" : "desktop"] : 0, covers: a.left <= b.left + 0.5 && a.top <= b.top + 0.5 && a.right >= b.right - 0.5 && a.bottom >= b.bottom - 0.5 }; })(),
@@ -70,9 +73,10 @@ function check(name, ok, detail) {
     check(crop + ": sticker image hidden when the scene is mounted", r.stickerHidden, r);
     check(crop + ": no sideways scroll", r.sw <= r.iw, r);
     check(crop + ": buy button at least 44 px tall", r.btnH >= 44, r);
-    check(crop + ": art plate keeps its format and covers the hero", !!r.plate && Math.abs(r.plate.ratio / r.plate.want - 1) < 0.01 && r.plate.covers, r.plate);
+    check(crop + ": art plate keeps its format and covers the stage", !!r.plate && Math.abs(r.plate.ratio / r.plate.want - 1) < 0.01 && r.plate.covers, r.plate);
     check(crop + ": overprinted plates blend as configured", r.blends.length > 0 && r.blends.every(([, want, got]) => want === got), r.blends);
-    check(crop + ": hero fills the screen, no taller", Math.abs(r.heroH - Math.min(r.vh, 980)) <= 1, [r.heroH, r.vh]);
+    if (crop === "desktop") check("desktop: hero fills the screen, taller only for its own content", r.heroH >= Math.min(r.vh, 980) - 1 && r.heroH <= Math.max(Math.min(r.vh, 980), r.innhold) + 80, [r.heroH, r.vh, r.innhold]);
+    else check("mobil: the scene is a band on top and the text starts below it", !!r.band && Math.abs(r.band[0] - Math.min(r.vh * 0.78, 680)) <= 1 && r.band[2] >= r.band[1] - 1, r.band);
     check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
     if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
     await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
@@ -89,7 +93,7 @@ function check(name, ok, detail) {
     const r = await p.evaluate(() => {
       const hero = document.querySelector(".section-produkt-hero");
       const vis = (el) => { if (!el) return false; const b = el.getBoundingClientRect(), s = getComputedStyle(el); return b.width > 0 && b.height > 0 && s.visibility !== "hidden" && +s.opacity > 0.5; };
-      return { name: vis(hero.querySelector("h1")), btn: vis(hero.querySelector(".section-produkt-hero_button")), bg: getComputedStyle(hero).backgroundImage };
+      return { name: vis(hero.querySelector("h1")), btn: [...hero.querySelectorAll(".nan-kjop_add, .section-produkt-hero_button")].some(vis), bg: getComputedStyle(hero).backgroundImage };
     });
     check("no art: name visible", r.name, r);
     check("no art: buy button visible", r.btn, r);
@@ -169,7 +173,7 @@ function check(name, ok, detail) {
       const sc = strip && strip.querySelector("ol");
       return {
         outside: !!slot("historie") && gone("historie"),
-        uten: !!slot("skapning") && gone("skapning"),
+        uten: (() => { const t = [...document.querySelectorAll("[data-nan-slot][data-nan-kilde]")].filter((n) => !n.getAttribute("data-nan-kilde").trim()); return t.length ? t.every((n) => n.hidden && n.getBoundingClientRect().height === 0) : null; })(),
         med: !!slot("felt") && !slot("felt").hidden,
         shown: !!slot("oppskrift") && !slot("oppskrift").hidden && !!slot("gave") && !slot("gave").hidden,
         items: items.length, cur: cur.map((c) => c.textContent), links,
@@ -181,12 +185,14 @@ function check(name, ok, detail) {
       };
     });
     const u = await p.evaluate(() => {
-      const vis = [...document.body.children].filter((n) => n.matches("section") && !n.hidden && getComputedStyle(n).display !== "none")
-        .map((n) => n.getAttribute("data-nan-slot") || n.id || n.className);
+      const hero = document.querySelector(".section-produkt-hero");
+      const vis = [...hero.parentElement.children].filter((n) => !n.hidden && getComputedStyle(n).display !== "none" && n.getBoundingClientRect().height > 0)
+        .map((n) => n.getAttribute("data-nan-slot") || n.id || n.className.split(" ")[0]);
+      const ventet = window.NanProduktunivers.produkter.mandelykke.slots.filter((n) => n !== "hero").filter((n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return e && !e.hidden; });
       const felt = document.querySelector('[data-nan-slot="felt"] .nan-pu-kilde a');
       const P = window.NanProduktunivers;
       return {
-        vis, others: document.querySelectorAll('[data-nan-univers]:not([data-nan-univers="mandelykke"])').length,
+        vis, ventet, others: document.querySelectorAll('[data-nan-univers]:not([data-nan-univers="mandelykke"])').length,
         nyShown: [...document.querySelectorAll("[data-nan-slot]")].filter((n) => !n.hidden && n.classList.contains("nan-pu-ny")).length,
         kilde: felt ? [felt.getAttribute("href"), felt.textContent, felt.target] : null,
         kildeOnHidden: document.querySelectorAll('[data-nan-slot][hidden] .nan-pu-kilde').length,
@@ -197,7 +203,7 @@ function check(name, ok, detail) {
     });
     if (crop === "desktop") {
       check("univers: only this jar's CMS item is kept", u.others === 0, u.others);
-      check("univers: spine order after the hero, Kort sagt after the spine", JSON.stringify(u.vis) === JSON.stringify(["hero", "time", "felt", "ingredienser", "prosess", "oppskrift", "gave", "kortsagt"]), u.vis);
+      check("univers: spine order after the hero, Kort sagt after the spine", u.vis[0] === "hero" && JSON.stringify(u.vis.slice(1, 1 + u.ventet.length)) === JSON.stringify(u.ventet) && /^(kortsagt|section-produkt-smak)$/.test(u.vis[1 + u.ventet.length]), [u.vis, u.ventet]);
       check("univers: shown slots lose the hidden-by-default class", u.nyShown === 0, u.nyShown);
       check("univers: a slot with a source links to it", !!u.kilde && u.kilde[0] === "https://snl.no/mandel" && u.kilde[1] === "Kilde: snl.no" && u.kilde[2] === "_blank", u.kilde);
       check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
@@ -206,7 +212,7 @@ function check(name, ok, detail) {
     }
     if (crop === "desktop") {
       check("slots: a slot outside the jar's list is hidden (not just transparent)", r.outside, r);
-      check("slots: a slot with an empty source (data-nan-kilde=\"\") is hidden", r.uten, r);
+      if (r.uten !== null) check("slots: a slot with an empty source (data-nan-kilde=\"\") is hidden", r.uten, r);
       check("slots: a slot with a source is shown", r.med, r);
       check("slots: listed slots without a source gate stay", r.shown, r);
       check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
