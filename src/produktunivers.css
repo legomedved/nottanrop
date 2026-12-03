@@ -98,3 +98,6 @@
 @media (max-width: 767px) {
   .nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container { margin: 0 16px; width: auto; box-shadow: 5px 6px 0 var(--w-mid, #ff7a2a), 5px 6px 0 2px #1b1108; }
 }
+/* the template's glass section paints nothing (the body shows through), so drips.js finds no colour to melt into the
+   world band below it. Where the universe runs, it paints the body cream it already looks like. */
+.section-produkt-hero.nan-pu ~ .section-produkt-glass { background-color: var(--_color-schemes---body-bg, #fffcfb); }

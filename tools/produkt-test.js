@@ -210,6 +210,14 @@ function check(name, ok, detail) {
           return [n.getAttribute("data-nan-slot"), bg, kon(n.querySelector(".section-produkt_heading")), kon(n.querySelector(".section-produkt_big-text, p:not(.nan-pu-kilde)")), kon(n.querySelector(".section-produkt_label"))];
         }),
         body: getComputedStyle(document.body).backgroundColor,
+        // every colour change along the spine is a drip: the upper sheet of each differing pair carries .nan-drips and paints
+        // a colour (drops cut from a see-through section are invisible). Staging only: drips.js is a site script.
+        soem: (() => { if (!document.getElementById("nan-drips")) return null; const hero = document.querySelector(".section-produkt-hero");
+          const ark = [...hero.parentElement.children].filter((n) => !n.hidden && getComputedStyle(n).display !== "none" && n.getBoundingClientRect().height > 0);
+          // a see-through section shows the body, so that is its colour
+          const farge = (n) => { const c = getComputedStyle(n).backgroundColor; return /rgba\(0, 0, 0, 0\)/.test(c) ? getComputedStyle(document.body).backgroundColor : c; };
+          return ark.slice(0, -1).map((n, i) => [n.getAttribute("data-nan-slot") || n.className.split(" ")[0], farge(n), farge(ark[i + 1]), n.classList.contains("nan-drips") && !/rgba\(0, 0, 0, 0\)/.test(getComputedStyle(n).backgroundColor)])
+            .filter(([, a, b, d]) => a !== b && !d); })(),
         moerk: (() => { const n = document.querySelector('[data-nan-slot="prosess"]'); if (!n) return null; const f = n.style.background;
           n.style.background = "#7a2e68"; P.blekk(document); const a = n.getAttribute("data-nan-blekk");
           n.style.background = "#ff7a2a"; P.blekk(document); const b = n.getAttribute("data-nan-blekk"); n.style.background = f; P.blekk(document); return [a, b]; })(),
@@ -229,6 +237,7 @@ function check(name, ok, detail) {
       const naer = u.ark.slice(1).map((a, i) => [u.ark[i][0] + ">" + a[0], Math.max(...rgb(a[1]).map((v, j) => Math.abs(v - rgb(u.ark[i][1])[j])))]).filter(([, d]) => d > 0 && d < 12);
       check("rhythm: no near-match colours between neighbouring sheets", naer.length === 0, naer);
       check("rhythm: the spine is not one long cream scroll (at least four papers)", new Set(u.ark.map((a) => a[1])).size >= 4, u.ark.map((a) => a[0] + " " + a[1]));
+      if (u.soem !== null) check("rhythm: every colour change along the spine drips", u.soem.length === 0, u.soem);
       check("rhythm: the world band switches to cream ink on a dark world, brown on orange", JSON.stringify(u.moerk) === '["lys",null]', u.moerk);
     }
     if (crop === "desktop") {
