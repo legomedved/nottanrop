@@ -168,7 +168,7 @@ function check(name, ok, detail) {
       const links = strip ? [...strip.querySelectorAll("a[href]")].filter((a) => !a.hasAttribute("aria-current")).map((a) => a.getAttribute("href")) : [];
       const sc = strip && strip.querySelector("ol");
       return {
-        outside: !!slot("smak") && gone("smak"),
+        outside: !!slot("historie") && gone("historie"),
         uten: !!slot("skapning") && gone("skapning"),
         med: !!slot("felt") && !slot("felt").hidden,
         shown: !!slot("oppskrift") && !slot("oppskrift").hidden && !!slot("gave") && !slot("gave").hidden,
@@ -180,6 +180,30 @@ function check(name, ok, detail) {
         gaveButton: slot("gave") ? slot("gave").querySelectorAll("a, button").length : -1,
       };
     });
+    const u = await p.evaluate(() => {
+      const vis = [...document.body.children].filter((n) => n.matches("section") && !n.hidden && getComputedStyle(n).display !== "none")
+        .map((n) => n.getAttribute("data-nan-slot") || n.id || n.className);
+      const felt = document.querySelector('[data-nan-slot="felt"] .nan-pu-kilde a');
+      const P = window.NanProduktunivers;
+      return {
+        vis, others: document.querySelectorAll('[data-nan-univers]:not([data-nan-univers="mandelykke"])').length,
+        nyShown: [...document.querySelectorAll("[data-nan-slot]")].filter((n) => !n.hidden && n.classList.contains("nan-pu-ny")).length,
+        kilde: felt ? [felt.getAttribute("href"), felt.textContent, felt.target] : null,
+        kildeOnHidden: document.querySelectorAll('[data-nan-slot][hidden] .nan-pu-kilde').length,
+        gate: [P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, {}), P.aktiv({ hostname: "nottanrop.no", protocol: "https:" }, {}),
+          P.aktiv({ hostname: "nottanrop-staging.webflow.io", protocol: "https:" }, {}), P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, { NAN_PU_PAA: true })],
+        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella")] : null,
+      };
+    });
+    if (crop === "desktop") {
+      check("univers: only this jar's CMS item is kept", u.others === 0, u.others);
+      check("univers: spine order after the hero, Kort sagt after the spine", JSON.stringify(u.vis) === JSON.stringify(["hero", "time", "felt", "ingredienser", "prosess", "oppskrift", "gave", "kortsagt"]), u.vis);
+      check("univers: shown slots lose the hidden-by-default class", u.nyShown === 0, u.nyShown);
+      check("univers: a slot with a source links to it", !!u.kilde && u.kilde[0] === "https://snl.no/mandel" && u.kilde[1] === "Kilde: snl.no" && u.kilde[2] === "_blank", u.kilde);
+      check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
+      check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
+      check("gate: produkt-hero.js steps aside for Mandelykke only", JSON.stringify(u.ph) === "[-1,0]", u.ph);
+    }
     if (crop === "desktop") {
       check("slots: a slot outside the jar's list is hidden (not just transparent)", r.outside, r);
       check("slots: a slot with an empty source (data-nan-kilde=\"\") is hidden", r.uten, r);
@@ -196,7 +220,7 @@ function check(name, ok, detail) {
         const res = window.NanProduktunivers.applySlots(document, window.NanProduktunivers.produkter.mandelykke);
         return { hidden: e.hidden, res };
       });
-      check("slots: skapning with a source URL is shown", r2.hidden === false && r2.res.shown.includes("skapning") && r2.res.hidden.includes("smak"), r2);
+      check("slots: skapning with a source URL is shown", r2.hidden === false && r2.res.shown.includes("skapning") && r2.res.hidden.includes("historie"), r2);
     } else {
       check("mobil: day strip scrolls inside itself", r.stripScrolls === true, r);
       check("mobil: spine adds no sideways page scroll", r.sw <= r.iw, [r.sw, r.iw]);

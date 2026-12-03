@@ -30,6 +30,7 @@
   .ingr div { display: flex; gap: 16px; align-items: center; max-width: 380px; }
   .ingr img { width: 80px; height: 80px; }
   @media (max-width: 767px) { .slot { padding: 48px 20px; } }
+  .nan-pu-ny { display: none; } /* as the Webflow class */
 </style>
 </head>
 <body>
@@ -44,26 +45,10 @@
     <div class="section-produkt-hero_media"><img id="glass" src="https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c03fb_6b086ddd4f39a731ff8aa3c0_nan-mandelykke-klistremerke-820.webp" alt="Mandelykke"></div>
   </div>
 </section>
-<section class="slot" data-nan-slot="time">
-  <div class="eyebrow">Tirsdag i skumringen</div>
-  <h2>Hver krukke har sin time</h2>
-  <div data-nan-timer></div>
-</section>
-<section class="slot" data-nan-slot="felt" data-nan-kilde="#utkast">
-  <div class="eyebrow">Feltet</div>
-  <h2>Mandeltrærne i Central Valley</h2>
-  <p>(eksempeltekst) Mandlene vokser i California, i Central Valley.</p>
-  <div class="plate-kommer">felt-plate kommer</div>
-</section>
-<section class="slot" data-nan-slot="skapning" data-nan-kilde="">
-  <div class="eyebrow">Skapningen</div>
-  <h2>Honningbien</h2>
-  <p>(skjult til faktaen har en kilde)</p>
-  <div class="plate-kommer">feltguide-plate kommer</div>
-</section>
-<section class="slot" data-nan-slot="smak">
-  <h2>Smaken</h2>
-  <p>(en seksjon Mandelykke ikke bruker: skal være skjult)</p>
+<!-- the template's own sections, in the Webflow order: Kort sagt (no slot), the jar card grid (slot ingredienser), the old story (slot historie) -->
+<section class="slot" id="kortsagt">
+  <h2>Kort sagt</h2>
+  <p>(Kort sagt: ingen slot, blir stående under ryggraden for alle glass)</p>
 </section>
 <section class="slot" data-nan-slot="ingredienser">
   <div class="eyebrow">Ingredienser</div>
@@ -73,24 +58,52 @@
     <div><img src="../assets/nan-ill-salt-160.webp" alt=""><p><b>Salt.</b> (eksempeltekst) Så du kjenner den.</p></div>
   </div>
 </section>
-<section class="slot" data-nan-slot="prosess">
-  <div class="eyebrow">Slik lages det</div>
-  <h2>Ristet, skilt, kvernet</h2>
-  <p>(eksempeltekst) Så går de på stein i rundt 11 timer, om natten.</p>
+<section class="slot" data-nan-slot="historie">
+  <h2>Fra nøtt til glass</h2>
+  <p>(den gamle historie-seksjonen: Mandelykke bruker felt og prosess i stedet, så den skal være skjult)</p>
 </section>
-<section class="slot" data-nan-slot="skygge" data-nan-kilde="">
-  <h2>Skyggesiden</h2>
-  <p>(skjult til teksten har en kilde og Legos ja)</p>
-</section>
-<section class="slot" data-nan-slot="oppskrift">
-  <div class="eyebrow">Oppskrift</div>
-  <h2>En helt vanlig tirsdag</h2>
-  <p>(eksempeltekst)</p>
-</section>
-<section class="slot" data-nan-slot="gave">
-  <h2>Ta med et glass</h2>
-  <p>(eksempeltekst, ingen knapp)</p>
-</section>
+<!-- the Produktunivers CMS list (Webflow: a collection list with class nan-pu-ny, one item per jar) -->
+<div class="nan-pu-ny" id="univers">
+  <div data-nan-univers="sunntella">
+    <section class="slot nan-pu-ny" data-nan-slot="time"><h2>(Sunntellas time: skal fjernes på Mandelykke)</h2><div data-nan-timer></div></section>
+  </div>
+  <div data-nan-univers="mandelykke">
+    <section class="slot nan-pu-ny" data-nan-slot="time">
+      <div class="eyebrow">Tirsdag i skumringen</div>
+      <h2>Hvert glass har sin time</h2>
+      <div data-nan-timer></div>
+    </section>
+    <section class="slot nan-pu-ny" data-nan-slot="felt" data-nan-kilde="https://snl.no/mandel">
+      <div class="eyebrow">Feltet</div>
+      <h2>Central Valley, California</h2>
+      <p>(eksempeltekst) Mandlene vokser i California, i Central Valley.</p>
+      <div class="plate-kommer">felt-plate kommer</div>
+    </section>
+    <section class="slot nan-pu-ny" data-nan-slot="skapning" data-nan-kilde="">
+      <div class="eyebrow">Skapningen</div>
+      <h2>Honningbien</h2>
+      <p>(skjult til faktaen har en kilde)</p>
+    </section>
+    <section class="slot nan-pu-ny" data-nan-slot="prosess">
+      <div class="eyebrow">Slik lages det</div>
+      <h2>Ristet, skilt, kvernet</h2>
+      <p>(eksempeltekst) Så går de på stein i elleve timer, om natten.</p>
+    </section>
+    <section class="slot nan-pu-ny" data-nan-slot="skygge" data-nan-kilde="">
+      <h2>Skyggesiden</h2>
+      <p>(skjult til teksten har en kilde)</p>
+    </section>
+    <section class="slot nan-pu-ny" data-nan-slot="oppskrift">
+      <div class="eyebrow">Oppskrift</div>
+      <h2>En helt vanlig tirsdag</h2>
+      <p>(eksempeltekst)</p>
+    </section>
+    <section class="slot nan-pu-ny" data-nan-slot="gave">
+      <h2>Ta med et glass</h2>
+      <p>(eksempeltekst, ingen knapp)</p>
+    </section>
+  </div>
+</div>
 <div class="rest">(resten av produktsiden)</div>
 <script src="../node_modules/gsap/dist/gsap.min.js"></script>
 <script>

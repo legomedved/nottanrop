@@ -8,7 +8,14 @@
     [data-nan-slot="<name>"]                          (the spine's sections; a name outside cfg.slots is hidden)
       [data-nan-kilde="<url>"]                        (on a slot whose fact needs a source: empty = hidden)
     [data-nan-timer]                                  (an empty element, inside the "time" slot: the day strip is drawn here)
+    [data-nan-univers="<slug>"]                       (one per item of the "Produktunivers" CMS collection, rendered in a list
+                                                       on every product page; holds that jar's spine sections. Only the
+                                                       page's own item is kept, its slots are moved into spine order)
+    .nan-pu-ny                                        (Webflow class with display:none on every new section and on the list:
+                                                       without this script, on the live domains or for a jar without config,
+                                                       nothing new shows; the script removes it from the slots it shows)
   A jar without an entry in src/produkter.js is left untouched (its slots too).
+  Until Lego's yes the script only runs where aktiv() says so: the Webflow staging domain and local test pages.
 */
 import css from "./produktunivers.css";
 import { PRODUKTER } from "./produkter.js";
@@ -76,6 +83,7 @@ export function applySlots(root, cfg) {
     const utenKilde = n.hasAttribute("data-nan-kilde") && !n.getAttribute("data-nan-kilde").trim();
     const skjul = cfg.slots.indexOf(navn) < 0 || utenKilde;
     n.hidden = skjul;
+    if (!skjul) n.classList.remove("nan-pu-ny");
     res[skjul ? "hidden" : "shown"].push(navn);
   });
   return res;
@@ -104,15 +112,66 @@ export function renderTimer(mount, currentSlug) {
   if (naa) requestAnimationFrame(() => { if (ol.scrollWidth > ol.clientWidth) ol.scrollLeft = Math.max(0, naa.offsetLeft - ol.offsetLeft - 4); });
 }
 
+// Where the universe runs. Until Lego says yes it runs only on the Webflow staging domain and on local test pages, so a
+// site-wide publish (by anyone) cannot put it on the live domains. Go-live: window.NAN_PU_PAA = true, or widen this test.
+export function aktiv(loc, w) {
+  if (w && w.NAN_PU_PAA === true) return true;
+  if (w && w.NAN_PU_PAA === false) return false;
+  const h = (loc && loc.hostname) || "";
+  return (loc && loc.protocol === "file:") || h === "localhost" || h === "127.0.0.1" || /\.webflow\.io$/.test(h);
+}
+
+// The jar's copy comes from the "Produktunivers" CMS collection, listed on every product page.
+// Keep this page's item, drop the others (so their sections can never show here).
+export function velgUnivers(root, slug) {
+  let eget = null;
+  root.querySelectorAll("[data-nan-univers]").forEach((n) => {
+    if (!eget && (n.getAttribute("data-nan-univers") || "").trim().toLowerCase() === slug) eget = n; else n.remove();
+  });
+  return eget;
+}
+
+// Spine order: the jar's slots straight after the hero, in the order of cfg.slots. Sections without a slot
+// (Kort sagt, the label facts) keep their place after the spine.
+export function ordne(hero, cfg, root) {
+  let anker = hero;
+  cfg.slots.forEach((navn) => {
+    if (navn === "hero") return;
+    const n = root.querySelector('[data-nan-slot="' + navn + '"]');
+    if (n) { anker.after(n); anker = n; }
+  });
+}
+
+// A shown slot with a source gets a small link to it, so the reader can check the fact.
+export function kildeLenker(root) {
+  root.querySelectorAll("[data-nan-slot][data-nan-kilde]").forEach((n) => {
+    const href = (n.getAttribute("data-nan-kilde") || "").trim();
+    if (n.hidden || !/^https?:\/\//.test(href) || n.querySelector(".nan-pu-kilde")) return;
+    const p = el("p", "nan-pu-kilde");
+    const a = el("a", null, p);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Kilde: " + new URL(href).hostname.replace(/^www\./, "");
+    (n.querySelector(".section-produkt_container") || n).appendChild(p);
+  });
+}
+
 export function boot() {
+  if (!aktiv(location, window)) return null;
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
   const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
   const cfg = PRODUKTER[slug]; if (!cfg) return null;
   hero.__nanPu = true;
+  velgUnivers(document, slug);
   applySlots(document, cfg);
+  ordne(hero, cfg, document);
+  kildeLenker(document);
   document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
 
-window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+// produkt-hero.js (the older hero for every jar) runs deferred, after this file. Where the universe runs, it steps
+// aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
+if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
+
+window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

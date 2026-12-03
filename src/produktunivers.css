@@ -50,3 +50,12 @@
 .nan-pu-timer .is-naa .nan-pu-timer_lenke { cursor: default; }
 .nan-pu-timer .is-naa .nan-pu-timer_lenke:hover .nan-pu-timer_himmel { transform: none; }
 @media (prefers-reduced-motion: reduce) { .nan-pu-timer_himmel { transition: none; } }
+
+/* The spine's own sections (Produktunivers CMS). Webflow gives them .nan-pu-ny (display: none) until this script shows them;
+   the type uses the template's own classes (section-produkt_label, _heading, _big-text). */
+.nan-pu-seksjon { padding: clamp(56px, 9vw, 120px) 0; background: #fbf7f3; color: #1b1108; }
+.nan-pu-seksjon .w-richtext p, .nan-pu-seksjon .nan-pu-tekst p { max-width: 38em; margin: 0 0 1em; }
+.nan-pu-seksjon [data-nan-timer] { margin-top: 32px; }
+.nan-pu-kilde { margin: 24px 0 0; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
+.nan-pu-kilde a { color: inherit; text-underline-offset: 3px; }
+.nan-pu-kilde a:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 3px; }
