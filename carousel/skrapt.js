@@ -102,9 +102,6 @@ slides.push(`<section class="slide s-album">
   <p class="kicker mono">Årets album</p>
   <h2 class="title">Ved nøtt-nød<br><span>(Deluxe)</span></h2>
   <ol class="tracks">${TRACKS.map((t, i) => `<li style="--c:${t.c}"><span class="no mono">${i + 1}</span><span class="dot"></span><span class="tn">${t.n}<small>${t.t}</small></span><span class="len mono">230 g</span></li>`).join("")}</ol>
-  <div class="bonus"><span class="mono">Uutgitt materiale</span>
-    <span class="chip" style="--c:${ACCENT.mango}">Mango</span><span class="chip" style="--c:${ACCENT.solbaer}">Solbær</span>
-    <span class="mono soon">snart på en brødskive nær deg</span></div>
 </section>`);
 
 // 06 · plot twist
@@ -242,11 +239,6 @@ const html = `<!doctype html><html lang="no"><meta charset="utf-8"><style>${font
 .tracks .tn em{font-style:normal;color:color-mix(in srgb, var(--c) 70%, var(--key))}
 .tracks small{display:block;font:400 22px/1.3 var(--body);margin-top:6px;opacity:.8}
 .tracks .len{font-size:22px;opacity:.7}
-.bonus{margin-top:auto;margin-bottom:56px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:22px 26px;border:3px dashed var(--key);border-radius:24px}
-.bonus .mono{font-size:20px}
-.bonus .chip{padding:9px 18px;background:var(--c);color:#fff;font-weight:600}
-.bonus .chip:first-of-type{color:var(--key)}
-.bonus .soon{opacity:.65;width:100%}
 
 /* 06 plot twist – Sunntella red (hazelnut is the real one) */
 .s-twist{background:var(--red);color:var(--cream)}
