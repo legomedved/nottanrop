@@ -23,7 +23,7 @@
   /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
      It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */
   .section-produkt-hero.nan-pu { min-height: 0; }
-  .nan-pu .nan-pu-stage { position: relative; inset: auto; height: min(78svh, 680px); }
+  .nan-pu .nan-pu-stage { position: relative; inset: auto; height: min(56svh, 500px); }
   .nan-pu .section-produkt-hero_container { padding-top: 32px; }
   .nan-pu .section-produkt-hero_text { max-width: none; }
 }

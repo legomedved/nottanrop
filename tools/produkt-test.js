@@ -36,7 +36,8 @@ function check(name, ok, detail) {
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
     const ctx = await b.newContext({ viewport: vp });
     const p = await ctx.newPage();
-    p.on("pageerror", (e) => check(crop + ": no page errors", false, e.message));
+    // Webflow's own bundle throws "l is not a function" on every page of the site (production too, 3 Dec 2026): noted, not ours
+    p.on("pageerror", (e) => { if (/website-files\.com\/[^ ]*\/js\/|webflow\.[a-z0-9.]*\.js/.test(e.stack || "")) console.log("note " + crop + ": Webflow bundle error: " + e.message); else check(crop + ": no page errors", false, e.message); });
     await p.goto(page("mandelykke"), { waitUntil: "load" });
     await p.waitForTimeout(3000);
     const r = await p.evaluate(() => {
@@ -60,7 +61,9 @@ function check(name, ok, detail) {
         sw: document.documentElement.scrollWidth, iw: innerWidth, btnH: btn ? btn.getBoundingClientRect().height : 0,
         hit,
         heroH: hero.getBoundingClientRect().height, vh: innerHeight,
-        innhold: (() => { const c = hero.querySelector(".section-produkt-hero_container").getBoundingClientRect(); return c.bottom - hero.getBoundingClientRect().top; })(),
+        // the hero's own height without our min-height (its padding, drip and the shop block): it may be taller than the screen
+        innhold: (() => { const was = hero.style.minHeight; hero.style.minHeight = "0px"; const h = hero.getBoundingClientRect().height; hero.style.minHeight = was; return h; })(),
+        navn: hero.querySelector("h1").getBoundingClientRect().bottom,
         band: stage ? [stage.getBoundingClientRect().height, stage.getBoundingClientRect().bottom, text.top] : null,
         blends: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].filter((l) => l.blend).map((l) => { const n = stage && stage.querySelector('[data-lag="' + l.id + '"]'); return [l.id, l.blend, n ? getComputedStyle(n).mixBlendMode : null]; }) : [],
         plate: (() => { const pl = stage && stage.querySelector(".nan-pu-plate"); if (!pl) return null; const a = pl.getBoundingClientRect(), b = stage.getBoundingClientRect();
@@ -75,8 +78,9 @@ function check(name, ok, detail) {
     check(crop + ": buy button at least 44 px tall", r.btnH >= 44, r);
     check(crop + ": art plate keeps its format and covers the stage", !!r.plate && Math.abs(r.plate.ratio / r.plate.want - 1) < 0.01 && r.plate.covers, r.plate);
     check(crop + ": overprinted plates blend as configured", r.blends.length > 0 && r.blends.every(([, want, got]) => want === got), r.blends);
-    if (crop === "desktop") check("desktop: hero fills the screen, taller only for its own content", r.heroH >= Math.min(r.vh, 980) - 1 && r.heroH <= Math.max(Math.min(r.vh, 980), r.innhold) + 80, [r.heroH, r.vh, r.innhold]);
-    else check("mobil: the scene is a band on top and the text starts below it", !!r.band && Math.abs(r.band[0] - Math.min(r.vh * 0.78, 680)) <= 1 && r.band[2] >= r.band[1] - 1, r.band);
+    if (crop === "desktop") check("desktop: hero fills the screen, taller only for its own content", r.heroH >= Math.min(r.vh, 980) - 1 && r.heroH <= Math.max(Math.min(r.vh, 980), r.innhold) + 1, [r.heroH, r.vh, r.innhold]);
+    else check("mobil: the jar's name shows on the first screen", r.navn < r.vh, [r.navn, r.vh]);
+    if (crop === "mobil") check("mobil: the scene is a band on top and the text starts below it", !!r.band && Math.abs(r.band[0] - Math.min(r.vh * 0.56, 500)) <= 1 && r.band[2] >= r.band[1] - 1, r.band);
     check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
     if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
     await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
