@@ -11,6 +11,8 @@
    8. The house shapes on every page (cards, notes, dark boxes, fields)
    9. Buttons: one family (primary, paper, dark, chip)
   10. Fjordnotat «Kommer neste»: the box is a link (fjordnotat.js adds .is-lenke and the cue)
+  11. Breathing room: the button under the home «Hvorfor» cards gets air before the drip
+  12. Nøtta på Insta: posts printed as snapshots (insta.js builds .nan-ig from the Behold feed)
    Palette: red #E23C2E, red-dark #B43024, orange #FF7A2A, brown #5A3A1C,
             brown-darker #24170b, ink #1b1108, almond #F5E0C6, cream #FBF7F3
    ========================================================================== */
@@ -662,10 +664,96 @@ html:root:root body .fn-next-cue:focus-visible { outline: none; }
 html:root:root body .fn-next.is-lenke:hover .fn-next-cue { background: #FFA169; }
 @media (max-width: 767px) { html:root:root body .fn-next-cue { font-size: 15px !important; } }
 
+/* ============ 11. Breathing room ============
+   Home, «Hvorfor Nøttanrop»: the wave-down starts right under the content, so «Se produktene» sat on its crests. */
+html:root:root body .product-proof_section > .main_container { padding-bottom: clamp(40px, 5.5vw, 96px) !important; }
+
+/* ============ 12. Nøtta på Insta: snapshots ============
+   insta.js prints the Behold posts as .nan-ig > a.nan-ig_print. Paper mat, ink edge, one plate colour per print,
+   a strip of tape, a slight tilt; hover straightens and lifts, press prints. */
+html:root:root body .nan-ig-erstattet { display: none !important; }
+html:root:root body .heading-component_wrapper:has(.nan-ig) { height: auto !important; }
+html:root:root body .insta-section_component:has(.nan-ig) { gap: clamp(36px, 4vw, 64px) !important; }
+html:root:root body .nan-ig {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 40px);
+  padding: 26px 8px 18px; list-style: none;
+}
+html:root:root body .nan-ig_print {
+  --ig-plate: #FF7A2A; --ig-tilt: -1.4deg;
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  padding: 11px 11px 12px; color: #1b1108 !important; text-decoration: none !important;
+  background: #FBF7F3 var(--nan-speck) 0 0 / 140px 140px; border: 2px solid #1b1108;
+  border-radius: var(--nan-kort-r); box-shadow: 7px 8px 0 var(--ig-plate);
+  transform: rotate(var(--ig-tilt));
+  transition: transform .35s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease;
+}
+html:root:root body .nan-ig_print:nth-child(2) { --ig-plate: #E23C2E; --ig-tilt: 1.1deg; border-radius: var(--nan-kort-r2); }
+html:root:root body .nan-ig_print:nth-child(3) { --ig-plate: #98B8AF; --ig-tilt: -.6deg; }
+html:root:root body .nan-ig_print:nth-child(4) { --ig-plate: #1b1108; --ig-tilt: 1.6deg; border-radius: var(--nan-kort-r2); }
+/* tape */
+html:root:root body .nan-ig_print::before {
+  content: ""; position: absolute; z-index: 2; top: -13px; left: 50%; width: 74px; height: 24px; pointer-events: none;
+  background: rgba(245,224,198,.82) var(--nan-speck) 0 0 / 90px 90px;
+  border-left: 1px dashed rgba(27,17,8,.25); border-right: 1px dashed rgba(27,17,8,.25);
+  box-shadow: 0 1px 0 rgba(27,17,8,.12);
+  transform: translateX(-50%) rotate(calc(var(--ig-tilt) * -3));
+}
+html:root:root body .nan-ig_photo {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 5;
+  border: 1.5px solid #1b1108; border-radius: 3px 5px 3px 4px; background: #F5E0C6;
+}
+html:root:root body .nan-ig_photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.92) contrast(1.04) sepia(.08);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+/* print grain over the photo */
+html:root:root body .nan-ig_photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--nan-grain) 0 0 / 180px 180px; opacity: .32; mix-blend-mode: overlay;
+}
+html:root:root body .nan-ig_play {
+  position: absolute; z-index: 1; right: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%;
+  background: #FBF7F3; border: 2px solid #1b1108; box-shadow: 2px 3px 0 #1b1108;
+}
+html:root:root body .nan-ig_play::after {
+  content: ""; position: absolute; left: 12px; top: 9px;
+  border-style: solid; border-width: 6.5px 0 6.5px 10px; border-color: transparent transparent transparent #1b1108;
+}
+html:root:root body .nan-ig_foot {
+  display: flex; justify-content: space-between; gap: .6rem; padding: 0 2px;
+  font: 700 11px/1.2 "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase;
+}
+html:root:root body .nan-ig_foot span:last-child { color: #A8261B; text-transform: none; letter-spacing: .02em; }
+html:root:root body .nan-ig_print:hover { transform: rotate(0deg) translate(-2px, -4px); box-shadow: 10px 12px 0 var(--ig-plate); }
+html:root:root body .nan-ig_print:hover .nan-ig_photo img { transform: scale(1.04); }
+html:root:root body .nan-ig_print:active { transform: rotate(0deg) translate(3px, 4px); box-shadow: 0 0 0 transparent; transition-duration: .08s; }
+html:root:root body .nan-ig_print:focus-visible { outline: 3px solid #FF7A2A; outline-offset: 6px; }
+@media (max-width: 991px) {
+  html:root:root body .nan-ig { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 479px) {
+  html:root:root body .nan-ig { gap: 22px 16px; padding-inline: 4px; }
+  html:root:root body .nan-ig_print { padding: 7px 7px 9px; gap: 7px; box-shadow: 5px 6px 0 var(--ig-plate); }
+  html:root:root body .nan-ig_print::before { width: 56px; height: 19px; top: -10px; }
+  html:root:root body .nan-ig_foot { font-size: 10px; }
+  html:root:root body .nan-ig_foot span:last-child { display: none; }
+}
+/* «Følg oss» joins the button family: primary, printed */
+html:root:root body .insta-feed_section .section-heading_button-wrapper .button {
+  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; font-weight: 700 !important;
+  color: #1b1108 !important; background: #FF7A2A var(--nan-speck) 0 0 / 140px 140px !important;
+  border: 2px solid #1b1108 !important; box-shadow: 4px 5px 0 #1b1108 !important;
+  border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
+  transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .2s ease !important;
+}
+html:root:root body .insta-feed_section .section-heading_button-wrapper .button:hover { transform: translateY(-2px); }
+html:root:root body .insta-feed_section .section-heading_button-wrapper .button:active { transform: translate(3px, 4px) !important; box-shadow: 0 0 0 transparent !important; }
+
 @media (prefers-reduced-motion: reduce) {
   html .faq_section :is(.faq-card_heading-block, .button, .faq-more),
   html .footer-newsletter_form .button,
-  html .fn-next.is-lenke,
+  html .fn-next.is-lenke, html .nan-ig_print, html .nan-ig_photo img,
   html :is(a.collection-card, a.nv_card, a.section-oppskrift-teaser_card, a.pk-card, .section-enkel_button, .nl-more, .nan-sp__cta,
     .nk-opp_cta, .legal_btn, .nvf-hopp, .nut_back, .nan-sp__more, .nk-more, .bk-btn, .fh-hero_scroll) { transition: none !important; }
 }
