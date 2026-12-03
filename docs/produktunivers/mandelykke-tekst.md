@@ -4,6 +4,10 @@ Plan Task 6. Every line of copy on the Mandelykke page (`/produkt/mandelykke`), 
 Status of every line: **utkast** (draft) until Lego approves it. Anything he does not approve stays out; its slot hides
 itself (`data-nan-kilde=""`). Written 3 Dec 2026.
 
+**Where the copy lives (3 Dec, step 2):** in the **Produktunivers** CMS collection (item `mandelykke`), not in Produkter:
+Produkter is at Webflow's field limit. All nine sections are on staging (`nottanrop-staging.webflow.io/produkt/mandelykke`);
+none of it is on the live domains. How it is wired: `webflow/produktunivers/mal-kart.md`.
+
 Rules applied: no fact without a source; no "kilde til protein"; no "økologisk" until certified; no competitor named;
 no health or nutrition claims beyond the label.
 
@@ -52,7 +56,7 @@ source read, so not said.
 av verdens mandler" (Opphavet text) and "80%" (the old `/product/` page). Only "over halvparten" has an opened
 source in the ledger. Proposal: use "over halvparten" everywhere.
 
-## 4. Skapningen (`skapning`): sourced; shown once Lego approves
+## 4. Skapningen (`skapning`): sourced; on staging
 
 | Line | Text | Source |
 |---|---|---|
@@ -90,10 +94,9 @@ wording [inference; not checked against the regulation here]. The "Sunt fett" ca
 | Text 2 | Så går de på stein i elleve timer, om natten, i en gammel iskiosk ved Oslofjorden. Lenger enn det, og smøret tykner. Det har vi lært på den harde måten. | [Lego] confirmed 11 hours (2 Dec); kiosk and the rest: current text |
 | Text 3 | Barbora fyller alltid kverna litt ekstra. Da blir det et glass til overs, til noen du skal besøke. Bedre enn en kjedelig sjokolade fra kiosken. | [Lego] (spec 5, his story) |
 
-**Check:** Lego confirmed "11 hours roast". The current text says 9 to 11 hours *on the stone* (grinding), not roasting.
-This draft reads it as 11 hours on the stone. If he meant roasting, Text 2 changes.
+**Resolved [Lego, 3 Dec]:** the 11 hours are the grinding ("1. grinding"), on the stone. Text 2 stands.
 
-## 7. Skyggesiden (`skygge`): sourced; hidden until Lego approves the wording and writes "what we do"
+## 7. Skyggesiden (`skygge`): sourced; on staging, the "what we do" line awaits Lego's yes
 
 | Line | Text | Source |
 |---|---|---|
@@ -101,7 +104,7 @@ This draft reads it as 11 hours on the stone. If he meant roasting, Text 2 chang
 | Text 1 | Mandeltrær er tørste. I store deler av California bærer de best med 1,4 til 1,5 meter vann i året. | Doll & Shackel, UC ANR Publication 8515 (2015): «they produce maximally with 54 to 58 inches in many areas of California» (54–58 in = 1.37–1.47 m) https://ucanr.edu/sites/default/files/2021-06/352380.pdf |
 | Text 2 | Fra 2010 til 2019 vokste mandelarealet i California med 79 prosent, mye av det i områder som lever av grunnvann. I tiåret fram til 2020 sank vannet i langt flere brønner enn det steg i. | Ma et al., *California Agriculture* (UC ANR, peer-reviewed), 2022: «From 2010 to 2019, almond acreage in the state increased by 79%» · «The expansion of almond orchards has increased irrigation demand in areas that rely heavily on groundwater reserves» · «28.4% of monitored wells had a water level decrease of 5 to 25 feet and 9.6% … more than 25 feet. Over that same period, 14.8% of wells showed an increase» https://ucanr.edu/sites/default/files/2024-06/399025.pdf |
 | Text 3 | Siden 2014 krever California at grunnvannet skal tas ut og fylles på i takt. | same paper: «SGMA requires groundwater-dependent regions to halt overdraft and develop plans to reach an annual balance of pumping and recharge» |
-| What we do | [Lego: what Nøttanrop does about it.] | [Lego] |
+| What we do | Hva gjør vi med det? Foreløpig ingenting. Men vi bryr oss, og vi vil ikke late som det ikke finnes. | [Lego, 3 Dec]: "so far nothing, but we care". The wording is a draft: **approve or rewrite** |
 
 `data-nan-kilde`: https://ucanr.edu/sites/default/files/2024-06/399025.pdf
 
