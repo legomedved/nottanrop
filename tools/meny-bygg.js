@@ -2,6 +2,7 @@
 //   webflow/meny/embed-ressurser.html   paste into the Embed inside the Ressurser dropdown
 //   webflow/meny/embed-fullskjerm.html  paste into an Embed at the top of the page (or site footer)
 //   prototype/meny.html                 local preview that imitates the staging nav
+//   webflow/meny/nan-meny.js            site-wide script for Webflow (CSS + markup + behaviour in one file)
 // Run: node tools/meny-bygg.js
 const fs = require("fs");
 const path = require("path");
@@ -27,6 +28,7 @@ const del = (navn) => {
   if (!m) throw new Error(`Fant ikke DEL ${navn}`);
   return fyll(m[1]).trim();
 };
+const mini = (c) => c.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{}:;,>])\s*/g, "$1").replace(/;}/g, "}").trim();
 const minCss = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{}:;,>])\s*/g, "$1").replace(/;}/g, "}").trim();
 
 const ressurser = del("ressurser");
@@ -42,4 +44,11 @@ const proto = fs.readFileSync(path.join(rot, "prototype/meny.mal.html"), "utf8")
   .replace("<!--FULLSKJERM-->", fullskjerm)
   .replace("/*JS*/", js);
 fs.writeFileSync(path.join(rot, "prototype/meny.html"), proto);
-console.log("Bygget: embed-ressurser.html, embed-fullskjerm.html, prototype/meny.html");
+const live = fs.readFileSync(path.join(dir, "live.js"), "utf8")
+  .replace("/*VERSJON*/", "2.0.0")
+  .replace("/*CSS*/", () => JSON.stringify(minCss + mini(fs.readFileSync(path.join(dir, "live.css"), "utf8"))))
+  .replace("/*ARK*/", () => JSON.stringify(ressurser.replace(/>\s+</g, "><")))
+  .replace("/*MENY*/", () => JSON.stringify(fullskjerm.replace(/>\s+</g, "><")))
+  .replace("/*JS*/", () => js.trim());
+fs.writeFileSync(path.join(dir, "nan-meny.js"), live);
+console.log("Bygget: embed-ressurser.html, embed-fullskjerm.html, prototype/meny.html, nan-meny.js (" + live.length + " B)");

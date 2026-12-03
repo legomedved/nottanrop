@@ -1,0 +1,11 @@
+/* Nøttanrop · meny: adapter for the staging site (loaded only by nan-meny.js).
+   Hides the template's old dropdown cards and fullscreen menu, and lets the
+   Webflow dropdown list carry the .nm-ark sheet instead. */
+.nav-dropdown_list-component, .fullscreen-menu_component { display: none !important; }
+.nav-dropdown_list.nm-v2.w--open {
+  display: flex; justify-content: center; align-items: flex-start;
+  background: none; box-shadow: none; padding: 0 2rem 2rem;
+}
+.nav-dropdown_list.nm-v2.w--open .nm-ark { animation: nmInn .3s var(--nm-ease) both; }
+@media (prefers-reduced-motion: reduce) { .nav-dropdown_list.nm-v2.w--open .nm-ark { animation: none; } }
+@media (max-width: 991px) { .nav-dropdown_list.nm-v2 .nm-ark { display: none; } }
