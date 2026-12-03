@@ -101,6 +101,13 @@ Every page has its own og:image, 1200 × 630 JPG, in the «Helt nøtta» print s
 - Webflow: uploaded as assets and set as each page's Open Graph image, including CMS templates (fallback per collection, list in the manifest). To change one: re-render, upload, and point the page at the new asset (Page settings → Open Graph image).
 - Social sites cache previews. After a change, re-scrape in Facebook's Sharing Debugger and LinkedIn's Post Inspector.
 
+**Per product.** Each product has its own card too: the real drip sticker standing in the product's colour world (sunburst, halftone, grain), with the same jar-label caption. Helt Nøtta stays off these on purpose; on a product page the product is the hero.
+
+- `art/og/render-produkt.js`: `node art/og/render-produkt.js` renders `art/og/out/produkt/nan-og-<slug>.jpg`; text, accent and kicker per product in `PRODUKT`. Stickers in `art/og/src/produkt/` (CMS hovedbilde, 900 px tall). Drafts (Solbær, Chillimangaro, Hjernetrim, Kastanjetta) are ready for launch day.
+- Published cards live in `art/og/produkt-kort/` and are served from jsDelivr at a pinned commit.
+- `/produkt/<slug>` (Produkter template): the collection is at Webflow's 60-field limit, so the card is set in the template's head code by slug: `…@<commit>/art/og/produkt-kort/nan-og-{slug}.jpg`. The template's own OG image is empty so there's only one tag. A new product needs its card committed first, then the commit hash in the head code bumped, or its preview is a broken image.
+- `/product/<slug>` (shop, Products template): same head-code tag by slug; the template's OG image (it was the SKU packshot) is cleared. The SKU collection also has an image field «Delekort» with each product's card, in case you'd rather bind it in Page settings later (the API can't set a CMS binding there).
+
 ## Spleis-speilet (Dec 2026): the campaign mirrored on the site
 
 Campaign: [spleis.no/project/513075](https://www.spleis.no/project/513075) «Nødanrop for Nøttanrop».

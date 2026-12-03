@@ -33,5 +33,11 @@
     "nøttekjøkkenet Template, oppskriftstagger, vanskelighetsgrader, bruksomrader": "nottekjokkenet",
     "Kasse, Checkout (PayPal), Ordrebekreftelse, Password": "hjem",
     "urørt": "fjordnotater Template (binds each note's hero-image), oppskriftskategorier Template (thumbnail-2), the old e-commerce Products/Categories/SKUs templates"
+  },
+  "produkt": {
+    "_": "Per-product cards. Generator art/og/render-produkt.js; published files in art/og/produkt-kort/, served by jsDelivr @90b728bf8c7f62a324659f05306bffee67d714fe.",
+    "produkt_template": { "page": "6afa8f2411b585310e04fef9", "how": "head code meta og:image by slug; template OG image cleared" },
+    "shop_template":    { "page": "693eb2bc3e42b68a1bb206db", "how": "head code meta og:image by slug; template OG image (SKU packshot) cleared. Spare: SKU image field delekort (2f45d2252297738f6d03c03ed123fa61) filled on all 6 SKUs, bindable in Designer." },
+    "sku_assets":       { "mandelykke": "6b11848a086b876798870790", "sunntella": "6b11848a086b8767988707b7", "cashewdrom": "6b11848a086b8767988707cb" }
   }
 }
