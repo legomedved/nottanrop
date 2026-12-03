@@ -1,0 +1,137 @@
+# Mandelykke: tekst og kilder (utkast)
+
+Plan Task 6. Every line of copy on the Mandelykke page (`/produkt/mandelykke`), with its slot and its source.
+Status of every line: **utkast** (draft) until Lego approves it. Anything he does not approve stays out; its slot hides
+itself (`data-nan-kilde=""`). Written 3 Dec 2026.
+
+Rules applied: no fact without a source; no "kilde til protein"; no "økologisk" until certified; no competitor named;
+no health or nutrition claims beyond the label.
+
+Source labels: **[Lego]** said or confirmed by Lego · **[notter.json]** in the Nøtteverden ledger with sources that were
+opened (`src/notter.json`, `mandel`) · **[etikett]** the jar's label · **[KILDE MANGLER]** needs a source that this
+session could not open (the environment's network blocks the sites; see the end).
+
+---
+
+## 1. Hero (`hero`)
+
+| Line | Text | Source |
+|---|---|---|
+| Eyebrow | Håndlaget ved Oslofjorden | [Lego] (current page) |
+| Name | Mandelykke | — |
+| Line | 100% mandelsmør, 0% tull. | [Lego] (current page) — keep, or Lego's new line |
+| Line, alternative | Mandler og en klype salt. Mer trengs ikke. | utkast, alternative only |
+| Alt text | Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet. | describes the art |
+
+**Out of date on the live page now:** the button "Si ifra når vi åpner" and the note "Nettbutikken åpner 1. desember."
+It is 3 December. Lego: is the shop open? Then "Kjøp" + price, and the note goes.
+
+## 2. Timen (`time`)
+
+| Line | Text | Source |
+|---|---|---|
+| Eyebrow | Tirsdag i skumringen | the spine (spec 2) |
+| Heading | Hvert glass har sin time | utkast |
+| Text | Seks glass, seks tider på døgnet. Mandelykke er en helt vanlig tirsdag hos en venn, når det begynner å mørkne. | utkast |
+| Strip labels | Søndag morgen · Morgentåke · Midtsommer, middag · Gyllen time · Tirsdag i skumringen · Klokka to om natta | placeholders (`src/timer.js`), Lego's voice |
+
+## 3. Feltet (`felt`)
+
+| Line | Text | Source |
+|---|---|---|
+| Eyebrow | Feltet | — |
+| Heading | Central Valley, California | [Lego] 2 Dec 2026: the almonds come from California, Central Valley |
+| Text | Mandlene våre vokser i Central Valley i California. Over halvparten av verdens mandler kommer derfra. | origin [Lego]; share [notter.json] (Wikipedia: Almond, SNL: mandel, both opened) |
+| Optional fact | Ville mandler er bitre og giftige. Den søte mandelen vi spiser, oppstod trolig ved én mutasjon. | **[KILDE MANGLER]** (Sánchez-Pérez et al., *Science* 2019, doi:10.1126/science.aav8197; not opened, blocked). Hidden until read. |
+
+`data-nan-kilde`: https://snl.no/mandel (the share). The optional fact is its own element with `data-nan-kilde=""` until sourced.
+
+**Three numbers disagree on the live site** for California's share: "over halvparten" (this page's card), "det meste
+av verdens mandler" (Opphavet text) and "80%" (the old `/product/` page). Only "over halvparten" has an opened
+source in the ledger. Proposal: use "over halvparten" everywhere.
+
+## 4. Skapningen (`skapning`): hidden until sourced
+
+| Line | Text | Source |
+|---|---|---|
+| Eyebrow | Skapningen | — |
+| Heading | Honningbien | — |
+| Text | Mandeltrærne trenger bier for å bære frukt. Hver vår kjøres [ANTALL] bikuber inn i mandellundene i California. | **[KILDE MANGLER]** (USDA / UC Davis / Almond Board; blocked) |
+
+`data-nan-kilde=""` → the section stays hidden.
+
+## 5. Ingredienser (`ingredienser`): replaces "Hva er inni glasset?" and the duplicate "Ingredienser" card
+
+| Ingredient | Why (one line) | Source |
+|---|---|---|
+| Mandel | Hele smaken. Vi rister dem sakte, til de dufter som et bakeri klokka seks om morgenen. | [Lego] (current "Opphavet" text) |
+| Havsalt | En klype, så du kjenner mandelen. | [etikett] "Ristede mandler, havsalt" |
+| Heading | To ting. Det er alt. | [etikett] |
+
+**Removed from this page:** the Vitamin E card ("dekker nesten en tredjedel av dagsbehovet") and the Magnesium card
+("Rik kilde til magnesium, viktig for muskel- og nervefunksjon. Særlig relevant etter trening."). Both are nutrition or
+health claims beyond the label. Under the EU rules a claim like that has to meet exact conditions and use approved
+wording [inference; not checked against the regulation here]. The "Sunt fett" card goes too, for the same reason.
+
+## 6. Slik lages det (`prosess`)
+
+| Line | Text | Source |
+|---|---|---|
+| Eyebrow | Slik lages det | — |
+| Heading | Ristet, skilt, kvernet | utkast |
+| Text 1 | Vi kjøper mandlene hele og rister dem selv, sakte. Skallrestene løsner og blåses bort. | [Lego] (current text, spec 5.3) |
+| Text 2 | Så går de på stein i elleve timer, om natten, i en gammel iskiosk ved Oslofjorden. Lenger enn det, og smøret tykner. Det har vi lært på den harde måten. | [Lego] confirmed 11 hours (2 Dec); kiosk and the rest: current text |
+| Text 3 | Barbora fyller alltid kverna litt ekstra. Da blir det et glass til overs, til noen du skal besøke. Bedre enn en kjedelig sjokolade fra kiosken. | [Lego] (spec 5, his story) |
+
+**Check:** Lego confirmed "11 hours roast". The current text says 9 to 11 hours *on the stone* (grinding), not roasting.
+This draft reads it as 11 hours on the stone. If he meant roasting, Text 2 changes.
+
+## 7. Skyggesiden (`skygge`): hidden until sourced and approved
+
+| Line | Text | Source |
+|---|---|---|
+| Heading | Det koster vann | utkast |
+| Text | Mandler trenger mye vann, og Central Valley har lite av det. [TALL: liter per kilo.] [Grunnvann og tørke, kort.] [Hva bøndene har gjort, merket som bransjens egne tall.] | **[KILDE MANGLER]** (Fulton, Norton & Shilling 2019, *Ecological Indicators* 96; California DWR / SGMA; Almond Board as industry; all blocked) |
+| What we do | [Lego: what Nøttanrop does about it.] | [Lego] |
+
+Not allowed here until certified: that the almonds are organic. See "Økologisk" below.
+
+## 8. Oppskrift (`oppskrift`)
+
+| Line | Text | Source |
+|---|---|---|
+| Eyebrow | Oppskrift | — |
+| Heading | En helt vanlig tirsdag | spec 5.3 |
+| Text | Grovbrød, et tykt lag Mandelykke, tynne epleskiver og et lite dryss salt på toppen. Spis den ved vinduet mens det mørkner. | utkast (no claims) |
+
+If Nøttekjøkkenet has a Mandelykke recipe, link it instead.
+
+## 9. Gave (`gave`): text only, no button
+
+| Line | Text | Source |
+|---|---|---|
+| Heading | Ta med et glass | spec 5.3 [Lego] |
+| Text | Neste gang du skal på besøk. | utkast |
+
+---
+
+## "Økologisk"
+
+Not on the page. Spec 2: "No 'økologisk' (organic) until certified." The research question was whether an uncertified
+producer may write "økologiske mandler", even in the ingredient list. **Not answered:** Lovdata, EUR-Lex, Mattilsynet
+and Debio could not be opened from this session. The unchecked working reading [inference, not sourced]: anyone who
+processes or labels an organic product must be under control (Debio), so until Nøttanrop is certified, no organic
+wording anywhere, the ingredient list included. Ask Debio directly.
+
+## Also seen (other jars, not this page)
+
+- **A competitor is named on Sunntella's live page** (Produkter CMS): "Nutella bruker 25% av det alene", "Betydelig
+  mindre enn Nutella" and "Nutella har 7 ingredienser. Vi har 4." This breaks the rule "never name a competitor".
+  Lego's call; not changed.
+- The old ecommerce pages `/product/<slug>` (3 jars) still answer with 200 and carry older copy, also with Nutella.
+
+## Sources that could not be opened (network)
+
+To finish 3, 4, 7 and "Økologisk", these hosts need to be allowed in the environment's network settings:
+pubmed.ncbi.nlm.nih.gov, www.science.org, doi.org, www.sciencedirect.com, water.ca.gov, www.usgs.gov, ucanr.edu,
+www.almonds.com, lovdata.no, eur-lex.europa.eu, www.mattilsynet.no, debio.no.

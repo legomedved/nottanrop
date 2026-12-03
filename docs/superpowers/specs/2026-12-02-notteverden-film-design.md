@@ -100,6 +100,22 @@ Files live in `assets/notteverden-film/`, named `nan-<type>-<subject>-<variant>-
 - Video format and fallback order (for example WebM, then MP4, then the still).
 - Whether the skip button sits top right or bottom right, as long as it is visible and clear of the nav.
 
+### Lessons from the pilot (3 Dec 2026)
+
+- **Upscale the approved sketch, don't regenerate it.** The finals are the gate-approved sketches upscaled 2× (Magnific
+  ultra-sublime, grain 0). The motion approved at gate 2 then stays the motion that ships; the scale cap stays at the
+  1× sizes.
+- **Wing loops don't survive video generation.** The body shifted, the head was redrawn and the wings blurred, which
+  broke "no blur". The still alone carries the shot. Try again only with a tool that can freeze everything but the wings.
+- **Background removal keeps the ground.** A cut-out figure over landscape needs the ground removed per column, the
+  largest connected piece kept and the holes filled (`tools/film-finale.py`).
+- **Halftone and grain are heavy.** WebP at 1600 px came out at 250–425 KB. AVIF at q50–64 fits ≤200 KB; below ~50 the
+  halftone smears.
+- **Ink count drifts.** Orchard shots carry more than 4 inks after upscaling (codex QA "partial", in the manifest);
+  quantising would cost the shading. Accepted for the film; check again for still art.
+- **Test on the real host with a cold cache.** A one-shot lookahead was enough locally and too little on a phone over
+  jsDelivr. Request pictures two shots ahead.
+
 ## Gates (Lego decides)
 
 1. Sketches of the three new shots and the cloud band, as stills, before final art.
