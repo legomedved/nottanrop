@@ -45,10 +45,11 @@ const proto = fs.readFileSync(path.join(rot, "prototype/meny.mal.html"), "utf8")
   .replace("/*JS*/", js);
 fs.writeFileSync(path.join(rot, "prototype/meny.html"), proto);
 const live = fs.readFileSync(path.join(dir, "live.js"), "utf8")
-  .replace("/*VERSJON*/", "2.0.0")
+  .replace("/*VERSJON*/", "2.1.0")
   .replace("/*CSS*/", () => JSON.stringify(minCss + mini(fs.readFileSync(path.join(dir, "live.css"), "utf8"))))
   .replace("/*ARK*/", () => JSON.stringify(ressurser.replace(/>\s+</g, "><")))
   .replace("/*MENY*/", () => JSON.stringify(fullskjerm.replace(/>\s+</g, "><")))
+  .replace("/*RING*/", () => JSON.stringify(ikon("nan-ico-ring-riso")))
   .replace("/*JS*/", () => js.trim());
 fs.writeFileSync(path.join(dir, "nan-meny.js"), live);
 console.log("Bygget: embed-ressurser.html, embed-fullskjerm.html, prototype/meny.html, nan-meny.js (" + live.length + " B)");

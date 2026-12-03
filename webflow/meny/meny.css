@@ -132,6 +132,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 /* =========================================================================
    2. Fullscreen menu
    ========================================================================= */
+.nm-meny:focus { outline: none; }
 .nm-meny {
   --pad: clamp(1.25rem, 4.2vw, 4.4rem);
   position: fixed; inset: 0; z-index: 9000;

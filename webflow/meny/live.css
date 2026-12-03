@@ -9,3 +9,38 @@
 .nav-dropdown_list.nm-v2.w--open .nm-ark { animation: nmInn .3s var(--nm-ease) both; }
 @media (prefers-reduced-motion: reduce) { .nav-dropdown_list.nm-v2.w--open .nm-ark { animation: none; } }
 @media (max-width: 991px) { .nav-dropdown_list.nm-v2 .nm-ark { display: none; } }
+
+/* Header buttons in the same print language: the cart is the riso basket emblem itself
+   (no white blurred disc), Kontakt a compact mono pill with an ink rule and a hard shadow. */
+.nav-cart_button.nm-kurv {
+  width: 3.4rem !important; height: 3.4rem !important; margin-right: 1.1rem;
+  background: none !important; box-shadow: none !important; border-radius: 50%;
+  transform: rotate(-5deg); transition: transform .35s cubic-bezier(.3,1.5,.5,1);
+}
+.nav-cart_button.nm-kurv:hover { transform: rotate(0) scale(1.07) !important; }
+.nm-kurv .nav-cart_icon-wrapper { width: 100% !important; height: 100% !important; margin: 0 !important; }
+.nm-kurv .nav-cart_icon-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+.nm-kurv .nav-cart_quantity-text {
+  background: #1B1108 !important; color: #FBF7F3 !important; box-shadow: 2px 2px 0 #FF7A2A !important;
+  top: -.15rem !important; right: -.3rem !important;
+}
+.nm-kurv:focus-visible { outline: 3px solid #FF7A2A !important; outline-offset: 3px; }
+.nm-kontakt {
+  display: inline-flex !important; align-items: center; gap: .45rem;
+  padding: .45rem 1.1rem .45rem .5rem !important;
+  font: 500 .82rem/1 Dmmono, "Space Mono", ui-monospace, monospace !important;
+  letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  color: #1B1108 !important; background: #FBF7F3 !important;
+  border: 2px solid #1B1108 !important; border-radius: 999px !important;
+  box-shadow: 3px 4px 0 #1B1108 !important;
+  transform: rotate(-1.5deg); transition: transform .3s cubic-bezier(.3,1.5,.5,1), box-shadow .3s, background-color .2s;
+}
+.nm-kontakt:hover { background: #FF7A2A !important; transform: rotate(0) translate(-1px,-1px) !important; box-shadow: 4px 5px 0 #1B1108 !important; }
+.nm-kontakt:active { transform: translate(2px,3px) !important; box-shadow: 1px 1px 0 #1B1108 !important; }
+.nm-kontakt:focus-visible { outline: 3px solid #FF7A2A; outline-offset: 3px; }
+.nm-kontakt > svg { display: block; width: 1.55rem; height: 1.55rem; flex: none; transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.nm-kontakt:hover > svg { transform: rotate(-12deg); }
+@media (max-width: 767px) {
+  .nav-cart_button.nm-kurv { width: 2.75rem !important; height: 2.75rem !important; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .nm-kurv, .nm-kontakt, .nm-kontakt > svg { transition: none !important; } }

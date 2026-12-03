@@ -4,12 +4,15 @@
 //   1. Nøtteverden link in the top bar, after Nettbutikk
 //   2. Ressurser dropdown: the old postcard cards are hidden, the .nm-ark sheet goes in their place
 //   3. Fullscreen menu: the template overlay is hidden, #nm-meny opens from the hamburger instead
+//   4. Header buttons: riso basket emblem in the cart, compact Kontakt pill
 (function () {
   if (window.NanMenyV2) return;
   window.NanMenyV2 = "/*VERSJON*/";
   var CSS = /*CSS*/;
   var ARK = /*ARK*/;
   var MENY = /*MENY*/;
+  var RING = /*RING*/;
+  var KURV = "https://cdn.jsdelivr.net/gh/legomedved/nottanrop@8811e92480065b977c7fbbc99d0c03f0bb75d205/webflow/butikk/ikoner/nan-emb-kurv.svg";
 
   function lag(html) { var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
 
@@ -76,10 +79,31 @@
       ressurser(liste);
     }
 
+    // 4. Header buttons: the riso basket emblem in the cart (the cart script, handlekurv.js, keeps
+    //    its own behaviour and count), and a compact Kontakt pill with the riso phone glyph.
+    var kurv = document.querySelector(".nav-cart_button");
+    if (kurv && !kurv.classList.contains("nm-kurv")) {
+      kurv.classList.add("nm-kurv");
+      if (!kurv.getAttribute("aria-label")) kurv.setAttribute("aria-label", "Handlekurven");
+      var bilde = kurv.querySelector(".nav-cart_icon-wrapper img");
+      if (bilde) { bilde.removeAttribute("srcset"); bilde.removeAttribute("sizes"); bilde.src = KURV; bilde.alt = ""; }
+    }
+    var kontakt = document.querySelector(".nav-contact_button-wrapper .inverse_button");
+    if (kontakt && !kontakt.classList.contains("nm-kontakt")) {
+      kontakt.classList.add("nm-kontakt");
+      kontakt.insertAdjacentHTML("afterbegin", RING);
+    }
+
     // 3. Fullscreen menu
     if (!document.getElementById("nm-meny")) document.body.appendChild(lag(MENY));
     var knapp = document.querySelector(".nav-main_menu-button");
-    if (knapp) { knapp.setAttribute("aria-controls", "nm-meny"); knapp.setAttribute("aria-expanded", "false"); }
+    // The template's hamburger is a div: give it what a button needs (the old toggle script used to do this).
+    if (knapp) {
+      if (knapp.tagName !== "BUTTON") { knapp.setAttribute("role", "button"); knapp.setAttribute("tabindex", "0"); }
+      if (!knapp.getAttribute("aria-label")) knapp.setAttribute("aria-label", "Meny");
+      knapp.setAttribute("aria-controls", "nm-meny");
+      knapp.setAttribute("aria-expanded", "false");
+    }
     /*JS*/
   }
 

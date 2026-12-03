@@ -7,14 +7,16 @@
   function knapper(v) {
     document.querySelectorAll(APNE).forEach(function (k) { k.setAttribute("aria-expanded", v); });
   }
+  var tast = false; // opened from the keyboard: focus the close button; from a pointer: focus the dialog itself (no ring)
   function apne() {
     sist = document.activeElement;
     meny.hidden = false;
     meny.classList.add("is-apen");
     document.documentElement.style.overflow = "hidden";
     knapper("true");
-    var forste = meny.querySelector("[data-nm-lukk]");
+    var forste = tast ? meny.querySelector("[data-nm-lukk]") : meny;
     if (forste) forste.focus({ preventScroll: true });
+    tast = false;
   }
   function lukk() {
     meny.hidden = true;
@@ -31,7 +33,7 @@
   }, true);
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest(APNE)) {
-      e.preventDefault(); e.stopPropagation(); apne(); return;
+      e.preventDefault(); e.stopPropagation(); tast = true; apne(); return;
     }
     if (meny.hidden) return;
     if (e.key === "Escape") lukk();
