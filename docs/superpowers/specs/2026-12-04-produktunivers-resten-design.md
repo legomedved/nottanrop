@@ -74,7 +74,15 @@ cocoa, a trace of sugar, 24 hours on the stone.
 No brand names or comparisons with others (including a nameless "typical spread"); our own numbers only. No protein or
 health claims, no health statistics. The Spanish olive/hazelnut soil story only if a source is found.
 
-### 5.6 Left to the builder
+### 5.6 Sketches and facts (3 Dec)
+- Sketch #3 picked by Lego; redrawn in Sunntella's reds with the cup (Magnific nVwBKrXYQD, lJf6eBLgv9, MB9vsUrDCm,
+  lJf6eosgv9). Claude's pick R2 (lJf6eBLgv9); awaiting Lego. For the final: wall coral, table brick, cream objects, so
+  the reds step instead of merging; the window as two plates so the Black Sea terraces read. **[proposal]**
+- Facts researched with sources; the draft copy, every line with its quote, is `docs/produktunivers/sunntella-tekst.md`.
+  The nøttekråke is real and hazel is its favourite food (SNL). Skygge: Turkish hazelnuts are on the US 2024 child
+  labour list; the draft states it with sources, for Lego's wording.
+
+### 5.7 Left to the builder
 Exact composition and crops; the opening's timings within the codex; how the recipe plates read on a phone; the copy
 drafts (Lego approves).
 
