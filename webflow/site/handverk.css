@@ -236,11 +236,23 @@ html .footer-newsletter_form :is(.success-message, .error-message) { background:
 }
 
 /* -------------------------------------------------- 3. Footer, 1960s print */
+/* The sunburst. Its centre sits a fixed 3000px below the top of the footer body, so the same
+   rays can be drawn in two layers and still meet: the footer body, and the drip band above it
+   (drips.js paints the band in the footer colour with the drips over it), where the rays run on
+   up and disappear behind the drips instead of stopping at a hard line. */
+html body :is(.footer-section_bg-overlay, .footer-section_svg-wrapper) {
+  --nan-straaler: repeating-conic-gradient(from -90deg at 50% var(--nan-straale-y, 3000px),
+    rgba(255,161,105,.1) 0 2deg, rgba(255,161,105,0) 2deg 5.2deg);
+}
 html body .footer-section_bg-overlay {
   background-image:
-    repeating-conic-gradient(from -90deg at 50% 118%, rgba(255,161,105,.1) 0 3.5deg, rgba(255,161,105,0) 3.5deg 9deg),
+    var(--nan-straaler),
     radial-gradient(90% 60% at 85% 100%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%),
     linear-gradient(180deg, var(--w-mid) 0%, var(--w-bot) 100%) !important;
+}
+html body .footer-section_svg-wrapper {
+  --nan-straale-y: calc(var(--nan-drip-h, 141px) + 3000px);
+  background: var(--nan-straaler), var(--w-mid) !important;
 }
 html .footer-title_text { position: relative; }
 html .footer-title_text::after {
