@@ -1,0 +1,22 @@
+const fs=require('fs');const f=process.argv[2];const R=JSON.parse(fs.readFileSync(f));
+const c=(fn)=>R.filter(fn).length;
+console.log('== '+f, 'pages',R.length,'non200',R.filter(r=>r.status!==200).map(r=>r.status+' '+r.url));
+console.log('pages w/ pageErrors',c(r=>r.pageErrors.length),'console errs',c(r=>r.console.length),'http4xx',c(r=>r.http4xx.length));
+const agg=(k)=>{const m={};R.forEach(r=>(r[k]||[]).forEach(x=>{x=x.replace(/https?:\/\/[^ ]*\/(notteverden|nottekjokkenet|produkt|fjordnotater|kategorier|category|product)\/[^ ]*/,'<cms>');m[x]=(m[x]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12)};
+console.log('top pageErrors',agg('pageErrors'));console.log('top console',agg('console'));console.log('top 4xx',agg('http4xx'));console.log('top failed',agg('failed'));
+console.log('no desc',R.filter(r=>!r.desc).map(r=>r.url.split('/').slice(3).join('/')));
+console.log('h1!=1',R.filter(r=>r.h1&&r.h1.length!==1).map(r=>r.url.split('/').slice(3).join('/')+':'+r.h1.length));
+console.log('no og',c(r=>!r.ogImage),'lang',[...new Set(R.map(r=>r.lang))],'canonical missing',c(r=>!r.canonical),'jsonld pages',c(r=>r.jsonld>0));
+const titles={};R.forEach(r=>titles[r.title]=(titles[r.title]||0)+1);console.log('dup titles',Object.entries(titles).filter(x=>x[1]>1));
+console.log('imgNoAlt total',R.reduce((a,r)=>a+(r.imgNoAlt||0),0),'pages',c(r=>r.imgNoAlt>0));
+console.log('lorem',R.filter(r=>r.lorem).map(r=>r.url.split('/').slice(3).join('/')),'englishTemplate',R.filter(r=>r.englishTemplate).map(r=>r.url.split('/').slice(3).join('/')));
+const ax={};R.forEach(r=>(r.axe||[]).forEach(v=>{ax[v.id]=ax[v.id]||{impact:v.impact,pages:0,nodes:0};ax[v.id].pages++;ax[v.id].nodes+=v.n}));console.log('axe',ax);
+console.log('pages w/ 0 axe violations',c(r=>r.axe&&r.axe.length===0));
+const by=R.filter(r=>r.bytes).map(r=>r.bytes/1e6);by.sort((a,b)=>a-b);console.log('MB median',by[by.length>>1].toFixed(2),'max',by[by.length-1].toFixed(2));
+console.log('heaviest',R.sort((a,b)=>b.bytes-a.bytes).slice(0,6).map(r=>r.url.split('/').slice(3).join('/')+' '+(r.bytes/1e6).toFixed(1)+'MB '+r.requests+'req load'+r.loadMs));
+const L=R.map(r=>r.loadMs).sort((a,b)=>a-b);console.log('load ms median',L[L.length>>1],'p90',L[Math.floor(L.length*.9)]);
+console.log('bigImgs',R.filter(r=>r.bigImgs&&r.bigImgs.length).length);
+console.log('deadHash total',R.reduce((a,r)=>a+(r.deadHash||0),0));
+// broken internal links
+const set=new Set(R.map(r=>r.url.replace(/\/$/,'')));const L2=new Set();R.forEach(r=>(r.links||[]).forEach(l=>L2.add(l.split('#')[0].split('?')[0].replace(/\/$/,''))));
+fs.writeFileSync(f+'.links',[...L2].filter(l=>!set.has(l)).join('\n'));console.log('internal links not in sitemap',[...L2].filter(l=>!set.has(l)).length);
