@@ -5,10 +5,12 @@
 
   format: the art's width/height per crop. The art sits on a plate of that format that covers the hero
   (like object-fit: cover), anchored at fokus [x%, y%].
+  himmel (optional): the hero's CSS background, so the text has its world's colour before (or without) the art.
   Layer: { id, src (relative to the repo root), z, box: [x, y, w, h] in % of the plate, fit: "contain" | "cover", blend?: CSS mix-blend-mode for an overprinted ink plate }
   id "glass" is the jar. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
 */
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
+const S = "assets/produktunivers/sunntella/nan-hero-sunntella-";
 
 export const PRODUKTER = {
   mandelykke: {
@@ -42,6 +44,44 @@ export const PRODUKTER = {
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [62, 45, 14, 4.8] },
         { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [44.75, 72.4, 20.5, 13.6] },
+      ],
+    },
+  },
+  sunntella: {
+    slug: "sunntella",
+    navn: "Sunntella",
+    time: "sondag-morgen",
+    lys: "morgen",
+    aksent: "#E23C2E",
+    // the spec's slots (5.4). Until the jar has its Produktunivers CMS item (copy approved by Lego), the page keeps the
+    // template's own sections instead (UTEN_UNIVERS in produktunivers.js)
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    // the opening (the jar printing itself plate by plate, by recipe share) is not built yet: final frame until then
+    aapning: null,
+    hvile: { fjordplate: [2, 1.5] },
+    himmel: "linear-gradient(180deg, #f58a6b 0%, #f47052 55%, #e25a3c 100%)",
+    alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
+    // sketch R2, approved by Lego 3 Dec. The room (wall coral, table brick) with the window keyed out; behind it the Black Sea
+    // hazel slopes, and over them the same Nesodden line plate as Mandelykke, in one aqua ink (multiply): home over the origin.
+    // Helt Nøtta is the same flying cut-out (codex: he flies). The jar is the Mandelykke 400 g jar redrawn as Sunntella; its label
+    // is inferred from the Mandelykke label (the new Sunntella label has not been seen): swap when it has.
+    // Weight: the mobile crop's layers total about 340 KB (budget 350).
+    format: { desktop: 1344 / 752, mobil: 752 / 1546 },
+    fokus: { desktop: [20, 50], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "svartehavet", src: S + "svartehavet-desktop.webp", z: 1, box: [51.5, -1, 45.5, 52], fit: "cover" },
+        { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [51.5, -3, 45.5, 30], fit: "cover", blend: "multiply" },
+        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [84, 8, 7, 8.8] },
+        { id: "rom", src: S + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: S + "glass.webp", z: 5, box: [63.5, 47, 14, 25.8] },
+      ],
+      mobil: [
+        { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
+        { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
+        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [66, 43, 14, 4.8] },
+        { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: S + "glass.webp", z: 5, box: [47, 63.5, 23, 16.6] },
       ],
     },
   },

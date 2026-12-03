@@ -6,6 +6,8 @@ const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, "..");
 const out = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : ".";
+// --slug <jar> tests another jar's world (default mandelykke); on the prototype the page is ?p=<jar>
+const SLUG = process.argv.indexOf("--slug") > 0 ? process.argv[process.argv.indexOf("--slug") + 1] : "mandelykke";
 const urlArg = process.argv.indexOf("--url") > 0 ? process.argv[process.argv.indexOf("--url") + 1] : null;
 fs.mkdirSync(out, { recursive: true });
 
@@ -32,13 +34,15 @@ function check(name, ok, detail) {
   const base = urlArg || "http://localhost:" + srv.address().port + "/prototype/produktunivers.html";
   const page = (p) => (urlArg ? base : base + "?p=" + p);
   const b = await chromium.launch();
+  const nyCtx = b.newContext.bind(b);
+  b.newContext = async (o) => { const c = await nyCtx(o); await c.addInitScript("window.__SLUG = " + JSON.stringify(SLUG)); return c; };
 
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
     const ctx = await b.newContext({ viewport: vp });
     const p = await ctx.newPage();
     // Webflow's own bundle throws "l is not a function" on every page of the site (production too, 3 Dec 2026): noted, not ours
     p.on("pageerror", (e) => { if (/website-files\.com\/[^ ]*\/js\/|webflow\.[a-z0-9.]*\.js/.test(e.stack || "")) console.log("note " + crop + ": Webflow bundle error: " + e.message); else check(crop + ": no page errors", false, e.message); });
-    await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.goto(page(SLUG), { waitUntil: "load" });
     await p.waitForTimeout(3000);
     const r = await p.evaluate(() => {
       const hero = document.querySelector(".section-produkt-hero");
@@ -53,7 +57,7 @@ function check(name, ok, detail) {
       const ink = (() => { const rg = document.createRange(); rg.selectNodeContents(hero.querySelector(".section-produkt-hero_text")); const q = rg.getBoundingClientRect(); return q; })();
       const hit = stage ? [...stage.querySelectorAll("[data-lag]")].filter((n) => !/rom|agner/.test(n.dataset.lag)).map((n) => [n.dataset.lag, n.getBoundingClientRect()])
         .filter(([, q]) => !(ink.right <= q.left || q.right <= ink.left || ink.bottom <= q.top || q.bottom <= ink.top)).map(([id]) => id) : [];
-      const P = window.NanProduktunivers && window.NanProduktunivers.produkter.mandelykke;
+      const P = window.NanProduktunivers && window.NanProduktunivers.produkter[window.__SLUG];
       return {
         stage: !!stage, layers: stage ? stage.querySelectorAll("[data-lag]").length : 0,
         expected: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].length : -1,
@@ -92,7 +96,7 @@ function check(name, ok, detail) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     await p.route(/assets\/produktunivers\//, (r) => r.abort());
-    await p.goto(page("mandelykke"), { waitUntil: "domcontentloaded" });
+    await p.goto(page(SLUG), { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(2600);
     const r = await p.evaluate(() => {
       const hero = document.querySelector(".section-produkt-hero");
@@ -133,17 +137,19 @@ function check(name, ok, detail) {
   if (!urlArg) {
     // reduced motion: the final frame at once
     let ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
-    let p = await ctx.newPage(); await p.goto(page("mandelykke"), { waitUntil: "load" }); await p.waitForTimeout(100);
+    let p = await ctx.newPage(); await p.goto(page(SLUG), { waitUntil: "load" }); await p.waitForTimeout(100);
     let r = await p.evaluate(restState);
     check("reduced motion: final frame at once", atRest(r), r);
     check("reduced motion: no chaff or almonds", r.loose === 0, r);
     await ctx.close();
     // full motion: everything in register by 4 s, nothing loose
     ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
-    p = await ctx.newPage(); await p.goto(page("mandelykke"), { waitUntil: "load" });
+    p = await ctx.newPage(); await p.goto(page(SLUG), { waitUntil: "load" });
     await p.waitForTimeout(900);
     const mid = await p.evaluate(restState);
-    check("opening: something is moving at 0.9 s", mid.loose > 0 || !atRest(mid), mid);
+    const harAapning = await p.evaluate(() => !!window.NanProduktunivers.produkter[window.__SLUG].aapning);
+    if (harAapning) check("opening: something is moving at 0.9 s", mid.loose > 0 || !atRest(mid), mid);
+    else check("opening: none yet, so the final frame at once", atRest(mid) && mid.loose === 0, mid);
     await p.screenshot({ path: path.join(out, "pu-aapning-0900.png") });
     await p.waitForTimeout(3100);
     r = await p.evaluate(restState);
@@ -152,10 +158,10 @@ function check(name, ok, detail) {
     await ctx.close();
     // resize mid-animation: snap to the mobile final frame
     ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
-    p = await ctx.newPage(); await p.goto(page("mandelykke"), { waitUntil: "load" });
+    p = await ctx.newPage(); await p.goto(page(SLUG), { waitUntil: "load" });
     await p.waitForTimeout(800); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
     r = await p.evaluate(restState);
-    const want = await p.evaluate(() => window.NanProduktunivers.produkter.mandelykke.lag.mobil.length);
+    const want = await p.evaluate(() => window.NanProduktunivers.produkter[window.__SLUG].lag.mobil.length);
     check("resize mid-opening: mobile layers", r.layers === want, [r.layers, want]);
     check("resize mid-opening: final frame, nothing loose", atRest(r) && r.loose === 0, r);
     await ctx.close();
@@ -165,7 +171,7 @@ function check(name, ok, detail) {
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
     const ctx = await b.newContext({ viewport: vp });
     const p = await ctx.newPage();
-    await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.goto(page(SLUG), { waitUntil: "load" });
     await p.waitForTimeout(400);
     const r = await p.evaluate(() => {
       const slot = (n) => document.querySelector('[data-nan-slot="' + n + '"]');
@@ -192,17 +198,17 @@ function check(name, ok, detail) {
       const hero = document.querySelector(".section-produkt-hero");
       const vis = [...hero.parentElement.children].filter((n) => !n.hidden && getComputedStyle(n).display !== "none" && n.getBoundingClientRect().height > 0)
         .map((n) => n.getAttribute("data-nan-slot") || n.id || n.className.split(" ")[0]);
-      const ventet = window.NanProduktunivers.produkter.mandelykke.slots.filter((n) => n !== "hero").filter((n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return e && !e.hidden; });
+      const ventet = window.NanProduktunivers.produkter[window.__SLUG].slots.filter((n) => n !== "hero").filter((n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return e && !e.hidden; });
       const felt = document.querySelector('[data-nan-slot="felt"] .nan-pu-kilde a');
       const P = window.NanProduktunivers;
       return {
-        vis, ventet, others: document.querySelectorAll('[data-nan-univers]:not([data-nan-univers="mandelykke"])').length,
+        vis, ventet, others: document.querySelectorAll('[data-nan-univers]:not([data-nan-univers="' + window.__SLUG + '"])').length,
         nyShown: [...document.querySelectorAll("[data-nan-slot]")].filter((n) => !n.hidden && n.classList.contains("nan-pu-ny")).length,
         kilde: felt ? [felt.getAttribute("href"), felt.textContent, felt.target] : null,
         kildeOnHidden: document.querySelectorAll('[data-nan-slot][hidden] .nan-pu-kilde').length,
         gate: [P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, {}), P.aktiv({ hostname: "nottanrop.no", protocol: "https:" }, {}),
           P.aktiv({ hostname: "nottanrop-staging.webflow.io", protocol: "https:" }, {}), P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, { NAN_PU_PAA: true })],
-        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella")] : null,
+        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella"), window.NAN_PH_ONLY.indexOf("cashewdrom")] : null,
         // rhythm: each shown spine section's paper, and the contrast of its heading and text on it
         ark: [...document.querySelectorAll(".nan-pu-seksjon[data-nan-slot]")].filter((n) => !n.hidden).map((n) => {
           const bg = getComputedStyle(n).backgroundColor, L = P.lysstyrke(bg);
@@ -227,10 +233,10 @@ function check(name, ok, detail) {
       check("univers: only this jar's CMS item is kept", u.others === 0, u.others);
       check("univers: spine order after the hero, Kort sagt after the spine", u.vis[0] === "hero" && JSON.stringify(u.vis.slice(1, 1 + u.ventet.length)) === JSON.stringify(u.ventet) && /^(kortsagt|section-produkt-smak)$/.test(u.vis[1 + u.ventet.length]), [u.vis, u.ventet]);
       check("univers: shown slots lose the hidden-by-default class", u.nyShown === 0, u.nyShown);
-      check("univers: a slot with a source links to it", !!u.kilde && u.kilde[0] === "https://snl.no/mandel" && u.kilde[1] === "Kilde: snl.no" && u.kilde[2] === "_blank", u.kilde);
+      check("univers: a slot with a source links to it", !!u.kilde && (SLUG !== "mandelykke" || u.kilde[0] === "https://snl.no/mandel") && u.kilde[1] === "Kilde: " + new URL(u.kilde[0]).hostname.replace(/^www\./, "") && u.kilde[2] === "_blank", u.kilde);
       check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
       check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
-      check("gate: produkt-hero.js steps aside for Mandelykke only", JSON.stringify(u.ph) === "[-1,0]", u.ph);
+      check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella), not the others", JSON.stringify(u.ph) === "[-1,-1,0]", u.ph);
       check("rhythm: heading, text and label on every spine sheet reach 4.5:1", u.ark.every((a) => a.slice(2).every((k) => k === null || k >= 4.5)), u.ark);
       // a neighbouring sheet is either the same colour or clearly another one: no near-match that makes a hairline seam
       const rgb = (c) => (String(c).match(/[\d.]+/g) || []).slice(0, 3).map(Number);
@@ -247,13 +253,13 @@ function check(name, ok, detail) {
       check("slots: listed slots without a source gate stay", r.shown, r);
       check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
       check("day strip: six hours", r.items === 6, r.items);
-      check("day strip: exactly one current, Mandelykke", r.cur.length === 1 && /Mandelykke/.test(r.cur[0]), r.cur);
-      check("day strip: the five others link to /produkt/<slug>", r.links.length === 5 && r.links.every((h) => /^\/produkt\/[a-z-]+$/.test(h)) && !r.links.includes("/produkt/mandelykke"), r.links);
+      check("day strip: exactly one current, this jar", r.cur.length === 1 && r.cur[0].toLowerCase().includes(SLUG), r.cur);
+      check("day strip: the five others link to /produkt/<slug>", r.links.length === 5 && r.links.every((h) => /^\/produkt\/[a-z-]+$/.test(h)) && !r.links.includes("/produkt/" + SLUG), r.links);
       // the source gate is live: give skapning a source and run the gate again
       const r2 = await p.evaluate(() => {
         const e = document.querySelector('[data-nan-slot="skapning"]');
         e.setAttribute("data-nan-kilde", "https://example.org/kilde");
-        const res = window.NanProduktunivers.applySlots(document, window.NanProduktunivers.produkter.mandelykke);
+        const res = window.NanProduktunivers.applySlots(document, window.NanProduktunivers.produkter[window.__SLUG]);
         return { hidden: e.hidden, res };
       });
       check("slots: skapning with a source URL is shown", r2.hidden === false && r2.res.shown.includes("skapning") && r2.res.hidden.includes("historie"), r2);
@@ -264,6 +270,22 @@ function check(name, ok, detail) {
     }
     await p.evaluate(() => { const s = document.querySelector("[data-nan-timer]"); if (s) s.scrollIntoView(); });
     await p.screenshot({ path: path.join(out, "pu-timer-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // a jar whose Produktunivers CMS item is not there yet: the new hero, and the template's own sections as they were
+  if (!urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(page(SLUG) + "&uten=1", { waitUntil: "load" });
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => {
+      const vis = (n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return !!e && !e.hidden && e.getBoundingClientRect().height > 0; };
+      return { stage: !!document.querySelector(".nan-pu-stage"), historie: vis("historie"), ingredienser: vis("ingredienser"), time: vis("time"), items: document.querySelectorAll("[data-nan-univers]").length };
+    });
+    check("no CMS item yet: the hero still runs", r.stage, r);
+    check("no CMS item yet: the template's own sections stay (ingredienser, historie)", r.historie && r.ingredienser, r);
+    check("no CMS item yet: no other jar's sections show", !r.time && r.items === 0, r);
     await ctx.close();
   }
 

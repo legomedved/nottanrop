@@ -71,7 +71,41 @@
 <!-- the Produktunivers CMS list (Webflow: a collection list with class nan-pu-ny, one item per jar) -->
 <div class="nan-pu-ny" id="univers">
   <div data-nan-univers="sunntella">
-    <section class="slot nan-pu-ny" data-nan-slot="time"><h2>(Sunntellas time: skal fjernes på Mandelykke)</h2><div data-nan-timer></div></section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="time">
+      <div class="section-produkt_container"><div class="section-produkt_label">Søndag morgen</div>
+      <h2 class="section-produkt_heading">En lørdag jeg husker</h2>
+      <p class="section-produkt_big-text">(eksempeltekst; Sunntellas time, skal fjernes på Mandelykke)</p><div data-nan-timer></div></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="felt" data-nan-kilde="https://example.org/kilde">
+      <div class="section-produkt_container"><div class="section-produkt_label">Feltet</div>
+      <h2 class="section-produkt_heading">Svartehavskysten, Tyrkia</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="skapning" data-nan-kilde="https://snl.no/n%C3%B8ttekr%C3%A5ke">
+      <div class="section-produkt_container"><div class="section-produkt_label">Skapningen</div>
+      <h2 class="section-produkt_heading">Nøttekråka</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="prosess">
+      <div class="section-produkt_container"><div class="section-produkt_label">Slik lages det</div>
+      <h2 class="section-produkt_heading">Et døgn på stein</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="skygge" data-nan-kilde="https://example.org/kilde">
+      <div class="section-produkt_container"><div class="section-produkt_label">Skyggesiden</div>
+      <h2 class="section-produkt_heading">Hvem plukker nøttene?</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="oppskrift">
+      <div class="section-produkt_container"><div class="section-produkt_label">Oppskrift</div>
+      <h2 class="section-produkt_heading">Søndagsvaffel</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="gave">
+      <div class="section-produkt_container"><div class="section-produkt_label">Gave</div>
+      <h2 class="section-produkt_heading">Ta med et glass</h2>
+      <p class="section-produkt_big-text">(eksempeltekst, ingen knapp)</p></div>
+    </section>
   </div>
   <div data-nan-univers="mandelykke">
     <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="time">
@@ -117,6 +151,8 @@
 <script>
   var slug = new URLSearchParams(location.search).get("p") || "mandelykke";
   document.getElementById("hero").setAttribute("data-nan-produkt", slug);
+  // ?uten=1: the jar has no Produktunivers CMS item yet
+  if (new URLSearchParams(location.search).get("uten")) { var u = document.querySelector('[data-nan-univers="' + slug + '"]'); if (u) u.remove(); }
   window.NAN_PU_BASE = "../";
 </script>
 <script src="../dist/produktunivers.min.js"></script>

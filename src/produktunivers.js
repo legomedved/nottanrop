@@ -46,6 +46,7 @@ function bygg(stage, cfg, hvilken) {
 export function mountHero(section, cfg, opts) {
   stil();
   section.classList.add("nan-pu");
+  if (cfg.himmel) section.style.background = cfg.himmel;
   const stage = el("div", "nan-pu-stage");
   stage.setAttribute("role", "img");
   stage.setAttribute("aria-label", cfg.alt);
@@ -132,6 +133,9 @@ export function aktiv(loc, w) {
   return (loc && loc.protocol === "file:") || h === "localhost" || h === "127.0.0.1" || /\.webflow\.io$/.test(h);
 }
 
+// The template's own sections, kept for a jar whose Produktunivers CMS item is not there yet.
+export const UTEN_UNIVERS = ["hero", "ingredienser", "historie"];
+
 // The jar's copy comes from the "Produktunivers" CMS collection, listed on every product page.
 // Keep this page's item, drop the others (so their sections can never show here).
 export function velgUnivers(root, slug) {
@@ -189,9 +193,10 @@ export function boot() {
   const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
   const cfg = PRODUKTER[slug]; if (!cfg) return null;
   hero.__nanPu = true;
-  velgUnivers(document, slug);
-  applySlots(document, cfg);
-  ordne(hero, cfg, document);
+  // no CMS item for the jar yet (its copy not approved): the new hero, and the template's own sections as they were
+  const spine = velgUnivers(document, slug) ? cfg : Object.assign({}, cfg, { slots: UTEN_UNIVERS });
+  applySlots(document, spine);
+  ordne(hero, spine, document);
   kildeLenker(document);
   blekk(document);
   document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
@@ -202,5 +207,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
