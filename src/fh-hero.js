@@ -21,6 +21,32 @@ const merke = (id) => `<svg class="pk-mark" viewBox="0 0 120 120" aria-hidden="t
 <text x="60" y="57" text-anchor="middle" font-family="Dmmono, 'DM Mono', monospace" font-size="10" font-weight="500" letter-spacing="1" fill="#e23c2e">FAST</text>
 <text x="60" y="70" text-anchor="middle" font-family="Dmmono, 'DM Mono', monospace" font-size="10" font-weight="500" letter-spacing="1" fill="#e23c2e">STASJON</text></svg>`;
 
+// The sun is a postmark: the shelves send the postcards. A flat peach disc (orange-light) with halftone on the
+// shadow side, a red double ring printed a few px out of register, «Hilsen fra hylla» on the arc the postcards leave open, and wavy cancellation lines that
+// run out to the left. All brand inks.
+const sol = () => {
+  const r = 470, ri = 380;
+  const bolger = [790, 840, 890].map((y, i) => {
+    const kant = 500 - Math.sqrt(r * r - (y - 500) ** 2) - 6, n = 5 - (i % 2); // each line ends at the ring
+    let d = `M${(kant - n * 120).toFixed(1)} ${y}`;
+    for (let k = 0; k < n; k++) d += ` q30 -20 60 0 t60 0`;
+    return `<path d="${d}"/>`;
+  }).join("");
+  const mono = `font-family="Dmmono, 'DM Mono', 'Space Mono', monospace" font-weight="500"`;
+  return `<svg class="pk-sol" viewBox="-620 0 1620 1000" aria-hidden="true" focusable="false">
+<defs><pattern id="pk-sol-ht" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6.5" cy="6.5" r="3" fill="#cc6121"/></pattern>
+<radialGradient id="pk-sol-sk" cx=".3" cy=".26" r=".9"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".95" stop-color="#fff"/></radialGradient>
+<mask id="pk-sol-m"><circle cx="500" cy="500" r="${ri}" fill="url(#pk-sol-sk)"/></mask>
+<path id="pk-sol-o" d="M98 500 A402 402 0 1 1 902 500 A402 402 0 1 1 98 500"/></defs>
+<circle cx="500" cy="500" r="${ri}" fill="#ffa169"/>
+<rect x="100" y="100" width="800" height="800" fill="url(#pk-sol-ht)" mask="url(#pk-sol-m)" opacity=".55"/>
+<g class="pk-sol-trykk" transform="translate(6 4)" fill="none" stroke="#e23c2e" stroke-linecap="round">
+<circle cx="500" cy="500" r="${r}" stroke-width="8"/><circle cx="500" cy="500" r="${ri - 6}" stroke-width="3" stroke-dasharray="2 11"/>
+<g class="pk-sol-bolger" stroke-width="5" opacity=".6">${bolger}</g>
+<g stroke="none" fill="#e23c2e" ${mono} font-size="29" letter-spacing="5">
+<text><textPath href="#pk-sol-o" startOffset="41.2%" text-anchor="middle">HILSEN FRA HYLLA</textPath></text></g></g></svg>`;
+};
+
 export function heroInit(assets, kart) {
   const hero = document.querySelector(".fh-hero");
   const content = hero && hero.querySelector(".fh-hero_content");
@@ -51,6 +77,7 @@ export function heroInit(assets, kart) {
   foot.className = "pk-foot";
   foot.innerHTML = `<span>${kort.length} av ${shops.length} hyller. Resten står på kartet.</span><a href="#butikkart">Finn din nærmeste <span aria-hidden="true">↓</span></a>`;
   pk.appendChild(foot);
+  hero.insertAdjacentHTML("beforeend", sol());
   hero.appendChild(pk);
   hero.classList.add("fh-hero--postkort");
   if (!kart.root.id) kart.root.id = "butikkart";

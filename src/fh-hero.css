@@ -13,6 +13,15 @@
   -webkit-mask-image: radial-gradient(circle, #000 0 55%, rgba(0, 0, 0, 0.55) 70%); mask-image: radial-gradient(circle, #000 0 55%, rgba(0, 0, 0, 0.55) 70%);
   opacity: 0.55;
 }
+/* the postmark sun (fh-hero.js) replaces the plain disc */
+.fh-hero--postkort .fh-hero_collage::before { content: none; }
+.fh-hero--postkort .pk-sol { --d: min(53vw, 50rem); position: absolute; z-index: -1; pointer-events: none; width: calc(var(--d) * 1.62); height: auto;
+  right: calc(28vw - var(--d) / 2); top: calc(47% - var(--d) / 2); overflow: visible; }
+.pk-sol-trykk { transform-box: fill-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .pk-sol { animation: pk-stempel 0.5s 0.75s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; transform-origin: 69% 50%; }
+}
+@keyframes pk-stempel { from { opacity: 0; transform: scale(1.06); } }
 .fh-hero--postkort .fh-hero_collage::after {
   content: ""; position: absolute; inset: 0; opacity: 0.28; mix-blend-mode: multiply;
   background-image: radial-gradient(#4c240c 1.1px, transparent 1.3px); background-size: 7px 7px; transform: rotate(0.001deg);
@@ -48,7 +57,8 @@
 @media (max-width: 991px) {
   .fh-hero.fh-hero--postkort { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; min-height: 0; padding-top: 6rem !important; }
   .fh-hero--postkort .fh-hero_content { margin: 0 auto !important; }
-  .fh-hero--postkort .fh-hero_collage::before { width: 120vw; right: -40vw; top: 30%; }
+  .fh-hero--postkort .pk-sol { --d: min(110vw, 46rem); right: calc(32vw - var(--d) / 2); top: auto; bottom: 3%; }
+  .pk-sol-bolger { display: none; }
   /* a row of postcards to swipe through */
   .pk-fan { height: auto; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * clamp(16px, 5vw, 4.5rem)); padding: 1.6rem clamp(16px, 5vw, 4.5rem) 1.4rem; scrollbar-width: none; }
   .pk-fan::-webkit-scrollbar { display: none; }
