@@ -176,12 +176,29 @@ veganske vaffelrøre" with a link. Lego decides; he may also have a family batte
 
 ## Not used, and why
 
-- **Spain: hazel planted after the olives failed, restoring the soil** (Lego's story): no source found in English,
-  Spanish or Catalan on the first pass. Second, deeper pass running (3 Dec): the 1956 frost, Reus and Baix Camp.
-- **25 March as "vaffeldagen"**: only Norwegian Wikipedia, citing a news item. Being researched (3 Dec): why the
-  date, and whether it is Norwegian or Swedish.
+- **Spain: Reus, the vines and the hazel** (Lego's half-remembered story; sourced 3 Dec, all pages read, key quotes
+  re-checked). Not Sunntella copy as it stands: our hazelnuts are from Turkey, so this is a story about hazel, not
+  about our nuts. A candidate for Nøtteverden or the hazelnut ingredient page, if Lego wants it.
+  - Reus (Camp de Tarragona) was a centre of the brandy trade: «el primer centre de cotització, i els altres eren París
+    i Londres, d'on la dita de "Reus, París i Londres"» (ca.wikipedia «Reus»); academic support: Colomé-Ferrer &
+    Ferrer Alòs, *Revista de Historia Industrial* 79 (2020).
+  - First swap, 1860s, after oidium (powdery mildew), not phylloxera: «als primers anys de la dècada dels seixanta, al
+    Camp de Tarragona es començaren a arrencar ceps, que eren substituïts per avellaners», endorsed at a meeting in
+    Reus in 1862 (Enciclopèdia Catalana, «La plaga de la fil·loxera»).
+  - Then back to vines in the 1870s, when phylloxera ruined France: 30,000 ha replanted in Tarragona province in ten
+    years (same page).
+  - Phylloxera reached the Camp de Tarragona in 1890 (same page; es.wikipedia says the province in 1892) and destroyed
+    111,000 ha of vineyard in Tarragona province (same page). In Reus: «El 1895 va aparèixer al terme la fil·loxera que
+    va matar les vinyes i va donar pas al cultiu majoritari de l'avellana» (ca.wikipedia «Reus»; en.wikipedia agrees).
+  - Today hazel «fins i tot desplaça l'olivera» (Enciclopèdia Catalana, «avellaner»): hazel pushes olives out, not the
+    other way round. No source says olives replaced the vines, and none explains the soil.
+  - DOP Avellana de Reus recognised 1997 (ca.wikipedia; the official DOP site was blocked by the proxy, unverified).
+  - Now: drought; Baix Camp hazel fell from 4,651 ha (2022) to 2,923 ha (2023) (Diari de Tarragona, 22 Apr 2026).
+  - Dates differ by place (1890 comarca, 1892 province, 1895 Reus); "capital de l'avellana" appears in no page read.
+- **25 March as "vaffeldagen"**: from Swedish Vårfrudagen, pushed in Norway since the mid-2010s (low confidence).
+  Lego (3 Dec): keep for later, maybe a Waffle Day moment of our own.
 - **"Ut på tur, aldri sur"**: Lego wants it ("a claim that belongs there"). It is a saying, used as a saying, so it
-  needs no source; its origin is being researched. Place: the gave or oppskrift slot, or the hero's line.
+  needs no source; no origin found. Place: the gave or oppskrift slot, or the hero's line.
 - **How many nuts a nøttekråke hides in a season**: the figure (50,000–60,000, Haftorn 1956) could not be opened.
 - **70–80 % of Norwegians walk in the woods** (SNL «friluftsliv», self-reported, 2020): true and sourced, but a
   statistic the page doesn't need.
