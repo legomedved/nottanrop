@@ -1,6 +1,6 @@
 # Produktuniverset: the live product template, mapped onto the spine
 
-Plan Task 7, step 1. Read 3 Dec 2026, read-only; **nothing in Webflow changed yet**. Lego sees this before step 2.
+Plan Task 7, step 1. Read 3 Dec 2026. The template itself is unchanged; only CMS copy changed (Lego's decisions, see `docs/produktunivers/mandelykke-tekst.md`). Lego sees this before step 2.
 
 - Template: `/produkt/<slug>`, CMS collection **Produkter** (`6afa8f2411b585310e04fe97`), template page `6afa8f2411b585310e04fef9`.
   All six jars and both gift packs live here. (`/product/<slug>` is the old ecommerce template with three jars; the
@@ -12,23 +12,23 @@ Plan Task 7, step 1. Read 3 Dec 2026, read-only; **nothing in Webflow changed ye
 
 | Live section (top to bottom) | What it holds (CMS fields) | Becomes |
 |---|---|---|
-| `section-produkt-hero` | eyebrow, name, `kort-beskrivelse`, price `pris-fra`, button "Si ifra når vi åpner", link "Finn en forhandler", note "Nettbutikken åpner 1. desember", sticker `hovedbilde` | **1 hero** (rebuilt, see below) |
+| `section-produkt-hero` | eyebrow, name, `kort-beskrivelse`, price `pris-fra`, buy block `.nan-kjop` (shown by `handlekurv.js`: "Velg størrelse", "Legg i kurven"), link "Finn en forhandler", sticker `hovedbilde` | **1 hero** (rebuilt, see below) |
 | — (new) | — | **2 time**: heading + an empty `div[data-nan-timer]` |
 | `section-produkt-historie` "Fra nøtt til glass", label **Opphavet** | `historie-opphav` | **3 felt** (Opphavet moves here, with the field plate) |
 | — (new) | — | **4 skapning** |
-| `section-produkt-glass` "Hva er inni glasset?" | `ingrediens-1..4-tittel/-tekst` (Mandel, Vitamin E, Magnesium, Sunt fett) | **5 ingredienser**: two cards (Mandel, Havsalt) with the `nan-ill-*` drawings and the "why" line |
+| `section-produkt-glass` "Hva er inni glasset?" | `ingrediens-1..4-tittel/-tekst` (live since 3 Dec: Mandel, Havsalt, Søt ikke bitter, Ingenting annet) | **5 ingredienser**: two cards (Mandel, Havsalt) with the `nan-ill-*` drawings and the "why" line |
 | `section-produkt-historie`, label **Kverna** + photo `livsstilsbilde` | `historie-kverna` | **6 prosess** |
 | — (new) | — | **7 skygge** |
 | — (new) | — | **8 oppskrift** |
 | — (new) | — | **9 gave** (text only) |
-| `section-produkt-smak` "Kort sagt" | `beskrivelse`, `smaksnotat`, `tre-oyeblikk` | **Not a slot.** Lego's call: keep it below the spine for every jar, or give it `data-nan-slot="smak"`, so Mandelykke (the quietest page) hides it |
+| `section-produkt-smak` "Kort sagt" | `beskrivelse`, `smaksnotat`, `tre-oyeblikk` | **Not a slot. Stays for every jar** [Lego, 3 Dec]. Sits below the spine, no `data-nan-slot` |
 | `section-produkt-fakta` "Det som står på etiketten" | label photo, nutrition table, `ingrediensliste`, `allergener`, panels `panel-1` (Ingredienser) and `panel-2` (Holdbarhet) | **Stays below the spine, unchanged**, except the duplicate "Ingredienser" panel (`panel-1`), which slot 5 replaces |
 
 ## Hero: what step 2 changes
 
 - The text column is an unclassed `div`. It gets the class **`section-produkt-hero_text`** (the script's DOM contract).
 - Add `data-nan-slot="hero"`. Keep the sticker image as the fallback (other jars and no-script).
-- The button and note are out of date ("åpner 1. desember"): Lego decides the button ("Kjøp"?) before the rebuild.
+- The shop is open [Lego, 3 Dec]. Keep the `.nan-kjop` block and its `handlekurv.js` wiring exactly as they are; the rebuild only moves it into the dusk sky.
 
 ## Fields to add to the Produkter collection
 
@@ -60,6 +60,8 @@ never both build a hero.
 
 ## Needs from Lego before step 2
 
-1. This mapping, especially "Kort sagt" (keep for all, or hidden on Mandelykke).
-2. The hero button and note (is the shop open?).
-3. The copy in `docs/produktunivers/mandelykke-tekst.md` (Task 6).
+1. ~~"Kort sagt"~~: stays for all [Lego, 3 Dec].
+2. ~~The hero button~~: the shop is open, keep `.nan-kjop` [Lego, 3 Dec].
+3. The copy in `docs/produktunivers/mandelykke-tekst.md` (Task 6): still open are "11 hours" (stone or roast?) and the
+   shadow side's "what we do".
+4. A yes to start step 2 on staging.

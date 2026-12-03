@@ -22,8 +22,8 @@ opened (`src/notter.json`, `mandel`) · **[etikett]** the jar's label · **[KILD
 | Line, alternative | Mandler og en klype salt. Mer trengs ikke. | utkast, alternative only |
 | Alt text | Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet. | describes the art |
 
-**Out of date on the live page now:** the button "Si ifra når vi åpner" and the note "Nettbutikken åpner 1. desember."
-It is 3 December. Lego: is the shop open? Then "Kjøp" + price, and the note goes.
+**Shop: open** [Lego, 3 Dec]. `handlekurv.js` already swaps "Si ifra når vi åpner" for the buy block ("Velg størrelse",
+"Legg i kurven"). The rebuilt hero keeps the `.nan-kjop` block as it is.
 
 ## 2. Timen (`time`)
 
@@ -153,12 +153,28 @@ the ingredients comply). How far that reaches for a neutral sourcing line is the
 approval at the same time. Once certified, "økologisk" in the ingredient list needs the percentage and code NO-ØKO-01.
 Not legal advice.
 
-## Also seen (other jars, not this page)
+## Lego's decisions, 3 Dec 2026
 
-- **A competitor is named on Sunntella's live page** (Produkter CMS): "Nutella bruker 25% av det alene", "Betydelig
-  mindre enn Nutella" and "Nutella har 7 ingredienser. Vi har 4." This breaks the rule "never name a competitor".
-  Lego's call; not changed.
-- The old ecommerce pages `/product/<slug>` (3 jars) still answer with 200 and carry older copy, also with Nutella.
+In his words: "kortsagt stays / shop is open / dont mention nutella / claims beyond the labels out / keeep only sourced infos".
+
+Applied to the live CMS the same day (Produkter items published one by one; no site publish):
+
+- **Kort sagt** stays, for every jar, below the spine. No `data-nan-slot` on it.
+- **Nutella** is gone from Sunntella: "Nutella bruker 25% av det alene", "Betydelig mindre enn Nutella",
+  "Nutella har 7 ingredienser. Vi har 4." and "Nutella-alternativet" (SEO).
+- **Claims beyond the label** are gone from Mandelykke: the Vitamin E card, the Magnesium card ("særlig relevant etter
+  trening") and "Sunt fett". The cards now say: Mandel · Havsalt · Søt, ikke bitter (the mutation fact, PubMed
+  31197015) · Ingenting annet (what is not in the jar, i.e. the label).
+- **Unsourced shares** replaced with what `notter.json` supports: "California produserer 80 %" and "Tyrkia produserer
+  70 %" → "over halvparten". "det meste av verdens …" → "over halvparten".
+- **Wrong origins** fixed: Sunntella's cocoa "fra Nederland" → "dyrket i Brasil"; strawberries "fra Tsjekkia" → "dyrket i
+  Slovakia" (Jordbær and Gledespakke Cashew); "cashewens naturlige bitterhet" (unsourced) → "rørsukker fra Brasil".
+- Matcha: "skyggedyrkede teblader, malt til fint pulver" replaces the longer unsourced line. Pistasjel: "frøet i en
+  steinfrukt, i familie med cashew og mango".
+
+**The old ecommerce pages** (`/product/<slug>`, 3 jars) got the same edits in the CMS, but Webflow does not let an
+ecommerce item be published on its own. They go live with the next site publish (owned by the website-review session).
+Until then `/product/sunntella` and `/product/mandelykke` still show the old copy. The site no longer links there.
 
 ## Sources: how they were read
 
