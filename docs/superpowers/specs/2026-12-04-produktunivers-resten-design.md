@@ -1,0 +1,83 @@
+# Produktuniverset, the rest of the range: design
+
+4 December 2026. Follows `2026-12-02-produktunivers-design.md` (the spine, the rules, the Mandelykke pilot), which still
+holds. This file adds the per-jar designs, one section per jar, as each is talked through with Lego.
+
+Labels: **[Lego]** said or decided by Lego · **[proposal]** Claude's, not yet seen in pictures · **[verify]** needs a source.
+
+## 1. Intent
+
+Mandelykke is done on staging and Lego is happy with it. Every other jar gets the same care, so the whole range reads
+as one family and stays on brand, while each page says its own thing. "Lets get supercreative here." **[Lego]**
+
+## 2. Approaches
+
+- **A. One scene, five times:** every jar a kitchen table at its hour, the window showing where its ingredient grows.
+  Most consistent; risks the sameness the first spec rejected.
+- **B. Each jar its own idea:** the jar's story decides the scene, the opening and which slots carry weight.
+  **Chosen [Lego, 4 Dec]:** "B sounds more fun."
+- **C. One frame, one twist:** the window at the jar's hour for all, one signature move each. Claude's first pick, not chosen.
+
+What keeps B on brand: the same machinery (one template, the spine, the Produktunivers CMS collection, one config per jar),
+the same print stack and inks (`nottanrop-art-direction`), the same sourcing rules, the six-hour day strip, the drips
+between chapters. **[proposal]**
+
+## 3. Order and process
+
+Order: **Sunntella → Cashewdrøm → Pistasjel → Cashewdrøm med matcha → Cashewdrøm med jordbær → gift packs.** **[proposal, Lego went along]**
+
+Per jar, as with Mandelykke: Lego's story (already told on 2 Dec, recorded in the transcript and in the first spec's
+section 8) → scene played back → rough sketches → Lego reacts → final art, sourced copy, staging. Production only on
+his yes. **[Lego]**
+
+## 4. Origins (Lego, 4 Dec)
+
+Hazelnut: **Turkey** (Black Sea coast is the region assumed). Cashew: **Vietnam** ("will stay so for a while").
+Pistachio: **Iran** (Kerman assumed). Applied across the site and the globe on 4 Dec.
+Open [verify, inference]: Vietnam processes much imported raw cashew; whether ours are grown or only shelled in Vietnam
+is for Lego to ask the importer. "Fra Vietnam" holds either way; a drawn Vietnamese orchard needs the real answer.
+
+## 5. Sunntella
+
+### 5.1 The story [Lego]
+A plain Saturday-morning breakfast in his childhood, in the post-Soviet years: bread, butter, an unexpected jar of real
+hazelnut spread and homemade raspberry jam. Simple, and dignified. Revive it in Norway: a waffle instead of the slice,
+and the real thing in the jar, no fillers. Sunday morning, when people go out into nature to reconnect, the morning you
+fill yourself with proper energy before the hike. It's also a statement in a polite market: 88 % hazelnuts, a little
+cocoa, a trace of sugar, 24 hours on the stone.
+
+### 5.2 Hour
+**Søndag morgen** (unchanged in the day strip). **[Lego]**
+
+### 5.3 Hero [proposal, Lego: "sounds fine"]
+- A 1960s Norwegian kitchen just after sunrise. On the table: heart waffles fresh off the iron, a jar of homemade
+  raspberry jam with a cloth lid, Sunntella open with the knife in it. Nothing else.
+- By the door: rucksack, thermos, wool hat. The hike is why the meal matters; it's never spelled out.
+- The window: the Oslofjord in morning light, double-exposed with the terraced hazel slopes of Turkey's Black Sea coast.
+- Helt Nøtta: a speck on the trail outside, already on his way (cameo, spec 2).
+- **Opening (the twist):** the jar prints itself from its recipe, one plate per ingredient, each plate sized by its share
+  on the label (hazelnut first, 88 %), then the waffle steam rises as ink lines. Reduced motion: final frame.
+- Text sits on the calm part of the scene, as on Mandelykke; desktop and mobile crops.
+
+### 5.4 Slots
+- **time:** the childhood memory, in Lego's voice, no brand named. **[Lego: "good idea"]**
+- **felt:** the Black Sea hazel slopes. **[Lego: "sounds fun"]** Facts [verify].
+- **skapning:** the **nøttekråke** (spotted nutcracker), a Norwegian bird that caches hazelnuts [verify]. Lego wants it
+  worked through the website if real: it is the one local creature in a travelling story. **[Lego]**
+- **ingredienser:** the template's cards, cleaned to label facts.
+- **prosess:** 24 hours on the stone **[Lego, 2 Dec]**.
+- **skygge:** the hazelnut harvest's labour, only if the sources hold; Lego approves the wording. **[Lego]**
+- **oppskrift:** **"Søndagsvaffel"**: waffle, Sunntella, raspberry jam. **[Lego]**
+- **gave:** as Mandelykke.
+
+### 5.5 Out [Lego's rules]
+No brand names or comparisons with others (including a nameless "typical spread"); our own numbers only. No protein or
+health claims, no health statistics. The Spanish olive/hazelnut soil story only if a source is found.
+
+### 5.6 Left to the builder
+Exact composition and crops; the opening's timings within the codex; how the recipe plates read on a phone; the copy
+drafts (Lego approves).
+
+## 6. The other jars
+
+Captured in the first spec (section 8) and Lego's 2 Dec story; each gets its own section here when its turn comes.
