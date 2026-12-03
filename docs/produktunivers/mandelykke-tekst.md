@@ -96,7 +96,7 @@ wording [inference; not checked against the regulation here]. The "Sunt fett" ca
 
 **Resolved [Lego, 3 Dec]:** the 11 hours are the grinding ("1. grinding"), on the stone. Text 2 stands.
 
-## 7. Skyggesiden (`skygge`): sourced; on staging, the "what we do" line awaits Lego's yes
+## 7. Skyggesiden (`skygge`): sourced; approved by Lego 4 Dec, on staging
 
 | Line | Text | Source |
 |---|---|---|
@@ -104,7 +104,7 @@ wording [inference; not checked against the regulation here]. The "Sunt fett" ca
 | Text 1 | Mandeltrær er tørste. I store deler av California bærer de best med 1,4 til 1,5 meter vann i året. | Doll & Shackel, UC ANR Publication 8515 (2015): «they produce maximally with 54 to 58 inches in many areas of California» (54–58 in = 1.37–1.47 m) https://ucanr.edu/sites/default/files/2021-06/352380.pdf |
 | Text 2 | Fra 2010 til 2019 vokste mandelarealet i California med 79 prosent, mye av det i områder som lever av grunnvann. I tiåret fram til 2020 sank vannet i langt flere brønner enn det steg i. | Ma et al., *California Agriculture* (UC ANR, peer-reviewed), 2022: «From 2010 to 2019, almond acreage in the state increased by 79%» · «The expansion of almond orchards has increased irrigation demand in areas that rely heavily on groundwater reserves» · «28.4% of monitored wells had a water level decrease of 5 to 25 feet and 9.6% … more than 25 feet. Over that same period, 14.8% of wells showed an increase» https://ucanr.edu/sites/default/files/2024-06/399025.pdf |
 | Text 3 | Siden 2014 krever California at grunnvannet skal tas ut og fylles på i takt. | same paper: «SGMA requires groundwater-dependent regions to halt overdraft and develop plans to reach an annual balance of pumping and recharge» |
-| What we do | Hva gjør vi med det? Foreløpig ingenting. Men vi bryr oss, og vi vil ikke late som det ikke finnes. | [Lego, 3 Dec]: "so far nothing, but we care". The wording is a draft: **approve or rewrite** |
+| What we do | Hva gjør vi med det? Foreløpig ingenting. Men vi bryr oss, og vi vil ikke late som det ikke finnes. | [Lego, 3 Dec]: "so far nothing, but we care". Wording **approved [Lego, 4 Dec]** |
 
 `data-nan-kilde`: https://ucanr.edu/sites/default/files/2024-06/399025.pdf
 

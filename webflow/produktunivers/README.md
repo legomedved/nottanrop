@@ -5,8 +5,8 @@ the copy rules and the Mandelykke copy with its sources are in `docs/produktuniv
 
 The rules that bind every line: no fact without a source you have read; nothing beyond the label (no health or
 nutrition claims, no "kilde til protein"); no "økologisk", "øko" or "bio" until Debio certifies; never name a
-competitor; suppliers by origin only, never by name. The art direction keeps Helt Nøtta off product pages (the product
-is the hero). Open question: Mandelykke's hero has him small in the sky; Lego decides whether he stays.
+competitor; suppliers by origin only, never by name. Helt Nøtta may appear on product pages, sparingly, as a cameo,
+never the subject (Lego, spec section 2; this overrides the codex's older proposal).
 
 ## 1. The copy (Webflow CMS)
 
