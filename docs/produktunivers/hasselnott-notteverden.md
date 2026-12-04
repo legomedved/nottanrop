@@ -45,3 +45,29 @@ from a search summary; the article doesn't say it).
 | `fun-fact` | «Nutella bruker omtrent 25% av verdens samlede hasselnøttproduksjon …» | names a competitor; no source | «I Reus i Catalonia tok hasselen over vinmarkene da vinlusa kom i 1890-årene.» |
 | `beskrivelse-norsk`, last paragraph | «… så får kakaoen og en mørk, karamellaktig kokossukker gjøre resten.» | wrong: Sunntella has cane sugar, not coconut sugar | «… så får litt rørsukker, kakaoen og en klype salt gjøre resten.» |
 | Turkey's share | `historie` «over halvparten», `beskrivelse-norsk` «omtrent sju av ti», `topprodusenter` «ca. 70%» | three different figures on one page | settle on one, from the source the Sunntella draft uses (USDA/FAO) |
+
+## 3. Weak spots, researched further (4 Dec)
+
+Lego: "You will research more on the story, of course." What the reachable sources add. The official DOP site, the
+Generalitat, BOE and EUR-Lex were not readable from here (blocked by the proxy, or a bot challenge on EUR-Lex), so
+everything below is encyclopaedic, not primary.
+
+| Weak spot | What I found | Source (read) |
+|---|---|---|
+| Olives and hazel | Lego's memory fits today's landscape, not the 1890s: in the Baix Camp hazel is the first crop and olive the second (17 % of the farmed land). Olive spread mainly in the 20th century, mostly in the coastal and southern villages, and is now shrinking. Before the 1700s the plain grew grain, vines and olives. No source says olives replaced the vines after phylloxera. | ca.wikipedia «Baix Camp»: «El segon conreu en importància és l'oliver, que ocupa el 17% … L'oliver es va estendre molt al llarg del segle xx» · «Fins al segle xviii dominaven els conreus de cereals, juntament amb la vinya i l'olivera» |
+| "Hazel took over": how fast | Slowly. Hazel was first grown inland; from the mid-1800s it spread onto the plain, "often replacing the vine". The 1862 Reus assembly recommended it because of oïdium; phylloxera "finished imposing the change". Share of farmed land: 16 % in 1900, over 30 % in 1963, almost 50 % now. "In a hundred and fifty years" the Baix Camp went from vine to hazel. | ca.wikipedia «Baix Camp»: «L'arribada de la fil·loxera va acabar d'imposar el canvi … En cent cinquanta anys el camp del Baix Camp va passar del predomini de la vinya al predomini de l'avellaner» · «El 1900 l'avellaner ocupava el 16% … el 1963 n'era més del 30% i actualment gairebé el 50%» |
+| The phylloxera date | The sources give different years for different places: 1890 the Camp de Tarragona (Enciclopèdia Catalana), 1892 the province (es.wikipedia, earlier), 1893 the Priorat and the Conca de Barberà, 1899 the Terra Alta (ca.wikipedia «Fil·loxera»), 1895 Reus itself (ca.wikipedia «Reus»). It came in the 1890s, place by place. | as named |
+| The soil | Nothing found that ties the soil to hazel. The plain is covered with material washed down from the mountains around it (Quaternary deposits). Too thin to use. | ca.wikipedia «Baix Camp» |
+| The DOP | The two Wikipedia articles on Avellana de Reus confirm the DOP, its five varieties (negreta, paueteta, gironella, morella, culplana) and six comarques, with the regulator in Reus. Neither gives the year; "1997" rests on one Wikipedia line only. The live text gives no year, so nothing to fix. | ca/es.wikipedia «Avellana de Reus» |
+| A detail worth having | The Baix Camp's coat of arms is a hazel tree, approved 16 December 1994. | ca.wikipedia «Baix Camp»: «L'escut oficial del Baix Camp té blasonament amb … un avellaner de sinople … aprovat el 16 de desembre de 1994» |
+
+Proposals for the live `historie` paragraph **[for Lego's yes; not changed]**:
+
+1. "I 1890 nådde vinlusa Tarragona" → «På 1890-tallet nådde vinlusa Tarragona». One source says 1890, others say later
+   for nearby places; the decade is true everywhere.
+2. "I Reus tok hasselen over." → «Rundt Reus tok hasselen over, sakte: i 1900 vokste den på hver sjette åker, i dag på
+   annenhver.» It is truer, and the numbers tell the story.
+3. Optional, for olives: «I dag er hassel og oliven de to store trærne på sletta rundt Reus.» This is where "olive and
+   hazel" belongs, if Lego wants it.
+
+Not used: «80 % of Spain's hazelnuts are exported from Reus» (the Baix Camp article says it without a source).
