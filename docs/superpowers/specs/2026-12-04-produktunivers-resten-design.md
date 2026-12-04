@@ -133,3 +133,24 @@ window for an hour on staging; each jar now has its own file.
 ## 7. The other jars
 
 Captured in the first spec (section 8) and Lego's 2 Dec story; each gets its own section here when its turn comes.
+
+### 7.1 Cashewdrøm (4 Dec): Lego's story played back, sketches, facts
+
+- **The idea [Lego, 2 Dec]:** permission, not a statement ("not so guilty pleasure"); standing by the snack shelf at
+  2 a.m.; white and "flawless … the best design of the thing that you barely notice"; the geography as "serenity of an
+  evening … a traveller's dream destination". Out by the rules: the sweets he named as inspiration, the comparisons, the
+  "filling" and fat talk.
+- **The scene [proposal]:** a 1960s kitchen at two in the night, the pantry door ajar, the jar half empty with the
+  spoon standing in it, the cream the brightest thing in the picture. The window holds two times: the moonlit winter
+  fjord, and printed over it a cashew branch in morning sun (02:00 in Oslo is 08:00 in Vietnam, winter time only).
+  Helt Nøtta asleep on the top shelf with a cashew, his cape as a blanket (his day: "rests with a nut").
+- **Two directions, sketched desktop + mobile** (Magnific; `docs/produktunivers/cashewdrom-skisse-*.jpg`):
+  **A, Natt** (6Ar1HR4iJO, mobile XmR34H1Bfo): night-blue room in the day strip's own sky colours, warm gold only in the
+  window and on him. **B, Blindpreg** (DoN97otpcl, mobile P35buTf42C): white-on-cream emboss, aqua the only ink, as
+  first captured in the first spec's section 8; he is the only warm thing. Lego picks. **[proposal]**
+- **The window shows a branch, not a Vietnamese landscape,** until Lego knows whether our cashews are grown in Vietnam
+  or only shelled there (section 4). **[builder's call]**
+- **Copy and sources:** `docs/produktunivers/cashewdrom-tekst.md`. Skapning hidden (no pollinator source could be
+  opened). Skygge: Vietnamese cashews are on the US child labour list (2012 survey data); whether this jar carries a
+  shadow at all is Lego's call, given its mood.
+- **Mobile crops** left 40–45 % empty sky instead of the asked 30 %; fix in the final crop. **[note]**
