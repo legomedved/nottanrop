@@ -48,8 +48,32 @@ Each family member resembles the real person enough that people who know them re
 
 **How to make a new pose:** attach the canonical original plus `ref-jakob-ansikt-1` as references, say "keep his face, hair and hatching style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
 
-### Lubomir: dispatch
-*Not drawn yet.* See the design doc. Settled so far: plum (solbær) sweatshirt, shorter moustache with a short goatee and a little grey, top-knot with black scrunchie, copper headphones, the drum Hasselhoff (photo needed).
+### Lubomir: dispatch (Utrykningssentralen)
+
+| | |
+|---|---|
+| Status | **Canonical v1** [decided 4 Dec 2026]. Lego: "It looks very similar to how I feel about myself." |
+| Face | Lean, angular face, warm, slightly ironic sideways look, a calm closed-mouth half-smile. |
+| Hair | Top-knot bun with a black scrunchie; **the sides cut short and clean** (undercut). Lego loves how clean the head reads. Keep it. |
+| Facial hair | A short, neat moustache (no long handlebar ends) and a short goatee, dark brown with a little grey. [decided] |
+| Build | Lean and natural, **not muscular**; a visible neck and a wiry structure. Lego likes the neck and the body as drawn. Keep it. [decided] |
+| Clothes | Sweatshirt in solbær plum (`#7A2E68`) with pushed-up sleeves, grey canvas apron with pencils, notepad and a striped tea towel, rolled brown trousers, cream canvas sneakers. |
+| Props | Copper-orange headphones around the neck (the dispatch headset); wooden **drumsticks** in his right hand; a Mandelykke jar in his left. |
+| Not his | The orange **nutcracker** belongs to Helt Nøtta only. Never put it in Lubomir's hand. [proposed] |
+| The drum | **Hasselhoff**, his real 50 cm Ugandan drum, the biggest of a trio, for special occasions. Not drawn yet: waiting for a photo. Never invent a generic drum. [decided] |
+| Line style | Cleaner and bolder outline than Jakob's finer hatching. Lego chose this version over the one closest to Jakob's style. The group image tests whether the two sit together. |
+
+**The jar rule.** The canonical drawing has a **blank label on purpose** (cream with an orange band, no letters). AI lettering misspelled the brand (*Nottanrop*, without the ø) in every try. When the drawing is used, lay the real label art over the jar. Never regenerate text on it.
+
+**Pose library (Magnific, project "& nan - Nøttanrop"):**
+
+| Pose | Original | Cut-out |
+|---|---|---|
+| Standing, drumsticks and jar, blank label, black lid (**canonical v1**) | 1lIB71lr4r (`nan-lubomir-utrykning-kanon-v1`) | bxXpSna5Y2 (`nan-lubomir-utrykning-kanon-v1-utklipp`) |
+| Same, with the AI label (don't use; kept as the source of the face) | mEnAQ1bhJQ (`nan-lubomir-utrykning-kanon-v1-ai-etikett`) | — |
+| Earlier squirrel-folk sheet (superseded, drawing base) | Do9Vng7pcl (`nan-ekorn-lego`) | — |
+
+No likeness photos were used: the face comes from Lego's own earlier sheet, and he confirmed it.
 
 ### Barbora: the source
 *Not drawn yet.* See the design doc. Settled so far: no freckles drawn.
