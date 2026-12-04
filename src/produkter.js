@@ -60,10 +60,10 @@ export const PRODUKTER = {
     aapning: null,
     hvile: { fjordplate: [2, 1.5] },
     himmel: "linear-gradient(180deg, #f58a6b 0%, #f47052 55%, #e25a3c 100%)",
-    alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
+    alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. Helt Nøtta knekker en hasselnøtt i vinduskarmen. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
     // sketch R2, approved by Lego 3 Dec. The room (wall coral, table brick) with the window keyed out; behind it the Black Sea
     // hazel slopes, and over them the same Nesodden line plate as Mandelykke, in one aqua ink (multiply): home over the origin.
-    // Helt Nøtta is the same flying cut-out (codex: he flies). The jar is the Mandelykke 400 g jar redrawn as Sunntella; its label
+    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is the Mandelykke 400 g jar redrawn as Sunntella; its label
     // is inferred from the Mandelykke label (the new Sunntella label has not been seen): swap when it has.
     // Weight: the mobile crop's layers total about 340 KB (budget 350).
     // desktop: the room was widened (3 Dec) so the text column sits on bare wall at every width, as on Mandelykke: the
@@ -74,15 +74,16 @@ export const PRODUKTER = {
       desktop: [
         { id: "svartehavet", src: S + "svartehavet-desktop.webp", z: 1, box: [66, -1, 31.6, 52.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [66, -1, 31.6, 33], fit: "cover", blend: "multiply" },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [70.5, 15.5, 7, 9] },
         { id: "rom", src: S + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        // Sunday morning (Lego, 4 Dec: each jar's hour gets its action): he sits on the sill, cracking a hazelnut
+        { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [60.6, 42.2, 6.5, 9.8] },
         { id: "glass", src: S + "glass.webp", z: 5, box: [74.1, 48.7, 9.9, 15.6] },
       ],
       mobil: [
         { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [66, 43, 14, 4.8] },
         { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
         { id: "glass", src: S + "glass.webp", z: 5, box: [47, 63.5, 23, 16.6] },
       ],
     },
