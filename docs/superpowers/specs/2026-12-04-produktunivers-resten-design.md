@@ -101,11 +101,26 @@ Character, face, cape and dose stay as they are.
 
 Action sheet (Magnific 5jBJL60Kxe), six non-flying situations, for Lego to pick from **[proposal]**: (1) lookout on a
 pine branch over the fjord; (2) cracking a hazelnut with the orange nutcracker on a window sill; (3) tasting the cream
-from a spoon at a stone mill (drawn as a hand quern; ours is a stone melanger, so the final would redraw it); (4)
+from a spoon at a stone mill (Lego, 4 Dec: draw it as a real hand quern); (4)
 holding a jar up to the light like a jeweller; (5) on the bow of the Nesodden ferry, heading for Oslo (the ferry rule
 holds); (6) resting against a pine on a svaberg at dusk with a nut. Per jar, he gets the action that fits its story,
 not the same flight every time. First use: Mandelykke, where he now sits up under the menu on a 1440 screen **[observed
 in the staging screenshot, not measured]**.
+
+**Lego, 4 Dec:** all six approved ("the situations are sublime"); continue to finals, best quality, on brand. Notes per
+panel and what the finals do (Magnific, 3:2, 3072 × 2048, all redrawn from the sheet's crop plus the character
+sheet and face references):
+
+| # | Action | Lego's note | Final |
+|---|---|---|---|
+| 1 | Lookout on a pine branch over the fjord | loved | MB9PjekDCm |
+| 2 | Cracking a hazelnut at the kitchen window | "some church in Oslo maybe" | s7ahM7hl8e: Oslo domkirke's tower outside, drawn with a stock photo of the cathedral attached **[the tower's likeness is my judgement from memory of the building; check it]** |
+| 3 | Tasting at the mill | make the mill real: "the classic manual analog hand handled stone grinder" | 8aAZ7EZIrU: granite quern, one upright peg handle on the upper stone, feed hole, butter into a collar and spout |
+| 4 | Jar against the light | "amazing and heroic" | 4RKbmnU9Aa: plain jar, no lettering |
+| 5 | Ferry to Oslo, City Hall ahead | "our favourite" | p869sEYehw: white ferry, black hull, the two brick towers |
+| 6 | Resting at dusk with a nut | keep | p869SkMehw (the first redraw, 9Zk5hDYNYZ, gave him two tails) |
+
+Mandelykke gets the lookout (Lego: "let's do what's the best"), on an almond branch in the window, clear of the nav.
 
 ## 7. The other jars
 

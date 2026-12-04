@@ -112,7 +112,9 @@ Rules:
 
 **Movement and actions** [decided 3 Dec 2026, replaces "always flying, hanging, or in a superhero leap"]: he flies, hangs and leaps, and he also stands, sits, works and rests. Each scene gives him the action that fits its story, so he is not the same flight every time. Lego: "He doesn't necessarily have to fly all the time. Let's give him more situations, more actions."
 - Seeing from above, the bigger picture, stays his signature: even on the ground he is the lookout, alert and watchful.
-- Actions that fit [proposed, action sheet 5jBJL60Kxe]: lookout on a pine branch over the fjord; cracking a hazelnut with the orange nutcracker; tasting the cream at the stone mill (draw a stone melanger, not a hand quern); holding a jar up to the light like a jeweller; on the bow of the Nesodden ferry heading for Oslo (the ferry rule holds); resting against a pine on a svaberg at dusk with a nut.
+- The six actions [decided 4 Dec 2026, all six approved by Lego; finals in the pose library]: lookout on a pine branch over the fjord; cracking a hazelnut with the orange nutcracker at a kitchen window with Oslo domkirke's tower outside; tasting the cream at a hand-turned stone quern; holding a jar up to the light like a jeweller; on the bow of the Nesodden ferry heading for Oslo with the City Hall ahead (the ferry rule holds; his favourite, Lego's too); resting against a pine on a svaberg at dusk with a nut.
+- The stone mill [decided 4 Dec 2026, Lego]: draw it as the physical, classic hand quern: two thick round granite stones on a wooden base, a feed hole in the centre of the upper stone, ONE upright wooden peg handle near its rim (no crank, no gears, no side arm), the butter running out between the stones into a wooden collar and spout. Prompt it that explicitly, or the model draws a coffee-grinder crank.
+- Real Oslo buildings (domkirke, rådhus) are drawn from a photo reference attached to the prompt, and checked against it.
 - Whatever the action, he stays calm, grown-up and serious about the mission. Resting is a watchful pause, never lounging or slapstick.
 
 **The cape as a stand-alone motif** [decided as direction, 25 Nov 2026]: the cape is his trace and can appear without him. Uses:
@@ -141,7 +143,13 @@ To show motion, never use digital blur. Use ink speed lines and a double-printed
 | Phone / emergency call | 1lXqhKfr4r | fHntpOSCDY |
 | Flying with parcel | 1lXqvjQr4r | UPaLbD3wny |
 | Sitting, eating nut | SyvjH44Ub8 | SyvjqpDUb8 |
-| Action sheet, six non-flying actions (sketch, 3 Dec 2026; finals per scene) | 5jBJL60Kxe | — |
+| Action sheet, six non-flying actions (sketch, 3 Dec 2026; finals below) | 5jBJL60Kxe | — |
+| Final: lookout on a pine branch over the fjord (3:2, 3072 px) | MB9PjekDCm | — |
+| Final: cracking a hazelnut, kitchen window, Oslo domkirke outside | s7ahM7hl8e | — |
+| Final: tasting at the hand quern (upright peg handle) | 8aAZ7EZIrU | — |
+| Final: jar against the light (plain jar, no label) | 4RKbmnU9Aa | — |
+| Final: ferry bow, heading for Oslo rådhus | p869sEYehw | — |
+| Final: resting on the svaberg at dusk, one nut | p869SkMehw | — |
 | **Web hero v2: real jar, emblem in logo shape, cape in brand colours (canonical)** | MBytQSODCm | rgo7R33xtc |
 | Web hero v1: face reference, hanging, faces left | s7myK7Ql8e | N25zOUl6D9 |
 | Winter landscape plate, homepage | rgBKalYxtc | VXO8zvuMMU (upscaled, 11008 px) |
@@ -300,4 +308,4 @@ After generating:
 5. Final parameter lock for section 2 after the first nut set is made.
 6. Value icon concepts (section 7).
 7. Pantone TCX for almond and camel (still unconfirmed).
-8. Which of the action-sheet actions (section 5) become finals, and where.
+8. Where each of the six action finals (section 5) is used. All six are approved as finals (4 Dec); Mandelykke gets the lookout.
