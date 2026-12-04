@@ -34,12 +34,13 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 
 ### Barbora: the source [proposed role, accepted as direction]
 - The kitchen at Vinterbro and the stone mill (melanger). She makes what he carries.
-- **Face:** real likeness, from upload *nan-ekorn-barbora*, squirrel traits removed. Long straight chestnut hair with copper ends, warm brown eyes, defined brows, soft knowing smile.
+- **Face:** real likeness, from upload *nan-ekorn-barbora*, squirrel traits removed. Long straight chestnut hair with copper ends, warm brown eyes, defined brows, soft knowing smile. **No freckles drawn** (she has tiny summer freckles that barely show). [decided]
 - **Clothes:** the black fruit-tapestry jacket, top in **mango gold `#FFB02E`**, lipstick and enamel necklace in **solbær plum**, thin gold hoops. [proposed]
 - **Camera:** she keeps her vintage film camera: she makes the jars and she also bears witness. [proposed]
 
 ### Jakob: Nøtteskrike's apprentice [proposed role]
-- **Face:** real likeness, may look real [decided], from upload *nan-ekorn-jakob*, squirrel traits removed. Fine pale golden-blond hair to the jaw, scruffy little topknot.
+- **Face:** real likeness, may look real [decided], drawn from two real photos Lego shared (cropped to Jakob alone before upload; saved as *ref-jakob-ansikt-1/-2* and *ref-jakob-hel-1* in the Nøttanrop project). **No freckles.** [decided] Slim, slightly long oval face, narrow chin, straight defined nose, dark brown eyes, straight light brows, thin lips with a small lopsided smile. Fine pale golden-blond hair, soft fringe, scruffy little topknot.
+- **His real everyday outfit** (from the photos) is a candidate alternative to the football kit: olive-green softshell with small yellow diggers, navy trousers, aqua rubber boots, navy backpack. Both fit the inks.
 - **Age:** six, as on his sheet. [from sheet]
 - **Kit:** football kit in **matcha `#7FA233`**, white socks, the **acorn whistle** on a cord. [palette proposed]
 - **Job:** when Nøtteskrike screams, he's the one who hears her and blows the acorn whistle.
@@ -107,13 +108,13 @@ Copy in Norwegian, brand voice. First version carries the red "Utkast · ikke pu
 Exact prompt wording, number of variants per round, which existing jay photos to license, panel crops, and carousel layout, all within the codex.
 
 ## Builder's calls (Claude, open to correction)
-- **Approval first.** Nothing is generated and the codex isn't touched until Lego and Barbora approve this document. Rejected [proposed] items are changed here first.
+- **Approval first.** (Lego asked to start with Jakob on 4 Dec, so his sheet goes ahead.) Nothing else is generated and the codex isn't touched until Lego and Barbora approve this document. Rejected [proposed] items are changed here first.
 - **Codex edits.** The art-direction skill is managed outside the repo. Steps 0 and 5 write the new sections as a ready-to-paste file, `docs/kodeks-gjengen.md`, and Lego updates the skill from it. Until then, that file is the canon.
 - **Hasselhoff without a photo.** Lubomir's sheet is drawn without the drum (headphones and drumsticks only). Hasselhoff is added in a separate round once the photo arrives. The group image and panel 4 wait for it. A generic drum is never invented.
 - **Wing patch.** Aqua first. Blue only if Lego, looking at the jay's sheet, says the aqua is wrong. The §3 inks entry is written after that sheet is chosen, not before.
 
 ## Open questions for Lego (to settle before step 2)
-1. Who doesn't have freckles: Barbora, Jakob, or both?
-2. Likeness source: real photos of the three of you, or only the existing squirrel-folk sheets with the squirrel parts taken out?
+1. ~~Freckles~~ settled: none drawn for either.
+2. Likeness source: real photos for Jakob (shared 4 Dec). Lubomir and Barbora: still open.
 3. A photo of Hasselhoff.
 4. Is there a date this must be ready for?
