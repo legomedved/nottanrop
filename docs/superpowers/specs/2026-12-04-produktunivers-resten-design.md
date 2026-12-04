@@ -122,6 +122,14 @@ sheet and face references):
 
 Mandelykke gets the lookout (Lego: "let's do what's the best"), on an almond branch in the window, clear of the nav.
 
+**His day (4 Dec, Lego: "I trust you with your direction").** The six actions map onto the six hours of the day strip,
+one per jar, so his cameo tells the jar's hour: Sunntella (Søndag morgen) cracks a hazelnut at the window; Cashewdrøm
+med matcha (Morgentåke) tastes at the quern; Cashewdrøm med jordbær (Midtsommer middag) rides the ferry to Oslo;
+Pistasjel (Gyllen time) holds the jar to the light; Mandelykke (Tirsdag i skumringen) keeps the lookout; Cashewdrøm
+(Klokka to om natta) rests with a nut. Each jar gets its own cut-out when its world is built. Done on staging:
+Mandelykke and Sunntella. Lesson: Sunntella had pointed at Mandelykke's cut-out, so the almond branch turned up in its
+window for an hour on staging; each jar now has its own file.
+
 ## 7. The other jars
 
 Captured in the first spec (section 8) and Lego's 2 Dec story; each gets its own section here when its turn comes.

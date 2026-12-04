@@ -113,6 +113,14 @@ Rules:
 **Movement and actions** [decided 3 Dec 2026, replaces "always flying, hanging, or in a superhero leap"]: he flies, hangs and leaps, and he also stands, sits, works and rests. Each scene gives him the action that fits its story, so he is not the same flight every time. Lego: "He doesn't necessarily have to fly all the time. Let's give him more situations, more actions."
 - Seeing from above, the bigger picture, stays his signature: even on the ground he is the lookout, alert and watchful.
 - The six actions [decided 4 Dec 2026, all six approved by Lego; finals in the pose library]: lookout on a pine branch over the fjord; cracking a hazelnut with the orange nutcracker at a kitchen window with Oslo domkirke's tower outside; tasting the cream at a hand-turned stone quern; holding a jar up to the light like a jeweller; on the bow of the Nesodden ferry heading for Oslo with the City Hall ahead (the ferry rule holds; his favourite, Lego's too); resting against a pine on a svaberg at dusk with a nut.
+- **His day** [decided 4 Dec 2026, Lego: "I trust you with your direction"]: on product pages his action follows the jar's hour in the day strip (`src/timer.js`), so the six jars make one day of his:
+  - Søndag morgen, Sunntella: cracking a hazelnut at the window (on staging: on the sill).
+  - Morgentåke, Cashewdrøm med matcha: tasting at the hand quern, the morning's work at the stone.
+  - Midtsommer middag, Cashewdrøm med jordbær: on the ferry bow heading for Oslo, in high summer light.
+  - Gyllen time, Pistasjel: holding the jar up to the low gold light.
+  - Tirsdag i skumringen, Mandelykke: the lookout on an almond branch (on staging).
+  - Klokka to om natta, Cashewdrøm: resting with a nut, the dream after the day's watch.
+  Each jar's cameo is a new cut-out of that action, drawn to fit its room and light; the six 3:2 finals are the masters. A cut-out belongs to one jar: never point two jars at the same file.
 - The stone mill [decided 4 Dec 2026, Lego]: draw it as the physical, classic hand quern: two thick round granite stones on a wooden base, a feed hole in the centre of the upper stone, ONE upright wooden peg handle near its rim (no crank, no gears, no side arm), the butter running out between the stones into a wooden collar and spout. Prompt it that explicitly, or the model draws a coffee-grinder crank.
 - Real Oslo buildings (domkirke, rådhus) are drawn from a photo reference attached to the prompt, and checked against it.
 - Whatever the action, he stays calm, grown-up and serious about the mission. Resting is a watchful pause, never lounging or slapstick.
@@ -308,4 +316,4 @@ After generating:
 5. Final parameter lock for section 2 after the first nut set is made.
 6. Value icon concepts (section 7).
 7. Pantone TCX for almond and camel (still unconfirmed).
-8. Where each of the six action finals (section 5) is used. All six are approved as finals (4 Dec); Mandelykke gets the lookout.
+8. Where the six 3:2 action finals are used as whole pictures (beyond the product-page cameos, which follow his day, section 5).
