@@ -47,6 +47,8 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **Job:** when Nøtteskrike screams, he's the one who hears her and blows the acorn whistle.
 - **Face rule:** a real, lively child, but natural-size eyes and a closed or small smile in canonical poses. No open-mouth grin on the sheet. This keeps Barbora's veto on childish illustration. [proposed]
 
+**Status (4 Dec):** canonical v1 locked, see `docs/kodeks-gjengen.md`. The principle Lego named: *likeness at a distance*, resembling the real Jakob yet far enough to be universal. It now applies to the whole family.
+
 ### The shared sign
 A knotted scarf striped in the cape colours (red, orange, cream, brown), as in the existing drum-circle scene. That is how anyone can tell they're Helt Nøtta's people. [proposed, from Lego's own scene]
 
