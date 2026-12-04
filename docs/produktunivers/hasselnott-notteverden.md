@@ -65,8 +65,8 @@ Proposals for the live `historie` paragraph **[for Lego's yes; not changed]**:
 
 1. "I 1890 nådde vinlusa Tarragona" → «På 1890-tallet nådde vinlusa Tarragona». One source says 1890, others say later
    for nearby places; the decade is true everywhere.
-2. "I Reus tok hasselen over." → «Rundt Reus tok hasselen over, sakte: i 1900 vokste den på hver sjette åker, i dag på
-   annenhver.» It is truer, and the numbers tell the story.
+2. "I Reus tok hasselen over." → «Rundt Reus tok hasselen over, sakte: i 1900 vokste den på en sjettedel av jorda, i dag
+   på nesten halvparten.» It is truer, and the numbers tell the story.
 3. Optional, for olives: «I dag er hassel og oliven de to store trærne på sletta rundt Reus.» This is where "olive and
    hazel" belongs, if Lego wants it.
 
