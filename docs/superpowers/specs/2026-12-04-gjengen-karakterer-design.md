@@ -42,7 +42,8 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **Face:** real likeness, may look real [decided], drawn from two real photos Lego shared (cropped to Jakob alone before upload; saved as *ref-jakob-ansikt-1/-2* and *ref-jakob-hel-1* in the Nøttanrop project). **No freckles.** [decided] Slim, slightly long oval face, narrow chin, straight defined nose, dark brown eyes, straight light brows, thin lips with a small lopsided smile. Fine pale golden-blond hair, soft fringe, scruffy little topknot.
 - **His real everyday outfit** (from the photos) is a candidate alternative to the football kit: olive-green softshell with small yellow diggers, navy trousers, aqua rubber boots, navy backpack. Both fit the inks.
 - **Age:** six, as on his sheet. [from sheet]
-- **Kit:** football kit in **matcha `#7FA233`**, white socks, the **acorn whistle** on a cord. [palette proposed]
+- **Kit: goalkeeper.** Yellow jersey with black panels, long black padded goalkeeper trousers, goalkeeper gloves, cream socks, dark boots, plus the **acorn whistle** on a cord. [decided 4 Dec] In ink terms: yellow = mango gold `#FFB02E`, black = brown-darkest `#1B1108` (never pure black). [proposed]
+- **Drawing base:** the earlier sheet *nan-ekorn-jakob* (pose with hands on hips, foot on the ball), with the face redrawn from the photos and the squirrel traits removed. [decided 4 Dec]
 - **Job:** when Nøtteskrike screams, he's the one who hears her and blows the acorn whistle.
 - **Face rule:** a real, lively child, but natural-size eyes and a closed or small smile in canonical poses. No open-mouth grin on the sheet. This keeps Barbora's veto on childish illustration. [proposed]
 
