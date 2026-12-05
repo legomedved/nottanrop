@@ -865,6 +865,39 @@ html:root:root body .section-produkt-fakta .section-produkt_card {
 html:root:root body .section-produkt-fakta .section-produkt_card:nth-child(even) {
   background-color: #FBF7F3 !important; border-radius: var(--nan-kort-r2) !important; transform: rotate(.5deg); }
 html:root:root body .section-produkt-fakta .section-produkt_card:nth-child(odd) { transform: rotate(-.5deg); }
+/* fakta without a nutrition table (gift packs): the notes no longer stretch screen-wide in a stack.
+   Three label slips side by side, taped down, a little off line, each its own paper. */
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) > .section-produkt-fakta_stack {
+  display: grid !important; grid-template-columns: 1.15fr 1fr 1fr; gap: clamp(22px, 2.6vw, 44px);
+  align-items: start; padding-top: clamp(14px, 1.4vw, 22px);
+}
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card {
+  position: relative; margin: 0 !important; padding: clamp(1.6rem, 2.2vw, 2.3rem) clamp(1.3rem, 1.8vw, 1.9rem) !important;
+}
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card::before {
+  content: ""; position: absolute; top: -13px; left: 50%; width: 84px; height: 24px; margin-left: -42px;
+  background: rgba(245,224,198,.88); border-left: 1px dashed rgba(27,17,8,.25); border-right: 1px dashed rgba(27,17,8,.25);
+  box-shadow: 0 2px 4px rgba(27,17,8,.15); transform: rotate(-4deg); pointer-events: none;
+}
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(1) {
+  background: #5A3A1C !important; color: #FBF7F3; box-shadow: 7px 8px 0 #FF7A2A !important; transform: rotate(-1.2deg); }
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(1) :is(.section-produkt_label, .section-produkt_text, .section-produkt-fakta_allergen) { color: #FBF7F3 !important; }
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(1) .section-produkt-fakta_allergen {
+  margin-top: 1rem; padding-top: .9rem; border-top: 1.5px dashed rgba(251,247,243,.45); }
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(2) {
+  transform: rotate(.9deg) translateY(30px); box-shadow: 7px 8px 0 #5A3A1C !important; }
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(2)::before { left: 30%; transform: rotate(5deg); }
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(3) {
+  transform: rotate(-.5deg) translateY(10px); background-color: #F5E0C6 !important; box-shadow: 7px 8px 0 #1b1108 !important; }
+html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(3)::before { left: 68%; transform: rotate(-7deg); }
+@media (max-width: 991px) {
+  html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) > .section-produkt-fakta_stack { grid-template-columns: 1fr 1fr; }
+  html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card:nth-child(1) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) > .section-produkt-fakta_stack { grid-template-columns: 1fr; gap: 30px; }
+  html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fakta_row > [data-bind="energi"].w-dyn-bind-empty) .section-produkt_card { transform: none !important; }
+}
 @media (max-width: 767px) {
   html:root:root body :is(.section-produkt-glass, .section-produkt-smak, .section-produkt-fakta) .section-produkt_card { transform: none; box-shadow: 5px 6px 0 var(--pk-plate, var(--w-mid, #FF7A2A)) !important; }
 }
