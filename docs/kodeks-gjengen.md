@@ -186,10 +186,11 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 |---|---|---|
 | Plate: svaberg at dusk, campfire, pine with long branch, Nøtteskrike on the low bough | 79FKEZCJAL (`nan-gjengen-plate-svaberg-skrike-v1`) | An edit of the empty plate 79FKfGHJAL with the official jay as reference. She is drawn *into* the plate, because a cut-out jay brings her own twig, which floated |
 | Lubomir with Hasselhoff | fH0pzsKCDY (cut-out of 0ey6ljrTfW) | 0.60 × image height; faces the fire |
-| Barbora | ks8hQPw16B | 0.95 × Lubomir **[assumption: her real height is unknown]** |
+| Barbora | ks8hQPw16B | 172 cm against Lubomir's 175 cm **[decided 5 Dec]**. Measured crown to sole (not Lubomir's bun), her drawing is at 98.1 % of him (target 98.3 %) |
 | Jakob | lJfQk3bgv9 | 0.66 × Lubomir (a 6-year-old) |
-| Helt Nøtta | rgo7R33xtc (web hero v2), with his snowy branch masked away | His paw grips the plate's own pine branch; he faces left toward the group |
-| **Result** | **ov2YRhg829 (`nan-gjengen-gruppe-komp-v1`, 2528 × 1696)** | **[proposed]** |
+| Helt Nøtta | v1: rgo7R33xtc with the snowy branch masked away. v2: summer version ov2YAJc829 (cut-out of 9ZkL1WPNYZ), own branch masked, only the fur of the paw kept | His paw grips the plate's own pine branch; he faces left toward the group |
+| Result v1 | ov2YRhg829 (`nan-gjengen-gruppe-komp-v1`) | Clean figures, winter-hero cut-out. Superseded |
+| **Result v2** | **jUhEaNMLD0 (`nan-gjengen-gruppe-komp-v2-riso`, 2528 × 1696)** | **Summer, riso print pass. [proposed]** |
 
 Not used: empty grey plate aFcDGxBfSh, alternative jay plate TdPiJtrVNR, jay single poses TdPiwagVNR / KLohpyBkqp (cut-out ks8vdVt16B).
 
@@ -200,4 +201,22 @@ Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0
 **Known issues:**
 - Helt Nøtta's jar has a blank label: put the real Mandelykke label on it before any publishing (same method as Lubomir's jar).
 - Hasselhoff here is the drum from 0ey6ljrTfW, which is still proposed (lacing sparser than the real drum).
-- The figures are cleaner than the plate (no halftone in shadows). Acceptable for a cohesion test; for print, add a halftone pass.
+- ~~The figures are cleaner than the plate~~: fixed in v2 by the riso pass below.
+
+**Riso print pass (v2), Lego: "riso 60s focus".** Applied in `komp-gruppe.py`:
+1. **Figures only:** near-black pulled to brown-darkest `#1B1108`. A 45° halftone (10 px pitch at 2528 px) on mid-shadows only, never on light fur or a face's front plane.
+2. **Whole panel:** paper shows through the ink (6 %); uneven ink laydown (±4 %, low frequency).
+3. **Misregistration the riso way:** the image is split into an ink plate (dark lines) and a colour plate (fills). The colour plate slips 4 px right and 2 px down; the ink stays sharp on top. Not a channel shift: that gives red/cyan 3D-glasses edges.
+4. Clumpy monochrome grain, multiply 5 %.
+5. Ink-plate threshold kept low (L < 68) so brown hair stays colour, not ink.
+
+## Rule: universal means summer [decided 5 Dec 2026]
+
+Lego: "bring it summer not snow branches there, this is universal."
+
+- **Every universal (year-round) image is summer:** green needles, bare bark, no snow.
+- **Snow belongs only to winter and Christmas campaign pieces** (julemarked, the Christmas ferry, the winter homepage plate).
+- **Helt Nøtta hanging, summer version:**
+  - 9ZkL1WPNYZ (`nan-hero-heng-sommer-a`), cut-out ov2YAJc829. Use it for every non-seasonal use.
+  - B, SyEquR9Ub8, is nearly identical and not chosen.
+  - Its resolution is lower (848 × 1264) than the winter v2 (2336 × 3504), so upscale it before using it as a hero.
