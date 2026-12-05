@@ -22,7 +22,7 @@ A clean, bold brown-black outline, sparse and confident hatching, flat colour fi
 
 | | |
 |---|---|
-| Status | **Canonical v1** [decided 4 Dec 2026]. "Satisfied enough for now, we can still evolve." |
+| Status | **Canonical v2** [decided 5 Dec 2026]: candidate A, redrawn in Lubomir's line. (v1, 4 Dec: "Satisfied enough for now, we can still evolve.") |
 | Age | 6 |
 | Face | Slim oval face, narrow chin, almond-shaped dark brown eyes, straight light brows, straight nose, a small calm lopsided closed-mouth smile. **No freckles, no blush.** |
 | Hair | Pale golden-blond, straight, jaw length, soft fringe, a scruffy little topknot on the crown. Lego loves the hair, keep it. |
@@ -41,15 +41,15 @@ A clean, bold brown-black outline, sparse and confident hatching, flat colour fi
 
 | Pose | Original | Cut-out |
 |---|---|---|
-| Goalkeeper, hands on hips, foot on ball, **in Lubomir's line**: candidate A (more of v1's hatching) | 1lIvXu0r4r (`nan-jakob-keeper-lubomir-strek-a`) | — |
-| Same, candidate B (cleanest line, closest to Lubomir) [proposed as v2] | gOCFhKtSXO (`nan-jakob-keeper-lubomir-strek-b`) | — |
-| Goalkeeper, hands on hips, foot on ball (canonical v1, fine hatching; replaced by v2 once Lego picks) | gOCoit2SXO (`nan-jakob-keeper-kanon-v1`) | bxXDHbW5Y2 (`nan-jakob-keeper-kanon-v1-utklipp`) |
+| Goalkeeper, hands on hips, foot on ball, in Lubomir's line (**canonical v2**) | 1lIvXu0r4r (`nan-jakob-keeper-kanon-v2`) | lJfQk3bgv9 (`nan-jakob-keeper-kanon-v2-utklipp`) |
+| Same, candidate B (cleaner line; not chosen) | gOCFhKtSXO (`nan-jakob-keeper-lubomir-strek-b`) | — |
+| Same pose, fine hatching (canonical v1, superseded) | gOCoit2SXO (`nan-jakob-keeper-kanon-v1`) | bxXDHbW5Y2 (`nan-jakob-keeper-kanon-v1-utklipp`) |
 | Same face, green football kit (face round) | 8aA4FFpIrU | — |
 | Earlier squirrel-folk sheet (superseded, drawing base) | 0eOW2s5TfW (`nan-ekorn-jakob`) | — |
 
 **Likeness references** (real photos, cropped to Jakob alone; never publish): `ref-jakob-ansikt-1` (jUhDM3DLD0), `ref-jakob-ansikt-2` (vQW6NlTa47), `ref-jakob-hel-1` (mEn94jYhJQ).
 
-**How to make a new pose:** attach the canonical original plus `ref-jakob-ansikt-1` as references, say "keep his face, hair and hatching style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
+**How to make a new pose:** attach the canonical v2 plus `ref-jakob-ansikt-1` as references, say "keep his face, hair and line style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
 
 ### Lubomir: dispatch (Utrykningssentralen)
 
@@ -86,7 +86,7 @@ No likeness photos were used: the face comes from Lego's own earlier sheet, and 
 
 | | |
 |---|---|
-| Status | **Two candidates, round 1** (5 Dec 2026). Waiting for Lego's and Barbora's pick. Barbora approves her own face. |
+| Status | **Canonical v1** [decided 5 Dec 2026]: candidate A. Drawn from her earlier sheet, no photos; a closer likeness can come later from photos if she wants it. |
 | Drawing base | Her squirrel-folk sheet `nan-ekorn-barbora` (SyCl1oDUb8), squirrel traits removed, redrawn in Lubomir's line. |
 | Face | Warm brown eyes, defined brows, soft knowing closed-mouth smile, plum lipstick. **No freckles.** [decided] No likeness photos used yet. |
 | Hair | Long, straight, chestnut with copper ends. |
@@ -96,8 +96,10 @@ No likeness photos were used: the face comes from Lego's own earlier sheet, and 
 
 | Pose | Original | Cut-out |
 |---|---|---|
-| Standing, camera at chest height, candidate A | IfGWRDCtvE (`nan-barbora-kilden-v1-a`) | — |
-| Same, candidate B | P35rFgz42C (`nan-barbora-kilden-v1-b`) | — |
+| Standing, camera at chest height (**canonical v1**) | IfGWRDCtvE (`nan-barbora-kilden-kanon-v1`) | ks8hQPw16B (`nan-barbora-kilden-kanon-v1-utklipp`) |
+| Same, candidate B (not chosen) | P35rFgz42C (`nan-barbora-kilden-v1-b`) | — |
+
+**How to make a new pose:** attach the canonical v1 and Lubomir's canonical drawing (style master), say "keep her face, hair, clothes and line style exactly as in image 1", then describe only the new pose. Model: Nano Banana Pro (`imagen-nano-banana-2`).
 | Earlier squirrel-folk sheet (drawing base) | SyCl1oDUb8 (`nan-ekorn-barbora`) | — |
 
 ## 5b. Nøtteskrike
