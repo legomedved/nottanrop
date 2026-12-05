@@ -103,4 +103,26 @@ No likeness photos were used: the face comes from Lego's own earlier sheet, and 
 | Earlier squirrel-folk sheet (drawing base) | SyCl1oDUb8 (`nan-ekorn-barbora`) | — |
 
 ## 5b. Nøtteskrike
-*Not drawn yet.* She. See the design doc.
+
+A Eurasian jay (*Garrulus glandarius*), **she**, the siren. Drawn from real photos, anatomically honest, the same realism as Helt Nøtta. [decided: "from real photos"]
+
+| | |
+|---|---|
+| Status | **Sheet round 2, candidate A proposed** (5 Dec 2026). Waiting for Lego's pick. |
+| Markings | Warm pinkish-brown body (camel and almond, a hint of rose, **not lilac**), pale streaked crown that rises in alarm, bold black moustache stripe, pale eye, pale throat, white rump, black tail, black flight feathers with a white patch. |
+| Wing patch | **Aqua-green `#98B8AF` with dark brown bars**, instead of nature's blue. [proposed, the design's default; blue only if Lego says the aqua is wrong] |
+| Line | The family line (Lubomir's drawing as style master), with ink strokes for feathers. Round 1 came out thin and pastel, like a bird guide; round 2 added a bolder outline, hatching and warmer colour. |
+| Never | Eyelashes, big glossy eyes, smile, open-beak "grin" (an open beak means a scream, only in alarm), clothing, human gestures, speech bubbles with AI lettering. |
+
+| Sheet | Original |
+|---|---|
+| Five views: perched side, three-quarter, alarm scream, flight, wing close-up (**round 2 A, proposed**) | 1lIvHKnr4r (`nan-notteskrike-ark-v2-a`) |
+| Same, round 2 B (pinker) | fH0DIvZCDY (`nan-notteskrike-ark-v2-b`) |
+| Round 1 A (thin line, pastel lilac; superseded) | YM7PZUuWeC (`nan-notteskrike-ark-v1-a`) |
+| Round 1 B (has AI numbers 1–5 on it; never use) | nVwyRSbYQD (`nan-notteskrike-ark-v1-b-har-tall`) |
+
+**Real photo references** (Freepik stock, licensed through Magnific; all titled Eurasian jay; the drawing confirms the Eurasian markings, not the American blue jay):
+`ref-notteskrike-sidefot-tre` (8aAYpPnIrU), `ref-notteskrike-portrett` (tCzcdNhmZJ), `ref-notteskrike-gren` (bxXIEcP5Y2), `ref-notteskrike-bakken` (rgtaqDDxtc), `ref-notteskrike-flukt` (79F5smbJAL, premium).
+Note: Magnific can't preview stock creations to the agent; they work as generation references.
+
+**How to make a new pose:** attach the chosen sheet, Lubomir's canonical drawing (style master) and one or two of the photo references; say "the same jay as image 1, same markings, aqua-green wing patch", then describe only the pose.
