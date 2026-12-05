@@ -57,8 +57,10 @@
 .nan-klokke_lenke:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 4px; }
 /* the light the hand is in now: underlined in orange */
 .nan-klokke .is-lys-naa .nan-klokke_glassnavn { text-decoration-color: #ff7a2a; }
-/* this jar: printed with an orange offset, no hover (it is where you are) */
+/* this jar: printed with an orange offset, no hover (it is where you are). No underline unless its light is now:
+   Chrome paints text-shadow on decorations too, so even a transparent underline would show as an orange line */
 .nan-klokke .is-egen .nan-klokke_glassnavn { text-shadow: 2px 2px 0 #ffa169; }
+.nan-klokke .is-egen:not(.is-lys-naa) .nan-klokke_glassnavn { text-decoration-line: none; }
 .nan-klokke .is-egen .nan-klokke_lenke { cursor: default; }
 .nan-klokke_linje { margin: 32px auto 0; max-width: 34em; text-align: center; font-size: 1.15rem; line-height: 1.5; }
 .nan-klokke_tid { font-family: "Space Mono", ui-monospace, monospace; font-size: .95em; }

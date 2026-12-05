@@ -132,7 +132,13 @@ export function monterKlokke(mount, egenSlug, base, naa) {
     li[l.slug] = item;
   });
 
+  // the live line is built once and only its words change, so a tick never pulls focus from a keyboard user
   const linjeP = lag("p", "nan-klokke_linje", mount);
+  const tid = lag("span", "nan-klokke_tid", linjeP), midt = document.createTextNode("");
+  linjeP.appendChild(midt);
+  const a2 = lag("a", "nan-klokke_linjelenke", linjeP);
+  linjeP.appendChild(document.createTextNode("."));
+  const sett = (n, v) => { if (n.textContent !== v) n.textContent = v; };
 
   function oppdater() {
     const d = naa(), { t } = osloTid(d), a = vinkel(t), l = lysVed(t), ln = linje(d, egenSlug);
@@ -140,13 +146,10 @@ export function monterKlokke(mount, egenSlug, base, naa) {
     svg.setAttribute("data-vinkel", String(Math.round(a * 1000) / 1000));
     ur.setAttribute("aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
     Object.keys(li).forEach((s) => li[s].classList.toggle("is-lys-naa", s === l.slug));
-    linjeP.textContent = "";
-    lag("span", "nan-klokke_tid", linjeP).textContent = ln.klokke;
-    linjeP.appendChild(document.createTextNode(" " + ln.tekst));
-    const a2 = lag("a", "nan-klokke_linjelenke", linjeP);
-    a2.href = "/produkt/" + ln.lenke.slug;
-    a2.textContent = ln.lenke.navn;
-    linjeP.appendChild(document.createTextNode("."));
+    sett(tid, ln.klokke);
+    sett(midt, " " + ln.tekst);
+    if (a2.getAttribute("href") !== "/produkt/" + ln.lenke.slug) a2.setAttribute("href", "/produkt/" + ln.lenke.slug);
+    sett(a2, ln.lenke.navn);
   }
   let id = null;
   // once a minute, on the minute (Oslo's offset is whole hours, so a UTC minute is an Oslo minute); never while hidden

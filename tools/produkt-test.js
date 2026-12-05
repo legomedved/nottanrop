@@ -380,13 +380,22 @@ function check(name, ok, detail) {
         check("place: the clock takes the cards' own paper when they have one", mal === "rgb(245, 224, 198)", mal);
       }
       // a minute later the hand moves a quarter degree
+      await p.focus(".nan-klokke_linjelenke");
       await p.clock.fastForward(60000);
       check("clock: ticks once a minute", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
+      // the tick must not rebuild the line under a keyboard user (focus would fall to <body>)
+      check("clock: a focused link in the live line keeps focus across a tick", await p.evaluate(() => document.activeElement && document.activeElement.matches(".nan-klokke_linjelenke")), await p.evaluate(() => document.activeElement && document.activeElement.className));
       // hidden for three hours: still while hidden; on return it is right at once
       await skjul(p, true); await p.clock.fastForward(3 * 3600e3);
       check("clock: still while the tab is hidden", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
       await skjul(p, false);
       check("clock: jumps to now when the tab comes back", naer(await vinkelNaa(p), 190.25), await vinkelNaa(p));
+      // 00:41: the hand is in Cashewdrøm's night; this page's own jar must not wear the same mark as the light that is now
+      // (Chrome paints text-shadow on decorations too, even a transparent underline)
+      await p.mouse.move(0, 0);
+      const merket = await p.evaluate(() => [...document.querySelectorAll(".nan-klokke_glassnavn")].filter((n) => { n.style.transition = "none"; const c = getComputedStyle(n); // the settled state, not mid-fade
+        return c.textDecorationLine.includes("underline") && (c.textDecorationColor !== "rgba(0, 0, 0, 0)" || c.textShadow !== "none"); }).map((n) => n.textContent));
+      check("clock: only the light that is now is underlined", JSON.stringify(merket) === JSON.stringify(["Cashewdrøm"]), merket);
     } else {
       check(crop + ": clock adds no sideways page scroll", r.sw <= r.iw, [r.sw, r.iw, r.bred]);
       check(crop + ": every name is a 44 px tap target", r.minTap >= 44, r.minTap);
