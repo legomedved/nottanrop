@@ -329,8 +329,6 @@ function check(name, ok, detail) {
       const venter = await p.evaluate(() => { const t = document.querySelector('[data-nan-slot="time"]'), s = document.querySelectorAll('.page_wrapper > section[class*="section-produkt"]');
         return { rel: !!document.querySelector("section.nan-relatert"), forrige: t && t.previousElementSibling === s[s.length - 1], navn: t && t.previousElementSibling && t.previousElementSibling.className }; });
       if (!venter.rel) check("place: before the cards come, the clock waits where they will land", venter.forrige, venter);
-      await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      for (let i = 0; i < 30 && !(await p.evaluate(() => !!document.querySelector("section.nan-relatert"))); i++) await new Promise((res) => setTimeout(res, 500));
     }
     const r = await p.evaluate(() => {
       const k = document.querySelector(".nan-klokke"), ur = k && k.querySelector(".nan-klokke_ur");
@@ -369,9 +367,12 @@ function check(name, ok, detail) {
       check("clock: no lettering or numerals over the art", r.tallPaaUr === 0, r.tallPaaUr);
       check("clock: the hand's box is see-through (the round window shows)", r.viserBak === "none", r.viserBak);
       check("clock: no name sits on the case", r.paaKassa.length === 0, r.paaKassa);
-      check("place: the clock sits directly above the related cards", r.nesteErRelatert === true, r.nesteErRelatert);
       check("place: the spine goes hero → felt", r.etterHero === "felt", r.etterHero);
-      check("place: same colour as the cards, no seam between", r.farge === r.relatertFarge, [r.farge, r.relatertFarge]);
+      // on staging the cards load only as the reader nears them, which the fake clock stalls: checked below in real time
+      if (!urlArg) {
+        check("place: the clock sits directly above the related cards", r.nesteErRelatert === true, r.nesteErRelatert);
+        check("place: same colour as the cards, no seam between", r.farge === r.relatertFarge, [r.farge, r.relatertFarge]);
+      }
       // the paint follows the cards: give them a paper of their own (as the cards session may) and place the clock again
       if (!urlArg) {
         const mal = await p.evaluate(() => { const rel = document.querySelector("section.nan-relatert"); rel.style.background = "#f5e0c6";
@@ -379,10 +380,10 @@ function check(name, ok, detail) {
         check("place: the clock takes the cards' own paper when they have one", mal === "rgb(245, 224, 198)", mal);
       }
       // a minute later the hand moves a quarter degree
-      await p.clock.runFor(60000);
+      await p.clock.fastForward(60000);
       check("clock: ticks once a minute", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
       // hidden for three hours: still while hidden; on return it is right at once
-      await skjul(p, true); await p.clock.runFor(3 * 3600e3);
+      await skjul(p, true); await p.clock.fastForward(3 * 3600e3);
       check("clock: still while the tab is hidden", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
       await skjul(p, false);
       check("clock: jumps to now when the tab comes back", naer(await vinkelNaa(p), 190.25), await vinkelNaa(p));
@@ -393,6 +394,32 @@ function check(name, ok, detail) {
     await p.evaluate(() => { const s = document.querySelector(".nan-klokke"); if (s) s.scrollIntoView({ block: "center" }); });
     await p.waitForTimeout(200);
     await p.screenshot({ path: path.join(out, "pu-klokke-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // staging: the real cards (produktside.js) arrive as the reader nears them; the clock must then sit right above them
+  if (urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(page(SLUG), { waitUntil: "load" });
+    await p.waitForTimeout(800);
+    if (await p.evaluate(() => !!document.querySelector(".nan-klokke"))) {
+      // scroll down as a reader does (a jump straight to the end skips the facts, which the cards script watches)
+      for (let i = 0; i < 60 && !(await p.evaluate(() => !!document.querySelector("section.nan-relatert"))); i++) {
+        await p.evaluate(() => window.scrollBy(0, 500)); await p.waitForTimeout(250);
+      }
+      await p.waitForTimeout(400);
+      const r = await p.evaluate(() => {
+        const t = document.querySelector('[data-nan-slot="time"]'), rel = document.querySelector("section.nan-relatert");
+        const mal = (n) => { for (let m = n; m; m = m.parentElement) { const c = getComputedStyle(m).backgroundColor; if (c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c; } return null; };
+        return { rel: !!rel, over: !!rel && t.nextElementSibling === rel, farge: getComputedStyle(t).backgroundColor, relFarge: rel && mal(rel) };
+      });
+      check("place (staging): the real cards came, and the clock sits directly above them", r.rel && r.over, r);
+      check("place (staging): same colour as the cards, no seam between", r.farge === r.relFarge, r);
+      await p.evaluate(() => { const t = document.querySelector('[data-nan-slot="time"]'); window.scrollTo(0, t.getBoundingClientRect().bottom + scrollY - 450); });
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: path.join(out, "pu-klokke-kort.png") });
+    }
     await ctx.close();
   }
 
