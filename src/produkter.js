@@ -28,13 +28,29 @@ export const PRODUKTER = {
     // the room with an empty window; behind it California, the Nesodden line plate overprinted in one aqua ink (multiply),
     // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is the new 400 g jar (Bricol Organic 0.41, 85.4 x 94.5 mm,
     // T.O. 82 Deep lid) redrawn in print style with the newest label and the real logo laid in; sized against the bread slice (85 mm vs ~110 mm).
-    // Weight: the mobile crop's layers total about 290 KB (budget 350).
+    // Weight: the mobile crop's layers total about 349 KB (budget 350; 5 Dec, with the tree, alpha planes at quality 50).
     format: { desktop: 1344 / 752, mobil: 752 / 1546 },
     fokus: { desktop: [20, 50], mobil: [50, 100] },
+    // the spine's ornaments (src/pynt.js; Lego 5 Dec). Every figure's numbers are the copy's own (docs/produktunivers/
+    // mandelykke-tekst.md, sourced there); krever: the phrases the figure is drawn from, so it hides if the copy changes
+    pynt: {
+      gren: "assets/produktunivers/mandelykke/nan-pynt-mandelgren.webp",
+      grener: [{ fra: "felt", til: "skapning", side: "h" }, { fra: "skygge", til: "oppskrift", side: "v" }],
+      grafikk: {
+        felt: { type: "halvparten", krever: ["over halvparten av verdens mandler"] },
+        skapning: { type: "bilde", src: "assets/produktunivers/mandelykke/nan-ill-honningbie-480.webp", src2x: "assets/produktunivers/mandelykke/nan-ill-honningbie-780.webp", bredde: 480, hoyde: 460, krever: ["bier"] },
+        prosess: { type: "timer", timer: 11, krever: ["elleve timer", "om natten"] },
+        skygge: { type: "vann", meter: [1.4, 1.5], vekst: 79, aar: [2010, 2019], krever: ["1,4 til 1,5 meter vann i året", "fra 2010 til 2019", "79 prosent"] },
+      },
+      strø: { src: "assets/nan-ill-mandel-160.webp", i: { oppskrift: 3, gave: 2 } },
+    },
     lag: {
       desktop: [
         { id: "california", src: H + "california-desktop.webp", z: 1, box: [53.5, -1, 42.8, 57.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [53.5, -3, 42.8, 30.5], fit: "cover", blend: "multiply" },
+        // the near almond tree (Lego, 5 Dec: "he flies on a branch to the middle of the window"): its bough runs in behind the
+        // centre post at the branch's height, so Helt Nøtta's branch has a tree to grow from; warmed to the dusk light
+        { id: "tre", src: H + "tre.webp", z: 3, box: [74.78, 27.2, 18.29, 49.0] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] }, // the lookout (Lego, 4 Dec): his almond branch tucks in behind the centre post, below the nav
         { id: "rom", src: H + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [67.65, 52.5, 11.7, 28.5] },
@@ -42,6 +58,7 @@ export const PRODUKTER = {
       mobil: [
         { id: "california", src: H + "california-mobil.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [16, 42.4, 68.6, 13.3], fit: "cover", blend: "multiply" },
+        { id: "tre", src: H + "tre.webp", z: 3, box: [50, 43.79, 35.37, 25.87] }, // trunk runs down through both right panes
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [44.75, 72.4, 20.5, 13.6] },

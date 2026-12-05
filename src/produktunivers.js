@@ -22,6 +22,7 @@ import { PRODUKTER } from "./produkter.js";
 import { TIMER } from "./timer.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
+import { pynt } from "./pynt.js";
 
 const scriptSrc = document.currentScript && document.currentScript.src;
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
@@ -226,6 +227,8 @@ export function boot() {
   kildeLenker(document);
   blekk(document);
   document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
+  // ornaments only on the universe's own spine (not on the template's sections, while a jar waits for its CMS item)
+  if (spine === cfg) pynt(document, cfg, BASE());
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
 
@@ -233,5 +236,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, pynt, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

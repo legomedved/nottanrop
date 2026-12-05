@@ -208,3 +208,29 @@ like coconut". Aqua is what ships.
 gets … very prominent color for such a small jar - needs attention"; region unknown (Iran, unnamed); cocoa butter and
 olive oil details go on the page; the sugars are dark brown and light cane sugar, **not jaggery** (corrected in the CMS
 everywhere it appeared).
+
+## 8. The spine's ornaments and the Mandelykke tree (5 Dec)
+
+Lego, on the Mandelykke hero: "he flies on a branch to the middle of the window". On the spine: "now its way too much
+of these … lots of styles, lets bring it in a more balanced place, give it a natural organic overlap … almond branch …
+sticking from the side, cutting through the section / also randomly place the nut or ingredient, bring more infographic
+to the copy". The edges themselves were calmed to one torn style by the website-review session; this adds the overlap.
+
+- **Hero tree.** A near almond tree (`nan-hero-mandelykke-tre.webp`, layer `tre`, z 3) stands right of the window's
+  centre post; its bough enters behind the post at the branch's height, so Helt Nøtta's branch grows from something.
+  On a phone its trunk runs down through both right panes. Warmed to the dusk light. Mobile hero weight: 349 KB of 350
+  (the alpha planes of `heltnotta`, `glass` and `tre` re-encoded at quality 50; no visible change at 2×).
+- **Ornaments** (`src/pynt.js`, config `cfg.pynt` in `src/produkter.js`), all decorative and click-through:
+  - *Branches:* at most two a page, each across one seam, one from each side (felt→skapning from the right,
+    skygge→oppskrift from the left). They lie in a layer of their own over the page, not inside a section: drips.js
+    leaves a seam without its torn edge when something hangs out of the upper section, and the next section would paint
+    over it. Lesson: never hang decoration out of a section's bottom.
+  - *Figures:* one per section, in the empty right half on wide screens (≥ 1100 px), under the text below that. Felt:
+    a gauge filled past ½ ("over halvparten av verdens mandler"; no number beyond ½, the copy gives none). Skapning: the
+    honeybee field plate (drawn 2 Dec, never placed until now). Prosess: a ring of twelve hours, eleven printed, a moon
+    ("elleve timer, om natten"; no clock times, the copy gives none). Skygge: a rod at 1,4–1,5 m and two bars, 2010 and
+    2019, +79 %. Each figure lists the phrases it is drawn from (`krever`); it is drawn only while the section's text
+    still says them, so a figure can never disagree with its copy.
+  - *Loose nuts:* the almond (`nan-ill-mandel-160`) on oppskrift (3) and gave (2), placed by a seed from slug + slot,
+    so "random" but the same on every visit; one a section on a phone; always inside the section, below the drip strip.
+- Only Mandelykke has ornaments so far (the pilot). The other jars get theirs from their own copy and their own tree.

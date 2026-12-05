@@ -107,3 +107,31 @@
 /* the template's glass section paints nothing (the body shows through), so drips.js finds no colour to melt into the
    world band below it. Where the universe runs, it paints the body cream it already looks like. */
 .section-produkt-hero.nan-pu ~ .section-produkt-glass { background-color: var(--_color-schemes---body-bg, #fffcfb); }
+
+/* The spine's ornaments (src/pynt.js): a branch across a seam, one printed figure per section, a few loose nuts.
+   All decorative and click-through. The branches lie in their own layer over the page (see pynt.js: why not inside a
+   section), under the menu and any drawer (z 20). */
+.nan-pu-gren, .nan-pu-grafikk, .nan-pu-strø { pointer-events: none; user-select: none; }
+.nan-pu-pyntlag { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 20; pointer-events: none; }
+.nan-pu-gren { position: absolute; height: auto; width: min(46vw, 760px); max-width: none; transform: translateY(-50%); }
+/* the branch's thick end is on the left of the picture: on the right side it is mirrored, so it always grows from the edge */
+.nan-pu-gren--h { right: 0; transform: translateY(-50%) scaleX(-1); }
+.nan-pu-gren--v { left: 0; width: min(40vw, 660px); }
+.nan-pu-grafikk { display: block; margin: 36px 0 0; max-width: 360px; }
+.nan-pu-grafikk svg, .nan-pu-grafikk img { display: block; width: 100%; height: auto; }
+.nan-pu-strø { position: absolute; z-index: 2; height: auto; transform: rotate(var(--nan-rot, 0deg)); }
+@media (min-width: 1100px) {
+  /* the text keeps its left column; the figure sits in the empty right half, centred on the section */
+  .nan-pu-seksjon.nan-pu-har-grafikk .section-produkt_container { position: relative; }
+  .nan-pu-grafikk { position: absolute; margin: 0; right: 2%; top: 50%; transform: translateY(-50%); width: min(30vw, 420px); max-width: none; }
+  .nan-pu-grafikk--bilde { width: min(28vw, 380px); }
+}
+@media (max-width: 1099px) { .nan-pu-strø--ekstra { display: none; } }
+@media (max-width: 767px) {
+  .nan-pu-gren { width: 72vw; }
+  .nan-pu-gren--v { width: 64vw; }
+  .nan-pu-grafikk { max-width: 340px; margin-left: auto; margin-right: auto; }
+  /* one nut a section on a phone, in the top padding at the right (under the drip strip of the section above), clear of
+     the text and of a left-hand branch */
+  .nan-pu-strø { top: calc(var(--nan-drip-h, 0px) + 10px) !important; right: 6% !important; left: auto !important; width: 40px !important; }
+}
