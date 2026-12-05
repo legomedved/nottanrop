@@ -1,10 +1,11 @@
-/* Nøttanrop · hyllekort v0.4 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
+/* Nøttanrop · hyllekort v0.5 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
    Every product is an ecosystem: the plate carries one specimen from the life around the nut — its creature where the
    product universe has sourced one, otherwise the plant — with a typed herbarium label. The plate is one flat ink,
    nothing else; the recipe is drawn with the house ingredient illustrations instead of the shared tags, and the shared
    claims (vegansk, håndlaget …) are printed once under the list, as a label panel. Wide cards (≥560px) lay out landscape.
    v0.4: the plate's ink drips down onto the paper — an SVG drip drawn per product from a seed (thick almond butter,
    long glossy chocolate, berry drops …) — and the old «Se glasset» link becomes a spoon button: «Ta en skje» / «Pakk opp».
+   v0.5: the drips gather only toward the right edge, away from the title, as soft lopsided single shapes; milder.
    GSAP (Webflow's) runs the press pass on scroll and a quiet parallax on hover; nothing moves under reduced motion.
    Works on any .produkt-kort[data-verden], including cards injected later (the «Passer godt med» row);
    a product missing from the table R keeps its old look untouched. */
@@ -58,43 +59,51 @@
   function svg(k){ return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+I[k]+'</svg>'; }
   var SKJE='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="p" d="M33.5 9.5c5 0 7 4 4 9s-9 7-11 5 1-14 7-14z"/><path d="M32 8c5 0 7 4 4 9s-9 7-11 5 1-14 7-14zM25 22L8 39"/></svg>';
 
-  // ── the drip: the plate's own ink running down onto the paper, drawn once per product from a seed,
-  // so each world drips in its own way (thick almond butter, long glossy chocolate, berry drops …)
-  // [drops per tile, neck width min/max, run length min/max, chance of a loose droplet]
-  var DR={ mandelykke:[6,20,32,8,26,.12], sunntella:[8,12,22,14,40,.25], cashewdrom:[7,16,28,10,32,.18],
-           'cashewdrom-med-jordbaer':[8,12,24,12,38,.4], 'cashewdrom-med-matcha':[9,10,20,10,36,.22], pistasjel:[5,22,34,8,24,.08],
-           gledespakke:[7,12,30,10,38,.2], 'gledespakke-cashew':[7,12,28,10,38,.25] };
-  var TW=720, TH=60;
+  // ── the drip: the plate's own ink running down onto the paper, only toward the right edge (the title keeps its calm),
+  // drawn once per product from a seed. Each drop is one soft, lopsided shape; the lip sags a little where ink gathers.
+  // [drops, neck half-width min/max, run length min/max, chance of a loose droplet]
+  var DR={ mandelykke:[3,6,10,5,16,0], sunntella:[4,4.5,7.5,8,24,.15], cashewdrom:[4,5.5,9,6,18,.1],
+           'cashewdrom-med-jordbaer':[4,4.5,8,8,22,.3], 'cashewdrom-med-matcha':[4,4,6.5,6,20,.1], pistasjel:[3,7,11,4,14,0],
+           gledespakke:[4,5,9,6,20,.15], 'gledespakke-cashew':[4,5,8.5,6,20,.2] };
+  var TW=1400, TH=60;
   function seed(str){ var h=1779033703; for(var i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
     return function(){ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); h^=h>>>16; return (h>>>0)/4294967296; }; }
   function f1(n){ return Math.round(n*10)/10; }
   function drypp(slug){
-    var q=DR[slug]||DR.cashewdrom, r=seed('nan-'+slug), rr=function(a,b){ return a+(b-a)*r(); }, B=10, d='', P=[], i, x, n=q[0];
-    // the lip of the plate: a slow wave, closed on itself so the tile repeats without a seam
-    var pts=[], m=18; for(i=0;i<=m;i++) pts.push(i===m?pts[0]:B+rr(-2.2,2.6));
-    d+='M0 0H'+TW+'V'+f1(pts[m]);
-    for(i=m;i>0;i--){ var xa=TW*i/m, xb=TW*(i-1)/m; d+='Q'+f1((xa+xb)/2+rr(-6,6))+' '+f1(pts[i]+rr(-1.5,2.5))+' '+f1(xb)+' '+f1(pts[i-1]); }
-    P.push(d+'Z');
-    // each shape is its own path: overlapping subpaths of one path would cancel out where their windings oppose
-    function dr(x,w,L,dropp){
-      var hw=w/2, hb=hw*rr(.6,.82), s=Math.min(hw*rr(1.1,1.9),L*.7), wb=rr(-2.6,2.6), y=B+L, rb=Math.min(hb*rr(1.22,1.45),TH-y-2), ys=B+s*.9, ye=Math.max(ys+1,y-rb*.45), m1=ys+(ye-ys)*.45, m2=ye-(ye-ys)*.25;
-      x=Math.max(hw+s+4,Math.min(TW-hw-s-4,x)); // never across the seam of the tile
-      // shoulder into a neck that leaves it straight down (no horn at the turn), then the bulb
-      P.push('M'+f1(x-hw-s)+' '+(B-4)+'Q'+f1(x-hw)+' '+(B-1)+' '+f1(x-hw)+' '+f1(ys)+'C'+f1(x-hw)+' '+f1(m1)+' '+f1(x-hb+wb)+' '+f1(m2)+' '+f1(x-hb)+' '+f1(ye)+
-         'L'+f1(x+hb)+' '+f1(ye)+'C'+f1(x+hb+wb)+' '+f1(m2)+' '+f1(x+hw)+' '+f1(m1)+' '+f1(x+hw)+' '+f1(ys)+'Q'+f1(x+hw)+' '+(B-1)+' '+f1(x+hw+s)+' '+(B-4)+'Z');
-      P.push('M'+f1(x-rb)+' '+f1(y)+'a'+f1(rb)+' '+f1(rb)+' 0 1 0 '+f1(2*rb)+' 0a'+f1(rb)+' '+f1(rb)+' 0 1 0 '+f1(-2*rb)+' 0Z');
-      if(dropp){ var r2=rb*rr(.38,.55), cy=y+rb+rr(3,6)+r2; if(cy+r2<TH-1) P.push('M'+f1(x-r2)+' '+f1(cy)+'a'+f1(r2)+' '+f1(r2)+' 0 1 0 '+f1(2*r2)+' 0a'+f1(r2)+' '+f1(r2)+' 0 1 0 '+f1(-2*r2)+' 0Z'); }
+    var q=DR[slug]||DR.cashewdrom, r=seed('nan-'+slug), rr=function(a,b){ return a+(b-a)*r(); }, B=9, P=[], i, j;
+    // where the drops fall, counted from the right edge: an uneven little cluster, never evenly spaced
+    var xs=[], d=rr(20,34);
+    for(i=0;i<q[0];i++){ xs.push(TW-d); d+=rr(24,52); }
+    // the lip: a slow, noisy line that sags toward each drop
+    var pts=[], step=20;
+    for(i=0;i<=TW/step;i++){ var x=i*step, y=B+rr(-.9,.9);
+      for(j=0;j<xs.length;j++){ var dx=(x-xs[j])/rr(16,24); y+=2.6*Math.exp(-dx*dx); }
+      pts.push([x,y]); }
+    var lip='M0 0H'+TW+'V'+f1(pts[pts.length-1][1]);
+    for(i=pts.length-1;i>0;i--){ var p0=pts[Math.min(i+1,pts.length-1)], p1=pts[i], p2=pts[i-1], p3=pts[Math.max(i-2,0)];
+      lip+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+' '+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+' '+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+' '+f1(p2[1]); }
+    P.push(lip+'Z');
+    function lipY(x){ var k=Math.max(0,Math.min(pts.length-2,Math.floor(x/step))), t=(x-k*step)/step; return pts[k][1]*(1-t)+pts[k+1][1]*t; }
+    // one drop: shoulders that melt into the lip, a lopsided neck, a soft teardrop end that drifts a little
+    function drop(x,hw,L,loose){
+      var y0=lipY(x), sL=hw*rr(1,2.2), sR=hw*rr(1,2.2), nk=hw*rr(.72,.9), bw=hw*rr(.95,1.2), drift=rr(-1.6,1.6),
+          y=y0+L, bx=x+drift, k=bw*rr(1.15,1.35), wl=rr(-1.2,1.2), wr=rr(-1.2,1.2);
+      P.push('M'+f1(x-hw-sL)+' '+f1(y0-3)+
+        'Q'+f1(x-hw)+' '+f1(y0-.5)+' '+f1(x-hw+wl*.3)+' '+f1(y0+sL*.7)+
+        'C'+f1(x-nk+wl)+' '+f1(y0+L*.55)+' '+f1(bx-bw)+' '+f1(y-bw*1.4)+' '+f1(bx-bw)+' '+f1(y-bw*.15)+
+        'C'+f1(bx-bw)+' '+f1(y+k)+' '+f1(bx+bw)+' '+f1(y+k)+' '+f1(bx+bw)+' '+f1(y-bw*.15)+
+        'C'+f1(bx+bw)+' '+f1(y-bw*1.4)+' '+f1(x+nk+wr)+' '+f1(y0+L*.55)+' '+f1(x+hw+wr*.3)+' '+f1(y0+sR*.7)+
+        'Q'+f1(x+hw)+' '+f1(y0-.5)+' '+f1(x+hw+sR)+' '+f1(y0-3)+'Z');
+      if(loose){ var rx=bw*rr(.45,.6), ry=rx*rr(1.1,1.3), cy=y+k*.75+rr(3,5)+ry;
+        if(cy+ry<TH-1) P.push('M'+f1(bx-rx)+' '+f1(cy)+'a'+f1(rx)+' '+f1(ry)+' 0 1 0 '+f1(2*rx)+' 0a'+f1(rx)+' '+f1(ry)+' 0 1 0 '+f1(-2*rx)+' 0Z'); }
     }
-    var step=(TW-60)/n;
-    for(i=0;i<n;i++){
-      x=30+step*(i+.5)+rr(-step*.28,step*.28);
-      var w=rr(q[1],q[2]), L=rr(q[3],q[4]); if(r()<.3) L=rr(q[3]*.5,q[3]); // some barely let go
-      if(B+L+w*.6>TH-3) L=TH-3-B-w*.6;
-      dr(x,w,L,r()<q[5]);
-      if(r()<.55){ var xn=x+step*rr(.38,.62); if(xn<TW-24) dr(xn,rr(7,12),rr(2,6),false); } // a small nub between
-    }
-    return { m:'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+TW+' '+(TH+12)+'" width="'+TW+'" height="'+(TH+12)+'"><path d="'+P.join('"/><path d="')+'"/></svg>')+'")',
-             x:-Math.round(r()*TW) };
+    var longest=Math.floor(r()*xs.length);
+    xs.forEach(function(x,i){
+      var hw=rr(q[1],q[2]), L=i===longest?q[4]*rr(.85,1):rr(q[3],q[4]*.75);
+      drop(x,hw,Math.min(L,TH-14-hw*2.4),r()<q[5]);
+      if(r()<.4){ var xn=x-rr(13,20); drop(xn,rr(2.5,4),rr(1,3.5),false); } // a bead that barely let go
+    });
+    return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+TW+' '+(TH+12)+'" width="'+TW+'" height="'+(TH+12)+'"><path d="'+P.join('"/><path d="')+'"/></svg>')+'")';
   }
 
   var MONO='Dmmono,"DM Mono",monospace', SANS='"DM Sans","Dmsans Variablefont Opsz Wght",sans-serif', SERIF='Recoleta,Georgia,serif';
@@ -106,8 +115,8 @@
   // the old drip (drips.js ::after) and the nut wallpaper step aside: the card draws its own drip below the plate
   '.produkt-kort.hk .produkt-kort_bilde::before,.produkt-kort.hk .produkt-kort_bilde::after{content:none!important}'+
   '.produkt-kort.hk>.hk-drypp{position:relative;z-index:2;flex:none;display:block;height:'+(TH+6)+'px;margin:-1px 0 -'+(TH+5)+'px;pointer-events:none;transform-origin:50% 0;'+
-    'background:url('+GRAIN+') 0 0/320px,var(--hk-b);background-blend-mode:soft-light;-webkit-mask:var(--hk-m) var(--hk-mx) 0/'+TW+'px '+(TH+12)+'px repeat-x;mask:var(--hk-m) var(--hk-mx) 0/'+TW+'px '+(TH+12)+'px repeat-x}'+
-  '.produkt-kort.hk .produkt-kort_innhold{padding-top:3.5rem!important}'+
+    'background:url('+GRAIN+') 0 0/320px,var(--hk-b);background-blend-mode:soft-light;-webkit-mask:var(--hk-m) right 0 top 0/'+TW+'px '+(TH+12)+'px no-repeat;mask:var(--hk-m) right 0 top 0/'+TW+'px '+(TH+12)+'px no-repeat}'+
+  '.produkt-kort.hk .produkt-kort_innhold{padding-top:3rem!important}'+
   // no airbrush anywhere: one hard printed offset
   '.produkt-kort.hk{box-shadow:5px 6px 0 var(--hk-dd)!important}'+
   '.produkt-kort.hk:hover,.produkt-kort.hk:focus-visible{box-shadow:8px 10px 0 var(--hk-dd)!important}'+
@@ -187,8 +196,8 @@
     if(!r||!w||!bilde||!inn) return;
     var c=P[w]; k.classList.add('hk');
     k.style.setProperty('--hk-l',c[0]); k.style.setProperty('--hk-b',c[1]); k.style.setProperty('--hk-d',c[2]); k.style.setProperty('--hk-dd',c[3]);
-    var dp=drypp(s), dd=D.createElement('span'); dd.className='hk-drypp'; dd.setAttribute('aria-hidden','true');
-    dd.style.setProperty('--hk-m',dp.m); dd.style.setProperty('--hk-mx',dp.x+'px');
+    var dd=D.createElement('span'); dd.className='hk-drypp'; dd.setAttribute('aria-hidden','true');
+    dd.style.setProperty('--hk-m',drypp(s));
     dd.style.backgroundPosition='0 -'+(bilde.offsetHeight%320||240)+'px,0 0'; // the grain runs on from the plate
     bilde.insertAdjacentElement('afterend',dd);
     var nr=k.getAttribute('data-sort')||'', h=H[s];
@@ -251,7 +260,7 @@
       });
       k.addEventListener('pointerenter',function(){
         if(ic.length) g.to(ic,{y:-6,duration:.16,yoyo:true,repeat:1,stagger:.05,ease:'power1.out',overwrite:'auto'});
-        if(dr&&(!tl||tl.progress()===1)) g.to(dr,{scaleY:1.16,duration:.7,ease:'power2.out',overwrite:'auto'}); // the ink runs a little further
+        if(dr&&(!tl||tl.progress()===1)) g.to(dr,{scaleY:1.1,duration:.7,ease:'power2.out',overwrite:'auto'}); // the ink runs a little further
         if(sk) g.to(sk,{rotation:-28,duration:.35,ease:'back.out(3)',overwrite:'auto'});                   // a scoop
         if(pil) g.to(pil,{x:4,duration:.3,ease:'power2.out',overwrite:'auto'});
         if(nr) g.to(nr,{rotation:-20,duration:.45,ease:'back.out(3)',overwrite:'auto'});
