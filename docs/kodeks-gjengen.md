@@ -192,7 +192,8 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 | Result v1 | ov2YRhg829 (`nan-gjengen-gruppe-komp-v1`) | Clean figures, winter-hero cut-out. Superseded |
 | Result v2 | jUhEaNMLD0 (`nan-gjengen-gruppe-komp-v2-riso`) | Summer, riso print pass. Superseded |
 | Result v2.1 | TdPiNIHVNR (`nan-gjengen-gruppe-komp-v2-1-riso`) | Jakob's face deepened (it read too bright, L 189 vs Barbora 161 and Lubomir 181; now 169). Superseded |
-| **Result v3** | **ks8vmuq16B (`nan-gjengen-gruppe-komp-v3-riso`, 2528 × 1696)** | **Helt Nøtta redrawn in the family line. Lego: "so far so good". [proposed]** |
+| Result v3 | ks8vmuq16B (`nan-gjengen-gruppe-komp-v3-riso`) | Helt Nøtta redrawn in the family line. Lego: "so far so good". Superseded |
+| **Result v3.1** | **s7aQFIsl8e (`nan-gjengen-gruppe-komp-v3-1-riso`, 2528 × 1696)** | **Barbora "three kilos down" (Lego). [proposed]** |
 
 Not used: empty grey plate aFcDGxBfSh, alternative jay plate TdPiJtrVNR, jay single poses TdPiwagVNR / KLohpyBkqp (cut-out ks8vdVt16B).
 
@@ -203,6 +204,8 @@ Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0
 - Result: gOCHQPHSXO (`nan-hero-heng-sommer-familielinje-a`), cut-out TdPiNk7VNR. Version B 0ey69XzTfW lost all fill colour; never use it.
 - In the composite his ink is thickened by one step before scaling, because he is scaled down more than the family. Two steps clogged his face and emblem.
 - **[assumption]** This applies to images where he stands *with the family* (the group image, the episode). The website hero and the codex's character bible keep style A until Lego says otherwise.
+
+**Barbora, three kilos down (v3.1).** Her body is narrowed to 97.5 % width below the neck, around her own centre line. The head is untouched, with a soft ramp across the shoulders. **[inference]** 3 kg is about 4–5 % of body mass; at the same height that is roughly 2–3 % in width. Applied in the composite only, *not* yet on her character sheet IfGWRDCtvE. Carry it into the sheet if Lego wants it canon.
 
 **Story in the frame:** the jay calls from the left, Lubomir answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Jakob guards the goal by the pine. The upper-left sky stays calm, ready for type.
 
