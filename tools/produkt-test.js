@@ -192,7 +192,7 @@ function check(name, ok, detail) {
     await ctx.close();
   }
 
-  // the spine: which slots show, the source gate, the day strip (Task 5)
+  // the spine: which slots show, the source gate (Task 5)
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
     const ctx = await b.newContext({ viewport: vp });
     const p = await ctx.newPage();
@@ -201,21 +201,12 @@ function check(name, ok, detail) {
     const r = await p.evaluate(() => {
       const slot = (n) => document.querySelector('[data-nan-slot="' + n + '"]');
       const gone = (n) => { const e = slot(n); return !!e && e.hidden && e.getBoundingClientRect().height === 0; };
-      const strip = document.querySelector("[data-nan-timer]");
-      const items = strip ? [...strip.querySelectorAll("li")] : [];
-      const cur = strip ? [...strip.querySelectorAll('[aria-current="page"]')] : [];
-      const links = strip ? [...strip.querySelectorAll("a[href]")].filter((a) => !a.hasAttribute("aria-current")).map((a) => a.getAttribute("href")) : [];
-      const sc = strip && strip.querySelector("ol");
       return {
         outside: !!slot("historie") && gone("historie"),
         uten: (() => { const t = [...document.querySelectorAll("[data-nan-slot][data-nan-kilde]")].filter((n) => !n.getAttribute("data-nan-kilde").trim()); return t.length ? t.every((n) => n.hidden && n.getBoundingClientRect().height === 0) : null; })(),
         med: !!slot("felt") && !slot("felt").hidden,
         shown: !!slot("oppskrift") && !slot("oppskrift").hidden && !!slot("gave") && !slot("gave").hidden,
-        items: items.length, cur: cur.map((c) => c.textContent), links,
-        stripScrolls: sc ? sc.scrollWidth > sc.clientWidth : null,
         sw: document.documentElement.scrollWidth, iw: innerWidth,
-        curInView: (() => { const c = strip && strip.querySelector('[aria-current="page"]'); if (!c || !sc) return null; const a = c.getBoundingClientRect(), o = sc.getBoundingClientRect(); return a.left >= o.left - 1 && a.right <= o.right + 1; })(),
-        scrollY: scrollY,
         gaveButton: slot("gave") ? slot("gave").querySelectorAll("a, button").length : -1,
       };
     });
@@ -297,9 +288,6 @@ function check(name, ok, detail) {
       check("slots: a slot with a source is shown", r.med, r);
       check("slots: listed slots without a source gate stay", r.shown, r);
       check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
-      check("day strip: six hours", r.items === 6, r.items);
-      check("day strip: exactly one current, this jar", r.cur.length === 1 && r.cur[0].toLowerCase().includes(SLUG), r.cur);
-      check("day strip: the five others link to /produkt/<slug>", r.links.length === 5 && r.links.every((h) => /^\/produkt\/[a-z-]+$/.test(h)) && !r.links.includes("/produkt/" + SLUG), r.links);
       // the source gate is live: give skapning a source and run the gate again
       const r2 = await p.evaluate(() => {
         const e = document.querySelector('[data-nan-slot="skapning"]');
@@ -309,12 +297,74 @@ function check(name, ok, detail) {
       });
       check("slots: skapning with a source URL is shown", r2.hidden === false && r2.res.shown.includes("skapning") && r2.res.hidden.includes("historie"), r2);
     } else {
-      check("mobil: day strip scrolls inside itself", r.stripScrolls === true, r);
       check("mobil: spine adds no sideways page scroll", r.sw <= r.iw, [r.sw, r.iw]);
-      check("mobil: the strip starts at this jar's hour, without scrolling the page", r.curInView === true && r.scrollY === 0, [r.curInView, r.scrollY]);
     }
-    await p.evaluate(() => { const s = document.querySelector("[data-nan-timer]"); if (s) s.scrollIntoView(); });
-    await p.screenshot({ path: path.join(out, "pu-timer-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // Dagklokka: the clock (spec 2026-12-05-dagklokka-design.md). Time pinned to 21:40 in Oslo (20:40 UTC, winter), on a
+  // device in Tokyo: the clock must still show Oslo time.
+  const vinkelNaa = (p) => p.evaluate(() => { const v = document.querySelector(".nan-klokke_viser"); return v ? +v.dataset.vinkel : null; });
+  const skjul = (p, on) => p.evaluate((on) => {
+    Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (on ? "hidden" : "visible") });
+    Object.defineProperty(document, "hidden", { configurable: true, get: () => on });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, on);
+  const naer = (a, b) => a !== null && Math.abs(a - b) < 0.01;
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }], ["mobil-320", { width: 320, height: 640 }]]) {
+    const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    await p.clock.install({ time: new Date("2026-12-05T20:40:00Z") });
+    await p.goto(page(SLUG), { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const egen = await p.evaluate(() => !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'));
+    if (!egen) {
+      if (crop === "desktop") check("clock: no clock on a jar without its Produktunivers item", await p.evaluate(() => !document.querySelector(".nan-klokke")));
+      await ctx.close(); continue;
+    }
+    const r = await p.evaluate(() => {
+      const k = document.querySelector(".nan-klokke"), ur = k && k.querySelector(".nan-klokke_ur");
+      const as = k ? [...k.querySelectorAll(".nan-klokke_navn a[href]")] : [];
+      const lin = k && k.querySelector(".nan-klokke_linje"), la = lin && lin.querySelector("a[href]");
+      let tall = 0; if (ur) { const w = document.createTreeWalker(ur, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (/\d/.test(w.currentNode.nodeValue)) tall++; }
+      return {
+        links: as.length, cur: as.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.getAttribute("href")),
+        others: as.filter((a) => !a.hasAttribute("aria-current")).map((a) => a.getAttribute("href")),
+        linje: lin ? lin.textContent.replace(/\s+/g, " ").trim() : "", linjeLenke: la ? la.getAttribute("href") : null,
+        // the hand paints nothing but the hand: its box must stay see-through (no background copied from the window)
+        viserBak: k ? getComputedStyle(k.querySelector(".nan-klokke_viser")).backgroundImage : null,
+        alt: ur ? ur.getAttribute("aria-label") || "" : "", rolle: ur ? ur.getAttribute("role") : null, tallPaaUr: tall,
+        minTap: as.length ? Math.min(...as.map((a) => a.getBoundingClientRect().height)) : 0,
+        sw: document.documentElement.scrollWidth, iw: innerWidth,
+        // what sticks out, if anything (named in the check's detail)
+        bred: [...document.querySelectorAll("body *")].filter((n) => n.getBoundingClientRect().right > innerWidth + 1).slice(0, 6).map((n) => n.tagName + "." + String(n.className.baseVal ?? n.className).split(" ")[0] + " " + Math.round(n.getBoundingClientRect().right)),
+      };
+    });
+    r.vinkel = await vinkelNaa(p);
+    if (crop === "desktop") {
+      check("clock: six names, one current (this jar), five link to /produkt/<slug>", r.links === 6 && r.cur.length === 1 && r.cur[0] === "/produkt/" + SLUG && r.others.length === 5 && r.others.every((h) => /^\/produkt\/[a-z-]+$/.test(h)) && !r.others.includes("/produkt/" + SLUG), r);
+      check("clock: hand shows Oslo 21:40 on a Tokyo device", naer(r.vinkel, 145), r.vinkel);
+      check("clock: live line", r.linje.startsWith("Klokka er 21:40 ved Oslofjorden. Nå er det skumring") && /^\/produkt\/[a-z-]+$/.test(r.linjeLenke || ""), r.linje);
+      check("clock: the live line never links to this page", r.linjeLenke !== "/produkt/" + SLUG, r.linjeLenke);
+      if (SLUG === "mandelykke") check("clock: own light points on to the next", r.linje.endsWith("Nå er det skumring, Mandelykkes time. Neste: natt, Cashewdrøm."), r.linje);
+      check("clock: one image with alt text naming the light", r.rolle === "img" && /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på skumring\.$/.test(r.alt), r.alt);
+      check("clock: no lettering or numerals over the art", r.tallPaaUr === 0, r.tallPaaUr);
+      check("clock: the hand's box is see-through (the round window shows)", r.viserBak === "none", r.viserBak);
+      // a minute later the hand moves a quarter degree
+      await p.clock.runFor(60000);
+      check("clock: ticks once a minute", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
+      // hidden for three hours: still while hidden; on return it is right at once
+      await skjul(p, true); await p.clock.runFor(3 * 3600e3);
+      check("clock: still while the tab is hidden", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
+      await skjul(p, false);
+      check("clock: jumps to now when the tab comes back", naer(await vinkelNaa(p), 190.25), await vinkelNaa(p));
+    } else {
+      check(crop + ": clock adds no sideways page scroll", r.sw <= r.iw, [r.sw, r.iw, r.bred]);
+      check(crop + ": every name is a 44 px tap target", r.minTap >= 44, r.minTap);
+    }
+    await p.evaluate(() => { const s = document.querySelector(".nan-klokke"); if (s) s.scrollIntoView({ block: "center" }); });
+    await p.waitForTimeout(200);
+    await p.screenshot({ path: path.join(out, "pu-klokke-" + crop + ".png") });
     await ctx.close();
   }
 

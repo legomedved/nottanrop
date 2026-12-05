@@ -53,3 +53,107 @@ export function linje(d, egenSlug) {
   const n = nesteLys(l.slug);
   return { klokke, tekst: "Nå er det " + l.lys + ", " + genitiv(l.navn) + " time. Neste: " + n.lys + ", ", lenke: { navn: n.navn, slug: n.slug } };
 }
+
+/* ---- the mount: face, case, live hand, the six names, the live line ---- */
+
+// the dial window as fractions of the case image (centre x, y; radius r). Task 4 measures it from the final case art.
+export const KLOKKE_VINDU = { x: 0.5, y: 0.5, r: 0.36 };
+export const KLOKKE_KUNST = {
+  skive: "assets/produktunivers/klokke/nan-ill-dagklokka-skive-960.webp",
+  kasse: "assets/produktunivers/klokke/nan-ill-dagklokka-kasse-960.webp",
+};
+const SVG = "http://www.w3.org/2000/svg";
+const lag = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
+const bilde = (src, cls, parent) => {
+  const i = lag("img", cls, parent);
+  i.src = src; i.alt = ""; i.width = 960; i.height = 960; i.loading = "lazy"; i.decoding = "async";
+  i.addEventListener("error", () => { i.hidden = true; });
+  return i;
+};
+// until (or if) the painted face doesn't load: the six skies blended round the dial
+function himmelRing() {
+  const stopp = TIMER.map((l) => [vinkel(l.dial), l.himmel[0]]).sort((a, b) => a[0] - b[0]);
+  const forste = stopp[0], siste = stopp[stopp.length - 1];
+  // wrap: the last light again one turn back, the first one turn on, so the blend runs smoothly past the top
+  return "conic-gradient(from 0deg, " + [[siste[0] - 360, siste[1]]].concat(stopp, [[forste[0] + 360, forste[1]]]).map(([a, c]) => c + " " + a.toFixed(1) + "deg").join(", ") + ")";
+}
+// which side of the clock a name sits on, from its angle on the dial
+function side(a) {
+  const s = Math.sin((a * Math.PI) / 180), c = Math.cos((a * Math.PI) / 180);
+  return s > 0.2 ? "h" : s < -0.2 ? "v" : c > 0 ? "o" : "n";
+}
+
+export function monterKlokke(mount, egenSlug, base, naa) {
+  naa = naa || (() => new Date());
+  if (mount.__nanKlokke) mount.__nanKlokke.stopp();
+  mount.textContent = "";
+  mount.classList.add("nan-klokke");
+  const scene = lag("div", "nan-klokke_scene", mount);
+  const ur = lag("div", "nan-klokke_ur", scene);
+  ur.setAttribute("role", "img");
+  const V = KLOKKE_VINDU;
+  const vindu = lag("div", "nan-klokke_vindu", ur);
+  const boks = "left:" + (V.x - V.r) * 100 + "%;top:" + (V.y - V.r) * 100 + "%;width:" + V.r * 200 + "%;height:" + V.r * 200 + "%";
+  vindu.style.cssText = boks + ";background:" + himmelRing();
+  bilde(base + KLOKKE_KUNST.skive, "nan-klokke_skive", vindu);
+  bilde(base + KLOKKE_KUNST.kasse, "nan-klokke_kasse", ur);
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("class", "nan-klokke_viser");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("aria-hidden", "true");
+  svg.style.cssText = boks;
+  svg.innerHTML =
+    '<g class="nan-klokke_blad"><path d="M50 9 L53.2 50 L50 58 L46.8 50 Z" fill="#ff7a2a" stroke="#1b1108" stroke-width="1.4" stroke-linejoin="round"/>' +
+    '<path d="M50 9 L53.2 50 L50 58 Z" fill="#cc6121" opacity=".55" transform="translate(.8 .6)"/></g>' +
+    '<circle cx="50" cy="50" r="4.2" fill="#c49a6c" stroke="#1b1108" stroke-width="1.3"/><circle cx="49" cy="49" r="1.3" fill="#fbf7f3" opacity=".8"/>';
+  ur.appendChild(svg);
+  const blad = svg.querySelector(".nan-klokke_blad");
+
+  const ol = lag("ol", "nan-klokke_navn", scene);
+  ol.setAttribute("aria-label", "Seks glass, ett døgn");
+  const li = {};
+  TIMER.slice().sort((a, b) => vinkel(a.dial) - vinkel(b.dial)).forEach((l) => {
+    const a = vinkel(l.dial), R = 60;
+    const item = lag("li", "nan-klokke_glass", ol);
+    item.setAttribute("data-dial", String(l.dial));
+    item.setAttribute("data-side", side(a));
+    item.style.setProperty("--x", (50 + R * Math.sin((a * Math.PI) / 180)).toFixed(2) + "%");
+    item.style.setProperty("--y", (50 - R * Math.cos((a * Math.PI) / 180)).toFixed(2) + "%");
+    const lenke = lag("a", "nan-klokke_lenke", item);
+    lenke.href = "/produkt/" + l.slug;
+    if (l.slug === egenSlug) { lenke.setAttribute("aria-current", "page"); item.classList.add("is-egen"); }
+    lag("span", "nan-klokke_lys", lenke).textContent = l.lys;
+    lag("span", "nan-klokke_glassnavn", lenke).textContent = l.navn;
+    li[l.slug] = item;
+  });
+
+  const linjeP = lag("p", "nan-klokke_linje", mount);
+
+  function oppdater() {
+    const d = naa(), { t } = osloTid(d), a = vinkel(t), l = lysVed(t), ln = linje(d, egenSlug);
+    blad.setAttribute("transform", "rotate(" + a.toFixed(3) + " 50 50)");
+    svg.setAttribute("data-vinkel", String(Math.round(a * 1000) / 1000));
+    ur.setAttribute("aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
+    Object.keys(li).forEach((s) => li[s].classList.toggle("is-lys-naa", s === l.slug));
+    linjeP.textContent = "";
+    lag("span", "nan-klokke_tid", linjeP).textContent = ln.klokke;
+    linjeP.appendChild(document.createTextNode(" " + ln.tekst));
+    const a2 = lag("a", "nan-klokke_linjelenke", linjeP);
+    a2.href = "/produkt/" + ln.lenke.slug;
+    a2.textContent = ln.lenke.navn;
+    linjeP.appendChild(document.createTextNode("."));
+  }
+  let id = null;
+  // once a minute, on the minute (Oslo's offset is whole hours, so a UTC minute is an Oslo minute); never while hidden
+  function arm() {
+    clearTimeout(id); id = null;
+    if (document.hidden) return;
+    id = setTimeout(() => { oppdater(); arm(); }, 60000 - (naa().getTime() % 60000) + 50);
+  }
+  function synlig() { if (document.hidden) { clearTimeout(id); id = null; } else { oppdater(); arm(); } }
+  document.addEventListener("visibilitychange", synlig);
+  oppdater(); arm();
+  const api = { oppdater, stopp() { clearTimeout(id); document.removeEventListener("visibilitychange", synlig); } };
+  mount.__nanKlokke = api;
+  return api;
+}

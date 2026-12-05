@@ -40,31 +40,48 @@
 /* the spine: a hidden slot stays hidden, whatever display Webflow gives the section */
 [data-nan-slot][hidden] { display: none !important; }
 
-/* the day strip: six skies in a row, printed like the cards (ink edge, hand-cut corners, a hard offset plate).
-   It scrolls inside itself on a phone; the page never scrolls sideways. */
-.nan-pu-timer { max-width: 100%; }
-.nan-pu-timer_liste { display: flex; gap: 18px; margin: 0; padding: 6px 14px 18px 4px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
-.nan-pu-timer_time { flex: 1 0 132px; scroll-snap-align: start; }
-.nan-pu-timer_lenke { display: flex; flex-direction: column; gap: 8px; min-height: 44px; color: #1b1108; text-decoration: none; }
-.nan-pu-timer_himmel {
-  display: block; aspect-ratio: 4 / 3; border: 2px solid #1b1108;
-  border-radius: var(--nan-kort-r, 12px 7px 14px 8px / 8px 13px 7px 12px);
-  box-shadow: 4px 5px 0 #1b1108; transition: transform .2s ease, box-shadow .2s ease;
+/* Dagklokka: a glazed kitchen clock with one fjord view through a whole day; the six jars round it (a list on a phone).
+   The face and case are baked art; only the hand is live (spec 2026-12-05-dagklokka-design.md). */
+.nan-klokke { max-width: 100%; }
+.nan-klokke_scene { position: relative; width: min(86vw, 420px); margin: 0 auto; }
+.nan-klokke_ur { position: relative; aspect-ratio: 1; }
+.nan-klokke_vindu { position: absolute; border-radius: 50%; overflow: hidden; }
+.nan-klokke_skive { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nan-klokke_kasse { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nan-klokke_viser { position: absolute; overflow: visible; }
+.nan-klokke_navn { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+.nan-klokke_lenke { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 4px 0; color: #1b1108; text-decoration: none; }
+.nan-klokke_lys { font: 400 12px/1.3 "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #4c240c; }
+.nan-klokke_glassnavn { font: 700 18px/1.15 "Recoleta", "Fraunces", Georgia, serif; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+.nan-klokke_lenke:hover .nan-klokke_glassnavn, .nan-klokke_lenke:focus-visible .nan-klokke_glassnavn { text-decoration-color: #1b1108; }
+.nan-klokke_lenke:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 4px; }
+/* the light the hand is in now: underlined in orange */
+.nan-klokke .is-lys-naa .nan-klokke_glassnavn { text-decoration-color: #ff7a2a; }
+/* this jar: printed with an orange offset, no hover (it is where you are) */
+.nan-klokke .is-egen .nan-klokke_glassnavn { text-shadow: 2px 2px 0 #ffa169; }
+.nan-klokke .is-egen .nan-klokke_lenke { cursor: default; }
+.nan-klokke_linje { margin: 32px auto 0; max-width: 34em; text-align: center; font-size: 1.15rem; line-height: 1.5; }
+.nan-klokke_tid { font-family: "Space Mono", ui-monospace, monospace; font-size: .95em; }
+.nan-klokke_linjelenke { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* wide screens: the names on the wall round the clock, each beside its light */
+@media (min-width: 1100px) {
+  .nan-klokke_scene { width: 440px; margin: 120px auto 100px; }
+  .nan-klokke_navn { display: block; margin: 0; }
+  .nan-klokke_glass { position: absolute; left: var(--x); top: var(--y); white-space: nowrap; }
+  .nan-klokke_glass[data-side="h"] { transform: translate(0, -50%); }
+  .nan-klokke_glass[data-side="v"] { transform: translate(-100%, -50%); text-align: right; }
+  .nan-klokke_glass[data-side="o"] { transform: translate(-50%, -100%); text-align: center; }
+  .nan-klokke_glass[data-side="n"] { transform: translate(-50%, 0); text-align: center; }
 }
-.nan-pu-timer_etikett { font: 400 12px/1.3 "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #4c240c; }
-.nan-pu-timer_navn { font: 700 18px/1.15 "Recoleta", "Fraunces", Georgia, serif; }
-.nan-pu-timer_lenke:hover .nan-pu-timer_himmel, .nan-pu-timer_lenke:focus-visible .nan-pu-timer_himmel { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 #1b1108; }
-.nan-pu-timer_lenke:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 4px; }
-/* this jar's hour: the plate printed in its accent, and no hover lift (it is where you are) */
-.nan-pu-timer .is-naa .nan-pu-timer_himmel { box-shadow: 6px 7px 0 #ff7a2a; border-width: 3px; }
-.nan-pu-timer .is-naa .nan-pu-timer_lenke { cursor: default; }
-.nan-pu-timer .is-naa .nan-pu-timer_lenke:hover .nan-pu-timer_himmel { transform: none; }
-@media (prefers-reduced-motion: reduce) { .nan-pu-timer_himmel { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nan-klokke_glassnavn { transition: none; } }
 
 /* The spine's own sections (Produktunivers CMS). Webflow gives them .nan-pu-ny (display: none) until this script shows them;
    the type uses the template's own classes (section-produkt_label, _heading, _big-text). */
 /* side padding as the template's own sections (1.3rem), so text never sits on the screen edge on a phone */
 .nan-pu-seksjon { padding: clamp(56px, 9vw, 120px) 1.3rem; background: var(--_color-schemes---body-bg, #fffcfb); color: #1b1108; }
+/* a long Norwegian compound in a heading («Svartehavskysten») must not push a 320 px phone sideways: hyphenate where
+   the browser can, break the word where it can't */
+.nan-pu-seksjon .section-produkt_heading { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .nan-pu-seksjon .w-richtext p, .nan-pu-seksjon .nan-pu-tekst p { max-width: 38em; margin: 0 0 1em; }
 .nan-pu-seksjon [data-nan-timer] { margin-top: 32px; }
 .nan-pu-kilde { margin: 24px 0 0; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
