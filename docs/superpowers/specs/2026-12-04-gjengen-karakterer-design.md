@@ -120,5 +120,5 @@ Exact prompt wording, number of variants per round, which existing jay photos to
 ## Open questions for Lego (to settle before step 2)
 1. ~~Freckles~~ settled: none drawn for either.
 2. Likeness source: real photos for Jakob (shared 4 Dec). Lubomir: his own earlier sheet (confirmed). Barbora: her earlier sheet so far; photos if she wants a closer likeness.
-3. ~~A photo of Hasselhoff~~ shared 5 Dec (eight photos). Still open: the drum's height.
+3. ~~A photo of Hasselhoff~~ shared 5 Dec (eight photos). Height 70 cm (given 5 Dec).
 4. Is there a date this must be ready for?

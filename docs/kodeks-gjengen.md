@@ -84,10 +84,11 @@ No likeness photos were used: the face comes from Lego's own earlier sheet, and 
 
 | Pose with the drum | Original |
 |---|---|
-| Answering a call: headphones on, both palms on Hasselhoff, candidate A | UPuqsJpwny (`nan-lubomir-hasselhoff-v1-a`) |
-| Same, candidate B | N21Ly3u6D9 (`nan-lubomir-hasselhoff-v1-b`) |
+| Answering a call: headphones on, leaning in, both palms on Hasselhoff, **drum at real scale (proposed)** | 0ey6ljrTfW (`nan-lubomir-hasselhoff-v2-a`) |
+| Same, smaller drum, face turned further (likeness drifts) | DoNZwg9pcl (`nan-lubomir-hasselhoff-v2-b`) |
+| v1 A/B and two retries: drum too big, top at hip height (~90 cm); don't use | UPuqsJpwny, N21Ly3u6D9, N21sQYR6D9, YM74jX8WeC |
 
-Known issue in both: **the drum is drawn too big** (its head is wider than his shoulders, its top at hip height). Waiting for the drum's real height to fix the scale.
+**Scale rule:** Hasselhoff is 70 cm tall with a 50 cm head [decided]. Next to an adult man the top is level with mid-to-upper thigh, below the apron's waist tie; the head is about shoulder-wide. Measured on v2 A: ≈ 74 cm tall, ≈ 55 cm head, assuming he is about 180 cm (an assumption; Lego's height not given). **The edit model won't shrink a drum already in the image:** start from a drawing without the drum and state the size as a share of his height ("about 40 percent of his height, top at mid-thigh").
 
 ### Hasselhoff (the drum)
 
@@ -99,7 +100,7 @@ Drawn from Lego's photos, cropped to the drum alone (his living room and the bra
 | Lacing | A deep band (about a quarter of the height) of **dense, tightly packed twisted cords**, running down from the rim and ending in a row of small pale pegs/knots. |
 | Handles | Two small coiled rope loops on the rim, roughly opposite. |
 | Body | Dark brown hide with short hair, worn pale in scuffs. Tapers from the wide head to a narrower flat base, like an egg or an acorn (Claude's observation: a nut shape, fitting the name). |
-| Height | **Not yet known.** Ask Lego; don't guess. |
+| Height | **70 cm** [decided, Lego 5 Dec 2026]. |
 | Never | A conga-like tall narrow drum, a djembe shape, a symmetric four-patch head, sparse lacing, big side handles. |
 
 | Sheet | Original |
