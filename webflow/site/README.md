@@ -41,3 +41,11 @@ template SVGs, the home mask PNG and `drip-seams.js` / nanfix7.
 - **v3.1 (3 Dec):** the footer seam uses the same edge reader as the section seams, so a soft radial wash on the last section no longer hides its colour. Kontakt: the FAQ's brown now drips into the red footer instead of a cream band. Checked against all 99 sitemap pages: only Kontakt changes visibly.
 - **v3.2 (3 Dec):** a shaded last section (a gradient or a multiply grain, like the FAQ teaser) drips its own drops over the footer strip, so its ink and grain run on into them; one flat colour can't match an angled gradient. Drips also re-runs when another script adds or removes a section later (Passer godt med on product pages loads after drips and left a brown footer band under a cream section).
 - **v3.3 (5 Dec): edge hook.** Any stylesheet can give one seam another edge without overriding the mask: set `--nan-drip` (the tile, an image where black is kept and the drops hang down) and `--nan-drip-w` (the tile width) on the dripping section, e.g. `.nan-pu-seksjon.nan-drips{--nan-drip:url(...riv.svg);--nan-drip-w:420px}`. Height (`--nan-drip-h`), padding, offsets and layering stay with drips.js. Defaults are unchanged.
+
+## hyllekort.js (nanhyllekort 0.1.0)
+The product cards (`.produkt-kort[data-verden]`, /produkter and the home page) as 1965 riso shelf cards:
+flat ink plate + grain, halftone dots on the shadow side, a sunburst, a catalogue number stamp («Nr.» from `data-sort`),
+a two-ink headline, a hard printed shadow. The five shared tags are replaced by the recipe, drawn with the house
+ingredient illustrations (`assets/nan-ill-*-160.webp`) plus the ingredient line from the product pages; the shared
+claims are printed once under the list as tier-1 icons. GSAP (Webflow's) runs the press pass on scroll and the plate slip on hover;
+nothing moves under reduced motion. A product missing from the recipe table `R` keeps its tags untouched — add new products there.
