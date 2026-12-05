@@ -213,4 +213,9 @@
       for(var j=0;j<n.length;j++){ if(n[j].nodeType===1 && (n[j].tagName==='SECTION' || /section/.test(n[j].className||''))){ later(); return; } } } });
     var watch=function(){ mo.observe(D.body,{childList:true}); var w=D.querySelector('.page_wrapper'); if(w){ mo.observe(w,{childList:true}); var m=w.querySelector('main,.main-wrapper,.main_wrapper'); if(m) mo.observe(m,{childList:true}); } };
     if(D.body) watch(); else D.addEventListener('DOMContentLoaded',watch); }
+  // the product cards' script (hyllekort) rides along on product pages: CMS template pages take no page scripts through the API,
+  // and the site footer block is full. Home and /produkter load it as a page script.
+  if(/^\/product\//.test(location.pathname) && !D.getElementById('nan-hk')){ var hk=D.createElement('script'); hk.id='nan-hk'; hk.defer=true; hk.crossOrigin='anonymous';
+    hk.src='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@f50ef59bc31185117d409444c4fff8ca758a53c1/webflow/site/hyllekort.js';
+    hk.integrity='sha384-J4lZIRrBZMz/0zg5ZxwIBlXxcCy96LxX6z3YmrIRRfryDGTMH+W9brmWEl/J0FrP'; (D.head||D.documentElement).appendChild(hk); }
 })();
