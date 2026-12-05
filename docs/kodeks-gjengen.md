@@ -232,3 +232,35 @@ Lego: "bring it summer not snow branches there, this is universal."
   - 9ZkL1WPNYZ (`nan-hero-heng-sommer-a`), cut-out ov2YAJc829. Use it for every non-seasonal use.
   - B, SyEquR9Ub8, is nearly identical and not chosen.
   - Its resolution is lower (848 × 1264) than the winter v2 (2336 × 3504), so upscale it before using it as a hero.
+
+## 5e. Episode 1: «Første anrop» (design step 4)
+
+Six panels, 1080 × 1440 (3:4), one call told from the empty jar to the rescue. Every panel is in the **family line** (bold even outline, flat fill) with the riso pass from 5d. Captions are set in HTML by `carousel/forste-anrop.js`, never drawn in the art. Art: `carousel/art/forste-anrop/`.
+
+**[assumption]** Summer morning light throughout: the call comes at 07.12, and the universal rule says summer. Dusk stays with the group image.
+
+| # | Beat | Finished (Magnific) | Raw pick | Not chosen |
+|---|---|---|---|---|
+| 1 | Kitchen table, 07.12: empty jar, rotary phone | vQWDE6Ya47 | w4Q5wHH7EI | s7aQsC1l8e |
+| 2 | Nøtteskrike raises the alarm over the fjord | lJfHwX6gv9 | jUhEjfCLD0 | mEnTmc8hJQ |
+| 3 | Jakob in goal answers on the acorn whistle | KLovx0Tkqp | rgtfrfjxtc | yibryrRPW9 (blush cheeks) |
+| 4 | Lubomir at Utrykningssentralen, Hasselhoff | SyEbJ8NUb8 | composite, see below | mEnTmTthJQ (face drift), 3zjS3UnREY (beard, djembe) |
+| 5 | Barbora fills a new jar at the stone mill | ks8ajVz16B | CqTeCXqEEy | 79FK7klJAL |
+| 6 | Helt Nøtta already in the air with the jar | p86ABw3ehw | mEnTmDvhJQ | EbVdEoguuO (cute eyes) |
+
+**Panel 4 is a composite.** Both generations of Lubomir drifted off-model (a new face; a beard and a djembe instead of Hasselhoff). So the room was generated empty (vQWDf2Da47; 3zjUZ5PREY not chosen) and the official Lubomir-with-Hasselhoff cut-out from fH0pzsKCDY stands in it: scaled to 2/3 of the panel height, warmed to the room, riso figure pass, soft contact shadow. **Rule [proposed]:** when a family member must be exactly on model, composite the sheet cut-out on an empty plate rather than regenerate the person.
+
+**Real labels.** Panels 5 and 6 carry the real Mandelykke front panel (`label700.png`), wrapped on the drawn jar with the 5d method and protected from the riso colour-plate step. Panel 1's jar is deliberately unlabelled: it is the empty jar, and the brand is not the subject yet.
+
+**Copy [Claude's draft, Lego to review].** Each slide carries a red «Utkast · ikke publiser» pill until approved (`UTKAST = true`).
+
+1. Kl. 07.12. Glasset er tomt. / Det er nøtt-nød.
+2. Nøtteskrika hører det først. / Hun slår alarm over hele fjorden.
+3. Jakob svarer fra hagen. / Eikenøttfløyta sender beskjeden videre.
+4. Utrykningssentralen. / Lubomir tar imot anropet. Hasselhoff varsler resten.
+5. Barbora fyller et nytt glass. / Kvernet på stein, samme morgen.
+6. Helt Nøtta er allerede i lufta. / Ved nøtt-nød – ring oss.
+
+Caption boxes sit where the drawing is calmest: top right on 1 and 4, bottom left on 2 and 6, bottom right on 3 and 5. Faces and the jar are never covered.
+
+**Open:** copy approval; whether Hasselhoff's sheet (ks8hHf816B) and pose (0ey6ljrTfW) become canon, since panel 4 now leans on them.
