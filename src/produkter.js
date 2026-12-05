@@ -98,8 +98,9 @@ export const PRODUKTER = {
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
     hvile: { fjordplate: [2, 1.5] },
-    // the day strip's own two o'clock sky; dark enough that heroBlekk turns the hero's text cream
-    himmel: "linear-gradient(180deg, #1f2a44 0%, #2a3758 60%, #44557a 100%)",
+    // the room's wall after its recolour (5 Dec, Lego: the navy was too dark and off-brand): a night teal pulled toward
+    // Cashewdrøm's aqua ramp (#394541, #4c5c57), kept dark enough that the cream text holds 4.5:1 on it
+    himmel: "linear-gradient(180deg, #26363d 0%, #32474f 60%, #435d64 100%)",
     alt: "Et kjøkken klokka to om natta: skapdøra står på gløtt, et halvtomt glass Cashewdrøm med skjeen i. I vinduet er det allerede morgen i cashewlundene i Vietnam, med Oslofjorden over. Helt Nøtta sover på øverste hylle med en cashew i potene.",
     // direction A "Natt", chosen by Lego 5 Dec. The room (night-blue wall, pantry ajar) with its window keyed out; behind
     // it a Vietnamese cashew orchard at eight in the morning (grown in Vietnam, Lego 5 Dec; region not named), and over
