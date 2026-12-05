@@ -312,6 +312,12 @@ function check(name, ok, detail) {
     document.dispatchEvent(new Event("visibilitychange"));
   }, on);
   const naer = (a, b) => a !== null && Math.abs(a - b) < 0.01;
+  // px between the lowest intro text above the clock and its topmost name (text touching or just overlapping counts as above)
+  const LUFT = () => { const k = document.querySelector(".nan-klokke"), s = k.closest("section"), names = [...k.querySelectorAll(".nan-klokke_glass")];
+    const topp = Math.min(...names.map((n) => n.getBoundingClientRect().top));
+    const over = [...s.querySelectorAll("*")].filter((n) => !k.contains(n) && !n.contains(k) && n.childElementCount === 0 && n.textContent.trim())
+      .filter((n) => n.getBoundingClientRect().top < topp).map((n) => n.getBoundingClientRect().bottom);
+    return Math.round(topp - Math.max(...over)); };
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }], ["mobil-320", { width: 320, height: 640 }]]) {
     const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
@@ -371,6 +377,9 @@ function check(name, ok, detail) {
       const stor = await p.evaluate(() => ({ w: Math.round(document.querySelector(".nan-klokke_ur").getBoundingClientRect().width),
         ute: [...document.querySelectorAll(".nan-klokke_navn a")].filter((a) => { const q = a.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth; }).map((a) => a.textContent) }));
       check("clock: bigger on desktop (≥ 600 px at 1440), every name on screen", stor.w >= 600 && stor.ute.length === 0, stor);
+      // the top name (midday) keeps clear air under the section's intro text
+      const luft = await p.evaluate(LUFT);
+      check("clock: at least 56 px of air between the intro and the top name", luft >= 56, luft);
       for (const bredde of [1100, 1280]) {
         await p.setViewportSize({ width: bredde, height: 900 });
         const u = await p.evaluate(() => [...document.querySelectorAll(".nan-klokke_navn a")].filter((a) => { const q = a.getBoundingClientRect(); return q.left < 8 || q.right > innerWidth - 8; }).map((a) => a.textContent));
@@ -435,6 +444,8 @@ function check(name, ok, detail) {
       });
       check("place (staging): the real cards came, and the clock sits directly above them", r.rel && r.over, r);
       check("place (staging): same colour as the cards, no seam between", r.farge === r.relFarge, r);
+      const luft = await p.evaluate(LUFT);
+      check("clock (staging, real fonts): at least 56 px of air between the intro and the top name", luft >= 56, luft);
       await p.evaluate(() => { const t = document.querySelector('[data-nan-slot="time"]'); window.scrollTo(0, t.getBoundingClientRect().bottom + scrollY - 450); });
       await p.waitForTimeout(600);
       await p.screenshot({ path: path.join(out, "pu-klokke-kort.png") });
