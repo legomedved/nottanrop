@@ -193,7 +193,8 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 | Result v2 | jUhEaNMLD0 (`nan-gjengen-gruppe-komp-v2-riso`) | Summer, riso print pass. Superseded |
 | Result v2.1 | TdPiNIHVNR (`nan-gjengen-gruppe-komp-v2-1-riso`) | Jakob's face deepened (it read too bright, L 189 vs Barbora 161 and Lubomir 181; now 169). Superseded |
 | Result v3 | ks8vmuq16B (`nan-gjengen-gruppe-komp-v3-riso`) | Helt Nøtta redrawn in the family line. Lego: "so far so good". Superseded |
-| **Result v3.1** | **s7aQFIsl8e (`nan-gjengen-gruppe-komp-v3-1-riso`, 2528 × 1696)** | **Barbora "three kilos down" (Lego). [proposed]** |
+| Result v3.1 | s7aQFIsl8e (`nan-gjengen-gruppe-komp-v3-1-riso`) | Barbora "three kilos down" (Lego). Superseded |
+| **Result v4** | **rgtfryYxtc (`nan-gjengen-gruppe-komp-v4-riso-ekte-etikett`, 2528 × 1696)** | **Real Mandelykke label on Helt Nøtta's jar. Published as the private page "Gjengen". [proposed]** |
 
 Not used: empty grey plate aFcDGxBfSh, alternative jay plate TdPiJtrVNR, jay single poses TdPiwagVNR / KLohpyBkqp (cut-out ks8vdVt16B).
 
@@ -210,7 +211,7 @@ Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0
 **Story in the frame:** the jay calls from the left, Lubomir answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Jakob guards the goal by the pine. The upper-left sky stays calm, ready for type.
 
 **Known issues:**
-- Helt Nøtta's jar has a blank label: put the real Mandelykke label on it before any publishing (same method as Lubomir's jar).
+- ~~Helt Nøtta's jar has a blank label~~: fixed in v4. The front panel of `label700.png` (logo, Nøttanrop, Mandelykke) is wrapped on the line-style cut-out, giving ks8vkOx16B (`nan-hero-heng-sommer-familielinje-a-utklipp-ekte-etikett`). In the composite the label area is **protected from the riso colour-plate step**, which otherwise erases small lettering (the label keeps paper, ink drift and grain).
 - Hasselhoff here is the drum from 0ey6ljrTfW, which is still proposed (lacing sparser than the real drum).
 - ~~The figures are cleaner than the plate~~: fixed in v2 by the riso pass below.
 
