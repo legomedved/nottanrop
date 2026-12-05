@@ -47,11 +47,11 @@ export function mountHero(section, cfg, opts) {
   stil();
   section.classList.add("nan-pu");
   if (cfg.himmel) section.style.background = cfg.himmel;
-  heroBlekk(section, cfg);
   const stage = el("div", "nan-pu-stage");
   stage.setAttribute("role", "img");
   stage.setAttribute("aria-label", cfg.alt);
   section.insertBefore(stage, section.firstChild);
+  heroBlekk(section, cfg);
   let naa = crop();
   const first = bygg(stage, cfg, naa);
   const api = { stage, plate: first.plate, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
@@ -190,17 +190,26 @@ export function blekk(root) {
 }
 
 // The hero's text on its sky: the same measure and the same crossing as the band. A night sky (Cashewdrøm's two
-// o'clock) turns the hero's ink cream, but only where the sky really paints the hero. On the live site's phone layout
-// the jar's Webflow world paints the section instead (light aqua for Cashewdrøm, where cream read 1.2:1), and the
-// template's own ink stays. Measured, not assumed: called again on every resize.
+// o'clock) turns the hero's ink cream, but only where the scene sits behind the text. On desktop the stage covers the
+// whole hero and the text reads on the art; on a phone the text sits below the scene band, on the section's own
+// colour (the jar's Webflow world, which wins over our sky on the live site: light aqua for Cashewdrøm, where cream
+// read 1.2:1), and the template's own ink stays. Measured, not assumed: called again on every resize.
+// is the sky behind the hero's text? Yes where the scene stage covers the text (desktop), or where our sky gradient is
+// what paints the section (the prototype; on the live site the jar's Webflow world paints it). True with nothing to
+// measure yet.
+export function himmelBak(section, cfg) {
+  const stage = section.querySelector(".nan-pu-stage"), text = section.querySelector(".section-produkt-hero_text");
+  if (!stage || !text || !section.isConnected) return true;
+  const s = stage.getBoundingClientRect(), t = text.getBoundingClientRect();
+  if (s.top <= t.top + 1 && s.bottom >= t.bottom - 1 && s.left <= t.left + 1 && s.right >= t.right - 1) return true;
+  const h = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/i);
+  return !!h && getComputedStyle(section).backgroundImage.indexOf("rgb(" + [1, 3, 5].map((i) => parseInt(h[0].substr(i, 2), 16)).join(", ") + ")") > -1;
+}
 export function heroBlekk(section, cfg) {
   const hex = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/gi) || [];
-  const rgb = hex.map((h) => "rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(", ") + ")");
-  const ls = rgb.map(lysstyrke);
+  const ls = hex.map((h) => lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
   const l = ls.length ? ls.reduce((x, y) => x + y, 0) / ls.length : null;
-  const bilde = section.isConnected ? getComputedStyle(section).backgroundImage : "";
-  const synlig = !bilde || !rgb.length || bilde.indexOf(rgb[0]) > -1;
-  if (l !== null && l < 0.185 && synlig) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
+  if (l !== null && l < 0.185 && himmelBak(section, cfg)) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
   return l;
 }
 
@@ -224,5 +233,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

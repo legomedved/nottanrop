@@ -74,16 +74,17 @@ function check(name, ok, detail) {
           return { ratio: a.width / a.height, want: P ? P.format[innerWidth < 768 ? "mobil" : "desktop"] : 0, covers: a.left <= b.left + 0.5 && a.top <= b.top + 0.5 && a.right >= b.right - 0.5 && a.bottom >= b.bottom - 0.5 }; })(),
         overlap: jr ? !(text.right <= jr.left || jr.right <= text.left || text.bottom <= jr.top || jr.bottom <= text.top) : null,
         // on a night sky (heroBlekk set the hero cream) every shown line of text holds 4.5:1 against the sky's colours
-        // the background really behind the text: the sky where it paints the hero; where something else does (the jar's
-        // Webflow world on the live phone layout), that colour instead
-        natt: (() => { const NP = window.NanProduktunivers; if (hero.getAttribute("data-nan-blekk") !== "lys") return null;
+        // a dark sky: every shown line of text holds 4.5:1 against what is really behind it, whether or not heroBlekk
+        // set the flag: the sky where the scene covers the text (desktop), else the section's own colour (on the live
+        // site the jar's Webflow world paints the section; the phone's text sits below the band, on that)
+        natt: (() => { const NP = window.NanProduktunivers;
           const rgb = (h) => "rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")";
-          const bg = getComputedStyle(hero).backgroundColor, srgb = bg.match(/srgb ([\d.]+) ([\d.]+) ([\d.]+)/);
-          const egen = srgb ? "rgb(" + srgb.slice(1, 4).map((v) => Math.round(v * 255)).join(",") + ")" : bg;
-          const sky = getComputedStyle(hero).backgroundImage.indexOf("rgb(" + [1, 3, 5].map((i) => parseInt(String(P.himmel).match(/#[0-9a-f]{6}/i)[0].substr(i, 2), 16)).join(", ") + ")") < 0 ? [NP.lysstyrke(egen)] : (String(P.himmel).match(/#[0-9a-f]{6}\b/gi) || []).map((h) => NP.lysstyrke(rgb(h)));
-          const worst = Math.max.apply(null, sky);
+          const himmel = (String(P.himmel).match(/#[0-9a-f]{6}\b/gi) || []).map((h) => NP.lysstyrke(rgb(h)));
+          if (!himmel.length || himmel.reduce((x, y) => x + y, 0) / himmel.length >= 0.185) return null;
+          const sky = NP.himmelBak(hero, P) ? himmel : [NP.lysstyrke(getComputedStyle(hero).backgroundColor)];
+          const k = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
           return [...hero.querySelectorAll(".section-produkt-hero_text *")].filter((e) => e.getBoundingClientRect().height > 0 && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && !e.closest(".nan-kjop_add"))
-            .map((e) => { const l = NP.lysstyrke(getComputedStyle(e).color); return [e.textContent.trim().slice(0, 24), Math.round((Math.max(worst, l) + 0.05) / (Math.min(worst, l) + 0.05) * 10) / 10]; }); })(),
+            .map((e) => { const l = NP.lysstyrke(getComputedStyle(e).color); return [e.textContent.trim().slice(0, 24), Math.round(Math.min.apply(null, sky.map((b) => k(b, l))) * 10) / 10]; }); })(),
         blekkTo: (() => { const NP = window.NanProduktunivers, d = document.createElement("section");
           const a = NP.heroBlekk(d, { himmel: "linear-gradient(180deg, #1f2a44, #44557a)" }) !== null && d.getAttribute("data-nan-blekk");
           NP.heroBlekk(d, { himmel: "linear-gradient(180deg, #f6c3ad, #ffb48a)" }); return [a, d.getAttribute("data-nan-blekk")]; })(),
