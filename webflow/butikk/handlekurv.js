@@ -28,18 +28,6 @@
   var DEBUG = /[?&]kurv/.test(location.search);
   var d = document;
   var IKON = 'https://cdn.jsdelivr.net/gh/legomedved/nottanrop@8811e92480065b977c7fbbc99d0c03f0bb75d205/webflow/butikk/ikoner/nan-emb-kurv.svg'; // riso basket emblem, same print language as the menu emblems (tools/kurv-ikon.py)
-  // no token yet = shop not connected: change nothing on the page
-  if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
-  // the shop opens with window.NAN_SHOP.apen = true. Before that, ?butikk on any URL previews it for this tab
-  // (?butikk=av turns the preview off again).
-  var PREVIEW = 'nan-butikk-forhandsvisning';
-  try {
-    if (/[?&]butikk=av/.test(location.search)) sessionStorage.removeItem(PREVIEW);
-    else if (/[?&]butikk/.test(location.search)) sessionStorage.setItem(PREVIEW, '1');
-  } catch (e) {}
-  var preview = false; try { preview = sessionStorage.getItem(PREVIEW) === '1'; } catch (e) {}
-  if (!CFG.apen && !preview) return;
-
   /* Webflow slug -> Shopify handle, and the sizes that are for sale on the site.
      A size missing from Shopify is simply not shown; a size at 0 stock shows as "utsolgt", or as a preorder
      when Shopify sells it out of stock (inventory policy CONTINUE).
@@ -55,6 +43,68 @@
     'gledespakke':             { handle: 'gledespakke',             storrelser: ['3×250g', '3×400g'] },
     'gledespakke-cashew':      { handle: 'gledespakke-cashew',      storrelser: ['3×250g'] }
   };
+
+  /* ---------- Decisions (pure; tested by tools/kurv-logikk-test.js) ---------- */
+  // What goes with what (Webflow slugs), three per product, in order. Product pages read this too (NanKurv.PAR).
+  var PAR = CFG.par || {
+    'mandelykke':              ['sunntella', 'cashewdrom', 'gledespakke'],
+    'sunntella':               ['mandelykke', 'cashewdrom-med-jordbaer', 'gledespakke'],
+    'cashewdrom':              ['cashewdrom-med-jordbaer', 'cashewdrom-med-matcha', 'gledespakke-cashew'],
+    'cashewdrom-med-jordbaer': ['cashewdrom-med-matcha', 'cashewdrom', 'gledespakke-cashew'],
+    'cashewdrom-med-matcha':   ['cashewdrom-med-jordbaer', 'pistasjel', 'gledespakke-cashew'],
+    'pistasjel':               ['cashewdrom-med-matcha', 'mandelykke', 'sunntella'],
+    'gledespakke':             ['gledespakke-cashew', 'pistasjel', 'cashewdrom-med-jordbaer'],
+    'gledespakke-cashew':      ['gledespakke', 'pistasjel', 'mandelykke']
+  };
+  // Free Standard shipping in Norway from this subtotal. Shopify must match: an automatic free-shipping discount
+  // (≥ 1 000 kr) ends 25 Dec 00:00; the 1 200 kr rate stays. Override with NAN_SHOP.fraktfri (number or schedule).
+  var FRAKTFRI = [{ til: '2026-12-25T00:00:00+01:00', belop: 1000 }, { belop: 1200 }];
+  function fraktfriBelop(now, plan) {
+    plan = plan == null ? FRAKTFRI : plan;
+    if (typeof plan === 'number') return plan;
+    for (var i = 0; i < plan.length; i++) if (!plan[i].til || now < new Date(plan[i].til)) return plan[i].belop;
+    return plan[plan.length - 1].belop;
+  }
+  function slugFraHandle(handle, produkter) {
+    produkter = produkter || PRODUKTER;
+    for (var s in produkter) if (produkter[s].handle === handle) return s;
+    return null;
+  }
+  // Up to two paired products not in the cart. Smallest available size; if one size alone reaches the threshold,
+  // the cheapest such size, marked tilFriFrakt.
+  function velgForslag(o) {
+    var i, j, liste = [], ut = [];
+    for (i = 0; i < o.cartSlugs.length; i++) {
+      var par = o.par[o.cartSlugs[i]] || [];
+      for (j = 0; j < par.length; j++)
+        if (o.cartSlugs.indexOf(par[j]) < 0 && liste.indexOf(par[j]) < 0) liste.push(par[j]);
+    }
+    var gap = o.terskel - o.subtotal;
+    for (i = 0; i < liste.length && ut.length < 2; i++) {
+      var kand = o.kandidater[liste[i]];
+      if (!kand) continue;
+      var vs = kand.varianter.filter(function (x) { return x.tilgjengelig; })
+        .sort(function (a, b) { return a.pris - b.pris; });
+      if (!vs.length) continue;
+      var valgt = vs[0], fri = false;
+      if (gap > 0) for (j = 0; j < vs.length; j++) if (vs[j].pris >= gap) { valgt = vs[j]; fri = true; break; }
+      ut.push({ slug: liste[i], handle: kand.handle, tittel: kand.tittel, bilde: kand.bilde, variant: valgt, tilFriFrakt: fri });
+    }
+    return ut;
+  }
+  window.NanKurvLogikk = { PAR: PAR, fraktfriBelop: fraktfriBelop, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
+
+  // no token yet = shop not connected: change nothing on the page
+  if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
+  // the shop opens with window.NAN_SHOP.apen = true. Before that, ?butikk on any URL previews it for this tab
+  // (?butikk=av turns the preview off again).
+  var PREVIEW = 'nan-butikk-forhandsvisning';
+  try {
+    if (/[?&]butikk=av/.test(location.search)) sessionStorage.removeItem(PREVIEW);
+    else if (/[?&]butikk/.test(location.search)) sessionStorage.setItem(PREVIEW, '1');
+  } catch (e) {}
+  var preview = false; try { preview = sessionStorage.getItem(PREVIEW) === '1'; } catch (e) {}
+  if (!CFG.apen && !preview) return;
 
   /* ---------- Storefront API ---------- */
   var LINES = 'id checkoutUrl totalQuantity cost { subtotalAmount { amount currencyCode } } ' +
