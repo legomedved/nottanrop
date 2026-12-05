@@ -1,4 +1,4 @@
-/* Nøttanrop · hyllekort v0.2 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
+/* Nøttanrop · hyllekort v0.3 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
    Every product is an ecosystem: the plate carries one specimen from the life around the nut — its creature where the
    product universe has sourced one, otherwise the plant — with a typed herbarium label. The plate is one flat ink,
    nothing else; the recipe is drawn with the house ingredient illustrations instead of the shared tags, and the shared
@@ -23,7 +23,8 @@
   // the herbarium: one specimen per product. [image url, Latin name, Norwegian name, width/height]
   // A creature goes here only once the product universe has sourced it; until then the plant stands in.
   var H={
-    'mandelykke':[S+'mandel-512.webp','Prunus dulcis','mandel',367/249],
+    // the honeybee: sourced and cleared by produktunivers (mandelykke-tekst.md §4); Mandelykke only
+    'mandelykke':[REPO+'7ac41441047b2f999a5772b1cfb029791401c9d8/assets/produktunivers/mandelykke/nan-ill-honningbie-480.webp','Apis mellifera','honningbie'],
     'sunntella':[S+'hasselnott-512.webp','Corylus avellana','hassel',349/351],
     'cashewdrom':[S+'cashew-512.webp','Anacardium occidentale','cashew'],
     'cashewdrom-med-jordbaer':[S+'jordbaer-512.webp','Fragaria × ananassa','jordbær'],
