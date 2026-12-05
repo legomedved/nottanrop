@@ -194,6 +194,10 @@ export function heroBlekk(section, cfg) {
 // clock and the cards make one invitation (spec 2026-12-05-dagklokka-design.md §3). It takes the paper that actually paints
 // the cards (the section is see-through on the template), so no seam falls between them. Without the cards section (a
 // template change), it closes the spine instead.
+// The cards arrive late on the live template: webflow/butikk/produktside.js builds section.nan-relatert only when the
+// reader nears the facts (an IntersectionObserver, 1200 px ahead), and never for a jar without related products. So the
+// clock closes the spine first and moves above the cards when they appear (off-screen, ahead of the reader). Never give
+// the clock a class containing "section-produkt": produktside.js would anchor the cards after it.
 export const RELATERT = "section.nan-relatert";
 function maling(n) {
   for (let m = n; m; m = m.parentElement) { const c = getComputedStyle(m).backgroundColor; if (c && c !== "transparent" && c !== "rgba(0, 0, 0, 0)") return c; }
@@ -202,14 +206,19 @@ function maling(n) {
 export function flyttKlokke(root) {
   const t = root.querySelector('[data-nan-slot="time"]');
   if (!t || t.hidden) return null;
+  if (root.__nanKlokkeVakt) { root.__nanKlokkeVakt.disconnect(); root.__nanKlokkeVakt = null; }
+  // move and paint in one go, so drips.js (which redraws its seams on this move) reads the right colour
+  const over = (rel) => { rel.before(t); const c = maling(rel); if (c) t.style.backgroundColor = c; };
   const rel = root.querySelector(RELATERT);
-  if (rel) {
-    rel.before(t);
-    const c = maling(rel); if (c) t.style.backgroundColor = c;
-    return "relatert";
-  }
+  if (rel) { over(rel); return "relatert"; }
   const vist = [...root.querySelectorAll("[data-nan-slot]")].filter((n) => n !== t && !n.hidden);
   if (vist.length) vist[vist.length - 1].after(t);
+  const vakt = new MutationObserver(() => {
+    const r = root.querySelector(RELATERT);
+    if (r) { vakt.disconnect(); root.__nanKlokkeVakt = null; over(r); }
+  });
+  vakt.observe(root.querySelector(".page_wrapper") || root.body || root, { childList: true });
+  root.__nanKlokkeVakt = vakt;
   return "slutt";
 }
 

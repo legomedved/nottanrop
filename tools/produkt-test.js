@@ -402,6 +402,15 @@ function check(name, ok, detail) {
     });
     r2.feil = feil.filter((e) => !/l is not a function/.test(e));
     check("place: no relatert section → end of the spine, no error", r2.plass === "slutt" && r2.forrige === "gave" && r2.klokke && r2.feil.length === 0, r2);
+    // the cards arrive late (produktside.js builds section.nan-relatert when the reader nears the facts): the clock follows
+    const sen = await p.evaluate(async () => {
+      const rel = document.createElement("section"); rel.className = "nan-relatert"; rel.style.background = "#f5e0c6"; rel.innerHTML = "<h2>Passer godt med</h2>";
+      document.querySelector(".page_wrapper").appendChild(rel);
+      await new Promise((r) => setTimeout(r, 50));
+      const t = document.querySelector('[data-nan-slot="time"]');
+      return { foran: t.nextElementSibling === rel, farge: getComputedStyle(t).backgroundColor };
+    });
+    check("place: cards that arrive late → the clock moves above them, in their paper", sen.foran && sen.farge === "rgb(245, 224, 198)", sen);
     await ctx.close();
   }
 
