@@ -63,7 +63,7 @@ A clean, bold brown-black outline, sparse and confident hatching, flat colour fi
 | Clothes | Sweatshirt in solbær plum (`#7A2E68`) with pushed-up sleeves, grey canvas apron with pencils, notepad and a striped tea towel, rolled brown trousers, cream canvas sneakers. |
 | Props | Copper-orange headphones around the neck (the dispatch headset); wooden **drumsticks** in his right hand; a Mandelykke jar in his left. |
 | Not his | The orange **nutcracker** belongs to Helt Nøtta only. Never put it in Lubomir's hand. [proposed] |
-| The drum | **Hasselhoff**, his real 50 cm Ugandan drum, the biggest of a trio, for special occasions. Not drawn yet: waiting for a photo. Never invent a generic drum. [decided] |
+| The drum | **Hasselhoff**, his real 50 cm Ugandan drum, the biggest of a trio, for special occasions. He answers every nøtt-nød on it. Drawn from Lego's own photos (5 Dec 2026); see *Hasselhoff* below. Never invent a generic drum. [decided] |
 | Line style | **The family standard** (see 5c). Lubomir's canonical drawing is the style reference for everyone. |
 
 **The jar rule.** The canonical drawing has a **blank label on purpose** (cream with an orange band, no letters). AI lettering misspelled the brand (*Nottanrop*, without the ø) in every try. Lay the real label art over the jar in post. Never regenerate text on it.
@@ -81,6 +81,37 @@ At jar size *Nøttanrop* is about 1 mm tall in print; the ø is there but reads 
 | Earlier squirrel-folk sheet (superseded, drawing base) | Do9Vng7pcl (`nan-ekorn-lego`) | — |
 
 No likeness photos were used: the face comes from Lego's own earlier sheet, and he confirmed it.
+
+| Pose with the drum | Original |
+|---|---|
+| Answering a call: headphones on, both palms on Hasselhoff, candidate A | UPuqsJpwny (`nan-lubomir-hasselhoff-v1-a`) |
+| Same, candidate B | N21Ly3u6D9 (`nan-lubomir-hasselhoff-v1-b`) |
+
+Known issue in both: **the drum is drawn too big** (its head is wider than his shoulders, its top at hip height). Waiting for the drum's real height to fix the scale.
+
+### Hasselhoff (the drum)
+
+Drawn from Lego's photos, cropped to the drum alone (his living room and the brand cap left out).
+
+| | |
+|---|---|
+| Head | 50 cm. Pale tan rawhide with the hair on; the dark brown-black hair sits in **one irregular band along one side of the rim**, fading into the middle in streaks. Never a symmetric pattern. |
+| Lacing | A deep band (about a quarter of the height) of **dense, tightly packed twisted cords**, running down from the rim and ending in a row of small pale pegs/knots. |
+| Handles | Two small coiled rope loops on the rim, roughly opposite. |
+| Body | Dark brown hide with short hair, worn pale in scuffs. Tapers from the wide head to a narrower flat base, like an egg or an acorn (Claude's observation: a nut shape, fitting the name). |
+| Height | **Not yet known.** Ask Lego; don't guess. |
+| Never | A conga-like tall narrow drum, a djembe shape, a symmetric four-patch head, sparse lacing, big side handles. |
+
+| Sheet | Original |
+|---|---|
+| Four views: three-quarter, side, from above, lacing close-up (**v2 B, proposed**) | ks8hHf816B (`nan-hasselhoff-ark-v2-b`) |
+| v2 A (the "from above" view shows the base instead; don't use) | DoNRcAOpcl (`nan-hasselhoff-ark-v2-a-feil-toppvisning`) |
+| v1 B (symmetric four-patch head; superseded) | CqTpmGhEEy (`nan-hasselhoff-ark-v1-b`) |
+| v1 A (too tall, conga-like; never use) | 8aAYeNWIrU (`nan-hasselhoff-ark-v1-a-for-hoy`) |
+
+Known to fix: the lacing is still sparser than on the real drum.
+
+**Photo references** (Lego's own, cropped; never publish): `ref-hasselhoff-tre-kvart` (6ArsyEciJO), `ref-hasselhoff-topp` (UPuqLBswny), `ref-hasselhoff-hode-hand` (XmRGM7jBfo), `ref-hasselhoff-snoring` (w4Qbs8h7EI), `ref-hasselhoff-kropp` (rgtabVuxtc), `ref-hasselhoff-profil` (9ZkjJCZNYZ).
 
 ### Barbora: the source
 
