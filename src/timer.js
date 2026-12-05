@@ -10,6 +10,8 @@
     which names a day or a clock time and would state a wrong one (spec 2026-12-05-dagklokka-design.md §2).
   The printed skies: assets/produktunivers/timer/nan-ill-time-<time>-480.webp, one Oslofjord view in six lights
   (Magnific, project "& nan - Nøttanrop", 3 Dec 2026; master view lJaldzEgv9).
+  Dagklokka art (Magnific, same project, 5 Dec 2026): face SyEqxfVUb8 (the master view through a whole day; frame cropped,
+  dial dots printed in offline), case huYVBc9vqL (glazed ceramic; window keyed out and measured offline into KLOKKE_VINDU).
   Products outside the six (gift packs, upcoming jars) are not in the strip this round (spec 9).
 */
 export const TIMER = [

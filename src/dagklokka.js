@@ -56,8 +56,8 @@ export function linje(d, egenSlug) {
 
 /* ---- the mount: face, case, live hand, the six names, the live line ---- */
 
-// the dial window as fractions of the case image (centre x, y; radius r). Task 4 measures it from the final case art.
-export const KLOKKE_VINDU = { x: 0.5, y: 0.5, r: 0.36 };
+// the dial window as fractions of the case image (centre x, y; radius r), measured from the case art (5 Dec 2026)
+export const KLOKKE_VINDU = { x: 0.4837, y: 0.5027, r: 0.3125 };
 export const KLOKKE_KUNST = {
   skive: "assets/produktunivers/klokke/nan-ill-dagklokka-skive-960.webp",
   kasse: "assets/produktunivers/klokke/nan-ill-dagklokka-kasse-960.webp",
@@ -77,10 +77,15 @@ function himmelRing() {
   // wrap: the last light again one turn back, the first one turn on, so the blend runs smoothly past the top
   return "conic-gradient(from 0deg, " + [[siste[0] - 360, siste[1]]].concat(stopp, [[forste[0] + 360, forste[1]]]).map(([a, c]) => c + " " + a.toFixed(1) + "deg").join(", ") + ")";
 }
-// which side of the clock a name sits on, from its angle on the dial
-function side(a) {
-  const s = Math.sin((a * Math.PI) / 180), c = Math.cos((a * Math.PI) / 180);
-  return s > 0.2 ? "h" : s < -0.2 ? "v" : c > 0 ? "o" : "n";
+// where a name sits on the wall: beside its light on the dial (% of the clock's square), and on which side of the case.
+// The case is square, so a name is pushed just clear of its edge (a corner name would otherwise sit on the reliefs).
+function plass(a) {
+  const s = Math.sin((a * Math.PI) / 180), c = Math.cos((a * Math.PI) / 180), R = 62;
+  let x = 50 + R * s, y = 50 - R * c;
+  const side = s > 0.5 ? "h" : s < -0.5 ? "v" : c > 0 ? "o" : "n";
+  if (side === "h") x = Math.max(x, 105); else if (side === "v") x = Math.min(x, -5);
+  else if (side === "o") y = Math.min(y, -5); else y = Math.max(y, 105);
+  return { side, x, y };
 }
 
 export function monterKlokke(mount, egenSlug, base, naa) {
@@ -113,12 +118,12 @@ export function monterKlokke(mount, egenSlug, base, naa) {
   ol.setAttribute("aria-label", "Seks glass, ett døgn");
   const li = {};
   TIMER.slice().sort((a, b) => vinkel(a.dial) - vinkel(b.dial)).forEach((l) => {
-    const a = vinkel(l.dial), R = 60;
+    const pl = plass(vinkel(l.dial));
     const item = lag("li", "nan-klokke_glass", ol);
     item.setAttribute("data-dial", String(l.dial));
-    item.setAttribute("data-side", side(a));
-    item.style.setProperty("--x", (50 + R * Math.sin((a * Math.PI) / 180)).toFixed(2) + "%");
-    item.style.setProperty("--y", (50 - R * Math.cos((a * Math.PI) / 180)).toFixed(2) + "%");
+    item.setAttribute("data-side", pl.side);
+    item.style.setProperty("--x", pl.x.toFixed(2) + "%");
+    item.style.setProperty("--y", pl.y.toFixed(2) + "%");
     const lenke = lag("a", "nan-klokke_lenke", item);
     lenke.href = "/produkt/" + l.slug;
     if (l.slug === egenSlug) { lenke.setAttribute("aria-current", "page"); item.classList.add("is-egen"); }

@@ -333,6 +333,9 @@ function check(name, ok, detail) {
         others: as.filter((a) => !a.hasAttribute("aria-current")).map((a) => a.getAttribute("href")),
         linje: lin ? lin.textContent.replace(/\s+/g, " ").trim() : "", linjeLenke: la ? la.getAttribute("href") : null,
         // the hand paints nothing but the hand: its box must stay see-through (no background copied from the window)
+        // on the wall round the clock, no name may sit on the case (wide screens)
+        paaKassa: (() => { if (!ur || innerWidth < 1100) return []; const u = ur.getBoundingClientRect();
+          return as.filter((a) => { const q = a.getBoundingClientRect(); return q.right > u.left && q.left < u.right && q.bottom > u.top && q.top < u.bottom; }).map((a) => a.textContent); })(),
         viserBak: k ? getComputedStyle(k.querySelector(".nan-klokke_viser")).backgroundImage : null,
         alt: ur ? ur.getAttribute("aria-label") || "" : "", rolle: ur ? ur.getAttribute("role") : null, tallPaaUr: tall,
         minTap: as.length ? Math.min(...as.map((a) => a.getBoundingClientRect().height)) : 0,
@@ -356,6 +359,7 @@ function check(name, ok, detail) {
       check("clock: one image with alt text naming the light", r.rolle === "img" && /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på skumring\.$/.test(r.alt), r.alt);
       check("clock: no lettering or numerals over the art", r.tallPaaUr === 0, r.tallPaaUr);
       check("clock: the hand's box is see-through (the round window shows)", r.viserBak === "none", r.viserBak);
+      check("clock: no name sits on the case", r.paaKassa.length === 0, r.paaKassa);
       check("place: the clock sits directly above the related cards", r.nesteErRelatert === true, r.nesteErRelatert);
       check("place: the spine goes hero → felt", r.etterHero === "felt", r.etterHero);
       check("place: same colour as the cards, no seam between", r.farge === r.relatertFarge, [r.farge, r.relatertFarge]);

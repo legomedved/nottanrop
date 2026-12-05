@@ -55,3 +55,25 @@ test("TIMER: six lights, unique dials, neutral names", () => {
   assert.deepEqual(TIMER.map((t) => t.lys), ["morgen", "morgentåke", "midt på dagen", "gyllen time", "skumring", "natt"]);
   assert.deepEqual(TIMER.map((t) => t.dial), [8.5, 5.5, 12.5, 16.5, 19.5, 1.5]);
 });
+
+// ---- the art (Task 4): weight budgets and the case's see-through window ----
+import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import { KLOKKE_VINDU, KLOKKE_KUNST } from "../src/dagklokka.js";
+const ROT = new URL("../", import.meta.url).pathname;
+const alfa = (fil, fx, fy) => Number(execFileSync("python3", ["-I", "-c",
+  "import sys; from PIL import Image; im = Image.open(sys.argv[1]).convert('RGBA'); w, h = im.size; print(im.getpixel((min(w - 1, int(float(sys.argv[2]) * w)), min(h - 1, int(float(sys.argv[3]) * h))))[3])",
+  fil, String(fx), String(fy)]).toString().trim());
+test("art: the face is a 960 square, ≤ 150 KB", () => {
+  const f = ROT + KLOKKE_KUNST.skive;
+  assert.ok(fs.statSync(f).size <= 150 * 1024, fs.statSync(f).size);
+  assert.equal(execFileSync("python3", ["-I", "-c", "import sys; from PIL import Image; print(Image.open(sys.argv[1]).size)", f]).toString().trim(), "(960, 960)");
+});
+test("art: the case is ≤ 120 KB, see-through in the window, solid on the rim", () => {
+  const f = ROT + KLOKKE_KUNST.kasse, V = KLOKKE_VINDU;
+  assert.ok(fs.statSync(f).size <= 120 * 1024, fs.statSync(f).size);
+  assert.equal(alfa(f, V.x, V.y), 0);
+  assert.equal(alfa(f, V.x + V.r * 0.9, V.y), 0);
+  assert.equal(alfa(f, V.x + V.r + 0.04, V.y), 255);
+  assert.equal(alfa(f, V.x, V.y - V.r - 0.04), 255);
+});
