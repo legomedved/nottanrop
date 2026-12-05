@@ -41,9 +41,11 @@ Lego: "naturally it would make sense to have the moon up with the night, like ar
 Lego: "it's not centered with the center of the center circle … it still looks … easy, just calculated, very not
 polished … the border of the inner clock has some sort of like white."
 
-- **Measured, 5 Dec.** The case's real window is centred at (0.4905, 0.5010) of the case image. The face, its dots and
-  the hand are placed at (0.4837, 0.5027), about 4 px left at 640 px. From now on the window's centre and radius are
-  measured from the case art by the build script and written into the code. They are never typed by hand.
+- **Measured, 5 Dec (corrected in the build).** The case's transparent window, its dark rim band and its pale ring
+  are concentric at (0.4839, 0.5026) of the case image, r 0.313. An earlier hand reading of (0.4905, 0.5010) was wrong.
+  From now on the window's centre and radius are measured from the case art by the build script and written into the
+  code. They are never typed by hand. The off-centre look Lego saw is therefore not the case's fault: the face picture,
+  its printed dots and the hand must all be laid on that one measured centre (next point).
 - **One centre.** Face, dots, hand and hub share one centre: the measured window centre. Test: the face box's centre and
   the hand's pivot lie within 0.5 px of the window centre at every size.
 - **Rim.** The pale ring along the inner rim (brightest upper left and lower right) is repainted, so the rim meets the
