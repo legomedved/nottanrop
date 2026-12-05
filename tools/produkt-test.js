@@ -367,6 +367,16 @@ function check(name, ok, detail) {
       check("clock: no lettering or numerals over the art", r.tallPaaUr === 0, r.tallPaaUr);
       check("clock: the hand's box is see-through (the round window shows)", r.viserBak === "none", r.viserBak);
       check("clock: no name sits on the case", r.paaKassa.length === 0, r.paaKassa);
+      // Lego, 5 Dec: «you can make it bigger on desktop». At 1440 the clock is at least 600 px, and every name stays on screen
+      const stor = await p.evaluate(() => ({ w: Math.round(document.querySelector(".nan-klokke_ur").getBoundingClientRect().width),
+        ute: [...document.querySelectorAll(".nan-klokke_navn a")].filter((a) => { const q = a.getBoundingClientRect(); return q.left < 0 || q.right > innerWidth; }).map((a) => a.textContent) }));
+      check("clock: bigger on desktop (≥ 600 px at 1440), every name on screen", stor.w >= 600 && stor.ute.length === 0, stor);
+      for (const bredde of [1100, 1280]) {
+        await p.setViewportSize({ width: bredde, height: 900 });
+        const u = await p.evaluate(() => [...document.querySelectorAll(".nan-klokke_navn a")].filter((a) => { const q = a.getBoundingClientRect(); return q.left < 8 || q.right > innerWidth - 8; }).map((a) => a.textContent));
+        check("clock: every name on screen at " + bredde + " px", u.length === 0, u);
+      }
+      await p.setViewportSize(vp);
       check("place: the spine goes hero → felt", r.etterHero === "felt", r.etterHero);
       // on staging the cards load only as the reader nears them, which the fake clock stalls: checked below in real time
       if (!urlArg) {

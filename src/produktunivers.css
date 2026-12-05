@@ -67,7 +67,9 @@
 .nan-klokke_linjelenke { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 /* wide screens: the names on the wall round the clock, each beside its light */
 @media (min-width: 1100px) {
-  .nan-klokke_scene { width: 440px; margin: 120px auto 100px; }
+  /* grows with the screen (Lego, 5 Dec: bigger on desktop): 440 at 1100, ~555 at 1280, 640 from ~1420; the longest
+     name («Cashewdrøm med matcha», left of the case) still clears the screen's edge at 1100 */
+  .nan-klokke_scene { width: clamp(440px, calc(62vw - 240px), 640px); margin: 120px auto 100px; }
   .nan-klokke_navn { display: block; margin: 0; }
   .nan-klokke_glass { position: absolute; left: var(--x); top: var(--y); white-space: nowrap; }
   .nan-klokke_glass[data-side="h"] { transform: translate(0, -50%); }
