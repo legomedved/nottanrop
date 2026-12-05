@@ -7,8 +7,9 @@
   if (!m) return;
   var SLUG = m[2];
 
-  // Hva som passer til hva. Tre forslag per side, i rekkefølge.
-  var PAR = {
+  // Hva som passer til hva: kurven (handlekurv.js) eier lista, NanKurv.PAR / NanKurvLogikk.PAR.
+  // Denne kopien brukes bare hvis kurv-skriptet ikke er lastet.
+  var EGNE_PAR = {
     'mandelykke':              ['sunntella', 'cashewdrom', 'gledespakke'],
     'sunntella':               ['mandelykke', 'cashewdrom-med-jordbaer', 'gledespakke'],
     'cashewdrom':              ['cashewdrom-med-jordbaer', 'cashewdrom-med-matcha', 'gledespakke-cashew'],
@@ -18,6 +19,7 @@
     'gledespakke':             ['gledespakke-cashew', 'pistasjel', 'cashewdrom-med-jordbaer'],
     'gledespakke-cashew':      ['gledespakke', 'pistasjel', 'mandelykke']
   };
+  function par() { return (window.NanKurv && window.NanKurv.PAR) || (window.NanKurvLogikk && window.NanKurvLogikk.PAR) || EGNE_PAR; }
   // data-verden på kortet → Webflow-klassen som bærer fargene.
   var VERDEN = {
     'mandelykke': 'mandelykke', 'sunntella': 'sunntella', 'cashewdrom': 'cashewdrom',
@@ -125,7 +127,7 @@
   }
 
   function bygg(doc) {
-    var valg = PAR[SLUG];
+    var valg = par()[SLUG];
     if (!valg) return;
     var kort = [];
     valg.forEach(function (s) {
@@ -177,7 +179,7 @@
   function start() {
     css(CSS, 'nan-produktside-css');
     smuler();
-    if (!PAR[SLUG]) return;
+    if (!par()[SLUG]) return;
     // Hent kortene først når leseren nærmer seg bunnen av siden.
     var vakt = document.querySelector('.section-produkt-fakta') ||
       document.querySelectorAll('.page_wrapper > section')[2];

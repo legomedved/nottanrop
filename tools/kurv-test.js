@@ -21,6 +21,7 @@ async function side(b, url, vp, opts = {}) {
     document.addEventListener("nankurv:add", (e) => window.__hendelser.push(e.detail));
   });
   await p.goto(STAGING + url, { waitUntil: "networkidle" });
+  if (opts.cfg) await p.evaluate(opts.cfg); // after nanshopcfg has set window.NAN_SHOP, before our scripts read it
   await p.addScriptTag({ content: lokal("handlekurv.js") });
   if (opts.produktside) await p.addScriptTag({ content: lokal("produktside.js") });
   await p.waitForSelector(".nan-kjop_add", { timeout: 15000 }).catch(() => {});
@@ -111,12 +112,25 @@ async function forslag(b) {
   await f.close();
 }
 
+async function produktside(b) {
+  const p = await side(b, "/produkt/mandelykke?butikk", { width: 1440, height: 900 }, {
+    produktside: true,
+    cfg: () => { window.NAN_SHOP.par = { mandelykke: ["pistasjel", "sunntella", "gledespakke"] }; }
+  });
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); // the cards load near the bottom
+  await p.waitForSelector(".nan-relatert .produkt-kort", { timeout: 20000 }).catch(() => {});
+  const forste = await p.$eval(".nan-relatert .produkt-kort", (a) => a.getAttribute("href")).catch(() => null);
+  sjekk("product page pairings come from the cart's PAR (NAN_SHOP.par)", forste === "/produkt/pistasjel", forste);
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   const kun = process.env.KURV_TEST;
   try {
     if (!kun || kun === "frakt") await frakt(b);
     if (!kun || kun === "forslag") await forslag(b);
+    if (!kun || kun === "produktside") await produktside(b);
   } finally { await b.close(); }
   console.log(feil ? `\n${feil} failed` : "\nall passed");
   process.exit(feil ? 1 : 0);
