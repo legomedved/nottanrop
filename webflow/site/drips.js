@@ -23,7 +23,9 @@
   var RATIO=2084.6/187.5;
   function uri(svg){ return 'url("data:image/svg+xml,'+encodeURIComponent(svg).replace(/'/g,'%27')+'")'; }
   var M=uri(SHAPE), MI=uri(SHAPE.replace('d="M0 0 ','d="M0 187.5 ').replace(' 0Z"',' 187.5Z"'));  // MI: the same line, filled below
-  var H='var(--nan-drip-h)', TW='calc('+H+' * '+RATIO.toFixed(4)+')';
+  // hook for other stylesheets: set --nan-drip (the edge tile, black = kept) and --nan-drip-w (its width) on a dripping
+  // section to give that seam another edge; the band height (--nan-drip-h), padding and offsets stay as they are
+  var H='var(--nan-drip-h)', TW='var(--nan-drip-w,calc('+H+' * '+RATIO.toFixed(4)+'))';
   var css=
    // legal hero kicker (carried over from nanfix7, which this file replaces)
    '.legal_hero-kicker{color:var(--w-ink)!important;border-color:currentColor!important;opacity:.9}'+
