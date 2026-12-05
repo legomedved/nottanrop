@@ -15,6 +15,7 @@ async function side(b, url, vp, opts = {}) {
   p.on("pageerror", (e) => console.log("pageerror", e.message));
   await p.route(/webflow\/butikk\/(handlekurv|produktside)\.js/, (r) => r.abort()); // the published versions
   if (opts.avbrytForslag) await p.route(/graphql\.json/, (r) => (/query forslag/.test(r.request().postData() || "") ? r.abort() : r.continue()));
+  if (opts.forsinkForslag) await p.route(/graphql\.json/, (r) => (/query forslag/.test(r.request().postData() || "") ? setTimeout(() => r.continue(), opts.forsinkForslag) : r.continue()));
   if (opts.foer) await p.addInitScript(opts.foer);
   await p.addInitScript(() => {
     window.__hendelser = [];
@@ -112,6 +113,42 @@ async function forslag(b) {
   await f.close();
 }
 
+// review findings: a broken setting, a late answer, a double tap
+async function robust(b) {
+  const p = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, {
+    cfg: () => { window.NAN_SHOP.par = { sunntella: "mandelykke" }; window.NAN_SHOP.fraktfri = { belop: 1 }; }
+  });
+  sjekk("broken NAN_SHOP.par / fraktfri: the buy box still appears", (await p.$$(".nan-kjop_add")).length === 1);
+  await p.evaluate(async (v) => { try { await NanKurv.add(v, 1); } catch (e) { window.__feil = String(e); } }, await variant(p, "sunntella", "100g"));
+  await p.evaluate(() => NanKurv.open());
+  await p.waitForTimeout(1500);
+  const href = await p.$eval(".nan-kurv_kasse", (e) => e.getAttribute("href"));
+  sjekk("broken settings: checkout link still works", href && href !== "#" && !(await p.evaluate(() => window.__feil)), href);
+  sjekk("broken settings: no NaN, no false «Fri frakt»", /fri over 1 000 kr/.test(await tekst(p, ".nan-kurv_note")) && /unna fri frakt$/.test(await tekst(p, ".nan-kurv_frakttekst")), await tekst(p, ".nan-kurv_note"));
+  await p.close();
+
+  // the last line goes while the suggestions are still on their way: no «Passer godt med» under an empty cart
+  const t = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, { forsinkForslag: 2500 });
+  await t.evaluate((v) => NanKurv.add(v, 1), await variant(t, "sunntella", "100g"));
+  await t.evaluate(() => NanKurv.open());
+  await t.waitForTimeout(400);
+  await t.click(".nan-kurv_line .nan-antall button:first-child"); // − to 0
+  await t.waitForTimeout(4000);
+  sjekk("empty cart after a late answer: no suggestions", (await t.$$(".nan-kurv_line")).length === 0 && !(await synlig(t, ".nan-kurv_forslag")), await rader(t));
+  await t.close();
+
+  // [+] once = one jar, even while the next suggestions are loading
+  const d = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, { forsinkForslag: 2500 });
+  await d.evaluate((v) => NanKurv.add(v, 1), await variant(d, "sunntella", "100g"));
+  await d.evaluate(() => NanKurv.open());
+  await d.waitForSelector(".nan-kurv_forslag-rad", { timeout: 15000 });
+  await d.click(".nan-kurv_forslag-rad .nan-kurv_pluss");
+  await d.waitForFunction(() => window.__hendelser.some((h) => h.kilde === "kurv-forslag"), null, { timeout: 15000 });
+  const forsteRad = await d.$eval(".nan-kurv_forslag-rad", (r) => ({ t: r.textContent, av: r.querySelector("button").disabled }));
+  sjekk("[+] stays disabled until fresh suggestions replace the row", !/Mandelykke/.test(forsteRad.t) || forsteRad.av, forsteRad);
+  await d.close();
+}
+
 async function produktside(b) {
   const p = await side(b, "/produkt/mandelykke?butikk", { width: 1440, height: 900 }, {
     produktside: true,
@@ -131,6 +168,7 @@ async function produktside(b) {
     if (!kun || kun === "frakt") await frakt(b);
     if (!kun || kun === "forslag") await forslag(b);
     if (!kun || kun === "produktside") await produktside(b);
+    if (!kun || kun === "robust") await robust(b);
   } finally { await b.close(); }
   console.log(feil ? `\n${feil} failed` : "\nall passed");
   process.exit(feil ? 1 : 0);

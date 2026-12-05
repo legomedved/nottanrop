@@ -46,7 +46,7 @@
 
   /* ---------- Decisions (pure; tested by tools/kurv-logikk-test.js) ---------- */
   // What goes with what (Webflow slugs), three per product, in order. Product pages read this too (NanKurv.PAR).
-  var PAR = CFG.par || {
+  var PAR = slaSammen({
     'mandelykke':              ['sunntella', 'cashewdrom', 'gledespakke'],
     'sunntella':               ['mandelykke', 'cashewdrom-med-jordbaer', 'gledespakke'],
     'cashewdrom':              ['cashewdrom-med-jordbaer', 'cashewdrom-med-matcha', 'gledespakke-cashew'],
@@ -55,15 +55,29 @@
     'pistasjel':               ['cashewdrom-med-matcha', 'mandelykke', 'sunntella'],
     'gledespakke':             ['gledespakke-cashew', 'pistasjel', 'cashewdrom-med-jordbaer'],
     'gledespakke-cashew':      ['gledespakke', 'pistasjel', 'mandelykke']
-  };
+  }, CFG.par);
+  function slaSammen(std, egen) {
+    var ut = {}, k;
+    for (k in std) ut[k] = std[k];
+    if (egen && typeof egen === 'object' && !Array.isArray(egen))
+      for (k in egen) if (Array.isArray(egen[k]) && egen[k].every(function (x) { return typeof x === 'string'; })) ut[k] = egen[k];
+    return ut;
+  }
   // Free Standard shipping in Norway from this subtotal. Shopify must match: an automatic free-shipping discount
   // (≥ 1 000 kr) ends 25 Dec 00:00; the 1 200 kr rate stays. Override with NAN_SHOP.fraktfri (number or schedule).
   var FRAKTFRI = [{ til: '2026-12-25T00:00:00+01:00', belop: 1000 }, { belop: 1200 }];
   function fraktfriBelop(now, plan) {
-    plan = plan == null ? FRAKTFRI : plan;
+    if (!gyldigPlan(plan)) plan = FRAKTFRI;
     if (typeof plan === 'number') return plan;
     for (var i = 0; i < plan.length; i++) if (!plan[i].til || now < new Date(plan[i].til)) return plan[i].belop;
     return plan[plan.length - 1].belop;
+  }
+  function gyldigPlan(p) {
+    if (typeof p === 'number') return isFinite(p) && p > 0;
+    if (!Array.isArray(p) || !p.length) return false;
+    return p.every(function (e) {
+      return e && typeof e.belop === 'number' && isFinite(e.belop) && e.belop > 0 && (e.til == null || !isNaN(new Date(e.til).getTime()));
+    });
   }
   function slugFraHandle(handle, produkter) {
     produkter = produkter || PRODUKTER;
@@ -390,7 +404,7 @@
     }
     list.innerHTML = '';
     fraktlinje(n ? parseFloat(c.cost.subtotalAmount.amount) : 0, !!n);
-    if (!n) drawer.querySelector('.nan-kurv_forslag').hidden = true;
+    if (!n) { forslagNr++; drawer.querySelector('.nan-kurv_forslag').hidden = true; }
     if (!n) {
       list.innerHTML = '<li class="nan-kurv_tom"><img src="' + IKON + '" alt="">Kurven er tom.<br>Ved nøtt-nød: <a href="/produkter">velg et glass</a>.</li>';
       totalEl.textContent = '0 kr';
@@ -412,9 +426,9 @@
       list.appendChild(li);
     });
     totalEl.textContent = kr(c.cost.subtotalAmount);
-    visForslag(c);
     kasse.removeAttribute('aria-disabled');
     kasse.href = c.checkoutUrl;
+    try { visForslag(c); } catch (e) { drawer.querySelector('.nan-kurv_forslag').hidden = true; if (DEBUG) console.warn('[kurv] forslag', e); }
   }
   // free-shipping bar and the honest fee line (threshold from NanKurvLogikk.fraktfriBelop)
   var FRAKT = CFG.frakt != null ? CFG.frakt : 75;
@@ -487,7 +501,7 @@
           add(v.id, 1).then(function (nc) {
             render(nc); bump(); say(f.tittel + ' ' + v.tittel + ' lagt i kurven.'); meld('kurv-forslag', f.handle, v.id, 1);
             var x = drawer.querySelector('.nan-kurv_close'); if (x) x.focus();
-          }).catch(fail).then(function () { busy(false); b.disabled = false; });
+          }).catch(function (e) { fail(e); b.disabled = false; }).then(function () { busy(false); });
         };
         li.appendChild(b); ul.appendChild(li);
       });

@@ -136,7 +136,7 @@ site carries the threshold itself: `FRAKTFRI` at the top of `handlekurv.js` (1 0
 The smallest size, unless one size alone reaches free shipping: then the cheapest such size, tagged «→ fri frakt».
 Sold-out sizes are skipped; preorders say so. [+] adds it without leaving the drawer.
 
-**One list of pairings.** `PAR` now lives in `handlekurv.js` (`NanKurv.PAR`, override `NAN_SHOP.par`).
+**One list of pairings.** `PAR` now lives in `handlekurv.js` (`NanKurv.PAR`). `NAN_SHOP.par` overrides single products (`{ mandelykke: [...] }`); the rest keep their pairings, and a broken entry is ignored. A broken `NAN_SHOP.fraktfri` falls back to the built-in schedule.
 `produktside.js` reads it from there and keeps its own copy only for when the cart script isn't loaded.
 
 **For tracking.** Every add fires `nankurv:add` on `document` with `{ kilde: 'produktside' | 'kurv-forslag', handle,

@@ -3,9 +3,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), path = require("path"), vm = require("vm");
 
-function last() {
+function last(nanShop) {
   const ctx = {
-    window: {}, document: {}, location: { search: "" }, console,
+    window: nanShop ? { NAN_SHOP: nanShop } : {}, document: {}, location: { search: "" }, console,
     sessionStorage: { getItem() { return null; }, setItem() {}, removeItem() {} }
   };
   vm.createContext(ctx);
@@ -91,4 +91,21 @@ test("a preorder size that can be bought is suggested and flagged", () => {
   const kand = { ...KAND, mandelykke: k("mandelykke", [v("100g", 89, true, true)]) };
   const r = L.velgForslag({ cartSlugs: ["sunntella"], par: L.PAR, kandidater: kand, subtotal: 159, terskel: 1000 });
   assert.equal(r[0].variant.forhand, true);
+});
+
+/* Malformed NAN_SHOP values (people edit nanshopcfg by hand): never a crash, never a false «Fri frakt». */
+const DES5 = new Date("2026-12-05T12:00:00Z");
+test("fraktfri: an empty schedule falls back to the default", () => { assert.equal(L.fraktfriBelop(DES5, []), 1000); });
+test("fraktfri: an object instead of a schedule falls back to the default", () => { assert.equal(L.fraktfriBelop(DES5, { belop: 900 }), 1000); });
+test("fraktfri: a string falls back to the default (no NaN)", () => { assert.equal(L.fraktfriBelop(DES5, "1000"), 1000); });
+test("fraktfri: a schedule entry without a number falls back to the default", () => { assert.equal(L.fraktfriBelop(DES5, [{ til: "2027-01-01", belop: "x" }, { belop: 1200 }]), 1000); });
+test("par: a broken entry is ignored, good entries override, the rest stay default", () => {
+  const M = last({ par: { sunntella: "mandelykke", mandelykke: ["pistasjel"] } });
+  assert.deepEqual(M.PAR.sunntella, ["mandelykke", "cashewdrom-med-jordbaer", "gledespakke"]);
+  assert.deepEqual(M.PAR.mandelykke, ["pistasjel"]);
+  assert.deepEqual(M.PAR.cashewdrom, ["cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "gledespakke-cashew"]);
+});
+test("par: not an object at all → defaults", () => {
+  const M = last({ par: "tull" });
+  assert.deepEqual(M.PAR.sunntella, ["mandelykke", "cashewdrom-med-jordbaer", "gledespakke"]);
 });
