@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { vinkelNatt, timeFraVinkel, himmellegeme, levendeKlokke } from "../src/notteklokka-tid.js";
+import { duotone } from "../src/notteklokka-lys.js";
 
 test("vinkelNatt: midnight top, clockwise", () => {
   assert.equal(vinkelNatt(0), 0); assert.equal(vinkelNatt(6), 90); assert.equal(vinkelNatt(12), 180); assert.equal(vinkelNatt(18), 270);
@@ -35,4 +36,13 @@ test("art: the window in the code is the window in the case", () => {
   const lagret = JSON.parse(readFileSync("src/notteklokka-vindu.json", "utf8"));
   for (const k of ["x", "y", "r"]) assert.ok(Math.abs(maalt[k] - lagret[k]) <= 0.0005, `${k}: measured ${maalt[k]} vs stored ${lagret[k]}`);
   assert.ok(Math.abs(maalt.x - 0.4839) <= 0.0005, `x ${maalt.x} should be 0.4839`); // today's case, measured by maal on 5 Dec; the hole, rim band and pale ring are concentric
+});
+
+test("duotone: black -> ink, white -> cream, mid grey between, alpha kept", () => {
+  const src = { data: new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 128, 128, 128, 128, 77]), width: 3, height: 1 };
+  const ut = duotone(src);
+  assert.equal(ut.width, 3); assert.equal(ut.height, 1);
+  // ink #1b1108 = 27,17,8; cream #fbf7f3 = 251,247,243; grey 128 -> L = 128/255
+  assert.deepEqual(Array.from(ut.data), [27, 17, 8, 255, 251, 247, 243, 128, 139, 132, 126, 77]);
+  assert.deepEqual(Array.from(src.data.slice(0, 4)), [0, 0, 0, 255], "the source is left alone");
 });
