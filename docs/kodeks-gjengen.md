@@ -88,7 +88,7 @@ No likeness photos were used: the face comes from Lego's own earlier sheet, and 
 | Same, smaller drum, face turned further (likeness drifts) | DoNZwg9pcl (`nan-lubomir-hasselhoff-v2-b`) |
 | v1 A/B and two retries: drum too big, top at hip height (~90 cm); don't use | UPuqsJpwny, N21Ly3u6D9, N21sQYR6D9, YM74jX8WeC |
 
-**Scale rule:** Hasselhoff is 70 cm tall with a 50 cm head [decided]. Next to an adult man the top is level with mid-to-upper thigh, below the apron's waist tie; the head is about shoulder-wide. Measured on v2 A: ≈ 74 cm tall, ≈ 55 cm head, assuming he is about 180 cm (an assumption; Lego's height not given). **The edit model won't shrink a drum already in the image:** start from a drawing without the drum and state the size as a share of his height ("about 40 percent of his height, top at mid-thigh").
+**Scale rule:** Hasselhoff is 70 cm tall with a 50 cm head [decided]. Next to an adult man the top is level with mid-to-upper thigh, below the apron's waist tie; the head is about shoulder-wide. Measured on v2 A with Lubomir at 175 cm [decided 5 Dec]: ≈ 72 cm tall, ≈ 53 cm head, within 2–3 cm of the real drum. **The edit model won't shrink a drum already in the image:** start from a drawing without the drum and state the size as a share of his height ("about 40 percent of his height, top at mid-thigh").
 
 ### Hasselhoff (the drum)
 
