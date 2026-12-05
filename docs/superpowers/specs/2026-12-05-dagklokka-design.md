@@ -1,6 +1,6 @@
 # Dagklokka: the day strip becomes a kitchen clock (design, 5 Dec 2026)
 
-Status: design for Lego's approval. Nothing built yet. The throwaway mock is `docs/produktunivers/klokke-mock-teak-og-sol.jpg`
+Status: design for Lego's approval (builder check done, Lego's answer folded in). Nothing built yet. The throwaway mock is `docs/produktunivers/klokke-mock-teak-og-sol.jpg`
 (not committed art; jpgs in docs/produktunivers are gitignored).
 
 ## 1. Intent
@@ -41,7 +41,12 @@ a little different every time you come back, because it shows the real time at t
 - **The hand:** one orange hand (like the reference's second hand), brown-darkest contour, on a small brass hub,
   showing the real time in Europe/Oslo on the 24-hour dial (midday at the top, clockwise). No ticking second hand. [proposal]
 - **Under the clock, live:** «Klokka er 21:40 ved Oslofjorden.» and the light the hand is in: the jar whose place is
-  nearest, e.g. «Nå er det gyllen time: Pistasjel.» linking to that jar. [proposal; Lego's voice to confirm]
+  nearest (the largest blend weight), e.g. at 21:40 «Nå er det skumring: Mandelykke.» linking to that jar. The line uses
+  a **time-neutral name** per light, never the strip's labels, which name days and clock times («Tirsdag i skumringen»,
+  «Klokka to om natta») and would state a wrong day or hour. Proposed names: morgentåke · morgen · midt på dagen ·
+  gyllen time · skumring · natt (`TIMER` gains a `lys` field). When the light is the page's own jar, the line points
+  on to the next light instead: «Nå er det skumring, Mandelykkes time. Neste: natt, Cashewdrøm.» [proposal; Lego's
+  voice to confirm]
 - **The six names:** real links to `/produkt/<slug>`. On wide screens they sit on the wall round the clock, each beside
   its light. On a phone they are a list under the clock. The page's own jar is marked as "this one" (aria-current),
   as in today's strip.
@@ -57,7 +62,7 @@ Text sketch, desktop:
                └────────────────────┘
                      Cashewdrøm
           Klokka er 21:40 ved Oslofjorden.
-          Nå er det gyllen time: Pistasjel →
+          Nå er det skumring: Mandelykke →
 ```
 
 ## 3. Where it goes
@@ -66,11 +71,20 @@ Text sketch, desktop:
   "relatert" product cards**, near the bottom of the page, so the clock and the cards make one invitation. [Lego
   approved "low on the page, merged with relatert" as a proposal; the cards session was told it would be its own section
   above their cards]
-- It stays the `time` slot from the Produktunivers CMS item (its heading and intro text). The current copy is about this
-  jar's hour («Mandelykke er en helt vanlig tirsdag …»); as a cross-sell it needs new words. Proposed heading
-  «Hvert glass har sin time» stays; proposed intro «Seks glass, ett døgn ved fjorden. Hvilken time er din?» —
-  placeholder until Lego writes or approves it.
+- **The clock replaces the jar's memory** (Lego, 5 Dec: "clock replaces it"). The `time` slot today carries each jar's
+  childhood memory (spec 2026-12-04 §5.4, e.g. «Mandelykke er en helt vanlig tirsdag hos en venn …»). That memory is
+  dropped; the slot moves down whole and its heading and text become the clock's invitation. This supersedes §5.4's
+  "time = the childhood memory". Nothing of the memory stays near the top: the spine goes hero → felt.
+- The words stay in the Produktunivers CMS item's `time` fields (heading, text), so Lego can later give a jar its own
+  line; to start, every jar gets the same: heading «Hvert glass har sin time» (kept), text «Seks glass, ett døgn ved
+  fjorden. Hvilken time er din?» — placeholder until Lego writes or approves it. [builder's call: CMS, not script]
+  Changing Mandelykke's CMS text needs Lego's yes to publish the item, like every CMS publish.
 - Jars without a Produktunivers item (Sunntella, Cashewdrøm today) keep the template's own sections, as now: no clock.
+- Placement mechanics [builder's call, settled here]: the script lifts the clock section out of the spine block that
+  `ordne()` builds and moves it to sit directly before the related-products section; the selector is read from the
+  staging template before building and agreed with the cards session, which is restyling that section. The clock
+  section paints the same colour as the related-products section, so no drip seam falls between them (one invitation);
+  drips.js then sees one seam above the clock and handles it as any other.
 
 ## 4. Approaches considered
 
