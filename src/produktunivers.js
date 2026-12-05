@@ -78,6 +78,7 @@ export function mountHero(section, cfg, opts) {
     else legg(stage, api.plate, cfg, ny);
     if (window.gsap) window.gsap.set(Object.values(api.layers), { clearProps: "transform,opacity" });
     finalFrame(api.layers, cfg);
+    heroBlekk(section, cfg);
   });
   return api;
 }
@@ -189,12 +190,17 @@ export function blekk(root) {
 }
 
 // The hero's text on its sky: the same measure and the same crossing as the band. A night sky (Cashewdrøm's two
-// o'clock) turns the hero's ink cream; on a phone the text sits below the scene, on the same sky, so it holds there too.
+// o'clock) turns the hero's ink cream, but only where the sky really paints the hero. On the live site's phone layout
+// the jar's Webflow world paints the section instead (light aqua for Cashewdrøm, where cream read 1.2:1), and the
+// template's own ink stays. Measured, not assumed: called again on every resize.
 export function heroBlekk(section, cfg) {
   const hex = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/gi) || [];
-  const ls = hex.map((h) => lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
+  const rgb = hex.map((h) => "rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(", ") + ")");
+  const ls = rgb.map(lysstyrke);
   const l = ls.length ? ls.reduce((x, y) => x + y, 0) / ls.length : null;
-  if (l !== null && l < 0.185) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
+  const bilde = section.isConnected ? getComputedStyle(section).backgroundImage : "";
+  const synlig = !bilde || !rgb.length || bilde.indexOf(rgb[0]) > -1;
+  if (l !== null && l < 0.185 && synlig) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
   return l;
 }
 
