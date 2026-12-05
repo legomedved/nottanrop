@@ -73,6 +73,15 @@ function check(name, ok, detail) {
         plate: (() => { const pl = stage && stage.querySelector(".nan-pu-plate"); if (!pl) return null; const a = pl.getBoundingClientRect(), b = stage.getBoundingClientRect();
           return { ratio: a.width / a.height, want: P ? P.format[innerWidth < 768 ? "mobil" : "desktop"] : 0, covers: a.left <= b.left + 0.5 && a.top <= b.top + 0.5 && a.right >= b.right - 0.5 && a.bottom >= b.bottom - 0.5 }; })(),
         overlap: jr ? !(text.right <= jr.left || jr.right <= text.left || text.bottom <= jr.top || jr.bottom <= text.top) : null,
+        // on a night sky (heroBlekk set the hero cream) every shown line of text holds 4.5:1 against the sky's colours
+        natt: (() => { const NP = window.NanProduktunivers; if (hero.getAttribute("data-nan-blekk") !== "lys") return null;
+          const sky = (String(P.himmel).match(/#[0-9a-f]{6}\b/gi) || []).map((h) => NP.lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
+          const worst = Math.max.apply(null, sky);
+          return [...hero.querySelectorAll(".section-produkt-hero_text *")].filter((e) => e.getBoundingClientRect().height > 0 && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && !e.closest(".nan-kjop_add"))
+            .map((e) => { const l = NP.lysstyrke(getComputedStyle(e).color); return [e.textContent.trim().slice(0, 24), Math.round((Math.max(worst, l) + 0.05) / (Math.min(worst, l) + 0.05) * 10) / 10]; }); })(),
+        blekkTo: (() => { const NP = window.NanProduktunivers, d = document.createElement("section");
+          const a = NP.heroBlekk(d, { himmel: "linear-gradient(180deg, #1f2a44, #44557a)" }) !== null && d.getAttribute("data-nan-blekk");
+          NP.heroBlekk(d, { himmel: "linear-gradient(180deg, #f6c3ad, #ffb48a)" }); return [a, d.getAttribute("data-nan-blekk")]; })(),
       };
     });
     check(crop + ": stage mounted", r.stage, r);
@@ -86,6 +95,8 @@ function check(name, ok, detail) {
     else check("mobil: the jar's name shows on the first screen", r.navn < r.vh, [r.navn, r.vh]);
     if (crop === "mobil") check("mobil: the scene is a band on top and the text starts below it", !!r.band && Math.abs(r.band[0] - Math.min(r.vh * 0.56, 500)) <= 1 && r.band[2] >= r.band[1] - 1, r.band);
     check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
+    check(crop + ": heroBlekk turns a night sky cream and leaves dusk alone", r.blekkTo[0] === "lys" && r.blekkTo[1] === null, r.blekkTo);
+    if (r.natt) check(crop + ": on a night sky every line of hero text holds 4.5:1", r.natt.length > 0 && r.natt.every(([, k]) => k >= 4.5), r.natt.filter(([, k]) => k < 4.5));
     if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
     await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
     await ctx.close();
@@ -208,7 +219,7 @@ function check(name, ok, detail) {
         kildeOnHidden: document.querySelectorAll('[data-nan-slot][hidden] .nan-pu-kilde').length,
         gate: [P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, {}), P.aktiv({ hostname: "nottanrop.no", protocol: "https:" }, {}),
           P.aktiv({ hostname: "nottanrop-staging.webflow.io", protocol: "https:" }, {}), P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, { NAN_PU_PAA: true })],
-        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella"), window.NAN_PH_ONLY.indexOf("cashewdrom")] : null,
+        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella"), window.NAN_PH_ONLY.indexOf("cashewdrom"), window.NAN_PH_ONLY.indexOf("pistasjel")] : null,
         // rhythm: each shown spine section's paper, and the contrast of its heading and text on it
         ark: [...document.querySelectorAll(".nan-pu-seksjon[data-nan-slot]")].filter((n) => !n.hidden).map((n) => {
           const bg = getComputedStyle(n).backgroundColor, L = P.lysstyrke(bg);
@@ -243,7 +254,7 @@ function check(name, ok, detail) {
         check("no CMS item yet: the template's own sections stay (ingredienser, historie)", f.historie && f.ingredienser, f);
         check("no CMS item yet: no other jar's sections show", !f.time && !f.felt && f.items === 0, f);
         check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
-        check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella), not the others", JSON.stringify(u.ph) === "[-1,-1,0]", u.ph);
+        check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella, Cashewdrøm), not the others", JSON.stringify(u.ph) === "[-1,-1,-1,0]", u.ph);
       }
       await ctx.close();
       continue;
@@ -255,7 +266,7 @@ function check(name, ok, detail) {
       check("univers: a slot with a source links to it", !!u.kilde && (SLUG !== "mandelykke" || u.kilde[0] === "https://snl.no/mandel") && u.kilde[1] === "Kilde: " + new URL(u.kilde[0]).hostname.replace(/^www\./, "") && u.kilde[2] === "_blank", u.kilde);
       check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
       check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
-      check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella), not the others", JSON.stringify(u.ph) === "[-1,-1,0]", u.ph);
+      check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella, Cashewdrøm), not the others", JSON.stringify(u.ph) === "[-1,-1,-1,0]", u.ph);
       check("rhythm: heading, text and label on every spine sheet reach 4.5:1", u.ark.every((a) => a.slice(2).every((k) => k === null || k >= 4.5)), u.ark);
       // a neighbouring sheet is either the same colour or clearly another one: no near-match that makes a hairline seam
       const rgb = (c) => (String(c).match(/[\d.]+/g) || []).slice(0, 3).map(Number);

@@ -11,6 +11,7 @@
 */
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
 const S = "assets/produktunivers/sunntella/nan-hero-sunntella-";
+const C = "assets/produktunivers/cashewdrom/nan-hero-cashewdrom-";
 
 export const PRODUKTER = {
   mandelykke: {
@@ -85,6 +86,44 @@ export const PRODUKTER = {
         { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
         { id: "glass", src: S + "glass.webp", z: 5, box: [47, 63.5, 23, 16.6] },
+      ],
+    },
+  },
+  cashewdrom: {
+    slug: "cashewdrom",
+    navn: "Cashewdrøm",
+    time: "klokka-to",
+    lys: "natt",
+    aksent: "#98B8AF",
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    aapning: null,
+    hvile: { fjordplate: [2, 1.5] },
+    // the day strip's own two o'clock sky; dark enough that heroBlekk turns the hero's text cream
+    himmel: "linear-gradient(180deg, #1f2a44 0%, #2a3758 60%, #44557a 100%)",
+    alt: "Et kjøkken klokka to om natta: skapdøra står på gløtt, et halvtomt glass Cashewdrøm med skjeen i. I vinduet er det allerede morgen i cashewlundene i Vietnam, med Oslofjorden over. Helt Nøtta sover på øverste hylle med en cashew i potene.",
+    // direction A "Natt", chosen by Lego 5 Dec. The room (night-blue wall, pantry ajar) with its window keyed out; behind
+    // it a Vietnamese cashew orchard at eight in the morning (grown in Vietnam, Lego 5 Dec; region not named), and over
+    // it the shared Nesodden line plate reprinted in night ink (multiply): home at two at night over the origin at eight.
+    // Helt Nøtta asleep on the top shelf with a cashew (his day: resting with a nut). The jar is drawn from the real
+    // 230 g label. Weight: the mobile crop's layers total about 334 KB (budget 350).
+    // desktop is 2:1 (the room outpainted with more bare wall on the left): at 1920 x 980 a 1.5 plate lost its bottom
+    // fifth, table and jar with it; at 2:1 wide screens crop wall, not table
+    format: { desktop: 2098 / 1049, mobil: 752 / 1546 },
+    fokus: { desktop: [100, 0], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "vietnam", src: C + "vietnam-desktop.webp", z: 1, box: [80.1, 0, 19.9, 71], fit: "cover" },
+        { id: "fjordplate", src: C + "fjordplate-natt-desktop.webp", z: 2, box: [80.1, 27.4, 19.9, 15.9], fit: "cover", blend: "multiply" },
+        { id: "rom", src: C + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [65.1, 13.8, 12, 16.06] },
+        { id: "glass", src: C + "glass.webp", z: 5, box: [62.1, 64.2, 8.63, 26.14] },
+      ],
+      mobil: [
+        { id: "vietnam", src: C + "vietnam-mobil.webp", z: 1, box: [59, 40, 41, 40], fit: "cover" },
+        { id: "fjordplate", src: C + "fjordplate-natt-mobil.webp", z: 2, box: [59, 50, 41, 8], fit: "cover", blend: "multiply" },
+        { id: "rom", src: C + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [15, 44.2, 34, 11.07] },
+        { id: "glass", src: C + "glass.webp", z: 5, box: [36, 78.5, 26, 19.16] },
       ],
     },
   },

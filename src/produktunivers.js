@@ -47,6 +47,7 @@ export function mountHero(section, cfg, opts) {
   stil();
   section.classList.add("nan-pu");
   if (cfg.himmel) section.style.background = cfg.himmel;
+  heroBlekk(section, cfg);
   const stage = el("div", "nan-pu-stage");
   stage.setAttribute("role", "img");
   stage.setAttribute("aria-label", cfg.alt);
@@ -187,6 +188,16 @@ export function blekk(root) {
   });
 }
 
+// The hero's text on its sky: the same measure and the same crossing as the band. A night sky (Cashewdrøm's two
+// o'clock) turns the hero's ink cream; on a phone the text sits below the scene, on the same sky, so it holds there too.
+export function heroBlekk(section, cfg) {
+  const hex = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/gi) || [];
+  const ls = hex.map((h) => lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
+  const l = ls.length ? ls.reduce((x, y) => x + y, 0) / ls.length : null;
+  if (l !== null && l < 0.185) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
+  return l;
+}
+
 export function boot() {
   if (!aktiv(location, window)) return null;
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
@@ -207,5 +218,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

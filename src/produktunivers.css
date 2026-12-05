@@ -19,6 +19,10 @@
 .nan-pu .section-produkt-hero_media { display: none; }
 .nan-pu .section-produkt-hero_text { max-width: 38%; }
 .nan-pu .section-produkt-hero_button { min-height: 44px; display: inline-flex; align-items: center; }
+/* a night sky (heroBlekk): every line of the hero's text in cream; the buy button keeps its own brown fill */
+.section-produkt-hero.nan-pu[data-nan-blekk="lys"] .section-produkt-hero_text,
+.section-produkt-hero.nan-pu[data-nan-blekk="lys"] .section-produkt-hero_text *:not(.nan-kjop_add) { color: #fbf7f3; }
+.section-produkt-hero.nan-pu[data-nan-blekk="lys"] .section-produkt-hero_text a:focus-visible { outline-color: #fbf7f3; }
 @media (max-width: 767px) {
   /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
      It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */
