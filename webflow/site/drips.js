@@ -215,7 +215,7 @@
     if(D.body) watch(); else D.addEventListener('DOMContentLoaded',watch); }
   // the product cards' script (hyllekort) rides along on product pages: CMS template pages take no page scripts through the API,
   // and the site footer block is full. Home and /produkter load it as a page script.
-  if(/^\/product\//.test(location.pathname) && !D.getElementById('nan-hk')){ var hk=D.createElement('script'); hk.id='nan-hk'; hk.defer=true; hk.crossOrigin='anonymous';
-    hk.src='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@e36a57fcf6b7b88a17042a0f977967961c6cd9c9/webflow/site/hyllekort.js';
-    hk.integrity='sha384-+wE/a2W+sf4e5wYUgOmCSXEa2XyN5a7koJ+CW09Jr6L4FheJEUAfG5uNfmNYGETd'; (D.head||D.documentElement).appendChild(hk); }
+  if(/^\/produkt?\//.test(location.pathname) && !D.getElementById('nan-hk')){ var hk=D.createElement('script'); hk.id='nan-hk'; hk.defer=true; hk.crossOrigin='anonymous';
+    hk.src='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@ca22f34fb57e4d8f87481b687159fe59a150d451/webflow/site/hyllekort.js';
+    hk.integrity='sha384-kHUaj5YreHNrY4xOWP59sYK1OYL5KtAuLCpROQACjoJoxdeMh8K47f3D10QpXyog'; (D.head||D.documentElement).appendChild(hk); }
 })();
