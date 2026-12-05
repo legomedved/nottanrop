@@ -163,3 +163,19 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 **Watch out:** when pushing colour, the model drifts towards a pink finch. Always check the black moustache stripe, white rump, black tail and barred wing patch survive.
 
 **How to make a new pose:** attach the chosen sheet, Lubomir's canonical drawing (style master) and one or two of the photo references; say "the same jay as image 1, same markings, aqua-green wing patch", then describe only the pose.
+
+## 5d. Gjengen together: the group image (design step 3)
+
+**Round 1, 5 Dec 2026: the cohesion test.** Prompt built from the codex blocks (§11), all official drawings attached as references, Helt Nøtta hanging from the pine above the family (he stays wild).
+
+| Image | Original | Verdict |
+|---|---|---|
+| Group, version A | O6q1Czpynm (`nan-gjengen-gruppe-v1-a`) | One world, but the drum is a conga, Jakob in shorts, Lubomir in a beard |
+| Group, version B | IfGcibytvE (`nan-gjengen-gruppe-v1-b`) | Best composition; drum is a **djembe** (on the never-list) |
+| B with Jakob's keeper trousers fixed | SyEqmt8Ub8 (`nan-gjengen-gruppe-v2-b-beste-hittil`) | Best so far; the djembe and the beard stayed |
+| Fix attempt that redrew everything | N21sHFm6D9 (`nan-gjengen-gruppe-v2-a-mistet-alle`) | Never use: a blue jay (American), Helt Nøtta without his cape, generic faces |
+
+**What the test showed:**
+1. **The world holds.** Paper, grain, halftone, dusk light: the people sit naturally in Helt Nøtta's printed world.
+2. **But the model gets there by redrawing the family in style A**, and canon leaks: likeness, the facial hair, the keeper kit.
+3. **Hasselhoff can't be held in a many-character scene.** The model swaps in a djembe or conga every time, and edits don't remove it.
