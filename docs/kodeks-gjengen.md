@@ -179,3 +179,25 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 1. **The world holds.** Paper, grain, halftone, dusk light: the people sit naturally in Helt Nøtta's printed world.
 2. **But the model gets there by redrawing the family in style A**, and canon leaks: likeness, the facial hair, the keeper kit.
 3. **Hasselhoff can't be held in a many-character scene.** The model swaps in a djembe or conga every time, and edits don't remove it.
+
+**Round 2, 5 Dec 2026: composed from layers.** Lego's choice ("with helt nøtta and nøtteskrike"). Nobody is redrawn: the background plate is a new style-A drawing, and every character is their own canonical cut-out.
+
+| Layer | Source | Note |
+|---|---|---|
+| Plate: svaberg at dusk, campfire, pine with long branch, Nøtteskrike on the low bough | 79FKEZCJAL (`nan-gjengen-plate-svaberg-skrike-v1`) | An edit of the empty plate 79FKfGHJAL with the official jay as reference. She is drawn *into* the plate, because a cut-out jay brings her own twig, which floated |
+| Lubomir with Hasselhoff | fH0pzsKCDY (cut-out of 0ey6ljrTfW) | 0.60 × image height; faces the fire |
+| Barbora | ks8hQPw16B | 0.95 × Lubomir **[assumption: her real height is unknown]** |
+| Jakob | lJfQk3bgv9 | 0.66 × Lubomir (a 6-year-old) |
+| Helt Nøtta | rgo7R33xtc (web hero v2), with his snowy branch masked away | His paw grips the plate's own pine branch; he faces left toward the group |
+| **Result** | **ov2YRhg829 (`nan-gjengen-gruppe-komp-v1`, 2528 × 1696)** | **[proposed]** |
+
+Not used: empty grey plate aFcDGxBfSh, alternative jay plate TdPiJtrVNR, jay single poses TdPiwagVNR / KLohpyBkqp (cut-out ks8vdVt16B).
+
+Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0, G 0.95, B 0.86) and slightly darker; soft brown contact shadows; firelight glow; one shared grain over everything; cream border restored from the plate.
+
+**Story in the frame:** the jay calls from the left, Lubomir answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Jakob guards the goal by the pine. The upper-left sky stays calm, ready for type.
+
+**Known issues:**
+- Helt Nøtta's jar has a blank label: put the real Mandelykke label on it before any publishing (same method as Lubomir's jar).
+- Hasselhoff here is the drum from 0ey6ljrTfW, which is still proposed (lacing sparser than the real drum).
+- The figures are cleaner than the plate (no halftone in shadows). Acceptable for a cohesion test; for print, add a halftone pass.
