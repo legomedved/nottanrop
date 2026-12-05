@@ -15,7 +15,8 @@ Each family member resembles the real person enough that people who know them re
 
 **Shared sign:** a knotted scarf striped in the cape colours (red, orange, cream, brown). [proposed]
 **Helt Nøtta stays wild:** he never comes inside their house; they meet outdoors. [proposed]
-**Drawing style for the family:** fine ink line and hatching with flat colour, as in the family's original sheets. This is a step closer to illustration than Helt Nøtta's style A. Cohesion with him is tested in the group image (design step 3). [decided by choosing Jakob's sheet, 4 Dec 2026]
+**Drawing style for the family: Lubomir's line is the standard.** [decided 5 Dec 2026: "lets stick to my type of lines, same hatching for all"]
+A clean, bold brown-black outline, sparse and confident hatching, flat colour fills, soft shading. Less fine cross-hatching than Jakob's first sheet. Every family member is drawn in it. How: attach Lubomir's canonical drawing as the style reference ("Image 2 is the style master: copy its line weight…"). Cohesion with Helt Nøtta is still tested in the group image (design step 3).
 
 ### Jakob: the goalkeeper, Nøtteskrike's apprentice
 
@@ -40,7 +41,9 @@ Each family member resembles the real person enough that people who know them re
 
 | Pose | Original | Cut-out |
 |---|---|---|
-| Goalkeeper, hands on hips, foot on ball (**canonical v1**) | gOCoit2SXO (`nan-jakob-keeper-kanon-v1`) | bxXDHbW5Y2 (`nan-jakob-keeper-kanon-v1-utklipp`) |
+| Goalkeeper, hands on hips, foot on ball, **in Lubomir's line**: candidate A (more of v1's hatching) | 1lIvXu0r4r (`nan-jakob-keeper-lubomir-strek-a`) | — |
+| Same, candidate B (cleanest line, closest to Lubomir) [proposed as v2] | gOCFhKtSXO (`nan-jakob-keeper-lubomir-strek-b`) | — |
+| Goalkeeper, hands on hips, foot on ball (canonical v1, fine hatching; replaced by v2 once Lego picks) | gOCoit2SXO (`nan-jakob-keeper-kanon-v1`) | bxXDHbW5Y2 (`nan-jakob-keeper-kanon-v1-utklipp`) |
 | Same face, green football kit (face round) | 8aA4FFpIrU | — |
 | Earlier squirrel-folk sheet (superseded, drawing base) | 0eOW2s5TfW (`nan-ekorn-jakob`) | — |
 
@@ -61,22 +64,41 @@ Each family member resembles the real person enough that people who know them re
 | Props | Copper-orange headphones around the neck (the dispatch headset); wooden **drumsticks** in his right hand; a Mandelykke jar in his left. |
 | Not his | The orange **nutcracker** belongs to Helt Nøtta only. Never put it in Lubomir's hand. [proposed] |
 | The drum | **Hasselhoff**, his real 50 cm Ugandan drum, the biggest of a trio, for special occasions. Not drawn yet: waiting for a photo. Never invent a generic drum. [decided] |
-| Line style | Cleaner and bolder outline than Jakob's finer hatching. Lego chose this version over the one closest to Jakob's style. The group image tests whether the two sit together. |
+| Line style | **The family standard** (see 5c). Lubomir's canonical drawing is the style reference for everyone. |
 
-**The jar rule.** The canonical drawing has a **blank label on purpose** (cream with an orange band, no letters). AI lettering misspelled the brand (*Nottanrop*, without the ø) in every try. When the drawing is used, lay the real label art over the jar. Never regenerate text on it.
+**The jar rule.** The canonical drawing has a **blank label on purpose** (cream with an orange band, no letters). AI lettering misspelled the brand (*Nottanrop*, without the ø) in every try. Lay the real label art over the jar in post. Never regenerate text on it.
+
+**The real label source:** artifact *Nøttanrop – Emballasjesystem 2027*, file `project/Mandelykke-Master.dc.html`, composite asset `694d98d9386a8876368b2bd6d435fe3d` (Mandelykke 700 g print master, 1098 × 581 px). The front panel used on the jar is the crop x 335–765, y 24–236 (logo, *Nøttanrop*, *Mandelykke*). Method: crop the front panel → cylinder-warp it (edges compressed like a round jar) → perspective-fit it to the label area → **multiply** it only onto the drawing's cream pixels, so fingers and ink outlines stay on top. Done at 2× the drawing's size so the lettering holds. Result: `nan-lubomir-utrykning-kanon-v1-ekte-etikett` (CqTpWwhEEy, 1696 × 2528).
+At jar size *Nøttanrop* is about 1 mm tall in print; the ø is there but reads small. That is honest: it's the real label, scaled.
 
 **Pose library (Magnific, project "& nan - Nøttanrop"):**
 
 | Pose | Original | Cut-out |
 |---|---|---|
 | Standing, drumsticks and jar, blank label, black lid (**canonical v1**) | 1lIB71lr4r (`nan-lubomir-utrykning-kanon-v1`) | bxXpSna5Y2 (`nan-lubomir-utrykning-kanon-v1-utklipp`) |
+| Same, **real Mandelykke label composited** (use this one where the jar shows) | CqTpWwhEEy (`nan-lubomir-utrykning-kanon-v1-ekte-etikett`) | — |
 | Same, with the AI label (don't use; kept as the source of the face) | mEnAQ1bhJQ (`nan-lubomir-utrykning-kanon-v1-ai-etikett`) | — |
 | Earlier squirrel-folk sheet (superseded, drawing base) | Do9Vng7pcl (`nan-ekorn-lego`) | — |
 
 No likeness photos were used: the face comes from Lego's own earlier sheet, and he confirmed it.
 
 ### Barbora: the source
-*Not drawn yet.* See the design doc. Settled so far: no freckles drawn.
+
+| | |
+|---|---|
+| Status | **Two candidates, round 1** (5 Dec 2026). Waiting for Lego's and Barbora's pick. Barbora approves her own face. |
+| Drawing base | Her squirrel-folk sheet `nan-ekorn-barbora` (SyCl1oDUb8), squirrel traits removed, redrawn in Lubomir's line. |
+| Face | Warm brown eyes, defined brows, soft knowing closed-mouth smile, plum lipstick. **No freckles.** [decided] No likeness photos used yet. |
+| Hair | Long, straight, chestnut with copper ends. |
+| Clothes | Black jacket embroidered with fruit (apples, grapes, pomegranates), mango-gold knotted top, enamel collar necklace in plum and cream, thin gold hoops, dark trousers rolled at the ankle, brown lace-up boots. [proposed, from her sheet] |
+| Prop | Vintage film camera, **no brand name on it**. [proposed] |
+| Role | The source: the kitchen at Vinterbro, the stone mill. [proposed] |
+
+| Pose | Original | Cut-out |
+|---|---|---|
+| Standing, camera at chest height, candidate A | IfGWRDCtvE (`nan-barbora-kilden-v1-a`) | — |
+| Same, candidate B | P35rFgz42C (`nan-barbora-kilden-v1-b`) | — |
+| Earlier squirrel-folk sheet (drawing base) | SyCl1oDUb8 (`nan-ekorn-barbora`) | — |
 
 ## 5b. Nøtteskrike
 *Not drawn yet.* She. See the design doc.

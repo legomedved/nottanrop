@@ -43,6 +43,7 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **His real everyday outfit** (from the photos) is a candidate alternative to the football kit: olive-green softshell with small yellow diggers, navy trousers, aqua rubber boots, navy backpack. Both fit the inks.
 - **Age:** six, as on his sheet. [from sheet]
 - **Kit: goalkeeper.** Yellow jersey with black panels, long black padded goalkeeper trousers, goalkeeper gloves, cream socks, dark boots, plus the **acorn whistle** on a cord. [decided 4 Dec] In ink terms: yellow = mango gold `#FFB02E`, black = brown-darkest `#1B1108` (never pure black). [proposed]
+- **Line style:** Lubomir's line is the family standard (decided 5 Dec); Jakob is being redrawn in it.
 - **Drawing base:** the earlier sheet *nan-ekorn-jakob* (pose with hands on hips, foot on the ball), with the face redrawn from the photos and the squirrel traits removed. [decided 4 Dec]
 - **Job:** when Nøtteskrike screams, he's the one who hears her and blows the acorn whistle.
 - **Face rule:** a real, lively child, but natural-size eyes and a closed or small smile in canonical poses. No open-mouth grin on the sheet. This keeps Barbora's veto on childish illustration. [proposed]
@@ -118,6 +119,6 @@ Exact prompt wording, number of variants per round, which existing jay photos to
 
 ## Open questions for Lego (to settle before step 2)
 1. ~~Freckles~~ settled: none drawn for either.
-2. Likeness source: real photos for Jakob (shared 4 Dec). Lubomir and Barbora: still open.
+2. Likeness source: real photos for Jakob (shared 4 Dec). Lubomir: his own earlier sheet (confirmed). Barbora: her earlier sheet so far; photos if she wants a closer likeness.
 3. A photo of Hasselhoff.
 4. Is there a date this must be ready for?
