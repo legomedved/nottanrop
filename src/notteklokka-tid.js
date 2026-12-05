@@ -1,0 +1,33 @@
+// Nøtteklokka: time and geometry for the turned dial (midnight at the top). Pure maths, no DOM.
+// The static clock (dagklokka.js) keeps midday at the top; this dial is turned half a revolution.
+
+// The living clock is off until this is flipped; ?klokke=levende or window.NAN_KLOKKE_LEVENDE overrides it.
+export const LEVENDE_STANDARD = false;
+
+// degrees clockwise from the top: midnight 0, 06:00 90, midday 180, 18:00 270
+export function vinkelNatt(t) {
+  return (((t / 24) * 360) % 360 + 360) % 360;
+}
+
+// the whole hour (0-23) of the nearest dot to an angle in degrees
+export function timeFraVinkel(a) {
+  return ((Math.round(a / 15) % 24) + 24) % 24;
+}
+
+// weights 0-1 for the sky: moon by night, glitter by day, sun at the 06 and 18 crossings (linear within 1 h)
+export function himmellegeme(t) {
+  for (const senter of [6, 18]) {
+    const d = t - senter;
+    if (Math.abs(d) <= 1) {
+      const glitter = senter === 6 ? (d + 1) / 2 : (1 - d) / 2;
+      return { maane: 1 - glitter, glitter, sol: 1 - Math.abs(d) };
+    }
+  }
+  return t > 6 && t < 18 ? { maane: 0, glitter: 1, sol: 0 } : { maane: 1, glitter: 0, sol: 0 };
+}
+
+// Is the living clock on? Window flag first, then the URL, then the default.
+export function levendeKlokke(loc, w) {
+  if (w && typeof w.NAN_KLOKKE_LEVENDE === "boolean") return w.NAN_KLOKKE_LEVENDE;
+  return new URLSearchParams((loc && loc.search) || "").get("klokke") === "levende" || LEVENDE_STANDARD;
+}

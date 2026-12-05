@@ -24,6 +24,8 @@ import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
 import { pynt } from "./pynt.js";
 import { monterKlokke } from "./dagklokka.js";
+import { aktiv } from "./aktiv.js";
+export { aktiv };
 
 const scriptSrc = document.currentScript && document.currentScript.src;
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
@@ -101,15 +103,6 @@ export function applySlots(root, cfg) {
     res[skjul ? "hidden" : "shown"].push(navn);
   });
   return res;
-}
-
-// Where the universe runs. Until Lego says yes it runs only on the Webflow staging domain and on local test pages, so a
-// site-wide publish (by anyone) cannot put it on the live domains. Go-live: window.NAN_PU_PAA = true, or widen this test.
-export function aktiv(loc, w) {
-  if (w && w.NAN_PU_PAA === true) return true;
-  if (w && w.NAN_PU_PAA === false) return false;
-  const h = (loc && loc.hostname) || "";
-  return (loc && loc.protocol === "file:") || h === "localhost" || h === "127.0.0.1" || /\.webflow\.io$/.test(h);
 }
 
 // The template's own sections, kept for a jar whose Produktunivers CMS item is not there yet.
