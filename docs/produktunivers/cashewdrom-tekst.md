@@ -68,7 +68,7 @@ The slot stays hidden; Helt Nøtta asleep on the shelf is the creature of this p
 
 | Ingredient | Why (one line) | Source |
 |---|---|---|
-| Cashewnøtter | Den myke, runde smaken. Vi rister dem lett. | [side] ("Vi rister den lett, så den blir myk og rund heller enn skarp") |
+| Cashewnøtter | Den myke, runde smaken. Vi rister dem lett. | [side] ("Vi rister den lett, så den blir myk og rund heller enn skarp") · [etikett]: «Tørristede cashewnøtter», so the roasting is on the label; "lett" is still a company fact |
 | Kokosnøtt | Den milde, tropiske sødmen. Fra Sri Lanka. | [side] |
 | Rørsukker | Litt. Ikke mer. | [side] ("En liten mengde uraffinert rørsukker fra Brasil") |
 | Havsalt | En klype, så du kjenner nøtta. | [side] |
@@ -76,7 +76,7 @@ The slot stays hidden; Helt Nøtta asleep on the shelf is the creature of this p
 Notes for Lego:
 1. The page's "Cashewdrøm er ikke en ekte nøtt, men kjernen i en steinfrukt": sources say the nut is the seed of a
    drupe (Wikipedia) and "kasjunøtten" is «frøet» (SNL). The line holds.
-2. "uraffinert" and "rister den lett" are company facts **[bekreft]**.
+2. "uraffinert" and "lett" (how lightly) are company facts **[bekreft]**; that the nuts are roasted is on the label («Tørristede cashewnøtter»).
 3. Lego (2 Dec): "the only processing is just cracking and baking". Lovely, but "baking" here means roasting, and the
    stone grinding is processing too. Keep it out unless Lego wants it phrased as the steps themselves.
 

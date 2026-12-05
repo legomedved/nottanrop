@@ -84,7 +84,10 @@ function check(name, ok, detail) {
           const sky = NP.himmelBak(hero, P) ? himmel : [NP.lysstyrke(getComputedStyle(hero).backgroundColor)];
           const k = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
           return [...hero.querySelectorAll(".section-produkt-hero_text *")].filter((e) => e.getBoundingClientRect().height > 0 && [...e.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim()) && !e.closest(".nan-kjop_add"))
-            .map((e) => { const l = NP.lysstyrke(getComputedStyle(e).color); return [e.textContent.trim().slice(0, 24), Math.round(Math.min.apply(null, sky.map((b) => k(b, l))) * 10) / 10]; }); })(),
+            .map((e) => { const l = NP.lysstyrke(getComputedStyle(e).color);
+              // a line on its own fill inside the text (the shop's chosen size chip) reads on that fill, not the sky
+              let eget = null; for (let n = e; n && n !== hero; n = n.parentElement) { const bc = getComputedStyle(n).backgroundColor, a = bc.match(/(?:rgba\([^)]*,|\/)\s*([\d.]+)\)$/); if (bc !== "transparent" && (!a || +a[1] >= 0.9)) { eget = NP.lysstyrke(bc); break; } }
+              return [e.textContent.trim().slice(0, 24), Math.round(Math.min.apply(null, (eget !== null ? [eget] : sky).map((b) => k(b, l))) * 10) / 10]; }); })(),
         blekkTo: (() => { const NP = window.NanProduktunivers, d = document.createElement("section");
           const a = NP.heroBlekk(d, { himmel: "linear-gradient(180deg, #1f2a44, #44557a)" }) !== null && d.getAttribute("data-nan-blekk");
           NP.heroBlekk(d, { himmel: "linear-gradient(180deg, #f6c3ad, #ffb48a)" }); return [a, d.getAttribute("data-nan-blekk")]; })(),

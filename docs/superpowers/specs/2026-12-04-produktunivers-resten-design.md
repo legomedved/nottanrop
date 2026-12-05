@@ -154,3 +154,25 @@ Captured in the first spec (section 8) and Lego's 2 Dec story; each gets its own
   opened). Skygge: Vietnamese cashews are on the US child labour list (2012 survey data); whether this jar carries a
   shadow at all is Lego's call, given its mood.
 - **Mobile crops** left 40–45 % empty sky instead of the asked 30 %; fix in the final crop. **[note]**
+
+**Decided 5 Dec [Lego]:** direction **A, Natt**; our cashews are grown in Vietnam (so the window shows a Vietnamese
+cashew orchard, region unnamed); the shadow slot stays; Timen heading «Lyst på natta» (his); a night hero line wanted
+(options sent); the shop is open, no opening notice.
+
+**Final art, on staging 5 Dec** (Magnific folder as Sunntella): room 6Ar1HR4iJO's final, outpainted three times on
+desktop (bare wall left bxXId4O5Y2, plate rail above IfGWzYdtvE, counter front and drawers below 8aAYnGvIrU), a stray
+chair-back cloned out each time; window keyed (pure cyan). Plates: Vietnamese orchard at eight in the morning, and the
+shared Nesodden line plate reprinted in night ink (multiply). Cut-outs belong to this jar only (Helt Nøtta asleep,
+the half-empty jar from the real 230 g label). Mobile layers about 334 KB.
+
+**Lessons (they apply to every jar from here):**
+- **Measure the hero on staging, not the prototype.** The live shop block (sold-out size, preorder box, old-label
+  sizes) made this hero about 1200 px tall at 1280–1440; a 2:1 plate cover-fitted to that height pushed the pantry and
+  jar under the text, and the prototype never showed it. Rule of thumb: every scene layer within about 0.6
+  plate-heights of the plate's right edge keeps it clear of the 38 % text column down to 1280.
+- **The bottom drip eats about the last 10 % of the hero.** Nothing that matters below 85 % of the plate: paint
+  something there that may be covered (drawers, water).
+- **A night sky turns the hero's ink cream only where the scene is behind the text** (`himmelBak`: the stage covers
+  the text, or our sky paints the section). On the live site the jar's Webflow world paints the hero section at every
+  width; on a phone the text sits below the band on that colour (light aqua here, where cream read 1.2:1). The
+  contrast test now measures every line against what is really behind it, its own opaque fill first.
