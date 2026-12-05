@@ -139,15 +139,16 @@ A Eurasian jay (*Garrulus glandarius*), **she**, the siren. Drawn from real phot
 
 | | |
 |---|---|
-| Status | **Sheet round 3, candidate A proposed** (5 Dec 2026). Lego asked for a stronger line and "more vibrancy in colours, just a little more warmth". |
+| Status | **Canonical v1** [decided 5 Dec 2026]: round 3 A. Lego asked for a stronger line and "more vibrancy in colours, just a little more warmth", then: "it's good now". |
 | Markings | Warm, glowing pinkish-brown body (saturated camel and almond, a touch of warm rose; **not lilac, not pastel, not neon**) [decided 5 Dec: more vibrant, a little warmer], pale streaked crown that rises in alarm, bold black moustache stripe, pale eye, pale throat, white rump, black tail, black flight feathers with a white patch. |
-| Wing patch | **Aqua-green `#98B8AF` with dark brown bars**, instead of nature's blue. [proposed, the design's default; blue only if Lego says the aqua is wrong] |
+| Wing patch | **Aqua-green with dark brown bars**, instead of nature's blue (`green-dark #98B8AF` as the target ink). [decided 5 Dec 2026: Lego briefly asked for the real blue, then kept the sheet as it is. Two blue versions exist for comparison, not chosen.] |
 | Line | The family line (Lubomir's drawing as style master), with ink strokes for feathers and hatching in the shadows. Round 1 came out thin and pastel, like a bird guide; round 2 added outline, hatching and warmth; round 3 pushed line and colour further on Lego's ask. |
 | Never | Eyelashes, big glossy eyes, smile, open-beak "grin" (an open beak means a scream, only in alarm), clothing, human gestures, speech bubbles with AI lettering. |
 
 | Sheet | Original |
 |---|---|
-| Five views: perched side, three-quarter, alarm scream, flight, wing close-up (**round 3 A, proposed**) | LwvudzIswO (`nan-notteskrike-ark-v3-a`) |
+| Five views: perched side, three-quarter, alarm scream, flight, wing close-up (**canonical v1**, round 3 A) | LwvudzIswO (`nan-notteskrike-kanon-v1`) |
+| Same, wing patch in the real blue (not chosen, unreviewed) | YM74x93WeC, XmRzOYIBfo (`nan-notteskrike-ark-v3-bla-*-ikke-valgt`) |
 | Round 3 B (redrew her into a pink finch-like bird, lost the white rump and black tail; never use) | KLohT3Ekqp (`nan-notteskrike-ark-v3-b-feil-anatomi`) |
 | Round 2 A (cooler, lighter line; superseded) | 1lIvHKnr4r (`nan-notteskrike-ark-v2-a`) |
 | Same, round 2 B (pinker) | fH0DIvZCDY (`nan-notteskrike-ark-v2-b`) |

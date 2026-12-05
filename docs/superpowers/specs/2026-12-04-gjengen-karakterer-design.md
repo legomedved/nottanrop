@@ -115,7 +115,7 @@ Exact prompt wording, number of variants per round, which existing jay photos to
 - **Approval first.** (Lego asked to start with Jakob on 4 Dec, so his sheet goes ahead.) Nothing else is generated and the codex isn't touched until Lego and Barbora approve this document. Rejected [proposed] items are changed here first.
 - **Codex edits.** The art-direction skill is managed outside the repo. Steps 0 and 5 write the new sections as a ready-to-paste file, `docs/kodeks-gjengen.md`, and Lego updates the skill from it. Until then, that file is the canon.
 - **Hasselhoff without a photo.** Lubomir's sheet is drawn without the drum (headphones and drumsticks only). Hasselhoff is added in a separate round once the photo arrives. The group image and panel 4 wait for it. A generic drum is never invented.
-- **Wing patch.** Aqua first. Blue only if Lego, looking at the jay's sheet, says the aqua is wrong. The §3 inks entry is written after that sheet is chosen, not before.
+- **Wing patch.** Aqua first. Blue only if Lego, looking at the jay's sheet, says the aqua is wrong. **Settled 5 Dec: aqua stays** (canonical v1). The §3 inks entry can now be written: wing patch = `green-dark #98B8AF` with `brown-darkest` bars.
 
 ## Open questions for Lego (to settle before step 2)
 1. ~~Freckles~~ settled: none drawn for either.
