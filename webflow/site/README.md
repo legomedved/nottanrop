@@ -42,7 +42,7 @@ template SVGs, the home mask PNG and `drip-seams.js` / nanfix7.
 - **v3.2 (3 Dec):** a shaded last section (a gradient or a multiply grain, like the FAQ teaser) drips its own drops over the footer strip, so its ink and grain run on into them; one flat colour can't match an angled gradient. Drips also re-runs when another script adds or removes a section later (Passer godt med on product pages loads after drips and left a brown footer band under a cream section).
 - **v3.3 (5 Dec): edge hook.** Any stylesheet can give one seam another edge without overriding the mask: set `--nan-drip` (the tile, an image where black is kept and the drops hang down) and `--nan-drip-w` (the tile width) on the dripping section, e.g. `.nan-pu-seksjon.nan-drips{--nan-drip:url(...riv.svg);--nan-drip-w:420px}`. Height (`--nan-drip-h`), padding, offsets and layering stay with drips.js. Defaults are unchanged.
 
-## hyllekort.js (nanhyllekort 0.5.0)
+## hyllekort.js (nanhyllekort 0.5.1)
 The product cards (`.produkt-kort[data-verden]`) wherever they appear: /produkter, home, and the «Passer godt med» row on
 product pages (injected late; a MutationObserver picks it up). Applied as a page script on those three pages (the site
 footer block is full at 15).

@@ -1,4 +1,4 @@
-/* Nøttanrop · hyllekort v0.5 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
+/* Nøttanrop · hyllekort v0.5.1 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
    Every product is an ecosystem: the plate carries one specimen from the life around the nut — its creature where the
    product universe has sourced one, otherwise the plant — with a typed herbarium label. The plate is one flat ink,
    nothing else; the recipe is drawn with the house ingredient illustrations instead of the shared tags, and the shared
@@ -286,7 +286,7 @@
     });
   }
 
-  var ren=/^\/product\//.test(location.pathname); // product pages carry their own claims
+  var ren=/^\/produkt?\//.test(location.pathname); // product pages carry their own claims
   function run(){
     if(!D.getElementById('hk-css')){ var st=D.createElement('style'); st.id='hk-css'; st.textContent=css; D.head.appendChild(st); }
     var ks=[].slice.call(D.querySelectorAll('.produkt-kort[data-verden]:not(.hk)')), lists=[];
