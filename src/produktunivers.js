@@ -196,7 +196,7 @@ export function heroBlekk(section, cfg) {
 // template change), it closes the spine instead.
 // The cards arrive late on the live template: webflow/butikk/produktside.js builds section.nan-relatert only when the
 // reader nears the facts (an IntersectionObserver, 1200 px ahead), and never for a jar without related products. So the
-// clock closes the spine first and moves above the cards when they appear (off-screen, ahead of the reader). Never give
+// clock waits where they will land and steps above them when they appear (off-screen, ahead of the reader). Never give
 // the clock a class containing "section-produkt": produktside.js would anchor the cards after it.
 export const RELATERT = "section.nan-relatert";
 function maling(n) {
@@ -211,8 +211,13 @@ export function flyttKlokke(root) {
   const over = (rel) => { rel.before(t); const c = maling(rel); if (c) t.style.backgroundColor = c; };
   const rel = root.querySelector(RELATERT);
   if (rel) { over(rel); return "relatert"; }
+  // wait where the cards will land (produktside.js puts them after the last .page_wrapper > section.section-produkt*),
+  // so the clock never jumps over the template's closing sections when they come; at least after the spine's last slot
   const vist = [...root.querySelectorAll("[data-nan-slot]")].filter((n) => n !== t && !n.hidden);
-  if (vist.length) vist[vist.length - 1].after(t);
+  const mal = [...root.querySelectorAll('.page_wrapper > section[class*="section-produkt"]')].filter((n) => n !== t);
+  const a = vist[vist.length - 1], b = mal[mal.length - 1];
+  const anker = !a ? b : !b ? a : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? b : a;
+  if (anker) anker.after(t);
   const vakt = new MutationObserver(() => {
     const r = root.querySelector(RELATERT);
     if (r) { vakt.disconnect(); root.__nanKlokkeVakt = null; over(r); }

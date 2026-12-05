@@ -323,6 +323,15 @@ function check(name, ok, detail) {
       if (crop === "desktop") check("clock: no clock on a jar without its Produktunivers item", await p.evaluate(() => !document.querySelector(".nan-klokke")));
       await ctx.close(); continue;
     }
+    // the cards arrive late on the live page (produktside.js, when the reader nears the facts): until then the clock waits
+    // where they will land, after the last section-produkt, so it never jumps over content when they come
+    if (urlArg && crop === "desktop") {
+      const venter = await p.evaluate(() => { const t = document.querySelector('[data-nan-slot="time"]'), s = document.querySelectorAll('.page_wrapper > section[class*="section-produkt"]');
+        return { rel: !!document.querySelector("section.nan-relatert"), forrige: t && t.previousElementSibling === s[s.length - 1], navn: t && t.previousElementSibling && t.previousElementSibling.className }; });
+      if (!venter.rel) check("place: before the cards come, the clock waits where they will land", venter.forrige, venter);
+      await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      for (let i = 0; i < 30 && !(await p.evaluate(() => !!document.querySelector("section.nan-relatert"))); i++) await new Promise((res) => setTimeout(res, 500));
+    }
     const r = await p.evaluate(() => {
       const k = document.querySelector(".nan-klokke"), ur = k && k.querySelector(".nan-klokke_ur");
       const as = k ? [...k.querySelectorAll(".nan-klokke_navn a[href]")] : [];
@@ -398,10 +407,10 @@ function check(name, ok, detail) {
       const t = document.querySelector('[data-nan-slot="time"]'); let f = t && t.previousElementSibling;
       while (f && (f.hidden || f.getBoundingClientRect().height === 0)) f = f.previousElementSibling;
       const P = window.NanProduktunivers;
-      return { plass: P.flyttKlokke ? P.flyttKlokke(document) : "mangler", forrige: f ? f.getAttribute("data-nan-slot") : null, klokke: !!document.querySelector(".nan-klokke_viser") };
+      return { plass: P.flyttKlokke ? P.flyttKlokke(document) : "mangler", forrige: f ? f.getAttribute("data-nan-slot") || f.className : null, klokke: !!document.querySelector(".nan-klokke_viser") };
     });
     r2.feil = feil.filter((e) => !/l is not a function/.test(e));
-    check("place: no relatert section → end of the spine, no error", r2.plass === "slutt" && r2.forrige === "gave" && r2.klokke && r2.feil.length === 0, r2);
+    check("place: no cards yet → the clock waits where they will land (after the facts), no error", r2.plass === "slutt" && r2.forrige === "section-produkt-fakta" && r2.klokke && r2.feil.length === 0, r2);
     // the cards arrive late (produktside.js builds section.nan-relatert when the reader nears the facts): the clock follows
     const sen = await p.evaluate(async () => {
       const rel = document.createElement("section"); rel.className = "nan-relatert"; rel.style.background = "#f5e0c6"; rel.innerHTML = "<h2>Passer godt med</h2>";
