@@ -61,8 +61,8 @@ it does not need to be mentioned.
 `data-nan-kilde`: https://snl.no/pistasjn%C3%B8tter
 
 **Region not named.** Rafsanjan (Kerman province) is the best-known pistachio region (Wikipedia «Rafsanjan»: «the
-biggest producer of pistachios in the world»), but we don't know that our pistachios come from there. **[bekreft]**:
-Lego, do you know the region?
+biggest producer of pistachios in the world»), but we don't know that our pistachios come from there. [Lego, 5 Dec]:
+"no idea about region now". So: Iran, no region.
 
 ## 4. Skapningen (`skapning`): hidden for now [KILDE MANGLER]
 
@@ -75,12 +75,12 @@ does not say so and no other source has been read. Slot stays hidden.
 |---|---|---|
 | Pistasj, 85 % | Ristet, fra Iran. Det meste av glasset. | [side] ("85 % ristet pistasj"; "Pistasj fra Iran, ristet.") |
 | Kakaosmør | Holder kremen samlet, så den ikke skiller seg. Uten kakaosmak. | [Lego, 2 Dec]: "a good deodorized cocoa butter … even without the like the smell of cocoa", "so that it doesn't … break down" |
-| Rørsukker og jaggery | To sukkere: et lyst og et mørkt. | [Lego, 2 Dec]: "we chose two types of sugar"; light cane and dark jaggery [side] **[bekreft which is which on the label]** |
+| Mørkt og lyst rørsukker | To sukkere: et mørkt, brunt for dybde og et lyst for renhet. | [Lego, 2 Dec]: "we chose two types of sugar" · [Lego, 5 Dec]: "dark brown cane sugar, bright cane sugar, not jaggery". The live page said jaggery in seven places; corrected in the CMS 5 Dec (see below) |
 | Olivenolje | Ikke deodorisert, så du kjenner smaken. | [Lego, 2 Dec]: "the best supreme quality of the olive oil that is not deodorized" |
 | Havsalt | En klype. | [side] |
 
-Note: "deodorised cocoa butter" and "non-deodorised olive oil" are production facts from Lego, not on the label; that
-is fine as company voice, but Lego should confirm he wants them on the page.
+Note: "deodorised cocoa butter" and "non-deodorised olive oil" are production facts from Lego, not on the label.
+**Approved for the page [Lego, 5 Dec]: "they will go on the page".**
 
 ## 6. Slik lages det (`prosess`)
 
@@ -128,7 +128,7 @@ Notes:
 
 ---
 
-## Hero directions (sketches 5 Dec, for Lego to pick)
+## Hero directions (sketches 5 Dec): **B chosen [Lego, 5 Dec]: "b - fjorden, gylden time"**
 
 - **A, Juveleren:** a 1960s kitchen at golden hour, sun shafts across the wall. Helt Nøtta on the table holds a spoon
   of Pistasjel up to the light like a jeweller; loupe, split pistachios, linen. The window: the fjord in gold over rows
@@ -137,6 +137,19 @@ Notes:
   glowing through the green; croissant on an enamel plate. The far shore turns into the Iranian orchards.
 
 Both: lettering on the jar is AI-drawn and gets replaced with the real label in the final art.
+
+**The colour [Lego, 5 Dec]:** "as olive pistasj green as it gets", "very prominent color for such a small jar - needs
+attention". The cream is drawn in the pistasj ramp's olive end (#939858 body, #b8be6e light, #4a4c2c shadow; matcha
+olive #7FA233 stays Cashewdrøm med matcha's), and it is the most saturated thing in the frame.
+
+## Jaggery corrected (5 Dec)
+
+Lego: no jaggery, two cane sugars. The live site said jaggery on two pages (sitemap crawl, all 99 URLs): `/produkt/pistasjel`
+(fields beskrivelse, smaksnotat, ingrediensliste, ingrediens-3-tittel/-tekst, panel-1-tekst, seo-beskrivelse) and
+`/notteverden/pistasj` (beskrivelse-norsk). All eight fields now say mørkt/lyst (brunt) rørsukker in the CMS; the
+items still need publishing. The ingredient list now reads «…kakaosmør, rørsukker, mørkt rørsukker, olivenolje,
+havsalt»: **the printed label must say the same.** Left as is: the Nøtteverden art manifest's jaggery illustration
+(not used by any page).
 
 ## Sources read
 

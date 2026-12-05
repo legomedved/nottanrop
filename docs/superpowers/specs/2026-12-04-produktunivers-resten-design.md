@@ -179,8 +179,8 @@ the half-empty jar from the real 230 g label). Mobile layers about 334 KB.
 
 **Recoloured 5 Dec [Lego]:** the wall was "too dark and … not resembling the brand color", wanted "some of nan blue".
 The blue-hue pixels of both crops were gradient-mapped onto a teal ramp (#26363d → #557178), luminance capped so the
-cream text still reads at 4.5:1; `himmel` follows. On staging. An aqua ramp (#2b3634 → #5d716b) is the alternative; a
-one-line swap if Lego picks it.
+cream text still reads at 4.5:1; `himmel` follows. Teal went to staging first; Lego chose the aqua ramp (#2b3634 → #5d716b): "cashewdrøm aqua,
+like coconut". Aqua is what ships.
 
 ### 7.2 Pistasjel (5 Dec): Lego's story played back, sketches, facts
 
@@ -203,3 +203,8 @@ one-line swap if Lego picks it.
 - **Copy and sources:** `docs/produktunivers/pistasjel-tekst.md`. Skapning hidden (wind pollination not yet sourced).
   Skygge proposed: water (Rafsanjan's orchards on groundwater only; drought 2008–2015), not labour: Iranian
   pistachio is not on the US child-labour list. Region of our pistachios unknown **[bekreft]**.
+
+**Decided 5 Dec [Lego]:** direction **B, Svaberg** ("fjorden, gylden time"); the cream "as olive pistasj green as it
+gets … very prominent color for such a small jar - needs attention"; region unknown (Iran, unnamed); cocoa butter and
+olive oil details go on the page; the sugars are dark brown and light cane sugar, **not jaggery** (corrected in the CMS
+everywhere it appeared).

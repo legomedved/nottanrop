@@ -127,7 +127,7 @@ Notes:
 
 1. Grown in Vietnam. 2. Shadow kept. 3. Timen heading: "Lyst på natta" (his), text still a placeholder for his words.
 4. Hero line, his words: «Cashew-kokos krem for de små timer.» 5. Direction **A** (Natt). 6. The wall was "too dark
-and … not resembling the brand color": recoloured to teal (staging, 5 Dec); an aqua alternative is waiting for his pick.
+and … not resembling the brand color": recoloured; of teal and aqua he chose "cashewdrøm aqua, like coconut" (staging, 5 Dec).
 
 ## Found in passing (not Cashewdrøm copy)
 
