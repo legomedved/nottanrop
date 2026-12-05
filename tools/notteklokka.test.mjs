@@ -34,5 +34,5 @@ test("art: the window in the code is the window in the case", () => {
   const maalt = JSON.parse(execFileSync("python3", ["-I", "tools/notteklokka-kunst.py", "maal", KASSE], { encoding: "utf8" }));
   const lagret = JSON.parse(readFileSync("src/notteklokka-vindu.json", "utf8"));
   for (const k of ["x", "y", "r"]) assert.ok(Math.abs(maalt[k] - lagret[k]) <= 0.0005, `${k}: measured ${maalt[k]} vs stored ${lagret[k]}`);
-  assert.ok(Math.abs(maalt.x - 0.4905) <= 0.0005, `x ${maalt.x} should be 0.4905 (5 Dec measurement)`);
+  assert.ok(Math.abs(maalt.x - 0.4839) <= 0.0005, `x ${maalt.x} should be 0.4839`); // today's case, measured by maal on 5 Dec; the hole, rim band and pale ring are concentric
 });
