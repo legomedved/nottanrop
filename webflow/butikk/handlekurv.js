@@ -255,6 +255,11 @@
     '.nan-kurv_foot{padding:1.2rem 1.4rem 1.6rem;border-top:3px solid var(--k-ink);display:flex;flex-direction:column;gap:.8rem}',
     '.nan-kurv_total{display:flex;justify-content:space-between;font:700 1.15rem/1 Dmmono,"DM Mono",monospace}',
     '.nan-kurv_note{margin:0;font:400 .8rem/1.4 Dmmono,"DM Mono",monospace;color:var(--k-ink)}',
+    '.nan-kurv_frakt{display:flex;flex-direction:column;gap:.45rem}.nan-kurv_frakt[hidden]{display:none}',
+    '.nan-kurv_frakttekst{margin:0;font:700 .9rem/1.3 Dmmono,"DM Mono",monospace;color:var(--k-ink)}',
+    '.nan-kurv_bar{height:12px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-paper);overflow:hidden}',
+    '.nan-kurv_bar>i{display:block;height:100%;width:0;background:var(--k-orange);transition:width .45s cubic-bezier(.18,.84,.24,1)}',
+    '@media (prefers-reduced-motion:reduce){.nan-kurv_bar>i{transition:none}}',
     /* the basket in the menu: Webflow's old cart button (nav-cart_button), now opening this cart */
     'html .w-commerce-commercecartwrapper{display:block!important}',
     'html .w-commerce-commercecartcontainerwrapper{display:none!important}',
@@ -313,8 +318,10 @@
         '<button type="button" class="nan-kurv_close" data-lukk aria-label="Lukk kurven">&times;</button></header>' +
         '<ul class="nan-kurv_list"></ul>' +
         '<footer class="nan-kurv_foot">' +
+          '<div class="nan-kurv_frakt" hidden><p class="nan-kurv_frakttekst"></p>' +
+            '<div class="nan-kurv_bar" role="progressbar" aria-label="Mot fri frakt" aria-valuemin="0"><i></i></div></div>' +
           '<div class="nan-kurv_total"><span>Sum</span><span data-sum>0 kr</span></div>' +
-          '<p class="nan-kurv_note">Frakt regnes ut i kassen. Du betaler hos Shopify, trygt og kryptert.</p>' +
+          '<p class="nan-kurv_note"></p>' +
           '<a class="nan-kurv_kasse" href="#">Til kassen</a>' +
         '</footer>' +
       '</section>';
@@ -370,6 +377,7 @@
       navKurv.setAttribute('aria-label', n ? 'Åpne kurven, ' + n + ' glass' : 'Åpne kurven, den er tom');
     }
     list.innerHTML = '';
+    fraktlinje(n ? parseFloat(c.cost.subtotalAmount.amount) : 0, !!n);
     if (!n) {
       list.innerHTML = '<li class="nan-kurv_tom"><img src="' + IKON + '" alt="">Kurven er tom.<br>Ved nøtt-nød: <a href="/produkter">velg et glass</a>.</li>';
       totalEl.textContent = '0 kr';
@@ -393,6 +401,27 @@
     totalEl.textContent = kr(c.cost.subtotalAmount);
     kasse.removeAttribute('aria-disabled');
     kasse.href = c.checkoutUrl;
+  }
+  // free-shipping bar and the honest fee line (threshold from NanKurvLogikk.fraktfriBelop)
+  var FRAKT = CFG.frakt != null ? CFG.frakt : 75;
+  function tall(n) { return Math.round(n).toLocaleString('nb-NO'); }
+  function fraktlinje(subtotal, vis) {
+    var terskel = fraktfriBelop(new Date(), CFG.fraktfri);
+    drawer.querySelector('.nan-kurv_note').textContent =
+      'Frakt ' + tall(FRAKT) + ' kr · fri over ' + tall(terskel) + ' kr (Norge). Du betaler trygt hos Shopify.';
+    var box = drawer.querySelector('.nan-kurv_frakt'), bar = box.querySelector('.nan-kurv_bar');
+    box.hidden = !vis;
+    if (!vis) return;
+    var gap = terskel - subtotal;
+    box.classList.toggle('is-fri', gap <= 0);
+    box.querySelector('.nan-kurv_frakttekst').textContent = gap > 0 ? tall(gap) + ' kr unna fri frakt' : 'Fri frakt. Helt Nøtta bærer pakka.';
+    bar.setAttribute('aria-valuemax', String(terskel));
+    bar.setAttribute('aria-valuenow', String(Math.round(Math.min(subtotal, terskel))));
+    bar.firstChild.style.width = Math.min(100, subtotal / terskel * 100) + '%';
+  }
+  // for the tracking layer: every add says where it came from
+  function meld(kilde, handle, variant, antall) {
+    try { d.dispatchEvent(new CustomEvent('nankurv:add', { detail: { kilde: kilde, handle: handle, variant: variant, antall: antall } })); } catch (e) {}
   }
   function busy(on) { drawer.querySelector('.nan-kurv_panel').setAttribute('aria-busy', on ? 'true' : 'false'); }
   function say(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
@@ -477,7 +506,7 @@
         var v = variants[+sel.value];
         addBtn.disabled = true; msg.textContent = '';
         add(v.id, qty).then(function (c) {
-          render(c); bump();
+          render(c); bump(); meld('produktside', conf.handle, v.id, qty);
           msg.innerHTML = qty + ' × ' + esc(p.title) + ' ' + esc(gram(v.title)) + (forhand(v) ? ' er forhåndsbestilt i kurven.' : ' ligger i kurven.') + ' <a href="#kurv">Se kurven</a>';
         }).catch(function (e) {
           fail(e);
@@ -500,6 +529,6 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) load().then(render).catch(function () {}); });
   }
 
-  window.NanKurv = { open: open, close: close, add: function (v, q) { return add(v, q || 1).then(function (c) { render(c); bump(); return c; }); } };
+  window.NanKurv = { PAR: PAR, open: open, close: close, add: function (v, q) { return add(v, q || 1).then(function (c) { render(c); bump(); return c; }); } };
   d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', start) : start();
 })();
