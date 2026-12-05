@@ -35,7 +35,12 @@ function check(name, ok, detail) {
   const page = (p) => (urlArg ? base : base + "?p=" + p);
   const b = await chromium.launch();
   const nyCtx = b.newContext.bind(b);
-  b.newContext = async (o) => { const c = await nyCtx(o); await c.addInitScript("window.__SLUG = " + JSON.stringify(SLUG)); return c; };
+  // Webflow's core needs jQuery from d3e54v103j8qbb.cloudfront.net, which sandboxed runners often can't reach
+  // ("l is not a function"). NAN_JQUERY=/path/to/jquery.min.js (3.5.1) serves it locally so interactions run.
+  const JQ = process.env.NAN_JQUERY ? require("fs").readFileSync(process.env.NAN_JQUERY, "utf8") : null;
+  b.newContext = async (o) => { const c = await nyCtx(o); await c.addInitScript("window.__SLUG = " + JSON.stringify(SLUG));
+    if (JQ) await c.route(/d3e54v103j8qbb\.cloudfront\.net\/js\/jquery/, (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: JQ }));
+    return c; };
 
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
     const ctx = await b.newContext({ viewport: vp });
