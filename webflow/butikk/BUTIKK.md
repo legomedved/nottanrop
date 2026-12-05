@@ -117,3 +117,30 @@ Now: Cashewdrøm 250 g = 10 and 400 g = 6 planned, ticked.
 
 The Headless cart's checkout link runs through the online store domain. While Online Store → Preferences →
 Password protection is on, customers land on «Opening soon» instead of the checkout. Turn it off.
+
+## Fri frakt og «Passer godt med» i kurven (5 Dec 2026)
+
+**Free shipping.** Shopify: Standard 75 kr, free from 1 200 kr (the rate, unchanged). On top, until Christmas, an
+automatic discount **«Fri frakt over 1 000 kr til jul»** (Discounts): Norway only, Standard only (shipping price up to
+75 kr, so Ekspress stays paid), from 5 Dec and **ending by itself 25 Dec 2026 00:00**. It combines with product and
+order discounts; HELTNOTTA10 is set not to combine with shipping discounts, so with that code free shipping starts at
+1 200 kr (the rate).
+
+The drawer shows «N kr unna fri frakt» and a bar, then «Fri frakt. Helt Nøtta bærer pakka.», and the fee line
+«Frakt 75 kr · fri over 1 000 kr (Norge)». Shopify won't tell the browser its rates before there's an address, so the
+site carries the threshold itself: `FRAKTFRI` at the top of `handlekurv.js` (1 000 kr until 25 Dec 00:00, then
+1 200 kr). **Change both places together.** Without a release: `NAN_SHOP.fraktfri = 899` (or a schedule
+`[{ til: '2027-…', belop: 899 }, { belop: 1200 }]`), `NAN_SHOP.frakt = 75`.
+
+**«Passer godt med» in the drawer.** Up to two paired products for what's in the cart, never one already in it.
+The smallest size, unless one size alone reaches free shipping: then the cheapest such size, tagged «→ fri frakt».
+Sold-out sizes are skipped; preorders say so. [+] adds it without leaving the drawer.
+
+**One list of pairings.** `PAR` now lives in `handlekurv.js` (`NanKurv.PAR`, override `NAN_SHOP.par`).
+`produktside.js` reads it from there and keeps its own copy only for when the cart script isn't loaded.
+
+**For tracking.** Every add fires `nankurv:add` on `document` with `{ kilde: 'produktside' | 'kurv-forslag', handle,
+variant, antall }`.
+
+**Tests.** `node --test tools/kurv-logikk-test.js` (the choices), `node tools/kurv-test.js <out-dir>` (staging page
+with the local scripts swapped in; real carts, never orders; `KURV_TEST=frakt|forslag|produktside` runs one part).
