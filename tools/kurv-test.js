@@ -66,11 +66,57 @@ async function frakt(b) {
   await p.close();
 }
 
+const rader = (p) => p.$$eval(".nan-kurv_forslag-rad", (rs) => rs.map((r) => r.textContent.replace(/\s+/g, " ").trim()));
+
+async function forslag(b) {
+  const p = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 });
+  const s100 = await variant(p, "sunntella", "100g");
+  await p.evaluate((v) => NanKurv.add(v, 1), s100);
+  await p.evaluate(() => NanKurv.open());
+  await p.waitForSelector(".nan-kurv_forslag-rad", { timeout: 15000 }).catch(() => {});
+  let r = await rader(p);
+  sjekk("two suggestions under «Passer godt med»", r.length === 2 && (await tekst(p, ".nan-kurv_forslag h3")) === "Passer godt med", r);
+  sjekk("first suggestion is Mandelykke, never Sunntella", r[0] && /^Mandelykke/.test(r[0]) && !r.some((x) => /Sunntella/.test(x)), r);
+  await p.click(".nan-kurv_forslag-rad .nan-kurv_pluss");
+  await p.waitForFunction(() => window.__hendelser.some((h) => h.kilde === "kurv-forslag"), null, { timeout: 15000 }).catch(() => {});
+  const h = await p.evaluate(() => window.__hendelser.find((x) => x.kilde === "kurv-forslag"));
+  sjekk("[+] fires nankurv:add with kilde kurv-forslag", h && h.handle === "mandelykke" && h.antall === 1, h);
+  const linjer = await p.$$eval(".nan-kurv_line h3", (hs) => hs.map((x) => x.textContent));
+  sjekk("Mandelykke is now in the cart", linjer.includes("Mandelykke"), linjer);
+  await p.waitForTimeout(300);
+  sjekk("live region confirms", nbsp(await p.$eval(".nan-sr", (e) => e.textContent)) === "Mandelykke 100 g lagt i kurven.", await p.$eval(".nan-sr", (e) => e.textContent));
+  await p.waitForFunction(() => document.querySelectorAll(".nan-kurv_forslag-rad").length && ![...document.querySelectorAll(".nan-kurv_forslag-rad")].some((x) => /Mandelykke/.test(x.textContent)), null, { timeout: 15000 }).catch(() => {});
+  r = await rader(p);
+  sjekk("a new suggestion takes the freed place", r.length >= 1 && !r.some((x) => /Mandelykke|Sunntella/.test(x)), r);
+  await p.close();
+
+  // phone, three lines: «Til kassen» stays in view
+  const m = await side(b, "/produkt/sunntella?butikk", { width: 390, height: 844 });
+  for (const [hd, t] of [["sunntella", "100g"], ["mandelykke", "100g"], ["mandelykke", "250g"]]) { const id = await variant(m, hd, t); await m.evaluate((v) => NanKurv.add(v, 1), id); }
+  await m.evaluate(() => NanKurv.open());
+  await m.waitForSelector(".nan-kurv_forslag-rad", { timeout: 15000 }).catch(() => {});
+  await m.waitForTimeout(700);
+  const kb = await m.$eval(".nan-kurv_kasse", (e) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom]; });
+  sjekk("phone: «Til kassen» fully in view with three lines and suggestions", kb[0] >= 0 && kb[1] <= 844, kb);
+  await m.screenshot({ path: path.join(out, "kurv-mob.png") });
+  await m.close();
+
+  // suggestions request fails: the cart still works
+  const f = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, { avbrytForslag: true });
+  await f.evaluate((v) => NanKurv.add(v, 1), await variant(f, "sunntella", "100g"));
+  await f.evaluate(() => NanKurv.open());
+  await f.waitForTimeout(2500);
+  const href = await f.$eval(".nan-kurv_kasse", (e) => e.getAttribute("href"));
+  sjekk("suggestions fail: lines shown, checkout link set, no empty box", (await f.$$(".nan-kurv_line")).length === 1 && href && href !== "#" && !(await synlig(f, ".nan-kurv_forslag")), href);
+  await f.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   const kun = process.env.KURV_TEST;
   try {
     if (!kun || kun === "frakt") await frakt(b);
+    if (!kun || kun === "forslag") await forslag(b);
   } finally { await b.close(); }
   console.log(feil ? `\n${feil} failed` : "\nall passed");
   process.exit(feil ? 1 : 0);

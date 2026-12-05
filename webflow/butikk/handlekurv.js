@@ -238,7 +238,18 @@
     '.nan-kurv_head h2{margin:0;font:700 2rem/1 Recoleta,Georgia,serif;text-shadow:3px 2px 0 rgba(226,60,46,.35)}',
     '.nan-kurv_close{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:700 1.6rem/1 Dmmono,monospace}',
     '.nan-kurv_close:focus-visible{outline:3px solid var(--k-ink)}',
-    '.nan-kurv_list{flex:1;overflow:auto;list-style:none;margin:0;padding:.6rem 1.4rem}',
+    '.nan-kurv_body{flex:1;overflow:auto}',
+    '.nan-kurv_list{list-style:none;margin:0;padding:.6rem 1.4rem}',
+    '.nan-kurv_forslag{margin:0 1.4rem 1rem;padding:.9rem 1rem;border:2px dashed rgba(76,36,12,.45);border-radius:14px;background:var(--k-paper)}.nan-kurv_forslag[hidden]{display:none}',
+    '.nan-kurv_forslag h3{margin:0 0 .5rem;font:700 .8rem/1.2 Dmmono,"DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase}',
+    '.nan-kurv_forslag ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}',
+    '.nan-kurv_forslag-rad{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.7rem;align-items:center}',
+    '.nan-kurv_forslag-rad img{width:2.6rem;height:2.6rem;object-fit:contain;transform:rotate(-5deg)}',
+    '.nan-kurv_forslag-rad h4{margin:0;font:700 .95rem/1.15 Recoleta,Georgia,serif}',
+    '.nan-kurv_forslag-rad p{margin:.1rem 0 0;font:400 .78rem/1.3 Dmmono,"DM Mono",monospace}',
+    '.nan-kurv_tag{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border-radius:999px;background:var(--k-orange);color:var(--k-ink);font-weight:700}',
+    '.nan-kurv_pluss{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border:2px solid var(--k-ink);border-radius:50%;display:grid;place-items:center;font:700 1.3rem/1 Dmmono,"DM Mono",monospace;background:var(--k-cream);box-shadow:2px 2px 0 var(--k-orange)}',
+    '.nan-kurv_pluss:focus-visible{outline:3px solid var(--k-ink);outline-offset:3px}',
     '.nan-kurv_line{display:grid;grid-template-columns:3.6rem 1fr auto;gap:.9rem;align-items:center;padding:1rem 0;border-bottom:1.5px dashed rgba(76,36,12,.35)}',
     '.nan-kurv_line img{width:3.6rem;height:3.6rem;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(2px 3px 0 rgba(43,22,8,.2))}',
     '.nan-kurv_line h3{margin:0 0 .2rem;font:700 1.1rem/1.15 Recoleta,Georgia,serif}',
@@ -316,7 +327,8 @@
       '<section class="nan-kurv_panel" role="dialog" aria-modal="true" aria-labelledby="nan-kurv-tittel">' +
         '<header class="nan-kurv_head"><h2 id="nan-kurv-tittel"><img src="' + IKON + '" alt="">Kurven</h2>' +
         '<button type="button" class="nan-kurv_close" data-lukk aria-label="Lukk kurven">&times;</button></header>' +
-        '<ul class="nan-kurv_list"></ul>' +
+        '<div class="nan-kurv_body"><ul class="nan-kurv_list"></ul>' +
+          '<section class="nan-kurv_forslag" hidden aria-labelledby="nan-kurv-forslag"><h3 id="nan-kurv-forslag">Passer godt med</h3><ul></ul></section></div>' +
         '<footer class="nan-kurv_foot">' +
           '<div class="nan-kurv_frakt" hidden><p class="nan-kurv_frakttekst"></p>' +
             '<div class="nan-kurv_bar" role="progressbar" aria-label="Mot fri frakt" aria-valuemin="0"><i></i></div></div>' +
@@ -378,6 +390,7 @@
     }
     list.innerHTML = '';
     fraktlinje(n ? parseFloat(c.cost.subtotalAmount.amount) : 0, !!n);
+    if (!n) drawer.querySelector('.nan-kurv_forslag').hidden = true;
     if (!n) {
       list.innerHTML = '<li class="nan-kurv_tom"><img src="' + IKON + '" alt="">Kurven er tom.<br>Ved nøtt-nød: <a href="/produkter">velg et glass</a>.</li>';
       totalEl.textContent = '0 kr';
@@ -399,6 +412,7 @@
       list.appendChild(li);
     });
     totalEl.textContent = kr(c.cost.subtotalAmount);
+    visForslag(c);
     kasse.removeAttribute('aria-disabled');
     kasse.href = c.checkoutUrl;
   }
@@ -418,6 +432,67 @@
     bar.setAttribute('aria-valuemax', String(terskel));
     bar.setAttribute('aria-valuenow', String(Math.round(Math.min(subtotal, terskel))));
     bar.firstChild.style.width = Math.min(100, subtotal / terskel * 100) + '%';
+  }
+  /* «Passer godt med»: up to two paired products, one Storefront query (named forslag) for all candidates,
+     cached for the page view. If it fails, the section simply stays hidden. */
+  var kandCache = {}, forslagNr = 0;
+  var KAND_FELT = 'title featuredImage { url(transform: { maxWidth: 160 }) } variants(first: 20) { nodes { id title availableForSale currentlyNotInStock price { amount } ' +
+    'metafield(namespace: "custom", key: "forhandsbestilling") { value } components(first: 5) { nodes { productVariant { currentlyNotInStock metafield(namespace: "custom", key: "forhandsbestilling") { value } } } } } }';
+  function hentKandidater(slugs) {
+    var mangler = slugs.filter(function (s) { return PRODUKTER[s] && !(s in kandCache); });
+    var p = Promise.resolve();
+    if (mangler.length) {
+      var q = 'query forslag { ' + mangler.map(function (s, i) { return 'p' + i + ': product(handle: ' + JSON.stringify(PRODUKTER[s].handle) + ') { ' + KAND_FELT + ' }'; }).join(' ') + ' }';
+      p = gql(q).then(function (data) {
+        mangler.forEach(function (s, i) {
+          var pr = data['p' + i], conf = PRODUKTER[s];
+          if (!pr) { kandCache[s] = null; return; }
+          var merk = function (v) { return !!(v && v.metafield && v.metafield.value === 'true'); };
+          kandCache[s] = { handle: conf.handle, tittel: pr.title, bilde: pr.featuredImage ? pr.featuredImage.url : null,
+            varianter: pr.variants.nodes.filter(function (v) { return conf.storrelser.indexOf(v.title.replace(/\s/g, '').toLowerCase()) >= 0; })
+              .map(function (v) {
+                var pakke = v.components && v.components.nodes.some(function (c) { var cv = c.productVariant; return cv && (cv.currentlyNotInStock || merk(cv)); });
+                return { id: v.id, tittel: gram(v.title), pris: parseFloat(v.price.amount), tilgjengelig: !!v.availableForSale,
+                  forhand: !!v.availableForSale && (v.currentlyNotInStock || merk(v) || !!pakke) };
+              }) };
+        });
+      });
+    }
+    return p.then(function () {
+      var ut = {}; slugs.forEach(function (s) { if (kandCache[s]) ut[s] = kandCache[s]; }); return ut;
+    });
+  }
+  function visForslag(c) {
+    var nr = ++forslagNr, sek = drawer.querySelector('.nan-kurv_forslag');
+    var cartSlugs = [];
+    c.lines.nodes.forEach(function (ln) { var s = slugFraHandle(ln.merchandise.product.handle); if (s && cartSlugs.indexOf(s) < 0) cartSlugs.push(s); });
+    var alle = [];
+    cartSlugs.forEach(function (s) { (PAR[s] || []).forEach(function (x) { if (alle.indexOf(x) < 0 && cartSlugs.indexOf(x) < 0) alle.push(x); }); });
+    if (!alle.length) { sek.hidden = true; return; }
+    var subtotal = parseFloat(c.cost.subtotalAmount.amount);
+    hentKandidater(alle).then(function (kand) {
+      if (nr !== forslagNr) return; // a newer render took over
+      var valg = velgForslag({ cartSlugs: cartSlugs, par: PAR, kandidater: kand, subtotal: subtotal, terskel: fraktfriBelop(new Date(), CFG.fraktfri) });
+      var ul = sek.querySelector('ul'); ul.innerHTML = '';
+      valg.forEach(function (f) {
+        var li = el('li', 'nan-kurv_forslag-rad'), v = f.variant;
+        li.innerHTML = (f.bilde ? '<img src="' + esc(f.bilde) + '" alt="">' : '<span></span>') +
+          '<div><h4>' + esc(f.tittel) + '</h4><p>' + esc(v.tittel) + ' · ' + tall(v.pris) + ' kr' +
+          (f.tilFriFrakt ? '<span class="nan-kurv_tag">→ fri frakt</span>' : '') +
+          (v.forhand ? '<span class="nan-kurv_tag">forhåndsbestill</span>' : '') + '</p></div>';
+        var b = el('button', 'nan-kurv_pluss', '+'); b.type = 'button';
+        b.setAttribute('aria-label', 'Legg ' + f.tittel + ' ' + v.tittel + ' i kurven');
+        b.onclick = function () {
+          b.disabled = true; busy(true);
+          add(v.id, 1).then(function (nc) {
+            render(nc); bump(); say(f.tittel + ' ' + v.tittel + ' lagt i kurven.'); meld('kurv-forslag', f.handle, v.id, 1);
+            var x = drawer.querySelector('.nan-kurv_close'); if (x) x.focus();
+          }).catch(fail).then(function () { busy(false); b.disabled = false; });
+        };
+        li.appendChild(b); ul.appendChild(li);
+      });
+      sek.hidden = !valg.length;
+    }).catch(function (e) { if (DEBUG) console.warn('[kurv] forslag', e); if (nr === forslagNr) sek.hidden = true; });
   }
   // for the tracking layer: every add says where it came from
   function meld(kilde, handle, variant, antall) {
