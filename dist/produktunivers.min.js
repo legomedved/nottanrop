@@ -63,7 +63,8 @@
 
 /* The spine's own sections (Produktunivers CMS). Webflow gives them .nan-pu-ny (display: none) until this script shows them;
    the type uses the template's own classes (section-produkt_label, _heading, _big-text). */
-.nan-pu-seksjon { padding: clamp(56px, 9vw, 120px) 0; background: var(--_color-schemes---body-bg, #fffcfb); color: #1b1108; }
+/* side padding as the template's own sections (1.3rem), so text never sits on the screen edge on a phone */
+.nan-pu-seksjon { padding: clamp(56px, 9vw, 120px) 1.3rem; background: var(--_color-schemes---body-bg, #fffcfb); color: #1b1108; }
 .nan-pu-seksjon .w-richtext p, .nan-pu-seksjon .nan-pu-tekst p { max-width: 38em; margin: 0 0 1em; }
 .nan-pu-seksjon [data-nan-timer] { margin-top: 32px; }
 .nan-pu-kilde { margin: 24px 0 0; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
@@ -101,7 +102,7 @@
 .nan-pu-seksjon[data-nan-slot="gave"] .section-produkt_container { text-align: center; }
 .nan-pu-seksjon[data-nan-slot="gave"] .section-produkt_big-text { margin-left: auto; margin-right: auto; }
 @media (max-width: 767px) {
-  .nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container { margin: 0 16px; width: auto; box-shadow: 5px 6px 0 var(--w-mid, #ff7a2a), 5px 6px 0 2px #1b1108; }
+  .nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container { margin: 0; width: auto; box-shadow: 5px 6px 0 var(--w-mid, #ff7a2a), 5px 6px 0 2px #1b1108; }
 }
 /* the template's glass section paints nothing (the body shows through), so drips.js finds no colour to melt into the
    world band below it. Where the universe runs, it paints the body cream it already looks like. */

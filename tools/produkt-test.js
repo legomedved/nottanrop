@@ -232,7 +232,8 @@ function check(name, ok, detail) {
         // rhythm: each shown spine section's paper, and the contrast of its heading and text on it
         ark: [...document.querySelectorAll(".nan-pu-seksjon[data-nan-slot]")].filter((n) => !n.hidden).map((n) => {
           const bg = getComputedStyle(n).backgroundColor, L = P.lysstyrke(bg);
-          const kon = (e) => { if (!e) return null; const l = P.lysstyrke(getComputedStyle(e).color); return Math.round((Math.max(L, l) + 0.05) / (Math.min(L, l) + 0.05) * 10) / 10; };
+          // measured against the line's own opaque fill when it has one (a stamped label), else the sheet's paper
+          const kon = (e) => { if (!e) return null; let B = L; for (let m = e; m && m !== n; m = m.parentElement) { const bc = getComputedStyle(m).backgroundColor, a = bc.match(/(?:rgba\([^)]*,|\/)\s*([\d.]+)\)$/); if (bc !== "transparent" && (!a || +a[1] >= 0.9)) { B = P.lysstyrke(bc); break; } } const l = P.lysstyrke(getComputedStyle(e).color); return Math.round((Math.max(B, l) + 0.05) / (Math.min(B, l) + 0.05) * 10) / 10; };
           return [n.getAttribute("data-nan-slot"), bg, kon(n.querySelector(".section-produkt_heading")), kon(n.querySelector(".section-produkt_big-text, p:not(.nan-pu-kilde)")), kon(n.querySelector(".section-produkt_label"))];
         }),
         body: getComputedStyle(document.body).backgroundColor,
