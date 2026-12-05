@@ -190,6 +190,29 @@ export function heroBlekk(section, cfg) {
   return l;
 }
 
+// Dagklokka: the clock (the "time" slot) leaves the top of the spine and sits directly above the related products, so the
+// clock and the cards make one invitation (spec 2026-12-05-dagklokka-design.md §3). It takes the paper that actually paints
+// the cards (the section is see-through on the template), so no seam falls between them. Without the cards section (a
+// template change), it closes the spine instead.
+export const RELATERT = "section.nan-relatert";
+function maling(n) {
+  for (let m = n; m; m = m.parentElement) { const c = getComputedStyle(m).backgroundColor; if (c && c !== "transparent" && c !== "rgba(0, 0, 0, 0)") return c; }
+  return null;
+}
+export function flyttKlokke(root) {
+  const t = root.querySelector('[data-nan-slot="time"]');
+  if (!t || t.hidden) return null;
+  const rel = root.querySelector(RELATERT);
+  if (rel) {
+    rel.before(t);
+    const c = maling(rel); if (c) t.style.backgroundColor = c;
+    return "relatert";
+  }
+  const vist = [...root.querySelectorAll("[data-nan-slot]")].filter((n) => n !== t && !n.hidden);
+  if (vist.length) vist[vist.length - 1].after(t);
+  return "slutt";
+}
+
 export function boot() {
   if (!aktiv(location, window)) return null;
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
@@ -200,6 +223,7 @@ export function boot() {
   const spine = velgUnivers(document, slug) ? cfg : Object.assign({}, cfg, { slots: UTEN_UNIVERS });
   applySlots(document, spine);
   ordne(hero, spine, document);
+  flyttKlokke(document);
   kildeLenker(document);
   blekk(document);
   stil();
@@ -213,5 +237,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, monterKlokke, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, pynt, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, monterKlokke, flyttKlokke, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, pynt, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

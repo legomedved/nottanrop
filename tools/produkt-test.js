@@ -214,7 +214,8 @@ function check(name, ok, detail) {
       const hero = document.querySelector(".section-produkt-hero");
       const vis = [...hero.parentElement.children].filter((n) => !n.hidden && getComputedStyle(n).display !== "none" && n.getBoundingClientRect().height > 0)
         .map((n) => n.getAttribute("data-nan-slot") || n.id || n.className.split(" ")[0]);
-      const ventet = window.NanProduktunivers.produkter[window.__SLUG].slots.filter((n) => n !== "hero").filter((n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return e && !e.hidden; });
+      // the clock (time) leaves the spine for the bottom of the page (Dagklokka), so the spine runs without it
+      const ventet = window.NanProduktunivers.produkter[window.__SLUG].slots.filter((n) => n !== "hero" && n !== "time").filter((n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return e && !e.hidden; });
       const felt = document.querySelector('[data-nan-slot="felt"] .nan-pu-kilde a');
       const P = window.NanProduktunivers;
       return {
@@ -336,6 +337,11 @@ function check(name, ok, detail) {
         alt: ur ? ur.getAttribute("aria-label") || "" : "", rolle: ur ? ur.getAttribute("role") : null, tallPaaUr: tall,
         minTap: as.length ? Math.min(...as.map((a) => a.getBoundingClientRect().height)) : 0,
         sw: document.documentElement.scrollWidth, iw: innerWidth,
+        // where the clock sits: directly above the related cards, painted with their paper
+        nesteErRelatert: (() => { const t = document.querySelector('[data-nan-slot="time"]'), n = t && t.nextElementSibling; return !!n && n.matches("section.nan-relatert"); })(),
+        etterHero: (() => { const h = document.querySelector(".section-produkt-hero"); let n = h.nextElementSibling; while (n && (n.hidden || n.getBoundingClientRect().height === 0)) n = n.nextElementSibling; return n ? n.getAttribute("data-nan-slot") || n.className : null; })(),
+        farge: getComputedStyle(document.querySelector('[data-nan-slot="time"]')).backgroundColor,
+        relatertFarge: (() => { for (let m = document.querySelector("section.nan-relatert"); m; m = m.parentElement) { const c = getComputedStyle(m).backgroundColor; if (c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c; } return null; })(),
         // what sticks out, if anything (named in the check's detail)
         bred: [...document.querySelectorAll("body *")].filter((n) => n.getBoundingClientRect().right > innerWidth + 1).slice(0, 6).map((n) => n.tagName + "." + String(n.className.baseVal ?? n.className).split(" ")[0] + " " + Math.round(n.getBoundingClientRect().right)),
       };
@@ -350,6 +356,15 @@ function check(name, ok, detail) {
       check("clock: one image with alt text naming the light", r.rolle === "img" && /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på skumring\.$/.test(r.alt), r.alt);
       check("clock: no lettering or numerals over the art", r.tallPaaUr === 0, r.tallPaaUr);
       check("clock: the hand's box is see-through (the round window shows)", r.viserBak === "none", r.viserBak);
+      check("place: the clock sits directly above the related cards", r.nesteErRelatert === true, r.nesteErRelatert);
+      check("place: the spine goes hero → felt", r.etterHero === "felt", r.etterHero);
+      check("place: same colour as the cards, no seam between", r.farge === r.relatertFarge, [r.farge, r.relatertFarge]);
+      // the paint follows the cards: give them a paper of their own (as the cards session may) and place the clock again
+      if (!urlArg) {
+        const mal = await p.evaluate(() => { const rel = document.querySelector("section.nan-relatert"); rel.style.background = "#f5e0c6";
+          window.NanProduktunivers.flyttKlokke(document); const c = getComputedStyle(document.querySelector('[data-nan-slot="time"]')).backgroundColor; rel.style.background = ""; return c; });
+        check("place: the clock takes the cards' own paper when they have one", mal === "rgb(245, 224, 198)", mal);
+      }
       // a minute later the hand moves a quarter degree
       await p.clock.runFor(60000);
       check("clock: ticks once a minute", naer(await vinkelNaa(p), 145.25), await vinkelNaa(p));
@@ -365,6 +380,24 @@ function check(name, ok, detail) {
     await p.evaluate(() => { const s = document.querySelector(".nan-klokke"); if (s) s.scrollIntoView({ block: "center" }); });
     await p.waitForTimeout(200);
     await p.screenshot({ path: path.join(out, "pu-klokke-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // a page without the related-products section: the clock still shows, at the end of the spine, with no error
+  if (!urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => feil.push(String(e)));
+    await p.goto(page(SLUG) + "&utenrelatert=1", { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const r2 = await p.evaluate(() => {
+      const t = document.querySelector('[data-nan-slot="time"]'); let f = t && t.previousElementSibling;
+      while (f && (f.hidden || f.getBoundingClientRect().height === 0)) f = f.previousElementSibling;
+      const P = window.NanProduktunivers;
+      return { plass: P.flyttKlokke ? P.flyttKlokke(document) : "mangler", forrige: f ? f.getAttribute("data-nan-slot") : null, klokke: !!document.querySelector(".nan-klokke_viser") };
+    });
+    r2.feil = feil.filter((e) => !/l is not a function/.test(e));
+    check("place: no relatert section → end of the spine, no error", r2.plass === "slutt" && r2.forrige === "gave" && r2.klokke && r2.feil.length === 0, r2);
     await ctx.close();
   }
 
