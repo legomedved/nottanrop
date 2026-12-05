@@ -176,3 +176,30 @@ the half-empty jar from the real 230 g label). Mobile layers about 334 KB.
   the text, or our sky paints the section). On the live site the jar's Webflow world paints the hero section at every
   width; on a phone the text sits below the band on that colour (light aqua here, where cream read 1.2:1). The
   contrast test now measures every line against what is really behind it, its own opaque fill first.
+
+**Recoloured 5 Dec [Lego]:** the wall was "too dark and … not resembling the brand color", wanted "some of nan blue".
+The blue-hue pixels of both crops were gradient-mapped onto a teal ramp (#26363d → #557178), luminance capped so the
+cream text still reads at 4.5:1; `himmel` follows. On staging. An aqua ramp (#2b3634 → #5d716b) is the alternative; a
+one-line swap if Lego picks it.
+
+### 7.2 Pistasjel (5 Dec): Lego's story played back, sketches, facts
+
+- **The idea [Lego, 2 Dec]:** the nut people kept asking for and he kept refusing ("overpriced", "everywhere"), until
+  he saw it was "just the opposite": make it, keep the margin low, "meet people somewhere in between". "Supreme
+  fineness of the grind"; the trend "brutal, and … beautiful"; the green's "vibrant presence" against pale cashew.
+  Out by the rules: his comparison with other creams (dairy, 20 % pistachio), the purchase price, the "healthy"
+  perception.
+- **The hour:** Gyllen time. **The gesture:** Helt Nøtta holds the green up to the low sun like a jeweller holds a
+  stone to the light (pose family of the jar-to-light final). The green comes from chlorophyll in the kernel (SNL),
+  so the cream is the most saturated green in the picture.
+- **Two directions, sketched desktop + mobile** (`docs/produktunivers/pistasjel-skisse-*.jpg`, sheet
+  `pistasjel-skisser-ab.jpg`): **A, Juveleren** (KLomQmFkqp, mobile 8aAYeqgIrU): 1960s kitchen, sun shafts on a bare
+  wall (the text column), spoon to the light, loupe and split shells; the window holds the fjord in gold over pistachio
+  rows on a dry plateau. **B, Svaberg** (0eyNG6bTfW, mobile MB93WfEDCm): on the rocks, jar lifted against the sun,
+  croissant on enamel; the far shore turns into the Iranian orchards. Lego picks. **[proposal]**
+- **Layout check for the final (from 7.1's lessons):** in both sketches he stands at about 30–60 % of the width, too
+  far left for a 38 % text column on a ~1200 px live hero. The final needs the scene pushed right (outpaint left) and
+  nothing that matters in the bottom 15 %.
+- **Copy and sources:** `docs/produktunivers/pistasjel-tekst.md`. Skapning hidden (wind pollination not yet sourced).
+  Skygge proposed: water (Rafsanjan's orchards on groundwater only; drought 2008–2015), not labour: Iranian
+  pistachio is not on the US child-labour list. Region of our pistachios unknown **[bekreft]**.

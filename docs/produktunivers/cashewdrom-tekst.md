@@ -25,7 +25,7 @@ barely notice because they just work"; the geography as "serenity of an evening 
 |---|---|---|
 | Eyebrow | Håndlaget ved Oslofjorden | [side] |
 | Name | Cashewdrøm | — |
-| Line | Cashew-kokos pålegg for de små timer. (night line, asked for by Lego 5 Dec; draft, alternatives offered to him) | utkast |
+| Line | Cashew-kokos krem for de små timer. | [Lego, 5 Dec]: his wording. Live in the CMS since 5 Dec |
 | Alt text | Et kjøkken klokka to om natta: skapdøra står på gløtt, et halvtomt glass Cashewdrøm med skjeen i. I vinduet er det allerede morgen i cashewlundene i Vietnam, med Oslofjorden over. Helt Nøtta sover på øverste hylle med en cashew i potene. | describes the final art (direction A, Lego 5 Dec) |
 
 ## 2. Timen (`time`): Lego's 2 a.m., his voice
@@ -33,7 +33,7 @@ barely notice because they just work"; the geography as "serenity of an evening 
 | Line | Text | Source |
 |---|---|---|
 | Eyebrow | Klokka to om natta | the spine (`src/timer.js`) |
-| Heading | Lyst på natta | [Lego, 5 Dec]: his proposal. "Lyst" is both craving and bright: the white jar is the lightest thing in the dark kitchen |
+| Heading | Lyst på natta | [Lego, 5 Dec]: his proposal, **approved** ("lyst på natta works great"). "Lyst" is both craving and bright: the white jar is the lightest thing in the dark kitchen |
 | Text | Klokka to om natta, foran skapet. Du trenger ikke noe, du har bare lyst. Ta skjeen. Cashew, kokos, litt rørsukker og en klype salt. Mildt og rundt, ingenting å skamme seg over. | [Lego, 2 Dec]: the snack shelf at 2 a.m., "being okay with your pleasures"; ingredients [etikett]. **Draft words, for Lego to rewrite in his own** |
 | Optional | Når klokka er to her, er den åtte om morgenen i Vietnam. Der har dagen begynt. | Vietnam: «ICT is used all year round as Vietnam does not observe daylight saving time» (UTC+7, en.wikipedia «Time in Vietnam») · Norway: «the standard time is the Central European Time (CET). Norway observes Summer Time» (en.wikipedia «Time in Norway»): UTC+1 in winter, so 02:00 in Oslo is 08:00 in Vietnam. **True only in winter time (late Oct to late Mar); in summer it is 07:00.** Proposal: say "om vinteren", or leave the exact hour out. |
 
@@ -126,7 +126,8 @@ Notes:
 ## Lego's answers (5 Dec)
 
 1. Grown in Vietnam. 2. Shadow kept. 3. Timen heading: "Lyst på natta" (his), text still a placeholder for his words.
-4. A night line wanted: the draft line is "for de små timer"; options in the reply to Lego. 5. Direction **A** (Natt).
+4. Hero line, his words: «Cashew-kokos krem for de små timer.» 5. Direction **A** (Natt). 6. The wall was "too dark
+and … not resembling the brand color": recoloured to teal (staging, 5 Dec); an aqua alternative is waiting for his pick.
 
 ## Found in passing (not Cashewdrøm copy)
 
