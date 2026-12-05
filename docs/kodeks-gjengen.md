@@ -190,11 +190,19 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 | Jakob | lJfQk3bgv9 | 0.66 × Lubomir (a 6-year-old) |
 | Helt Nøtta | v1: rgo7R33xtc with the snowy branch masked away. v2: summer version ov2YAJc829 (cut-out of 9ZkL1WPNYZ), own branch masked, only the fur of the paw kept | His paw grips the plate's own pine branch; he faces left toward the group |
 | Result v1 | ov2YRhg829 (`nan-gjengen-gruppe-komp-v1`) | Clean figures, winter-hero cut-out. Superseded |
-| **Result v2** | **jUhEaNMLD0 (`nan-gjengen-gruppe-komp-v2-riso`, 2528 × 1696)** | **Summer, riso print pass. [proposed]** |
+| Result v2 | jUhEaNMLD0 (`nan-gjengen-gruppe-komp-v2-riso`) | Summer, riso print pass. Superseded |
+| Result v2.1 | TdPiNIHVNR (`nan-gjengen-gruppe-komp-v2-1-riso`) | Jakob's face deepened (it read too bright, L 189 vs Barbora 161 and Lubomir 181; now 169). Superseded |
+| **Result v3** | **ks8vmuq16B (`nan-gjengen-gruppe-komp-v3-riso`, 2528 × 1696)** | **Helt Nøtta redrawn in the family line. Lego: "so far so good". [proposed]** |
 
 Not used: empty grey plate aFcDGxBfSh, alternative jay plate TdPiJtrVNR, jay single poses TdPiwagVNR / KLohpyBkqp (cut-out ks8vdVt16B).
 
 Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0, G 0.95, B 0.86) and slightly darker; soft brown contact shadows; firelight glow; one shared grain over everything; cream border restored from the plate.
+
+**Helt Nøtta in the family line (v3), Lego: "bring here helt nøtta in lines like us, make him blend with the rest".**
+- He was redrawn from the summer hanging pose, with Lubomir's sheet and Jakob's sheet as the line master and his face reference attached. Bold even outline, flat orange fill, a few fur strokes instead of engraved fur.
+- Result: gOCHQPHSXO (`nan-hero-heng-sommer-familielinje-a`), cut-out TdPiNk7VNR. Version B 0ey69XzTfW lost all fill colour; never use it.
+- In the composite his ink is thickened by one step before scaling, because he is scaled down more than the family. Two steps clogged his face and emblem.
+- **[assumption]** This applies to images where he stands *with the family* (the group image, the episode). The website hero and the codex's character bible keep style A until Lego says otherwise.
 
 **Story in the frame:** the jay calls from the left, Lubomir answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Jakob guards the goal by the pine. The upper-left sky stays calm, ready for type.
 
