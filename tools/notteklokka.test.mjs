@@ -2,6 +2,8 @@
 // Also run under a foreign device zone: TZ=Asia/Tokyo node --test tools/notteklokka.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { vinkelNatt, timeFraVinkel, himmellegeme, levendeKlokke } from "../src/notteklokka-tid.js";
 
 test("vinkelNatt: midnight top, clockwise", () => {
@@ -25,4 +27,12 @@ test("levendeKlokke: flag, URL, default off", () => {
   assert.equal(levendeKlokke(L("?klokke=levende"), {}), true);
   assert.equal(levendeKlokke(L(""), { NAN_KLOKKE_LEVENDE: true }), true);
   assert.equal(levendeKlokke(L("?klokke=levende"), { NAN_KLOKKE_LEVENDE: false }), false);
+});
+
+test("art: the window in the code is the window in the case", () => {
+  const KASSE = "assets/produktunivers/klokke/nan-ill-dagklokka-kasse-960.webp";
+  const maalt = JSON.parse(execFileSync("python3", ["-I", "tools/notteklokka-kunst.py", "maal", KASSE], { encoding: "utf8" }));
+  const lagret = JSON.parse(readFileSync("src/notteklokka-vindu.json", "utf8"));
+  for (const k of ["x", "y", "r"]) assert.ok(Math.abs(maalt[k] - lagret[k]) <= 0.0005, `${k}: measured ${maalt[k]} vs stored ${lagret[k]}`);
+  assert.ok(Math.abs(maalt.x - 0.4905) <= 0.0005, `x ${maalt.x} should be 0.4905 (5 Dec measurement)`);
 });
