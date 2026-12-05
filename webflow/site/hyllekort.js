@@ -1,8 +1,10 @@
-/* Nøttanrop · hyllekort v0.3 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
+/* Nøttanrop · hyllekort v0.4 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
    Every product is an ecosystem: the plate carries one specimen from the life around the nut — its creature where the
    product universe has sourced one, otherwise the plant — with a typed herbarium label. The plate is one flat ink,
    nothing else; the recipe is drawn with the house ingredient illustrations instead of the shared tags, and the shared
-   claims (vegansk, håndlaget …) are printed once under the list. Wide cards (≥560px) lay out landscape.
+   claims (vegansk, håndlaget …) are printed once under the list, as a label panel. Wide cards (≥560px) lay out landscape.
+   v0.4: the plate's ink drips down onto the paper — an SVG drip drawn per product from a seed (thick almond butter,
+   long glossy chocolate, berry drops …) — and the old «Se glasset» link becomes a spoon button: «Ta en skje» / «Pakk opp».
    GSAP (Webflow's) runs the press pass on scroll and a quiet parallax on hover; nothing moves under reduced motion.
    Works on any .produkt-kort[data-verden], including cards injected later (the «Passer godt med» row);
    a product missing from the table R keeps its old look untouched. */
@@ -23,8 +25,8 @@
   // the herbarium: one specimen per product. [image url, Latin name, Norwegian name, width/height]
   // A creature goes here only once the product universe has sourced it; until then the plant stands in.
   var H={
-    // the honeybee: sourced and cleared by produktunivers (mandelykke-tekst.md §4); Mandelykke only
-    'mandelykke':[REPO+'7ac41441047b2f999a5772b1cfb029791401c9d8/assets/produktunivers/mandelykke/nan-ill-honningbie-480.webp','Apis mellifera','honningbie'],
+    // the almond itself; the honeybee lives on the Mandelykke product page (produktunivers), not on the card
+    'mandelykke':[S+'mandel-512.webp','Prunus dulcis','mandel'],
     'sunntella':[S+'hasselnott-512.webp','Corylus avellana','hassel',349/351],
     'cashewdrom':[S+'cashew-512.webp','Anacardium occidentale','cashew'],
     'cashewdrom-med-jordbaer':[S+'jordbaer-512.webp','Fragaria × ananassa','jordbær'],
@@ -54,17 +56,58 @@
   };
   var ALLE=[['vegansk','Vegansk'],['handlaget','Håndlaget'],['stein','Kvernet på stein'],['palme','Uten palmeolje'],['fjord','Laget ved Oslofjorden']];
   function svg(k){ return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+I[k]+'</svg>'; }
+  var SKJE='<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="p" d="M33.5 9.5c5 0 7 4 4 9s-9 7-11 5 1-14 7-14z"/><path d="M32 8c5 0 7 4 4 9s-9 7-11 5 1-14 7-14zM25 22L8 39"/></svg>';
+
+  // ── the drip: the plate's own ink running down onto the paper, drawn once per product from a seed,
+  // so each world drips in its own way (thick almond butter, long glossy chocolate, berry drops …)
+  // [drops per tile, neck width min/max, run length min/max, chance of a loose droplet]
+  var DR={ mandelykke:[6,20,32,8,26,.12], sunntella:[8,12,22,14,40,.25], cashewdrom:[7,16,28,10,32,.18],
+           'cashewdrom-med-jordbaer':[8,12,24,12,38,.4], 'cashewdrom-med-matcha':[9,10,20,10,36,.22], pistasjel:[5,22,34,8,24,.08],
+           gledespakke:[7,12,30,10,38,.2], 'gledespakke-cashew':[7,12,28,10,38,.25] };
+  var TW=720, TH=60;
+  function seed(str){ var h=1779033703; for(var i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
+    return function(){ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); h^=h>>>16; return (h>>>0)/4294967296; }; }
+  function f1(n){ return Math.round(n*10)/10; }
+  function drypp(slug){
+    var q=DR[slug]||DR.cashewdrom, r=seed('nan-'+slug), rr=function(a,b){ return a+(b-a)*r(); }, B=10, d='', P=[], i, x, n=q[0];
+    // the lip of the plate: a slow wave, closed on itself so the tile repeats without a seam
+    var pts=[], m=18; for(i=0;i<=m;i++) pts.push(i===m?pts[0]:B+rr(-2.2,2.6));
+    d+='M0 0H'+TW+'V'+f1(pts[m]);
+    for(i=m;i>0;i--){ var xa=TW*i/m, xb=TW*(i-1)/m; d+='Q'+f1((xa+xb)/2+rr(-6,6))+' '+f1(pts[i]+rr(-1.5,2.5))+' '+f1(xb)+' '+f1(pts[i-1]); }
+    P.push(d+'Z');
+    // each shape is its own path: overlapping subpaths of one path would cancel out where their windings oppose
+    function dr(x,w,L,dropp){
+      var hw=w/2, hb=hw*rr(.6,.82), s=Math.min(hw*rr(1.1,1.9),L*.7), wb=rr(-2.6,2.6), y=B+L, rb=Math.min(hb*rr(1.22,1.45),TH-y-2), ys=B+s*.9, ye=Math.max(ys+1,y-rb*.45), m1=ys+(ye-ys)*.45, m2=ye-(ye-ys)*.25;
+      x=Math.max(hw+s+4,Math.min(TW-hw-s-4,x)); // never across the seam of the tile
+      // shoulder into a neck that leaves it straight down (no horn at the turn), then the bulb
+      P.push('M'+f1(x-hw-s)+' '+(B-4)+'Q'+f1(x-hw)+' '+(B-1)+' '+f1(x-hw)+' '+f1(ys)+'C'+f1(x-hw)+' '+f1(m1)+' '+f1(x-hb+wb)+' '+f1(m2)+' '+f1(x-hb)+' '+f1(ye)+
+         'L'+f1(x+hb)+' '+f1(ye)+'C'+f1(x+hb+wb)+' '+f1(m2)+' '+f1(x+hw)+' '+f1(m1)+' '+f1(x+hw)+' '+f1(ys)+'Q'+f1(x+hw)+' '+(B-1)+' '+f1(x+hw+s)+' '+(B-4)+'Z');
+      P.push('M'+f1(x-rb)+' '+f1(y)+'a'+f1(rb)+' '+f1(rb)+' 0 1 0 '+f1(2*rb)+' 0a'+f1(rb)+' '+f1(rb)+' 0 1 0 '+f1(-2*rb)+' 0Z');
+      if(dropp){ var r2=rb*rr(.38,.55), cy=y+rb+rr(3,6)+r2; if(cy+r2<TH-1) P.push('M'+f1(x-r2)+' '+f1(cy)+'a'+f1(r2)+' '+f1(r2)+' 0 1 0 '+f1(2*r2)+' 0a'+f1(r2)+' '+f1(r2)+' 0 1 0 '+f1(-2*r2)+' 0Z'); }
+    }
+    var step=(TW-60)/n;
+    for(i=0;i<n;i++){
+      x=30+step*(i+.5)+rr(-step*.28,step*.28);
+      var w=rr(q[1],q[2]), L=rr(q[3],q[4]); if(r()<.3) L=rr(q[3]*.5,q[3]); // some barely let go
+      if(B+L+w*.6>TH-3) L=TH-3-B-w*.6;
+      dr(x,w,L,r()<q[5]);
+      if(r()<.55){ var xn=x+step*rr(.38,.62); if(xn<TW-24) dr(xn,rr(7,12),rr(2,6),false); } // a small nub between
+    }
+    return { m:'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+TW+' '+(TH+12)+'" width="'+TW+'" height="'+(TH+12)+'"><path d="'+P.join('"/><path d="')+'"/></svg>')+'")',
+             x:-Math.round(r()*TW) };
+  }
 
   var MONO='Dmmono,"DM Mono",monospace', SANS='"DM Sans","Dmsans Variablefont Opsz Wght",sans-serif', SERIF='Recoleta,Georgia,serif';
   var css=
   '.produkt-kort.hk{--hk-l:#ffa169;--hk-b:#ff7a2a;--hk-d:#cc6121;--hk-dd:#663010;container:hk/inline-size}'+
   // ── the plate: one flat ink and the grain, nothing else (the nut wallpaper, the glow and the gradient go)
   '.produkt-kort.hk .produkt-kort_bilde{background:url('+GRAIN+') 0 0/320px,var(--hk-b)!important;background-blend-mode:soft-light!important;'+
-    'isolation:isolate;box-shadow:none!important;height:15rem!important;padding:1.4rem 9% 2.4rem 1.5rem!important;justify-content:flex-end!important}'+
-  '.produkt-kort.hk .produkt-kort_bilde::before{content:none!important}'+
-  // where the drip hangs below the plate (drips.js, flipped), it takes the same flat ink; where it is a cream cut inside, it stays cream
-  '.produkt-kort.hk-heng .produkt-kort_bilde::after{background:url('+GRAIN+') 0 0/320px,var(--hk-b)!important;background-blend-mode:soft-light!important}'+
-  '.produkt-kort.hk-heng .produkt-kort_bilde{padding-bottom:1.4rem!important}'+
+    'isolation:isolate;box-shadow:none!important;height:15rem!important;padding:1.4rem 9% 1.2rem 1.5rem!important;justify-content:flex-end!important}'+
+  // the old drip (drips.js ::after) and the nut wallpaper step aside: the card draws its own drip below the plate
+  '.produkt-kort.hk .produkt-kort_bilde::before,.produkt-kort.hk .produkt-kort_bilde::after{content:none!important}'+
+  '.produkt-kort.hk>.hk-drypp{position:relative;z-index:2;flex:none;display:block;height:'+(TH+6)+'px;margin:-1px 0 -'+(TH+5)+'px;pointer-events:none;transform-origin:50% 0;'+
+    'background:url('+GRAIN+') 0 0/320px,var(--hk-b);background-blend-mode:soft-light;-webkit-mask:var(--hk-m) var(--hk-mx) 0/'+TW+'px '+(TH+12)+'px repeat-x;mask:var(--hk-m) var(--hk-mx) 0/'+TW+'px '+(TH+12)+'px repeat-x}'+
+  '.produkt-kort.hk .produkt-kort_innhold{padding-top:3.5rem!important}'+
   // no airbrush anywhere: one hard printed offset
   '.produkt-kort.hk{box-shadow:5px 6px 0 var(--hk-dd)!important}'+
   '.produkt-kort.hk:hover,.produkt-kort.hk:focus-visible{box-shadow:8px 10px 0 var(--hk-dd)!important}'+
@@ -72,8 +115,7 @@
   // when GSAP drives the jar, the old CSS hover tilt and its transition step aside
   '.produkt-kort.hk-g .produkt-kort_img{transition:none!important}.produkt-kort.hk-g:hover .produkt-kort_img{transform:none}'+
   // ── the herbarium specimen and its typed label
-  '.produkt-kort.hk .produkt-kort_bilde>.hk-herb{position:absolute!important;z-index:2!important;left:6%;bottom:2.9rem;width:30%;max-width:132px;margin:0;pointer-events:none}'+
-  '.produkt-kort.hk-heng .produkt-kort_bilde>.hk-herb{bottom:1.5rem}'+
+  '.produkt-kort.hk .produkt-kort_bilde>.hk-herb{position:absolute!important;z-index:2!important;left:6%;bottom:1.7rem;width:30%;max-width:132px;margin:0;pointer-events:none}'+
   '.hk-herb img{display:block;width:100%;height:auto;rotate:-9deg;filter:drop-shadow(2px 3px 0 color-mix(in srgb,var(--hk-dd) 55%,transparent))}'+
   '.hk-herb figcaption{position:absolute;left:12%;bottom:-.7rem;padding:.28rem .45rem .26rem;background:#fbf7f3;color:#3d2a17;rotate:-3deg;white-space:nowrap;'+
     'box-shadow:2px 2px 0 var(--hk-dd);font:500 8.5px/1.25 '+MONO+';letter-spacing:.04em}'+
@@ -96,27 +138,44 @@
     'font:600 9px/1 '+MONO+';letter-spacing:.02em;white-space:nowrap;rotate:-7deg;box-shadow:1.5px 1.5px 0 var(--hk-dd)}'+
   '.hk-linje{margin:.5rem 0 0;font:400 13px/1.45 '+SANS+';color:rgba(90,58,28,.85)}'+
   '.hk-linje:first-letter{text-transform:uppercase}'+
+  // ── the till: a big printed price and a button that asks for a spoonful
+  '.produkt-kort.hk .produkt-kort_bunn{gap:.8rem;flex-wrap:wrap}'+
+  '.produkt-kort.hk .produkt-kort_pris{display:flex;align-items:baseline;gap:.3rem;color:#3d2a17;font:500 11px/1 '+MONO+';letter-spacing:.08em;text-transform:uppercase}'+
+  '.produkt-kort.hk .produkt-kort_pris>span:nth-child(2){font:700 1.9rem/.9 '+SERIF+';letter-spacing:0;text-transform:none}'+
+  '.produkt-kort.hk .produkt-kort_cta.hk-cta{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem .6rem .75rem;border-radius:999px;background:var(--hk-dd);color:#fbf7f3!important;'+
+    'font:600 15px/1 '+SANS+';letter-spacing:.01em;box-shadow:3px 3px 0 var(--hk-b);transition:box-shadow .25s,translate .25s}'+
+  '.hk-cta svg{width:22px;height:22px;flex:none;fill:none;stroke:#fbf7f3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transform-origin:30% 75%}'+
+  '.hk-cta svg .p{fill:var(--hk-l);stroke:none}'+
+  '.hk-cta i{font-style:normal;display:inline-block}'+
+  '.produkt-kort.hk:hover .hk-cta,.produkt-kort.hk:focus-visible .hk-cta{translate:-1px -1px;box-shadow:5px 5px 0 var(--hk-b)}'+
+  '.produkt-kort.hk:focus-visible{outline:3px solid var(--hk-dd);outline-offset:4px}'+
+  '@media (prefers-reduced-motion:no-preference){.produkt-kort.hk:not(.hk-g):hover .hk-cta i{translate:3px 0}}'+
   // ── wide cards: landscape. Jar to the right, specimen larger on the left, text left and recipe right
   '@container hk (min-width:560px){'+
     '.produkt-kort.hk .produkt-kort_bilde{padding-right:17%!important}'+
     '.produkt-kort.hk .produkt-kort_bilde>.hk-herb{left:10%;width:22%;max-width:160px}'+
     '.hk-herb figcaption{font-size:9.5px}.hk-herb figcaption i{font-size:12px}'+
     '.produkt-kort.hk .produkt-kort_innhold{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:2.2rem;align-content:start;'+
-      'grid-template-areas:"navn opp" "tekst opp" "luft opp" "bunn bunn";grid-template-rows:auto auto 1fr auto}'+
+      'grid-template-areas:"navn opp" "tekst opp" "bunn opp";grid-template-rows:auto auto 1fr}'+
     '.produkt-kort.hk .produkt-kort_navn{grid-area:navn}.produkt-kort.hk .produkt-kort_tekst{grid-area:tekst}'+
-    '.produkt-kort.hk .hk-opp{grid-area:opp;margin-top:.35rem}.produkt-kort.hk .produkt-kort_bunn{grid-area:bunn}'+
-    '.hk-ingr li{flex-basis:48px}'+
+    '.produkt-kort.hk .hk-opp{grid-area:opp;margin-top:.35rem}.produkt-kort.hk .produkt-kort_bunn{grid-area:bunn;align-self:end;margin-top:1.2rem!important}'+
+    '.hk-ingr li{flex-basis:52px}'+
   '}'+
   // ── a long shelf (four cards or more) gets two wide columns from desktop up
   '@media (min-width:992px){.produkter-liste.hk-hylle{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2.6rem 2.4rem!important}}'+
-  // ── the shared claims, printed once
-  '.hk-alle{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.9rem 2rem;margin:2.6rem auto 0;padding:0 1rem;color:#5a3a1c;--hk-p:#ffa169}'+
-  '.hk-alle_lede{font:700 1.35rem/1 '+SERIF+';color:#5a3a1c}'+
-  '.hk-alle>span[role]{display:inline-flex;align-items:center;gap:.5rem;font:500 11.5px/1.2 '+MONO+';letter-spacing:.09em;text-transform:uppercase}'+
-  '.hk-alle svg{width:34px;height:34px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}'+
-  '.hk-alle svg .p{fill:var(--hk-p);stroke:none}'+
-  '@media (max-width:767px){.hk-alle{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:.8rem 1.4rem;margin-top:2rem}'+
-    '.hk-alle_lede{grid-column:1/-1;text-align:center}.hk-alle>span[role]:last-child{grid-column:1/-1;justify-self:center}.hk-alle svg{width:30px;height:30px}.hk-alle>span[role]{letter-spacing:.04em}}';
+  // ── the shared claims, printed once: the back of the label, as its own panel under the shelf
+  '.hk-alle{box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));align-items:center;margin:3.4rem 0 .4rem;padding:1.7rem 1.4rem;'+
+    'background:url('+GRAIN+') 0 0/320px,#f5e0c6;background-blend-mode:soft-light;border-radius:20px;box-shadow:5px 6px 0 #5a3a1c;color:#3d2a17}'+
+  '.hk-alle_lede{margin:0;padding:0 1.8rem 0 .6rem;font:700 2.1rem/1 '+SERIF+';color:#3d2a17;white-space:nowrap}'+
+  '.hk-alle_lede small{display:block;margin-top:.45rem;font:500 11px/1.2 '+MONO+';letter-spacing:.1em;text-transform:uppercase;color:#5a3a1c}'+
+  '.hk-alle>span[role]{display:flex;flex-direction:column;align-items:center;gap:.65rem;padding:.3rem .5rem;text-align:center;border-left:1.5px dashed rgba(90,58,28,.35);'+
+    'font:500 12px/1.25 '+MONO+';letter-spacing:.08em;text-transform:uppercase}'+
+  '.hk-alle svg{width:58px;height:58px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}'+
+  '.hk-alle svg .p{fill:#ff7a2a;stroke:none}'+
+  '@media (max-width:991px){.hk-alle{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:1.4rem}.hk-alle_lede{grid-column:1/-1;text-align:center;padding:0}'+
+    '.hk-alle>span[role]:nth-child(2){border-left:0}}'+
+  '@media (max-width:600px){.hk-alle{grid-template-columns:repeat(2,minmax(0,1fr));padding:1.5rem 1rem;row-gap:1.3rem}.hk-alle>span[role]{border-left:0}'+
+    '.hk-alle>span[role]:last-child{grid-column:1/-1}.hk-alle svg{width:50px;height:50px}.hk-alle_lede{font-size:1.8rem}}';
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function liste(a){ return a.length<2?a[0]:a.slice(0,-1).join(', ')+' og '+a[a.length-1]; }
@@ -128,7 +187,10 @@
     if(!r||!w||!bilde||!inn) return;
     var c=P[w]; k.classList.add('hk');
     k.style.setProperty('--hk-l',c[0]); k.style.setProperty('--hk-b',c[1]); k.style.setProperty('--hk-d',c[2]); k.style.setProperty('--hk-dd',c[3]);
-    if(/-1/.test(getComputedStyle(bilde,'::after').transform)) k.classList.add('hk-heng');
+    var dp=drypp(s), dd=D.createElement('span'); dd.className='hk-drypp'; dd.setAttribute('aria-hidden','true');
+    dd.style.setProperty('--hk-m',dp.m); dd.style.setProperty('--hk-mx',dp.x+'px');
+    dd.style.backgroundPosition='0 -'+(bilde.offsetHeight%320||240)+'px,0 0'; // the grain runs on from the plate
+    bilde.insertAdjacentElement('afterend',dd);
     var nr=k.getAttribute('data-sort')||'', h=H[s];
     bilde.insertAdjacentHTML('afterbegin',
       (h?'<figure class="hk-herb" aria-hidden="true"><img src="'+h[0]+'" alt="" loading="lazy" decoding="async"><figcaption><i>'+esc(h[1])+'</i>'+esc(h[2])+'</figcaption></figure>':'')+
@@ -139,14 +201,16 @@
       '<ul class="hk-ingr" aria-hidden="true">'+items.map(function(x){
         return '<li><img src="'+A+x[0]+'-160.webp" alt="" width="160" height="109" loading="lazy" decoding="async">'+(x[2]?'<span class="hk-pst">'+esc(nb(x[2]))+'</span>':'')+'</li>';
       }).join('')+'</ul>'+
-      '<p class="hk-linje">'+esc(nb(r.linje||(glass?liste(navn):navn.join(', '))+'.'))+'</p></div>';
+      '<p class="hk-linje">'+esc(nb(r.linje||liste(navn)+'.'))+'</p></div>';
     var m=inn.querySelector('.produkt-kort_merker');
     if(m) m.insertAdjacentHTML('afterend',html); else (inn.querySelector('.produkt-kort_bunn')||inn.lastChild).insertAdjacentHTML('beforebegin',html);
+    var cta=inn.querySelector('.produkt-kort_cta');
+    if(cta){ cta.classList.add('hk-cta'); cta.innerHTML=SKJE+'<span>'+(glass?'Pakk opp':'Ta en skje')+'</span><i aria-hidden="true">→</i>'; }
   }
 
   function alle(list){
     if(!list||list.nextElementSibling&&list.nextElementSibling.classList.contains('hk-alle')) return;
-    list.insertAdjacentHTML('afterend','<div class="hk-alle" role="list" aria-label="Alle glassene"><span class="hk-alle_lede" aria-hidden="true">Alle glass er</span>'+
+    list.insertAdjacentHTML('afterend','<div class="hk-alle" role="list" aria-label="Alle glassene"><p class="hk-alle_lede" aria-hidden="true">Alle glass er<small>uansett smak</small></p>'+
       ALLE.map(function(a){ return '<span role="listitem">'+svg(a[0])+a[1]+'</span>'; }).join('')+'</div>');
   }
 
@@ -159,16 +223,19 @@
       if(k.__hk) return; k.__hk=1;
       k.classList.add('hk-g');
       var img=k.querySelector('.produkt-kort_img'), herb=k.querySelector('.hk-herb img'), lap=k.querySelector('.hk-herb figcaption'),
-          nr=k.querySelector('.hk-nr'), ic=k.querySelectorAll('.hk-ingr li'), pst=k.querySelectorAll('.hk-pst'), tl=null;
+          nr=k.querySelector('.hk-nr'), ic=k.querySelectorAll('.hk-ingr li'), pst=k.querySelectorAll('.hk-pst'), tl=null,
+          dr=k.querySelector('.hk-drypp'), sk=k.querySelector('.hk-cta svg'), pil=k.querySelector('.hk-cta i');
       if(ST){
         // the press pass: the jar drops in, the specimen is laid on the sheet, its label is pressed down, the stamp thumps
-        tl=g.timeline({paused:true})
-          .from(img,{y:26,rotation:-6,scale:.94,opacity:0,duration:.8,ease:'back.out(1.7)'})
-          .from(herb,{y:14,x:-10,rotation:-16,opacity:0,duration:.7,ease:'power3.out'},'<.12')
-          .from(lap,{scale:1.35,opacity:0,duration:.35,ease:'back.out(2.6)'},'>-.2')
-          .from(nr,{scale:1.8,rotation:-40,opacity:0,duration:.45,ease:'back.out(3)'},'<')
-          .from(ic,{y:12,scale:.5,opacity:0,duration:.45,stagger:.06,ease:'back.out(2.4)'},'<.05')
-          .from(pst,{scale:0,rotation:-40,duration:.35,ease:'back.out(3)'},'>-.15');
+        tl=g.timeline({paused:true});
+        var F=function(t,v,pos){ if(t&&(t.length===undefined||t.length)) tl.from(t,v,pos); };
+        F(dr,{scaleY:.15,duration:1.3,ease:'elastic.out(1,.5)'},0);
+        F(img,{y:26,rotation:-6,scale:.94,opacity:0,duration:.8,ease:'back.out(1.7)'},0);
+        F(herb,{y:14,x:-10,rotation:-16,opacity:0,duration:.7,ease:'power3.out'},.12);
+        F(lap,{scale:1.35,opacity:0,duration:.35,ease:'back.out(2.6)'},.6);
+        F(nr,{scale:1.8,rotation:-40,opacity:0,duration:.45,ease:'back.out(3)'},.6);
+        F(ic,{y:12,scale:.5,opacity:0,duration:.45,stagger:.06,ease:'back.out(2.4)'},.65);
+        F(pst,{scale:0,rotation:-40,duration:.35,ease:'back.out(3)'},1);
         ST.create({trigger:k,start:'top 90%',once:true,onEnter:function(){tl.play();}});
       }
       if(!fine) return;
@@ -183,13 +250,30 @@
         q[0](px*12); q[1](py*8-3); q[2](px*6); if(q[3]){ q[3](-px*7); q[4](-py*5); }
       });
       k.addEventListener('pointerenter',function(){
-        g.to(ic,{y:-6,duration:.16,yoyo:true,repeat:1,stagger:.05,ease:'power1.out',overwrite:'auto'});
+        if(ic.length) g.to(ic,{y:-6,duration:.16,yoyo:true,repeat:1,stagger:.05,ease:'power1.out',overwrite:'auto'});
+        if(dr&&(!tl||tl.progress()===1)) g.to(dr,{scaleY:1.16,duration:.7,ease:'power2.out',overwrite:'auto'}); // the ink runs a little further
+        if(sk) g.to(sk,{rotation:-28,duration:.35,ease:'back.out(3)',overwrite:'auto'});                   // a scoop
+        if(pil) g.to(pil,{x:4,duration:.3,ease:'power2.out',overwrite:'auto'});
         if(nr) g.to(nr,{rotation:-20,duration:.45,ease:'back.out(3)',overwrite:'auto'});
       });
       k.addEventListener('pointerleave',function(){
         if(q) q.forEach(function(t){ t(0); });
         if(nr) g.to(nr,{rotation:0,duration:.6,ease:'elastic.out(1,.45)',overwrite:'auto'});
+        if(dr&&(!tl||tl.progress()===1)) g.to(dr,{scaleY:1,duration:1.1,ease:'elastic.out(1,.4)',overwrite:'auto'});
+        if(sk) g.to(sk,{rotation:0,duration:.6,ease:'elastic.out(1,.45)',overwrite:'auto'});
+        if(pil) g.to(pil,{x:0,duration:.4,ease:'power2.out',overwrite:'auto'});
       });
+    });
+  }
+
+  function motionAlle(){
+    var g=window.gsap, ST=window.ScrollTrigger; if(!g||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [].forEach.call(D.querySelectorAll('.hk-alle:not(.hk-g)'),function(el){
+      el.classList.add('hk-g'); var ic=el.querySelectorAll('svg');
+      if(ST){ g.set(ic,{scale:.3,rotation:-25,opacity:0});
+        ST.create({trigger:el,start:'top 88%',once:true,onEnter:function(){ g.to(ic,{scale:1,rotation:0,opacity:1,duration:.6,stagger:.09,ease:'back.out(2.6)'}); }}); }
+      [].forEach.call(el.querySelectorAll('span[role]'),function(it){ var s=it.querySelector('svg');
+        it.addEventListener('pointerenter',function(){ g.fromTo(s,{y:0},{y:-8,duration:.18,yoyo:true,repeat:1,ease:'power1.out',overwrite:'auto'}); }); });
     });
   }
 
@@ -204,7 +288,8 @@
       if(!ren) alle(l);
     });
     var done=ks.filter(function(k){return k.classList.contains('hk');});
-    if(window.gsap) motion(done); else addEventListener('load',function(){ motion(done); });
+    function go(){ motion(done); motionAlle(); }
+    if(window.gsap) go(); else addEventListener('load',go);
   }
   function start(){
     run();

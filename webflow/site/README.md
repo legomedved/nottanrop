@@ -42,17 +42,21 @@ template SVGs, the home mask PNG and `drip-seams.js` / nanfix7.
 - **v3.2 (3 Dec):** a shaded last section (a gradient or a multiply grain, like the FAQ teaser) drips its own drops over the footer strip, so its ink and grain run on into them; one flat colour can't match an angled gradient. Drips also re-runs when another script adds or removes a section later (Passer godt med on product pages loads after drips and left a brown footer band under a cream section).
 - **v3.3 (5 Dec): edge hook.** Any stylesheet can give one seam another edge without overriding the mask: set `--nan-drip` (the tile, an image where black is kept and the drops hang down) and `--nan-drip-w` (the tile width) on the dripping section, e.g. `.nan-pu-seksjon.nan-drips{--nan-drip:url(...riv.svg);--nan-drip-w:420px}`. Height (`--nan-drip-h`), padding, offsets and layering stay with drips.js. Defaults are unchanged.
 
-## hyllekort.js (nanhyllekort 0.3.0)
+## hyllekort.js (nanhyllekort 0.4.0)
 The product cards (`.produkt-kort[data-verden]`) wherever they appear: /produkter, home, and the «Passer godt med» row on
 product pages (injected late; a MutationObserver picks it up). Applied as a page script on those three pages (the site
 footer block is full at 15).
 - Plate: one flat ink + grain, nothing else (the nut wallpaper `::before`, the glow and the gradient are switched off).
-- Herbarium: one specimen per product (`H` table) with a typed label, Latin + Norwegian. Mandelykke carries the honeybee
-  (sourced and cleared by produktunivers, Mandelykke only). Products are ecosystems:
+- Drip: the plate's ink runs down onto the paper (`.hk-drypp`, an SVG mask drawn per product from a seed; the `DR` table
+  sets each product's character — drops, neck width, run length, loose droplets). It replaces the drips.js `::after` on cards.
+- Herbarium: one specimen per product (`H` table) with a typed label, Latin + Norwegian. Mandelykke shows the almond on
+  the card; its honeybee lives on the product page (produktunivers). Products are ecosystems:
   a creature goes in only once the product universe (produktunivers) has sourced it; until then the plant stands in.
 - Recipe instead of the five shared tags: the house ingredient illustrations + the ingredient line from the product page.
-  The shared claims are printed once under the list (not on product pages, which carry their own).
-- Wide cards (container ≥560px) go landscape: jar right, specimen left, text left and recipe right.
+  The shared claims are printed once under the list as an almond label panel (not on product pages, which carry their own).
+- Till: big printed price and a spoon button, «Ta en skje» for jars, «Pakk opp» for gift packs (replaces «Se glasset»).
+- Wide cards (container ≥560px) go landscape: jar right, specimen left; name, line and till left, recipe right.
   A shelf of four or more cards gets two columns from 992px.
-- GSAP: press pass on scroll, a two-sheet parallax on hover; nothing moves under reduced motion.
+- GSAP: press pass on scroll (the drip runs out elastically), a two-sheet parallax on hover, the drip stretches and the
+  spoon scoops; the claims icons pop in. Nothing moves under reduced motion.
 A product missing from `R` keeps its old look; add new products to `R` (recipe) and `H` (specimen).
