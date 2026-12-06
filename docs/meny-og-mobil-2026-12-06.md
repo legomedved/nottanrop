@@ -17,14 +17,38 @@ Shopify on 1 Dec didn't undo it.
 **Done (6 Dec, in the Designer):** the three links now go to `/produkt/mandelykke`, `/produkt/cashewdrom`,
 `/produkt/sunntella`. **Not live until the site is published.**
 
-## 2. Still pointing the old way (needs a decision, not done)
+## 2. Search now points at the new product pages (approved 6 Dec, staged, waiting for a publish)
 
-- **Google sees the wrong page.** The Produkter template's head code has
-  `<meta name="robots" content="noindex, follow">` (from SEO.md §4), so `/produkt/…` (the real shop) is kept
-  out of search, while `/product/…` (old cart) is indexed. Proposed: remove that line from the Produkter
-  template; on the Products template (old) add `noindex` and `<link rel="canonical" href="https://www.nottanrop.no/produkt/{slug}">`,
-  or 301-redirect `/product/mandelykke|sunntella|cashewdrom` → `/produkt/…` in Site settings → Publishing
-  (check that Webflow honours a redirect on a live Ecommerce template path; not verified).
+Lego said yes to moving search from `/product/…` (old Ecommerce cart) to `/produkt/…` (the Shopify shop).
+This reverses SEO.md §4 option (a) from 26 Nov. Done through the MCP:
+
+| Where | Change |
+|---|---|
+| Produkter Template, head code | `<meta name="robots" content="noindex, follow">` removed; comment updated. The rest is unchanged (label styling, Delekort `og:image`) |
+| Produkter Template, Schema markup | New: `Product` (name, `seo-beskrivelse`, `hovedbilde`, `AggregateOffer` from `pris-fra` / `pris-til` in NOK) + `BreadcrumbList`, all on `/produkt/{slug}`. Same shape the old template had |
+| Products Template (old), head code | `<meta name="robots" content="noindex, follow">` added at the top |
+| /produkter, Schema markup | `ItemList` now lists the 8 published products on `/produkt/…` (was 3 on `/product/…`) |
+
+**Left for a person: 301 redirects.** The API only manages redirects on Enterprise plans. In Site settings →
+Publishing → 301 redirects, add:
+
+| Old path | Redirect to |
+|---|---|
+| `/product/mandelykke` | `/produkt/mandelykke` |
+| `/product/sunntella` | `/produkt/sunntella` |
+| `/product/cashewdrom` | `/produkt/cashewdrom` |
+
+Those are the only three items in the Ecommerce Products collection. Three exact rules rather than `/product/(.*)`, so
+nothing else gets caught. *Not verified:* whether Webflow lets a redirect win over a live template page. After
+publishing, `curl -sI https://www.nottanrop.no/product/mandelykke` should answer `301` with `location: /produkt/mandelykke`.
+If it answers `200`, the `noindex` still keeps the old pages out of search; Google drops them in days to weeks.
+
+**After publishing:** in Search Console, inspect `/produkt/mandelykke` and request indexing, then resubmit `sitemap.xml`.
+Google Merchant Center: if any feed or listing uses `/product/…` URLs, switch them to `/produkt/…`.
+`webflow/site/llms.txt` (branch `claude/relaxed-einstein-qd51hv`, not uploaded; `/llms.txt` is 404 today) still
+links the three jars at `/product/…`: change them to `/produkt/…` before uploading it.
+
+### Still open (not done, needs a yes)
 - **Old template pages still live and in the sitemap:** `/category/chocolate|frosted|glazed|powdered|special|sprinkled`
   (Donutland categories, they link to `/product/…`). Exclude from the sitemap / switch off.
 - **Recipe categories `/kategorier/*` (7 pages)** still use the template's old header ("Header Navigation -
