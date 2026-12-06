@@ -203,8 +203,14 @@ export function flyttKlokke(root) {
   const t = root.querySelector('[data-nan-slot="time"]');
   if (!t || t.hidden) return null;
   if (root.__nanKlokkeVakt) { root.__nanKlokkeVakt.disconnect(); root.__nanKlokkeVakt = null; }
-  // move and paint in one go, so drips.js (which redraws its seams on this move) reads the right colour
-  const over = (rel) => { rel.before(t); const c = maling(rel); if (c) t.style.backgroundColor = c; };
+  // move and paint in one go, so drips.js (which redraws its seams on this move) reads the right colour. The clock's own
+  // section moves only when it must: taking it out of the page, even to put it straight back, drops a held hand's pointer
+  // capture and the keyboard focus. Already right above the cards: stay. The cards landed right above it (they come after
+  // the facts, where the clock waits): the cards step down below it instead.
+  const over = (rel) => {
+    if (t.nextElementSibling !== rel) { if (rel.nextElementSibling === t) t.after(rel); else rel.before(t); }
+    const c = maling(rel); if (c) t.style.backgroundColor = c;
+  };
   const rel = root.querySelector(RELATERT);
   if (rel) { over(rel); return "relatert"; }
   // wait where the cards will land (produktside.js puts them after the last .page_wrapper > section.section-produkt*),

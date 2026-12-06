@@ -42,6 +42,19 @@ function check(name, ok, detail) {
   const JQ = process.env.NAN_JQUERY ? require("fs").readFileSync(process.env.NAN_JQUERY, "utf8") : null;
   b.newContext = async (o) => { const c = await nyCtx(o); await c.addInitScript("window.__SLUG = " + JSON.stringify(SLUG));
     if (JQ) await c.route(/d3e54v103j8qbb\.cloudfront\.net\/js\/jquery/, (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: JQ }));
+    // NAN_LOKAL_DIST=1 with --url: the live page runs this checkout's dist/*.min.js in place of the pinned CDN copy (a fix
+    // tested on staging before it is pinned; the art still comes from the pinned commit). The page pins those scripts with
+    // SRI, so the page itself is served without the integrity attribute on them.
+    if (urlArg && process.env.NAN_LOKAL_DIST) {
+      const DIST = /cdn\.jsdelivr\.net\/gh\/legomedved\/nottanrop@[^/]+\/dist\/[a-z]+\.min\.js/;
+      await c.route(DIST, (r) => { const f = path.join(ROOT, "dist", new URL(r.request().url()).pathname.split("/").pop());
+        return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: "text/javascript", body: fs.readFileSync(f) }) : r.continue(); });
+      await c.route((u) => u.origin === new URL(urlArg).origin, async (r) => {
+        if (r.request().resourceType() !== "document") return r.continue();
+        const svar = await r.fetch();
+        const html = (await svar.text()).replace(/<script\b[^>]*>/g, (tag) => (DIST.test(tag) ? tag.replace(/\s(integrity|crossorigin)="[^"]*"/g, "") : tag));
+        return r.fulfill({ response: svar, body: html }); });
+    }
     return c; };
 
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
@@ -626,9 +639,13 @@ function check(name, ok, detail) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
     const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
-    // the face is sent on to the same server under another origin (127.0.0.1), which sends no access-control header
+    // the face's CORS request fails, its plain retry loads (and taints the canvas). On the page's own origin (local) the
+    // face is sent on to the same server under another origin (127.0.0.1), which sends no access-control header. From
+    // another origin already (staging: the CDN, which allows every origin) the CORS request (it carries Origin) is failed
+    // here: route.fulfill would add an access-control header of its own. To the page both are an error on the picture.
     await ctx.route(/klokke\/nan-ill-dagklokka-skive-960\.webp/, (rt) => { const u = new URL(rt.request().url());
-      if (u.hostname === "localhost") return rt.fulfill({ status: 302, headers: { location: "http://127.0.0.1:" + u.port + u.pathname } });
+      if (u.origin === new URL(rt.request().frame().url()).origin) return rt.fulfill({ status: 302, headers: { location: "http://127.0.0.1:" + u.port + u.pathname } });
+      if (u.hostname !== "127.0.0.1" && rt.request().headers().origin) return rt.abort("accessdenied");
       return rt.continue(); });
     await p.clock.install({ time: NKL_TID });
     await p.goto(levende(page(SLUG)), { waitUntil: "load" });
@@ -832,6 +849,37 @@ function check(name, ok, detail) {
         s0.cors && s0.rammer !== undefined && s1.rammer === s0.rammer && s1.tegn === s0.tegn && s1.linje === s0.linje && s1.v === s0.v, [s0, s1]);
     }
     check(N + "turning the hand: no page errors", feil.length === 0, feil);
+    await ctx.close();
+  }
+
+  // The cards arrive while the hand is held (staging, 6 Dec 2026: produktside.js puts them after the facts, so right above
+  // the waiting clock, about a second after the reader reaches it). Getting the clock above them must not take its
+  // section out of the page: that drops the grip's pointer capture (the drag lets go) and its keyboard focus.
+  if (!urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)) + "&utenrelatert=1", { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await malt(p);
+      await api(p, () => { window.__ut = 0; const t = document.querySelector('[data-nan-slot="time"]');
+        new MutationObserver((ms) => ms.forEach((m) => m.removedNodes.forEach((n) => { if (n === t) window.__ut++; }))).observe(t.parentNode, { childList: true }); });
+      await dra(p, 60);
+      const for_ = await tilst(p);
+      await api(p, () => { const rel = document.createElement("section"); rel.className = "nan-relatert"; rel.style.background = "#f5e0c6"; rel.innerHTML = "<h2>Passer godt med</h2>";
+        document.querySelector(".section-produkt-fakta").after(rel); });
+      await p.waitForTimeout(100);
+      const [x, y] = await punkt(p, 120, 0.6); await p.mouse.move(x, y, { steps: 6 });
+      const r = await api(p, () => { const t = document.querySelector('[data-nan-slot="time"]'), g = document.querySelector(".nan-nkl_grep");
+        return { t: document.querySelector(".nan-nkl").__nanKlokke.tilstand(), holdt: g.classList.contains("is-holdt"), fokus: document.activeElement === g, ut: window.__ut,
+          over: !!t.nextElementSibling && t.nextElementSibling.matches("section.nan-relatert"), etterFakta: !!t.previousElementSibling && t.previousElementSibling.matches(".section-produkt-fakta"),
+          farge: getComputedStyle(t).backgroundColor }; });
+      await p.mouse.up();
+      check("nøtteklokka: the cards arrive mid-drag → the clock ends right above them in their paper, and the drag and focus hold (held 04 → 08)",
+        for_.modus === "holdt" && for_.time === 4 && r.t.modus === "holdt" && r.t.time === 8 && r.holdt && r.fokus && r.ut === 0 && r.over && r.etterFakta && r.farge === "rgb(245, 224, 198)" && feil.length === 0, [for_, r, feil]);
+    }
     await ctx.close();
   }
 
