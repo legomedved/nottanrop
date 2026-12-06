@@ -12,7 +12,7 @@
 (function () {
   "use strict";
   if (window.NanVenter) return;
-  window.NanVenter = { v: "1.0.0" };
+  window.NanVenter = { v: "1.0.1" };
   if (!/^\/produkt\//.test(location.pathname)) return;
 
   var me = document.currentScript && document.currentScript.src;
@@ -46,23 +46,26 @@
   }
 
   function place(after, parent) {
-    if (document.querySelector(".nan-venter")) return;
-    var s = build();
-    if (after && after.parentNode) after.parentNode.insertBefore(s, after.nextSibling);
-    else if (parent) parent.appendChild(s);
+    var s = document.querySelector(".nan-venter") || build();
+    if (after && after.parentNode) {
+      if (after.nextSibling !== s) after.parentNode.insertBefore(s, after.nextSibling);
+    } else if (parent && !s.parentNode) parent.appendChild(s);
   }
 
   function go() {
+    var wrap = document.querySelector(".page_wrapper");
     var rel = document.querySelector(".nan-relatert");
     if (rel) return place(rel);
-    var wrap = document.querySelector(".page_wrapper");
     if (!wrap) return;
+    // «Passer godt med» can arrive late (or not at all on a slow phone): close the wrapper after 8 s,
+    // and if it shows up later, step in behind it.
     var mo = new MutationObserver(function () {
       var r = document.querySelector(".nan-relatert");
       if (r) { mo.disconnect(); place(r); }
     });
     mo.observe(wrap, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); place(document.querySelector(".nan-relatert"), wrap); }, 8000);
+    setTimeout(function () { if (!document.querySelector(".nan-relatert")) place(null, wrap); }, 8000);
+    setTimeout(function () { mo.disconnect(); }, 60000);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
