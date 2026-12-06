@@ -101,10 +101,18 @@
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var gsap = window.gsap;
 
+    // stacked (phones, small tablets): the jar sits under the buy box instead of beside it, so the pieces
+    // must stay in the jar's band. Read from the media block, which is placed before the photo loads.
+    function isStacked() {
+      var h = hero.getBoundingClientRect(), m = media.getBoundingClientRect();
+      return media !== hero && m.top - h.top > h.height * 0.35;
+    }
+
     function geom() {
       var h = hero.getBoundingClientRect(), m = media.getBoundingClientRect();
       var img = media.querySelector("img"); if (img) { var r = img.getBoundingClientRect(); if (r.width > 20) m = r; }
-      return { W: h.width, H: h.height, cx: m.left - h.left + m.width / 2, cy: m.top - h.top + m.height / 2, mw: m.width, mh: m.height };
+      var mt = m.top - h.top;
+      return { W: h.width, H: h.height, cx: m.left - h.left + m.width / 2, cy: mt + m.height / 2, mw: m.width, mh: m.height, mt: mt, stacked: isStacked() };
     }
 
     var pieces = cfg.pieces.map(function (p, i) {
@@ -118,7 +126,9 @@
       var size = Math.max(70, Math.min(g.mw * p.cfg.rest.s * 1.4, 260));
       var x = g.cx + p.cfg.rest.x * g.mw - size / 2, y = g.cy + p.cfg.rest.y * g.mh - size / 2;
       // keep every piece inside the hero, with a little air
-      x = Math.max(8, Math.min(g.W - size - 8, x)); y = Math.max(8, Math.min(g.H - size - 8, y));
+      // stacked: never above the jar's top edge, so sizes, buttons and the preorder note stay clear
+      var top = g.stacked ? g.mt : 8;
+      x = Math.max(8, Math.min(g.W - size - 8, x)); y = Math.max(top, Math.min(g.H - size - 8, y));
       return { size: size, x: x, y: y };
     }
 
@@ -186,10 +196,13 @@
           .fromTo(p.el, { scaleY: 1 }, { scaleY: 0.9, scaleX: 1.06, duration: 0.09, yoyo: true, repeat: 1, ease: "power1.out", onComplete: function () { p.landed = true; } }, at + dur - 0.02);
       });
       tl.add(function () {
+        // stacked: if the page moved while they flew, settle them where the jar is now
+        if (isStacked()) { pieces.forEach(function (p) { p.landed = true; }); place(); }
         if (cfg.beat) beat(geom());
         // breathing: tiny float so the scene stays alive without pulling focus
         pieces.forEach(function (p, i) { gsap.to(p.el, { y: "+=" + (5 + i * 2), duration: 2.4 + i * 0.5, yoyo: true, repeat: -1, ease: "sine.inOut" }); });
-        if (window.ScrollTrigger) pieces.forEach(function (p, i) {
+        // scroll drift lifts the drawings up the hero; stacked, that is straight into the buy box
+        if (window.ScrollTrigger && !geom().stacked) pieces.forEach(function (p, i) {
           gsap.to(p.el.firstChild.nextSibling, { yPercent: -18 - i * 8, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
         });
       });
@@ -197,7 +210,22 @@
 
     var started = false;
     function go() { if (started) return; started = true; throwAll(); }
-    var imgs = stage.querySelectorAll("img"), left = imgs.length;
+    // stacked: measure the jar only once its photo has its real size. Before that the hero is shorter and
+    // the pieces land on top of the sizes, the buy button and the preorder note. (Desktop keeps its timing.)
+    var jar = media.querySelector("img");
+    var imgs = Array.prototype.slice.call(stage.querySelectorAll("img"));
+    var stacked = isStacked();
+    if (stacked && jar && !(jar.complete && jar.naturalWidth)) { if (jar.loading === "lazy") jar.loading = "eager"; imgs.push(jar); }
+    var left = imgs.length;
+    // stacked: the layout can still move after landing (fonts, late images): put landed pieces back by the jar
+    if (stacked && window.ResizeObserver) {
+      var lastH = 0, ro;
+      new ResizeObserver(function () {
+        var H = hero.getBoundingClientRect().height; if (Math.abs(H - lastH) < 2) return; lastH = H;
+        if (!pieces.every(function (p) { return p.landed; })) return;
+        clearTimeout(ro); ro = setTimeout(function () { gsap.killTweensOf(pieces.map(function (p) { return p.el; })); place(); }, 150);
+      }).observe(hero);
+    }
     Array.prototype.forEach.call(imgs, function (im) { if (im.complete) { if (--left === 0) go(); } else { im.onload = im.onerror = function () { if (--left === 0) go(); }; } });
     setTimeout(go, 2500);
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { gsap.killTweensOf(pieces.map(function (p) { return p.el; })); pieces.forEach(function (p) { p.landed = true; }); place(); }, 150); });

@@ -77,7 +77,7 @@ A second pass, only for the smaller breakpoints. Nothing in it applies above 991
 | Footer, tablet and phone | "Sosiale medier" under "Praktisk" with an empty column (phone); "Produkter" alone beside a blank cell (tablet); 18 px tap targets | Balanced columns, links 32–38 px tall |
 | Samarbeid, Presse, Investor, tablet | Three cards stacked (Samarbeid: 2,700 px of scrolling) | One row of three, as on desktop |
 | Two-column grids with an odd count, tablet | Last card alone on the left (Julekringle, Knoll, Bunya-nøtt, Hallangspollen, Utforsk mer) | Centred |
-| Product page, 480–991 | The "uten tilsatt sukker" seal covered the end of «Slik smaker den» | Room for the seal |
+| Product page, all phones and tablets | The seal on «Slik smaker den» covered the end of the text. The 27 Nov rule (480–991 only) never took effect: `kort.css` pads the card with `html:root:root … !important`. Rewritten 6 Dec with the same weight, now up to 991 px | Room for the seal (checked: 8 products × 320–991 px, no overlap) |
 | Om oss | "Ferdig malt? Nei." paragraph ink on ink (1:1), at every width | Almond, readable |
 | Allergeninformasjon | White logo on the mint hero | Brown |
 | Forhandlere | Region dot covered the first letter and sat 5 px off the timeline | Centred on the line |
