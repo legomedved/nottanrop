@@ -12,8 +12,13 @@ const BLEKK_CSS = "#1b1108", PAPIR_CSS = "#fbf7f3", SOL_CSS = "#ff7a2a";
 
 const KJERNE = 8; // degrees each side of the hand in full colour
 const KANT = 30; // degrees each side where the light has fallen to nothing
-const HALVERING = 400; // ms: the trail is multiplied by exp(-dt / 400) each frame
+const HALVERING = 400; // ms: the trail is multiplied by exp(-dt / 400) as time passes
+// The fade is written into the 8-bit trail only in steps of at least 50 ms (1 - k ~ 30/255), so small alphas keep
+// falling at any frame rate instead of rounding back to themselves; the time not yet written is applied when the
+// trail is drawn (globalAlpha), so what shows is exp(-age / 400) at every frame.
+const STEG = 50;
 const SPOR = 2000; // ms after the hand last moved: the trail is gone
+const FLYTT = 1; // degrees: a smaller change (the minute tick) redraws once but is not a move
 
 const rad = (grader) => (grader * Math.PI) / 180;
 
@@ -63,25 +68,47 @@ function straale(ctx, a, s, r) {
   }
 }
 
-const lerret = () => document.createElement("canvas");
+const lerret = () => (typeof document !== "undefined" ? document.createElement("canvas") : null);
+
+function kontekst(c) {
+  try {
+    return (c && typeof c.getContext === "function" && c.getContext("2d")) || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+// the drawable size of a picture, or null: an <img> counts only once it has decoded (a broken one has
+// naturalWidth 0 even when its width attribute is set, and drawImage would throw)
+function maal(img) {
+  if (!img) return null;
+  const w = "naturalWidth" in img ? img.naturalWidth : img.width;
+  const h = "naturalHeight" in img ? img.naturalHeight : img.height;
+  return w > 0 && h > 0 ? [w, h] : null;
+}
+
+// the smallest turn between two angles in degrees, 0-180
+const vinkelAvstand = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
 
 export function lagLys(canvas, farge, sprites, opts) {
-  const ctx = canvas.getContext("2d");
+  const ctx = kontekst(canvas);
   const duo = lerret(), spor = lerret(), lys = lerret();
-  const dctx = duo.getContext("2d"), sctx = spor.getContext("2d"), lctx = lys.getContext("2d");
+  const dctx = kontekst(duo), sctx = kontekst(spor), lctx = kontekst(lys);
   const sp = sprites || {}, reduce = !!(opts && opts.reduce), snu = !!(opts && opts.snu);
-  let ok = !!(ctx && dctx && sctx && lctx);
-  let side = 0, forrigeA = null, forrigeMs = null, flyttet = -Infinity;
+  // ok: false for good once the picture is tainted or there is no canvas 2D; klar: the face has been drawn and read
+  let ok = !!(ctx && dctx && sctx && lctx), klar = false;
+  let side = 0, forrigeA = null, forrigeMs = null, flyttet = -Infinity, uskrevet = 0;
 
-  // the colour face covering the square, turned half a revolution with snu
+  // the colour face covering the square, turned half a revolution with snu; false when it can't be drawn
   function tegnFarge(c) {
-    const w = farge.naturalWidth || farge.width, h = farge.naturalHeight || farge.height;
-    if (!w || !h) return;
-    const k = Math.max(side / w, side / h);
+    const m = maal(farge);
+    if (!m) return false;
+    const [w, h] = m, k = Math.max(side / w, side / h);
     c.save();
     if (snu) { c.translate(side, side); c.rotate(Math.PI); }
     c.drawImage(farge, (side - w * k) / 2, (side - h * k) / 2, w * k, h * k);
     c.restore();
+    return true;
   }
 
   function storrelse() {
@@ -90,15 +117,17 @@ export function lagLys(canvas, farge, sprites, opts) {
     const css = canvas.clientWidth;
     side = css > 0 ? Math.round(css * dpr) : canvas.width || 1;
     for (const c of [canvas, duo, spor, lys]) { c.width = side; c.height = side; }
+    forrigeA = null; forrigeMs = null; flyttet = -Infinity; uskrevet = 0;
+    klar = false;
     // the duotone is computed once per size; reading the pixels throws when the picture is tainted
-    tegnFarge(dctx);
     try {
+      if (!tegnFarge(dctx)) return; // not loaded (or broken): not ready; the caller may call storrelse() again
       dctx.putImageData(duotone(dctx.getImageData(0, 0, side, side)), 0, 0);
     } catch (e) {
       ok = false;
       return;
     }
-    forrigeA = null; forrigeMs = null; flyttet = -Infinity;
+    klar = true;
   }
 
   function himmel(a, t, r) {
@@ -106,7 +135,7 @@ export function lagLys(canvas, farge, sprites, opts) {
     const px = s + 0.62 * r * Math.cos(v), py = s + 0.62 * r * Math.sin(v);
     if (w.maane > 0) {
       ctx.globalAlpha = w.maane;
-      if (sp.maane) bilde(sp.maane, px, py, 0.2 * r, 0);
+      if (maal(sp.maane)) bilde(sp.maane, px, py, 0.2 * r, 0);
       else {
         ctx.beginPath();
         ctx.arc(px, py, 0.1 * r, 0, 2 * Math.PI);
@@ -117,7 +146,7 @@ export function lagLys(canvas, farge, sprites, opts) {
     if (w.glitter > 0) {
       ctx.globalAlpha = w.glitter;
       // drawn upright at midday (hand pointing down), turned with the hand otherwise
-      if (sp.glitter) bilde(sp.glitter, px, py, 0.2 * r, rad(a - 180));
+      if (maal(sp.glitter)) bilde(sp.glitter, px, py, 0.2 * r, rad(a - 180));
       else {
         // streaks across the hand, spread over a 0.4 r band along it, longer towards the rim
         const ux = Math.cos(v), uy = Math.sin(v), nx = -uy, ny = ux;
@@ -136,7 +165,7 @@ export function lagLys(canvas, farge, sprites, opts) {
       ctx.globalAlpha = w.sol;
       // on the horizon: east (right) around 06, west (left) around 18
       const sx = s + (Math.abs(t - 6) <= Math.abs(t - 18) ? 0.82 : -0.82) * r;
-      if (sp.sol) bilde(sp.sol, sx, s, 0.24 * r, 0);
+      if (maal(sp.sol)) bilde(sp.sol, sx, s, 0.24 * r, 0);
       else {
         ctx.beginPath();
         ctx.arc(sx, s, 0.12 * r, Math.PI, 2 * Math.PI);
@@ -149,9 +178,7 @@ export function lagLys(canvas, farge, sprites, opts) {
 
   // a sprite centred at (x, y), bredde wide, turned by vri radians
   function bilde(img, x, y, bredde, vri) {
-    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-    if (!w || !h) return;
-    const hoyde = (bredde * h) / w;
+    const [w, h] = maal(img), hoyde = (bredde * h) / w;
     ctx.save();
     ctx.translate(x, y);
     if (vri) ctx.rotate(vri);
@@ -159,28 +186,35 @@ export function lagLys(canvas, farge, sprites, opts) {
     ctx.restore();
   }
 
+  // write the fade not yet written into the trail
+  function falm() {
+    if (uskrevet <= 0) return;
+    sctx.globalCompositeOperation = "destination-out";
+    sctx.fillStyle = blekk(1 - Math.exp(-uskrevet / HALVERING));
+    sctx.fillRect(0, 0, side, side);
+    sctx.globalCompositeOperation = "source-over";
+    uskrevet = 0;
+  }
+
   // paint at hand angle a (degrees clockwise from the top), hour t, timestamp ms; true while the trail still fades
   function tegn(a, t, ms) {
-    if (!ok || !side) return false;
+    if (!ok || !klar) return false;
     const s = side / 2, r = side / 2;
-    const dt = forrigeMs === null ? 0 : Math.max(0, ms - forrigeMs);
+    uskrevet += forrigeMs === null ? 0 : Math.max(0, ms - forrigeMs);
     forrigeMs = ms;
-    if (forrigeA !== null && a !== forrigeA) {
-      // where the hand was is left in the trail
-      if (!reduce) straale(sctx, forrigeA, s, r);
+    if (forrigeA !== null && vinkelAvstand(a, forrigeA) >= FLYTT) {
+      // where the hand was is left in the trail, at full strength
+      if (!reduce) { falm(); straale(sctx, forrigeA, s, r); }
       flyttet = ms;
     }
     forrigeA = a;
-    if (reduce || ms - flyttet >= SPOR) sctx.clearRect(0, 0, side, side);
-    else if (dt > 0) {
-      sctx.globalCompositeOperation = "destination-out";
-      sctx.fillStyle = blekk(1 - Math.exp(-dt / HALVERING));
-      sctx.fillRect(0, 0, side, side);
-      sctx.globalCompositeOperation = "source-over";
-    }
-    // light map = trail + beam; the colour face kept only where the map is lit
+    if (reduce || ms - flyttet >= SPOR) { sctx.clearRect(0, 0, side, side); uskrevet = 0; }
+    else if (uskrevet >= STEG) falm();
+    // light map = trail (with the fade not yet written) + beam; the colour face kept only where the map is lit
     lctx.clearRect(0, 0, side, side);
+    lctx.globalAlpha = Math.exp(-uskrevet / HALVERING);
     lctx.drawImage(spor, 0, 0);
+    lctx.globalAlpha = 1;
     straale(lctx, a, s, r);
     lctx.globalCompositeOperation = "source-in";
     tegnFarge(lctx);
@@ -199,5 +233,5 @@ export function lagLys(canvas, farge, sprites, opts) {
   }
 
   storrelse();
-  return { tegn, storrelse, get ok() { return ok; } };
+  return { tegn, storrelse, get ok() { return ok; }, get klar() { return ok && klar; } };
 }

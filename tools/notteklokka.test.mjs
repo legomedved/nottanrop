@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { vinkelNatt, timeFraVinkel, himmellegeme, levendeKlokke } from "../src/notteklokka-tid.js";
-import { duotone } from "../src/notteklokka-lys.js";
+import { duotone, lagLys } from "../src/notteklokka-lys.js";
 
 test("vinkelNatt: midnight top, clockwise", () => {
   assert.equal(vinkelNatt(0), 0); assert.equal(vinkelNatt(6), 90); assert.equal(vinkelNatt(12), 180); assert.equal(vinkelNatt(18), 270);
@@ -45,4 +45,92 @@ test("duotone: black -> ink, white -> cream, mid grey between, alpha kept", () =
   // ink #1b1108 = 27,17,8; cream #fbf7f3 = 251,247,243; grey 128 -> L = 128/255
   assert.deepEqual(Array.from(ut.data), [27, 17, 8, 255, 251, 247, 243, 128, 139, 132, 126, 77]);
   assert.deepEqual(Array.from(src.data.slice(0, 4)), [0, 0, 0, 255], "the source is left alone");
+});
+
+// A stand-in for canvas 2D in node: every method is logged, drawImage throws on a broken picture like a browser does,
+// getImageData throws when the picture is tainted.
+function falskLerret(miljo, clientWidth = 0) {
+  const logg = [];
+  const c = { width: 300, height: 150, clientWidth, logg };
+  const mal = { canvas: c };
+  const ctx = new Proxy(mal, {
+    get(t, k) {
+      if (k in t) return t[k];
+      if (k === "getImageData") return (x, y, w, h) => {
+        if (miljo.tainted) throw new Error("SecurityError");
+        return { data: new Uint8ClampedArray(w * h * 4), width: w, height: h };
+      };
+      if (k === "createConicGradient") return () => ({ addColorStop() {} });
+      if (k === "drawImage") return (img, ...rest) => {
+        if ("naturalWidth" in img && !img.naturalWidth) throw new Error("InvalidStateError");
+        logg.push(["drawImage", img, ...rest]);
+      };
+      return (...args) => logg.push([k, ...args]);
+    },
+    set(t, k, v) { t[k] = v; return true; },
+  });
+  c.getContext = () => ctx;
+  return c;
+}
+function medDokument(miljo, fn) {
+  const for_ = globalThis.document;
+  globalThis.document = { createElement: () => falskLerret(miljo) };
+  try { return fn(); } finally { if (for_ === undefined) delete globalThis.document; else globalThis.document = for_; }
+}
+const bilde = (w) => ({ naturalWidth: w, naturalHeight: w, width: 480, height: 480, complete: true });
+
+test("lagLys: no 2D context (null or throwing) gives ok false and nothing throws", () => {
+  medDokument({}, () => {
+    for (const getContext of [() => null, () => { throw new Error("no canvas"); }]) {
+      const l = lagLys({ clientWidth: 100, getContext }, bilde(960), {}, { reduce: false });
+      assert.equal(l.ok, false); assert.equal(l.klar, false);
+      assert.doesNotThrow(() => l.storrelse()); assert.equal(l.tegn(10, 1, 0), false);
+    }
+  });
+  // no document at all (no offscreen canvases)
+  const l = lagLys(falskLerret({}, 100), bilde(960), {}, { reduce: false });
+  assert.equal(l.ok, false); assert.equal(l.tegn(10, 1, 0), false);
+});
+
+test("lagLys: a broken face (naturalWidth 0, width 480) is not ready, no throw; a face that loads later is", () => {
+  medDokument({}, () => {
+    const face = bilde(0);
+    const l = lagLys(falskLerret({}, 100), face, {}, { reduce: false });
+    assert.equal(l.ok, true); assert.equal(l.klar, false);
+    assert.equal(l.tegn(10, 1, 0), false);
+    face.naturalWidth = face.naturalHeight = 960; // it loads
+    assert.equal(l.klar, false, "not ready until storrelse() runs again");
+    l.storrelse();
+    assert.equal(l.klar, true); assert.equal(l.ok, true);
+  });
+});
+
+test("lagLys: a tainted face gives ok false, klar false, tegn false", () => {
+  medDokument({ tainted: true }, () => {
+    const l = lagLys(falskLerret({}, 100), bilde(960), {}, { reduce: false });
+    assert.equal(l.ok, false); assert.equal(l.klar, false); assert.equal(l.tegn(10, 1, 0), false);
+  });
+});
+
+test("lagLys: a broken sprite draws its placeholder and never throws", () => {
+  medDokument({}, () => {
+    const maane = bilde(0), canvas = falskLerret({}, 100);
+    const l = lagLys(canvas, bilde(960), { maane }, { reduce: false });
+    assert.doesNotThrow(() => l.tegn(0, 0, 0));
+    assert.ok(!canvas.logg.some((x) => x[0] === "drawImage" && x[1] === maane), "the broken sprite is not drawn");
+    const moon = canvas.logg.filter((x) => x[0] === "arc" && Math.abs(x[3] - 0.1 * 50) < 1e-9);
+    assert.equal(moon.length, 1, "the moon placeholder disc is drawn");
+  });
+});
+
+test("tegn: a 0.25 degree tick is not a move; a 5 degree step is", () => {
+  medDokument({}, () => {
+    const l = lagLys(falskLerret({}, 100), bilde(960), {}, { reduce: false });
+    assert.equal(l.tegn(100, 6.6, 0), false);
+    assert.equal(l.tegn(100.25, 6.68, 60000), false, "minute tick");
+    assert.equal(l.tegn(105.25, 7, 60016), true, "a real move");
+    const m = lagLys(falskLerret({}, 100), bilde(960), {}, { reduce: false });
+    m.tegn(359.9, 23.99, 0);
+    assert.equal(m.tegn(0.1, 0.01, 60000), false, "359.9 to 0.1 is a 0.2 degree step through midnight");
+  });
 });
