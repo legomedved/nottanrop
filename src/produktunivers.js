@@ -205,10 +205,18 @@ export function flyttKlokke(root) {
   if (root.__nanKlokkeVakt) { root.__nanKlokkeVakt.disconnect(); root.__nanKlokkeVakt = null; }
   // move and paint in one go, so drips.js (which redraws its seams on this move) reads the right colour. The clock's own
   // section moves only when it must: taking it out of the page, even to put it straight back, drops a held hand's pointer
-  // capture and the keyboard focus. Already right above the cards: stay. The cards landed right above it (they come after
-  // the facts, where the clock waits): the cards step down below it instead.
+  // capture and the keyboard focus. Already right above the cards: stay. The cards landed above it (they come after the
+  // facts, where the clock waits), maybe with something that stepped in right behind them («Mens Hasselhoff venter»,
+  // venter.js, places itself once, behind the cards): the cards and what came with them step down below the clock, in
+  // their order. Anything else between them (a template or spine section) or cards below the clock: the clock goes to them.
+  const SEKSJON = '[data-nan-slot], section[class*="section-produkt"]';
   const over = (rel) => {
-    if (t.nextElementSibling !== rel) { if (rel.nextElementSibling === t) t.after(rel); else rel.before(t); }
+    if (t.nextElementSibling !== rel) {
+      const med = [];
+      for (let n = rel; n && n !== t; n = n.nextElementSibling) med.push(n);
+      const ned = med.length && med[med.length - 1].nextElementSibling === t && !med.slice(1).some((n) => n.matches(SEKSJON));
+      if (ned) t.after(...med); else rel.before(t);
+    }
     const c = maling(rel); if (c) t.style.backgroundColor = c;
   };
   const rel = root.querySelector(RELATERT);

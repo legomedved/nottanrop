@@ -915,7 +915,9 @@ function check(name, ok, detail) {
   // The cards arrive while the hand is held (staging, 6 Dec 2026: produktside.js puts them after the facts, so right above
   // the waiting clock, about a second after the reader reaches it). Getting the clock above them must not take its
   // section out of the page: that drops the grip's pointer capture (the drag lets go) and its keyboard focus.
-  if (!urlArg) {
+  // Second case (staging, evening of 6 Dec): «Mens Hasselhoff venter» (venter.js, another session's) waits at the end of
+  // the page and steps in right behind the cards when they come, so for a moment it stands between the cards and the clock.
+  for (const venter of [false, true]) if (!urlArg) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
     const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
@@ -923,22 +925,27 @@ function check(name, ok, detail) {
     await p.goto(levende(page(SLUG)) + "&utenrelatert=1", { waitUntil: "load" });
     await p.waitForTimeout(400);
     if (await harKlokke(p)) {
+      // like venter.js: wait at the end of the page; when the cards come it steps in right behind them, once
+      if (venter) await api(p, () => { const v = document.createElement("section"); v.className = "nan-venter"; v.innerHTML = "<h2>Mens Hasselhoff venter</h2>";
+        document.querySelector(".page_wrapper").appendChild(v); });
       await tilKlokka(p); await malt(p);
       await api(p, () => { window.__ut = 0; const t = document.querySelector('[data-nan-slot="time"]');
         new MutationObserver((ms) => ms.forEach((m) => m.removedNodes.forEach((n) => { if (n === t) window.__ut++; }))).observe(t.parentNode, { childList: true }); });
       await dra(p, 60);
       const for_ = await tilst(p);
-      await api(p, () => { const rel = document.createElement("section"); rel.className = "nan-relatert"; rel.style.background = "#f5e0c6"; rel.innerHTML = "<h2>Passer godt med</h2>";
-        document.querySelector(".section-produkt-fakta").after(rel); });
+      await api(p, (venter) => { const rel = document.createElement("section"); rel.className = "nan-relatert"; rel.style.background = "#f5e0c6"; rel.innerHTML = "<h2>Passer godt med</h2>";
+        document.querySelector(".section-produkt-fakta").after(rel);
+        // on staging venter.js steps in behind the cards before the clock's own watcher runs (its observer is older)
+        if (venter) rel.after(document.querySelector(".nan-venter")); }, venter);
       await p.waitForTimeout(100);
       const [x, y] = await punkt(p, 120, 0.6); await p.mouse.move(x, y, { steps: 6 });
       const r = await api(p, () => { const t = document.querySelector('[data-nan-slot="time"]'), g = document.querySelector(".nan-nkl_grep");
         return { t: document.querySelector(".nan-nkl").__nanKlokke.tilstand(), holdt: g.classList.contains("is-holdt"), fokus: document.activeElement === g, ut: window.__ut,
           over: !!t.nextElementSibling && t.nextElementSibling.matches("section.nan-relatert"), etterFakta: !!t.previousElementSibling && t.previousElementSibling.matches(".section-produkt-fakta"),
-          farge: getComputedStyle(t).backgroundColor }; });
+          farge: getComputedStyle(t).backgroundColor, venterEtter: (() => { const v = document.querySelector(".nan-venter"); return v ? !!v.previousElementSibling && v.previousElementSibling.matches(".nan-relatert") : null; })() }; });
       await p.mouse.up();
-      check("nøtteklokka: the cards arrive mid-drag → the clock ends right above them in their paper, and the drag and focus hold (held 04 → 08)",
-        for_.modus === "holdt" && for_.time === 4 && r.t.modus === "holdt" && r.t.time === 8 && r.holdt && r.fokus && r.ut === 0 && r.over && r.etterFakta && r.farge === "rgb(245, 224, 198)" && feil.length === 0, [for_, r, feil]);
+      check("nøtteklokka: the cards arrive mid-drag" + (venter ? " with «Mens Hasselhoff venter» stepping in behind them (it stays right behind the cards)" : "") + " → the clock ends right above them in their paper, and the drag and focus hold (held 04 → 08)",
+        for_.modus === "holdt" && for_.time === 4 && r.t.modus === "holdt" && r.t.time === 8 && r.holdt && r.fokus && r.ut === 0 && r.over && r.etterFakta && r.farge === "rgb(245, 224, 198)" && r.venterEtter !== false && feil.length === 0, [for_, r, feil]);
     }
     await ctx.close();
   }
