@@ -699,9 +699,11 @@ function check(name, ok, detail) {
     await p.clock.install({ time: NKL_TID });
     await p.goto(levende(page(SLUG)), { waitUntil: "load" });
     await p.waitForTimeout(500);
-    const r = await p.evaluate(() => ({ nkl: !!document.querySelector(".nan-nkl"), statisk: !!document.querySelector('[data-nan-timer].nan-klokke .nan-klokke_ur'),
+    const r = await p.evaluate(() => ({ egen: !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'), nkl: !!document.querySelector(".nan-nkl"), statisk: !!document.querySelector('[data-nan-timer].nan-klokke .nan-klokke_ur'),
       hero: !!document.querySelector(".section-produkt-hero.nan-pu .nan-pu-stage"), pynt: document.querySelectorAll(".nan-pu-grafikk").length }));
-    check("nøtteklokka: a mount that throws falls back to the static clock, the hero still builds, no page error", !r.nkl && r.statisk && r.hero && (SLUG !== "mandelykke" || r.pynt > 0) && feil.length === 0, [r, feil]);
+    // a jar without its Produktunivers item has no clock at all; then the throw must change nothing
+    if (r.egen) check("nøtteklokka: a mount that throws falls back to the static clock, the hero still builds, no page error", !r.nkl && r.statisk && r.hero && (SLUG !== "mandelykke" || r.pynt > 0) && feil.length === 0, [r, feil]);
+    else check("nøtteklokka: a jar without a clock is untouched by a failing mount (no clock, no page error)", !r.nkl && !r.statisk && feil.length === 0, [r, feil]);
     await ctx.close();
   }
 
