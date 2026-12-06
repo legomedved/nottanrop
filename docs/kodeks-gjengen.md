@@ -84,7 +84,7 @@ No likeness photos were used: the face comes from Lego's own earlier sheet, and 
 
 | Pose with the drum | Original |
 |---|---|
-| Answering a call: headphones on, leaning in, both palms on Hasselhoff, **drum at real scale (proposed)** | 0ey6ljrTfW (`nan-lubomir-hasselhoff-v2-a`) |
+| Answering a call: headphones on, leaning in, both palms on Hasselhoff, **drum at real scale [decided 6 Dec 2026: final for now]** | 0ey6ljrTfW (`nan-lubomir-hasselhoff-v2-a`) |
 | Same, smaller drum, face turned further (likeness drifts) | DoNZwg9pcl (`nan-lubomir-hasselhoff-v2-b`) |
 | v1 A/B and two retries: drum too big, top at hip height (~90 cm); don't use | UPuqsJpwny, N21Ly3u6D9, N21sQYR6D9, YM74jX8WeC |
 
@@ -105,7 +105,7 @@ Drawn from Lego's photos, cropped to the drum alone (his living room and the bra
 
 | Sheet | Original |
 |---|---|
-| Four views: three-quarter, side, from above, lacing close-up (**v2 B, proposed**) | ks8hHf816B (`nan-hasselhoff-ark-v2-b`) |
+| Four views: three-quarter, side, from above, lacing close-up (**v2 B, [decided 6 Dec 2026: final for now]**) | ks8hHf816B (`nan-hasselhoff-ark-v2-b`) |
 | v2 A (the "from above" view shows the base instead; don't use) | DoNRcAOpcl (`nan-hasselhoff-ark-v2-a-feil-toppvisning`) |
 | v1 B (symmetric four-patch head; superseded) | CqTpmGhEEy (`nan-hasselhoff-ark-v1-b`) |
 | v1 A (too tall, conga-like; never use) | 8aAYeNWIrU (`nan-hasselhoff-ark-v1-a-for-hoy`) |
@@ -128,7 +128,8 @@ Known to fix: the lacing is still sparser than on the real drum.
 
 | Pose | Original | Cut-out |
 |---|---|---|
-| Standing, camera at chest height (**canonical v1**) | IfGWRDCtvE (`nan-barbora-kilden-kanon-v1`) | ks8hQPw16B (`nan-barbora-kilden-kanon-v1-utklipp`) |
+| Standing, camera at chest height (**canonical v2, three kilos down** [decided 6 Dec 2026]) | huYmNYfvqL (`nan-barbora-kilden-kanon-v2-tre-kilo-ned`) | none yet: use ks8hQPw16B with `slim()` (same 97.5 % narrowing) |
+| Standing, camera at chest height (v1, superseded) | IfGWRDCtvE (`nan-barbora-kilden-kanon-v1`) | ks8hQPw16B (`nan-barbora-kilden-kanon-v1-utklipp`) |
 | Same, candidate B (not chosen) | P35rFgz42C (`nan-barbora-kilden-v1-b`) | — |
 
 **How to make a new pose:** attach the canonical v1 and Lubomir's canonical drawing (style master), say "keep her face, hair, clothes and line style exactly as in image 1", then describe only the new pose. Model: Nano Banana Pro (`imagen-nano-banana-2`).
@@ -206,13 +207,13 @@ Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0
 - In the composite his ink is thickened by one step before scaling, because he is scaled down more than the family. Two steps clogged his face and emblem.
 - **[assumption]** This applies to images where he stands *with the family* (the group image, the episode). The website hero and the codex's character bible keep style A until Lego says otherwise.
 
-**Barbora, three kilos down (v3.1).** Her body is narrowed to 97.5 % width below the neck, around her own centre line. The head is untouched, with a soft ramp across the shoulders. **[inference]** 3 kg is about 4–5 % of body mass; at the same height that is roughly 2–3 % in width. Applied in the composite only, *not* yet on her character sheet IfGWRDCtvE. Carry it into the sheet if Lego wants it canon.
+**Barbora, three kilos down (v3.1).** Her body is narrowed to 97.5 % width below the neck, around her own centre line. The head is untouched, with a soft ramp across the shoulders. **[inference]** 3 kg is about 4–5 % of body mass; at the same height that is roughly 2–3 % in width. **Canon [decided 6 Dec 2026]**, Lego: "Yes, of course, not only in the group image." Carried into her sheet as v2 huYmNYfvqL, same numbers, face and head untouched. Every new image of Barbora starts from v2.
 
 **Story in the frame:** the jay calls from the left, Lubomir answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Jakob guards the goal by the pine. The upper-left sky stays calm, ready for type.
 
 **Known issues:**
 - ~~Helt Nøtta's jar has a blank label~~: fixed in v4. The front panel of `label700.png` (logo, Nøttanrop, Mandelykke) is wrapped on the line-style cut-out, giving ks8vkOx16B (`nan-hero-heng-sommer-familielinje-a-utklipp-ekte-etikett`). In the composite the label area is **protected from the riso colour-plate step**, which otherwise erases small lettering (the label keeps paper, ink drift and grain).
-- Hasselhoff here is the drum from 0ey6ljrTfW, which is still proposed (lacing sparser than the real drum).
+- Hasselhoff here is the drum from 0ey6ljrTfW, final for now [decided 6 Dec 2026] (lacing sparser than the real drum).
 - ~~The figures are cleaner than the plate~~: fixed in v2 by the riso pass below.
 
 **Riso print pass (v2), Lego: "riso 60s focus".** Applied in `komp-gruppe.py`:
@@ -252,7 +253,7 @@ Six panels, 1080 × 1440 (3:4), one call told from the empty jar to the rescue. 
 
 **Real labels.** Panels 5 and 6 carry the real Mandelykke front panel (`label700.png`), wrapped on the drawn jar with the 5d method and protected from the riso colour-plate step. Panel 1's jar is deliberately unlabelled: it is the empty jar, and the brand is not the subject yet.
 
-**Copy [Claude's draft, Lego to review].** Each slide carries a red «Utkast · ikke publiser» pill until approved (`UTKAST = true`).
+**Copy [decided 6 Dec 2026]:** written by Claude, approved by Lego as is. The draft pill is off (`UTKAST = false`); set it back to `true` for any new draft.
 
 1. Kl. 07.12. Glasset er tomt. / Det er nøtt-nød.
 2. Nøtteskrika hører det først. / Hun slår alarm over hele fjorden.
@@ -263,4 +264,4 @@ Six panels, 1080 × 1440 (3:4), one call told from the empty jar to the rescue. 
 
 Caption boxes sit where the drawing is calmest: top right on 1 and 4, bottom left on 2 and 6, bottom right on 3 and 5. Faces and the jar are never covered.
 
-**Open:** copy approval; whether Hasselhoff's sheet (ks8hHf816B) and pose (0ey6ljrTfW) become canon, since panel 4 now leans on them.
+**Status:** copy approved, Hasselhoff final for now: the episode is ready to post. Slides: `carousel/out/nan-car-forste-anrop-0N.png` (re-render with `node carousel/forste-anrop.js`).

@@ -3,12 +3,12 @@
   Kjør: node carousel/forste-anrop.js  →  carousel/out/nan-car-forste-anrop-NN.png
 
   Kunst: carousel/art/forste-anrop/nan-ill-forste-anrop-NN-1080.webp (familielinja + riso, se docs/kodeks-gjengen.md §5e).
-  Tekst settes her, aldri i kunsten. Første versjon bærer «Utkast · ikke publiser».
+  Tekst settes her, aldri i kunsten. Teksten er godkjent (6. des. 2026); sett UTKAST = true igjen ved nye utkast.
 */
 const { chromium } = require("playwright");
 const { H, art, fontCSS, BASE_CSS, exportSlides, hasRecoleta } = require("./lib");
 
-const UTKAST = true;
+const UTKAST = false; // copy approved by Lego 6 Dec 2026
 const pad = (n) => String(n).padStart(2, "0");
 
 // pos: where the caption box sits, chosen per panel to cover the calmest part of the drawing
