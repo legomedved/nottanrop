@@ -281,7 +281,7 @@ Lego: "right now it's winter … the hero picture will be winter. So it would ma
 | Hero layer (riso figure pass, label kept clean) | mEntiVRhJQ (PNG 1035 × 1560) | Web file: `art/hero-hjem/nan-hero-hjem-vinter-helt-notta-lag.webp`, 776 × 1170, 156 KB (1.5× density; the 2× file was 240 KB, over the 200 KB budget) |
 | Desktop mock 2880 × 1500 | O6qJaxGynm | `art/hero-hjem/nan-hero-hjem-vinter-mock-1440.webp` |
 
-**Layout in the mock [proposed]:** plate cropped from the top so the whole dusk sky stays free for the headline on the left; Helt Nøtta on the right, facing left into the page, the branch running off the top edge where the nav sits; soft shadow to the lower right.
+**Layout in the mock [proposed]:** plate trimmed at the bottom edge of the water, so the whole dusk sky stays free for the headline on the left; Helt Nøtta on the right, facing left into the page, the branch running off the top edge where the nav sits; soft shadow to the lower right.
 
 **Season switch:** in summer the same pose in the family line already exists (gOCHQPHSXO, labelled cut-out ks8vkOx16B), but it needs a summer fjord plate; the current plate is winter only.
 
