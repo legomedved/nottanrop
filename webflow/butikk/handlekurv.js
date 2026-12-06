@@ -65,12 +65,25 @@
   }
   // Free Standard shipping in Norway from this subtotal. Shopify must match: an automatic free-shipping discount
   // (≥ 1 000 kr) ends 25 Dec 00:00; the 1 200 kr rate stays. Override with NAN_SHOP.fraktfri (number or schedule).
-  var FRAKTFRI = [{ til: '2026-12-25T00:00:00+01:00', belop: 1000 }, { belop: 1200 }];
-  function fraktfriBelop(now, plan) {
+  // merke: words after the amount in the top bar while that entry runs («Fri frakt over 1 000 kr til jul»)
+  var FRAKTFRI = [{ til: '2026-12-25T00:00:00+01:00', belop: 1000, merke: 'til jul' }, { belop: 1200 }];
+  function aktivPost(now, plan) {
     if (!gyldigPlan(plan)) plan = FRAKTFRI;
-    if (typeof plan === 'number') return plan;
-    for (var i = 0; i < plan.length; i++) if (!plan[i].til || now < new Date(plan[i].til)) return plan[i].belop;
-    return plan[plan.length - 1].belop;
+    if (typeof plan === 'number') return { belop: plan };
+    for (var i = 0; i < plan.length; i++) if (!plan[i].til || now < new Date(plan[i].til)) return plan[i];
+    return plan[plan.length - 1];
+  }
+  function fraktfriBelop(now, plan) { return aktivPost(now, plan).belop; }
+  function tall(n) { return Math.round(n).toLocaleString('nb-NO'); }
+  function toppTekst(now, plan) {
+    var p = aktivPost(now, plan);
+    return 'Fri frakt over ' + tall(p.belop) + ' kr' + (typeof p.merke === 'string' && p.merke ? ' ' + p.merke : '');
+  }
+  // the line under «Legg i kurven»
+  function kjopTekst(subtotal, terskel, frakt) {
+    if (!(subtotal > 0)) return 'Fri frakt over ' + tall(terskel) + ' kr (Norge), ellers ' + tall(frakt) + ' kr.';
+    var gap = terskel - subtotal;
+    return gap > 0 ? 'Du er ' + tall(gap) + ' kr unna fri frakt.' : 'Du har fri frakt.';
   }
   function gyldigPlan(p) {
     if (typeof p === 'number') return isFinite(p) && p > 0;
@@ -106,7 +119,7 @@
     }
     return ut;
   }
-  window.NanKurvLogikk = { PAR: PAR, fraktfriBelop: fraktfriBelop, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
+  window.NanKurvLogikk = { PAR: PAR, fraktfriBelop: fraktfriBelop, toppTekst: toppTekst, kjopTekst: kjopTekst, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
 
   // no token yet = shop not connected: change nothing on the page
   if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
@@ -230,6 +243,8 @@
     '.nan-kjop_size.is-forhand span small{font-weight:700}',
     '.nan-kjop_forhand{margin:0;max-width:34rem;font:400 .9rem/1.45 Dmmono,"DM Mono",monospace;padding:.7rem .9rem;border:2px dashed currentColor;border-radius:.9rem}',
     '.nan-kjop_forhand[hidden]{display:none}',
+    '.nan-topbar-frakt{margin-left:1.3em!important}',
+    '.nan-kjop_frakt{margin:0;font:400 .9rem/1.35 Dmmono,"DM Mono",monospace}',
     '.nan-kjop_msg{margin:0;font:400 .9rem/1.35 Dmmono,"DM Mono",monospace;min-height:1.35em}',
     '.nan-kjop_msg a{color:inherit!important;-webkit-text-fill-color:currentColor;text-decoration:underline;text-underline-offset:3px;font-weight:700}',
     /* cart pill */
@@ -432,11 +447,11 @@
   }
   // free-shipping bar and the honest fee line (threshold from NanKurvLogikk.fraktfriBelop)
   var FRAKT = CFG.frakt != null ? CFG.frakt : 75;
-  function tall(n) { return Math.round(n).toLocaleString('nb-NO'); }
   function fraktlinje(subtotal, vis) {
     var terskel = fraktfriBelop(new Date(), CFG.fraktfri);
+    kjopFrakt(subtotal, terskel);
     drawer.querySelector('.nan-kurv_note').textContent =
-      'Frakt ' + tall(FRAKT) + ' kr · fri over ' + tall(terskel) + ' kr (Norge). Du betaler trygt hos Shopify.';
+      'Frakt ' + tall(FRAKT) + ' kr · fri over ' + tall(terskel) + ' kr (Norge). Grensen regnes etter rabattkode. Du betaler trygt hos Shopify.';
     var box = drawer.querySelector('.nan-kurv_frakt'), bar = box.querySelector('.nan-kurv_bar');
     box.hidden = !vis;
     if (!vis) return;
@@ -446,6 +461,25 @@
     bar.setAttribute('aria-valuemax', String(terskel));
     bar.setAttribute('aria-valuenow', String(Math.round(Math.min(subtotal, terskel))));
     bar.firstChild.style.width = Math.min(100, subtotal / terskel * 100) + '%';
+  }
+  // the line under «Legg i kurven» (every buy box on the page); subtotal 0 = empty cart
+  function kjopFrakt(subtotal, terskel) {
+    var t = kjopTekst(subtotal, terskel, FRAKT);
+    d.querySelectorAll('.nan-kjop_frakt').forEach(function (e) { e.textContent = t; });
+  }
+  function kjopFraktNa() {
+    var n = cart ? cart.totalQuantity : 0;
+    kjopFrakt(n ? parseFloat(cart.cost.subtotalAmount.amount) : 0, fraktfriBelop(new Date(), CFG.fraktfri));
+  }
+  // top bar (desktop; Webflow hides it on phones): after «Se glassene», apen.js's own text untouched
+  function toppbar() {
+    var t = d.querySelector('.nav-topbar-text');
+    if (!t || d.querySelector('.nan-topbar-frakt')) return;
+    var l = t.parentNode.querySelector('.nav-topbar-link'), etter = l || t;
+    var x = el('p', 'nav-topbar-text nan-topbar-frakt');
+    x.textContent = toppTekst(new Date(), CFG.fraktfri);
+    if (t.getAttribute('style')) x.setAttribute('style', t.getAttribute('style'));
+    etter.parentNode.insertBefore(x, etter.nextSibling);
   }
   /* «Passer godt med»: up to two paired products, one Storefront query (named forslag) for all candidates,
      cached for the page view. If it fails, the section simply stays hidden. */
@@ -577,6 +611,7 @@
       row.appendChild(stepper(1, 'Antall glass', function (delta, out) { qty = Math.max(1, Math.min(24, qty + delta)); out.textContent = qty; }));
       row.appendChild(addBtn);
       box.appendChild(row);
+      box.appendChild(el('p', 'nan-kjop_frakt'));
       var msg = el('p', 'nan-kjop_msg'); msg.setAttribute('aria-live', 'polite'); box.appendChild(msg);
 
       var radios = box.querySelectorAll('input'), note = box.querySelector('.nan-kjop_forhand');
@@ -596,7 +631,9 @@
         addBtn.disabled = true; msg.textContent = '';
         add(v.id, qty).then(function (c) {
           render(c); bump(); meld('produktside', conf.handle, v.id, qty);
-          msg.innerHTML = qty + ' × ' + esc(p.title) + ' ' + esc(gram(v.title)) + (forhand(v) ? ' er forhåndsbestilt i kurven.' : ' ligger i kurven.') + ' <a href="#kurv">Se kurven</a>';
+          var fr = kjopTekst(parseFloat(c.cost.subtotalAmount.amount), fraktfriBelop(new Date(), CFG.fraktfri), FRAKT);
+          msg.innerHTML = qty + ' × ' + esc(p.title) + ' ' + esc(gram(v.title)) + (forhand(v) ? ' er forhåndsbestilt i kurven.' : ' ligger i kurven.') +
+            '<span class="nan-sr"> ' + esc(fr) + '</span> <a href="#kurv">Se kurven</a>';
         }).catch(function (e) {
           fail(e);
           msg.textContent = e.lager ? e.message + ' Det som er igjen, ligger i kurven.' : 'Det gikk ikke. Prøv igjen om litt.';
@@ -606,11 +643,13 @@
       // hero: replace the pre-launch button, keep "finn en forhandler"
       if (isHero) { var old = host.querySelector('.section-produkt-hero_button'); if (old) old.style.display = 'none'; }
       host.insertBefore(box, host.firstChild);
+      kjopFraktNa();
     }).catch(function (e) { if (DEBUG) console.warn('[kurv] produkt', e); });
   }
 
   function start() {
     buildShell();
+    try { toppbar(); } catch (e) { if (DEBUG) console.warn('[kurv] toppbar', e); }
     render(null);
     load().then(function (c) { if (c) render(c); }).catch(function (e) { if (DEBUG) console.warn('[kurv]', e); });
     productPage();

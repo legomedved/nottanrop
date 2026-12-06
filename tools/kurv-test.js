@@ -59,7 +59,7 @@ async function frakt(b) {
   sjekk("bar text: «N kr unna fri frakt»", (await tekst(p, ".nan-kurv_frakttekst")) === (1000 - sub).toLocaleString("nb-NO").replace(/ /g, " ") + " kr unna fri frakt", await tekst(p, ".nan-kurv_frakttekst"));
   const bar = await p.$eval(".nan-kurv_bar", (e) => [e.getAttribute("role"), e.getAttribute("aria-valuenow"), e.getAttribute("aria-valuemax"), e.getAttribute("aria-label")]).catch(() => null);
   sjekk("progressbar semantics", bar && bar[0] === "progressbar" && +bar[1] === sub && bar[2] === "1000" && bar[3] === "Mot fri frakt", bar);
-  sjekk("fee line", (await tekst(p, ".nan-kurv_note")) === "Frakt 75 kr · fri over 1 000 kr (Norge). Du betaler trygt hos Shopify.", await tekst(p, ".nan-kurv_note"));
+  sjekk("fee line", (await tekst(p, ".nan-kurv_note")) === "Frakt 75 kr · fri over 1 000 kr (Norge). Grensen regnes etter rabattkode. Du betaler trygt hos Shopify.", await tekst(p, ".nan-kurv_note"));
   await p.waitForTimeout(700); // the drawer slides in (.45s)
   await p.screenshot({ path: path.join(out, "kurv-desk.png") });
   await p.evaluate((v) => NanKurv.add(v, 9), s100); // 10 × 100 g ≥ 1 000 kr
@@ -161,6 +161,29 @@ async function produktside(b) {
   await p.close();
 }
 
+// free shipping in the strategic places: top bar, the line under «Legg i kurven», the add confirmation
+async function steder(b) {
+  const p = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 });
+  sjekk("top bar: «Fri frakt over 1 000 kr til jul»", (await tekst(p, ".nan-topbar-frakt")) === "Fri frakt over 1 000 kr til jul", await tekst(p, ".nan-topbar-frakt"));
+  sjekk("top bar keeps «Nettbutikken er åpen.»", (await tekst(p, ".nav-topbar-text")) === "Nettbutikken er åpen.", await tekst(p, ".nav-topbar-text"));
+  sjekk("buy box line, empty cart", (await tekst(p, ".nan-kjop_frakt")) === "Fri frakt over 1 000 kr (Norge), ellers 75 kr.", await tekst(p, ".nan-kjop_frakt"));
+  await p.screenshot({ path: path.join(out, "frakt-tom.png") });
+  await p.click(".nan-kjop_add");
+  await p.waitForFunction(() => /i kurven|forhåndsbestilt/.test(document.querySelector(".nan-kjop_msg").textContent), null, { timeout: 15000 }).catch(() => {});
+  const sub = await p.evaluate(() => Math.round(parseFloat(document.querySelector("[data-sum]").textContent.replace(/[^\d,]/g, "").replace(",", "."))));
+  const vent = "Du er " + nbsp((1000 - sub).toLocaleString("nb-NO")) + " kr unna fri frakt.";
+  sjekk("buy box line after an add: «Du er N kr unna fri frakt.»", (await tekst(p, ".nan-kjop_frakt")) === vent, [await tekst(p, ".nan-kjop_frakt"), vent]);
+  const kv = await p.$eval(".nan-kjop_msg", (m) => { const s = m.querySelector(".nan-sr"); return s ? s.textContent.replace(/\s/g, " ") : null; }).catch(() => null);
+  sjekk("the confirmation tells screen readers the distance, once", kv === " " + vent, kv);
+  await p.screenshot({ path: path.join(out, "frakt-lagt.png") });
+  await p.close();
+  const m = await side(b, "/produkt/sunntella?butikk", { width: 390, height: 844 });
+  sjekk("mobile: the buy box line is there", (await tekst(m, ".nan-kjop_frakt")) === "Fri frakt over 1 000 kr (Norge), ellers 75 kr.", await tekst(m, ".nan-kjop_frakt"));
+  await m.$eval(".nan-kjop", (e) => e.scrollIntoView({ block: "center" })).catch(() => {});
+  await m.screenshot({ path: path.join(out, "frakt-mobil.png") });
+  await m.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   const kun = process.env.KURV_TEST;
@@ -169,6 +192,7 @@ async function produktside(b) {
     if (!kun || kun === "forslag") await forslag(b);
     if (!kun || kun === "produktside") await produktside(b);
     if (!kun || kun === "robust") await robust(b);
+    if (!kun || kun === "steder") await steder(b);
   } finally { await b.close(); }
   console.log(feil ? `\n${feil} failed` : "\nall passed");
   process.exit(feil ? 1 : 0);

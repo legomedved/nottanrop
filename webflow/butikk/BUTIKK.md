@@ -123,14 +123,20 @@ Password protection is on, customers land on «Opening soon» instead of the che
 **Free shipping.** Shopify: Standard 75 kr, free from 1 200 kr (the rate, unchanged). On top, until Christmas, an
 automatic discount **«Fri frakt over 1 000 kr til jul»** (Discounts): Norway only, Standard only (shipping price up to
 75 kr, so Ekspress stays paid), from 5 Dec and **ending by itself 25 Dec 2026 00:00**. It combines with product and
-order discounts; HELTNOTTA10 is set not to combine with shipping discounts, so with that code free shipping starts at
-1 200 kr (the rate).
+order discounts. HELTNOTTA10 combines with shipping discounts (since 6 Dec): the threshold counts what the customer
+pays for the goods **after** the code, so 1 100 kr − 10 % = 990 kr still pays 75 kr. The drawer can't see a code typed
+at checkout, so it says «Grensen regnes etter rabattkode.»
 
 The drawer shows «N kr unna fri frakt» and a bar, then «Fri frakt. Helt Nøtta bærer pakka.», and the fee line
-«Frakt 75 kr · fri over 1 000 kr (Norge)». Shopify won't tell the browser its rates before there's an address, so the
+«Frakt 75 kr · fri over 1 000 kr (Norge). Grensen regnes etter rabattkode.». Shopify won't tell the browser its rates before there's an address, so the
 site carries the threshold itself: `FRAKTFRI` at the top of `handlekurv.js` (1 000 kr until 25 Dec 00:00, then
 1 200 kr). **Change both places together.** Without a release: `NAN_SHOP.fraktfri = 899` (or a schedule
-`[{ til: '2027-…', belop: 899 }, { belop: 1200 }]`), `NAN_SHOP.frakt = 75`.
+`[{ til: '2027-…', belop: 899, merke: 'til nyttår' }, { belop: 1200 }]`), `NAN_SHOP.frakt = 75`.
+
+**The same threshold elsewhere** (6 Dec): the top bar (desktop; Webflow hides it on phones) adds «Fri frakt over 1 000 kr
+til jul» after «Se glassene» (`merke` gives «til jul»; from 25 Dec «Fri frakt over 1 200 kr»). Under every «Legg i
+kurven»: «Fri frakt over 1 000 kr (Norge), ellers 75 kr.» with an empty cart, then «Du er N kr unna fri frakt.» /
+«Du har fri frakt.». The add confirmation says the same sentence to screen readers only (it's already on screen).
 
 **«Passer godt med» in the drawer.** Up to two paired products for what's in the cart, never one already in it.
 The smallest size, unless one size alone reaches free shipping: then the cheapest such size, tagged «→ fri frakt».
@@ -143,4 +149,4 @@ Sold-out sizes are skipped; preorders say so. [+] adds it without leaving the dr
 variant, antall }`.
 
 **Tests.** `node --test tools/kurv-logikk-test.js` (the choices), `node tools/kurv-test.js <out-dir>` (staging page
-with the local scripts swapped in; real carts, never orders; `KURV_TEST=frakt|forslag|produktside` runs one part).
+with the local scripts swapped in; real carts, never orders; `KURV_TEST=frakt|forslag|produktside|robust|steder` runs one part).

@@ -109,3 +109,13 @@ test("par: not an object at all → defaults", () => {
   const M = last({ par: "tull" });
   assert.deepEqual(M.PAR.sunntella, ["mandelykke", "cashewdrom-med-jordbaer", "gledespakke"]);
 });
+
+/* Free shipping in more places: top bar and the line under «Legg i kurven». Spaces are compared as plain spaces. */
+const ns = (s) => String(s).replace(/ | /g, " ");
+test("top bar: «Fri frakt over 1 000 kr til jul» before Christmas", () => { assert.equal(ns(L.toppTekst(DES5)), "Fri frakt over 1 000 kr til jul"); });
+test("top bar: «Fri frakt over 1 200 kr» from 25 Dec", () => { assert.equal(ns(L.toppTekst(new Date("2026-12-24T23:00:00Z"))), "Fri frakt over 1 200 kr"); });
+test("top bar: a plain number in config has no «til jul»", () => { assert.equal(ns(L.toppTekst(DES5, 899)), "Fri frakt over 899 kr"); });
+test("top bar: a label that isn't text is ignored", () => { assert.equal(ns(L.toppTekst(DES5, [{ til: "2027-01-01", belop: 900, merke: 5 }, { belop: 1200 }])), "Fri frakt over 900 kr"); });
+test("buy box line: empty cart", () => { assert.equal(ns(L.kjopTekst(0, 1000, 75)), "Fri frakt over 1 000 kr (Norge), ellers 75 kr."); });
+test("buy box line: under the threshold", () => { assert.equal(ns(L.kjopTekst(109, 1000, 75)), "Du er 891 kr unna fri frakt."); });
+test("buy box line: at the threshold", () => { assert.equal(ns(L.kjopTekst(1000, 1000, 75)), "Du har fri frakt."); });

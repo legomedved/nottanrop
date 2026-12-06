@@ -188,6 +188,9 @@
       if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); hent(); }
     }, { rootMargin: '1200px 0px' });
     io.observe(vakt);
+    // a jump straight to the bottom (End, a long fling) passes the guard without touching it
+    var bunn = document.querySelector('.page_wrapper > section:last-of-type');
+    if (bunn && bunn !== vakt) io.observe(bunn);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
