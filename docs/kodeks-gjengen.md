@@ -205,7 +205,7 @@ Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0
 - He was redrawn from the summer hanging pose, with Lubomir's sheet and Jakob's sheet as the line master and his face reference attached. Bold even outline, flat orange fill, a few fur strokes instead of engraved fur.
 - Result: gOCHQPHSXO (`nan-hero-heng-sommer-familielinje-a`), cut-out TdPiNk7VNR. Version B 0ey69XzTfW lost all fill colour; never use it.
 - In the composite his ink is thickened by one step before scaling, because he is scaled down more than the family. Two steps clogged his face and emblem.
-- This applies to images where he stands *with the family* (the group image, the episode) **and to the homepage hero [decided 6 Dec 2026]**. The art-direction character bible (style A) is not yet rewritten; until it is, this codex wins for Helt Nøtta's line.
+- This applies to images where he stands *with the family* (the group image, the episode). **The homepage hero is not changed [decided 6 Dec 2026]**: it keeps style A. The winter family-line drawing (5f) gets another place.
 
 **Barbora, three kilos down (v3.1).** Her body is narrowed to 97.5 % width below the neck, around her own centre line. The head is untouched, with a soft ramp across the shoulders. **[inference]** 3 kg is about 4–5 % of body mass; at the same height that is roughly 2–3 % in width. **Canon [decided 6 Dec 2026]**, Lego: "Yes, of course, not only in the group image." Carried into her sheet as v2 huYmNYfvqL, same numbers, face and head untouched. Every new image of Barbora starts from v2.
 
@@ -229,8 +229,8 @@ Lego: "bring it summer not snow branches there, this is universal."
 
 - **Every universal (year-round) image is summer:** green needles, bare bark, no snow.
 - **Snow belongs only to winter and Christmas campaign pieces** (julemarked, the Christmas ferry, the winter homepage plate).
-- **The homepage hero follows the season [decided 6 Dec 2026].** Lego: "right now it's winter, so let's keep summer vibes for the summer … the hero picture will be winter. So it would make sense to stay on the season." The rest of the site stays year-round (summer). Only the hero changes with the season.
-- **The homepage hero switches to the family line [decided 6 Dec 2026].** Helt Nøtta in the hero is drawn like the family, not in style A. The Oslofjord plate behind him stays.
+- **Seasonal pieces follow the season [decided 6 Dec 2026].** Lego: "right now it's winter, so let's keep summer vibes for the summer." Winter now, summer in summer.
+- **The homepage hero stays as it is [decided 6 Dec 2026].** Lego: "we are not going to change the homepage hero, but we are going to find some other place where to put it." (Claude had misread an earlier answer as a go-ahead; nothing on the site was changed.)
 - **Helt Nøtta hanging, summer version:**
   - 9ZkL1WPNYZ (`nan-hero-heng-sommer-a`), cut-out ov2YAJc829. Use it for every non-seasonal use.
   - B, SyEquR9Ub8, is nearly identical and not chosen.
@@ -268,9 +268,9 @@ Caption boxes sit where the drawing is calmest: top right on 1 and 4, bottom lef
 
 **Status:** copy approved, Hasselhoff final for now: the episode is ready to post. Slides: `carousel/out/nan-car-forste-anrop-0N.png` (re-render with `node carousel/forste-anrop.js`).
 
-## 5f. Homepage hero, winter, family line [decided 6 Dec 2026]
+## 5f. Helt Nøtta in winter, family line (place on the site: open)
 
-Lego: "right now it's winter … the hero picture will be winter. So it would make sense to stay on the season." Helt Nøtta in the hero is redrawn in the family line; the winter fjord plate rgBKalYxtc (upscaled VXO8zvuMMU) stays as it is.
+A winter version of the family-line hanging pose, made for the season. **Not for the homepage hero**, which stays as it is; where it goes on the site is open. The mock shows him over the winter fjord plate rgBKalYxtc only to judge the drawing in context.
 
 | Step | Magnific | Notes |
 |---|---|---|
@@ -278,11 +278,11 @@ Lego: "right now it's winter … the hero picture will be winter. So it would ma
 | Upscale 4× (ultra-sublime) | rgt1D3Fxtc | 3392 × 5056, faithful |
 | Cut-out | 0eycsS6TfW | 2684 × 4000 |
 | Cut-out with the real label | **fH0a2ptCDY** (`…-utklipp-ekte-etikett`) | `label700.png` front panel at full resolution, the 5d method. The label is narrower on the jar than in the scan, so the lettering stays sharp. |
-| Hero layer (riso figure pass, label kept clean) | mEntiVRhJQ (PNG 1035 × 1560) | Web file: `art/hero-hjem/nan-hero-hjem-vinter-helt-notta-lag.webp`, 776 × 1170, 156 KB (1.5× density; the 2× file was 240 KB, over the 200 KB budget) |
-| Desktop mock 2880 × 1500 | O6qJaxGynm | `art/hero-hjem/nan-hero-hjem-vinter-mock-1440.webp` |
+| Hero layer (riso figure pass, label kept clean) | mEntiVRhJQ (PNG 1035 × 1560) | Web file: `art/helt-notta-vinter/nan-ill-helt-notta-vinter-familielinje-lag.webp`, 776 × 1170, 156 KB (1.5× density; the 2× file was 240 KB, over the 200 KB budget) |
+| Mock over the winter fjord, 2880 × 1500 | O6qJaxGynm | `art/helt-notta-vinter/nan-ill-helt-notta-vinter-fjord-mock-1440.webp` |
 
-**Layout in the mock [proposed]:** plate trimmed at the bottom edge of the water, so the whole dusk sky stays free for the headline on the left; Helt Nøtta on the right, facing left into the page, the branch running off the top edge where the nav sits; soft shadow to the lower right.
+**Layout in the mock (context only):** plate trimmed at the bottom edge of the water, so the whole dusk sky stays free for the headline on the left; Helt Nøtta on the right, facing left into the page, the branch running off the top edge where the nav sits; soft shadow to the lower right.
 
-**Season switch:** in summer the same pose in the family line already exists (gOCHQPHSXO, labelled cut-out ks8vkOx16B), but it needs a summer fjord plate; the current plate is winter only.
+**Summer twin:** the same pose in the family line already exists for summer (gOCHQPHSXO, labelled cut-out ks8vkOx16B).
 
-**Not done:** the mobile crop (1080 × 1920) and the Webflow swap. Nothing on nøttanrop.no has been changed.
+**Open:** where on the site it goes. Nothing on nøttanrop.no has been changed.
