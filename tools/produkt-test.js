@@ -1,5 +1,5 @@
 /* Checks for the product universe (src/produktunivers.js) on the local prototype page.
-   Run: node tools/produkt-test.js <out-dir> [--url <live page>]
+   Run: node tools/produkt-test.js <out-dir> [--url <live page>] [--slug <jar>]   (NAN_VIS=1: print measured values)
    Exits 1 if any check fails. Screenshots go to <out-dir>. */
 const fs = require("fs"), path = require("path"), http = require("http");
 const { chromium } = require("playwright");
@@ -27,6 +27,8 @@ let fails = 0;
 function check(name, ok, detail) {
   console.log((ok ? "ok   " : "FAIL ") + name + (ok || detail === undefined ? "" : "  → " + JSON.stringify(detail)));
   if (!ok) fails++;
+  // NAN_VIS=1 prints the measured values of passing checks too
+  else if (process.env.NAN_VIS && detail !== undefined) console.log("       " + JSON.stringify(detail));
 }
 
 (async () => {
@@ -312,6 +314,7 @@ function check(name, ok, detail) {
     document.dispatchEvent(new Event("visibilitychange"));
   }, on);
   const naer = (a, b) => a !== null && Math.abs(a - b) < 0.01;
+  const vinkelNaa2 = (p) => p.evaluate(() => { const v = document.querySelector(".nan-nkl_viser"); return v ? +v.dataset.vinkel : null; });
   // px between the lowest intro text above the clock and its topmost name (text touching or just overlapping counts as above)
   const LUFT = () => { const k = document.querySelector(".nan-klokke"), s = k.closest("section"), names = [...k.querySelectorAll(".nan-klokke_glass")];
     const topp = Math.min(...names.map((n) => n.getBoundingClientRect().top));
@@ -422,6 +425,256 @@ function check(name, ok, detail) {
     await p.evaluate(() => { const s = document.querySelector(".nan-klokke"); if (s) s.scrollIntoView({ block: "center" }); });
     await p.waitForTimeout(200);
     await p.screenshot({ path: path.join(out, "pu-klokke-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // Nøtteklokka, the living clock (spec 2026-12-05-notteklokka-levende-design.md), behind its own switch (?klokke=levende).
+  // Time pinned to 23:45 in Oslo (22:45 UTC, winter), on a device in Tokyo: the hand must still show Oslo time.
+  const VINDU = JSON.parse(fs.readFileSync(path.join(ROOT, "src/notteklokka-vindu.json"), "utf8"));
+  const levende = (u) => u + (u.indexOf("?") >= 0 ? "&" : "?") + "klokke=levende";
+  const NKL_TID = new Date("2026-12-05T22:45:00Z"), NKL_VINKEL = 356.25;
+  const ikkeWebflow = (e) => !/website-files\.com\/[^ ]*\/js\/|webflow\.[a-z0-9.]*\.js/.test(e.stack || "");
+  // px between each of face (canvas), dot ring and pivot and the case window's centre (notteklokka-vindu.json × case box)
+  const ettSentrum = (p) => p.evaluate((V) => {
+    const ur = document.querySelector(".nan-nkl_ur"); if (!ur) return { lerret: null, prikker: null, nav: null, piksler: null };
+    const u = ur.getBoundingClientRect(), w = [u.left + V.x * u.width, u.top + V.y * u.height];
+    const av = (sel) => { const n = document.querySelector(sel); if (!n) return null; const q = n.getBoundingClientRect(); return Math.round(Math.hypot(q.left + q.width / 2 - w[0], q.top + q.height / 2 - w[1]) * 100) / 100; };
+    const c = document.querySelector(".nan-nkl_lerret"), dpr = Math.min(devicePixelRatio || 1, 2);
+    // the canvas is the displayed size × devicePixelRatio, capped at 2
+    return { lerret: av(".nan-nkl_lerret"), prikker: av(".nan-nkl_ring"), nav: av(".nan-nkl_viser circle.nan-nkl_nav"), piksler: c ? [c.width, Math.round(c.clientWidth * dpr)] : null };
+  }, VINDU);
+  const iSentrum = (s) => ["lerret", "prikker", "nav"].every((k) => s[k] !== null && s[k] <= 0.5) && !!s.piksler && Math.abs(s.piksler[0] - s.piksler[1]) <= 1;
+  // the canvas pixel at angle a (degrees clockwise from the top), fraction f of the radius: its RGB distance (0-255) from the
+  // line between the two inks #1b1108 and #fbf7f3. 0 = on the duotone (grey); the warm ink alone is far from grey by saturation,
+  // so saturation can't tell them apart
+  const farge = (p, a, f) => p.evaluate(([a, f]) => {
+    const c = document.querySelector(".nan-nkl_lerret"), s = c.width / 2, v = ((a - 90) * Math.PI) / 180;
+    const px = c.getContext("2d").getImageData(Math.round(s + f * s * Math.cos(v)), Math.round(s + f * s * Math.sin(v)), 1, 1).data;
+    const I = [27, 17, 8], P = [251, 247, 243], d = P.map((x, i) => x - I[i]), n = Math.hypot(...d), U = d.map((x) => x / n);
+    const w = [0, 1, 2].map((i) => px[i] - I[i]), k = w.reduce((sum, x, i) => sum + x * U[i], 0);
+    return Math.round(Math.hypot(...w.map((x, i) => x - k * U[i])) * 100) / 100;
+  }, [a, f]);
+  // wait (real time) until the canvas has painted the face
+  const malt = async (p) => {
+    for (let i = 0; i < 80; i++) {
+      if (await p.evaluate(() => { const c = document.querySelector(".nan-nkl_lerret"); return !!c && !c.hidden && c.width > 2 && c.getContext("2d").getImageData(c.width >> 1, c.width >> 1, 1, 1).data[3] > 0; })) return true;
+      await p.waitForTimeout(100);
+    }
+    return false;
+  };
+  const tilKlokka = (p) => p.evaluate(() => { const k = document.querySelector(".nan-nkl"); if (k) k.scrollIntoView({ block: "center" }); });
+  const LUFT_NKL = () => { const k = document.querySelector(".nan-nkl"), s = k.closest("section"), names = [...k.querySelectorAll(".nan-nkl_glass")];
+    const topp = Math.min(...names.map((n) => n.getBoundingClientRect().top));
+    const over = [...s.querySelectorAll("*")].filter((n) => !k.contains(n) && !n.contains(k) && n.childElementCount === 0 && n.textContent.trim())
+      .filter((n) => n.getBoundingClientRect().top < topp).map((n) => n.getBoundingClientRect().bottom);
+    return Math.round(topp - Math.max(...over)); };
+  const navnUte = (p, kant) => p.evaluate((kant) => [...document.querySelectorAll(".nan-nkl_navn a")].filter((a) => { const q = a.getBoundingClientRect(); return q.left < kant || q.right > innerWidth - kant; }).map((a) => a.textContent), kant);
+  // the jar has its Produktunivers item (so a clock); then the living clock must be there
+  const harKlokke = async (p) => { const r = await p.evaluate(() => ({ egen: !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'), nkl: !!document.querySelector(".nan-nkl") }));
+    if (r.egen && !r.nkl) check("nøtteklokka: mounted behind ?klokke=levende", false, r);
+    return r.egen && r.nkl; };
+  const RUNDT = ["cashewdrom", "cashewdrom-med-matcha", "sunntella", "cashewdrom-med-jordbaer", "pistasjel", "mandelykke"];
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }], ["mobil-320", { width: 320, height: 640 }]]) {
+    const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const egen = await p.evaluate(() => !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'));
+    if (!egen) {
+      if (crop === "desktop") check("nøtteklokka: no clock on a jar without its Produktunivers item", await p.evaluate(() => !document.querySelector(".nan-nkl")));
+      await ctx.close(); continue;
+    }
+    const r = await p.evaluate((V) => {
+      const k = document.querySelector(".nan-nkl"), ur = k && k.querySelector(".nan-nkl_ur");
+      const lis = k ? [...k.querySelectorAll(".nan-nkl_navn > li.nan-nkl_glass")] : [], as = k ? [...k.querySelectorAll(".nan-nkl_navn a[href]")] : [];
+      const lin = k && k.querySelector("p.nan-nkl_linje"), la = lin && lin.querySelector("a[href]");
+      const grep = k && k.querySelector(".nan-nkl_grep");
+      const typ = (sel) => [...new Set([...k.querySelectorAll(sel)].map((n) => { const c = getComputedStyle(n); return c.fontFamily + " " + c.fontSize; }))];
+      const u = ur && ur.getBoundingClientRect();
+      return {
+        statisk: !!document.querySelector(".nan-klokke"), levende: !!k,
+        vinkel: k ? +k.querySelector("svg.nan-nkl_viser").dataset.vinkel : null,
+        deler: k ? ["canvas.nan-nkl_lerret", "img.nan-nkl_reserve", "svg.nan-nkl_prikker", "img.nan-nkl_kasse", "svg.nan-nkl_viser", ".nan-nkl_grep"].filter((s) => !ur.querySelector(":scope > " + s)) : null,
+        rolle: ur ? ur.getAttribute("role") : null, alt: ur ? ur.getAttribute("aria-label") || "" : "",
+        grep: grep ? [grep.getAttribute("role"), grep.getAttribute("tabindex")] : null,
+        prikker: k ? k.querySelectorAll(".nan-nkl_ring circle").length : 0,
+        sider: Object.fromEntries(lis.map((li) => [li.dataset.slug, li.dataset.side])),
+        rekke: lis.map((li) => li.dataset.slug),
+        lysNaa: lis.filter((li) => li.classList.contains("is-lys-naa")).map((li) => li.dataset.slug),
+        egne: lis.filter((li) => li.classList.contains("is-egen")).map((li) => li.dataset.slug),
+        cur: as.filter((a) => a.getAttribute("aria-current") === "page").map((a) => a.getAttribute("href")),
+        links: as.length,
+        skygge: k ? [...k.querySelectorAll(".nan-nkl_glassnavn")].map((n) => getComputedStyle(n).textShadow).filter((s) => s !== "none") : [],
+        typer: k ? { lys: typ(".nan-nkl_lys"), navn: typ(".nan-nkl_glassnavn") } : null,
+        linje: lin ? lin.textContent.replace(/\s+/g, " ").trim() : "", linjeLenke: la ? la.getAttribute("href") : null,
+        paaKassa: !u || innerWidth < 1100 ? [] : as.filter((a) => { const q = a.getBoundingClientRect(); return q.right > u.left && q.left < u.right && q.bottom > u.top && q.top < u.bottom; }).map((a) => a.textContent),
+        // each name's nearest edge, px from the case (its box): one distance for all
+        avstand: !u || innerWidth < 1100 ? null : as.map((a) => { const q = a.getBoundingClientRect();
+          return Math.round(Math.hypot(Math.max(u.left - q.right, 0, q.left - u.right), Math.max(u.top - q.bottom, 0, q.top - u.bottom)) * 10) / 10; }),
+        minTap: as.length ? Math.min(...as.map((a) => a.getBoundingClientRect().height)) : 0,
+        sw: document.documentElement.scrollWidth, iw: innerWidth,
+        bred: [...document.querySelectorAll("body *")].filter((n) => n.getBoundingClientRect().right > innerWidth + 1).slice(0, 6).map((n) => n.tagName + "." + String(n.className.baseVal ?? n.className).split(" ")[0] + " " + Math.round(n.getBoundingClientRect().right)),
+        nesteErRelatert: (() => { const t = document.querySelector('[data-nan-slot="time"]'), n = t && t.nextElementSibling; return !!n && n.matches("section.nan-relatert"); })(),
+        etterHero: (() => { const h = document.querySelector(".section-produkt-hero"); let n = h.nextElementSibling; while (n && (n.hidden || n.getBoundingClientRect().height === 0)) n = n.nextElementSibling; return n ? n.getAttribute("data-nan-slot") || n.className : null; })(),
+        farge: getComputedStyle(document.querySelector('[data-nan-slot="time"]')).backgroundColor,
+        relatertFarge: (() => { for (let m = document.querySelector("section.nan-relatert"); m; m = m.parentElement) { const c = getComputedStyle(m).backgroundColor; if (c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c; } return null; })(),
+        klasser: (() => { const t = document.querySelector('[data-nan-slot="time"]'); return t ? t.className : ""; })(),
+      };
+    }, VINDU);
+    if (!r.levende) { check("nøtteklokka " + crop + ": mounted behind ?klokke=levende", false, r); await ctx.close(); continue; }
+    const s0 = await ettSentrum(p);
+    check("nøtteklokka " + crop + ": the hand at Oslo 23:45 points at 356.25° (Tokyo device)", naer(r.vinkel, NKL_VINKEL), r.vinkel);
+    check("nøtteklokka " + crop + ": one centre (face, dot ring, pivot within 0.5 px of the window centre; canvas = size × DPR)", iSentrum(s0), s0);
+    if (crop === "desktop") {
+      check("nøtteklokka: behind its switch the living clock replaces the static one", r.levende && !r.statisk, r);
+      check("nøtteklokka: the parts (face canvas, reserve face, studs, case, hand, grip) in the case", JSON.stringify(r.deler) === "[]" && r.rolle === "img" && JSON.stringify(r.grep) === '["slider","0"]', [r.deler, r.rolle, r.grep]);
+      check("nøtteklokka: 24 studs", r.prikker === 24, r.prikker);
+      check("nøtteklokka: alt text names the light the hand is in", /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på natt\.$/.test(r.alt), r.alt);
+      check("nøtteklokka: names on the turned dial (Cashewdrøm top, jordbær bottom, Mandelykke left)", /^[oh]$/.test(r.sider.cashewdrom) && r.sider["cashewdrom-med-jordbaer"] === "n" && r.sider.mandelykke === "v", r.sider);
+      check("nøtteklokka: two marks only (one light now: Cashewdrøm; one aria-current: this jar; no offset shadow)",
+        JSON.stringify(r.lysNaa) === '["cashewdrom"]' && JSON.stringify(r.cur) === JSON.stringify(["/produkt/" + SLUG]) && JSON.stringify(r.egne) === JSON.stringify([SLUG]) && r.skygge.length === 0, [r.lysNaa, r.cur, r.egne, r.skygge]);
+      check("nøtteklokka: one type system (one family and size for the lights, one for the jars)", r.typer.lys.length === 1 && r.typer.navn.length === 1 && /Space Mono/.test(r.typer.lys[0]) && /Recoleta/.test(r.typer.navn[0]), r.typer);
+      check("nøtteklokka: six names link to /produkt/<slug>", r.links === 6, r.links);
+      check("nøtteklokka: no name on the case", r.paaKassa.length === 0, r.paaKassa);
+      check("nøtteklokka: names at one distance from the case (± 4 px)", !!r.avstand && Math.max(...r.avstand) - Math.min(...r.avstand) <= 4, r.avstand);
+      check("nøtteklokka: every name on screen at 1440 px", (await navnUte(p, 8)).length === 0, await navnUte(p, 8));
+      check("nøtteklokka: the line starts «Klokka er 23:45 ved Oslofjorden.» and never links to this page",
+        r.linje.startsWith("Klokka er 23:45 ved Oslofjorden. ") && /^\/produkt\/[a-z-]+$/.test(r.linjeLenke || "") && r.linjeLenke !== "/produkt/" + SLUG, [r.linje, r.linjeLenke]);
+      check("nøtteklokka place: the spine goes hero → felt", r.etterHero === "felt", r.etterHero);
+      check("nøtteklokka place: never a section-produkt class, never nan-drips, still a nan-pu-seksjon", !/section-produkt|(^|\s)nan-drips(\s|$)/.test(r.klasser) && /(^|\s)nan-pu-seksjon(\s|$)/.test(r.klasser), r.klasser);
+      if (!urlArg) {
+        check("nøtteklokka place: the clock sits directly above the related cards", r.nesteErRelatert === true, r.nesteErRelatert);
+        check("nøtteklokka place: same colour as the cards, no seam between", r.farge === r.relatertFarge, [r.farge, r.relatertFarge]);
+      }
+      const luft = await p.evaluate(LUFT_NKL);
+      check("nøtteklokka: at least 56 px of air between the intro and the top name", luft >= 56, luft);
+      // the light (Task 3, rulings R1/R6): colour on the hand, grey elsewhere, a trail that lingers and then goes
+      await tilKlokka(p);
+      check("nøtteklokka: the canvas paints the face", await malt(p));
+      const a = await farge(p, NKL_VINKEL, 0.5), bort = [await farge(p, NKL_VINKEL + 120, 0.5), await farge(p, NKL_VINKEL - 120, 0.5)];
+      check("nøtteklokka light: in colour on the hand at half the radius (> 30)", a > 30, a);
+      check("nøtteklokka light: grey 120° from the hand (< 3)", Math.max(...bort) < 3, bort);
+      await p.screenshot({ path: path.join(out, "nkl-" + crop + ".png") });
+      await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.settTime(12));
+      const holdt = await p.evaluate(() => ({ t: document.querySelector(".nan-nkl").__nanKlokke.tilstand(), v: +document.querySelector(".nan-nkl_viser").dataset.vinkel,
+        linje: document.querySelector(".nan-nkl_linje").textContent, naa: [...document.querySelectorAll(".nan-nkl_glass.is-lys-naa")].map((li) => li.dataset.slug) }));
+      check("nøtteklokka: settTime(12) holds the hand at 12, the line peeks and the mark follows", holdt.t.modus === "holdt" && holdt.t.time === 12 && naer(holdt.v, 180) && holdt.linje.startsWith("Klokka 12 ved Oslofjorden. ") && JSON.stringify(holdt.naa) === '["cashewdrom-med-jordbaer"]', holdt);
+      await p.clock.fastForward(300);
+      const spor = await farge(p, NKL_VINKEL, 0.5);
+      check("nøtteklokka light: 300 ms after the move the old spot still has colour (> 10)", spor > 10, spor);
+      await p.screenshot({ path: path.join(out, "nkl-spor-300ms.png") });
+      await p.clock.fastForward(2000);
+      const borte = await farge(p, NKL_VINKEL, 0.5);
+      check("nøtteklokka light: 2 s later the old spot is grey (< 3)", borte < 3, borte);
+      // let go: home to the real time
+      await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.slipp());
+      await p.clock.fastForward(2600);
+      const hjem = await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.tilstand().modus);
+      await p.clock.fastForward(1300);
+      const hvile = await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.tilstand());
+      check("nøtteklokka: slipp() → home after 2.5 s, at rest at the real time by 3.9 s", hjem === "hjem" && hvile.modus === "hvile" && naer(await vinkelNaa2(p), NKL_VINKEL), [hjem, hvile, await vinkelNaa2(p)]);
+      // a minute later the hand moves a quarter degree
+      await p.clock.fastForward(60000);
+      check("nøtteklokka: ticks once a minute", naer(await vinkelNaa2(p), NKL_VINKEL + 0.25), await vinkelNaa2(p));
+      // the window resized mid-use: still one centre, the canvas re-sized
+      for (const bredde of [1100, 1280]) {
+        await p.setViewportSize({ width: bredde, height: 900 });
+        await p.waitForTimeout(300);
+        check("nøtteklokka: every name on screen at " + bredde + " px, none on the case", (await navnUte(p, 8)).length === 0 && (await p.evaluate(() => { const u = document.querySelector(".nan-nkl_ur").getBoundingClientRect();
+          return [...document.querySelectorAll(".nan-nkl_navn a")].filter((a) => { const q = a.getBoundingClientRect(); return q.right > u.left && q.left < u.right && q.bottom > u.top && q.top < u.bottom; }).length; })) === 0, await navnUte(p, 8));
+        if (bredde === 1100) { const s1 = await ettSentrum(p); check("nøtteklokka: one centre after a resize 1440 → 1100", iSentrum(s1), s1); }
+      }
+      await p.setViewportSize(vp);
+      check("nøtteklokka: no page errors", feil.length === 0, feil);
+    } else {
+      check("nøtteklokka " + crop + ": no sideways scroll", r.sw <= r.iw, [r.sw, r.iw, r.bred]);
+      check("nøtteklokka " + crop + ": every name is a 44 px tap target", r.minTap >= 44, r.minTap);
+      check("nøtteklokka " + crop + ": the list follows the dial clockwise from midnight", JSON.stringify(r.rekke) === JSON.stringify(RUNDT), r.rekke);
+      check("nøtteklokka " + crop + ": no page errors", feil.length === 0, feil);
+      await tilKlokka(p);
+      await malt(p);
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: path.join(out, "nkl-" + crop + ".png") });
+    }
+    await ctx.close();
+  }
+
+  // reduced motion: the colour does not linger
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+    const p = await ctx.newPage();
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await malt(p);
+      const for_ = await farge(p, NKL_VINKEL, 0.5);
+      await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.settTime(12));
+      await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
+      const etter = await farge(p, NKL_VINKEL, 0.5);
+      check("nøtteklokka light, reduced motion: the old spot is grey on the next frame (< 3)", for_ > 30 && etter < 3, [for_, etter]);
+    }
+    await ctx.close();
+  }
+
+  // a canvas that can't read its picture (served cross-origin without CORS): the static colour face, with a working clock
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    // the face is sent on to the same server under another origin (127.0.0.1), which sends no access-control header
+    await ctx.route(/klokke\/nan-ill-dagklokka-skive-960\.webp/, (rt) => { const u = new URL(rt.request().url());
+      if (u.hostname === "localhost") return rt.fulfill({ status: 302, headers: { location: "http://127.0.0.1:" + u.port + u.pathname } });
+      return rt.continue(); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await p.waitForTimeout(1500);
+      const r = await p.evaluate(() => { const k = document.querySelector(".nan-nkl"), res = k.querySelector("img.nan-nkl_reserve"), c = k.querySelector("canvas.nan-nkl_lerret"), cs = getComputedStyle(res);
+        const m = new DOMMatrixReadOnly(cs.transform === "none" ? undefined : cs.transform);
+        return { reserve: !res.hidden && cs.display !== "none" && cs.visibility !== "hidden" && +cs.opacity === 1 && res.naturalWidth > 0, snudd: Math.round(m.a) === -1 && Math.round(m.d) === -1,
+          lerret: c.hidden || getComputedStyle(c).display === "none", vinkel: +k.querySelector("svg.nan-nkl_viser").dataset.vinkel, prikker: k.querySelectorAll(".nan-nkl_ring circle").length,
+          links: k.querySelectorAll(".nan-nkl_navn a[href]").length, linje: k.querySelector(".nan-nkl_linje").textContent }; });
+      check("nøtteklokka, tainted canvas: the colour face (turned) shows instead, hand, dots, names and line work, no page error",
+        r.reserve && r.snudd && r.lerret && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && feil.length === 0, [r, feil]);
+      await p.screenshot({ path: path.join(out, "nkl-reserve.png") });
+    }
+    await ctx.close();
+  }
+
+  // the face fails to load: no blank disc, no broken picture, no error; hand, dots, names and line still work
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await ctx.route(/klokke\/nan-ill-dagklokka-skive-960\.webp/, (rt) => rt.abort());
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await p.waitForTimeout(1500);
+      const r = await p.evaluate(() => { const k = document.querySelector(".nan-nkl"), res = k.querySelector("img.nan-nkl_reserve"), c = k.querySelector("canvas.nan-nkl_lerret");
+        return { reserveSkjult: res.hidden || getComputedStyle(res).display === "none", himmel: /gradient/.test(getComputedStyle(c).backgroundImage) && !c.hidden,
+          vinkel: +k.querySelector("svg.nan-nkl_viser").dataset.vinkel, prikker: k.querySelectorAll(".nan-nkl_ring circle").length,
+          links: k.querySelectorAll(".nan-nkl_navn a[href]").length, linje: k.querySelector(".nan-nkl_linje").textContent }; });
+      check("nøtteklokka: the face fails, the clock still works (sky ring, no broken picture, hand, 24 dots, 6 links, the line, no error)",
+        r.reserveSkjult && r.himmel && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && feil.length === 0, [r, feil]);
+      await p.screenshot({ path: path.join(out, "nkl-uten-skive.png") });
+    }
+    await ctx.close();
+  }
+
+  // the switch: without ?klokke=levende the static clock shows, and the living one doesn't
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(page(SLUG), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({ egen: !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'), statisk: !!document.querySelector(".nan-klokke"), levende: !!document.querySelector(".nan-nkl") }));
+    if (r.egen) check("nøtteklokka gate: without klokke=levende, .nan-klokke shows and .nan-nkl doesn't", r.statisk && !r.levende, r);
     await ctx.close();
   }
 

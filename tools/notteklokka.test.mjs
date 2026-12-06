@@ -134,3 +134,34 @@ test("tegn: a 0.25 degree tick is not a move; a 5 degree step is", () => {
     assert.equal(m.tegn(0.1, 0.01, 60000), false, "359.9 to 0.1 is a 0.2 degree step through midnight");
   });
 });
+
+// The line under the living clock (src/klokke-tekst.js): two voices, and never a link to the page it is on.
+import { klokkeLinje } from "../src/klokke-tekst.js";
+import { nesteLys } from "../src/dagklokka.js";
+import { TIMER } from "../src/timer.js";
+test("klokkeLinje: now and peek voices, never this page", () => {
+  const naa = klokkeLinje(23.75, "23:45", "mandelykke", "naa");
+  assert.equal(naa.tid, "Klokka er 23:45 ved Oslofjorden.");
+  assert.equal(naa.tekst, "Nå er det natt: ");
+  assert.deepEqual(naa.lenke, { navn: "Cashewdrøm", slug: "cashewdrom" });
+  const titt = klokkeLinje(6, "06:00", "mandelykke", "titt");
+  assert.equal(titt.tid, "Klokka 06 ved Oslofjorden.");
+  assert.equal(titt.lenke.slug, "cashewdrom-med-matcha"); // 06: morgentåke (5.5) is nearer than morgen (8.5)
+  // the own jar's light (skumring, 19.5): named without a link, the link points on to the next light's jar
+  for (const modus of ["naa", "titt"]) {
+    const egen = klokkeLinje(19.5, "19:30", "mandelykke", modus);
+    assert.equal(egen.lenke.slug, nesteLys("mandelykke").slug);
+    assert.match(egen.tekst, /Mandelykkes time/);
+  }
+  // off a product page there is no own jar: the light's own jar is the link
+  assert.equal(klokkeLinje(19.5, "19:30", null, "naa").lenke.slug, "mandelykke");
+  assert.equal(klokkeLinje(19.5, "19:30", null, "naa").tekst, "Nå er det skumring: ");
+  // every hour, every jar, both voices: the link never names the page it is on
+  for (const egenSlug of TIMER.map((l) => l.slug).concat([null])) {
+    for (let h = 0; h < 24; h++) for (const modus of ["naa", "titt"]) {
+      const hh = String(h).padStart(2, "0") + ":00", ln = klokkeLinje(h, hh, egenSlug, modus);
+      assert.ok(ln.lenke && ln.lenke.slug !== egenSlug, `${egenSlug} ${hh} ${modus}`);
+      assert.equal(ln.tid, modus === "naa" ? "Klokka er " + hh + " ved Oslofjorden." : "Klokka " + hh.slice(0, 2) + " ved Oslofjorden.");
+    }
+  }
+});

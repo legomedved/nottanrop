@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "Interaktivt nøttekart for nøttanrop.no",
   "scripts": {
-    "build": "npm run build:globus && npm run build:butikkart && npm run build:produkt && npm run build:film",
+    "build": "npm run build:globus && npm run build:butikkart && npm run build:produkt && npm run build:klokke && npm run build:film",
     "carousel": "node carousel/render.js",
     "carousel:del2": "node carousel/del2.js",
     "build:globus": "esbuild src/nottekart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/nottekart.min.js",
     "build:butikkart": "esbuild src/butikkart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/butikkart.min.js",
     "build:produkt": "esbuild src/produktunivers.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/produktunivers.min.js",
+    "build:klokke": "esbuild src/notteklokka-embed.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/notteklokka.min.js",
     "test:produkt": "node tools/produkt-test.js ${OUT:-/tmp/pu}",
     "build:film": "esbuild src/notteverdenfilm.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/notteverdenfilm.min.js",
     "test:film": "node tools/film-test.js ${OUT:-/tmp/film}"

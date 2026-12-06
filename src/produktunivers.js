@@ -7,7 +7,8 @@
       .section-produkt-hero_media img                (the drip sticker: the fallback when there is no config)
     [data-nan-slot="<name>"]                          (the spine's sections; a name outside cfg.slots is hidden)
       [data-nan-kilde="<url>"]                        (on a slot whose fact needs a source: empty = hidden)
-    [data-nan-timer]                                  (an empty element, inside the "time" slot: the clock, Dagklokka, is drawn here)
+    [data-nan-timer]                                  (an empty element, inside the "time" slot: the clock, Dagklokka, is drawn here;
+                                                       Nøtteklokka, the living one, behind ?klokke=levende)
     [data-nan-univers="<slug>"]                       (one per item of the "Produktunivers" CMS collection, rendered in a list
                                                        on every product page; holds that jar's spine sections. Only the
                                                        page's own item is kept, its slots are moved into spine order)
@@ -24,6 +25,8 @@ import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
 import { pynt } from "./pynt.js";
 import { monterKlokke } from "./dagklokka.js";
+import { monterNotteklokka } from "./notteklokka.js";
+import { levendeKlokke } from "./notteklokka-tid.js";
 import { aktiv } from "./aktiv.js";
 export { aktiv };
 
@@ -234,7 +237,9 @@ export function boot() {
   kildeLenker(document);
   blekk(document);
   stil();
-  document.querySelectorAll("[data-nan-timer]").forEach((m) => monterKlokke(m, slug, BASE()));
+  // the living clock (Nøtteklokka) behind its own switch (?klokke=levende or NAN_KLOKKE_LEVENDE), else the static one
+  const monter = levendeKlokke(location, window) ? monterNotteklokka : monterKlokke;
+  document.querySelectorAll("[data-nan-timer]").forEach((m) => monter(m, slug, BASE()));
   // ornaments only on the universe's own spine (not on the template's sections, while a jar waits for its CMS item)
   if (spine === cfg) pynt(document, cfg, BASE());
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
@@ -244,5 +249,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, monterKlokke, flyttKlokke, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, pynt, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, monterKlokke, monterNotteklokka, flyttKlokke, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, pynt, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
