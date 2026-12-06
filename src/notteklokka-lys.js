@@ -165,10 +165,10 @@ export function lagLys(canvas, farge, sprites, opts) {
       ctx.globalAlpha = w.sol;
       // on the horizon: east (right) around 06, west (left) around 18
       const sx = s + (Math.abs(t - 6) <= Math.abs(t - 18) ? 0.82 : -0.82) * r;
-      if (maal(sp.sol)) bilde(sp.sol, sx, s, 0.24 * r, 0);
+      if (maal(sp.sol)) bilde(sp.sol, sx, s, 0.36 * r, 0);
       else {
         ctx.beginPath();
-        ctx.arc(sx, s, 0.12 * r, Math.PI, 2 * Math.PI);
+        ctx.arc(sx, s, 0.18 * r, Math.PI, 2 * Math.PI);
         ctx.closePath();
         ctx.fillStyle = SOL_CSS; ctx.fill();
       }

@@ -14,13 +14,20 @@ test("vinkelNatt: midnight top, clockwise", () => {
 test("timeFraVinkel: nearest dot, wrapping", () => {
   assert.equal(timeFraVinkel(0), 0); assert.equal(timeFraVinkel(97), 6); assert.equal(timeFraVinkel(353), 0); assert.equal(timeFraVinkel(-15), 23);
 });
-test("himmellegeme: moon by night, glitter by day, sun at the crossings", () => {
-  assert.deepEqual(himmellegeme(0), { maane: 1, glitter: 0, sol: 0 });
-  assert.deepEqual(himmellegeme(12), { maane: 0, glitter: 1, sol: 0 });
-  assert.deepEqual(himmellegeme(6), { maane: 0.5, glitter: 0.5, sol: 1 });
-  assert.deepEqual(himmellegeme(5.5), { maane: 0.75, glitter: 0.25, sol: 0.5 });
-  assert.deepEqual(himmellegeme(18.5), { maane: 0.75, glitter: 0.25, sol: 0.5 });
-  assert.deepEqual(himmellegeme(17.5), { maane: 0.25, glitter: 0.75, sol: 0.5 });
+test("himmellegeme: moon by night, glitter by day, only the sun at the horizon", () => {
+  const eq = (t, e) => assert.deepEqual(himmellegeme(t), e, "t=" + t);
+  eq(0, { maane: 1, glitter: 0, sol: 0 });
+  eq(12, { maane: 0, glitter: 1, sol: 0 });
+  eq(5, { maane: 1, glitter: 0, sol: 0 });
+  eq(5.5, { maane: 0.5, glitter: 0, sol: 0.5 });
+  eq(6, { maane: 0, glitter: 0, sol: 1 });
+  eq(6.5, { maane: 0, glitter: 0.5, sol: 0.5 });
+  eq(7, { maane: 0, glitter: 1, sol: 0 });
+  eq(17, { maane: 0, glitter: 1, sol: 0 });
+  eq(17.5, { maane: 0, glitter: 0.5, sol: 0.5 });
+  eq(18, { maane: 0, glitter: 0, sol: 1 });
+  eq(18.5, { maane: 0.5, glitter: 0, sol: 0.5 });
+  eq(19, { maane: 1, glitter: 0, sol: 0 });
 });
 test("levendeKlokke: flag, URL, default off", () => {
   const L = (s) => ({ hostname: "nottanrop-staging.webflow.io", protocol: "https:", search: s });

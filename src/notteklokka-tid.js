@@ -19,8 +19,10 @@ export function himmellegeme(t) {
   for (const senter of [6, 18]) {
     const d = t - senter;
     if (Math.abs(d) <= 1) {
-      const glitter = senter === 6 ? (d + 1) / 2 : (1 - d) / 2;
-      return { maane: 1 - glitter, glitter, sol: 1 - Math.abs(d) };
+      // only the sun shows at the horizon; moon (night side) or glitter (day side) fade in from it
+      const naatt = senter === 6 ? d < 0 : d > 0;
+      const a = Math.abs(d);
+      return { maane: naatt ? a : 0, glitter: naatt ? 0 : a, sol: 1 - a };
     }
   }
   return t > 6 && t < 18 ? { maane: 0, glitter: 1, sol: 0 } : { maane: 1, glitter: 0, sol: 0 };
