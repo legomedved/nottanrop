@@ -38,6 +38,12 @@ Publishing → 301 redirects, add:
 | `/product/sunntella` | `/produkt/sunntella` |
 | `/product/cashewdrom` | `/produkt/cashewdrom` |
 
+Stand-in until then (done 6 Dec): the old Products template's head now redirects in code
+(`location.replace`) from those three paths to `/produkt/…`, keeping `?query` and `#hash` (tested in a browser:
+all three go, other paths are left alone). Visitors and old links land on the new page. Google follows a code
+redirect less reliably than a 301, so the three 301s above are still worth the minute. Once they work, the
+script never runs; remove it then.
+
 Those are the only three items in the Ecommerce Products collection. Three exact rules rather than `/product/(.*)`, so
 nothing else gets caught. *Not verified:* whether Webflow lets a redirect win over a live template page. After
 publishing, `curl -sI https://www.nottanrop.no/product/mandelykke` should answer `301` with `location: /produkt/mandelykke`.
