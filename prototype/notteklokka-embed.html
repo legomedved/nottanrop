@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Nøtteklokka embedded off a product page (spec 2.8): one <div data-nan-klokke> and dist/notteklokka.min.js.
+     Test fixture for tools/produkt-test.js (the embed gate); build the bundle first: npm run build:klokke. -->
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nøtteklokka, innebygd (test)</title>
+<style>body { margin: 0; padding: 48px 16px; background: #f5e0c6; color: #1b1108; font-family: Georgia, serif; } h1 { text-align: center; }</style>
+</head>
+<body>
+<main>
+  <h1>Nøtteklokka, innebygd</h1>
+  <div data-nan-klokke></div>
+</main>
+<script src="../dist/notteklokka.min.js"></script>
+</body>
+</html>

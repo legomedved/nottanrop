@@ -3,11 +3,13 @@
   Night at the top, clockwise. The face rests in two inks and comes alive in colour where the hand points (the canvas
   light, notteklokka-lys.js); 24 glazed studs and the hand are SVG on the one measured centre of the case window
   (notteklokka-vindu.json); the six jars sit round it at one distance (a list on a phone); the line under it speaks of
-  the hour the hand is in. The hand can be held at an hour (settTime) and let go (slipp): it then swings home to the
-  real Oslo time. Dragging and keys come on top of this (plan, Task 5).
+  the hour the hand is in. The hand turns: drag its grip (pointer or thumb) or use the keys on it, and it clicks into the
+  24 dots (a short vibrate tick per dot where the phone has one); 2.5 s after it is let go it swings home to the real Oslo
+  time the short way round. settTime(h) and slipp() do the same from code.
 
-  DOM: .nan-nkl > .nan-nkl_scene > .nan-nkl_ur[role=img] (canvas.nan-nkl_lerret, img.nan-nkl_reserve, svg.nan-nkl_prikker,
-       img.nan-nkl_kasse, svg.nan-nkl_viser, .nan-nkl_grep[role=slider]), ol.nan-nkl_navn > li.nan-nkl_glass > a;
+  DOM: .nan-nkl > .nan-nkl_scene > .nan-nkl_ur > (.nan-nkl_bilde[role=img] > canvas.nan-nkl_lerret, img.nan-nkl_reserve,
+       svg.nan-nkl_prikker, img.nan-nkl_kasse, svg.nan-nkl_viser) + .nan-nkl_grep[role=slider] (beside the picture: the
+       children of role=img are hidden from screen readers), ol.nan-nkl_navn > li.nan-nkl_glass > a;
        then p.nan-nkl_linje, built once (its words change in place, so a tick never pulls a keyboard user's focus).
   Fallback (no canvas, a picture the canvas can't read): the colour face as a plain picture, turned like the canvas
   one, with the hand at the real time. The face missing altogether: the six skies blended round the dial.
@@ -29,6 +31,9 @@ export const KUNST = {
 };
 export const HVILE_MS = 2500; // let go: the hand rests this long where it was left
 export const HJEM_MS = 1200; // then swings home the short way, eased
+export const GREP_MIN_PX = 44; // the grip's width; its length is the hand's (over 44 px at every size: 73 px at 320, 90 at 390, 171 on desktop)
+export const SNAP_GRADER = 15; // the hand clicks into the 24 dots (timeFraVinkel)
+export const TIKK_MS = 8; // the vibrate tick per dot while dragging (6-10 ms; never on keys)
 
 const FLATE = 1.04; // the face's radius, × the window's: it tucks under the rim
 const PRIKK = 0.86; // the studs' circle, × the face's radius
@@ -49,12 +54,14 @@ function stil() {
 
 // A picture that asks for CORS (so the canvas may read it); if that fails it tries once more without (the plain
 // picture still shows, the canvas then can't use it), and hides if that fails too, so no broken-picture icon shows.
-function bilde(src, cls, parent, ferdig) {
+// stoppet(): the clock has been stopped, so a late load or error does nothing.
+function bilde(src, cls, parent, ferdig, stoppet) {
   const i = lag("img", cls, parent);
   i.alt = ""; i.width = 960; i.height = 960; i.loading = "lazy"; i.decoding = "async";
   i.crossOrigin = "anonymous";
-  i.addEventListener("load", () => ferdig && ferdig(true));
+  i.addEventListener("load", () => { if (!stoppet()) ferdig && ferdig(true); });
   i.addEventListener("error", () => {
+    if (stoppet()) return;
     if (i.hasAttribute("crossorigin")) { i.removeAttribute("crossorigin"); i.src = src; return; }
     i.hidden = true;
     if (ferdig) ferdig(false);
@@ -102,31 +109,36 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   mount.classList.add("nan-nkl");
   const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+  let stoppet = false;
+  const erStoppet = () => stoppet;
+
   const scene = lag("div", "nan-nkl_scene", mount);
   const ur = lag("div", "nan-nkl_ur", scene);
-  ur.setAttribute("role", "img");
+  // the picture: everything but the grip (inset 0, so the same box as the case)
+  const bildeBoks = lag("div", "nan-nkl_bilde", ur);
+  bildeBoks.setAttribute("role", "img");
   const V = VINDU, R = V.r * FLATE;
   // the face box: canvas, reserve face, studs and hand all share it, so they share one centre: the window's
   const boks = "left:" + (V.x - R) * 100 + "%;top:" + (V.y - R) * 100 + "%;width:" + R * 200 + "%;height:" + R * 200 + "%";
 
-  const lerret = lag("canvas", "nan-nkl_lerret", ur);
+  const lerret = lag("canvas", "nan-nkl_lerret", bildeBoks);
   lerret.setAttribute("aria-hidden", "true");
   lerret.style.cssText = boks + ";background:" + himmelRing();
   let skiveFeil = false, lys = null;
-  const reserve = bilde(base + KUNST.skive, "nan-nkl_reserve", ur, (lastet) => { if (lastet) { if (lys && lys.ok) lys.storrelse(); } else skiveFeil = true; vise(); tegnNaa(); });
+  const reserve = bilde(base + KUNST.skive, "nan-nkl_reserve", bildeBoks, (lastet) => { if (lastet) { if (lys && lys.ok) lys.storrelse(); } else skiveFeil = true; vise(); tegnNaa(); }, erStoppet);
   reserve.style.cssText = boks + (KUNST.snu ? ";transform:rotate(180deg)" : "");
-  const prikker = svgLag("nan-nkl_prikker", ur);
+  const prikker = svgLag("nan-nkl_prikker", bildeBoks);
   prikker.style.cssText = boks;
   studs(prikker);
-  bilde(base + KUNST.kasse, "nan-nkl_kasse", ur);
-  const viser = svgLag("nan-nkl_viser", ur);
+  bilde(base + KUNST.kasse, "nan-nkl_kasse", bildeBoks, null, erStoppet);
+  const viser = svgLag("nan-nkl_viser", bildeBoks);
   viser.style.cssText = boks;
   viser.innerHTML =
     '<g class="nan-nkl_blad"><path d="M50 9 L53.2 50 L50 58 L46.8 50 Z" fill="#ff7a2a" stroke="#1b1108" stroke-width="1.4" stroke-linejoin="round"/>' +
     '<path d="M50 9 L53.2 50 L50 58 Z" fill="#cc6121" opacity=".55" transform="translate(.8 .6)"/></g>' +
     '<circle class="nan-nkl_nav" cx="50" cy="50" r="4.2" fill="#c49a6c" stroke="#1b1108" stroke-width="1.3"/><circle cx="49" cy="49" r="1.3" fill="#fbf7f3" opacity=".8"/>';
   const blad = viser.querySelector(".nan-nkl_blad");
-  // the grip: over the hand's length, turned with it (pointer and keys: plan, Task 5)
+  // the grip: over the hand's length, turned with it from the pivot; beside the picture, so it stays a slider
   const grep = lag("div", "nan-nkl_grep", ur);
   grep.setAttribute("role", "slider");
   grep.setAttribute("tabindex", "0");
@@ -134,7 +146,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   grep.setAttribute("aria-valuemin", "0");
   grep.setAttribute("aria-valuemax", "23");
   const L = VISER * R * 2;
-  grep.style.cssText = "left:" + V.x * 100 + "%;top:" + (V.y - L) * 100 + "%;height:" + L * 100 + "%";
+  grep.style.cssText = "left:" + V.x * 100 + "%;top:" + (V.y - L) * 100 + "%;height:" + L * 100 + "%;width:" + GREP_MIN_PX + "px;margin-left:" + -GREP_MIN_PX / 2 + "px";
 
   // the canvas light; without canvas 2D the reserve face shows from the start
   try {
@@ -176,6 +188,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   // Measured, since the names' sizes come from the fonts; the scene gets the room they need above and below.
   const bred = window.matchMedia ? window.matchMedia(BRED) : { matches: false };
   function plasser() {
+    if (stoppet) return;
     if (!bred.matches) {
       navn.forEach((n) => { n.li.style.removeProperty("--x"); n.li.style.removeProperty("--y"); });
       scene.style.removeProperty("--nkl-over"); scene.style.removeProperty("--nkl-under");
@@ -210,6 +223,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   let naaT = 0, naaHhmm = "00:00"; // the real Oslo time
   let modus = "hvile", holdtTime = 0, hjemFra = 0, hjemStart = 0, slippId = null, hjemId = null;
   let rafId = 0, paaSkjerm = true, tikkId = null;
+  let rammer = 0, tegninger = 0; // frames run by rAF and calls to the light's tegn (a test hook on mount.__nanKlokke)
   const ms = () => (window.performance && performance.now ? performance.now() : Date.now());
   const kjorer = () => !document.hidden && paaSkjerm;
 
@@ -237,7 +251,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
     grep.style.transform = "rotate(" + a.toFixed(3) + "deg)";
     const time = titt ? timeFraVinkel(a) : naaT, hhmm = titt ? String(time).padStart(2, "0") + ":00" : naaHhmm;
     const l = lysVed(time), ln = klokkeLinje(time, hhmm, egenSlug, titt ? "titt" : "naa");
-    attr(ur, "aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
+    attr(bildeBoks, "aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
     Object.keys(li).forEach((s) => li[s].classList.toggle("is-lys-naa", s === l.slug));
     attr(grep, "aria-valuenow", String(Math.floor(time)));
     attr(grep, "aria-valuetext", hhmm + ", " + l.lys + ", " + l.navn);
@@ -250,11 +264,14 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   // one frame; more frames only while the trail fades or the hand swings home, and only on screen in a shown tab
   function ramme() {
     rafId = 0;
+    if (stoppet) return;
     const t = ms(), a = vis(t);
     if (!kjorer()) return;
-    const mer = !!(lys && lys.ok && lys.klar && lys.tegn(a, a / 15, t));
-    if ((mer || modus === "hjem") && window.requestAnimationFrame) rafId = requestAnimationFrame(ramme);
+    let mer = false;
+    if (lys && lys.ok && lys.klar) { tegninger++; mer = !!lys.tegn(a, a / 15, t); }
+    if ((mer || modus === "hjem") && window.requestAnimationFrame) rafId = requestAnimationFrame(rafRamme);
   }
+  function rafRamme() { rammer++; ramme(); }
   function tegnNaa() {
     if (rafId && window.cancelAnimationFrame) cancelAnimationFrame(rafId);
     ramme();
@@ -262,6 +279,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   function hvil() { if (rafId && window.cancelAnimationFrame) cancelAnimationFrame(rafId); rafId = 0; }
 
   function oppdater() {
+    if (stoppet) return;
     const o = osloTid(naa());
     naaT = o.t; naaHhmm = o.hhmm;
     tegnNaa(); // a held or swinging hand stays where it is; the swing lands on the new minute
@@ -270,27 +288,41 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   function arm() {
     clearTimeout(tikkId); tikkId = null;
     if (document.hidden) return;
-    tikkId = setTimeout(() => { oppdater(); arm(); }, 60000 - (naa().getTime() % 60000) + 50);
+    tikkId = setTimeout(() => { if (!stoppet) { oppdater(); arm(); } }, 60000 - (naa().getTime() % 60000) + 50);
   }
   function synlig() {
+    if (stoppet) return;
     if (document.hidden) { clearTimeout(tikkId); tikkId = null; hvil(); } else { oppdater(); arm(); }
   }
 
+  // a small settle when the hand clicks into a dot: it overshoots 2° the way it was going and comes back (CSS)
+  let settFase = false;
+  function settle(fra, til) {
+    if (reduce || fra === til) return;
+    const d = ((til - fra + 36) % 24) - 12;
+    viser.style.setProperty("--nkl-sett", (d > 0 ? 2 : -2) + "deg");
+    settFase = !settFase;
+    viser.classList.toggle("is-sett-a", settFase); viser.classList.toggle("is-sett-b", !settFase);
+  }
   // settTime: like a drag to hour h (the hand held there); slipp: like letting go
   function settTime(h) {
+    if (stoppet) return;
     clearTimeout(slippId); slippId = null; clearTimeout(hjemId); hjemId = null;
+    const fra = modus === "holdt" ? holdtTime : null;
     modus = "holdt";
     holdtTime = ((Math.round(Number(h) || 0) % 24) + 24) % 24;
+    if (fra !== null) settle(fra, holdtTime);
     tegnNaa();
   }
   function slipp() {
-    if (modus !== "holdt") return;
+    if (stoppet || modus !== "holdt") return;
     clearTimeout(slippId);
     slippId = setTimeout(() => {
       slippId = null;
+      if (stoppet) return;
       if (reduce) { modus = "hvile"; tegnNaa(); return; } // reduced motion: home at once, no swing
       hjemFra = vinkelNatt(holdtTime); hjemStart = ms(); modus = "hjem";
-      hjemId = setTimeout(tegnNaa, HJEM_MS + 20); // lands even if no frame runs (off screen, hidden tab)
+      hjemId = setTimeout(() => { if (!stoppet) tegnNaa(); }, HJEM_MS + 20); // lands even if no frame runs (off screen, hidden tab)
       tegnNaa();
     }, HVILE_MS);
   }
@@ -299,6 +331,72 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
     steg(t);
     return { modus, time: modus === "holdt" ? holdtTime : vinkelVed(t) / 15 };
   }
+  // the hour the slider shows now: held, the dot nearest a swinging hand, or the real hour at rest
+  function verdi() {
+    if (modus === "holdt") return holdtTime;
+    if (modus === "hjem") return timeFraVinkel(vinkelVed(ms()));
+    return Math.floor(naaT);
+  }
+  // back to now at once, no swing (the Home key)
+  function hjemNaa() {
+    clearTimeout(slippId); slippId = null; clearTimeout(hjemId); hjemId = null;
+    modus = "hvile";
+    tegnNaa();
+  }
+
+  // Dragging: Pointer Events on the grip, captured; the angle from the pivot (the measured window centre, as the hand's)
+  // snaps to the nearest dot. A press holds the hand at the dot it is nearest; each new dot gives a vibrate tick.
+  let draId = null;
+  const tikk = () => { try { if (typeof navigator.vibrate === "function") navigator.vibrate(TIKK_MS); } catch (e) { /* no vibrate */ } };
+  function vinkelFra(e) {
+    const u = ur.getBoundingClientRect(), dx = e.clientX - (u.left + V.x * u.width), dy = e.clientY - (u.top + V.y * u.height);
+    if (Math.hypot(dx, dy) < 0.05 * u.width) return null; // on the pivot the angle means nothing
+    return ((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360;
+  }
+  function ned(e) {
+    if (stoppet || draId !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
+    // no preventDefault: the press focuses the grip the browser's own way (so the keys work next, with no focus ring);
+    // user-select: none on the grip keeps a drag from selecting text, touch-action: none keeps the page still
+    draId = e.pointerId;
+    try { grep.setPointerCapture(e.pointerId); } catch (err) { /* already gone */ }
+    grep.classList.add("is-holdt");
+    settTime(modus === "holdt" ? holdtTime : timeFraVinkel(vinkelVed(ms())));
+  }
+  function flytt(e) {
+    if (e.pointerId !== draId) return;
+    const a = vinkelFra(e);
+    if (a === null) return;
+    const h = timeFraVinkel(a);
+    if (h !== holdtTime) { settTime(h); tikk(); }
+  }
+  // letting go: up, cancel, a lost capture, or the window losing focus mid-drag
+  function slippGrep(e) {
+    if (draId === null || (e && e.pointerId !== undefined && e.pointerId !== draId)) return;
+    const id = draId;
+    draId = null;
+    grep.classList.remove("is-holdt");
+    try { if (grep.hasPointerCapture(id)) grep.releasePointerCapture(id); } catch (err) { /* already gone */ }
+    slipp();
+  }
+  const blur = () => slippGrep();
+  grep.addEventListener("pointerdown", ned);
+  grep.addEventListener("pointermove", flytt);
+  grep.addEventListener("pointerup", slippGrep);
+  grep.addEventListener("pointercancel", slippGrep);
+  grep.addEventListener("lostpointercapture", slippGrep);
+  window.addEventListener("blur", blur);
+
+  // Keys: arrows ±1 h (wrapping), PageUp/PageDown ±6 h, Home now. A key holds the hand like a drag and, like letting go,
+  // starts the 2.5 s rest again, so the hand goes home 2.5 s after the last key. No vibrate tick.
+  const STEG = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 6, PageDown: -6 };
+  grep.addEventListener("keydown", (e) => {
+    if (stoppet || draId !== null || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Home") { e.preventDefault(); hjemNaa(); return; }
+    if (!STEG[e.key]) return;
+    e.preventDefault();
+    settTime((verdi() + STEG[e.key] + 24) % 24);
+    slipp();
+  });
 
   // size: the canvas follows its displayed size (× DPR, capped at 2, in lagLys); the names follow the case's size
   let sistBredde = -1;
@@ -332,8 +430,12 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
 
   const api = {
     oppdater, settTime, slipp, tilstand,
+    // test hook: frames run by rAF and calls to the light's tegn
+    get tellere() { return { rammer, tegn: tegninger }; },
     stopp() {
+      stoppet = true;
       clearTimeout(tikkId); clearTimeout(slippId); clearTimeout(hjemId); hvil();
+      window.removeEventListener("blur", blur);
       if (ro) ro.disconnect(); else window.removeEventListener("resize", maal);
       if (io) io.disconnect();
       if (bred.removeEventListener) bred.removeEventListener("change", plasser);

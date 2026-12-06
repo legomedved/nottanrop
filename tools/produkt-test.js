@@ -490,14 +490,16 @@ function check(name, ok, detail) {
       const k = document.querySelector(".nan-nkl"), ur = k && k.querySelector(".nan-nkl_ur");
       const lis = k ? [...k.querySelectorAll(".nan-nkl_navn > li.nan-nkl_glass")] : [], as = k ? [...k.querySelectorAll(".nan-nkl_navn a[href]")] : [];
       const lin = k && k.querySelector("p.nan-nkl_linje"), la = lin && lin.querySelector("a[href]");
-      const grep = k && k.querySelector(".nan-nkl_grep");
+      const grep = k && k.querySelector(".nan-nkl_grep"), bilde = ur && ur.querySelector(":scope > .nan-nkl_bilde");
       const typ = (sel) => [...new Set([...k.querySelectorAll(sel)].map((n) => { const c = getComputedStyle(n); return c.fontFamily + " " + c.fontSize; }))];
       const u = ur && ur.getBoundingClientRect();
       return {
         statisk: !!document.querySelector(".nan-klokke"), levende: !!k,
         vinkel: k ? +k.querySelector("svg.nan-nkl_viser").dataset.vinkel : null,
-        deler: k ? ["canvas.nan-nkl_lerret", "img.nan-nkl_reserve", "svg.nan-nkl_prikker", "img.nan-nkl_kasse", "svg.nan-nkl_viser", ".nan-nkl_grep"].filter((s) => !ur.querySelector(":scope > " + s)) : null,
-        rolle: ur ? ur.getAttribute("role") : null, alt: ur ? ur.getAttribute("aria-label") || "" : "",
+        // the picture (role=img) holds face, reserve, studs, case and hand; the grip (a slider) sits beside it, so a screen reader finds it
+        deler: k ? ["canvas.nan-nkl_lerret", "img.nan-nkl_reserve", "svg.nan-nkl_prikker", "img.nan-nkl_kasse", "svg.nan-nkl_viser"].map((s) => ":scope > .nan-nkl_bilde > " + s)
+          .concat([":scope > .nan-nkl_grep"]).filter((s) => !ur.querySelector(s)) : null,
+        rolle: bilde ? bilde.getAttribute("role") : null, urRolle: ur ? ur.getAttribute("role") : null, alt: bilde ? bilde.getAttribute("aria-label") || "" : "",
         grep: grep ? [grep.getAttribute("role"), grep.getAttribute("tabindex")] : null,
         prikker: k ? k.querySelectorAll(".nan-nkl_ring circle").length : 0,
         sider: Object.fromEntries(lis.map((li) => [li.dataset.slug, li.dataset.side])),
@@ -529,7 +531,7 @@ function check(name, ok, detail) {
     check("nøtteklokka " + crop + ": one centre (face, dot ring, pivot within 0.5 px of the window centre; canvas = size × DPR)", iSentrum(s0), s0);
     if (crop === "desktop") {
       check("nøtteklokka: behind its switch the living clock replaces the static one", r.levende && !r.statisk, r);
-      check("nøtteklokka: the parts (face canvas, reserve face, studs, case, hand, grip) in the case", JSON.stringify(r.deler) === "[]" && r.rolle === "img" && JSON.stringify(r.grep) === '["slider","0"]', [r.deler, r.rolle, r.grep]);
+      check("nøtteklokka: the parts (face canvas, reserve face, studs, case, hand, grip) in the case", JSON.stringify(r.deler) === "[]" && r.rolle === "img" && r.urRolle === null && JSON.stringify(r.grep) === '["slider","0"]', [r.deler, r.rolle, r.urRolle, r.grep]);
       check("nøtteklokka: 24 studs", r.prikker === 24, r.prikker);
       check("nøtteklokka: alt text names the light the hand is in", /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på natt\.$/.test(r.alt), r.alt);
       check("nøtteklokka: names on the turned dial (Cashewdrøm top, jordbær bottom, Mandelykke left)", /^[oh]$/.test(r.sider.cashewdrom) && r.sider["cashewdrom-med-jordbaer"] === "n" && r.sider.mandelykke === "v", r.sider);
@@ -664,6 +666,252 @@ function check(name, ok, detail) {
         r.reserveSkjult && r.himmel && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && feil.length === 0, [r, feil]);
       await p.screenshot({ path: path.join(out, "nkl-uten-skive.png") });
     }
+    await ctx.close();
+  }
+
+  // Turning the hand (Task 5; spec 2.5): pointer, touch and keys on the grip; it snaps to the dots, ticks, and swings home.
+  // Clock pinned at 22:45Z (23:45 in Oslo). fastForward only (runFor stalls on the animation timers).
+  const api = (p, f, arg) => p.evaluate(f, arg);
+  const tilst = (p) => api(p, () => document.querySelector(".nan-nkl").__nanKlokke.tilstand());
+  // the point at angle a (degrees clockwise from the top), fraction f of the face's radius, from the measured window centre (the pivot)
+  const punkt = (p, a, f) => api(p, ([V, a, f]) => { const u = document.querySelector(".nan-nkl_ur").getBoundingClientRect(), R = V.r * 1.04 * u.width, v = (a * Math.PI) / 180;
+    return [u.left + V.x * u.width + f * R * Math.sin(v), u.top + V.y * u.height - f * R * Math.cos(v)]; }, [VINDU, a, f]);
+  // the middle of the grip (turned with the hand, so the middle of the hand)
+  const grepMidt = (p) => api(p, () => { const q = document.querySelector(".nan-nkl_grep").getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+  // the hand's angle for the page's clock now, in Oslo (winter: UTC + 1)
+  const ekteVinkel = (p) => api(p, () => { const d = new Date(), m = ((d.getUTCHours() + 1) % 24) * 60 + d.getUTCMinutes(); return (m / 1440) * 360; });
+  // press the grip with the mouse and drag it to angle a (held, not let go)
+  const dra = async (p, a) => { const [x0, y0] = await grepMidt(p); await p.mouse.move(x0, y0); await p.mouse.down();
+    const [x, y] = await punkt(p, a, 0.6); await p.mouse.move(x, y, { steps: 12 }); };
+  const ff = (p, ms) => p.clock.fastForward(ms);
+  const grepen = (p) => api(p, () => { const k = document.querySelector(".nan-nkl"), g = k.querySelector(".nan-nkl_grep");
+    return { t: k.__nanKlokke.tilstand(), v: +k.querySelector(".nan-nkl_viser").dataset.vinkel, now: g.getAttribute("aria-valuenow"), tekst: g.getAttribute("aria-valuetext"),
+      min: g.getAttribute("aria-valuemin"), max: g.getAttribute("aria-valuemax"), linje: k.querySelector(".nan-nkl_linje").textContent.replace(/\s+/g, " ").trim(),
+      naa: [...k.querySelectorAll(".nan-nkl_glass.is-lys-naa")].map((li) => li.dataset.slug) }; });
+  const teller = (p) => api(p, () => { const t = document.querySelector(".nan-nkl").__nanKlokke.tellere; return t ? { rammer: t.rammer, tegn: t.tegn } : null; });
+  const vibrer = () => { window.__vib = []; Object.defineProperty(Navigator.prototype, "vibrate", { configurable: true, writable: true, value: function (x) { window.__vib.push(x); return true; } }); };
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
+    await ctx.addInitScript(vibrer);
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    if (!(await harKlokke(p))) { await ctx.close(); continue; }
+    await tilKlokka(p); await malt(p);
+    const N = "nøtteklokka " + crop + ": ";
+    const g0 = await api(p, () => { const g = document.querySelector(".nan-nkl_grep"), cs = getComputedStyle(g); return { w: g.offsetWidth, h: g.offsetHeight, cur: cs.cursor }; });
+    check(N + "the grip is at least 44 × 44 px along the hand, with a grab cursor", g0.w >= 44 && g0.h >= 44 && g0.cur === "grab", g0);
+
+    // drag snaps to a dot (ruling R3: 120° → 08, Sunntella's morning)
+    await dra(p, 120);
+    const d = await grepen(p);
+    check(N + "drag snaps to a dot (120° → held at 08: slider 8 «08:00, morgen, Sunntella», the line «Klokka 08 ved Oslofjorden.», Sunntella lit)",
+      d.t.modus === "holdt" && d.t.time === 8 && naer(d.v, 120) && d.now === "8" && d.min === "0" && d.max === "23" && d.tekst === "08:00, morgen, Sunntella"
+      && d.linje.startsWith("Klokka 08 ved Oslofjorden.") && JSON.stringify(d.naa) === '["sunntella"]', d);
+    const holdtKursor = await api(p, () => { const g = document.querySelector(".nan-nkl_grep"); return { cur: getComputedStyle(g).cursor, fokus: document.activeElement === g, ring: g.matches(":focus-visible") }; });
+    check(N + "a held grip shows the grabbing cursor and has focus (the keys work next), with no keyboard focus ring", holdtKursor.cur === "grabbing" && holdtKursor.fokus && !holdtKursor.ring, holdtKursor);
+    if (crop === "mobil") await p.screenshot({ path: path.join(out, "nkl-dra-08-mobil.png") });
+
+    // swings home: 2.5 s after letting go, the short way round over 1.2 s
+    await p.mouse.up();
+    await ff(p, 2600);
+    const hjem = (await tilst(p)).modus;
+    await ff(p, 600);
+    const midt = await vinkelNaa2(p);
+    if (crop === "desktop") await p.screenshot({ path: path.join(out, "nkl-hjem-desktop.png") });
+    await ff(p, 700);
+    const etter = await tilst(p), ekte = await ekteVinkel(p), vEtter = await vinkelNaa2(p);
+    // from 120° home to ~356° the short way runs back through 0°: mid-swing the hand is between them, below 120° or above 356°
+    check(N + "swings home (2.6 s: going home, the short way round; 3.9 s: at rest at the real time)",
+      hjem === "hjem" && midt !== null && (midt < 119 || midt > ekte + 0.01) && etter.modus === "hvile" && naer(vEtter, ekte), [hjem, midt, etter, vEtter, ekte]);
+
+    // keyboard: arrows ±1 h (wrapping), PageUp +6 h, Home back to now; a key holds the hand and restarts the rest timer; no tick
+    const vib0 = await api(p, () => window.__vib.length);
+    await p.focus(".nan-nkl_grep");
+    await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowRight");
+    const k1 = await grepen(p);
+    check(N + "keyboard: from 23:45 two ArrowRight → held at 01 (slider 1 «01:00, natt, Cashewdrøm»)", k1.t.modus === "holdt" && k1.t.time === 1 && k1.now === "1" && k1.tekst === "01:00, natt, Cashewdrøm", k1);
+    await ff(p, 2000); await p.keyboard.press("ArrowLeft"); await p.keyboard.press("ArrowDown"); await ff(p, 2000);
+    const k2 = await tilst(p);
+    check(N + "keyboard: ArrowLeft/Down step back and wrap 0 → 23, and each key restarts the 2.5 s rest", k2.modus === "holdt" && k2.time === 23, k2);
+    await ff(p, 600);
+    const k3 = (await tilst(p)).modus;
+    await p.keyboard.press("PageUp");
+    const k4 = await tilst(p);
+    await p.keyboard.press("Home");
+    const k5 = await grepen(p), ekte5 = await ekteVinkel(p);
+    check(N + "keyboard: 2.5 s after the last key it goes home; PageUp is +6 h; Home is now at once (no swing)",
+      k3 === "hjem" && k4.modus === "holdt" && k4.time === 5 && k5.t.modus === "hvile" && naer(k5.v, ekte5) && /^23:4\d, natt, Cashewdrøm$/.test(k5.tekst) && k5.now === "23", [k3, k4, k5]);
+    const vibTaster = await api(p, (n) => window.__vib.slice(n), vib0);
+    check(N + "keyboard: no vibrate tick on keys", vibTaster.length === 0, vibTaster);
+    await p.evaluate(() => document.activeElement && document.activeElement.blur());
+
+    // a drag that ends badly comes home: pointercancel, window blur, or a lost capture count as letting go (Review Focus 1)
+    for (const [hva, slutt] of [
+      ["pointercancel", () => document.querySelector(".nan-nkl_grep").dispatchEvent(new PointerEvent("pointercancel", { pointerId: window.__pid, bubbles: true }))],
+      ["window blur", () => window.dispatchEvent(new Event("blur"))],
+      ["lostpointercapture", () => { const g = document.querySelector(".nan-nkl_grep"); if (window.__pid !== null && g.hasPointerCapture(window.__pid)) g.releasePointerCapture(window.__pid); }],
+    ]) {
+      await api(p, () => { window.__pid = null; document.querySelector(".nan-nkl_grep").addEventListener("pointerdown", (e) => { window.__pid = e.pointerId; }, { once: true }); });
+      await dra(p, 120);
+      const for_ = await tilst(p);
+      await api(p, slutt);
+      // a released capture is processed at the next pointer event (lostpointercapture comes then): nudge, within the same dot
+      const [nx, ny] = await punkt(p, 121, 0.6); await p.mouse.move(nx, ny);
+      await ff(p, 2600); await ff(p, 1400);
+      const c = await tilst(p), v = await vinkelNaa2(p), ek = await ekteVinkel(p);
+      check(N + "a drag that ends badly comes home (" + hva + ", then 4 s: at rest at the real time)", for_.modus === "holdt" && for_.time === 8 && c.modus === "hvile" && naer(v, ek), [for_, c, v, ek]);
+      await p.mouse.up();
+      await ff(p, 2600); await ff(p, 1400);
+    }
+
+    // the minute ticks under a held hand: the hand stays; let go, it comes home to the new minute (Review Focus 2)
+    await dra(p, 105);
+    const m1 = await vinkelNaa2(p), ek0 = await ekteVinkel(p);
+    await ff(p, 60000);
+    const m2 = await vinkelNaa2(p);
+    await p.mouse.up();
+    await ff(p, 2600); await ff(p, 1400);
+    const m3 = await vinkelNaa2(p), ek1 = await ekteVinkel(p);
+    check(N + "the minute ticks under a held hand (held at 07 = 105° through a minute; let go: the new real time)", naer(m1, 105) && naer(m2, 105) && ek1 > ek0 && naer(m3, ek1), [m1, m2, m3, ek0, ek1]);
+
+    // vibrate tick: one 6-10 ms tick per dot crossed while dragging (00 → 03: three)
+    const v0 = await api(p, () => window.__vib.length);
+    await dra(p, 45);
+    const vib = await api(p, (n) => window.__vib.slice(n), v0);
+    await p.mouse.up();
+    check(N + "vibrate tick: a drag across 3 dots gives 3 ticks of 6-10 ms", vib.length === 3 && vib.every((x) => typeof x === "number" && x >= 6 && x <= 10), vib);
+    await ff(p, 2600); await ff(p, 1400);
+
+    if (crop === "desktop") {
+      // ruling R8: the slider sits beside the picture (children of role=img are hidden from screen readers)
+      const a = await api(p, () => { const g = document.querySelector(".nan-nkl_grep"); return { iBilde: !!g.closest("[role=img]"), bilder: document.querySelectorAll(".nan-nkl [role=img]").length }; });
+      const snap = await p.locator(".nan-nkl").ariaSnapshot();
+      check("nøtteklokka: the slider is not inside the picture (no [role=img] around the grip; the accessibility tree has the slider and the picture)",
+        !a.iBilde && a.bilder === 1 && /slider "Viseren"/.test(snap) && /img "En keramikk-kjøkkenklokke/.test(snap), [a, snap.split("\n").slice(0, 6)]);
+
+      // drawing pauses in a hidden tab and off screen (Task 4 review): no rAF frames, no tegn
+      const t0 = await teller(p);
+      await skjul(p, true);
+      const t1 = await teller(p);
+      await api(p, () => document.querySelector(".nan-nkl").__nanKlokke.settTime(12));
+      await ff(p, 1000); await p.waitForTimeout(200);
+      const t2 = await teller(p);
+      await skjul(p, false);
+      await ff(p, 100); await p.waitForTimeout(100);
+      const t3 = await teller(p);
+      check("nøtteklokka: a hidden tab draws nothing (no frames, no tegn); shown again, it draws", !!t0 && t2.rammer === t1.rammer && t2.tegn === t1.tegn && t3.tegn > t2.tegn, [t0, t1, t2, t3]);
+      await api(p, () => document.querySelector(".nan-nkl").__nanKlokke.slipp());
+      await ff(p, 2600); await ff(p, 1400);
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await p.waitForTimeout(400);
+      const av = await api(p, () => Math.round(document.querySelector(".nan-nkl_ur").getBoundingClientRect().top - innerHeight));
+      const t4 = await teller(p);
+      await api(p, () => document.querySelector(".nan-nkl").__nanKlokke.settTime(6));
+      await ff(p, 1000); await p.waitForTimeout(200);
+      const t5 = await teller(p);
+      await tilKlokka(p); await p.waitForTimeout(400);
+      const t6 = await teller(p);
+      check("nøtteklokka: off screen it draws nothing (no frames, no tegn); back on screen, it draws", av > 200 && !!t4 && t5.rammer === t4.rammer && t5.tegn === t4.tegn && t6.tegn > t5.tegn, [av, t4, t5, t6]);
+      await api(p, () => document.querySelector(".nan-nkl").__nanKlokke.slipp());
+      await ff(p, 2600); await ff(p, 1400);
+
+      // stopped: a late picture load or error, the minute timer, a frame or a shown tab do nothing (Task 4 review)
+      const s0 = await api(p, () => { const k = document.querySelector(".nan-nkl"), A = k.__nanKlokke, res = k.querySelector(".nan-nkl_reserve");
+        A.stopp();
+        const T = A.tellere || {}, f = { rammer: T.rammer, tegn: T.tegn, linje: k.querySelector(".nan-nkl_linje").textContent, v: k.querySelector(".nan-nkl_viser").dataset.vinkel };
+        res.dispatchEvent(new Event("load")); res.dispatchEvent(new Event("error"));
+        document.dispatchEvent(new Event("visibilitychange"));
+        return Object.assign(f, { cors: res.hasAttribute("crossorigin") }); });
+      await ff(p, 70000); await p.waitForTimeout(200);
+      const s1 = await api(p, () => { const k = document.querySelector(".nan-nkl"), T = k.__nanKlokke.tellere || {};
+        return { rammer: T.rammer, tegn: T.tegn, linje: k.querySelector(".nan-nkl_linje").textContent, v: k.querySelector(".nan-nkl_viser").dataset.vinkel }; });
+      check("nøtteklokka: after stopp() late loads, errors, timers, frames and tab changes do nothing",
+        s0.cors && s0.rammer !== undefined && s1.rammer === s0.rammer && s1.tegn === s0.tegn && s1.linje === s0.linje && s1.v === s0.v, [s0, s1]);
+    }
+    check(N + "turning the hand: no page errors", feil.length === 0, feil);
+    await ctx.close();
+  }
+
+  // reduced motion jumps home: 2.4 s after letting go the hand is still where it was left, at 2.6 s it is home, nothing between
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo", reducedMotion: "reduce" });
+    await ctx.addInitScript(vibrer);
+    const p = await ctx.newPage();
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await malt(p);
+      await dra(p, 120); await p.mouse.up();
+      await ff(p, 2400);
+      const a1 = await vinkelNaa2(p);
+      await ff(p, 200);
+      const a2 = await vinkelNaa2(p), t = await tilst(p), ek = await ekteVinkel(p);
+      check("nøtteklokka, reduced motion: jumps home (120° at 2.4 s, the real time at 2.6 s, no swing)", naer(a1, 120) && naer(a2, ek) && t.modus === "hvile", [a1, a2, t, ek]);
+    }
+    await ctx.close();
+  }
+
+  // the page still scrolls past: a thumb swiping on the face scrolls the page; only the grip holds the thumb
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Tokyo", hasTouch: true });
+    const p = await ctx.newPage();
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await malt(p); await p.waitForTimeout(200);
+      const cdp = await ctx.newCDPSession(p);
+      const touch = (type, pts) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map(([x, y]) => ({ x: Math.round(x), y: Math.round(y) })) });
+      const ta = await api(p, () => ({ grep: getComputedStyle(document.querySelector(".nan-nkl_grep")).touchAction,
+        flate: [".nan-nkl_ur", ".nan-nkl_bilde", ".nan-nkl_lerret"].map((s) => document.querySelector(s) && getComputedStyle(document.querySelector(s)).touchAction) }));
+      check("nøtteklokka mobil: touch-action none on the grip only (the face keeps the page's)", ta.grep === "none" && ta.flate.every((x) => x && x !== "none"), ta);
+      const y0 = await p.evaluate(() => scrollY);
+      const [x, y] = await punkt(p, NKL_VINKEL + 108, 0.6);
+      await touch("touchStart", [[x, y]]);
+      for (let i = 1; i <= 10; i++) { await touch("touchMove", [[x, y - 30 * i]]); await p.waitForTimeout(16); }
+      await touch("touchEnd", []);
+      await p.waitForTimeout(600);
+      const y1 = await p.evaluate(() => scrollY), t1 = await tilst(p);
+      check("nøtteklokka mobil: the page still scrolls past (a swipe on the face, 30 % round from the hand, scrolls > 100 px and leaves the hand)", y1 - y0 > 100 && t1.modus === "hvile", [y0, y1, t1]);
+      // a thumb on the grip turns the hand and doesn't scroll the page
+      await tilKlokka(p); await p.waitForTimeout(300);
+      const y2 = await p.evaluate(() => scrollY), [gx, gy] = await grepMidt(p), [tx, ty] = await punkt(p, 120, 0.6);
+      await touch("touchStart", [[gx, gy]]);
+      for (let i = 1; i <= 10; i++) { await touch("touchMove", [[gx + ((tx - gx) * i) / 10, gy + ((ty - gy) * i) / 10]]); await p.waitForTimeout(16); }
+      const t2 = await tilst(p);
+      await touch("touchEnd", []);
+      await p.waitForTimeout(300);
+      const y3 = await p.evaluate(() => scrollY);
+      check("nøtteklokka mobil: a thumb on the grip turns the hand (held at 08) and the page stays put", t2.modus === "holdt" && t2.time === 8 && Math.abs(y3 - y2) < 2, [t2, y2, y3]);
+    }
+    await ctx.close();
+  }
+
+  // embedded anywhere (spec 2.8): <div data-nan-klokke> + dist/notteklokka.min.js mounts one clock on an aktiv host, with no
+  // aria-current anywhere (no "this page"); on a host the gate doesn't allow, nothing
+  if (!urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => feil.push(e.message));
+    const harDist = fs.existsSync(path.join(ROOT, "dist/notteklokka.min.js"));
+    await p.goto("http://localhost:" + srv.address().port + "/prototype/notteklokka-embed.html", { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const e1 = await p.evaluate(() => ({ klokker: document.querySelectorAll(".nan-nkl").length, cur: document.querySelectorAll("[aria-current]").length, egen: document.querySelectorAll(".is-egen").length,
+      lenker: document.querySelectorAll(".nan-nkl_navn a[href]").length, linje: (document.querySelector(".nan-nkl_linje") || {}).textContent || "" }));
+    check("nøtteklokka embed: on an aktiv host one clock mounts, no aria-current anywhere, no page errors (dist/notteklokka.min.js built)",
+      harDist && e1.klokker === 1 && e1.cur === 0 && e1.egen === 0 && e1.lenker === 6 && /^Klokka er \d\d:\d\d ved Oslofjorden\./.test(e1.linje) && feil.length === 0, [harDist, e1, feil]);
+    // the same page and bundle served from a live domain
+    await ctx.route(/^https:\/\/www\.nottanrop\.no\//, (rt) => { const f = path.join(ROOT, new URL(rt.request().url()).pathname);
+      if (!f.startsWith(ROOT) || !fs.existsSync(f)) return rt.fulfill({ status: 404, body: "" });
+      return rt.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || "application/octet-stream", body: fs.readFileSync(f) }); });
+    await p.goto("https://www.nottanrop.no/prototype/notteklokka-embed.html", { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const e2 = await p.evaluate(() => ({ lastet: !!window.NanNotteklokka, klokker: document.querySelectorAll(".nan-nkl").length, barn: document.querySelector("[data-nan-klokke]").childElementCount }));
+    check("nøtteklokka embed: on a live host (not aktiv) the bundle loads and mounts nothing", e2.lastet && e2.klokker === 0 && e2.barn === 0, e2);
     await ctx.close();
   }
 
