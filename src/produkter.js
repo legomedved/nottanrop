@@ -41,8 +41,12 @@ export const PRODUKTER = {
         skapning: { type: "bilde", src: "assets/produktunivers/mandelykke/nan-ill-honningbie-480.webp", src2x: "assets/produktunivers/mandelykke/nan-ill-honningbie-780.webp", bredde: 480, hoyde: 460, krever: ["bier"] },
         prosess: { type: "timer", timer: 11, krever: ["elleve timer", "om natten"] },
         skygge: { type: "vann", meter: [1.4, 1.5], vekst: 79, aar: [2010, 2019], krever: ["1,4 til 1,5 meter vann i året", "fra 2010 til 2019", "79 prosent"] },
+        // guest slippers waiting on a rag rug by the door (Lego and Jakob picked B2, 6 Dec; Magnific DoNM79epcl, cut out
+        // JNq6WtaOq4): the visit you bring the jar to, so it rides on Lego's heading «Ta med et glass»
+        gave: { type: "bilde", src: "assets/produktunivers/mandelykke/nan-ill-gjestetofler-480.webp", src2x: "assets/produktunivers/mandelykke/nan-ill-gjestetofler-780.webp", bredde: 480, hoyde: 481, krever: ["ta med et glass"] },
       },
-      strø: { src: "assets/nan-ill-mandel-160.webp", i: { oppskrift: 3, gave: 2 } },
+      // Lego, 5 Dec: "less repetition in almonds, bring something new instead of the bottom almonds" → none in Gave now
+      strø: { src: "assets/nan-ill-mandel-160.webp", i: { oppskrift: 3 } },
     },
     lag: {
       desktop: [

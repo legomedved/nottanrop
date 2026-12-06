@@ -226,6 +226,8 @@ function check(name, ok, detail) {
         shown: !!slot("oppskrift") && !slot("oppskrift").hidden && !!slot("gave") && !slot("gave").hidden,
         sw: document.documentElement.scrollWidth, iw: innerWidth,
         gaveButton: slot("gave") ? slot("gave").querySelectorAll("a, button").length : -1,
+        gaveBilde: slot("gave") ? [...slot("gave").querySelectorAll(".nan-pu-grafikk--bilde img")].map((i) => i.getAttribute("src").split("/").pop()) : null,
+        gaveStro: slot("gave") ? slot("gave").querySelectorAll(".nan-pu-strø").length : -1,
       };
     });
     const u = await p.evaluate(() => {
@@ -307,6 +309,8 @@ function check(name, ok, detail) {
       check("slots: a slot with a source is shown", r.med, r);
       check("slots: listed slots without a source gate stay", r.shown, r);
       check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
+      // Lego and Jakob, 6 Dec: the guest slippers (B2) instead of the two almonds; the picture rides on the heading «Ta med et glass»
+      if (SLUG === "mandelykke") check("gift: the guest slippers by the door, no loose almonds", JSON.stringify(r.gaveBilde) === '["nan-ill-gjestetofler-480.webp"]' && r.gaveStro === 0, [r.gaveBilde, r.gaveStro]);
       // the source gate is live: give skapning a source and run the gate again
       const r2 = await p.evaluate(() => {
         const e = document.querySelector('[data-nan-slot="skapning"]');
