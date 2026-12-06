@@ -245,7 +245,10 @@ export function boot() {
   stil();
   // the living clock (Nøtteklokka) behind its own switch (?klokke=levende or NAN_KLOKKE_LEVENDE), else the static one
   const monter = levendeKlokke(location, window) ? monterNotteklokka : monterKlokke;
-  document.querySelectorAll("[data-nan-timer]").forEach((m) => monter(m, slug, BASE()));
+  // a living mount that fails must not take the hero down: that mount gets the static clock and boot goes on
+  document.querySelectorAll("[data-nan-timer]").forEach((m) => {
+    try { monter(m, slug, BASE()); } catch (e) { m.classList.remove("nan-nkl"); monterKlokke(m, slug, BASE()); }
+  });
   // ornaments only on the universe's own spine (not on the template's sections, while a jar waits for its CMS item)
   if (spine === cfg) pynt(document, cfg, BASE());
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });

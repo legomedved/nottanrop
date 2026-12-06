@@ -53,7 +53,7 @@
 /* wide screens: the names on the wall round the clock, each on its light's ray, all at one distance (placed by the
    script, which also sets the room they need above and below) */
 @media (min-width: 1100px) {
-  .nan-nkl_scene { width: clamp(440px, calc(62vw - 240px), 640px); margin: calc(var(--nkl-over, 140px) + 64px) auto calc(var(--nkl-under, 140px) + 40px); }
+  .nan-nkl_scene { width: clamp(320px, min(calc(62vw - 240px), calc(100vh - 270px)), 640px); margin: calc(var(--nkl-over, 140px) + 64px) auto calc(var(--nkl-under, 140px) + 40px); }
   .nan-nkl_navn { display: block; margin: 0; }
   .nan-nkl_glass { position: absolute; left: var(--x, 0); top: var(--y, 0); white-space: nowrap; }
   .nan-nkl_glass[data-side="v"] { text-align: right; }

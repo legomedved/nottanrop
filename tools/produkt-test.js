@@ -689,6 +689,46 @@ function check(name, ok, detail) {
     await ctx.close();
   }
 
+  // the living mount throws: the static clock shows, the hero and ornaments still build, the page has no error
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    // the living clock asks for the wide-screen query while mounting; nothing else on the page does
+    await ctx.addInitScript(() => { const mm = window.matchMedia.bind(window); window.matchMedia = (q) => { if (/min-width:\s*1100px/.test(q)) throw new Error("test: the living clock fails to mount"); return mm(q); }; });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => ({ nkl: !!document.querySelector(".nan-nkl"), statisk: !!document.querySelector('[data-nan-timer].nan-klokke .nan-klokke_ur'),
+      hero: !!document.querySelector(".section-produkt-hero.nan-pu .nan-pu-stage"), pynt: document.querySelectorAll(".nan-pu-grafikk").length }));
+    check("nøtteklokka: a mount that throws falls back to the static clock, the hero still builds, no page error", !r.nkl && r.statisk && r.hero && (SLUG !== "mandelykke" || r.pynt > 0) && feil.length === 0, [r, feil]);
+    await ctx.close();
+  }
+
+  // a real laptop window (the browser's chrome takes its share of the screen): the six names and the case fit the height
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    if (await harKlokke(p)) {
+      for (const [w, h] of [[1440, 780], [1536, 730], [1280, 650], [1440, 900]]) {
+        await p.setViewportSize({ width: w, height: h });
+        await p.waitForTimeout(400);
+        await tilKlokka(p); await p.waitForTimeout(100);
+        const m = await p.evaluate(() => { const u = document.querySelector(".nan-nkl_ur").getBoundingClientRect(), as = [...document.querySelectorAll(".nan-nkl_navn a")].map((a) => a.getBoundingClientRect());
+          const topp = Math.min(u.top, ...as.map((q) => q.top)), bunn = Math.max(u.bottom, ...as.map((q) => q.bottom)), linje = document.querySelector(".nan-nkl_linje").getBoundingClientRect().bottom;
+          return { hoyde: Math.round(bunn - topp), medLinje: Math.round(linje - topp), vh: innerHeight, paaKassa: as.filter((q) => q.right > u.left && q.left < u.right && q.bottom > u.top && q.top < u.bottom).length,
+            ute: as.filter((q) => q.left < 8 || q.right > innerWidth - 8).length }; });
+        check("nøtteklokka: fits a laptop window at " + w + "×" + h + " (names + case + the line no taller than the viewport, none on the case, none off the sides)", m.hoyde <= m.vh && m.medLinje <= m.vh && m.paaKassa === 0 && m.ute === 0, m);
+      }
+      check("nøtteklokka: fits a laptop window, no page errors", feil.length === 0, feil);
+    }
+    await ctx.close();
+  }
+
   // Turning the hand (Task 5; spec 2.5): pointer, touch and keys on the grip; it snaps to the dots, ticks, and swings home.
   // Clock pinned at 22:45Z (23:45 in Oslo). fastForward only (runFor stalls on the animation timers).
   const api = (p, f, arg) => p.evaluate(f, arg);
@@ -746,6 +786,17 @@ function check(name, ok, detail) {
     // from 120° home to ~356° the short way runs back through 0°: mid-swing the hand is between them, below 120° or above 356°
     check(N + "swings home (2.6 s: going home, the short way round; 3.9 s: at rest at the real time)",
       hjem === "hjem" && midt !== null && (midt < 119 || midt > ekte + 0.01) && etter.modus === "hvile" && naer(vEtter, ekte), [hjem, midt, etter, vEtter, ekte]);
+
+    // the slider keeps quiet during the swing home: its value stays at the held hour until the hand lands, then one update
+    await dra(p, 120);
+    await p.mouse.up();
+    await ff(p, 2400);
+    await api(p, () => { const g = document.querySelector(".nan-nkl_grep"); window.__muter = []; window.__mo = new MutationObserver((l) => l.forEach((m) => window.__muter.push(m.attributeName)));
+      window.__mo.observe(g, { attributes: true, attributeFilter: ["aria-valuenow", "aria-valuetext"] }); });
+    for (let i = 0; i < 40; i++) await ff(p, 50);
+    const stille = await api(p, () => { window.__mo.disconnect(); const g = document.querySelector(".nan-nkl_grep"); return { muter: window.__muter, now: g.getAttribute("aria-valuenow"), tekst: g.getAttribute("aria-valuetext") }; });
+    const hvileM = (await tilst(p)).modus;
+    check(N + "the slider does not chatter: at most 2 attribute changes during the swing home, landing on the real time", hvileM === "hvile" && stille.muter.length <= 2 && stille.now === "23" && /^23:4\d, natt, Cashewdrøm$/.test(stille.tekst), [hvileM, stille]);
 
     // keyboard: arrows ±1 h (wrapping), PageUp +6 h, Home back to now; a key holds the hand and restarts the rest timer; no tick
     const vib0 = await api(p, () => window.__vib.length);

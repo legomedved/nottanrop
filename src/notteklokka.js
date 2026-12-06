@@ -107,7 +107,14 @@ function studs(svg) {
   svg.appendChild(g);
 }
 
+// A mount that throws part-way leaves pictures loading whose callbacks would run on half-built state: they are told
+// the clock is stopped, and the error goes on to the caller (which shows the static clock).
 export function monterNotteklokka(mount, egenSlug, base, opts) {
+  const dod = { v: false };
+  try { return bygg(mount, egenSlug, base, opts, dod); } catch (e) { dod.v = true; throw e; }
+}
+
+function bygg(mount, egenSlug, base, opts, dod) {
   const naa = (opts && opts.naa) || (() => new Date());
   if (mount.__nanKlokke) mount.__nanKlokke.stopp();
   stil();
@@ -116,7 +123,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   let stoppet = false;
-  const erStoppet = () => stoppet;
+  const erStoppet = () => stoppet || dod.v;
 
   const scene = lag("div", "nan-nkl_scene", mount);
   const ur = lag("div", "nan-nkl_ur", scene);
@@ -266,8 +273,11 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
     const l = lysVed(time), ln = klokkeLinje(time, hhmm, egenSlug, titt ? "titt" : "naa");
     attr(bildeBoks, "aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
     Object.keys(li).forEach((s) => li[s].classList.toggle("is-lys-naa", s === l.slug));
-    attr(grep, "aria-valuenow", String(Math.floor(time)));
-    attr(grep, "aria-valuetext", hhmm + ", " + l.lys + ", " + l.navn);
+    // the slider keeps its value through the swing home and takes the real time once, when the hand lands
+    if (modus !== "hjem") {
+      attr(grep, "aria-valuenow", String(Math.floor(time)));
+      attr(grep, "aria-valuetext", hhmm + ", " + l.lys + ", " + l.navn);
+    }
     sett(tid, ln.tid);
     sett(midt, " " + ln.tekst);
     lenke2.hidden = !ln.lenke;
