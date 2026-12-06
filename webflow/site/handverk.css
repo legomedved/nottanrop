@@ -15,6 +15,7 @@
   12. Nøtta på Insta: posts printed as snapshots (insta.js builds .nan-ig from the Behold feed)
   13. Kontakt: the three contact cards (Ring / E-post / Besøk) join the house cards
   14. Product pages: drips only under the hero and into the footer; other seams one soft torn fringe, grain, house cards
+  15. Product pages: «Mens Hasselhoff venter», the printed invitation to Nøtteverden (venter.js builds .nan-venter)
    Palette: red #E23C2E, red-dark #B43024, orange #FF7A2A, brown #5A3A1C,
             brown-darker #24170b, ink #1b1108, almond #F5E0C6, cream #FBF7F3
    ========================================================================== */
@@ -901,6 +902,46 @@ html:root:root body .section-produkt-fakta_grid:has(> div > .section-produkt-fak
 }
 @media (max-width: 767px) {
   html:root:root body :is(.section-produkt-glass, .section-produkt-smak, .section-produkt-fakta) .section-produkt_card { transform: none; box-shadow: 5px 6px 0 var(--pk-plate, var(--w-mid, #FF7A2A)) !important; }
+}
+
+/* ============ 15. «Mens Hasselhoff venter»: the invitation to Nøtteverden (venter.js) ============
+   6.12. After «Passer godt med», before the footer, on every product page. Text on paper above,
+   the printed workshop scene below, edge to edge: the wall dissolves into Nøtteverden at dusk.
+   Phone gets its own portrait crop (the <picture> source), so nothing is cropped by CSS. */
+html:root:root body .nan-venter {
+  position: relative; z-index: 1; background: #FBF7F3; color: #1b1108;
+  padding-top: clamp(3rem, 5.5vw, 5rem);
+  --nan-drip-h: 0px; /* drips.js pads the section after .nan-relatert by its overlap band; this seam has no drip */
+}
+html:root:root body .nan-venter::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--nan-grain) 0 0 / 180px 180px; mix-blend-mode: soft-light; opacity: .55;
+}
+html:root:root body .nan-venter_tekst {
+  position: relative; z-index: 1; text-align: center; max-width: 46rem; margin: 0 auto;
+  padding-top: 0 !important; padding-bottom: clamp(2.2rem, 4.5vw, 3.6rem) !important;
+}
+html:root:root body .nan-venter_eyebrow {
+  font-family: "Space Mono", "Dmmono", ui-monospace, monospace; font-weight: 700;
+  font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #5A3A1C; margin: 0 0 .9rem;
+}
+html:root:root body .nan-venter_tittel {
+  color: #1b1108 !important; margin: 0 0 1rem !important;
+  text-shadow: .045em .05em 0 color-mix(in srgb, #FF7A2A 70%, transparent);
+  transform: rotate(-.8deg);
+}
+html:root:root body .nan-venter_lede {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; color: #5A3A1C; max-width: 34rem; margin: 0 auto 1.8rem;
+}
+html:root:root body .nan-venter_btn { display: inline-flex; align-items: center; padding: .95em 1.6em; }
+html:root:root body .nan-venter_bilde { display: block; position: relative; z-index: 1; line-height: 0; }
+html:root:root body .nan-venter_bilde img {
+  display: block; width: 100%; height: auto; aspect-ratio: 2400 / 1340;
+}
+@media (max-width: 767px) {
+  html:root:root body .nan-venter_tekst { text-align: left; padding-inline: 20px; }
+  html:root:root body .nan-venter_lede { margin-left: 0; }
+  html:root:root body .nan-venter_bilde img { aspect-ratio: 1080 / 1935; }
 }
 
 @media (prefers-reduced-motion: reduce) {
