@@ -1,5 +1,10 @@
 # Menu links and product pages on phones (6 Dec 2026)
 
+> **Published 6 Dec, 19:37** (all four domains + staging), checked live: menu → `/produkt/…`; `/produkt/…` indexable
+> with Product JSON-LD and `produkt-hero.js@715b9f4`; `/product/…` noindex + code redirect (tested in a browser);
+> `/produkter` ItemList on `/produkt/…`. **Not in it:** the seal fix (`responsiv.css` pin in the site head is still
+> `@3451a0f`; swap to `@715b9f4` and publish) and the three 301s in Site settings.
+
 Barbora and Lego noticed: the menu leads to the old product pages, and something looks wrong on the
 product pages on phones. Checked on www.nottanrop.no (production, published 5 Dec) with a crawl of every
 page in the sitemap and headless Chromium as iPhone 13, Pixel 5 and iPhone SE.
