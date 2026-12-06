@@ -44,11 +44,14 @@ Two real problems, both fixed in code here (need a repin + publish):
 | The seal on «Slik smaker den» covered the end of the text at every width under 992. | `webflow/site/responsiv.css`, see RESPONSIV.md. |
 
 ### To ship
-1. Site settings → Custom code → Head code: in the `responsiv.css` `<link>`, change the commit hash to the one
-   that has this change.
-2. Produkter Template → page settings → before `</body>`: same for `produkt-hero.js`.
+1. Site settings → Custom code → Head code: in the `responsiv.css` `<link>`, change
+   `@3451a0f80ed0566cfcd2bd7d22809aa84e3f48b9` to `@715b9f4258e81e6b3a6f1997af73a859c0a1a137`.
+   Left for a person: the block is 32,000 characters and the API only replaces it whole, so retyping it
+   through the MCP risks breaking every page for a one-hash change.
+2. ~~Produkter Template → before `</body>`: same for `produkt-hero.js`.~~ Done through the MCP (6 Dec), now `@715b9f4…`.
 3. Publish (also ships the menu fix from §1).
 4. Check: `curl -sL https://www.nottanrop.no/produkt/mandelykke | grep -o 'nottanrop@[0-9a-f]*/webflow/[a-z/-]*'`
+   should show `715b9f4…` for both `site/responsiv.css` and `produkt-hero/produkt-hero.js`.
 
 ### Note for whoever tests next
 A headless browser in a sandbox may not reach `d3e54v103j8qbb.cloudfront.net` (Webflow's jQuery). Then
