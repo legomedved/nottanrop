@@ -1,6 +1,7 @@
 /* Kurven in a real browser: the live staging page with the LOCAL handlekurv.js / produktside.js swapped in.
    Run: node tools/kurv-test.js <out-dir>       (screenshots go to out-dir; exit code 1 on any failed check)
-   Carts are real Shopify carts (not orders); each run starts with an empty browser, so an empty cart. */
+   Carts are real Shopify carts (not orders); each run starts with an empty browser, so an empty cart.
+   KURV_PUBLISERT=1: test the scripts as published on staging instead (nothing swapped in). */
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 const out = process.argv[2] || ".";
@@ -13,7 +14,8 @@ function sjekk(navn, ok, detalj) { console.log((ok ? "PASS " : "FAIL ") + navn +
 async function side(b, url, vp, opts = {}) {
   const p = await b.newPage({ viewport: vp });
   p.on("pageerror", (e) => console.log("pageerror", e.message));
-  await p.route(/webflow\/butikk\/(handlekurv|produktside)\.js/, (r) => r.abort()); // the published versions
+  const pub = !!process.env.KURV_PUBLISERT;
+  if (!pub) await p.route(/webflow\/butikk\/(handlekurv|produktside)\.js/, (r) => r.abort()); // the published versions
   if (opts.avbrytForslag) await p.route(/graphql\.json/, (r) => (/query forslag/.test(r.request().postData() || "") ? r.abort() : r.continue()));
   if (opts.forsinkForslag) await p.route(/graphql\.json/, (r) => (/query forslag/.test(r.request().postData() || "") ? setTimeout(() => r.continue(), opts.forsinkForslag) : r.continue()));
   if (opts.foer) await p.addInitScript(opts.foer);
@@ -23,8 +25,10 @@ async function side(b, url, vp, opts = {}) {
   });
   await p.goto(STAGING + url, { waitUntil: "networkidle" });
   if (opts.cfg) await p.evaluate(opts.cfg); // after nanshopcfg has set window.NAN_SHOP, before our scripts read it
-  await p.addScriptTag({ content: lokal("handlekurv.js") });
-  if (opts.produktside) await p.addScriptTag({ content: lokal("produktside.js") });
+  if (!pub) {
+    await p.addScriptTag({ content: lokal("handlekurv.js") });
+    if (opts.produktside) await p.addScriptTag({ content: lokal("produktside.js") });
+  }
   await p.waitForSelector(".nan-kjop_add", { timeout: 15000 }).catch(() => {});
   return p;
 }
@@ -157,7 +161,9 @@ async function produktside(b) {
   await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); // the cards load near the bottom
   await p.waitForSelector(".nan-relatert .produkt-kort", { timeout: 20000 }).catch(() => {});
   const forste = await p.$eval(".nan-relatert .produkt-kort", (a) => a.getAttribute("href")).catch(() => null);
-  sjekk("product page pairings come from the cart's PAR (NAN_SHOP.par)", forste === "/produkt/pistasjel", forste);
+  // published mode can't set NAN_SHOP.par before the scripts read it, so the default pairing (Sunntella) comes first
+  const vent = process.env.KURV_PUBLISERT ? "/produkt/sunntella" : "/produkt/pistasjel";
+  sjekk("product page pairings come from the cart's PAR", forste === vent, forste);
   await p.close();
 }
 
