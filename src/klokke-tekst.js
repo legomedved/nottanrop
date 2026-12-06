@@ -7,14 +7,19 @@
   next light's jar. The mount adds the linked name and the full stop.
 */
 import { lysVed, nesteLys, genitiv } from "./dagklokka.js";
-import { TIMER } from "./timer.js";
 
-// Placeholders: today's lys phrasing (the static clock's line). Lego's approved words replace them (plan, Task 7).
+// Lego's approved words (6 Dec), source docs/produktunivers/notteklokka-tekst.md §1. Never reword them.
 // Each ends where the jar's linked name goes.
-export const SETNING = {};
-TIMER.forEach((l) => { SETNING[l.slug] = "Nå er det " + l.lys + ": "; });
-// on this page's own light: the jar named without a link, then on to the next light's jar (the link)
-const egenSetning = (l, n) => "Nå er det " + l.lys + ", " + genitiv(l.navn) + " time. Neste: " + n.lys + ", ";
+export const SETNING = {
+  "cashewdrom": "Natt, de små timer. Du trenger ikke noe, du har bare lyst: ",
+  "cashewdrom-med-matcha": "Morgentåke. Fjorden er ikke våken ennå, og det er ikke du heller: ",
+  "sunntella": "Morgen. Vafler før turen, og glasset er vårt eget: ",
+  "cashewdrom-med-jordbaer": "Midt på dagen. Sola står høyest, fjorden blinker, og skjeen er allerede i glasset: ",
+  "pistasjel": "Gyllen time. Ta glasset bort til vinduet og se på fargen: ",
+  "mandelykke": "Skumring. Om natten går mandlene på stein i elleve timer, i en gammel iskiosk ved fjorden: ",
+};
+// on this page's own light: the light's name, then the jar named without a link, then on to the next light's jar (the link)
+const egenSetning = (l, n) => l.lys.charAt(0).toUpperCase() + l.lys.slice(1) + ", " + genitiv(l.navn) + " time. Neste: " + n.lys + ", ";
 
 // t: the hour the hand shows [0, 24); hhmm: "HH:MM"; modus "naa" (the real time) or "titt" (the hand is held elsewhere)
 export function klokkeLinje(t, hhmm, egenSlug, modus) {

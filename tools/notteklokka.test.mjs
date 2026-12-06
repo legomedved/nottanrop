@@ -29,20 +29,21 @@ test("himmellegeme: moon by night, glitter by day, only the sun at the horizon",
   eq(18.5, { maane: 0.5, glitter: 0, sol: 0.5 });
   eq(19, { maane: 1, glitter: 0, sol: 0 });
 });
-test("levendeKlokke: flag, URL, default off", () => {
+test("levendeKlokke: flag, URL, default on (gate: the living clock is the default; NAN_KLOKKE_LEVENDE=false shows the static one)", () => {
   const L = (s) => ({ hostname: "nottanrop-staging.webflow.io", protocol: "https:", search: s });
-  assert.equal(levendeKlokke(L(""), {}), false);
+  assert.equal(levendeKlokke(L(""), {}), true);
+  assert.equal(levendeKlokke(L(""), { NAN_KLOKKE_LEVENDE: false }), false);
   assert.equal(levendeKlokke(L("?klokke=levende"), {}), true);
   assert.equal(levendeKlokke(L(""), { NAN_KLOKKE_LEVENDE: true }), true);
   assert.equal(levendeKlokke(L("?klokke=levende"), { NAN_KLOKKE_LEVENDE: false }), false);
 });
 
 test("art: the window in the code is the window in the case", () => {
-  const KASSE = "assets/produktunivers/klokke/nan-ill-dagklokka-kasse-960.webp";
+  const KASSE = "assets/produktunivers/klokke/nan-ill-notteklokka-kasse-960.webp";
   const maalt = JSON.parse(execFileSync("python3", ["-I", "tools/notteklokka-kunst.py", "maal", KASSE], { encoding: "utf8" }));
   const lagret = JSON.parse(readFileSync("src/notteklokka-vindu.json", "utf8"));
   for (const k of ["x", "y", "r"]) assert.ok(Math.abs(maalt[k] - lagret[k]) <= 0.0005, `${k}: measured ${maalt[k]} vs stored ${lagret[k]}`);
-  assert.ok(Math.abs(maalt.x - 0.4839) <= 0.0005, `x ${maalt.x} should be 0.4839`); // today's case, measured by maal on 5 Dec; the hole, rim band and pale ring are concentric
+  assert.ok(Math.abs(maalt.x - 0.4839) <= 0.0005, `x ${maalt.x} should be 0.4839`); // the approved case, measured by maal (ruling R2: the measured JSON replaces the old pin)
 });
 
 test("duotone: black -> ink, white -> cream, mid grey between, alpha kept", () => {
@@ -149,7 +150,7 @@ import { TIMER } from "../src/timer.js";
 test("klokkeLinje: now and peek voices, never this page", () => {
   const naa = klokkeLinje(23.75, "23:45", "mandelykke", "naa");
   assert.equal(naa.tid, "Klokka er 23:45 ved Oslofjorden.");
-  assert.equal(naa.tekst, "Nå er det natt: ");
+  assert.equal(naa.tekst, "Natt, de små timer. Du trenger ikke noe, du har bare lyst: ");
   assert.deepEqual(naa.lenke, { navn: "Cashewdrøm", slug: "cashewdrom" });
   const titt = klokkeLinje(6, "06:00", "mandelykke", "titt");
   assert.equal(titt.tid, "Klokka 06 ved Oslofjorden.");
@@ -162,7 +163,7 @@ test("klokkeLinje: now and peek voices, never this page", () => {
   }
   // off a product page there is no own jar: the light's own jar is the link
   assert.equal(klokkeLinje(19.5, "19:30", null, "naa").lenke.slug, "mandelykke");
-  assert.equal(klokkeLinje(19.5, "19:30", null, "naa").tekst, "Nå er det skumring: ");
+  assert.equal(klokkeLinje(19.5, "19:30", null, "naa").tekst, "Skumring. Om natten går mandlene på stein i elleve timer, i en gammel iskiosk ved fjorden: ");
   // every hour, every jar, both voices: the link never names the page it is on
   for (const egenSlug of TIMER.map((l) => l.slug).concat([null])) {
     for (let h = 0; h < 24; h++) for (const modus of ["naa", "titt"]) {
@@ -171,4 +172,28 @@ test("klokkeLinje: now and peek voices, never this page", () => {
       assert.equal(ln.tid, modus === "naa" ? "Klokka er " + hh + " ved Oslofjorden." : "Klokka " + hh.slice(0, 2) + " ved Oslofjorden.");
     }
   }
+});
+
+// Lego's approved words (6 Dec), docs/produktunivers/notteklokka-tekst.md §1: verbatim, never reworded.
+test("nøtteklokka: the approved words", () => {
+  const n = klokkeLinje(23.75, "23:45", "mandelykke", "naa");
+  assert.equal(n.tekst, "Natt, de små timer. Du trenger ikke noe, du har bare lyst: ");
+  assert.equal(n.lenke.navn, "Cashewdrøm");
+  const ord = {
+    "cashewdrom": [0, "Natt, de små timer. Du trenger ikke noe, du har bare lyst: "],
+    "cashewdrom-med-matcha": [5.5, "Morgentåke. Fjorden er ikke våken ennå, og det er ikke du heller: "],
+    "sunntella": [8.5, "Morgen. Vafler før turen, og glasset er vårt eget: "],
+    "cashewdrom-med-jordbaer": [12, "Midt på dagen. Sola står høyest, fjorden blinker, og skjeen er allerede i glasset: "],
+    "pistasjel": [16, "Gyllen time. Ta glasset bort til vinduet og se på fargen: "],
+    "mandelykke": [19.5, "Skumring. Om natten går mandlene på stein i elleve timer, i en gammel iskiosk ved fjorden: "],
+  };
+  for (const [slug, [t, tekst]] of Object.entries(ord)) {
+    const l = klokkeLinje(t, "00:00", null, "naa");
+    assert.equal(l.lenke.slug, slug, "t=" + t);
+    assert.equal(l.tekst, tekst, slug);
+  }
+  // this page's own light: the light's name capitalised, the jar's genitive, then on to the next light
+  const egen = klokkeLinje(20.2, "20:12", "mandelykke", "naa");
+  assert.equal(egen.tid, "Klokka er 20:12 ved Oslofjorden.");
+  assert.equal(egen.tekst + egen.lenke.navn + ".", "Skumring, Mandelykkes time. Neste: natt, Cashewdrøm.");
 });

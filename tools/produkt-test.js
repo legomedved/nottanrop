@@ -40,7 +40,10 @@ function check(name, ok, detail) {
   // Webflow's core needs jQuery from d3e54v103j8qbb.cloudfront.net, which sandboxed runners often can't reach
   // ("l is not a function"). NAN_JQUERY=/path/to/jquery.min.js (3.5.1) serves it locally so interactions run.
   const JQ = process.env.NAN_JQUERY ? require("fs").readFileSync(process.env.NAN_JQUERY, "utf8") : null;
+  // The living clock is the default on staging; the static-clock checks run with NAN_KLOKKE_LEVENDE=false, except on a page
+  // asking for ?klokke=levende (the living checks) or ?klokke=standard (no flag, no URL switch: the default itself).
   b.newContext = async (o) => { const c = await nyCtx(o); await c.addInitScript("window.__SLUG = " + JSON.stringify(SLUG));
+    await c.addInitScript("if (!/[?&]klokke=(levende|standard)/.test(location.search)) window.NAN_KLOKKE_LEVENDE = false;");
     if (JQ) await c.route(/d3e54v103j8qbb\.cloudfront\.net\/js\/jquery/, (r) => r.fulfill({ status: 200, contentType: "application/javascript", body: JQ }));
     // NAN_LOKAL_DIST=1 with --url: the live page runs this checkout's dist/*.min.js in place of the pinned CDN copy (a fix
     // tested on staging before it is pinned; the art still comes from the pinned commit). The page pins those scripts with
@@ -643,7 +646,7 @@ function check(name, ok, detail) {
     // face is sent on to the same server under another origin (127.0.0.1), which sends no access-control header. From
     // another origin already (staging: the CDN, which allows every origin) the CORS request (it carries Origin) is failed
     // here: route.fulfill would add an access-control header of its own. To the page both are an error on the picture.
-    await ctx.route(/klokke\/nan-ill-dagklokka-skive-960\.webp/, (rt) => { const u = new URL(rt.request().url());
+    await ctx.route(/klokke\/nan-ill-notteklokka-skive-960\.webp/, (rt) => { const u = new URL(rt.request().url());
       if (u.origin === new URL(rt.request().frame().url()).origin) return rt.fulfill({ status: 302, headers: { location: "http://127.0.0.1:" + u.port + u.pathname } });
       if (u.hostname !== "127.0.0.1" && rt.request().headers().origin) return rt.abort("accessdenied");
       return rt.continue(); });
@@ -657,8 +660,8 @@ function check(name, ok, detail) {
         return { reserve: !res.hidden && cs.display !== "none" && cs.visibility !== "hidden" && +cs.opacity === 1 && res.naturalWidth > 0, snudd: Math.round(m.a) === -1 && Math.round(m.d) === -1,
           lerret: c.hidden || getComputedStyle(c).display === "none", vinkel: +k.querySelector("svg.nan-nkl_viser").dataset.vinkel, prikker: k.querySelectorAll(".nan-nkl_ring circle").length,
           links: k.querySelectorAll(".nan-nkl_navn a[href]").length, linje: k.querySelector(".nan-nkl_linje").textContent }; });
-      check("nøtteklokka, tainted canvas: the colour face (turned) shows instead, hand, dots, names and line work, no page error",
-        r.reserve && r.snudd && r.lerret && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && feil.length === 0, [r, feil]);
+      check("nøtteklokka, tainted canvas: the colour face shows instead, hand, dots, names and line work, no page error",
+        r.reserve && r.lerret && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && feil.length === 0, [r, feil]);
       await p.screenshot({ path: path.join(out, "nkl-reserve.png") });
     }
     await ctx.close();
@@ -669,7 +672,7 @@ function check(name, ok, detail) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
     const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
-    await ctx.route(/klokke\/nan-ill-dagklokka-skive-960\.webp/, (rt) => rt.abort());
+    await ctx.route(/klokke\/nan-ill-notteklokka-skive-960\.webp/, (rt) => rt.abort());
     await p.clock.install({ time: NKL_TID });
     await p.goto(levende(page(SLUG)), { waitUntil: "load" });
     await p.waitForTimeout(300);
@@ -963,14 +966,19 @@ function check(name, ok, detail) {
     await ctx.close();
   }
 
-  // the switch: without ?klokke=levende the static clock shows, and the living one doesn't
+  // the switch: with no flag the living clock is the default; with NAN_KLOKKE_LEVENDE=false the static one shows
   {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
+    const les = () => p.evaluate(() => ({ egen: !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'), statisk: !!document.querySelector(".nan-klokke"), levende: !!document.querySelector(".nan-nkl") }));
+    await p.goto(page(SLUG) + (urlArg ? "?" : "&") + "klokke=standard", { waitUntil: "load" });
+    await p.waitForTimeout(300);
+    let r = await les();
+    if (r.egen) check("nøtteklokka gate: with no flag the living clock shows (.nan-nkl) and the static one doesn't", r.levende && !r.statisk, r);
     await p.goto(page(SLUG), { waitUntil: "load" });
     await p.waitForTimeout(300);
-    const r = await p.evaluate(() => ({ egen: !!document.querySelector('[data-nan-univers="' + window.__SLUG + '"]'), statisk: !!document.querySelector(".nan-klokke"), levende: !!document.querySelector(".nan-nkl") }));
-    if (r.egen) check("nøtteklokka gate: without klokke=levende, .nan-klokke shows and .nan-nkl doesn't", r.statisk && !r.levende, r);
+    r = await les();
+    if (r.egen) check("nøtteklokka gate: with NAN_KLOKKE_LEVENDE=false, .nan-klokke shows and .nan-nkl doesn't", r.statisk && !r.levende, r);
     await ctx.close();
   }
 

@@ -22,12 +22,15 @@ import { vinkelNatt, timeFraVinkel } from "./notteklokka-tid.js";
 import { lagLys } from "./notteklokka-lys.js";
 import { klokkeLinje } from "./klokke-tekst.js";
 
-// The art, under the site's base. Until the repainted face (plan, Task 7): today's face turned half a revolution in code
-// (snu: a pure rotation, upside-down fjord and all, only to test the mechanics), today's case, no sprites.
+// The approved art, under the site's base: the painted face (already turned, so no code rotation), the case, and the
+// three sprites the canvas light draws over the sky (moon by night, glitter by day, sun at 06 and 18).
 export const KUNST = {
-  skive: "assets/produktunivers/klokke/nan-ill-dagklokka-skive-960.webp",
-  kasse: "assets/produktunivers/klokke/nan-ill-dagklokka-kasse-960.webp",
-  snu: true,
+  skive: "assets/produktunivers/klokke/nan-ill-notteklokka-skive-960.webp",
+  kasse: "assets/produktunivers/klokke/nan-ill-notteklokka-kasse-960.webp",
+  snu: false,
+  maane: "assets/produktunivers/klokke/nan-ill-notteklokka-maane-160.webp",
+  glitter: "assets/produktunivers/klokke/nan-ill-notteklokka-glitter-320.webp",
+  sol: "assets/produktunivers/klokke/nan-ill-notteklokka-sol-160.webp",
 };
 export const HVILE_MS = 2500; // let go: the hand rests this long where it was left
 export const HJEM_MS = 1200; // then swings home the short way, eased
@@ -55,9 +58,12 @@ function stil() {
 // A picture that asks for CORS (so the canvas may read it); if that fails it tries once more without (the plain
 // picture still shows, the canvas then can't use it), and hides if that fails too, so no broken-picture icon shows.
 // stoppet(): the clock has been stopped, so a late load or error does nothing.
-function bilde(src, cls, parent, ferdig, stoppet) {
+// sprite: a detached picture the canvas draws from (loaded at once, never shown)
+function bilde(src, cls, parent, ferdig, stoppet, sprite) {
   const i = lag("img", cls, parent);
-  i.alt = ""; i.width = 960; i.height = 960; i.loading = "lazy"; i.decoding = "async";
+  i.alt = "";
+  if (!sprite) { i.width = 960; i.height = 960; }
+  i.loading = sprite ? "eager" : "lazy"; i.decoding = "async";
   i.crossOrigin = "anonymous";
   i.addEventListener("load", () => { if (!stoppet()) ferdig && ferdig(true); });
   i.addEventListener("error", () => {
@@ -125,6 +131,13 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
   lerret.setAttribute("aria-hidden", "true");
   lerret.style.cssText = boks + ";background:" + himmelRing();
   let skiveFeil = false, lys = null;
+  // the sprites: a late one is drawn from the next frame on (redraw once it has loaded). One that only loaded without CORS
+  // (the retry) is never handed to the canvas, so it can't taint it.
+  const sprites = {};
+  for (const navn of ["maane", "glitter", "sol"]) {
+    const img = bilde(base + KUNST[navn], "nan-nkl_sprite", null, (lastet) => { if (lastet) tegnNaa(); }, erStoppet, true);
+    Object.defineProperty(sprites, navn, { enumerable: true, get: () => (img.hasAttribute("crossorigin") ? img : null) });
+  }
   const reserve = bilde(base + KUNST.skive, "nan-nkl_reserve", bildeBoks, (lastet) => { if (lastet) { if (lys && lys.ok) lys.storrelse(); } else skiveFeil = true; vise(); tegnNaa(); }, erStoppet);
   reserve.style.cssText = boks + (KUNST.snu ? ";transform:rotate(180deg)" : "");
   const prikker = svgLag("nan-nkl_prikker", bildeBoks);
@@ -150,7 +163,7 @@ export function monterNotteklokka(mount, egenSlug, base, opts) {
 
   // the canvas light; without canvas 2D the reserve face shows from the start
   try {
-    if (typeof lerret.getContext === "function") lys = lagLys(lerret, reserve, {}, { reduce, snu: KUNST.snu });
+    if (typeof lerret.getContext === "function") lys = lagLys(lerret, reserve, sprites, { reduce, snu: KUNST.snu });
   } catch (e) { lys = null; }
   // canvas or reserve face: the canvas while it can draw (its sky ring shows while the face loads, or if it never
   // comes); the plain colour face when the canvas can't (no canvas 2D, or a picture it can't read)
