@@ -176,9 +176,9 @@ function inset(parent, cls, assets = "") {
   svg("path", { d: "M-7 1 A7 7 0 0 1 7 1 Z", fill: "#e23c2e", stroke: KEY, "stroke-width": 1.6 }, home);
   svg("rect", { x: -9, y: 1, width: 18, height: 4, rx: 1, fill: "#5a3a1c", stroke: KEY, "stroke-width": 1.4 }, home);
   label("Vinterbro", vinterbro, 0, 18, "middle");
-  // Helt Nøtta on standby over the kitchen: small, drifting slowly in the air above Vinterbro
-  const vakt = svg("g", { class: "nk-in-hero", transform: `translate(${vinterbro[0] - 26} ${vinterbro[1] - 40})` }, s);
-  svg("image", { href: `${assets}nan-ill-heltnotta-flyr-tom-360.webp`, width: 40, height: 27, class: "nk-in-hero-img" }, svg("g", { class: "nk-in-bob" }, vakt));
+  // Nøtteskrika keeps watch over the kitchen: a small jay with an acorn, gliding slowly to and fro above Vinterbro
+  const vakt = svg("g", { class: "nk-in-jay", "aria-hidden": "true", transform: `translate(${vinterbro[0] + 6} ${vinterbro[1] - 42})` }, s);
+  svg("image", { href: `${assets}nan-ill-notteskrike-flyr-160.webp`, width: 36, height: 25, class: "nk-in-jay-img" }, svg("g", { class: "nk-in-glide" }, vakt));
   svg("text", { x: fjord.w - 10, y: 18, "text-anchor": "end", class: "nk-in-label nk-in-north" }, s).textContent = "N ↑";
   return f;
 }
@@ -261,6 +261,7 @@ class Nottekart {
     svg("circle", { r: 2.4, fill: "#cc6121" }, this.gSource);
     this.gStops = svg("g", { class: "nk-stops", "aria-hidden": "true" }, this.svg); // the stops of a journey
     this.gHome = svg("g", { class: "nk-home" }, this.svg);
+    this.gJay = svg("g", { class: "nk-jay", "aria-hidden": "true" }, this.svg); // nøtteskrika, always near the kitchen
     this.gHero = svg("g", { class: "nk-hero" }, this.svg);
     this.gRim = svg("path", { class: "nk-rim" }, this.svg);
     grainRect(this.svg, `${uid}-gr`, S, S, 80, { "clip-path": `url(#${uid}-c)` });
@@ -316,6 +317,8 @@ class Nottekart {
       width: 120, height: 82, x: -60, y: -48, class: "nk-hero-img",
     }, this.gHero);
     this.cargo = svg("image", { width: 30, height: 30, x: 37, y: -38, class: "nk-cargo" }, this.gHero);
+    // the jay faces right in the drawing; 160 × 111 source
+    svg("image", { href: `${this.assets}nan-ill-notteskrike-flyr-160.webp`, width: 40, height: 28, x: -20, y: -14, class: "nk-jay-img" }, this.gJay);
 
     const legend = el("p", { class: "nk-legend", "aria-hidden": "true" }, stage);
     legend.innerHTML = `<span><i class="nk-lg-ours"></i>I glassene våre</span><span><i class="nk-lg-rest"></i>Resten av nøtteverden</span><span><i class="nk-lg-route"></i>Utrykning til Oslofjorden</span><span><i class="nk-lg-dist"></i>Bare avstand</span><span><i class="nk-lg-src"></i>Våre kommer herfra</span>`;
@@ -415,8 +418,8 @@ class Nottekart {
     const here = show && this.pt(f.interp(f.t));
     const ahead = here && this.pt(f.interp(Math.min(1, f.t + 0.02)));
     if (!show) { this.placeIdleHero(); return; }
+    this.placeJay();
     if (!here || !ahead) { this.gHero.style.display = "none"; return; }
-    this.cargo.style.display = "";
     const dx = ahead[0] - here[0], dy = ahead[1] - here[1];
     let ang = (Math.atan2(dy, dx) * 180) / Math.PI;
     const flip = dx < 0;
@@ -427,16 +430,24 @@ class Nottekart {
       `translate(${here[0].toFixed(1)},${here[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${flip ? -1 : 1},1)`);
   }
 
-  // Between call-outs Helt Nøtta stays on standby over the kitchen: smaller, empty paws, drifting slowly.
+  // Between call-outs Helt Nøtta is out of sight; the jay keeps watch.
   placeIdleHero(now = performance.now()) {
+    this.gHero.style.display = "none";
+    this.placeJay(now);
+  }
+
+  // Nøtteskrika glides slowly to and fro above Vinterbro, turning at each end (the squeeze through
+  // scaleX 0 reads as a turn), with a soft rise and fall. Hidden when Vinterbro is on the far side.
+  placeJay(now = performance.now()) {
     const p = this.pt(HOME);
-    if (!p || this.root.classList.contains("nk-no-standby")) { this.gHero.style.display = "none"; return; }
+    if (!p || this.root.classList.contains("nk-no-standby")) { this.gJay.style.display = "none"; return; }
     const t = reduceMotion() ? 0 : now / 1000;
-    const x = p[0] - 24 + 8 * Math.sin(t * 0.5), y = p[1] - 27 + 4 * Math.sin(t * 1.05);
-    const r = 5 * Math.sin(t * 0.8);
-    this.cargo.style.display = "none";
-    this.gHero.style.display = "";
-    this.gHero.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(0.38)`);
+    const w = 0.3; // one lap ≈ 21 s
+    const x = p[0] + 18 * Math.sin(t * w), y = p[1] - 38 + 4 * Math.sin(t * 0.9) + 2 * Math.sin(t * 0.37);
+    const face = Math.max(-1, Math.min(1, 3 * Math.cos(t * w)));
+    const r = 4 * Math.sin(t * 0.9 + 1);
+    this.gJay.style.display = "";
+    this.gJay.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${face.toFixed(3)},1)`);
   }
 
   rotateTo([lon, lat], ms = 900) {
@@ -675,7 +686,7 @@ class Nottekart {
       const dt = Math.min(64, now - prev); prev = now;
       if (this.inView !== false && !this.moonHover) { this.moonAt += dt / 46000; this.placeMoon(); } // one orbit ≈ 46 s
       if (this.idle && !this.dragging && this.inView !== false) this.setRotation([this.rotation[0] + dt * 0.005, this.rotation[1]]);
-      else if (this.inView !== false && !(this.flight && this.flight.flying)) this.placeIdleHero(now);
+      else if (this.inView !== false) this.placeJay(now);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

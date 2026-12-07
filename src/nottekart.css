@@ -310,14 +310,19 @@
 .nk .nk-etapper li.is-via::before { width: 6px; height: 6px; left: calc(-1.1rem - 4px); top: 0.55em; border-radius: 50%; background: #cc6121; border: 0; }
 .nk .nk-note { color: var(--nk-brown); opacity: 0.75; }
 
-/* Helt Nøtta on standby over Vinterbro in the inset: a slow drift, like a gull on the wind */
-.nk-in-hero { pointer-events: none; }
-.nk-in-bob { animation: nk-standby 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.nk-in-hero-img { filter: drop-shadow(1.5px 2px 0 rgba(27, 17, 8, 0.2)); }
-@keyframes nk-standby {
-  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
-  25% { transform: translate(5px, -3px) rotate(2deg); }
-  50% { transform: translate(9px, 1px) rotate(4deg); }
-  75% { transform: translate(3px, 3px) rotate(-1deg); }
+/* Nøtteskrika over Vinterbro in the inset: a slow glide to and fro, turning at each end */
+.nk-in-jay { pointer-events: none; }
+.nk-in-glide { animation: nk-jay-glide 16s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.nk-in-jay-img { filter: drop-shadow(1.5px 2px 0 rgba(27, 17, 8, 0.2)); }
+@keyframes nk-jay-glide {
+  0% { transform: translate(0, 0) rotate(-2deg) scaleX(1); }
+  22% { transform: translate(11px, -3px) rotate(2deg) scaleX(1); }
+  44% { transform: translate(22px, 0) rotate(-1deg) scaleX(1); }
+  50% { transform: translate(23px, 1px) rotate(0deg) scaleX(-1); }
+  72% { transform: translate(12px, 3px) rotate(-2deg) scaleX(-1); }
+  94% { transform: translate(1px, 0) rotate(1deg) scaleX(-1); }
+  100% { transform: translate(0, 0) rotate(-2deg) scaleX(1); }
 }
-@media (prefers-reduced-motion: reduce) { .nk-in-bob { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nk-in-glide { animation: none; } }
+.nk-jay { pointer-events: none; }
+.nk-jay-img { filter: drop-shadow(2px 3px 0 rgba(27, 17, 8, 0.18)); }
