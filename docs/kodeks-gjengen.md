@@ -268,7 +268,7 @@ Caption boxes sit where the drawing is calmest: top right on 1 and 4, bottom lef
 
 **Status:** copy approved, Hasselhoff final for now: the episode is ready to post. Slides: `carousel/out/nan-car-forste-anrop-0N.png` (re-render with `node carousel/forste-anrop.js`).
 
-## 5f. Helt Nøtta in winter, family line (place on the site: open)
+## 5f. Helt Nøtta in winter, family line (place on the site: the julemarked page)
 
 A winter version of the family-line hanging pose, made for the season. **Not for the homepage hero**, which stays as it is; where it goes on the site is open. The mock shows him over the winter fjord plate rgBKalYxtc only to judge the drawing in context.
 
@@ -285,4 +285,15 @@ A winter version of the family-line hanging pose, made for the season. **Not for
 
 **Summer twin:** the same pose in the family line already exists for summer (gOCHQPHSXO, labelled cut-out ks8vkOx16B).
 
-**Open:** where on the site it goes. Nothing on nøttanrop.no has been changed.
+**Place on the site:** the julemarked page [decided 7 Dec 2026]. The homepage hero stays unchanged.
+
+- Webflow page "Julemarked", slug `/julemarked`, id `6b1646253c47deed79302e8a`. **Draft, not published.** Built as a duplicate of Presse (nav, hero, drip, `section-enkel`, footer); world `page_wrapper verden-fjord`.
+- Banner: the fjord mock re-encoded to 1440×750 WebP, 186 KB, Webflow asset `6b164632f5bce20827eddb04` (`nan-ill-julemarked-helt-notta-vinter-1440.webp`). Classes `julemarked_art` (figure) and `julemarked_art-img` (16:8.3 on desktop, 4:3 from 767 px down, focus 70 % so Helt Nøtta stays in frame). Also the page's share image.
+- Alt text: «Ekornhelten Helt Nøtta henger i en snødekt grein over Oslofjorden i vinterskumringen, med et glass Mandelykke i poten.»
+- Facts on the page, each from the inbox:
+  - Haneborg gård, Drøbak: Sat 12 + Sun 13 Dec confirmed by Ane Johnsen 11 Nov. Hours 10–16 from her 16 Oct invite to all exhibitors (not restated in the confirmation). In «Markedet» behind the farm shop, entrance through the shop.
+  - Vippa, Akershusstranda 25 (Oslos Supermarked): 12–13 Dec confirmed by Tone 2 Nov; 12–18; entry 49 kr, free 12–13 and 17–18 (practical-info PDF).
+  - What we bring: Mandelykke, Sunntella, Cashewdrøm, special editions of new flavours and gift packs (our own words to Haneborg, 11 Nov).
+- Both markets are the same weekend. The page does not say who stands where.
+- Not on the page: prices, tasting, the Ringsaker (4–5 Dec) and Ås (5 Dec) markets, which are past. Schrader never answered.
+- After 13 Dec: unpublish or set back to draft.
