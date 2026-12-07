@@ -1,0 +1,150 @@
+---
+name: monika-hodasova-design
+description: Design system and working rules for Monika Hodásová's Webflow site (monikahodasova.sk). Use before suggesting, sketching or changing anything visual on her site: colours, type, class names, components, copy rules, the seminar funnel, sketch-and-measure workflow. Use it also when writing to Monika about design.
+---
+
+# Monika Hodásová — design system (working copy)
+
+Site: **monikahodasova.sk**. Webflow site ID `61643d21afdb5dfe05263cdf`. Slovak only.
+Monika is a therapist (TRE, trauma release, womanhood, Ayurveda). The site sells one flagship: the weekend seminar **Prebudenie vedomej ženy**. Every design call is judged by one question: *does it bring a woman closer to signing up, calmly and with trust?*
+
+Confidence labels used below. Keep using them in every suggestion:
+- **[obs]**: read from Webflow (styles, IDs, CMS) or measured on real pixels.
+- **[inf]**: inferred from screenshots; confirm before you rely on it.
+- **[rec]**: a recommendation that needs a human decision.
+
+---
+
+## 1. Hard rules (never break)
+
+1. **Never publish** the site without the owner's explicit go-ahead. Stage only.
+2. **Never invent facts:** dates, prices, capacity, vouchers, durations, testimonials. If a number is missing, leave a slot and ask.
+3. **Monika's copy is hers.** Fix typos; don't reword without being told to. New copy (button labels, captions) is a *proposal*, marked as such, until she approves it.
+4. **Asset compression and replacement are irreversible.** Confirm first.
+5. **Label every point** [obs] / [inf] / [rec].
+6. Client-facing text goes to Monika in **Slovak, informal (tykanie)**, short headings, no jargon.
+
+---
+
+## 2. Tokens
+
+### Colour
+
+The Webflow variables API 404s for this site, so the hex values are **[inf] sampled from screenshots**. Always bind the **variable ID [obs]** in Webflow and never hard-code the hex.
+
+| Role | Approx. hex [inf] | Webflow variable [obs] | Use |
+|---|---|---|---|
+| Magenta (primary brand) | `#B5216A` | `variable-c5346c56` | headings on light, text-shadow of circle titles, strong bands |
+| Teal (deep) | `#0B6173` | — (ID not yet read) | dark sections, availability block, overlays |
+| Yellow / saffron | `#F9B233` | `variable-2b9d51f5` | labels on dark, accent borders, play buttons; buttons run a yellow→cream gradient |
+| Beige / cream | `#F5F1EA` | `variable-1dff803c` | page background, text on dark |
+| White | `#FFFFFF` | — | cards |
+
+Pairings measured on real pixels (WCAG, [obs] 7. 12. 2026):
+- Magenta on beige: **5.5:1**. Safe for all text.
+- Beige on a solid magenta band: **5.5:1**.
+- Beige on a teal gradient veil (≥ .86 opacity under the text): **4.4–5.4:1** across all three course photos.
+- Beige text straight on a photo (the current course circles): **1.0–1.8:1**. Fails, even with the magenta offset shadow.
+
+Rule: **text never sits on a raw photo.** Give it a solid colour, a veil of at least 0.85 opacity, or a place outside the image.
+
+### Typography (all variable IDs [obs]; the family names behind them are unconfirmed)
+
+| Role | Look [inf] | Variable |
+|---|---|---|
+| Display / headings | hand-drawn, condensed, uppercase | `variable-4b12be94-d143-f7b6-03b8-759a0e83bcdd` |
+| Labels / eyebrows | uppercase, tracked | font `variable-33096a1d-1cb6-e94b-dfa8-272823992b14`, size `variable-d0b366a9-72dd-5059-5b79-7235fca395cb`, weight `variable-015027b7-f06f-9d02-195c-8f7c1cdee61a`, letter-spacing `variable-7d754c13-5174-c0cc-7c5e-f637ca7d6a23` |
+| Body | rounded humanist sans | — |
+
+Stand-ins for sketches only: **Amatic SC 700** (display) and **Nunito** (body), both from Google Fonts. Say so on every sketch.
+
+---
+
+## 3. Class naming [obs]
+
+The site uses a Client-First-like convention:
+- **Pattern:** `block_element` (for example `category-feed_card`, `category-feed_heading`, `news-card_empty-state`, `availability-statement_label`), plus `*-section` / `*_section` wrappers.
+- **Combo modifiers:** `is-*` for state or layout (`button_wrapper.is-wrap`). Content-named combos also exist, such as `category-feed_component.awakening`, `.trauma-release` and `.ayurveda`, which carry the background photos.
+- **Creating combos:** `create_style` with `parent_style_names`.
+- **`set_style` replaces all classes.** Always pass the full list.
+- **Components:** most sections are components with props (`courses-intro`, `courses-benefits`, `courses-program`, `testimonials-component`, `availability-section`, `heading-and-label-component`, `pink-section`, …).
+  - Edit a component *definition* with `scope_component_id`.
+  - Edit an *instance* through `data_component_props_tool → set_component_instance_prop_values`.
+  - Check how many pages use a component before changing its definition.
+
+Classes added on 7. 12. 2026:
+- `news-card_empty-state`: transparent, no padding, centred.
+- `button_wrapper.is-wrap`: `flex-wrap: wrap`.
+- `availability-statement`: 3 px yellow left border, `rgba(255,255,255,.08)` background, 20/24 padding, max-width 560 px.
+- `availability-statement_label`: label variables, yellow.
+- `availability-statement_text`: beige, margin-bottom 0.
+
+---
+
+## 4. Key pages and components [obs]
+
+| What | ID |
+|---|---|
+| Homepage | page `6512c236067a12db128e656f` |
+| Seminar page (Prebudenie) | page `6512c236067a12db128e6617`, dates anchor `#najblizsie-terminy`, testimonials anchor `#seminar-testimonials` |
+| Kurzy a semináre | page `6512c236067a12db128e65f4` |
+| News grid (homepage) | component `76c1eaef-2a75-dc84-301e-ff8d29a3efb6` |
+| Availability / dates | component `ccdbcf80-fa5e-2bb8-0e65-6ba8a476c289` (1 page) |
+| Benefits | component `c37eff3d-5565-93fe-a702-be1fa64afb20` |
+
+Course circles (Kurzy):
+- **Structure:** `category-feed_card` > link `category-feed_link-wrapper` > `category-feed_component` + photo combo > `category-feed_content-wrapper` > `category-feed_heading-wrapper` > h2 `category-feed_heading courses`.
+- **Hidden:** a `button service-categories` (display:none).
+- **Hidden cards:** Prednáškové utorky and Cesta ženskej duše.
+
+Video thumbnails:
+- The YouTube thumbnail image is a component prop. The play button is a separate prop: asset `680652eb20eed3d48421dde6`, a teal circle.
+- **[obs] The "fog" on `mh prebudenie thumbnail 2.png` is baked into the PNG** (teal veil plus mandala). It is not CSS, so fix the file, not the styles.
+
+---
+
+## 5. Funnel principles (the seminar comes first)
+
+1. Every CTA on the seminar page points to **`#najblizsie-terminy`**. Contact links are secondary and never the most prominent button in a section.
+2. The **next date** is visible wherever the seminar is named (homepage card first in "Nenechajte si ujsť").
+3. The current facts, used verbatim: **22.–24. 1. 2027 · Stará Bystrica · piatok 17:00 – nedeľa 14:00 · 380 € s DPH vrátane ubytovania a plnej penzie.** Re-check the CMS before reusing them; they go stale.
+4. **Real photos beat stock.** Flag any image that looks like stock or AI [inf] and ask for real ones; never swap in stock yourself.
+5. **Empty states speak Slovak and stay calm:** "Aktuálne nie je vypísaný žiadny termín."
+6. **Proof gets contrast.** Faces of women in testimonials must never sit under a fog or veil.
+
+---
+
+## 6. Visual principles
+
+- **Warm, grounded, feminine; not spa-generic.** Beige space, magenta voice, teal depth, saffron for the one thing to click.
+- **One accent per view.** Yellow is for the action: the play button, the primary CTA, the label on dark.
+- **Circles are a signature motif** (courses). Keep them, but titles go *below* or on a solid or veiled ground.
+- **Readable first.** Body ≥ 16 px; large display text ≥ 3:1; everything else ≥ 4.5:1. Check the longest title ("Večery uvoľňovania traumy") on the narrowest breakpoint.
+- **Don't let buttons wrap mid-label.** Use `is-wrap` on the wrapper so buttons stack instead.
+
+---
+
+## 7. Workflow for a design suggestion
+
+1. **Read the current state.**
+   - Use `element_snapshot_tool` (switch the Designer to the page first; it renders desktop only) or `query_styles`.
+   - If the Designer bridge is down, say so. Work from assets: the S3 asset URLs in `assets.csv` are reachable.
+2. **Sketch before touching Webflow.** Build an HTML board with the *real* photos and Monika's real copy, render it with Playwright at `deviceScaleFactor: 2`, and show current vs. 2–3 variants with a recommendation.
+   - Use `tools/render-and-measure.js` in this skill folder.
+   - It measures the worst-case WCAG contrast of every `.t[data-c]` against the pixels behind it.
+3. **Measure, don't eyeball.** Print the contrast ratio under each variant.
+4. **Name the change in Webflow terms:**
+   - the classes to add, using the naming above;
+   - the variables to bind;
+   - the components touched, and on how many pages.
+5. **Stage, screenshot, report.** Never publish. Then add a line to the day's report and, if Monika must decide, a question in the Slovak email.
+
+---
+
+## 8. Open questions (update when answered)
+
+- Exact font family names and the teal variable ID. The Data API returned 404 for variables and fonts on 7. 12. 2026. Get them from Site settings → Fonts, or from the published CSS.
+- Mobile and tablet rendering of the course circles and the dates block (not yet checked).
+- Sketches waiting for a decision (7. 12. 2026):
+  - course circles: A teal veil / **B title below (rec)** / C magenta band;
+  - video thumbnail: A without the fog / **B without the fog plus a caption (rec)** / C one face.
