@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from glass_klistremerke import GLASS, loft_glass, klistremerke, klistremerke_lag  # noqa: E402
+from glass_klistremerke import GLASS, loft_glass, kilde, klistremerke, klistremerke_lag  # noqa: E402
 
 SLUGS = sorted(GLASS)
 _cache = {}
@@ -18,7 +18,7 @@ def src(slug):
 
 def lag(slug):
     if slug not in _cache:
-        _cache[slug] = klistremerke_lag(loft_glass(src(slug)), GLASS[slug])
+        _cache[slug] = klistremerke_lag(kilde(slug), GLASS[slug])
     return _cache[slug]
 
 
@@ -79,3 +79,13 @@ def test_width_and_determinism(slug):
     a = klistremerke(loft_glass(src(slug)), GLASS[slug])
     b = klistremerke(loft_glass(src(slug)), GLASS[slug])
     assert a.width == 820 and a.tobytes() == b.tobytes()
+
+
+@pytest.mark.parametrize("slug", SLUGS)
+def test_silhouette_is_smooth(slug):  # every jar gets the same clean die-cut edge, photo or render
+    import scipy.ndimage as nd
+    _, jm = lag(slug)
+    smooth = nd.gaussian_filter(jm.astype(float), 4) > 0.5
+    edge = nd.binary_dilation(jm) ^ nd.binary_erosion(jm)
+    assert (smooth ^ jm).sum() / edge.sum() <= 0.10
+

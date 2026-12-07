@@ -2,7 +2,9 @@
 (spec docs/superpowers/specs/2026-12-07-glass-klistremerker-og-produkter-hero-design.md, section 3; approved look:
 test column A in docs/produktunivers/klistremerke-test-mandelykke.jpg, "mild riso, warm colors", Lego 7 Dec 2026).
 
-The jar is lifted out of today's drip sticker (art/glass/drypp, the only source for all ten jars) and printed again:
+The jar comes from a clean cut-out where one exists (art/glass/utklipp: the four rendered jars), otherwise it is lifted
+out of today's drip sticker (art/glass/drypp). The rendered jars' drip stickers had their white border painted over the
+jar's soft edge, so a jar lifted from them gets a ragged outline. Every jar is then printed again:
   0 white balance: the label's white becomes the warm white of printed paper (nothing is redrawn)
   1 a light duotone pull towards brown-darkest and cream; no pure black
   2 halftone dots (45 degrees, 6 px) in the darkest parts only: lid and shadows
@@ -14,6 +16,7 @@ The jar is lifted out of today's drip sticker (art/glass/drypp, the only source 
 Run from the repo root:  python3 tools/glass_klistremerke.py --alle
 Writes art/glass/klistremerke/nan-<slug>-klistremerke-820.webp and the contact sheet docs/produktunivers/klistremerker-ark.jpg.
 """
+import os
 import sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -59,6 +62,15 @@ def loft_glass(sticker):
     a[..., 3] = np.where(jar, a[..., 3], 0)
     out = Image.fromarray(a)
     return out.crop(Image.fromarray((jar * 255).astype(np.uint8)).getbbox())
+
+
+def kilde(slug):
+    """The jar for a slug, RGBA, cropped: the clean cut-out if there is one, else lifted from the drip sticker."""
+    p = f"art/glass/utklipp/nan-{slug}-utklipp.webp"
+    if os.path.exists(p):
+        im = Image.open(p).convert("RGBA")
+        return im.crop(im.getbbox())
+    return loft_glass(Image.open(f"art/glass/drypp/nan-{slug}-klistremerke-820.webp"))
 
 
 def klistremerke_lag(jar, aksent, styrke=STYRKE):
@@ -142,7 +154,7 @@ def klistremerke(jar, aksent, styrke=STYRKE):
 def alle():
     ark = []
     for slug, aks in GLASS.items():
-        s = klistremerke(loft_glass(Image.open(f"art/glass/drypp/nan-{slug}-klistremerke-820.webp")), aks)
+        s = klistremerke(kilde(slug), aks)
         s.save(f"art/glass/klistremerke/nan-{slug}-klistremerke-820.webp", quality=88, method=6)
         ark.append(s)
         print(slug, s.size)
