@@ -1,0 +1,206 @@
+/*
+  Produktuniverset: each product page is a small world (spec: docs/superpowers/specs/2026-12-02-produktunivers-design.md).
+  Webflow renders the sections and the CMS text; this script builds the jar's layered hero scene.
+  DOM contract (product template /produkt/<slug>, the "Produkter" CMS collection; /product/<slug> is the old ecommerce template):
+    .section-produkt-hero[data-nan-produkt]          (slug; falls back to the last path segment)
+      .section-produkt-hero_text                     (name, line, .section-produkt-hero_button)
+      .section-produkt-hero_media img                (the drip sticker: the fallback when there is no config)
+    [data-nan-slot="<name>"]                          (the spine's sections; a name outside cfg.slots is hidden)
+      [data-nan-kilde="<url>"]                        (on a slot whose fact needs a source: empty = hidden)
+    [data-nan-timer]                                  (an empty element, inside the "time" slot: the day strip is drawn here)
+    [data-nan-univers="<slug>"]                       (one per item of the "Produktunivers" CMS collection, rendered in a list
+                                                       on every product page; holds that jar's spine sections. Only the
+                                                       page's own item is kept, its slots are moved into spine order)
+    .nan-pu-ny                                        (Webflow class with display:none on every new section and on the list:
+                                                       without this script, on the live domains or for a jar without config,
+                                                       nothing new shows; the script removes it from the slots it shows)
+  A jar without an entry in src/produkter.js is left untouched (its slots too).
+  Until Lego's yes the script only runs where aktiv() says so: the Webflow staging domain and local test pages.
+*/
+import css from "./produktunivers.css";
+import { PRODUKTER } from "./produkter.js";
+import { TIMER } from "./timer.js";
+import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
+import { legg as leggPlate, byggLag } from "./plate.js";
+
+const scriptSrc = document.currentScript && document.currentScript.src;
+const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
+const MOBIL = "(max-width: 767px)";
+const VENT_MS = 2500;
+
+function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
+
+function crop() { return window.matchMedia(MOBIL).matches ? "mobil" : "desktop"; }
+
+// size the plate like object-fit: cover, anchored at the jar's focus point
+function legg(stage, plate, cfg, hvilken) { leggPlate(stage, plate, cfg.format[hvilken], cfg.fokus[hvilken]); }
+
+function bygg(stage, cfg, hvilken) {
+  stage.textContent = "";
+  const plate = el("div", "nan-pu-plate", stage);
+  legg(stage, plate, cfg, hvilken);
+  const { layers, loaded } = byggLag(plate, cfg.lag[hvilken], BASE());
+  return { plate, layers, loaded };
+}
+
+export function mountHero(section, cfg, opts) {
+  stil();
+  section.classList.add("nan-pu");
+  const stage = el("div", "nan-pu-stage");
+  stage.setAttribute("role", "img");
+  stage.setAttribute("aria-label", cfg.alt);
+  section.insertBefore(stage, section.firstChild);
+  let naa = crop();
+  const first = bygg(stage, cfg, naa);
+  const api = { stage, plate: first.plate, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
+  api.ready = Promise.race([first.loaded, new Promise((r) => setTimeout(r, VENT_MS))]);
+  const aapning = !api.reduce && window.gsap && cfg.aapning && AAPNINGER[cfg.aapning];
+  if (aapning) {
+    api.tl = aapning(stage, api.layers, cfg, { base: BASE() });
+    api.ready.then(() => { if (api.tl) api.tl.play(); });
+  } else finalFrame(api.layers, cfg);
+  // the hero can grow after mount (the shop's size buttons arrive later, fonts swap): keep the plate covering the stage
+  if (window.ResizeObserver) {
+    let sist = [stage.clientWidth, stage.clientHeight];
+    new ResizeObserver(() => {
+      const naaMaal = [stage.clientWidth, stage.clientHeight];
+      if (Math.abs(naaMaal[0] - sist[0]) < 1 && Math.abs(naaMaal[1] - sist[1]) < 1) return;
+      sist = naaMaal; legg(stage, api.plate, cfg, api.crop);
+    }).observe(stage);
+  }
+  // a resize stops the opening and shows the final frame for the new size
+  window.addEventListener("resize", () => {
+    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel")); ryddLost(stage); }
+    const ny = crop();
+    if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; }
+    else legg(stage, api.plate, cfg, ny);
+    if (window.gsap) window.gsap.set(Object.values(api.layers), { clearProps: "transform,opacity" });
+    finalFrame(api.layers, cfg);
+  });
+  return api;
+}
+
+function stil() { if (!document.getElementById("nan-pu-css")) { const s = el("style"); s.id = "nan-pu-css"; s.textContent = css; document.head.appendChild(s); } }
+
+// The spine: show only the jar's slots, and none whose source is missing (data-nan-kilde present but empty).
+// Hidden = the hidden attribute (out of layout and out of the accessibility tree); the CSS makes it win over Webflow's display.
+export function applySlots(root, cfg) {
+  stil();
+  const res = { shown: [], hidden: [] };
+  root.querySelectorAll("[data-nan-slot]").forEach((n) => {
+    const navn = n.getAttribute("data-nan-slot");
+    const utenKilde = n.hasAttribute("data-nan-kilde") && !n.getAttribute("data-nan-kilde").trim();
+    const skjul = cfg.slots.indexOf(navn) < 0 || utenKilde;
+    n.hidden = skjul;
+    if (!skjul) n.classList.remove("nan-pu-ny");
+    res[skjul ? "hidden" : "shown"].push(navn);
+  });
+  return res;
+}
+
+// The day strip: the six hours in order; this jar is marked, the others link to their pages.
+export function renderTimer(mount, currentSlug) {
+  stil();
+  mount.textContent = "";
+  mount.classList.add("nan-pu-timer");
+  const ol = el("ol", "nan-pu-timer_liste", mount);
+  ol.setAttribute("aria-label", "Dagen i seks glass");
+  TIMER.forEach((t) => {
+    const li = el("li", "nan-pu-timer_time", ol);
+    const a = el("a", "nan-pu-timer_lenke", li);
+    a.href = "/produkt/" + t.slug;
+    if (t.slug === currentSlug) { a.setAttribute("aria-current", "page"); li.classList.add("is-naa"); }
+    const himmel = el("span", "nan-pu-timer_himmel", a);
+    himmel.setAttribute("aria-hidden", "true");
+    // the hour's printed sky (one fjord view in six lights); the gradient shows while it loads, or if it can't
+    const fallback = "linear-gradient(180deg," + t.himmel[0] + "," + t.himmel[1] + ")";
+    himmel.style.background = "center / cover no-repeat url(\"" + BASE() + "assets/produktunivers/timer/nan-ill-time-" + t.time + "-480.webp\"), " + fallback;
+    el("span", "nan-pu-timer_etikett", a).textContent = t.etikett;
+    el("span", "nan-pu-timer_navn", a).textContent = t.navn;
+  });
+  // on a narrow screen, start the strip at this jar's hour (scrolls the strip only, never the page)
+  const naa = ol.querySelector(".is-naa");
+  if (naa) requestAnimationFrame(() => { if (ol.scrollWidth > ol.clientWidth) ol.scrollLeft = Math.max(0, naa.offsetLeft - ol.offsetLeft - 4); });
+}
+
+// Where the universe runs. Until Lego says yes it runs only on the Webflow staging domain and on local test pages, so a
+// site-wide publish (by anyone) cannot put it on the live domains. Go-live: window.NAN_PU_PAA = true, or widen this test.
+export function aktiv(loc, w) {
+  if (w && w.NAN_PU_PAA === true) return true;
+  if (w && w.NAN_PU_PAA === false) return false;
+  const h = (loc && loc.hostname) || "";
+  return (loc && loc.protocol === "file:") || h === "localhost" || h === "127.0.0.1" || /\.webflow\.io$/.test(h);
+}
+
+// The jar's copy comes from the "Produktunivers" CMS collection, listed on every product page.
+// Keep this page's item, drop the others (so their sections can never show here).
+export function velgUnivers(root, slug) {
+  let eget = null;
+  root.querySelectorAll("[data-nan-univers]").forEach((n) => {
+    if (!eget && (n.getAttribute("data-nan-univers") || "").trim().toLowerCase() === slug) eget = n; else n.remove();
+  });
+  return eget;
+}
+
+// Spine order: the jar's slots straight after the hero, in the order of cfg.slots. Sections without a slot
+// (Kort sagt, the label facts) keep their place after the spine.
+export function ordne(hero, cfg, root) {
+  let anker = hero;
+  cfg.slots.forEach((navn) => {
+    if (navn === "hero") return;
+    const n = root.querySelector('[data-nan-slot="' + navn + '"]');
+    if (n) { anker.after(n); anker = n; }
+  });
+}
+
+// A shown slot with a source gets a small link to it, so the reader can check the fact.
+export function kildeLenker(root) {
+  root.querySelectorAll("[data-nan-slot][data-nan-kilde]").forEach((n) => {
+    const href = (n.getAttribute("data-nan-kilde") || "").trim();
+    if (n.hidden || !/^https?:\/\//.test(href) || n.querySelector(".nan-pu-kilde")) return;
+    const p = el("p", "nan-pu-kilde");
+    const a = el("a", null, p);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Kilde: " + new URL(href).hostname.replace(/^www\./, "");
+    (n.querySelector(".section-produkt_container") || n).appendChild(p);
+  });
+}
+
+// The world band (prosess) takes the jar's world colour. Brown ink holds on a light world; on a dark one
+// (blåbær, solbær) the ink turns cream. Measured, not listed, so a new world needs nothing here.
+export function lysstyrke(farge) {
+  const m = String(farge).match(/rgba?\(([^)]+)\)/), c = String(farge).match(/color\(srgb ([^)]+)\)/);
+  const v = m ? m[1].split(/[ ,]+/).slice(0, 3).map((x) => +x / 255) : c ? c[1].split(" ").slice(0, 3).map(Number) : null;
+  if (!v || v.some(isNaN)) return null;
+  const lin = v.map((x) => (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+export function blekk(root) {
+  root.querySelectorAll('.nan-pu-seksjon[data-nan-slot="prosess"]').forEach((n) => {
+    const l = lysstyrke(getComputedStyle(n).backgroundColor);
+    // whichever ink gives more contrast: brown-darkest and cream cross at a band luminance of about .185
+    if (l !== null && l < 0.185) n.setAttribute("data-nan-blekk", "lys"); else n.removeAttribute("data-nan-blekk");
+  });
+}
+
+export function boot() {
+  if (!aktiv(location, window)) return null;
+  const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
+  const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
+  const cfg = PRODUKTER[slug]; if (!cfg) return null;
+  hero.__nanPu = true;
+  velgUnivers(document, slug);
+  applySlots(document, cfg);
+  ordne(hero, cfg, document);
+  kildeLenker(document);
+  blekk(document);
+  document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
+  return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
+}
+
+// produkt-hero.js (the older hero for every jar) runs deferred, after this file. Where the universe runs, it steps
+// aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
+if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
+
+window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

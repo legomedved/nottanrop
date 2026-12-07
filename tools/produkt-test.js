@@ -1,0 +1,273 @@
+/* Checks for the product universe (src/produktunivers.js) on the local prototype page.
+   Run: node tools/produkt-test.js <out-dir> [--url <live page>]
+   Exits 1 if any check fails. Screenshots go to <out-dir>. */
+const fs = require("fs"), path = require("path"), http = require("http");
+const { chromium } = require("playwright");
+
+const ROOT = path.join(__dirname, "..");
+const out = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : ".";
+const urlArg = process.argv.indexOf("--url") > 0 ? process.argv[process.argv.indexOf("--url") + 1] : null;
+fs.mkdirSync(out, { recursive: true });
+
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".json": "application/json" };
+function serve() {
+  return new Promise((res) => {
+    const s = http.createServer((req, rsp) => {
+      const f = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
+      if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
+      rsp.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" });
+      fs.createReadStream(f).pipe(rsp);
+    }).listen(0, () => res(s));
+  });
+}
+
+let fails = 0;
+function check(name, ok, detail) {
+  console.log((ok ? "ok   " : "FAIL ") + name + (ok || detail === undefined ? "" : "  → " + JSON.stringify(detail)));
+  if (!ok) fails++;
+}
+
+(async () => {
+  const srv = await serve();
+  const base = urlArg || "http://localhost:" + srv.address().port + "/prototype/produktunivers.html";
+  const page = (p) => (urlArg ? base : base + "?p=" + p);
+  const b = await chromium.launch();
+
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: vp });
+    const p = await ctx.newPage();
+    // Webflow's own bundle throws "l is not a function" on every page of the site (production too, 3 Dec 2026): noted, not ours
+    p.on("pageerror", (e) => { if (/website-files\.com\/[^ ]*\/js\/|webflow\.[a-z0-9.]*\.js/.test(e.stack || "")) console.log("note " + crop + ": Webflow bundle error: " + e.message); else check(crop + ": no page errors", false, e.message); });
+    await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.waitForTimeout(3000);
+    const r = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero");
+      const stage = hero.querySelector(".nan-pu-stage");
+      const sticker = hero.querySelector(".section-produkt-hero_media img");
+      // the buy button: the shop's own (live template, handlekurv.js) or the prototype's; the first one that is shown
+      const btn = [...hero.querySelectorAll(".nan-kjop_add, .section-produkt-hero_button")].find((b) => b.getBoundingClientRect().height > 0);
+      const text = hero.querySelector(".section-produkt-hero_text").getBoundingClientRect();
+      const jar = stage && stage.querySelector('[data-lag="glass"]');
+      const jr = jar && jar.getBoundingClientRect();
+      // the real ink extent of the text (a heading can run past its box), against every scene layer except the full-width room
+      const ink = (() => { const rg = document.createRange(); rg.selectNodeContents(hero.querySelector(".section-produkt-hero_text")); const q = rg.getBoundingClientRect(); return q; })();
+      const hit = stage ? [...stage.querySelectorAll("[data-lag]")].filter((n) => !/rom|agner/.test(n.dataset.lag)).map((n) => [n.dataset.lag, n.getBoundingClientRect()])
+        .filter(([, q]) => !(ink.right <= q.left || q.right <= ink.left || ink.bottom <= q.top || q.bottom <= ink.top)).map(([id]) => id) : [];
+      const P = window.NanProduktunivers && window.NanProduktunivers.produkter.mandelykke;
+      return {
+        stage: !!stage, layers: stage ? stage.querySelectorAll("[data-lag]").length : 0,
+        expected: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].length : -1,
+        stickerHidden: sticker ? getComputedStyle(sticker).display === "none" || sticker.closest("[hidden]") !== null || getComputedStyle(sticker.parentElement).display === "none" : true,
+        sw: document.documentElement.scrollWidth, iw: innerWidth, btnH: btn ? btn.getBoundingClientRect().height : 0,
+        hit,
+        heroH: hero.getBoundingClientRect().height, vh: innerHeight,
+        // the hero's own height without our min-height (its padding, drip and the shop block): it may be taller than the screen
+        innhold: (() => { const was = hero.style.minHeight; hero.style.minHeight = "0px"; const h = hero.getBoundingClientRect().height; hero.style.minHeight = was; return h; })(),
+        navn: hero.querySelector("h1").getBoundingClientRect().bottom,
+        band: stage ? [stage.getBoundingClientRect().height, stage.getBoundingClientRect().bottom, text.top] : null,
+        blends: P ? P.lag[innerWidth < 768 ? "mobil" : "desktop"].filter((l) => l.blend).map((l) => { const n = stage && stage.querySelector('[data-lag="' + l.id + '"]'); return [l.id, l.blend, n ? getComputedStyle(n).mixBlendMode : null]; }) : [],
+        plate: (() => { const pl = stage && stage.querySelector(".nan-pu-plate"); if (!pl) return null; const a = pl.getBoundingClientRect(), b = stage.getBoundingClientRect();
+          return { ratio: a.width / a.height, want: P ? P.format[innerWidth < 768 ? "mobil" : "desktop"] : 0, covers: a.left <= b.left + 0.5 && a.top <= b.top + 0.5 && a.right >= b.right - 0.5 && a.bottom >= b.bottom - 0.5 }; })(),
+        overlap: jr ? !(text.right <= jr.left || jr.right <= text.left || text.bottom <= jr.top || jr.bottom <= text.top) : null,
+      };
+    });
+    check(crop + ": stage mounted", r.stage, r);
+    check(crop + ": one node per layer in the config", r.layers > 0 && r.layers === r.expected, r);
+    check(crop + ": sticker image hidden when the scene is mounted", r.stickerHidden, r);
+    check(crop + ": no sideways scroll", r.sw <= r.iw, r);
+    check(crop + ": buy button at least 44 px tall", r.btnH >= 44, r);
+    check(crop + ": art plate keeps its format and covers the stage", !!r.plate && Math.abs(r.plate.ratio / r.plate.want - 1) < 0.01 && r.plate.covers, r.plate);
+    check(crop + ": overprinted plates blend as configured", r.blends.length > 0 && r.blends.every(([, want, got]) => want === got), r.blends);
+    if (crop === "desktop") check("desktop: hero fills the screen, taller only for its own content", r.heroH >= Math.min(r.vh, 980) - 1 && r.heroH <= Math.max(Math.min(r.vh, 980), r.innhold) + 1, [r.heroH, r.vh, r.innhold]);
+    else check("mobil: the jar's name shows on the first screen", r.navn < r.vh, [r.navn, r.vh]);
+    if (crop === "mobil") check("mobil: the scene is a band on top and the text starts below it", !!r.band && Math.abs(r.band[0] - Math.min(r.vh * 0.56, 500)) <= 1 && r.band[2] >= r.band[1] - 1, r.band);
+    check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
+    if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
+    await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  // art fails to load: text, button and the sky gradient are still there
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.route(/assets\/produktunivers\//, (r) => r.abort());
+    await p.goto(page("mandelykke"), { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2600);
+    const r = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero");
+      const vis = (el) => { if (!el) return false; const b = el.getBoundingClientRect(), s = getComputedStyle(el); return b.width > 0 && b.height > 0 && s.visibility !== "hidden" && +s.opacity > 0.5; };
+      return { name: vis(hero.querySelector("h1")), btn: [...hero.querySelectorAll(".nan-kjop_add, .section-produkt-hero_button")].some(vis), bg: getComputedStyle(hero).backgroundImage };
+    });
+    check("no art: name visible", r.name, r);
+    check("no art: buy button visible", r.btn, r);
+    check("no art: sky gradient behind the text", /gradient/.test(r.bg), r);
+    await p.screenshot({ path: path.join(out, "pu-uten-kunst.png") });
+    await ctx.close();
+  }
+
+  // a jar with no config keeps the template's own hero
+  if (!urlArg) {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    const p = await ctx.newPage();
+    await p.goto(page("finnesikke"), { waitUntil: "load" });
+    await p.waitForTimeout(500);
+    const r = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero"), img = hero.querySelector(".section-produkt-hero_media img");
+      return { stage: !!hero.querySelector(".nan-pu-stage"), sticker: img.getBoundingClientRect().width > 0 && getComputedStyle(img).display !== "none" };
+    });
+    check("unknown slug: no stage", !r.stage, r);
+    check("unknown slug: sticker visible", r.sticker, r);
+    await ctx.close();
+  }
+
+  // the opening (agner): state read from the page
+  const restState = () => {
+    const st = document.querySelector(".nan-pu-stage"); const q = (id) => st && st.querySelector('[data-lag="' + id + '"]');
+    const m = (n) => { if (!n) return null; const t = new DOMMatrixReadOnly(getComputedStyle(n).transform); return [t.e, t.f, t.a]; };
+    return { fjord: m(q("fjordplate")), helt: m(q("heltnotta")), glass: m(q("glass")), rest: (window.NanProduktunivers.hvile || {}).fjordplate || null,
+      loose: st ? st.querySelectorAll(".nan-pu-agn, .nan-pu-mandel").length : -1, layers: st ? st.querySelectorAll("[data-lag]").length : 0 };
+  };
+  const atRest = (r) => r.fjord && r.rest && Math.abs(r.fjord[0] - r.rest[0]) <= 3 && Math.abs(r.fjord[1] - r.rest[1]) <= 3
+    && r.helt && Math.abs(r.helt[0]) < 0.5 && Math.abs(r.helt[1]) < 0.5 && r.glass && Math.abs(r.glass[2] - 1) < 0.01;
+  if (!urlArg) {
+    // reduced motion: the final frame at once
+    let ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    let p = await ctx.newPage(); await p.goto(page("mandelykke"), { waitUntil: "load" }); await p.waitForTimeout(100);
+    let r = await p.evaluate(restState);
+    check("reduced motion: final frame at once", atRest(r), r);
+    check("reduced motion: no chaff or almonds", r.loose === 0, r);
+    await ctx.close();
+    // full motion: everything in register by 4 s, nothing loose
+    ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    p = await ctx.newPage(); await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.waitForTimeout(900);
+    const mid = await p.evaluate(restState);
+    check("opening: something is moving at 0.9 s", mid.loose > 0 || !atRest(mid), mid);
+    await p.screenshot({ path: path.join(out, "pu-aapning-0900.png") });
+    await p.waitForTimeout(3100);
+    r = await p.evaluate(restState);
+    check("opening: plates in register by 4 s", atRest(r), r);
+    check("opening: chaff gone by 4 s", r.loose === 0, r);
+    await ctx.close();
+    // resize mid-animation: snap to the mobile final frame
+    ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+    p = await ctx.newPage(); await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.waitForTimeout(800); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(400);
+    r = await p.evaluate(restState);
+    const want = await p.evaluate(() => window.NanProduktunivers.produkter.mandelykke.lag.mobil.length);
+    check("resize mid-opening: mobile layers", r.layers === want, [r.layers, want]);
+    check("resize mid-opening: final frame, nothing loose", atRest(r) && r.loose === 0, r);
+    await ctx.close();
+  }
+
+  // the spine: which slots show, the source gate, the day strip (Task 5)
+  for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
+    const ctx = await b.newContext({ viewport: vp });
+    const p = await ctx.newPage();
+    await p.goto(page("mandelykke"), { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    const r = await p.evaluate(() => {
+      const slot = (n) => document.querySelector('[data-nan-slot="' + n + '"]');
+      const gone = (n) => { const e = slot(n); return !!e && e.hidden && e.getBoundingClientRect().height === 0; };
+      const strip = document.querySelector("[data-nan-timer]");
+      const items = strip ? [...strip.querySelectorAll("li")] : [];
+      const cur = strip ? [...strip.querySelectorAll('[aria-current="page"]')] : [];
+      const links = strip ? [...strip.querySelectorAll("a[href]")].filter((a) => !a.hasAttribute("aria-current")).map((a) => a.getAttribute("href")) : [];
+      const sc = strip && strip.querySelector("ol");
+      return {
+        outside: !!slot("historie") && gone("historie"),
+        uten: (() => { const t = [...document.querySelectorAll("[data-nan-slot][data-nan-kilde]")].filter((n) => !n.getAttribute("data-nan-kilde").trim()); return t.length ? t.every((n) => n.hidden && n.getBoundingClientRect().height === 0) : null; })(),
+        med: !!slot("felt") && !slot("felt").hidden,
+        shown: !!slot("oppskrift") && !slot("oppskrift").hidden && !!slot("gave") && !slot("gave").hidden,
+        items: items.length, cur: cur.map((c) => c.textContent), links,
+        stripScrolls: sc ? sc.scrollWidth > sc.clientWidth : null,
+        sw: document.documentElement.scrollWidth, iw: innerWidth,
+        curInView: (() => { const c = strip && strip.querySelector('[aria-current="page"]'); if (!c || !sc) return null; const a = c.getBoundingClientRect(), o = sc.getBoundingClientRect(); return a.left >= o.left - 1 && a.right <= o.right + 1; })(),
+        scrollY: scrollY,
+        gaveButton: slot("gave") ? slot("gave").querySelectorAll("a, button").length : -1,
+      };
+    });
+    const u = await p.evaluate(() => {
+      const hero = document.querySelector(".section-produkt-hero");
+      const vis = [...hero.parentElement.children].filter((n) => !n.hidden && getComputedStyle(n).display !== "none" && n.getBoundingClientRect().height > 0)
+        .map((n) => n.getAttribute("data-nan-slot") || n.id || n.className.split(" ")[0]);
+      const ventet = window.NanProduktunivers.produkter.mandelykke.slots.filter((n) => n !== "hero").filter((n) => { const e = document.querySelector('[data-nan-slot="' + n + '"]'); return e && !e.hidden; });
+      const felt = document.querySelector('[data-nan-slot="felt"] .nan-pu-kilde a');
+      const P = window.NanProduktunivers;
+      return {
+        vis, ventet, others: document.querySelectorAll('[data-nan-univers]:not([data-nan-univers="mandelykke"])').length,
+        nyShown: [...document.querySelectorAll("[data-nan-slot]")].filter((n) => !n.hidden && n.classList.contains("nan-pu-ny")).length,
+        kilde: felt ? [felt.getAttribute("href"), felt.textContent, felt.target] : null,
+        kildeOnHidden: document.querySelectorAll('[data-nan-slot][hidden] .nan-pu-kilde').length,
+        gate: [P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, {}), P.aktiv({ hostname: "nottanrop.no", protocol: "https:" }, {}),
+          P.aktiv({ hostname: "nottanrop-staging.webflow.io", protocol: "https:" }, {}), P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, { NAN_PU_PAA: true })],
+        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella")] : null,
+        // rhythm: each shown spine section's paper, and the contrast of its heading and text on it
+        ark: [...document.querySelectorAll(".nan-pu-seksjon[data-nan-slot]")].filter((n) => !n.hidden).map((n) => {
+          const bg = getComputedStyle(n).backgroundColor, L = P.lysstyrke(bg);
+          const kon = (e) => { if (!e) return null; const l = P.lysstyrke(getComputedStyle(e).color); return Math.round((Math.max(L, l) + 0.05) / (Math.min(L, l) + 0.05) * 10) / 10; };
+          return [n.getAttribute("data-nan-slot"), bg, kon(n.querySelector(".section-produkt_heading")), kon(n.querySelector(".section-produkt_big-text, p:not(.nan-pu-kilde)")), kon(n.querySelector(".section-produkt_label"))];
+        }),
+        body: getComputedStyle(document.body).backgroundColor,
+        // every colour change along the spine is a drip: the upper sheet of each differing pair carries .nan-drips and paints
+        // a colour (drops cut from a see-through section are invisible). Staging only: drips.js is a site script.
+        soem: (() => { if (!document.getElementById("nan-drips")) return null; const hero = document.querySelector(".section-produkt-hero");
+          const ark = [...hero.parentElement.children].filter((n) => !n.hidden && getComputedStyle(n).display !== "none" && n.getBoundingClientRect().height > 0);
+          // a see-through section shows the body, so that is its colour
+          const farge = (n) => { const c = getComputedStyle(n).backgroundColor; return /rgba\(0, 0, 0, 0\)/.test(c) ? getComputedStyle(document.body).backgroundColor : c; };
+          return ark.slice(0, -1).map((n, i) => [n.getAttribute("data-nan-slot") || n.className.split(" ")[0], farge(n), farge(ark[i + 1]), n.classList.contains("nan-drips") && !/rgba\(0, 0, 0, 0\)/.test(getComputedStyle(n).backgroundColor)])
+            .filter(([, a, b, d]) => a !== b && !d); })(),
+        moerk: (() => { const n = document.querySelector('[data-nan-slot="prosess"]'); if (!n) return null; const f = n.style.background;
+          n.style.background = "#7a2e68"; P.blekk(document); const a = n.getAttribute("data-nan-blekk");
+          n.style.background = "#ff7a2a"; P.blekk(document); const b = n.getAttribute("data-nan-blekk"); n.style.background = f; P.blekk(document); return [a, b]; })(),
+      };
+    });
+    if (crop === "desktop") {
+      check("univers: only this jar's CMS item is kept", u.others === 0, u.others);
+      check("univers: spine order after the hero, Kort sagt after the spine", u.vis[0] === "hero" && JSON.stringify(u.vis.slice(1, 1 + u.ventet.length)) === JSON.stringify(u.ventet) && /^(kortsagt|section-produkt-smak)$/.test(u.vis[1 + u.ventet.length]), [u.vis, u.ventet]);
+      check("univers: shown slots lose the hidden-by-default class", u.nyShown === 0, u.nyShown);
+      check("univers: a slot with a source links to it", !!u.kilde && u.kilde[0] === "https://snl.no/mandel" && u.kilde[1] === "Kilde: snl.no" && u.kilde[2] === "_blank", u.kilde);
+      check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
+      check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
+      check("gate: produkt-hero.js steps aside for Mandelykke only", JSON.stringify(u.ph) === "[-1,0]", u.ph);
+      check("rhythm: heading, text and label on every spine sheet reach 4.5:1", u.ark.every((a) => a.slice(2).every((k) => k === null || k >= 4.5)), u.ark);
+      // a neighbouring sheet is either the same colour or clearly another one: no near-match that makes a hairline seam
+      const rgb = (c) => (String(c).match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      const naer = u.ark.slice(1).map((a, i) => [u.ark[i][0] + ">" + a[0], Math.max(...rgb(a[1]).map((v, j) => Math.abs(v - rgb(u.ark[i][1])[j])))]).filter(([, d]) => d > 0 && d < 12);
+      check("rhythm: no near-match colours between neighbouring sheets", naer.length === 0, naer);
+      check("rhythm: the spine is not one long cream scroll (at least four papers)", new Set(u.ark.map((a) => a[1])).size >= 4, u.ark.map((a) => a[0] + " " + a[1]));
+      if (u.soem !== null) check("rhythm: every colour change along the spine drips", u.soem.length === 0, u.soem);
+      check("rhythm: the world band switches to cream ink on a dark world, brown on orange", JSON.stringify(u.moerk) === '["lys",null]', u.moerk);
+    }
+    if (crop === "desktop") {
+      check("slots: a slot outside the jar's list is hidden (not just transparent)", r.outside, r);
+      if (r.uten !== null) check("slots: a slot with an empty source (data-nan-kilde=\"\") is hidden", r.uten, r);
+      check("slots: a slot with a source is shown", r.med, r);
+      check("slots: listed slots without a source gate stay", r.shown, r);
+      check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
+      check("day strip: six hours", r.items === 6, r.items);
+      check("day strip: exactly one current, Mandelykke", r.cur.length === 1 && /Mandelykke/.test(r.cur[0]), r.cur);
+      check("day strip: the five others link to /produkt/<slug>", r.links.length === 5 && r.links.every((h) => /^\/produkt\/[a-z-]+$/.test(h)) && !r.links.includes("/produkt/mandelykke"), r.links);
+      // the source gate is live: give skapning a source and run the gate again
+      const r2 = await p.evaluate(() => {
+        const e = document.querySelector('[data-nan-slot="skapning"]');
+        e.setAttribute("data-nan-kilde", "https://example.org/kilde");
+        const res = window.NanProduktunivers.applySlots(document, window.NanProduktunivers.produkter.mandelykke);
+        return { hidden: e.hidden, res };
+      });
+      check("slots: skapning with a source URL is shown", r2.hidden === false && r2.res.shown.includes("skapning") && r2.res.hidden.includes("historie"), r2);
+    } else {
+      check("mobil: day strip scrolls inside itself", r.stripScrolls === true, r);
+      check("mobil: spine adds no sideways page scroll", r.sw <= r.iw, [r.sw, r.iw]);
+      check("mobil: the strip starts at this jar's hour, without scrolling the page", r.curInView === true && r.scrollY === 0, [r.curInView, r.scrollY]);
+    }
+    await p.evaluate(() => { const s = document.querySelector("[data-nan-timer]"); if (s) s.scrollIntoView(); });
+    await p.screenshot({ path: path.join(out, "pu-timer-" + crop + ".png") });
+    await ctx.close();
+  }
+
+  await b.close(); srv.close();
+  console.log(fails ? fails + " check(s) failed" : "all checks passed");
+  process.exit(fails ? 1 : 0);
+})();

@@ -44,7 +44,7 @@ Each card shows the sources under **Faktasjekket**. To add a fact: add a source 
 
 ## Our own ingredients
 
-From the nutrition declarations: **Eldorado** (almonds, hazelnuts, cashews, coconut), **Freia** (cocoa powder),
+From the nutrition declarations: **Eldorado** (hazelnuts, cashews, coconut); almonds now come from a new supplier, origin California, Central Valley (confirmed 2 Dec 2026; supplier names are never shown on the site), **Freia** (cocoa powder),
 **Dansukker** (cane sugar). Growing countries confirmed so far: matcha (Japan), strawberries (grown in Slovakia,
 packed in Czech Republic), cocoa (Brazil). The rest: read the country of origin off the Eldorado bags and add it to `vaare`.
 
@@ -109,3 +109,33 @@ spleis.no (public JSON) ──► GitHub Action every ~10 min ──► data/spl
 - Webflow: add the embed div where the section should be, and in the site footer
   `<script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/webflow/spleis/spleis.js" defer></script>`
   (pin the commit, as with the globe; the data itself is read live from `main`).
+
+## Film (Dec 2026): the Nøtteverden preloader
+
+An 11-second printed-comic film that plays once per visit before the Nøtteverden hero: bee → bread → the Mandelykke
+kitchen → Helt Nøtta over the orchard → the hero itself. Spec `docs/superpowers/specs/2026-12-02-notteverden-film-design.md`,
+plan `docs/superpowers/plans/2026-12-02-notteverden-film.md`. Live since 3 Dec 2026; Webflow wiring, switch-off and
+rollback in `webflow/notteverden-film/README.md`.
+
+**Files**
+
+| File | Role |
+|---|---|
+| `src/notteverdenfilm.js` | entry: guard, overlay, skip button, hand-off |
+| `src/film/skudd.js` | the shot list: the film is whatever this list says |
+| `src/film/motor.js` | the shot engine: cuts (form, trekk, vindu, sky), pushes, two-shot lookahead, late-shot hand-off |
+| `src/film/vakt.js`, `overlevering.js`, `heltnotta.js` | when it plays; landing on the hero; Helt Nøtta living in the hero afterwards |
+| `src/plate.js` | layered art on a plate (shared with the product pages); `<picture>` with AVIF + WebP |
+| `webflow/notteverden-film/head.html` | the page-head guard (decides before first paint) |
+| `assets/notteverden-film/` | the finals, AVIF + WebP, each ≤200 KB |
+| `tools/film-finale.py`, `tools/film-kjokken.js` | export the finals from the Magnific masters (`art/notteverden-film/manifest.json`) |
+| `tools/film-test.js` | 47 checks; `--url <page>` runs them on staging or live |
+| `tools/film-opptak.js` | records the film to mp4 for review |
+
+**Retime a shot:** change its `varighet` in `src/film/skudd.js`. The cues and the total (`LENGDE`) follow. Then
+`npm run build:film`, `node tools/film-test.js <out-dir>` (the cue check holds every shot to its start ±0.4 s), and
+record it with `tools/film-opptak.js` to judge the pace.
+
+**Add a shot:** export its stills (AVIF + WebP, ≤200 KB, desktop 16:9 and mobile 9:16) into `assets/notteverden-film/`,
+add an entry to `SKUDD` with `inn` (how it arrives), `punkt` (the point the cut flies into) and `lag`, and keep the
+last entry the hero (`hero: true`). The coverage check fails if any frame shows paper or a box edge.

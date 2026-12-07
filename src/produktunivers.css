@@ -1,0 +1,103 @@
+/* Produktuniverset hero. Only active when the script found a config for the jar (.nan-pu on the section);
+   otherwise the Webflow template's own hero stays as it is. */
+.section-produkt-hero.nan-pu {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100svh, 980px);
+  /* dusk over the fjord: the sky is CSS, so the text has a background even before (or without) the art */
+  background: linear-gradient(180deg, #f6c3ad 0%, #ffb48a 34%, #ffd3b8 62%, #fbf7f3 100%);
+}
+.nan-pu .nan-pu-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.nan-pu .nan-pu-stage { overflow: hidden; }
+.nan-pu .nan-pu-plate { position: absolute; }
+.nan-pu .nan-pu-lag { position: absolute; }
+.nan-pu .nan-pu-lag picture { display: contents; }
+.nan-pu .nan-pu-lag img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nan-pu .nan-pu-lag--cover img { object-fit: cover; }
+.nan-pu .nan-pu-lag img.nan-pu-feil { visibility: hidden; }
+.nan-pu .section-produkt-hero_container { position: relative; z-index: 2; display: block; min-height: 0; }
+.nan-pu .section-produkt-hero_media { display: none; }
+.nan-pu .section-produkt-hero_text { max-width: 38%; }
+.nan-pu .section-produkt-hero_button { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 767px) {
+  /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
+     It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */
+  .section-produkt-hero.nan-pu { min-height: 0; }
+  .nan-pu .nan-pu-stage { position: relative; inset: auto; height: min(56svh, 500px); }
+  .nan-pu .section-produkt-hero_container { padding-top: 32px; }
+  .nan-pu .section-produkt-hero_text { max-width: none; }
+}
+/* the opening's loose pieces: almonds and their chaff (camel, with the orange plate printed 2 px off) */
+.nan-pu .nan-pu-mandel, .nan-pu .nan-pu-agn { position: absolute; left: 0; top: 0; z-index: 6; will-change: transform; }
+.nan-pu .nan-pu-mandel { background: center / contain no-repeat; }
+.nan-pu .nan-pu-agn { background: #c49a6c; border-radius: 50% 40% 55% 45%; border: 1.5px solid #5a3a1c; box-shadow: 2px 1.5px 0 rgba(255, 122, 42, .55); }
+
+/* the spine: a hidden slot stays hidden, whatever display Webflow gives the section */
+[data-nan-slot][hidden] { display: none !important; }
+
+/* the day strip: six skies in a row, printed like the cards (ink edge, hand-cut corners, a hard offset plate).
+   It scrolls inside itself on a phone; the page never scrolls sideways. */
+.nan-pu-timer { max-width: 100%; }
+.nan-pu-timer_liste { display: flex; gap: 18px; margin: 0; padding: 6px 14px 18px 4px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.nan-pu-timer_time { flex: 1 0 132px; scroll-snap-align: start; }
+.nan-pu-timer_lenke { display: flex; flex-direction: column; gap: 8px; min-height: 44px; color: #1b1108; text-decoration: none; }
+.nan-pu-timer_himmel {
+  display: block; aspect-ratio: 4 / 3; border: 2px solid #1b1108;
+  border-radius: var(--nan-kort-r, 12px 7px 14px 8px / 8px 13px 7px 12px);
+  box-shadow: 4px 5px 0 #1b1108; transition: transform .2s ease, box-shadow .2s ease;
+}
+.nan-pu-timer_etikett { font: 400 12px/1.3 "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #4c240c; }
+.nan-pu-timer_navn { font: 700 18px/1.15 "Recoleta", "Fraunces", Georgia, serif; }
+.nan-pu-timer_lenke:hover .nan-pu-timer_himmel, .nan-pu-timer_lenke:focus-visible .nan-pu-timer_himmel { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 #1b1108; }
+.nan-pu-timer_lenke:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 4px; }
+/* this jar's hour: the plate printed in its accent, and no hover lift (it is where you are) */
+.nan-pu-timer .is-naa .nan-pu-timer_himmel { box-shadow: 6px 7px 0 #ff7a2a; border-width: 3px; }
+.nan-pu-timer .is-naa .nan-pu-timer_lenke { cursor: default; }
+.nan-pu-timer .is-naa .nan-pu-timer_lenke:hover .nan-pu-timer_himmel { transform: none; }
+@media (prefers-reduced-motion: reduce) { .nan-pu-timer_himmel { transition: none; } }
+
+/* The spine's own sections (Produktunivers CMS). Webflow gives them .nan-pu-ny (display: none) until this script shows them;
+   the type uses the template's own classes (section-produkt_label, _heading, _big-text). */
+.nan-pu-seksjon { padding: clamp(56px, 9vw, 120px) 0; background: var(--_color-schemes---body-bg, #fffcfb); color: #1b1108; }
+.nan-pu-seksjon .w-richtext p, .nan-pu-seksjon .nan-pu-tekst p { max-width: 38em; margin: 0 0 1em; }
+.nan-pu-seksjon [data-nan-timer] { margin-top: 32px; }
+.nan-pu-kilde { margin: 24px 0 0; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
+.nan-pu-kilde a { color: inherit; text-underline-offset: 3px; }
+.nan-pu-kilde a:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 3px; }
+
+/* The spine's rhythm: every chapter is its own sheet of paper, and the site's drips (drips.js) melt each colour
+   into the next, so the page reads as a printed booklet, not a long cream scroll.
+     time      body cream (the six skies carry the colour)
+     felt      almond paper: the earth the almonds grow in
+     skapning  body cream, flowing into Hva er inni glasset
+     prosess   the jar's own world colour (orange for Mandelykke): the warm part, roasting and stone
+     skygge    brown: the shadow side, said in the dark
+     oppskrift almond paper with a printed recipe card
+     gave      body cream, flowing into Kort sagt
+   Body cream uses the site's own body colour, so a cream section next to the template's never makes a false seam. */
+.nan-pu-seksjon[data-nan-slot="felt"], .nan-pu-seksjon[data-nan-slot="oppskrift"] { background: #f5e0c6; }
+.nan-pu-seksjon[data-nan-slot="prosess"] { background: var(--w-mid, #ff7a2a); }
+.nan-pu-seksjon[data-nan-slot="prosess"] .section-produkt_heading { color: #1b1108; }
+/* a dark world (the script measures the band): the ink turns cream */
+.nan-pu-seksjon[data-nan-blekk="lys"], .nan-pu-seksjon[data-nan-blekk="lys"] .section-produkt_heading,
+.nan-pu-seksjon[data-nan-blekk="lys"] .section-produkt_label { color: #fbf7f3; }
+.nan-pu-seksjon[data-nan-slot="skygge"] { background: #5a3a1c; color: #fbf7f3; }
+.nan-pu-seksjon[data-nan-slot="skygge"] .section-produkt_heading { color: #fbf7f3; }
+.nan-pu-seksjon[data-nan-slot="skygge"] .section-produkt_label { color: #ffa169; }
+.nan-pu-seksjon[data-nan-slot="skygge"] .nan-pu-kilde a:focus-visible { outline-color: #ffa169; }
+/* the recipe is a card on the table: ink edge, hand-cut corners, the world's plate printed off-register */
+.nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container {
+  max-width: 46rem; box-sizing: border-box; padding: clamp(28px, 4vw, 48px);
+  background: #fbf7f3; border: 2px solid #1b1108;
+  border-radius: var(--nan-kort-r, 12px 7px 14px 8px / 8px 13px 7px 12px);
+  box-shadow: 7px 8px 0 var(--w-mid, #ff7a2a), 7px 8px 0 2px #1b1108;
+}
+.nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_heading { margin-bottom: 1.2rem; }
+.nan-pu-seksjon[data-nan-slot="gave"] .section-produkt_container { text-align: center; }
+.nan-pu-seksjon[data-nan-slot="gave"] .section-produkt_big-text { margin-left: auto; margin-right: auto; }
+@media (max-width: 767px) {
+  .nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container { margin: 0 16px; width: auto; box-shadow: 5px 6px 0 var(--w-mid, #ff7a2a), 5px 6px 0 2px #1b1108; }
+}
+/* the template's glass section paints nothing (the body shows through), so drips.js finds no colour to melt into the
+   world band below it. Where the universe runs, it paints the body cream it already looks like. */
+.section-produkt-hero.nan-pu ~ .section-produkt-glass { background-color: var(--_color-schemes---body-bg, #fffcfb); }

@@ -1,5 +1,5 @@
 /* Produkt-hero: what's on the label is thrown across the room and lands around the jar.
-   For the Webflow product template (/produkt/<slug>), section .section-produkt-hero.
+   For the Webflow product template (/product/<slug>), section .section-produkt-hero.
    Needs GSAP + MotionPathPlugin (loaded site-wide in Webflow). No blur: motion is shown the way the
    art direction asks for it, with ink speed lines and a double-printed colour plate that snaps into register
    when the piece lands. prefers-reduced-motion: pieces are simply placed, nothing moves.

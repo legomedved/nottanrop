@@ -1,0 +1,19 @@
+/* Nøtteverden film overlay. Above everything, including the nav; visible even while the head snippet hides the body. */
+#nvf { position: fixed; inset: 0; z-index: 2147483000; visibility: visible; background: #fbf7f3; overflow: hidden; }
+#nvf .nvf-scene { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; } /* its own stacking context: no shot layer can rise above the skip button */
+#nvf .nvf-skudd { position: absolute; inset: 0; overflow: hidden; }
+#nvf .nvf-plate { position: absolute; transform-origin: 0 0; }
+#nvf .nvf-lag { position: absolute; }
+#nvf .nvf-lag picture { display: contents; }
+#nvf .nvf-lag img, #nvf .nvf-lag video { display: block; width: 100%; height: 100%; object-fit: contain; }
+#nvf .nvf-lag--cover img, #nvf .nvf-lag--cover video { object-fit: cover; }
+#nvf .nvf-hopp {
+  position: absolute; right: 20px; bottom: 20px; z-index: 2; min-height: 44px; padding: 10px 18px;
+  border: 2px solid #1b1108; border-radius: 999px; background: #fbf7f3; color: #1b1108; cursor: pointer;
+  font: 700 13px/1 "Space Mono", ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 3px 3px 0 #1b1108;
+}
+#nvf .nvf-hopp:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 3px; }
+/* the hero's routes wait while the film plays, and draw in after the hand-off */
+.nh-nv.nvf-ruter-skjult .route, .nh-nv.nvf-ruter-skjult .route-ink, .nh-nv.nvf-ruter-skjult .tag,
+.nh-nv.nvf-ruter-skjult .mover, .nh-nv.nvf-ruter-skjult .pulse { opacity: 0; }

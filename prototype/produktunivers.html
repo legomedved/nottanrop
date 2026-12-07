@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produktuniverset – testside</title>
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 700; src: url(../node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2); }
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url(../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "Space Mono"; font-weight: 400; src: url(../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fffcfb; font-family: "DM Sans", system-ui, sans-serif; color: #4c240c; }
+  /* imitates the rebuilt Webflow product template hero (Task 7 builds the real one) */
+  .section-produkt-hero { background: linear-gradient(#ffe4d4, #fff1e9); padding: 96px 32px 64px; }
+  .section-produkt-hero_container { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .section-produkt-hero_eyebrow { font: 400 14px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; }
+  .section-produkt-hero_heading { font: 700 clamp(52px, 7vw, 104px)/.95 "Fraunces", Georgia, serif; color: #1b1108; margin: 16px 0; }
+  .section-produkt-hero_lead { font-size: 21px; margin: 0 0 24px; }
+  .section-produkt-hero_button { background: #1b1108; color: #fbf7f3; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
+  .section-produkt-hero_media img { width: min(360px, 70%); }
+  @media (max-width: 767px) { .section-produkt-hero { padding: 88px 20px 40px; } .section-produkt-hero_container { grid-template-columns: 1fr; } .section-produkt-hero_lead { font-size: 18px; } }
+  .rest { height: 60vh; display: grid; place-items: center; color: #c49a6c; font-family: "Space Mono"; }
+  /* the spine's sections, as Webflow will render them (Task 7 builds the real ones); text is sample text, not approved copy */
+  .slot { max-width: 1120px; margin: 0 auto; padding: 72px 32px; }
+  .slot h2 { font: 700 clamp(30px, 4vw, 48px)/1.05 "Fraunces", Georgia, serif; color: #1b1108; margin: 0 0 16px; }
+  .slot p { font-size: 18px; line-height: 1.55; max-width: 60ch; margin: 0 0 12px; }
+  .slot .eyebrow { font: 400 13px/1 "Space Mono"; letter-spacing: .1em; text-transform: uppercase; color: #cc6121; margin-bottom: 14px; }
+  .slot .plate-kommer { aspect-ratio: 16 / 7; border: 2px dashed #c49a6c; border-radius: 12px 7px 14px 8px; display: grid; place-items: center; font: 400 13px "Space Mono"; color: #c49a6c; margin-top: 20px; }
+  .ingr { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 24px; }
+  .ingr div { display: flex; gap: 16px; align-items: center; max-width: 380px; }
+  .ingr img { width: 80px; height: 80px; }
+  @media (max-width: 767px) { .slot { padding: 48px 20px; } }
+  .nan-pu-ny { display: none; } /* as the Webflow class */
+  /* the Webflow template's section type, as its CSS gives it (Space Mono stands in for Dmmono, Fraunces for Recoleta) */
+  .section-produkt_container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-produkt_label { font: 400 .8rem "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .8rem; }
+  .section-produkt_heading { font: 700 3.4rem/1.05 "Fraunces", Georgia, serif; letter-spacing: -.01em; color: #663010; margin: 0 0 2.1rem; }
+  .section-produkt_big-text { max-width: 46rem; margin: 0; font-size: 1.5rem; line-height: 1.45; }
+  @media (max-width: 767px) { .section-produkt_heading { font-size: 2.4rem; } .section-produkt_big-text { font-size: 1.2rem; } .section-produkt_container { padding: 0 20px; } }
+</style>
+</head>
+<body>
+<section class="section-produkt-hero" id="hero">
+  <div class="section-produkt-hero_container">
+    <div class="section-produkt-hero_text">
+      <div class="section-produkt-hero_eyebrow">Håndlaget ved Oslofjorden</div>
+      <h1 class="section-produkt-hero_heading" id="navn">Mandelykke</h1>
+      <p class="section-produkt-hero_lead" id="kort">100% mandelsmør, 0% tull.</p>
+      <a class="section-produkt-hero_button" href="#">Kjøp</a>
+    </div>
+    <div class="section-produkt-hero_media"><img id="glass" src="https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb2070e/6b086e27af8603712b0c03fb_6b086ddd4f39a731ff8aa3c0_nan-mandelykke-klistremerke-820.webp" alt="Mandelykke"></div>
+  </div>
+</section>
+<!-- the template's own sections, in the Webflow order: Kort sagt (no slot), the jar card grid (slot ingredienser), the old story (slot historie) -->
+<section class="slot" id="kortsagt">
+  <h2>Kort sagt</h2>
+  <p>(Kort sagt: ingen slot, blir stående under ryggraden for alle glass)</p>
+</section>
+<section class="slot" data-nan-slot="ingredienser">
+  <div class="eyebrow">Ingredienser</div>
+  <h2>To ting. Det er alt.</h2>
+  <div class="ingr">
+    <div><img src="../assets/nan-ill-mandel-160.webp" alt=""><p><b>Mandel.</b> (eksempeltekst) Hele smaken.</p></div>
+    <div><img src="../assets/nan-ill-salt-160.webp" alt=""><p><b>Salt.</b> (eksempeltekst) Så du kjenner den.</p></div>
+  </div>
+</section>
+<section class="slot" data-nan-slot="historie">
+  <h2>Fra nøtt til glass</h2>
+  <p>(den gamle historie-seksjonen: Mandelykke bruker felt og prosess i stedet, så den skal være skjult)</p>
+</section>
+<!-- the Produktunivers CMS list (Webflow: a collection list with class nan-pu-ny, one item per jar) -->
+<div class="nan-pu-ny" id="univers">
+  <div data-nan-univers="sunntella">
+    <section class="slot nan-pu-ny" data-nan-slot="time"><h2>(Sunntellas time: skal fjernes på Mandelykke)</h2><div data-nan-timer></div></section>
+  </div>
+  <div data-nan-univers="mandelykke">
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="time">
+      <div class="section-produkt_container"><div class="section-produkt_label">Timen</div>
+      <h2 class="section-produkt_heading">Hvert glass har sin time</h2>
+      <p class="section-produkt_big-text">(eksempeltekst) Seks glass, seks tider på døgnet.</p>
+      <div data-nan-timer></div></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="felt" data-nan-kilde="https://snl.no/mandel">
+      <div class="section-produkt_container"><div class="section-produkt_label">Feltet</div>
+      <h2 class="section-produkt_heading">Central Valley, California</h2>
+      <p class="section-produkt_big-text">(eksempeltekst) Mandlene vokser i California, i Central Valley.</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="skapning" data-nan-kilde="">
+      <div class="section-produkt_container"><div class="section-produkt_label">Skapningen</div>
+      <h2 class="section-produkt_heading">Honningbien</h2>
+      <p class="section-produkt_big-text">(skjult til faktaen har en kilde)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="prosess">
+      <div class="section-produkt_container"><div class="section-produkt_label">Slik lages det</div>
+      <h2 class="section-produkt_heading">Ristet, skilt, kvernet</h2>
+      <div class="section-produkt_big-text w-richtext"><p>(eksempeltekst) Så går de på stein i elleve timer, om natten.</p></div></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="skygge" data-nan-kilde="https://example.org/kilde">
+      <div class="section-produkt_container"><div class="section-produkt_label">Skyggesiden</div>
+      <h2 class="section-produkt_heading">Det koster vann</h2>
+      <div class="section-produkt_big-text w-richtext"><p>(eksempeltekst)</p></div></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="oppskrift">
+      <div class="section-produkt_container"><div class="section-produkt_label">Oppskrift</div>
+      <h2 class="section-produkt_heading">En helt vanlig tirsdag</h2>
+      <p class="section-produkt_big-text">(eksempeltekst)</p></div>
+    </section>
+    <section class="nan-pu-seksjon nan-pu-ny" data-nan-slot="gave">
+      <div class="section-produkt_container"><div class="section-produkt_label">Gave</div>
+      <h2 class="section-produkt_heading">Ta med et glass</h2>
+      <p class="section-produkt_big-text">(eksempeltekst, ingen knapp)</p></div>
+    </section>
+  </div>
+</div>
+<div class="rest">(resten av produktsiden)</div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  var slug = new URLSearchParams(location.search).get("p") || "mandelykke";
+  document.getElementById("hero").setAttribute("data-nan-produkt", slug);
+  window.NAN_PU_BASE = "../";
+</script>
+<script src="../dist/produktunivers.min.js"></script>
+</body>
+</html>
