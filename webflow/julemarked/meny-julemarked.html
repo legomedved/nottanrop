@@ -1,0 +1,30 @@
+<!-- Midlertidig (til og med 13. des 2026): legger «Julemarked» øverst i Utforsk i mobilmenyen (nan-meny.js).
+     Ligger som HtmlEmbed i nav-komponenten. Fjernes etter siste marked sammen med lenkene merket data-midlertidig="julemarked". -->
+<script>
+(function () {
+  function leggI(u) {
+    if (u.querySelector('[data-midlertidig="julemarked"]')) return;
+    var kilde = u.querySelector('a.nm-utforsk_rad[href="/fjordnotater"]') || u.querySelector('a.nm-utforsk_rad');
+    if (!kilde) return;
+    var a = kilde.cloneNode(true);
+    a.setAttribute('href', '/julemarked');
+    a.setAttribute('data-midlertidig', 'julemarked');
+    a.removeAttribute('aria-current');
+    if (location.pathname.replace(/\/$/, '') === '/julemarked') a.setAttribute('aria-current', 'page');
+    var t = a.querySelector('.nm-utforsk_tittel .nm-lenke') || a.querySelector('.nm-utforsk_tittel');
+    var s = a.querySelector('.nm-utforsk_tekst');
+    if (t) t.textContent = 'Julemarked';
+    if (s) s.textContent = 'Haneborg gård og Vippa, 12.–13. des';
+    u.insertBefore(a, u.firstChild);
+  }
+  function legg() {
+    var alle = document.querySelectorAll('.nm-utforsk');
+    for (var i = 0; i < alle.length; i++) leggI(alle[i]);
+    return alle.length > 0;
+  }
+  legg();
+  var o = new MutationObserver(legg);
+  o.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { o.disconnect(); }, 15000);
+})();
+</script>

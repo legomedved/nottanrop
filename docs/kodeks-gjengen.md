@@ -287,9 +287,9 @@ A winter version of the family-line hanging pose, made for the season. **Not for
 
 **Place on the site:** the julemarked page [decided 7 Dec 2026]. The homepage hero stays unchanged.
 
-- Webflow page "Julemarked", slug `/julemarked`, id `6b1646253c47deed79302e8a`. **Draft, not published.** Built as a duplicate of Presse (nav, hero, drip, `section-enkel`, footer); world `page_wrapper verden-fjord`.
+- Webflow page "Julemarked", slug `/julemarked`, id `6b1646253c47deed79302e8a`. Not a draft; published to **staging only** (nottanrop-staging.webflow.io) on 7 Dec 2026, not to the custom domains. Built as a duplicate of Presse (nav, hero, drip, `section-enkel`, footer).
 - Banner: the fjord mock re-encoded to 1440×750 WebP, 186 KB, Webflow asset `6b164632f5bce20827eddb04` (`nan-ill-julemarked-helt-notta-vinter-1440.webp`). Classes `julemarked_art` (figure) and `julemarked_art-img` (16:8.3 on desktop, 4:3 from 767 px down, focus 70 % so Helt Nøtta stays in frame). Also the page's share image.
-- Hero in the fjord world: Presse's `Hot Pink` combos are bound to the fixed template orange and ignore the world, so the hero uses page-made combos instead. These are `Section` + `Verden Bunn` (background `verden-bunn`, padding-bottom 0 so no band of hero colour sits under the drip) and `SVG Drip` + `Verden Bunn` (colour `verden-bunn`). The H1 and lead take `Verden Tekst` (colour `verden-tekst`). The global `Hot Pink` styles are untouched. Bunn, not midt, because the fjord world's text is white (`orange-white #fffcfb`). White on midt `#98b8af` is about 2:1 and fails; on bunn `#4c5c57` it is about 7:1 [calculated]. Verified in a Designer snapshot on 7 Dec 2026.
+- Hero colour: Christmas red, world `page_wrapper verden-noed` (the brand's emergency red, not Sunntella's product world) [decided 7 Dec 2026]. The hero keeps Presse's `Section` + `Hot Pink` and `SVG Drip` + `Hot Pink`. **Don't replace them:** the site's custom code makes `.section.hot-pink` follow the page world (gradient `--w-top/--w-mid/--w-bot`, grain in soft-light, text colours, drip padding). The Designer doesn't run that code, so its snapshots show the template orange; only the published page shows the truth. An attempt with page-made combos took the hero out of the system (flat grey grain on staging) and was removed.
 - Alt text: «Ekornhelten Helt Nøtta henger i en snødekt grein over Oslofjorden i vinterskumringen, med et glass Mandelykke i poten.»
 - Facts on the page, each from the inbox:
   - Haneborg gård, Drøbak: Sat 12 + Sun 13 Dec confirmed by Ane Johnsen 11 Nov. Hours 10–16 from her 16 Oct invite to all exhibitors (not restated in the confirmation). In «Markedet» behind the farm shop, entrance through the shop.
@@ -297,4 +297,10 @@ A winter version of the family-line hanging pose, made for the season. **Not for
   - What we bring: Mandelykke, Sunntella, Cashewdrøm, special editions of new flavours and gift packs (our own words to Haneborg, 11 Nov).
 - Both markets are the same weekend. The page does not say who stands where.
 - Not on the page: prices, tasting, the Ringsaker (4–5 Dec) and Ås (5 Dec) markets, which are past. Schrader never answered.
-- After 13 Dec: unpublish or set back to draft.
+- **Temporary site-wide access** (until the last market, 13 Dec) [decided 7 Dec 2026]. Everything is marked `data-midlertidig="julemarked"`:
+  - nav component: «Julemarked» first among the main links (desktop);
+  - footer component: «Julemarked» in Utforsk, above Fjordnotater;
+  - mobile menu: it is built by `webflow/meny/nan-meny.js`, so an HtmlEmbed in the nav component (`webflow/julemarked/meny-julemarked.html`) clones the Fjordnotater row to the top of Utforsk, borrowing its icon;
+  - fullscreen_menu component: a «Julemarked» Fs Link, which never shows because the old menu is hidden. Remove it with the rest.
+  - The nav topbar text is rewritten by site script, so it is not used.
+- After 13 Dec: remove the four `data-midlertidig="julemarked"` elements, set the page back to draft, publish.
