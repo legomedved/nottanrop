@@ -68,6 +68,8 @@ as it is. What changes is scale and order.
 - **Phone [call]:** the order becomes headline clipping → the three jars, big, side by side and slightly overlapping
   across the full width → «Tre glass. Uten palmeolje.» → the story. The story clippings get smaller, two to a row, and
   the decorative newspaper column is left out on phones, where it made most of the mess.
+  Decided by Lego (7 Dec 2026, "hidden on phones"), knowing he had earlier asked for the column's verbatim Om oss
+  text to stay: it stays on desktop and large tablets, hidden at 860 px and below.
 - **[call] Each jar links to its product page**, since the hero's job is now to send people to the jars. Each link is
   named after the jar.
 - Unchanged: the paste-up animation, reduced motion showing the finished board, the 12 px text floor for captions, and
