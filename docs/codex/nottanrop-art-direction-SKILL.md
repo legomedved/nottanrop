@@ -68,7 +68,7 @@ The colour tokens are defined in `nottanrop-brand`. Here they act as printing in
 | Morning sky | orange-lightest → mango-lighter → green-lighter | [proposed] |
 
 Rules:
-- A **product's accent** colour appears in an illustration only when that product is in the scene (a jar, a spread, a drip).
+- A **product's accent** colour appears in an illustration only when that product is in the scene (a jar or a spread).
 - No new hex values. If a shade is missing, use the 8-step ramp maths in `nottanrop-brand`.
 - Print CMYK values are unproofed conversions. Proof before any print run.
 
@@ -221,7 +221,7 @@ All icons share one grid, stroke and offset. Draw them as a set, never one at a 
 
 ## 8. Stickers and photography
 
-- **Product jars as stickers:** a white border plus an organic outer border in the product's colour, shaped like a spread with drips. These drip stickers replace the old cut-outs as product images in the website CMS. [decided]
+- **Product jars as stickers:** a warm-white die-cut border (#FFFCF6), a thin brown-darkest outline, the jar's accent as an off-register plate peeking out, a small print shadow, and a mild, warm riso print on the real photo (grain, halftone only in the darks, label white warmed to paper). No drips. Made by `tools/glass_klistremerke.py`. [decided 7 Dec 2026: "drips gone for good", "mild riso, warm colors"; replaces the drip sticker]
 - **Risograph photo treatment** suits market and event photos. It doesn't suit product shots. [decided]
 - Collage elements are cut from **real photographs** and recoloured (risograph or duotone), not painted. [decided]
 - Comic illustration and photo-collage can share a page, but not the same frame. Keep a clean edge or some space between them. [proposed]
