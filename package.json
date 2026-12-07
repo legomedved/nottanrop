@@ -8,7 +8,7 @@
     "carousel:del2": "node carousel/del2.js",
     "build:globus": "esbuild src/nottekart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/nottekart.min.js",
     "build:butikkart": "esbuild src/butikkart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/butikkart.min.js",
-    "build:kjokken": "esbuild src/kj-hero.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/kjokken.min.js"
+    "build:kjokken": "esbuild src/kjokken.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/kjokken.min.js"
   },
   "repository": {
     "type": "git",

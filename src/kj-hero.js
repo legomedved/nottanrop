@@ -6,8 +6,7 @@
   Art: assets/kjokken/, made by art/nottekjokkenet/trykk.py from the Magnific master (see that file).
   Without this script the old Webflow hero stays as it was.
 
-  Load on the Nøttekjøkkenet page:
-    <script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/dist/kjokken.min.js" defer></script>
+  Run from src/kjokken.js (the page's one script, dist/kjokken.min.js).
 */
 import css from "./kj-hero.css";
 
@@ -71,9 +70,3 @@ export function kjokkenHero(assets) {
     mal.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });
 }
-
-// assets live next to the script: .../dist/kjokken.min.js → .../assets/
-const me = document.currentScript && document.currentScript.src;
-const ASSETS = me ? me.replace(/dist\/[^/]*$/, "assets/") : "/assets/";
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => kjokkenHero(ASSETS));
-else kjokkenHero(ASSETS);

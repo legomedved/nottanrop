@@ -60,7 +60,23 @@ They clash with the stamp cards in "Utforsk mer" just below.
 Not yet looked at. Same language: ingredients as a typed card, steps with riso-numbered circles, print button
 that actually prints a clean card.
 
-## 5. Bottom of the page
+## 5. Byttebordet — «Omregningstabell nr. 1» (built, not yet on staging)
+
+The first piece of Nøttelaben (`docs/nottelaben.md`), placed between the recipe cards and «Utforsk mer» (`#byttebordet`).
+- A 1965 conversion chart on almond paper (sibling of the hero sheet): slug line, a red «Utkast · ikke testet ennå»
+  stamp, a **regnestav** (slide rule: 25–500 g, a glass cursor with a red hairline, the inked part in orange halftone)
+  that sets how much the recipe asks for, **index-card tabs** per jar, and a table: *Oppskriften sier → Bruk → Juster*,
+  with «Prøv i» chips naming the draft recipes. Below: «Seks regler ved benken» in riso-numbered circles, sources line
+  and the allergen link.
+- Nine swaps: two kinds of peanut butter, ground almonds, tahini → Mandelykke; chocolate-hazelnut spread → Sunntella;
+  pistachio cream → Pistasjel; vanilla in whipped cream → Cashewdrøm (fixed 2–3 tbsp per 3 dl); butter in cinnamon
+  filling → ⅔ Mandelykke + ⅓ margarine; peanut-butter cookies flagged «Ikke et rent bytte».
+- **Data:** `src/kjokken.json` (`krukker`, `bytter`, `regler`, `oppskrifter`), all `status: utkast`. No claim about
+  Cashewdrøm's sweetness: the product table on main lists no sugar for it.
+- **Files:** `src/kj-bytte.js`, `src/kj-bytte.css`; the page entry is now `src/kjokken.js` (hero + Byttebordet →
+  `dist/kjokken.min.js`, 37.6 KB). Test: `node tools/kj-bytte-test.js <out-dir>`.
+
+## 6. Bottom of the page
 
 "Utforsk mer" (stamp cards) is already at standard. Check that the footer drip uses the same world colour as the
 top of the page (decided rule).

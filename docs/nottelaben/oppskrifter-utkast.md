@@ -26,7 +26,7 @@ Every recipe below is marked **UTKAST – ikke testet i kjøkkenet**.
 | S8 | **Baking: almond butter does not swap cleanly for PB in cookies.** ATK/Cook's Illustrated tested almond and cashew butter in a peanut butter cookie. Neither worked as a direct swap: the almond version spread more and tasted bitter from the skins *(search snippet only, page not opened)*. For quick breads, muffins and fillings, 1:1 is a reasonable starting point. For cookies, expect more spread: chill the dough or add a little flour. | ATK "Swapping nut butters" (snippet). |
 | S9 | **Whipped cream: add nut butter last, keep everything cold, and use little.** Foam stability comes from partially coalesced fat that traps air. "Substituting liquid vegetable oils for solid fats in whipped cream destabilizes its structure." Cream foams best stored at 0–4 °C, and over-whipping makes the fat coalesce fully and the foam collapse. Practical rule: whip the cream to soft peaks, loosen the nut butter with a little of the whipped cream, then fold it in. Cashewdrøm has coconut fat, which is solid when cold, so it is probably gentler on the foam than a pure, oily nut butter. **This last point is a hypothesis and must be tested.** | Dabo et al. 2024, *Molecules* (PMC11678082); Wikipedia "Whipped cream"; Zeng et al. 2022, *Foods* (PMC9102422). |
 | S10 | **Starch puddings must boil.** Cornstarch pudding is a "custard set with starch" instead of eggs. ATK found cornstarch the best thickener and stressed cooking until bubbling *(search snippet only)*. Add Sunntella **off the heat** after the boil (see S7). | Wikipedia "Chocolate pudding" + ATK snippet. |
-| S11 | **Sweetness map.** Only Mandelykke is unsweetened. Sunntella, Cashewdrøm and Pistasjel are sweet, so cut the sugar in the base recipe when you use them. In savoury dishes, Cashewdrøm adds both coconut and sweetness: fine in a mild korma, wrong in tarator or romesco. | Product spec. |
+| S11 | **Sweetness map.** Mandelykke is almonds and salt only. Sunntella and Pistasjel contain cane sugar, so cut the sugar in the base recipe when you use them. **Cashewdrøm: the product table (docs/overlevering-kart.md on main) lists cashew and coconut, no sugar. Whether it is sweetened is not confirmed; check the label before writing about its sweetness.** In savoury dishes Cashewdrøm adds coconut: fine in a mild korma, probably wrong in tarator or romesco. | Product table on main (corrected 7 Dec). |
 | S12 | **Allergen rule.** Almonds, hazelnuts, cashews and pistachios all fall under "Nøtter" in the EU/Norway list of 14 allergens, and the type of nut must be named. Peanut is a separate category. Oats count among the gluten cereals. Coconut and cocoa are **not** on the list. Mandelykke is a **peanut-free** alternative, but it is still a tree nut. | Mattilsynet "De 14 allergenene"; Wikipedia "Almond butter". |
 
 ---
@@ -171,7 +171,7 @@ Also dropped: **havrekjeks** (no source pages reachable), **overnight oats** (to
   2. Tilsett blomkål, potet og vann. Småkok under lokk i 12 min.
   3. Visp Mandelykke og yoghurt glatt og rør det inn på **lav** varme. Plantebasert yoghurt kan skille seg hvis det koker kraftig **[praksis, ikke kildebelagt]**.
   4. Tilsett ertene og la det trekke i 5 min. Smak til med salt og garam masala.
-- **Bytte og tips:** For en søtere, kokospreget «britisk» korma kan du bytte Mandelykke med Cashewdrøm (den inneholder kokos og sukker). Kutt da all annen sødme. Ikke vegansk: bruk vanlig yoghurt og en skje fløte til slutt.
+- **Bytte og tips:** For en søtere, kokospreget «britisk» korma kan du bytte Mandelykke med Cashewdrøm (den inneholder kokos; om den er søtet, er ikke bekreftet, så smak til sødmen). Ikke vegansk: bruk vanlig yoghurt og en skje fløte til slutt.
 - **Allergener:** nøtter (mandel; kasjunøtt i varianten), soya hvis du bruker soyayoghurt. Naan inneholder hvete.
 - **Kost:** vegansk · glutenfri (med ris)
 
@@ -200,7 +200,7 @@ Also dropped: **havrekjeks** (no source pages reachable), **overnight oats** (to
   - Tilslørte bondepiker lages av kakesmuler eller støtt kavring brunet med sukker, lagt i lag med syltetøy, ofte eplemos, og krem (SNL «tilslørte bondepiker»).
   - Kremteknikk: Krem holder seg fordi delvis sammensmeltede fettkuler danner et nettverk rundt luftboblene. Kremen blir best når alt er kaldt (Wikipedia «Whipped cream»), helst 0–4 °C. Overpisking får fettet til å klumpe og skummet til å falle (Dabo et al. 2024).
   - Det viktigste for oss: **flytende oljer i stedet for fast fett gjør kremstrukturen svakere** (Dabo et al. 2024). Nøttesmør inneholder mye flytende olje. Derfor: lite mengde, tilsettes **til slutt**, og alt holdes kaldt.
-- **Hva krukka gjør:** Smak og sødme. Cashewdrøm erstatter sukker og vanilje i kremen.
+- **Hva krukka gjør:** Smak (cashew og kokos). Om den også erstatter sukkeret, avhenger av om Cashewdrøm er søtet, og det er ikke bekreftet. Smak til med sukker.
 - **Ingredienser (4 pers.):**
   - Krem: 300 ml vispbar plantebasert kremfløte, godt kald (alternativt fettlaget fra 2 bokser kokosmelk, kjølt over natten), 3 ss Cashewdrøm (ca. 50 g) i romtemperatur.
   - Bondepiker: 800 g syrlige epler, 2 ss sukker, ½ dl vann, 150 g kavring (knust), 2 ss sukker, 2 ss plantemargarin.

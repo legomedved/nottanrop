@@ -1,0 +1,137 @@
+{
+  "_les_meg": "UTKAST. Én kilde for Nøttekjøkkenet: byttebordet, reglene og oppskriftsregisteret. Alt har status 'utkast' til Barbora har laget det i prøvekjøkkenet; da blir det 'testet', og først etter det 'publisert'. 'grunnlag' peker på reglene S1–S12 i docs/nottelaben/oppskrifter-utkast.md, der kildene står. 'praksis' = vanlig kjøkkenpraksis uten åpnet kilde. Varedeklarasjonene (docs/overlevering-kart.md på main): Mandelykke = mandler og salt; Sunntella og Pistasjel har rørsukker; for Cashewdrøm står ikke sukker oppført der, så vi sier ingenting om sødmen. Ikke gjett her.",
+  "krukker": {
+    "mandelykke": { "navn": "Mandelykke", "farge": "#ff7a2a", "blekk": "#1b1108" },
+    "sunntella": { "navn": "Sunntella", "farge": "#e23c2e", "blekk": "#fbf7f3" },
+    "cashewdrom": { "navn": "Cashewdrøm", "farge": "#bee6db", "blekk": "#1b1108" },
+    "pistasjel": { "navn": "Pistasjel", "farge": "#b8be6e", "blekk": "#1b1108" }
+  },
+  "bytter": [
+    {
+      "id": "pb-naturell",
+      "fra": "Peanøttsmør, naturelt",
+      "fraNotat": "bare peanøtter og salt",
+      "til": "mandelykke",
+      "faktor": 1,
+      "juster": "Ingenting, bortsett fra saltet. Mandelykke er saltet, så smak før du salter.",
+      "brukI": ["gado-gado", "maafe", "kalde-nudler"],
+      "grunnlag": ["S1", "S3"],
+      "status": "utkast"
+    },
+    {
+      "id": "pb-butikk",
+      "fra": "Peanøttsmør fra butikken",
+      "fraNotat": "ofte med sukker og tilsatt fett",
+      "til": "mandelykke",
+      "faktor": 1,
+      "tillegg": { "min": 1, "maks": 2, "enhet": "ts", "hva": "sukker", "per": 100 },
+      "juster": "Mandelykke er bare mandler og salt. Legg til litt sukker hvis oppskriften er skrevet for søtet peanøttsmør.",
+      "brukI": ["gado-gado", "maafe"],
+      "grunnlag": ["S2"],
+      "status": "utkast"
+    },
+    {
+      "id": "malte-mandler",
+      "fra": "Malte, ristede mandler",
+      "fraNotat": "i saus og gryte",
+      "til": "mandelykke",
+      "faktor": 1,
+      "juster": "Mandelykke er ristet. Ajo blanco blir lys beige, ikke kritthvit.",
+      "brukI": ["romesco", "ajo-blanco", "korma"],
+      "grunnlag": ["S1"],
+      "status": "utkast"
+    },
+    {
+      "id": "tahini",
+      "fra": "Tahini",
+      "fraNotat": "i dressing og dipp",
+      "til": "mandelykke",
+      "faktor": 1,
+      "juster": "Samme metode: sitron, hvitløk og vann, litt om gangen. Smaken blir ristet mandel i stedet for sesam.",
+      "brukI": ["tarator", "kalde-nudler"],
+      "grunnlag": ["S6"],
+      "status": "utkast"
+    },
+    {
+      "id": "sjokokrem",
+      "fra": "Sjokolade-hasselnøttkrem",
+      "fraNotat": "fra et annet glass",
+      "til": "sunntella",
+      "faktor": 1,
+      "juster": "I kokte desserter: rør den inn etter at kjelen er tatt av platen.",
+      "brukI": ["sjokoladepudding", "bicerin"],
+      "grunnlag": ["S10"],
+      "status": "utkast"
+    },
+    {
+      "id": "pistasjkrem",
+      "fra": "Pistasjkrem",
+      "fraNotat": "crema di pistacchio",
+      "til": "pistasjel",
+      "faktor": 1,
+      "juster": "Skal den renne over is? Sett glasset i varmt vann et par minutter.",
+      "brukI": ["affogato", "dubai-sjokolade"],
+      "grunnlag": [],
+      "status": "utkast"
+    },
+    {
+      "id": "krem",
+      "fra": "Vanilje i pisket krem",
+      "fraNotat": "per 3 dl kremfløte",
+      "til": "cashewdrom",
+      "fast": { "min": 2, "maks": 3, "enhet": "ss" },
+      "juster": "Pisk fløten kald til myke topper. Rør krukka løs med litt krem og vend den inn til slutt. Ikke pisk mer.",
+      "brukI": ["krem-bondepiker"],
+      "grunnlag": ["S9"],
+      "status": "utkast"
+    },
+    {
+      "id": "smor-fyll",
+      "fra": "Smør i kanelfyll",
+      "fraNotat": "boller og snurrer",
+      "til": "mandelykke",
+      "faktor": 0.6667,
+      "rest": { "faktor": 0.3333, "hva": "plantemargarin" },
+      "juster": "Nøttefyll tar fort farge. Følg med de siste minuttene i ovnen.",
+      "brukI": ["skillingsboller"],
+      "grunnlag": [],
+      "status": "utkast"
+    },
+    {
+      "id": "pb-kaker",
+      "fra": "Peanøttsmør i småkaker",
+      "fraNotat": "deig med gaffelmønster",
+      "til": "mandelykke",
+      "faktor": 1,
+      "advarsel": "Ikke et rent bytte",
+      "juster": "Deig med mandelsmør flyter mer ut i ovnen. Kjøl deigen i 30 minutter før steking, og prøv ett brett først.",
+      "brukI": [],
+      "grunnlag": ["S8"],
+      "status": "usikker"
+    }
+  ],
+  "regler": [
+    { "id": "S4", "tittel": "Rør i glasset", "tekst": "Oljen legger seg øverst, for det er ikke tilsatt noe som holder den nede. Rør godt, og bruk glasset i romtemperatur." },
+    { "id": "S5", "tittel": "Spe med varmt", "tekst": "Varmt vann eller kraft, en skvett av gangen. Pastaen kan stivne et øyeblikk før den slipper. Bare fortsett å røre.", "praksis": true },
+    { "id": "S6", "tittel": "Syre og vann blir dressing", "tekst": "Sitron, hvitløk og vann gjør en skje nøttesmør til en blank saus. Mindre vann gir dipp, mer gir dressing." },
+    { "id": "S7", "tittel": "Sent og svakt", "tekst": "Visp nøttesmøret ut i litt varm væske først, rør det inn mot slutten og la det bare småkoke. Det setter seg lett i bunnen.", "praksis": true },
+    { "id": "S11", "tittel": "Kutt sukkeret", "tekst": "Mandelykke er bare mandler og salt. Sunntella og Pistasjel har rørsukker, så ta ned sukkeret i oppskriften." },
+    { "id": "S3", "tittel": "Smak før du salter", "tekst": "Mandelykke er saltet. Smak på retten før du tar i salt, soyasaus eller miso." }
+  ],
+  "oppskrifter": [
+    { "id": "gado-gado", "tittel": "Gado-gado med Mandelykke-saus", "krukker": ["mandelykke"], "kategori": "middag", "tid": "ca. 45 min", "kost": ["vegansk uten egg"], "status": "utkast" },
+    { "id": "maafe", "tittel": "Maafe med søtpotet og kål", "krukker": ["mandelykke"], "kategori": "middag", "tid": "ca. 1 t", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "romesco", "tittel": "Romesco med Mandelykke", "krukker": ["mandelykke"], "kategori": "dip og saus", "tid": "ca. 50 min", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "ajo-blanco", "tittel": "Ajo blanco", "krukker": ["mandelykke"], "kategori": "middag", "tid": "15 min + kjøling", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "tarator", "tittel": "Tarator med Mandelykke", "krukker": ["mandelykke"], "kategori": "dressing", "tid": "10 min", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "kalde-nudler", "tittel": "Kalde nudler med Mandelykke", "krukker": ["mandelykke"], "kategori": "middag", "tid": "20 min", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "korma", "tittel": "Grønnsakskorma med Mandelykke", "krukker": ["mandelykke", "cashewdrom"], "kategori": "middag", "tid": "ca. 45 min", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "sjokoladepudding", "tittel": "Sjokoladepudding med Sunntella", "krukker": ["sunntella"], "kategori": "dessert", "tid": "15 min + 2 t", "kost": ["vegansk"], "status": "utkast" },
+    { "id": "krem-bondepiker", "tittel": "Krem med Cashewdrøm på tilslørte bondepiker", "krukker": ["cashewdrom"], "kategori": "dessert", "tid": "ca. 40 min", "kost": ["vegansk med melkefri kavring"], "status": "utkast" },
+    { "id": "affogato", "tittel": "Affogato med Pistasjel", "krukker": ["pistasjel"], "kategori": "dessert", "tid": "5 min", "kost": ["vegansk med plantebasert is"], "status": "utkast" },
+    { "id": "dubai-sjokolade", "tittel": "Hjemmelaget «Dubai-sjokolade»", "krukker": ["pistasjel"], "kategori": "snacks", "tid": "45 min + 1 t", "kost": ["vegansk med melkefri sjokolade"], "status": "utkast" },
+    { "id": "bicerin", "tittel": "Bicerin med Sunntella", "krukker": ["sunntella"], "kategori": "drikke", "tid": "15 min", "kost": ["vegansk med melkefri sjokolade"], "status": "utkast" },
+    { "id": "skillingsboller", "tittel": "Skillingsboller med Mandelykke", "krukker": ["mandelykke"], "kategori": "bakverk", "tid": "ca. 2 t", "kost": ["vegansk med melkefri margarin"], "status": "utkast" },
+    { "id": "sveler", "tittel": "Sveler med Mandelykke-smørkrem", "krukker": ["mandelykke"], "kategori": "bakverk", "tid": "1 t", "kost": ["vegetar"], "status": "utkast" }
+  ]
+}
