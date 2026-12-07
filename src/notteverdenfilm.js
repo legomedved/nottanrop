@@ -9,6 +9,7 @@ import { skalSpille, merkSett } from "./film/vakt.js";
 import { spillFilm } from "./film/motor.js";
 import { SKUDD } from "./film/skudd.js";
 import { bosettHeltNotta } from "./film/heltnotta.js";
+import { bosettNotteskrike } from "./film/notteskrike.js";
 
 const VERSJON = "0.1.0";
 const scriptSrc = document.currentScript && document.currentScript.src;
@@ -26,7 +27,9 @@ function bosett(hero, etter) {
   if (!svg || svg.querySelector(".nvf-heltnotta")) return null;
   const lek = new URLSearchParams(location.search).get("lek") || window.NAN_HELTNOTTA_LEK || "leken";
   const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  return bosettHeltNotta(svg, { base: BASE(), reduce, lek, etter });
+  const helt = bosettHeltNotta(svg, { base: BASE(), reduce, lek, etter });
+  bosettNotteskrike(svg, { base: BASE(), reduce }); // nøtteskrika keeps watch over Vinterbro
+  return helt;
 }
 
 export function boot() {
