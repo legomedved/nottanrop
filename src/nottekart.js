@@ -156,7 +156,7 @@ function grainRect(parent, id, w, h, tile, attrs = {}) {
 }
 
 // The Oslofjord inset: real coastline (Natural Earth 1:10m), Nesodden's tooth between the two arms, the siren on Vinterbro.
-function inset(parent, cls) {
+function inset(parent, cls, assets = "") {
   const f = el("figure", { class: `nk-inset ${cls}`, "aria-hidden": "true" }, parent);
   el("figcaption", {}, f).textContent = "Hjemme · Oslofjorden";
   const s = svg("svg", { viewBox: `0 0 ${fjord.w} ${fjord.h}` }, f);
@@ -176,6 +176,9 @@ function inset(parent, cls) {
   svg("path", { d: "M-7 1 A7 7 0 0 1 7 1 Z", fill: "#e23c2e", stroke: KEY, "stroke-width": 1.6 }, home);
   svg("rect", { x: -9, y: 1, width: 18, height: 4, rx: 1, fill: "#5a3a1c", stroke: KEY, "stroke-width": 1.4 }, home);
   label("Vinterbro", vinterbro, 0, 18, "middle");
+  // Helt Nøtta on standby over the kitchen: small, drifting slowly in the air above Vinterbro
+  const vakt = svg("g", { class: "nk-in-hero", transform: `translate(${vinterbro[0] - 26} ${vinterbro[1] - 40})` }, s);
+  svg("image", { href: `${assets}nan-ill-heltnotta-flyr-tom-360.webp`, width: 40, height: 27, class: "nk-in-hero-img" }, svg("g", { class: "nk-in-bob" }, vakt));
   svg("text", { x: fjord.w - 10, y: 18, "text-anchor": "end", class: "nk-in-label nk-in-north" }, s).textContent = "N ↑";
   return f;
 }
@@ -212,7 +215,7 @@ class Nottekart {
     // atlas furniture: the title cartouche (top left) and the home inset (bottom right), as in a 1965 school atlas
     el("div", { class: "nk-cartouche", "aria-hidden": "true" }, orb).innerHTML =
       `<b>Nøtteverden</b><span>Skoleatlas for nøtt-nød</span><span>Utgave 2026 · Målestokk 1 : ∞</span>`;
-    this.insets = [inset(orb, "nk-inset-stage")];
+    this.insets = [inset(orb, "nk-inset-stage", this.assets)];
     const defs = svg("defs", {}, this.svg);
 
     // light: grainy gradient, water only, lit from upper left (dusk sun)
@@ -341,7 +344,7 @@ class Nottekart {
     }
     this.card = el("article", { class: "nk-card", "aria-live": "polite" }, panel);
     // on phones the globe stays pinned at the top, so the key moves under the card
-    this.insets.push(inset(panel, "nk-inset-panel"));
+    this.insets.push(inset(panel, "nk-inset-panel", this.assets));
     el("p", { class: "nk-legend nk-legend-panel", "aria-hidden": "true" }, panel).innerHTML = legend.innerHTML;
     r.style.setProperty("--nk-stamp-ink", `url(${stampInk()})`);
 
@@ -399,7 +402,7 @@ class Nottekart {
 
   renderFlight() {
     const f = this.flight;
-    if (!f) { this.gRoute.removeAttribute("d"); this.gRouteUnder.removeAttribute("d"); this.gHero.style.display = "none"; return; }
+    if (!f) { this.gRoute.removeAttribute("d"); this.gRouteUnder.removeAttribute("d"); this.placeIdleHero(); return; }
     const N = 80, k = Math.max(1, Math.round(f.t * N));
     const coords = [];
     for (let i = 0; i <= k; i++) coords.push(f.interp((i / k) * f.t));
@@ -411,7 +414,9 @@ class Nottekart {
     const show = f.flying && f.t > 0.02 && f.t < 0.98;
     const here = show && this.pt(f.interp(f.t));
     const ahead = here && this.pt(f.interp(Math.min(1, f.t + 0.02)));
+    if (!show) { this.placeIdleHero(); return; }
     if (!here || !ahead) { this.gHero.style.display = "none"; return; }
+    this.cargo.style.display = "";
     const dx = ahead[0] - here[0], dy = ahead[1] - here[1];
     let ang = (Math.atan2(dy, dx) * 180) / Math.PI;
     const flip = dx < 0;
@@ -420,6 +425,18 @@ class Nottekart {
     this.gHero.style.display = "";
     this.gHero.setAttribute("transform",
       `translate(${here[0].toFixed(1)},${here[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${flip ? -1 : 1},1)`);
+  }
+
+  // Between call-outs Helt Nøtta stays on standby over the kitchen: smaller, empty paws, drifting slowly.
+  placeIdleHero(now = performance.now()) {
+    const p = this.pt(HOME);
+    if (!p || this.root.classList.contains("nk-no-standby")) { this.gHero.style.display = "none"; return; }
+    const t = reduceMotion() ? 0 : now / 1000;
+    const x = p[0] - 24 + 8 * Math.sin(t * 0.5), y = p[1] - 27 + 4 * Math.sin(t * 1.05);
+    const r = 5 * Math.sin(t * 0.8);
+    this.cargo.style.display = "none";
+    this.gHero.style.display = "";
+    this.gHero.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(0.38)`);
   }
 
   rotateTo([lon, lat], ms = 900) {
@@ -658,6 +675,7 @@ class Nottekart {
       const dt = Math.min(64, now - prev); prev = now;
       if (this.inView !== false && !this.moonHover) { this.moonAt += dt / 46000; this.placeMoon(); } // one orbit ≈ 46 s
       if (this.idle && !this.dragging && this.inView !== false) this.setRotation([this.rotation[0] + dt * 0.005, this.rotation[1]]);
+      else if (this.inView !== false && !(this.flight && this.flight.flying)) this.placeIdleHero(now);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

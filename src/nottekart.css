@@ -309,3 +309,15 @@
 .nk .nk-etapper li.is-via { opacity: 0.7; font-style: italic; }
 .nk .nk-etapper li.is-via::before { width: 6px; height: 6px; left: calc(-1.1rem - 4px); top: 0.55em; border-radius: 50%; background: #cc6121; border: 0; }
 .nk .nk-note { color: var(--nk-brown); opacity: 0.75; }
+
+/* Helt Nøtta on standby over Vinterbro in the inset: a slow drift, like a gull on the wind */
+.nk-in-hero { pointer-events: none; }
+.nk-in-bob { animation: nk-standby 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.nk-in-hero-img { filter: drop-shadow(1.5px 2px 0 rgba(27, 17, 8, 0.2)); }
+@keyframes nk-standby {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  25% { transform: translate(5px, -3px) rotate(2deg); }
+  50% { transform: translate(9px, 1px) rotate(4deg); }
+  75% { transform: translate(3px, 3px) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) { .nk-in-bob { animation: none; } }
