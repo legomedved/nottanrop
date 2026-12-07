@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Produkter-hero · klipp og lim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Space+Mono:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* ===== Produkter-hero «klipp og lim» (2 Dec 2026)
+   A 1960s paste-up: real photos as riso clippings (tools/produkt-collage.py), the jars in full colour on top,
+   typed caption strips, tape, a hand-drawn route nuts → stone → glass, and a rubber stamp.
+   The kiosk is captioned, so it stops being a riddle: an ice-cream kiosk since the 60s where the nuts are ground now. */
+:root{
+  --paper:#FBF7F3; --almond:#F5E0C6; --kraft:#E9CFAE; --ink:#1B1108; --brown:#5A3A1C; --camel:#C49A6C;
+  --orange:#FF7A2A; --orange-dark:#CC6121; --red:#E23C2E; --aqua:#98B8AF;
+  --display:"Recoleta","Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif; --mono:"Space Mono",ui-monospace,monospace;
+  --news:"Libre Caslon Text",Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+.ribbon{position:relative;z-index:20;background:var(--ink);color:var(--almond);padding:.5rem 16px;font:400 .72rem/1.4 var(--mono);letter-spacing:.06em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 1rem}
+.ribbon button{all:unset;cursor:pointer;color:#FFA169;text-decoration:underline}
+.nav{position:absolute;z-index:12;left:0;right:0;top:2.2rem;display:flex;align-items:center;justify-content:space-between;padding:1rem max(16px,4vw);font:700 .8rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--brown)}
+.nav b{font:italic 700 1.45rem/1 var(--display);text-transform:none;letter-spacing:-.01em}
+.nav span{display:flex;gap:1.8rem}
+@media (max-width:767px){.nav span{display:none}}
+
+/* ---------- the hero: kraft paper with grain and one big faded halftone sun ---------- */
+.kh{position:relative;overflow:hidden;isolation:isolate;padding:clamp(7.5rem,11vw,9.5rem) max(16px,4vw) clamp(5rem,8vw,7rem);
+  background:radial-gradient(60% 70% at 78% 30%,color-mix(in srgb,var(--orange) 16%,transparent),transparent 70%),var(--kraft);
+  display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:clamp(1rem,3vw,3rem);align-items:center;min-height:min(100svh,58rem)}
+.kh::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background:radial-gradient(circle,color-mix(in srgb,var(--orange-dark) 55%,transparent) 1.6px,transparent 2.1px) 0 0/11px 11px;
+  -webkit-mask:radial-gradient(42% 52% at 80% 34%,#000 0,transparent 70%);mask:radial-gradient(42% 52% at 80% 34%,#000 0,transparent 70%)}
+.kh::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.14;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .106 0 0 0 0 .067 0 0 0 0 .031 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* the headline is itself a clipping: a torn piece of newsprint */
+.kh-tittel{position:relative;z-index:5;isolation:isolate;padding:clamp(1.6rem,3vw,2.6rem) clamp(1.4rem,3vw,2.6rem) clamp(1.8rem,3vw,2.6rem);rotate:-1.6deg}
+/* the torn paper is a layer of its own, so the stamp and the big type can reach past its edge */
+.kh-tittel::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);clip-path:var(--tear);
+  filter:drop-shadow(6px 8px 0 color-mix(in srgb,var(--ink) 22%,transparent))}
+.kh-mast{display:flex;justify-content:space-between;gap:1rem;border-block:2px solid var(--ink);padding:.35rem 0;font:700 .68rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brown)}
+.kh-tittel h1{margin:.9rem 0 0;font:800 clamp(3.2rem,5.9vw,6.6rem)/.86 var(--display);font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-.035em;color:var(--ink);position:relative}
+.kh-tittel h1::before{content:attr(data-t);position:absolute;inset:0;color:var(--orange);z-index:-1;transform:translate(.035em,.025em)}
+.kh-tittel h1{isolation:isolate}
+.kh-ingress{margin:1rem 0 0;font:italic 400 clamp(1.1rem,1.5vw,1.35rem)/1.4 var(--news);color:var(--brown);max-width:24rem}
+.kh-knapp{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.95rem 1.5rem;border-radius:999px;background:var(--orange);color:var(--ink);
+  font:700 1rem/1 var(--mono);text-decoration:none;box-shadow:4px 5px 0 var(--ink);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.kh-knapp:hover{transform:translate(-2px,-2px);box-shadow:6px 7px 0 var(--ink)}
+.kh-knapp:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+
+/* ---------- the board: pieces placed in % of a 100 × 86 box, so it scales as one ---------- */
+.kh-brett{position:relative;width:100%;aspect-ratio:100/86;container-type:inline-size;margin-block:1rem 2rem}
+.bit{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r,0deg);transform:translate3d(var(--px,0px),var(--py,0px),0);
+  filter:drop-shadow(.45cqw .6cqw 0 color-mix(in srgb,var(--ink) 24%,transparent))}
+.bit img{width:100%;height:auto}
+/* tape: translucent almond strip with torn ends */
+.tape{position:absolute;width:30%;height:1.9cqw;min-height:12px;background:color-mix(in srgb,var(--almond) 72%,transparent);
+  left:var(--tx,35%);top:var(--ty,-1cqw);rotate:var(--tr,-4deg);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent);
+  clip-path:polygon(0 8%,4% 0,9% 12%,14% 0,100% 0,96% 14%,100% 30%,95% 48%,100% 66%,96% 82%,100% 100%,0 100%,5% 80%,0 62%,4% 44%,0 26%)}
+/* typed caption strips, like a label-maker / typewriter on a strip of paper */
+.lapp{position:absolute;z-index:8;left:var(--lx,4%);top:var(--ly,100%);rotate:var(--lr,1.5deg);background:var(--paper);color:var(--ink);width:max-content;max-width:var(--lw,30cqw);
+  font:700 1.32cqw/1.25 var(--mono);letter-spacing:.02em;padding:.55cqw 1cqw .5cqw;box-shadow:.3cqw .35cqw 0 color-mix(in srgb,var(--ink) 20%,transparent)}
+.lapp b{display:inline-block;margin-right:.6cqw;background:var(--ink);color:var(--paper);border-radius:50%;width:1.9cqw;height:1.9cqw;line-height:1.9cqw;text-align:center;font-size:1.2cqw}
+.lapp em{font-style:normal;color:var(--orange-dark)}
+/* the newspaper column behind it all: real copy from Om oss, set as a 1960s column */
+.avis{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r);background:var(--paper);color:color-mix(in srgb,var(--ink) 78%,var(--paper));
+  padding:1.6cqw 1.8cqw 2cqw;clip-path:var(--tear);font:400 1.02cqw/1.42 var(--news);text-align:justify;hyphens:auto;columns:2;column-gap:1.6cqw;overflow-wrap:anywhere;
+  filter:drop-shadow(.4cqw .5cqw 0 color-mix(in srgb,var(--ink) 18%,transparent))}
+.avis h2{column-span:all;margin:0 0 .9cqw;font:800 2.6cqw/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-align:left;border-bottom:.18cqw solid var(--ink);padding-bottom:.7cqw}
+.avis p{margin:0 0 .8cqw}
+.avis p:first-of-type::first-letter{float:left;font:800 3.4cqw/.8 var(--display);margin:.2cqw .5cqw 0 0;color:var(--orange-dark)}
+/* hand-drawn route */
+.rute{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:7}
+.rute path{fill:none;stroke:var(--ink);stroke-width:.45;stroke-linecap:round;stroke-linejoin:round}
+.rute .hode{stroke-width:.45}
+/* the rubber stamp */
+.stempel{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:-12deg;color:var(--red);mix-blend-mode:multiply;opacity:.9;z-index:9}
+.stempel svg{width:100%;height:auto;display:block}
+
+/* piece positions (desktop board) */
+.p-avis{--x:0%;--y:1%;--w:40%;--r:-3deg;z-index:1}
+.p-lego{--x:42%;--y:3%;--w:16%;--r:5deg;z-index:2}
+.p-kiosk{--x:61%;--y:0%;--w:37%;--r:3.5deg;z-index:2}
+.p-notter{--x:1%;--y:45%;--w:22%;--r:-6deg;z-index:3}
+.p-melanger{--x:22%;--y:30%;--w:35%;--r:-3deg;z-index:4}
+.p-glass1{--x:57%;--y:52%;--w:15%;--r:-7deg;z-index:6}
+.p-glass2{--x:70%;--y:54%;--w:15.5%;--r:2deg;z-index:7}
+.p-glass3{--x:83%;--y:52%;--w:15%;--r:8deg;z-index:6}
+/* the stamp hits the headline clipping */
+.kh-tittel .stempel{position:absolute;left:auto;right:-1.6rem;top:-2.2rem;width:clamp(5.5rem,8vw,7.5rem);z-index:9}
+
+/* ---------- phones: headline on top, the board under it, re-laid for a narrow box ---------- */
+@media (max-width:860px){
+  .kh{grid-template-columns:minmax(0,1fr);padding-top:6.5rem;gap:2rem;min-height:0}
+  .kh-tittel{max-width:34rem}
+  .kh-brett{aspect-ratio:100/150}
+  .p-avis{--x:0%;--y:0%;--w:50%;--r:-3deg}
+  .p-kiosk{--x:51%;--y:0%;--w:49%}
+  .p-lego{--x:73%;--y:36%;--w:26%;--r:6deg}
+  .p-lego .lapp{--lx:6%!important;--ly:97%!important}
+  .p-notter{--x:0%;--y:32%;--w:30%}
+  .p-melanger{--x:24%;--y:35%;--w:50%}
+  .p-glass1{--x:4%;--y:72%;--w:28%}
+  .p-glass2{--x:36%;--y:73.5%;--w:28.5%}
+  .p-glass3{--x:68%;--y:72%;--w:28%}
+  .rute{display:none}
+  .lapp{--lw:44cqw}
+  .lapp{font-size:2.3cqw;padding:.9cqw 1.6cqw .8cqw}
+  .lapp b{width:3.2cqw;height:3.2cqw;line-height:3.2cqw;font-size:2cqw;margin-right:1cqw}
+  .avis{font-size:2.5cqw;columns:1;padding:2.6cqw 3cqw}
+  .avis h2{font-size:4.6cqw}
+  .avis p:first-of-type::first-letter{font-size:6cqw}
+  .avis p:nth-of-type(n+2){display:none}
+  .tape{height:3cqw}
+}
+
+/* ---------- paste-up on load ---------- */
+.js .kh:not(.limt) .bit,.js .kh:not(.limt) .avis,.js .kh:not(.limt) .stempel,.js .kh:not(.limt) .kh-tittel{opacity:0}
+.js .kh:not(.limt) .rute path{stroke-dashoffset:1}
+.rute path{stroke-dasharray:1 1}
+@media (prefers-reduced-motion:reduce){
+  .js .kh:not(.limt) .bit,.js .kh:not(.limt) .avis,.js .kh:not(.limt) .stempel,.js .kh:not(.limt) .kh-tittel{opacity:1}
+  .js .kh:not(.limt) .rute path{stroke-dashoffset:0}
+  .kh-knapp{transition:none}
+}
+.after{max-width:44rem;margin:0 auto;padding:3rem 16px 5rem}
+.after h2{font:700 2rem/1.1 var(--display);margin:0 0 1rem}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="ribbon"><span>Prototype · Produkter-hero «klipp og lim» · ikke publisert</span><button type="button" onclick="location.reload()">Lim på nytt ↻</button></div>
+
+<section class="kh" id="kh" aria-labelledby="kh-h">
+  <nav class="nav" aria-label="Hovedmeny (attrapp)"><b>Nøttanrop</b><span><a style="color:inherit" href="#">Produkter</a><a style="color:inherit" href="#">Om oss</a><a style="color:inherit" href="#">Ressurser</a></span></nav>
+
+  <div class="kh-tittel" data-tear="3">
+    <div class="kh-mast"><span>Nøttanrop</span><span>Vinterbro · vinter 2026</span></div>
+    <h1 id="kh-h" data-t="Produkter">Produkter</h1>
+    <p class="kh-ingress">Helt nøtta, ikke sant?</p>
+    <div class="stempel" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="sirkel" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs>
+        <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.2"/>
+        <circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <text font-family="Space Mono, monospace" font-weight="700" font-size="11.4" letter-spacing="2.2" fill="currentColor"><textPath href="#sirkel">HÅNDLAGET · VED OSLOFJORDEN ·</textPath></text>
+        <text x="60" y="57" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="15" fill="currentColor">EKTE</text>
+        <text x="60" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="15" fill="currentColor">NØTTER</text>
+      </svg>
+    </div>
+    <a class="kh-knapp" href="#glassene">Utforsk produkter <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="kh-brett" id="brett" role="img" aria-label="Collage: Kiosken på Nesset, hele nøtter, melangeren med granittsteiner som maler nøttesmør, Lego på nattskift, og de tre glassene Mandelykke, Sunntella og Cashewdrøm.">
+    <article class="avis p-avis" data-tear="9" aria-hidden="true">
+      <h2>Ett døgn i melangeren</h2>
+      <p>Det er melangeren. En trommel av stål med granittbunn snurrer rundt, mens to granittsteiner holdes på plass og ruller mot bunnen. Time etter time. Friksjonen varmer massen, oljen i nøttene slipper løs.</p>
+      <p>Den første oppskriften tok to–tre timer i maskinen. Så ga vi steinene mer tid. Nå går et parti opptil et døgn. Det ble ikke raskere. Det ble bedre.</p>
+      <p>Den tar seks kilo. Vi fyller 5,9.</p>
+    </article>
+
+    <figure class="bit p-kiosk" data-z="1" style="margin:0">
+      <picture><source type="image/avif" srcset="produkt/klipp-kiosken.avif"><img src="produkt/klipp-kiosken.webp" alt="" width="708" height="636"></picture>
+      <span class="tape" style="--tx:34%;--ty:-1.2cqw;--tr:3deg"></span>
+      <span class="lapp" style="--lx:14%;--ly:92%;--lr:-2deg;--lw:29cqw">Kiosken på Nesset. Is siden <em>60-tallet</em>, nå nøtter.</span>
+    </figure>
+    <figure class="bit p-notter" data-z="2" style="margin:0">
+      <picture><source type="image/avif" srcset="produkt/klipp-notter.avif"><img src="produkt/klipp-notter.webp" alt="" width="544" height="602"></picture>
+      <span class="tape" style="--tx:-8%;--ty:6%;--tr:-38deg;width:40%"></span>
+      <span class="lapp" style="--lx:-4%;--ly:94%;--lr:-3deg;--lw:22cqw"><b>1</b>Hele nøtter, stekt i ovnen</span>
+    </figure>
+    <figure class="bit p-lego" data-z="2" style="margin:0">
+      <picture><source type="image/avif" srcset="produkt/klipp-lego.avif"><img src="produkt/klipp-lego.webp" alt="" width="504" height="664"></picture>
+      <span class="tape" style="--tx:60%;--ty:-1cqw;--tr:14deg;width:44%"></span>
+      <span class="lapp" style="--lx:-6%;--ly:90%;--lr:3deg;--lw:16cqw">Nattskift</span>
+    </figure>
+    <figure class="bit p-melanger" data-z="3" style="margin:0">
+      <picture><source type="image/avif" srcset="produkt/klipp-melanger.avif"><img src="produkt/klipp-melanger.webp" alt="" width="792" height="792"></picture>
+      <span class="lapp" style="--lx:12%;--ly:93%;--lr:2deg;--lw:24cqw"><b>2</b>Granitt mot granitt. Opptil <em>et døgn</em>.</span>
+    </figure>
+    <figure class="bit p-glass1" data-z="4" style="margin:0"><picture><source type="image/avif" srcset="produkt/glass-sunntella.avif"><img src="produkt/glass-sunntella.webp" alt="" width="560" height="916"></picture></figure>
+    <figure class="bit p-glass2" data-z="5" style="margin:0"><picture><source type="image/avif" srcset="produkt/glass-mandelykke.avif"><img src="produkt/glass-mandelykke.webp" alt="" width="560" height="879"></picture>
+      <span class="lapp" style="--lx:-30%;--ly:98%;--lr:-2deg"><b>3</b>Tre glass. Uten palmeolje.</span></figure>
+    <figure class="bit p-glass3" data-z="4" style="margin:0"><picture><source type="image/avif" srcset="produkt/glass-cashewdrom.avif"><img src="produkt/glass-cashewdrom.webp" alt="" width="560" height="908"></picture></figure>
+
+    <!-- hand-drawn route, in board units (100 × 86) -->
+    <svg class="rute" viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M8 38 C 8 31, 15 28, 22 32"/>
+      <path pathLength="1" class="hode" d="M19.6 30.2 L22.2 32.1 L19.2 33.2"/>
+      <path pathLength="1" d="M56 35 C 61 30, 67 32, 66.5 42"/>
+      <path pathLength="1" class="hode" d="M64.6 40.1 L66.5 42.3 L68.3 40"/>
+    </svg>
+
+
+  </div>
+</section>
+
+<section class="after" id="glassene">
+  <h2>Hva collagen forteller</h2>
+  <ol>
+    <li><b>Kiosken på Nesset</b> er der det males: en iskiosk som har solgt is siden 60-tallet. Isen på taket er ekte, og nå står det i bildeteksten.</li>
+    <li><b>Hele nøtter</b>, stekt i ovnen, så <b>melangeren</b>: granitt mot granitt, opptil et døgn. Teksten i avisutklippet er ordrett fra Om oss.</li>
+    <li><b>Tre glass</b> i full farge øverst i bunken: produktet er det første du ser.</li>
+    <li>Bitene limes på én etter én når siden åpnes: tape, ruten tegnes, stempelet slår. Med «redusert bevegelse» ligger alt ferdig.</li>
+  </ol>
+</section>
+
+<script>
+(function(){
+  var kh=document.getElementById('kh'), brett=document.getElementById('brett');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // torn edges for the newsprint pieces: a seeded jagged polygon, never the same twice on one page
+  function tear(seed){ var s=seed*9301+49297, r=function(){ s=(s*16807)%2147483647; return s/2147483647; }, p=[], i, n=26;
+    for(i=0;i<=n;i++) p.push((i/n*100).toFixed(1)+'% '+(r()*1.6).toFixed(2)+'%');
+    for(i=0;i<=n;i++) p.push((100-r()*1.2).toFixed(2)+'% '+(i/n*100).toFixed(1)+'%');
+    for(i=n;i>=0;i--) p.push((i/n*100).toFixed(1)+'% '+(100-r()*1.8).toFixed(2)+'%');
+    for(i=n;i>=0;i--) p.push((r()*1.2).toFixed(2)+'% '+(i/n*100).toFixed(1)+'%');
+    return 'polygon('+p.join(',')+')'; }
+  [].forEach.call(document.querySelectorAll('[data-tear]'),function(e){ e.style.setProperty('--tear',tear(+e.dataset.tear)); });
+
+  // paste-up: each piece is laid down by hand, lifted a little, slightly turned, pressed flat
+  function lay(e,delay,from){ var r=getComputedStyle(e).rotate; r=(r&&r!=='none')?parseFloat(r):0;
+    return e.animate([{opacity:0,transform:'translate3d('+(from[0]||0)+'px,'+(from[1]||-26)+'px,0) scale(1.07)',rotate:(r+(from[2]||5))+'deg'},
+      {opacity:1,offset:.45},{opacity:1,transform:'translate3d(0,0,0) scale(1)',rotate:r+'deg'}],{delay:delay,duration:560,easing:'cubic-bezier(.25,.9,.3,1.15)',fill:'backwards'}); }
+  function run(){
+    var t=[
+      [kh.querySelector('.kh-tittel'),0,[-20,-10,-3]],
+      [brett.querySelector('.avis'),180,[0,-20,4]],
+      [brett.querySelector('.p-kiosk'),380,[30,-30,6]],
+      [brett.querySelector('.p-notter'),560,[-30,-20,-6]],
+      [brett.querySelector('.p-lego'),700,[30,-10,6]],
+      [brett.querySelector('.p-melanger'),860,[0,-40,-8]],
+      [brett.querySelector('.p-glass1'),1180,[0,-60,-10]],
+      [brett.querySelector('.p-glass3'),1280,[0,-60,10]],
+      [brett.querySelector('.p-glass2'),1400,[0,-80,4]]
+    ];
+    t.forEach(function(x){ if(x[0]) lay(x[0],x[1],x[2]); });
+    // tape lands after its piece
+    [].forEach.call(brett.querySelectorAll('.tape'),function(e,i){ e.animate([{opacity:0,transform:'scaleX(.4)'},{opacity:1,transform:'none'}],{delay:700+i*120,duration:260,easing:'ease-out',fill:'backwards'}); });
+    // the route is drawn, then the stamp hits
+    [].forEach.call(brett.querySelectorAll('.rute path'),function(p,i){ p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{delay:1650+i*180,duration:420,easing:'ease-in-out',fill:'backwards'}); });
+    var st=kh.querySelector('.stempel');
+    st.animate([{opacity:0,transform:'scale(1.6)'},{opacity:.95,transform:'scale(.94)',offset:.6},{opacity:.9,transform:'none'}],{delay:2150,duration:300,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'});
+    kh.classList.add('limt');
+  }
+  if(reduce){ kh.classList.add('limt'); }
+  else if(document.readyState==='complete') run(); else addEventListener('load',run);
+
+  // depth: the pile lifts a touch with the pointer, deeper pieces move more
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    var bits=[].slice.call(brett.querySelectorAll('.bit')), raf=0, mx=0, my=0;
+    kh.addEventListener('pointermove',function(e){ var r=kh.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5;
+      if(!raf) raf=requestAnimationFrame(function(){ raf=0; bits.forEach(function(b){ var z=+b.dataset.z||1; b.style.setProperty('--px',(mx*z*-3).toFixed(1)+'px'); b.style.setProperty('--py',(my*z*-2.4).toFixed(1)+'px'); }); }); });
+  }
+})();
+</script>
+</body>
+</html>
