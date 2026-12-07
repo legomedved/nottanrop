@@ -30,7 +30,7 @@ Written 2 Dec 2026 at the end of the session "Nøttanrop interactive world map".
     - an Oslofjord inset (real coastline);
     - on phones, the title strip beside the site's menu button.
   - **Dusk glow** on the sunlit edge only (upper left).
-  - **Nøtteskrika on watch (7 Dec):** a small jay (Garrulus glandarius, "of acorns") with an acorn in her beak glides slowly to and fro above Vinterbro, on the globe and in the Oslofjord inset, turning at each end. She stays put while Helt Nøtta flies a call-out; he is out of sight between call-outs. Art: `assets/nan-ill-notteskrike-flyr-{160,320}.webp`, drawn in Magnific from the jay character sheet. Hidden in carousel snapshots (`nk-no-standby`) and still with reduced motion.
+  - **Nøtteskrika on watch (7 Dec):** a small jay (Garrulus glandarius, "of acorns") with an acorn in her beak glides slowly to and fro above Vinterbro, on the globe and in the Oslofjord inset, turning at each end. She also keeps watch in the Nøtteverden hero, just above the Vinterbro tag (`src/film/notteskrike.js`, loaded by the film script). She stays put while Helt Nøtta flies a call-out; he is out of sight between call-outs. Art: `assets/nan-ill-notteskrike-flyr-{160,320}.webp`, drawn in Magnific from the jay character sheet. Hidden in carousel snapshots (`nk-no-standby`) and still with reduced motion.
   - **Nøttemånen:** a hazelnut on a tilted, classroom-tellurium orbit. It passes behind the globe, and clicking it opens the hazelnut. *"Den eneste ekte nøtta i glassene våre får gå i bane."*
 - **Behaviour:**
   - GSAP ScrollTrigger entrance;
