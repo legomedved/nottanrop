@@ -16,7 +16,7 @@ borrow from a press sheet: slug line, registration marks, colour control strip, 
 | Layout | Printed objects with hard shadows | A soft rounded photo card; the sticky nav overlapped the art by 24 px (light band across the top) |
 | Phones | Planned crop | A centre crop that lost the kitchen |
 
-## 1. Hero — «Plakat fra kjøkkenet» (built, not yet on staging)
+## 1. Hero — «Plakat fra kjøkkenet» (on staging 7 Dec)
 
 - **Art:** redrawn in Magnific from the old hero (same composition) with the real jars (orange Mandelykke,
   red Sunntella, aqua Cashewdrøm bands, no AI lettering) and a dusk window-light falling across the counter.
@@ -39,6 +39,16 @@ borrow from a press sheet: slug line, registration marks, colour control strip, 
 - **Copy marked proposed:** kicker "Oppskrifter fra et norsk kjøkken", lead "Vafler, grøt og riskrem slik de alltid
   har vært laget. Bare med en skje nøttesmør i." All text sits in `TEKST` at the top of `kj-hero.js`.
 
+## Deploy (7 Dec 2026)
+
+- Registered hosted script **`nankjokken` 1.0.0** on the site, pinned to commit `946e442`
+  (`cdn.jsdelivr.net/gh/legomedved/nottanrop@946e442…/dist/kjokken.min.js`, SRI sha384), applied to the
+  Nøttekjøkkenet page footer next to `nanutforsk` and `nansmafiks` (untouched). Published to the webflow.io
+  subdomain only; nottanrop.no not published.
+- **To update:** rebuild, commit, push, then `update_registered_script` with the new commit URL, new SRI hash and a
+  new version (1.0.1 …), re-apply that version on the page, publish to the subdomain.
+- **To roll back:** `remove_page_script` `nankjokken` on the page; the old Webflow hero comes back by itself.
+
 ## 2. Intro block (next)
 
 - "Kommer 1. desember · Vi tester fortsatt" is stale (today is past 1 Dec). Needs a decision: are the recipes
@@ -60,7 +70,7 @@ They clash with the stamp cards in "Utforsk mer" just below.
 Not yet looked at. Same language: ingredients as a typed card, steps with riso-numbered circles, print button
 that actually prints a clean card.
 
-## 5. Byttebordet — «Omregningstabell nr. 1» (built, not yet on staging)
+## 5. Byttebordet — «Omregningstabell nr. 1» (on staging 7 Dec)
 
 The first piece of Nøttelaben (`docs/nottelaben.md`), placed between the recipe cards and «Utforsk mer» (`#byttebordet`).
 - A 1965 conversion chart on almond paper (sibling of the hero sheet): slug line, a red «Utkast · ikke testet ennå»
