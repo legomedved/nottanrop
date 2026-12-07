@@ -294,13 +294,14 @@ A winter version of the family-line hanging pose, made for the season. **Not for
 - Facts on the page, each from the inbox:
   - Haneborg gård, Drøbak: Sat 12 + Sun 13 Dec confirmed by Ane Johnsen 11 Nov. Hours 10–16 from her 16 Oct invite to all exhibitors (not restated in the confirmation). In «Markedet» behind the farm shop, entrance through the shop.
   - Vippa, Akershusstranda 25 (Oslos Supermarked): 12–13 Dec confirmed by Tone 2 Nov; 12–18; entry 49 kr, free 12–13 and 17–18 (practical-info PDF).
+  - Søndagsmarkedet i Ingens gate, Oslo: Sun 20 Dec, the last market [Lego, 7 Dec]. Hours 12–17 (exceptionally 16) and julemarked surcharge «for markedet fire søndager før juledag» from the organiser's seller FAQ. Pitches are booked in Deskbird from Sat 19 Dec 12:00 (24 h before, Vipps prepay); the spot is not secured before then. Homansbyen/Aanerud (Bogstadveien) is NOT on: they declined a one-day booking 4 Nov.
   - What we bring: Mandelykke, Sunntella, Cashewdrøm, special editions of new flavours and gift packs (our own words to Haneborg, 11 Nov).
 - Both markets are the same weekend. The page does not say who stands where.
 - Not on the page: prices, tasting, the Ringsaker (4–5 Dec) and Ås (5 Dec) markets, which are past. Schrader never answered.
-- **Temporary site-wide access** (until the last market, 13 Dec) [decided 7 Dec 2026]. Everything is marked `data-midlertidig="julemarked"`:
+- **Temporary site-wide access** (until the last market, Sun 20 Dec) [decided 7 Dec 2026]. Everything is marked `data-midlertidig="julemarked"`:
   - nav component: «Julemarked» first among the main links (desktop);
   - footer component: «Julemarked» in Utforsk, above Fjordnotater;
   - mobile menu: it is built by `webflow/meny/nan-meny.js`, so an HtmlEmbed in the nav component (`webflow/julemarked/meny-julemarked.html`) clones the Fjordnotater row to the top of Utforsk, borrowing its icon;
   - fullscreen_menu component: a «Julemarked» Fs Link, which never shows because the old menu is hidden. Remove it with the rest.
   - The nav topbar text is rewritten by site script, so it is not used.
-- After 13 Dec: remove the four `data-midlertidig="julemarked"` elements, set the page back to draft, publish.
+- After 20 Dec: remove the four `data-midlertidig="julemarked"` elements, set the page back to draft, publish.

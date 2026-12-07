@@ -1,4 +1,4 @@
-<!-- Midlertidig (til og med 13. des 2026): legger «Julemarked» øverst i Utforsk i mobilmenyen (nan-meny.js).
+<!-- Midlertidig (til og med 20. des 2026): legger «Julemarked» øverst i Utforsk i mobilmenyen (nan-meny.js).
      Ligger som HtmlEmbed i nav-komponenten. Fjernes etter siste marked sammen med lenkene merket data-midlertidig="julemarked". -->
 <script>
 (function () {
@@ -14,7 +14,7 @@
     var t = a.querySelector('.nm-utforsk_tittel .nm-lenke') || a.querySelector('.nm-utforsk_tittel');
     var s = a.querySelector('.nm-utforsk_tekst');
     if (t) t.textContent = 'Julemarked';
-    if (s) s.textContent = 'Haneborg gård og Vippa, 12.–13. des';
+    if (s) s.textContent = 'Drøbak, Vippa og Ingens gate, 12.–20. des';
     u.insertBefore(a, u.firstChild);
   }
   function legg() {
