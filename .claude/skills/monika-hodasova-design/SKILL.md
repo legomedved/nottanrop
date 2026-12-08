@@ -150,7 +150,13 @@ Sizes are fluid between 360 and 1440 px and anchored in `rem`:
   - the pink button with a white label already passes (6.29).
 - **Testimonials:** a short Adorn pull-quote (h4) above the full text in Halcom 400, not italic.
 - **Certificate cards:** title in Halcom 500 lemon, issuer as a label.
-- **Spacing:** convert the `gaps-golden-ratio--*` values from `em` to `rem` *at the same time*, or the layout grows by about 40 % on tablet.
+- **Spacing:**
+  - The `gaps-golden-ratio--*` values are `em`, so they scale with the base.
+  - `em`→`rem` does **not** keep today's layout: phone spacing would grow even more.
+  - To change type only, keep gaps at today's values per breakpoint (`calc(X * 3vw)` on phone, and so on).
+  - The small gaps are relative to *their element's* font size. Example: the space between two-coloured heading words is a heading `margin-right` in `em`. Re-check those headings, or the words run together ("VEDOMEJŽENY").
+- **[obs] Labels share the paragraph size variable** (`--body-text--paragraph-text-size`, ID `variable-d0b366a9…`). Buttons and `.big-label` share `--body-text--big-paragraph-text-size`. Phase 3 needs **a new label size variable** before the paragraph grows, or every uppercase label grows with it.
+- **Phone preview (8. 12. 2026):** the live seminar page with the proposed sizes. Paragraph median goes 13.2 → 16.9 px; the page is 21 % longer. Board: `mobil-typografia-dnes-vs-navrh.png`; renderer: `typeaudit/phone/phone.js`.
 - **Zoom at 1280:** 200 % now gives 1.93× (today 1.67×), and 110 % gives 1.09× (today 1.00×).
 - **Specimen board:** `typografia-navrh-mierky.png` in the day's scratchpad. The renderer is in the scratchpad, `typeaudit/spec/`: it serves the page under her domain so the Adobe kit loads.
 
