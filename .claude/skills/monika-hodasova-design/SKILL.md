@@ -202,6 +202,23 @@ Classes added on 7. 12. 2026:
     - B, "Pohľadnica" **(rec)**: a cream card with a magenta inner frame and a yellow sun ring, over the full-bleed photo; on phone the card overlaps the photo by 64 px. It reuses the voucher pattern. Every text measures ≥ 5.7:1.
     - C, "Závoj": the full photo with a ≥ .93 teal veil from the left.
     - Today, on phone: the label measures 2.28:1 over the sunset.
+- **Round 3 (8. 12. 2026, published to webflow.io only)** [obs]:
+  - **Head crop.** New combo `image.is-focus-top` sets `object-position: 50% 8%`. It is on the first "Oslobodte sa!" photo (hvar-250), in component `home-intro_section` (`e7cbe440-…`). **Use this combo for any portrait cropped into a landscape frame.** Never edit the global `.image` class; it is used site-wide.
+  - **Services gap.** The bottom padding of `.main-section.categories` changed from gap-xhuge to gap-xxlarge on desktop: 232 → 89 px at 1440 px. It was sized for a 3-circle layout that is now 2 circles.
+  - **Testimonial line length.** `.testimonial_wrap` has `max-width: 36em` (about 75 characters per line on desktop).
+  - **Testimonial script v1.1.0** (`testimonialautoheight`, site footer). Quotes longer than 8 lines are clamped and get a "Čítať viac" / "Čítať menej" button (the owner approved the label).
+    - The button is lemon, label-styled, with `aria-expanded` set.
+    - The panel height refits on toggle.
+    - Inline scripts are limited to 2000 characters; v1.1.0 is about 1.9k.
+    - Note: `font:500 .875rem inherit` is invalid CSS; set `font-family: inherit` on its own.
+  - **The Individuálna terapia block on /sluzby is the same `cta-banner` pattern as Srí Lanka** (a CMS collection item with its photo in `.banner-section_bg-wrapper`), so one design decision covers both.
+    - Its photo [inf] looks like stock or AI and is not Monika.
+    - Sketches: A (teal with Monika in an arch, **rec** for /sluzby, because the pink Rozhovor section sits right above it), B (card on today's photo), and B+ (card with Monika's photo).
+    - Board: `terapia-cta-a-paticka-navrhy.png`.
+  - **Footer** (component `ff5a3615-…`):
+    - The Facebook button links to `#` [obs]: the URL is unknown. The Instagram and YouTube URLs are on the Kontakt page.
+    - The newsletter is a native Webflow form (`wf-form-Newsletter`), so submissions only land in Webflow.
+    - Proposal: logo on the left; 5 link columns, with O mne and Kontakt in one column plus social icons; the e-mail field and button in one pill row; a bottom bar with ©, Stanovy, Nastavenia cookies and made by.
 - **Verify without publishing:**
   - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
   - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
