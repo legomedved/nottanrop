@@ -30,14 +30,16 @@ Confidence labels used below. Keep using them in every suggestion:
 
 ### Colour
 
-The Webflow variables API 404s for this site, so the hex values are **[inf] sampled from screenshots**. Always bind the **variable ID [obs]** in Webflow and never hard-code the hex.
+**[obs] Exact values come from the published CSS (8. 12. 2026),** which has the variable names `--colours--*`. Always bind the **variable ID [obs]** in Webflow and never hard-code the hex.
 
-| Role | Approx. hex [inf] | Webflow variable [obs] | Use |
+The exact colours: beige `#f6f4ef` · green/teal `#0a6173` (also the default text colour) · pink `#b22467` · yellow `#ffb327` · grey `#5b6769` · lemon `#fff7bf`. Alpha variants also exist (pink-90/60/20, green-95/50/20, beige-70/50, yellow-60, white-50).
+
+| Role | Hex | Webflow variable [obs] | Use |
 |---|---|---|---|
-| Magenta (primary brand) | `#B5216A` | `variable-c5346c56` | headings on light, text-shadow of circle titles, strong bands |
-| Teal (deep) | `#0B6173` | — (ID not yet read) | dark sections, availability block, overlays |
-| Yellow / saffron | `#F9B233` | `variable-2b9d51f5` | labels on dark, accent borders, play buttons; buttons run a yellow→cream gradient |
-| Beige / cream | `#F5F1EA` | `variable-1dff803c` | page background, text on dark |
+| Magenta / pink (primary brand) | `#b22467` [obs] | `variable-c5346c56` | headings on light, text-shadow of circle titles, strong bands |
+| Teal / green (deep, body text) | `#0a6173` [obs] | — (ID not yet read) | dark sections, availability block, overlays |
+| Yellow / saffron | `#ffb327` [obs] | `variable-2b9d51f5` | labels on dark, accent borders, play buttons; buttons run a yellow→cream gradient |
+| Beige / cream | `#f6f4ef` [obs] | `variable-1dff803c` | page background, text on dark |
 | White | `#FFFFFF` | — | cards |
 
 Pairings measured on real pixels (WCAG, [obs] 7. 12. 2026):
@@ -45,6 +47,12 @@ Pairings measured on real pixels (WCAG, [obs] 7. 12. 2026):
 - Beige on a solid magenta band: **5.5:1**.
 - Beige on a teal gradient veil (≥ .86 opacity under the text): **4.4–5.4:1** across all three course photos.
 - Beige text straight on a photo (the current course circles): **1.0–1.8:1**. Fails, even with the magenta offset shadow.
+
+Exact pairs [obs]:
+- green on beige 6.43 · pink on beige 5.72 · grey on beige 5.32;
+- **green on yellow 3.95** (button labels fail 4.5) · **yellow on green 3.95** · **yellow on pink 3.51** · **yellow on beige 1.63**.
+
+**Yellow is never small text.** It's only for large text (24 px and up) on green or pink, or for accents.
 
 Rule: **text never sits on a raw photo.** Give it a solid colour, a veil of at least 0.85 opacity, or a place outside the image.
 
@@ -92,6 +100,32 @@ Classes added on 7. 12. 2026:
 - `availability-statement`: 3 px yellow left border, `rgba(255,255,255,.08)` background, 20/24 padding, max-width 560 px.
 - `availability-statement_label`: label variables, yellow.
 - `availability-statement_text`: beige, margin-bottom 0.
+
+### Type scale reality [obs] (audit 8. 12. 2026; full report in the day's scratchpad `typografia-audit-2026-12-08.md`)
+
+- **Root:** `--body-text--body-text-size` is **screen-width based**:
+  - `.9vw` at 1440 px and up;
+  - `1.2vw` at 992–1439 px;
+  - `1.4vw` on tablet;
+  - `2vw` on Mobile L;
+  - `3vw` on Mobile.
+- **Everything else is `em` multiples of the root,** on the golden ratio: paragraph 1.125 · big paragraph 1.309 · h5 1.382 · h4 2 · h3 2.618 · h2 4.236 · h1 6.854. Spacing (`gaps-golden-ratio--*`) is in `em` too.
+- **Consequences:**
+  - phone body text is 10.8–13.2 px;
+  - 110–125 % zoom does nothing;
+  - 200 % zoom gives 1.67×;
+  - the browser text-size setting is ignored;
+  - text shrinks when the screen goes from 1439 to 1440 px.
+- **Weights:** body is 300 (light); extra-light is 200. Line height: body 1.382, headings 1.125. Heading letter-spacing −.04em.
+- **Loaded fonts:**
+  - Adobe kit `gce6hcl`: Adorn Condensed, Smooth, Expanded and Roman; Halcom 200–700.
+  - Google Montserrat in 9 weights: **unused, remove**.
+- **Direction (pending approval):**
+  - re-anchor the root in `rem` with `clamp()`;
+  - give headings their own clamped sizes;
+  - Halcom 400 for reading text;
+  - Adorn at 24 px and up only;
+  - yellow off small text.
 
 ### Breakpoints [obs]
 
