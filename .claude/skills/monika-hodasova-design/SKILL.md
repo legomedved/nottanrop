@@ -127,7 +127,45 @@ Classes added on 7. 12. 2026:
   - Adorn at 24 px and up only;
   - yellow off small text.
 
-### Proposed type scale (phase 2, 8. 12. 2026). **Pending approval, not in Webflow.**
+### Type scale: approved 8. 12. 2026, **staged in Webflow, NOT published**
+
+**Phase 3 staged state (8. 12. 2026)** [obs]. All of this is in the Designer; nothing is published.
+- **Variable collection `Base`** (`collection-675dcb01-…`):
+  - Modes: base (992–1439), `1440+` (`mode-c21f26e0…`), Tablet (`mode-7fa29b5c…`, ≤991), Landscape (`mode-b95b676b…`, ≤767), Portrait (`mode-479767ea…`, ≤479).
+  - The modes are applied to `body` per breakpoint.
+  - API gotcha: update the base mode *without* `mode_id`. Sending `mode_id: "base"` fails with an internal error.
+- **Type tokens now:**
+  - `body-text-size` = the clamp below, in every mode;
+  - h1–h5 = the clamps below, in every mode;
+  - `body-text-weight` 400;
+  - `body-line-height` 1.5; the `p` tag has 1.55.
+  - Old values: body 1.2/0.9/1.4/2/3 vw; weight 300; line-height 1.382; headings in em (h1 6.854em…). A full JSON dump is in the day's scratchpad, `mh/vars-raw.txt`.
+- **New tokens:**
+  - `body-text/label-text-size` (`variable-ee8fe048…`)
+  - `body-text/button-text-size` = 1rem (`variable-c97df6a4…`)
+  - `body-text/label-letter-spacing` = .1em (`variable-d6aaea3c…`)
+  - `body-text/medium-text-weight` = 500 (`variable-95270030…`)
+  - `colours/ink` = #06404b (`variable-b987e9e9…`)
+- **Layout pinned to today's pixels.** These tokens are now `calc(N * Xvw)` per mode, where X = the old body vw of that mode:
+  - gap-xlarge, xxlarge, huge, xhuge, xxhuge, giga, top-size, beyond-size;
+  - every `minus-gap-*`;
+  - `logo-symbol-size`.
+  - Small gaps (0 to large) stay `em` and follow the text, which keeps the gap between two-colour heading words.
+- **Class bindings:**
+  - `.label`, `.small-label`, `.feed-card_label`, `.sg_label`, `.availability-statement_label` and the `h6` tag use label size, weight 500 and .1em tracking.
+  - `.availability-statement_label` is lemon.
+  - `.button`, `.page-calendar_button` and `.cta` use 1rem at 500.
+  - `.big-paragraph` is 300.
+  - `.button.yellow-button`, `.button.lemon-button`, `.button.lemon-pink-colour` and `.fs-consent_prefs_submit` are set in ink.
+- **Fix needed by the bigger text:**
+  - `.main-section.cta-banner` used a fixed `height: gap-giga`; it is now `min-height`.
+  - `.cta-banner-section_wrapper` changed from `height: 100%` to `auto`, and got top and bottom padding of gap-xlarge.
+  - Desktop is unchanged; on phone the section grows instead of clipping its button.
+- **Verify without publishing:**
+  - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
+  - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
+
+**Original proposal (phase 2), now applied as above:**
 
 Sizes are fluid between 360 and 1440 px and anchored in `rem`:
 
@@ -155,7 +193,12 @@ Sizes are fluid between 360 and 1440 px and anchored in `rem`:
   - `em`→`rem` does **not** keep today's layout: phone spacing would grow even more.
   - To change type only, keep gaps at today's values per breakpoint (`calc(X * 3vw)` on phone, and so on).
   - The small gaps are relative to *their element's* font size. Example: the space between two-coloured heading words is a heading `margin-right` in `em`. Re-check those headings, or the words run together ("VEDOMEJŽENY").
-- **[obs] Labels share the paragraph size variable** (`--body-text--paragraph-text-size`, ID `variable-d0b366a9…`). Buttons and `.big-label` share `--body-text--big-paragraph-text-size`. Phase 3 needs **a new label size variable** before the paragraph grows, or every uppercase label grows with it.
+- **[obs] Before phase 3, labels shared the paragraph size variable** (`variable-d0b366a9…`). They now have their own label token. `.big-label` still shares `big-paragraph-text-size`.
+- **Still open after staging (8. 12. 2026, audit of the mirror):**
+  - `label beige-text` at 14 px on the pink/teal cards measures 3.8–3.9:1 (fails 4.5). It also failed at 17 px before. Lemon would fix it; that needs a decision.
+  - Yellow Adorn prices and headings ("380,- Eur", "Najbližšie") on phone measure 2.5–2.9:1 (fails 3:1 for large text). This predates phase 3.
+  - The circles (`category-feed_heading`): variant B is still pending. `about-section_button-text` "Môj" measures 2.8:1.
+  - Homepage hero on phone: the bottom-anchored text box now rises higher over the photo. The face stays clear. This is a judgment call.
 - **Phone preview (8. 12. 2026):** the live seminar page with the proposed sizes. Paragraph median goes 13.2 → 16.9 px; the page is 21 % longer. Board: `mobil-typografia-dnes-vs-navrh.png`; renderer: `typeaudit/phone/phone.js`.
 - **Zoom at 1280:** 200 % now gives 1.93× (today 1.67×), and 110 % gives 1.09× (today 1.00×).
 - **Specimen board:** `typografia-navrh-mierky.png` in the day's scratchpad. The renderer is in the scratchpad, `typeaudit/spec/`: it serves the page under her domain so the Adobe kit loads.
