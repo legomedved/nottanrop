@@ -161,6 +161,26 @@ Classes added on 7. 12. 2026:
   - `.main-section.cta-banner` used a fixed `height: gap-giga`; it is now `min-height`.
   - `.cta-banner-section_wrapper` changed from `height: 100%` to `auto`, and got top and bottom padding of gap-xlarge.
   - Desktop is unchanged; on phone the section grows instead of clipping its button.
+- **Phone fixes after the owner's iPhone review (8. 12. 2026, staged and published to webflow.io only)** [obs]:
+  - `big-paragraph-text-size`: Landscape and Portrait modes changed 1.309em → **1.2em** (18 px). Long intros were heavy walls of light text.
+  - Tag clouds (roles, teachers, O mne qualifications): `.certificates-list_item-wrapper` changed inline → **inline-block + text-align left**, so a name never splits ("E- / MOTION"). `.certificates-list_yellow-dot` is now a fixed 0.875rem (it was gap-small in em, which grew with the h4 wrapper). **Never use nowrap there**: O mne items are long sentences and would overflow.
+  - Stats row (16+ / 170+ / 8000+), small breakpoint:
+    - `.social-proof_card`, `-is-middle` and `-is-last` padding is 4 px;
+    - the grid is `minmax(0,1fr)` ×3;
+    - labels use the paragraph size;
+    - numbers are `min(2.5rem, 10.5vw)`.
+  - Blog card meta: `.feed-card_category-wrapper` and `-name` use flex-wrap with a .5em row gap.
+  - Footer `.small-label.terms` (medium) font-size changed from the paragraph size to the label size ("STANOVY OZ" was bigger than the other links).
+  - `.category-feed_heading-wrapper` has 10 % side padding, so circle titles no longer touch the circle edge.
+  - `.testimonial_slider` (small) has padding-bottom 4rem, so the arrows and dots no longer cover the author name.
+  - New combo `button_wrapper.is-fit` (width max-content, max-width calc(100vw − 3rem)) is set on the button wrapper in the `visual-cta_section` component (Srí Lanka). The wrapper's grid cell spans only 3 of 6 columns on phone (a w-node ID rule), so a style class cannot widen the cell.
+  - Typos fixed:
+    - "telom.Zažijete" and "spôsobom.Všetko" (missing spaces) in the `trauma-release_cta-section` component;
+    - "sexualiita" → "sexualita" in the Kvalifikácie CMS item (the slug is unchanged).
+  - Pre-existing issues, not fixed:
+    - the floating cookie button (bottom left) covers button labels and text on phone;
+    - body text sits straight on the Srí Lanka photo;
+    - some section gaps are very large.
 - **Verify without publishing:**
   - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
   - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
