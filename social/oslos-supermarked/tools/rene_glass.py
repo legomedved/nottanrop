@@ -3,7 +3,8 @@ Run: python3 -I tools/rene_glass.py   (from social/oslos-supermarked)"""
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageOps
 
-ACCENT = {"mandelykke": (255, 122, 42), "sunntella": (226, 60, 46), "cashewdrom": (190, 230, 219)}
+ACCENT = {"mandelykke": (255, 122, 42), "sunntella": (226, 60, 46), "cashewdrom": (190, 230, 219),
+          "jordbaer": (226, 80, 110), "matcha": (127, 162, 51), "pistasj": (184, 190, 110)}
 for name, acc in ACCENT.items():
     im = Image.open(f"art/nan-{name}-klistremerke-820.webp").convert("RGBA")
     w, h = im.size
