@@ -177,10 +177,31 @@ Classes added on 7. 12. 2026:
   - Typos fixed:
     - "telom.Zažijete" and "spôsobom.Všetko" (missing spaces) in the `trauma-release_cta-section` component;
     - "sexualiita" → "sexualita" in the Kvalifikácie CMS item (the slug is unchanged).
-  - Pre-existing issues, not fixed:
-    - the floating cookie button (bottom left) covers button labels and text on phone;
-    - body text sits straight on the Srí Lanka photo;
-    - some section gaps are very large.
+  - Pre-existing issues, then handled in round 2 (below): the floating cookie button, the oversized phone gaps, the testimonial slider's empty space. Still open: the Srí Lanka text on the photo (three sketches are waiting for a decision).
+- **Round 2 phone fixes (8. 12. 2026, published to webflow.io only)** [obs]:
+  - **Cookie settings live in the footer.** The footer component (`ff5a3615-…`) has a TextLink "Nastavenia cookies" (classes `small-label terms`, `href="#"`, attribute `fs-consent-element=open-preferences`) after Stanovy OZ. `.fs-consent_open-prefs` (the floating button) is `visibility:hidden`. Use visibility, not display, because Finsweet sets inline `display:block` after consent.
+  - **Phone spacing tokens, flatter scale.** Only the Landscape and Portrait modes changed, each with its `minus-gap-*` twin:
+
+    | Token | Was | Now | At 390 px |
+    |---|---|---|---|
+    | gap-xlarge | 4.236 | 3.601 (×0.85) | 50 → 42 px |
+    | gap-xxlarge | 6.854 | 4.798 (×0.7) | 80 → 56 px |
+    | gap-huge | 11.089 | 6.986 (×0.63) | 130 → 82 px |
+
+    - Values are written `calc(N * 3vw)` (Portrait) and `calc(N * 2vw)` (Landscape).
+    - The homepage is 857 px shorter on phone; the seminar page 611 px.
+    - xhuge, xxhuge and giga are **not** touched: they are mostly widths and heights of images and decorations, not padding.
+    - Rollback: put back the old N.
+  - **Testimonial slider auto-height.**
+    - Registered inline site script `testimonialautoheight` v1.0.0, applied in the site footer. It is the site's only registered script. `add_site_script` returned 404 because no custom-code block existed yet; `set_site_scripts` worked.
+    - What it does: it sets `.testimonial_slider .w-slider-mask` to the height of the active slide (the one without `aria-hidden=true`), with a 0.5 s height transition. A MutationObserver on `aria-hidden` handles slide changes, and it refits on resize.
+    - Why it is needed: without it the mask is as tall as the longest slide. On the homepage that was 800 px, for a 304 px first quote.
+  - **Homepage testimonials component** (`testimonials-homepage`, `a0ecb13d-…7c1e`): removed 2 slides whose CMS lists returned no items (`cb2e7e0f-…dfb9`, `e0a0f319-…bbb3`). They rendered as blank teal boxes. 3 slides remain.
+  - **Srí Lanka CTA (`visual-cta_section`): three sketches**, board `srilanka-cta-navrhy.png` in the day's scratchpad (`mh/cta/`). Same copy, same photo, real fonts.
+    - A, "Oblúk": teal ground with the photo in an arch and a yellow outline.
+    - B, "Pohľadnica" **(rec)**: a cream card with a magenta inner frame and a yellow sun ring, over the full-bleed photo; on phone the card overlaps the photo by 64 px. It reuses the voucher pattern. Every text measures ≥ 5.7:1.
+    - C, "Závoj": the full photo with a ≥ .93 teal veil from the left.
+    - Today, on phone: the label measures 2.28:1 over the sunset.
 - **Verify without publishing:**
   - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
   - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
