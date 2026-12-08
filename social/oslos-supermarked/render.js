@@ -405,7 +405,8 @@ for item in sys.argv[3:]:
   .nye-s .k-world{height:316px}
   .nye-s .k-world .glass{height:256px;top:28px}
   .nye-s .k-body p{min-height:0}
-  .nye-s .gp{margin-top:30px}
+  .nye-s .gp{margin-top:26px}
+  .nye-s .gp img{width:250px}
   .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
   .kort{position:relative;background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
   .k-world{position:relative;height:350px;overflow:hidden;flex:none}
