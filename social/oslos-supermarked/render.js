@@ -199,7 +199,8 @@ for item in sys.argv[3:]:
         <li style="--c:#ff7a2a"><b>Mandelykke</b><span>ristede mandler og salt</span></li>
         <li style="--c:#e23c2e"><b>Sunntella</b><span>ristede hasselnøtter, rørsukker, kakao og salt</span></li>
         <li style="--c:#bee6db"><b>Cashewdrøm</b><span>cashew, kokos, rørsukker og salt</span></li>
-        <li style="--c:#e2506e"><b>Absolutte nyheter: Jordbær og Pistasjel</b><span>Cashewdrøm med frysetørkede jordbær, og vår nye pistasjkrem</span></li>
+        <li style="--c:#e2506e"><b>+ Jordbær og Matcha</b><span>Cashewdrøm med frukt og te. Nytt i år.</span></li>
+        <li style="--c:#b8be6e"><b>+ Pistasjel</b><span>pistasjkrem med 85&nbsp;% ristet pistasj. Helt ny.</span></li>
       </ul>
       <p class="foot2">Uten palmeolje · uten tull · ${MARKED.sted} 12.–13.12.</p>
     </section>`,
@@ -221,7 +222,7 @@ for item in sys.argv[3:]:
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: a("nan-sunntella-glass-ren-653.webp"), vekt: "Hasselnøtt · kakao" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: a("nan-cashewdrom-glass-ren-652.webp"), vekt: "Cashew · kokos" },
     { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Cashewdrøm med frysetørkede jordbær.", bilde: a("nan-foto-jordbaer-glass.jpg"), foto: true, nyhet: true, vekt: "Cashew · jordbær" },
-    { key: "pistasj", navn: "Pistasjel", linje: "Pistasjkrem med kakaosmør og olivenolje.", bilde: a("nan-foto-pistasjel-glass.jpg"), foto: true, bred: true, nyhet: true, vekt: "Pistasj · 100 g" },
+    { key: "pistasj", navn: "Pistasjel", linje: "Pistasjkrem med 85&nbsp;% ristet pistasj.", bilde: a("nan-foto-pistasjel-glass.jpg"), foto: true, bred: true, nyhet: true, vekt: "Pistasj · 100 g" },
     { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Cashewdrøm med japansk matcha.", bilde: b("jar-matcha.jpg"), foto: true, vekt: "Cashew · matcha" },
   ];
   const totalB = P.length + 3;
@@ -260,16 +261,27 @@ for item in sys.argv[3:]:
     { key: "sunntella", navn: "Sunntella", linje: "Hasselnøttpålegg uten drama.", bilde: "nan-sunntella-glass-ren-653.webp", skygge: "#5a1812" },
     { key: "cashewdrom", navn: "Cashewdrøm", linje: "Cashew-kokos pålegg som redder dagen.", bilde: "nan-cashewdrom-glass-ren-652.webp", skygge: "#4c5c57" },
   ];
-  const ALT = [`<section class="slide kortside rosa">
-      <div class="top"><span class="tag">Dette tar vi med til VIPPA</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
-      <h2 class="dark">Glass som<br>redder dagen.</h2>
-      <div class="kort-rad">${KORT.map((k) => { const w = WORLD[k.key]; return `<div class="kort" style="--skygge:${k.skygge}">
-          <div class="k-world" style="--ink:${w.ink};background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})">${worldBg(k.key, 7)}<img class="glass" src="${a(k.bilde)}" alt=""></div>${dripDown(w.bunn, { W: 290, n: 3, seed: k.navn.length, maxLen: 44, cls: "k-drip" })}
+  const NYE = [
+    { key: "matcha", navn: "Cashewdrøm<br>Matcha", linje: "Med japansk matcha.", bilde: "nan-matcha-glass-ren-552.webp", skygge: "#334114" },
+    { key: "jordbaer", navn: "Cashewdrøm<br>Jordbær", linje: "Med frysetørkede jordbær.", bilde: "nan-jordbaer-glass-ren-560.webp", skygge: "#5a202c" },
+    { key: "pistasj", navn: "Pistasjel", linje: "Pistasjkrem med 85&nbsp;% pistasj.", bilde: "nan-pistasj-glass-ren-573.webp", skygge: "#4a4c2c" },
+  ];
+  const kortSlide = ({ tag, h2, kort, cls = "", pakke }) => `<section class="slide kortside rosa ${cls}">
+      <div class="top"><span class="tag">${tag}</span><img class="logo-s" src="${a("nan-logo-full.webp")}" alt="Nøttanrop"></div>
+      <h2 class="dark">${h2}</h2>
+      <div class="kort-rad">${kort.map((k) => { const w = WORLD[k.key]; return `<div class="kort" style="--skygge:${k.skygge}">
+          <div class="k-world" style="--ink:${w.ink};background:linear-gradient(180deg,${w.topp},${w.midt} 55%,${w.bunn})">${worldBg(k.key, 7)}<img class="glass" src="${a(k.bilde)}" alt=""></div>${dripDown(w.bunn, { W: 290, n: 3, seed: k.navn.length + k.key.length, maxLen: 40, cls: "k-drip" })}
           <div class="k-body"><h3>${k.navn}</h3><p>${k.linje}</p>
             <div class="k-chips">${["Vegansk", "Håndlaget", "Kvernet på stein"].map((t) => `<span style="background:${w.pill};color:${w.ink};box-shadow:0 0 0 2px ${w.line}">${t}</span>`).join("")}</div></div>
         </div>`; }).join("")}</div>
+      <div class="gp"><img src="${a(pakke.img)}" alt=""><div><p class="gp-t">${pakke.tittel}</p><p class="gp-x">${pakke.tekst}</p></div></div>
       <p class="foot2">${MARKED.dager} · ${MARKED.tid} · ${MARKED.sted}</p>
-    </section>`];
+    </section>`;
+  const KLASSIKERE = kortSlide({ tag: "Dette tar vi med til VIPPA", h2: "Klassikere som<br>redder dagen.", kort: KORT,
+    pakke: { img: "nan-gledespakke-klassisk-utklipp.webp", tittel: "Fås også som gledespakke", tekst: "Alle tre i én bærekartong, med 230&nbsp;g eller 350&nbsp;g glass." } });
+  const NYHETER = kortSlide({ tag: "Nytt i år", h2: "Nyheter for dager som<br>trenger ekstra smak.", kort: NYE, cls: "nye-s",
+    pakke: { img: "nan-gledespakke-cashew-utklipp.webp", tittel: "Gledespakke Cashew", tekst: "Cashewdrøm Original, Jordbær og Matcha. 3&nbsp;×&nbsp;230&nbsp;g." } });
+  const ALT = [KLASSIKERE, NYHETER];
 
   // ── Post C · Siste helg ───────────────────────────────────────────────────
   const C = [`<section class="slide natt">
@@ -377,10 +389,10 @@ for item in sys.argv[3:]:
   .intro .lead{font-size:33px;margin-top:26px}
   .arch{width:360px;height:470px;border-radius:180px 180px 26px 26px;overflow:hidden;border:3px solid var(--key);box-shadow:12px 12px 0 var(--orange)}
   .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;transform:scale(1.06)}
-  .sortiment{list-style:none;margin:46px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
-  .sortiment li{display:flex;flex-direction:column;gap:6px;padding:18px 26px;border-radius:20px;background:#f5e0c6;box-shadow:inset 10px 0 0 var(--c)}
-  .sortiment b{font:600 38px/1 var(--display);color:var(--brown)}
-  .sortiment span{font:400 27px/1.3 var(--body)}
+  .sortiment{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .sortiment li{display:flex;flex-direction:column;gap:5px;padding:14px 26px;border-radius:20px;background:#f5e0c6;box-shadow:inset 10px 0 0 var(--c)}
+  .sortiment b{font:600 35px/1 var(--display);color:var(--brown)}
+  .sortiment span{font:400 25px/1.3 var(--body)}
   .intro .foot2,.pakke .foot2,.kortside .foot2{margin-top:auto}
   .pakke{padding:0;background:#fbf7f3}
   .hero-foto{width:1080px;height:760px;object-fit:cover;object-position:50% 62%;display:block}
@@ -388,18 +400,28 @@ for item in sys.argv[3:]:
   .pakke h2{font-size:100px;margin-top:44px}
   .pakke .lead{font-size:34px;margin-top:44px}
   .kortside{background:#f5e0c6}
-  .kortside h2{margin-top:44px;font-size:100px}
-  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+  .kortside h2{margin-top:30px;font-size:84px}
+  .nye-s h2{font-size:70px}
+  .nye-s .k-world{height:316px}
+  .nye-s .k-world .glass{height:256px;top:28px}
+  .nye-s .k-body p{min-height:0}
+  .nye-s .gp{margin-top:30px}
+  .kort-rad{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
   .kort{position:relative;background:#fbf7f3;border:3px solid var(--key);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--skygge);display:flex;flex-direction:column}
-  .k-world{position:relative;height:500px;overflow:hidden;flex:none}
-  .k-world .glass{position:absolute;left:50%;top:62px;width:236px;transform:translateX(-50%) rotate(-3deg);z-index:2;filter:drop-shadow(7px 8px 0 var(--ink))}
+  .k-world{position:relative;height:350px;overflow:hidden;flex:none}
+  .k-world .glass{position:absolute;left:50%;top:34px;height:280px;width:auto;transform:translateX(-50%) rotate(-3deg);z-index:2;filter:drop-shadow(7px 8px 0 var(--ink))}
   .k-drip{display:block;width:100%;height:auto;margin:-1px 0 -8px;position:relative;z-index:2}
   .k-body{position:relative;z-index:3}
   .k-body{padding:4px 20px 24px}
-  .k-body h3{margin:6px 0 0;font:600 40px/1 var(--display);color:var(--brown)}
-  .k-body p{margin:12px 0 18px;font:400 24px/1.3 var(--body);min-height:62px}
+  .k-body h3{margin:6px 0 0;font:600 36px/1 var(--display);color:var(--brown)}
+  .k-body p{margin:10px 0 14px;font:400 22px/1.3 var(--body);min-height:57px}
   .k-chips{display:flex;flex-wrap:wrap;gap:8px}
   .k-chips span{font:500 15px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:9px 11px;border-radius:999px}
+  .gp{display:flex;align-items:center;gap:30px;margin-top:38px}
+  .gp img{width:300px;flex:none;transform:rotate(-3deg);filter:drop-shadow(8px 10px 0 rgba(20,52,47,.22))}
+  .gp p{margin:0;color:#14342f}
+  .gp-t{font:600 44px/1.05 var(--display)}
+  .gp-x{font:400 28px/1.3 var(--body);margin-top:12px!important}
   .pluss{margin:40px 0 0;font:600 36px/1.2 var(--display);color:var(--brown)}
 
   /* their pink + pine green on our extra slides */
@@ -438,7 +460,8 @@ for item in sys.argv[3:]:
   const html = (slides) => `<!doctype html><html lang="no"><meta charset="utf-8"><style>${css}</style><body>${slides.join("\n")}</body></html>`;
 
   const browser = await chromium.launch();
-  for (const [name, slides] of [["a-utrykning", A], ["a-alt-sortiment", ALT], ["b-gjengen", B], ["c-siste-helg", C]]) {
+  const POST = [B[B.length - 1], A[1], KLASSIKERE, NYHETER, A[A.length - 1]];
+  for (const [name, slides] of [["post", POST], ["a-utrykning", A], ["a-alt-sortiment", ALT], ["b-gjengen", B], ["c-siste-helg", C]]) {
     const f = path.join(BUILD, `${name}.html`);
     fs.writeFileSync(f, html(slides));
     const p = await browser.newPage({ viewport: { width: 1080, height: H }, deviceScaleFactor: 1 });

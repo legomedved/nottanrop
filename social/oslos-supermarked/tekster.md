@@ -5,6 +5,27 @@ Tagg alltid @oslossupermarked og @vippaoslo (arrangøren ber om det i briefen).
 
 ---
 
+## Hovedpost · Nøtta kommer! (karusell, 5 bilder)
+**Bilder:** `nan-osm-post-01.png` til `-05.png`
+1. Julemarked-plakaten deres med Helt Nøtta og «Nøtta kommer!»
+2. Vi er Lego og Barbora + sortimentet
+3. Klassikere som redder dagen + gledespakken
+4. Nyheter: Matcha, Jordbær, Pistasjel + Gledespakke Cashew
+5. 80 utstillere, dato, tider og inngang
+
+> Nøtta kommer! 🚨
+>
+> 12.–13. desember står vi på julemarkedet til @oslossupermarked på @vippaoslo, med klassikerne og tre nyheter: Cashewdrøm Matcha, Cashewdrøm Jordbær og Pistasjel.
+>
+> Og julegaven er løst: gledespakker med tre glass i bærekartong.
+>
+> 📍 VIPPA, Vippetangen · kl. 12–18
+> Gratis inngang første og siste time, ellers 49 kr.
+>
+> #oslossupermarked #vippa #julemarked #nøttanrop #julegave #vegansk #håndlaget
+
+---
+
 ## Post A · Utrykning til Vippa
 **Når:** så snart som mulig (3.–5. des). Første helg er i gang, og folk planlegger andre helg.
 **Bilder (karusell, 5):** `nan-osm-a-utrykning-01.png` (Nøtt-nød på Vippa?), `-02` (Vi er Lego og Barbora + sortimentet), `-03` (Cashewdrøm-gledespakken), `-04` (neonskiltet deres), `-05` (80 utstillere med dato, tider og inngang)
