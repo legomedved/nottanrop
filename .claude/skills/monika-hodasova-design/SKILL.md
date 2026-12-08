@@ -48,15 +48,29 @@ Pairings measured on real pixels (WCAG, [obs] 7. 12. 2026):
 
 Rule: **text never sits on a raw photo.** Give it a solid colour, a veil of at least 0.85 opacity, or a place outside the image.
 
-### Typography (all variable IDs [obs]; the family names behind them are unconfirmed)
+Colour swatch IDs seen in styles [obs] (8. 12. 2026). Hex values are still unread:
+- `@swatch_033c4f70`: default text colour on `body`, `p` and `label`. [inf] Dark teal/ink.
+- `@swatch_c5346c56`: magenta (h1–h3).
+- `@swatch_1dff803c`: beige (`body` background).
+- `@swatch_2b9d51f5`: yellow (blockquote border).
+- `variable-f90757fa`: button text and the circle border. [inf] White.
+- `variable-d4aec137-6b3b-e9f9-01ff-3e0a7d92d9a6`: button background.
+
+### Typography (variable IDs [obs]; family names [obs] in legacy styles, 8. 12. 2026)
+
+**[obs] The families are Adobe Fonts:**
+- `adorn-condensed-sans` (also `adorn-smooth-condensed-sans`): the hand-drawn display face.
+- `halcom`: the humanist sans.
+
+[inf] The display variable `4b12be94…` maps to Adorn Condensed Sans, and the body/label variable `33096a1d…` maps to Halcom. Confirm both in Site settings → Fonts.
 
 | Role | Look [inf] | Variable |
 |---|---|---|
 | Display / headings | hand-drawn, condensed, uppercase | `variable-4b12be94-d143-f7b6-03b8-759a0e83bcdd` |
 | Labels / eyebrows | uppercase, tracked | font `variable-33096a1d-1cb6-e94b-dfa8-272823992b14`, size `variable-d0b366a9-72dd-5059-5b79-7235fca395cb`, weight `variable-015027b7-f06f-9d02-195c-8f7c1cdee61a`, letter-spacing `variable-7d754c13-5174-c0cc-7c5e-f637ca7d6a23` |
-| Body | rounded humanist sans | — |
+| Body | humanist sans (Halcom [inf]) | same font variable as labels (`33096a1d…`); `p` weight `variable-f62b4be0-e43f-d774-c214-6201aa154d88` |
 
-Stand-ins for sketches only: **Amatic SC 700** (display) and **Nunito** (body), both from Google Fonts. Say so on every sketch.
+Stand-ins for sketches only: **Amatic SC 700** (display) and **Nunito** (body), both from Google Fonts. Say so on every sketch. The real faces are on Adobe Fonts, which needs her kit, so stand-ins stay until the kit can load.
 
 ---
 
@@ -78,6 +92,33 @@ Classes added on 7. 12. 2026:
 - `availability-statement`: 3 px yellow left border, `rgba(255,255,255,.08)` background, 20/24 padding, max-width 560 px.
 - `availability-statement_label`: label variables, yellow.
 - `availability-statement_text`: beige, margin-bottom 0.
+
+### Breakpoints [obs]
+
+| Name | ID | Range |
+|---|---|---|
+| Desktop (base) | `main` | 992 px and up |
+| Large | `large` | 1280 px and up |
+| XL | `xl` | 1440 px and up |
+| XXL | `xxl` | 1920 px and up |
+| Tablet | `medium` | up to 991 px |
+| Mobile L | `small` | up to 767 px |
+| Mobile | `tiny` | up to 479 px |
+
+### Style debt [obs] (don't build on it)
+
+- **Old template leftovers:**
+  - `BRIX - …`, `Our Template Card`, `checkout-*`, `shopping-cart_*`, `quantity-qa`;
+  - hard-coded `Montserrat` / `system-ui`;
+  - misspelled names (`Social Heaeding`, `big-paragraphzz`, `Subtitle Copy Copy`).
+- **About 15 text styles sized in `vw`.** Some have no override below 991 px, so they would shrink to unreadable sizes on phones:
+  - `.awakening-heading` 2.7vw (about 10 px at 390 px);
+  - `.big-label.no-margin` 1.2vw (about 5 px);
+  - `.subtitle-copy-copy` 0.7em with line-height 1.
+- None of these was found on the homepage, the seminar page or Kurzy. They may be unused. Check before cleaning up, because "Clean up unused styles" is a site-wide action that needs a yes.
+- **New work:**
+  - size text only with the type variables, never with `vw`;
+  - never hard-code a font family.
 
 ---
 
@@ -141,9 +182,27 @@ Video thumbnails:
 
 ---
 
-## 8. Open questions (update when answered)
+## 8. Proposed section patterns (mockups 8. 12. 2026; none built yet)
 
-- Exact font family names and the teal variable ID. The Data API returned 404 for variables and fonts on 7. 12. 2026. Get them from Site settings → Fonts, or from the published CSS.
+- **Dates + proof:** on teal, a cream date card (status pill, date in display type, facts table, yellow CTA) beside 1–3 real testimonial lines.
+  - The quotes are verbatim from the Referencie CMS.
+  - No stars or ratings: the site has none, so they would be invented.
+- **Gift voucher:** a voucher visual (cream card, magenta inner frame, yellow "sun" ring, rotated −2.5°) plus 3 numbered steps.
+  - Price, validity and payment stay as dashed slots until Monika decides.
+- **Waitlist:** a white card with a circle photo inside a dashed yellow ring. Her empty-state line sits above a proposed heading, one email field, and a yellow button.
+- **Visible FAQ:** accordion with a teal +/− ring. The questions and answers must match the FAQ schema on the page.
+- **Shared rules:**
+  - sections are 96 px apart on desktop and 64 px on mobile;
+  - card radius is 14 px;
+  - CTAs are full width under 768 px;
+  - every new copy line carries a "Návrh" tag until approved.
+
+---
+
+## 9. Open questions (update when answered)
+
+- The hex values behind the swatch and variable IDs, and the type-scale values per breakpoint. The Data API returned 404 for variables. The Designer can read styles but not variable values.
+- [obs] Whether type variables have mobile modes. The heading classes have no breakpoint overrides, so any scaling on phones must come from the variables.
 - Mobile and tablet rendering of the course circles and the dates block (not yet checked).
 - Sketches waiting for a decision (7. 12. 2026):
   - course circles: A teal veil / **B title below (rec)** / C magenta band;
