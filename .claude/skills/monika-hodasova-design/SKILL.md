@@ -219,6 +219,30 @@ Classes added on 7. 12. 2026:
     - The Facebook button links to `#` [obs]: the URL is unknown. The Instagram and YouTube URLs are on the Kontakt page.
     - The newsletter is a native Webflow form (`wf-form-Newsletter`), so submissions only land in Webflow.
     - Proposal: logo on the left; 5 link columns, with O mne and Kontakt in one column plus social icons; the e-mail field and button in one pill row; a bottom bar with ©, Stanovy, Nastavenia cookies and made by.
+- **Round 4: new footer as a separate component (8. 12. 2026, staging only)** [obs]:
+  - Component **`footer-section-v2`** (`a1c2adb9-1adb-d5e5-5d1b-a3ffca552e33`, group `footers`). It is a duplicate of `footer-section`, restructured, and every element uses new `footer2_*` classes, so it shares no styles with the old footer.
+  - **The old `footer-section` (`ff5a3615-…`) is untouched and still on every page.** v2 is placed only on the test page **`/paticka-navrh`** (page `6b182b84284fdc273ba5d600`, not a draft).
+    - That page would go live with a full live publish: set it to draft or delete it first.
+    - The plan does not support sitemap exclusion (403).
+  - **Structure:**
+    - `footer2_container` > `footer2_grid`, which holds:
+      - `footer2_brand`: the logotype image in a fresh link to `/`, plus `footer2_oz` "OZ Vedomá cesta za zdravím" (**Návrh**);
+      - 5 × `footer2_col`: Služby · Kurzy a semináre · Knihy · Blog (the CMS category list, `footer2_cms-list`) · O mne + Kontakt (`footer2_heading.is-spaced`) + `footer2_social` (Instagram and YouTube SVG circles).
+    - Then `footer2_newsletter`: a white card holding the native form `Newsletter`, field `e-mail` (placeholder and aria-label E-mail), styled as the `footer2_form-row` pill with a `footer2_input` and a pink `footer2_button` "Odoslať".
+    - Then `footer2_bar`: ©, Stanovy, Nastavenia cookies (`fs-consent-element=open-preferences`), made by.
+    - The old `footer_texture-component` stays at the end.
+  - **Grid:**
+    - 6 columns `1.3fr + 5×1fr` at 1280 and up (`large`);
+    - 5 columns, with the brand row on top, at 992–1279;
+    - 3 columns on tablet;
+    - 2 columns on phone.
+  - **Gotcha:** duplicated elements keep their **`#w-node-…` grid-area / place-self rules** (ID selectors, so a class can't override them). After duplicating, put the content into *fresh* wrappers and delete the copied wrappers. The NavbarBrand also had no link: replace it.
+  - **Gotcha:** `move_element` can fail transiently ("Failed to fetch page"). Check before you remove the old parent: one link (Prebudenie) was lost that way and had to be rebuilt.
+  - **Facebook is left out:** the URL is unknown (old href `#`). Add a third `footer2_social-link` when Monika sends it.
+  - **To switch:**
+    - on each page, swap the `footer-section` instance for `footer-section-v2`;
+    - never have both on one page: they share the ids `#footer`, `#e-mail`, `#wf-form-Newsletter` and `#recaptcha-footer`;
+    - then draft or delete `/paticka-navrh`.
 - **Verify without publishing:**
   - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
   - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
