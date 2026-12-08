@@ -127,6 +127,33 @@ Classes added on 7. 12. 2026:
   - Adorn at 24 px and up only;
   - yellow off small text.
 
+### Proposed type scale (phase 2, 8. 12. 2026). **Pending approval, not in Webflow.**
+
+Sizes are fluid between 360 and 1440 px and anchored in `rem`:
+
+| Token | Value | Phone 390 → desktop 1440 |
+|---|---|---|
+| base | `clamp(0.9375rem, 0.9167rem + 0.0926vw, 1rem)` | 15 → 16 px |
+| paragraph (1.125em) | | 16.9 → 18 px, Halcom **400**, line height 1.55, max 38em wide |
+| big paragraph (1.309em) | | 19.7 → 20.9 px, Halcom 300 |
+| h1 | `clamp(3.25rem, 2.333rem + 4.074vw, 6rem)` | 52 → 96 |
+| h2 | `clamp(2.5rem, 2rem + 2.222vw, 4rem)` | 40 → 64 |
+| h3 | `clamp(2rem, 1.75rem + 1.111vw, 2.75rem)` | 32 → 44 |
+| h4 | `clamp(1.625rem, 1.5rem + 0.5556vw, 2rem)` | 26 → 32 |
+| h5 | `1.5rem` | 24, the Adorn floor |
+| label | `clamp(0.875rem, 0.854rem + 0.0926vw, 0.9375rem)` | 14 → 15 px, Halcom 500, uppercase, `.1em` tracking |
+| button | 1em | 15 → 16 px, Halcom 500, uppercase |
+
+- **Colours:**
+  - **ink `#06404b`** for labels on yellow (6.37:1);
+  - **lemon `#fff7bf`** for small text on green (6.50);
+  - the pink button with a white label already passes (6.29).
+- **Testimonials:** a short Adorn pull-quote (h4) above the full text in Halcom 400, not italic.
+- **Certificate cards:** title in Halcom 500 lemon, issuer as a label.
+- **Spacing:** convert the `gaps-golden-ratio--*` values from `em` to `rem` *at the same time*, or the layout grows by about 40 % on tablet.
+- **Zoom at 1280:** 200 % now gives 1.93× (today 1.67×), and 110 % gives 1.09× (today 1.00×).
+- **Specimen board:** `typografia-navrh-mierky.png` in the day's scratchpad. The renderer is in the scratchpad, `typeaudit/spec/`: it serves the page under her domain so the Adobe kit loads.
+
 ### Breakpoints [obs]
 
 | Name | ID | Range |
