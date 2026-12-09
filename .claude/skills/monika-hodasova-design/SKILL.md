@@ -243,6 +243,12 @@ Classes added on 7. 12. 2026:
     - on each page, swap the `footer-section` instance for `footer-section-v2`;
     - never have both on one page: they share the ids `#footer`, `#e-mail`, `#wf-form-Newsletter` and `#recaptcha-footer`;
     - then draft or delete `/paticka-navrh`.
+- **Round 5: O mne shortened (9. 12. 2026, Monika's own text, Designer only, not yet on staging):**
+  - Mapping: intro = her ¶1 + ¶2; content1 H2 "Aká som *bola*?" + ¶3 (photo kept); content2 (heading hidden, parallax photos kept) = ¶4 + ¶5; content4 (heading hidden, illustration kept) = ¶6 + ¶7; content6 H2 "A aká som *dnes*?" + ¶8; book h3 line kept.
+  - Hidden, not deleted: content3 and content5 sections, heading wrappers of content2 and content4. Old story text is gone from the paragraphs (overwritten); a copy is in the session scratchpad `mh/omne.html` and in Webflow backups.
+  - Lost with the old ¶ in content6: inline link "práca so ženami na seminároch" → Prebudenie. Re-add only if Monika agrees.
+  - Typos fixed: sprievodkyňa, vraciať, jedna z vás, "mi mi" → mi, "práci na sebe" → práce, hyphen → en dash.
+  - Staging publish for this round was denied by the user: ask before publishing.
 - **Verify without publishing:**
   - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
   - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
