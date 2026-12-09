@@ -73,7 +73,7 @@ html,body{background:transparent}
 
 function stempel() {
   return `<div class="stempel"><svg viewBox="0 0 178 178"><defs><path id="s" d="M89,89 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
-  <text font-family="DM Mono" font-weight="500" font-size="15" letter-spacing="3.4" fill="#ff7a2a"><textPath href="#s">EST. 2025 · LAGET PÅ NESODDEN · </textPath></text></svg>
+  <text font-family="DM Mono" font-weight="500" font-size="15" letter-spacing="6.2" fill="#ff7a2a"><textPath href="#s">EST. 2025 · FRA NESODDEN · </textPath></text></svg>
   <img src="${art("art/nye-glass/src/logo-mark.png")}" alt=""></div>`;
 }
 
