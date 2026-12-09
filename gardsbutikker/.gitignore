@@ -1,0 +1,6 @@
+# Contact data for real people (sole proprietors): kept out of git. Rebuild with the README steps.
+data/*.csv
+!data/web_hits.csv
+dashboard/shops.json
+dashboard/norge.json
+__pycache__/

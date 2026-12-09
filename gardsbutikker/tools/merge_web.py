@@ -22,7 +22,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from extract import FYLKE, OUT_FIELDS  # noqa: E402
+from extract import FYLKE, OUT_FIELDS, nace_ok  # noqa: E402
 from hubspot_csv import nice  # noqa: E402
 
 BRREG = "https://data.brreg.no/enhetsregisteret/api/"
@@ -58,7 +58,11 @@ def brreg_lookup(core, web):
             a = e.get("beliggenhetsadresse") or e.get("forretningsadresse") or e.get("postadresse") or {}
             knr = a.get("kommunenummer", "")
             ok = (want_k and want_k in (a.get("kommune") or "")) or (want_f and FYLKE.get(knr[:2]) == want_f)
-            if ok and core.split()[0] in norm(e["navn"]):
+            en = norm(e["navn"]).split()
+            nk = (e.get("naeringskode1") or {}).get("kode", "")
+            farmish = nace_ok(nk) or re.search(r"g(?:å|aa|a)rd|gartneri|ysteri|bakeri|frukt|bær|egg", e["navn"], re.I)
+            # every word of the shop's core name must be in the register name, and the unit must look like food or farming
+            if ok and farmish and all(t in en for t in core.split()):
                 return e, a, kind
     return None, None, None
 
