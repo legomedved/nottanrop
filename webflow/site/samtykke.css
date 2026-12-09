@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Nøttanrop · samtykkebanneret (Consent Pro by Finsweet) · v1 (9 Dec 2026)
+   Dresses the Consent Pro component in the house card language (kort.css):
+   the banner and the preferences panel are ETIKETTER, labels you open:
+   cream paper, 2px key-ink edge, a flat colour plate offset down-right.
+   Buttons are the same pills as the cookie page (.legal_btn).
+
+   Only looks are changed here. Layout, visibility and behaviour stay with
+   Consent Pro, so the script keeps working when Finsweet updates it.
+   Load after kort.css and responsiv.css (Site settings → Custom code → Head).
+   Source: github.com/legomedved/nottanrop  webflow/site/samtykke.css
+   ========================================================================== */
+
+:root {
+  --s-ink: var(--nan-color-palette--brown-darkest, #1B1108);
+  --s-text: var(--nan-color-palette--brown, #5A3A1C);
+  --s-paper: #FBF7F3;
+  --s-almond: #F5E0C6;
+  --s-orange: var(--nan-color-palette--orange, #FF7A2A);
+  --s-orange-light: var(--nan-color-palette--orange-light, #FFA169);
+  --s-orange-dark: var(--nan-color-palette--orange-dark, #CC6121);
+  --s-title: Recoleta, Georgia, serif;
+  --s-sans: "Dmsans Variablefont Opsz Wght", "DM Sans", system-ui, sans-serif;
+  --s-mono: Dmmono, "DM Mono", ui-monospace, monospace;
+  --s-r: 1.25rem;
+  --s-plate: 6px 7px 0 0;
+}
+
+/* ---------- 1 · The two labels: banner and preferences panel ---------- */
+:root body :is(.consent_opt-in_banner, .consent_prefs_form) {
+  background: var(--s-paper) var(--nan-grain, none) !important;
+  background-size: 220px 220px !important; background-blend-mode: soft-light;
+  border: 2px solid var(--s-ink) !important;
+  border-radius: var(--s-r) !important;
+  box-shadow: var(--s-plate) var(--s-orange) !important; /* the misregistered plate */
+  color: var(--s-text) !important;
+  font-family: var(--s-sans) !important;
+}
+/* the panel's dimmed backdrop: warm, never black */
+:root body .consent_prefs_overlay { background-color: rgba(27, 17, 8, .45) !important; }
+
+/* ---------- 2 · Type ---------- */
+:root body .consent_prefs_heading {
+  font-family: var(--s-title) !important; font-weight: 700 !important;
+  color: var(--s-ink) !important; font-size: 1.62rem !important; line-height: 1.15 !important;
+}
+:root body :is(.consent_banner_paragraph, .consent_prefs_description, .consent_placeholder_text, .consent_prefs_empty-message) {
+  font-family: var(--s-sans) !important; color: var(--s-text) !important;
+  font-size: 1rem !important; line-height: 1.55 !important;
+}
+:root body .consent_banner_paragraph strong { color: var(--s-ink) !important; font-weight: 700 !important; }
+:root body :is(.consent_checkbox_label, .consent_prefs_checkbox-label) {
+  font-family: var(--s-title) !important; font-weight: 700 !important;
+  color: var(--s-ink) !important; font-size: 1.15rem !important;
+}
+/* small print: labels, durations, «Alltid på» set in mono like a jar label */
+:root body :is(.consent_prefs_label, .consent_prefs_label-active, .consent_prefs_value, .consent_banner_link, .consent_prefs_open-text) {
+  font-family: var(--s-mono) !important; letter-spacing: .03em;
+  color: var(--s-text) !important; font-size: .83rem !important;
+}
+:root body .consent_prefs_label-active { color: var(--s-orange-dark) !important; text-transform: uppercase; }
+
+/* links: orange-dark, underlined, like .legal_link */
+:root body :is(.consent_banner_privacy-link, .consent_prefs_page) {
+  color: var(--s-orange-dark) !important; text-decoration: underline !important; text-underline-offset: .15em;
+}
+:root body :is(.consent_banner_privacy-link, .consent_prefs_page):hover { color: var(--s-text) !important; }
+
+/* ---------- 3 · Category rows: cut paper strips inside the panel ---------- */
+:root body .consent_prefs_item {
+  border: 0 !important; border-bottom: 2px dashed rgba(90, 58, 28, .25) !important;
+  background: transparent !important; border-radius: 0 !important;
+}
+:root body .consent_prefs_item:last-child { border-bottom: 0 !important; }
+:root body :is(.consent_prefs_provider-content, .consent_prefs_tracker-template, .consent_prefs_empty-state) {
+  background: var(--s-almond) !important; border-radius: .6rem !important; border: 0 !important;
+}
+:root body :is(.consent_prefs_icon, .consent_prefs_caret) { color: var(--s-ink) !important; }
+
+/* switches: off = almond track, on = orange, key-ink edge */
+:root body .consent_prefs_checkbox {
+  border: 2px solid var(--s-ink) !important; background-color: var(--s-almond) !important; box-shadow: none !important;
+}
+:root body .consent_prefs_checkbox.w--redirected-checked,
+:root body .consent_prefs_checkbox:checked {
+  background-color: var(--s-orange) !important; border-color: var(--s-ink) !important;
+}
+
+/* ---------- 4 · Buttons: the cookie page pills (.legal_btn) ---------- */
+:root body :is(.consent_button_accept, .consent_button_reject, .consent_button_prefs,
+  .consent_placeholder_accept, .consent_placeholder_prefs) {
+  font-family: var(--s-mono) !important; font-size: .95rem !important; letter-spacing: .04em;
+  border-radius: 999px !important; border: 2px solid var(--s-ink) !important;
+  padding: .85rem 1.4rem !important; box-shadow: 3px 4px 0 0 var(--s-ink) !important;
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s, background-color .2s;
+  cursor: pointer;
+}
+/* «Godta» and «Avvis» carry the same weight: refusing must be as easy as saying yes (Datatilsynet) */
+:root body :is(.consent_button_accept, .consent_button_reject, .consent_placeholder_accept) {
+  background-color: var(--s-orange) !important; color: var(--s-ink) !important;
+}
+:root body :is(.consent_button_prefs, .consent_placeholder_prefs) {
+  background-color: var(--s-paper) !important; color: var(--s-ink) !important;
+}
+:root body :is(.consent_button_accept, .consent_button_reject, .consent_button_prefs,
+  .consent_placeholder_accept, .consent_placeholder_prefs):hover {
+  transform: translate(-1px, -1px); box-shadow: 5px 6px 0 0 var(--s-ink) !important;
+}
+:root body :is(.consent_button_accept, .consent_button_reject, .consent_placeholder_accept):hover {
+  background-color: var(--s-orange-light) !important;
+}
+:root body :is(.consent_button_accept, .consent_button_reject, .consent_button_prefs,
+  .consent_placeholder_accept, .consent_placeholder_prefs):active {
+  transform: translate(1px, 1px); box-shadow: 1px 1px 0 0 var(--s-ink) !important;
+}
+:root body .consent_prefs_close { color: var(--s-ink) !important; background: transparent !important; }
+
+/* ---------- 5 · Blocked embed (Instagram before consent): an empty label waiting ---------- */
+:root body .consent_placeholder_iframe {
+  background: var(--s-almond) !important; border: 2px dashed var(--s-ink) !important;
+  border-radius: var(--s-r) !important; color: var(--s-text) !important;
+}
+
+/* ---------- 6 · Focus and motion ---------- */
+:root body .consent_components :is(button, a, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--s-orange) !important; outline-offset: 3px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root body .consent_components * { transition: none !important; transform: none !important; }
+}
+
+/* ---------- 7 · Small screens: buttons share the row evenly ---------- */
+@media (max-width: 479px) {
+  :root body .consent_banner_buttons { gap: .6rem !important; flex-wrap: wrap !important; }
+  :root body .consent_banner_buttons > * { flex: 1 1 auto; text-align: center; }
+}
