@@ -221,7 +221,7 @@ Classes added on 7. 12. 2026:
     - Proposal: logo on the left; 5 link columns, with O mne and Kontakt in one column plus social icons; the e-mail field and button in one pill row; a bottom bar with ©, Stanovy, Nastavenia cookies and made by.
 - **Round 4: new footer as a separate component (8. 12. 2026, staging only)** [obs]:
   - Component **`footer-section-v2`** (`a1c2adb9-1adb-d5e5-5d1b-a3ffca552e33`, group `footers`). It is a duplicate of `footer-section`, restructured, and every element uses new `footer2_*` classes, so it shares no styles with the old footer.
-  - **The old `footer-section` (`ff5a3615-…`) is untouched and still on every page.** v2 is placed only on the test page **`/paticka-navrh`** (page `6b182b84284fdc273ba5d600`, not a draft).
+  - **The old `footer-section` (`ff5a3615-…`) is untouched and still on every page.** v2 is placed only on the test page **`/paticka-navrh`** (page `6b182b84284fdc273ba5d600`, set to draft 9. 12. 2026 before the live publish; undraft it to test footer v2 again).
     - That page would go live with a full live publish: set it to draft or delete it first.
     - The plan does not support sitemap exclusion (403).
   - **Structure:**
@@ -243,12 +243,12 @@ Classes added on 7. 12. 2026:
     - on each page, swap the `footer-section` instance for `footer-section-v2`;
     - never have both on one page: they share the ids `#footer`, `#e-mail`, `#wf-form-Newsletter` and `#recaptcha-footer`;
     - then draft or delete `/paticka-navrh`.
-- **Round 5: O mne shortened (9. 12. 2026, Monika's own text, Designer only, not yet on staging):**
+- **Round 5: O mne shortened (9. 12. 2026, Monika's own text). Published live 9. 12. 2026 on the user's explicit "publish live" (all 6 custom domains + subdomain); verified on www.monikahodasova.sk, /paticka-navrh returns 404.**
   - Mapping: intro = her ¶1 + ¶2; content1 H2 "Aká som *bola*?" + ¶3 (photo kept); content2 (heading hidden, parallax photos kept) = ¶4 + ¶5; content4 (heading hidden, illustration kept) = ¶6 + ¶7; content6 H2 "A aká som *dnes*?" + ¶8; book h3 line kept.
   - Hidden, not deleted: content3 and content5 sections, heading wrappers of content2 and content4. Old story text is gone from the paragraphs (overwritten); a copy is in the session scratchpad `mh/omne.html` and in Webflow backups.
   - Lost with the old ¶ in content6: inline link "práca so ženami na seminároch" → Prebudenie. Re-add only if Monika agrees.
   - Typos fixed: sprievodkyňa, vraciať, jedna z vás, "mi mi" → mi, "práci na sebe" → práce, hyphen → en dash.
-  - Staging publish for this round was denied by the user: ask before publishing.
+  - A first staging publish this round was denied; the user approved it later. Always ask before publishing.
   - Monika asked for a smiling photo under "A aká som dnes?": hvar-423.jpg (asset `6b12d1ac98bdac6e4eee1ed0`, big laugh, red dress) prepended inside content6 `paragraph_wrapper` (so it inherits the grid slot, no w-node work). Classes: `about-page_smile-wrapper` (3:2, frame-border radius var, gap-large bottom margin) + `cover-image is-smile` (object-position 50% 12%). hvar-426 (also laughing) is already used on the homepage.
   - Phone (tiny): the two overlapping photos in content2 fought each other. Combo `is-about` added on O mne only: `.about-page_parallax-1.is-about` display:none on tiny (back photo hidden), `.scroll-parallax_2nd-image.is-about` margin-top 0 on tiny (front, eyes-closed photo stays; still in grid columns 3/7 from its w-node rule). Base classes untouched, so the homepage is unaffected.
 - **Verify without publishing:**
