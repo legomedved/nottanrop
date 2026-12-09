@@ -88,29 +88,33 @@
 
 /* ---------- 4 · Buttons: the cookie page pills (.legal_btn) ---------- */
 :root body :is(.consent_button_accept, .consent_button_reject, .consent_button_prefs,
-  .consent_placeholder_accept, .consent_placeholder_prefs) {
+  .consent_button_prefs-submit, .consent_placeholder_accept, .consent_placeholder_prefs) {
   font-family: var(--s-mono) !important; font-size: .95rem !important; letter-spacing: .04em;
   border-radius: 999px !important; border: 2px solid var(--s-ink) !important;
   padding: .85rem 1.4rem !important; box-shadow: 3px 4px 0 0 var(--s-ink) !important;
   transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s, background-color .2s;
   cursor: pointer;
 }
+/* the form's own submit is an <input>: drop the browser look, keep the label on one line */
+:root body .consent_button_prefs-submit {
+  -webkit-appearance: none; appearance: none; height: auto !important; line-height: 1.2 !important; white-space: nowrap;
+}
 /* «Godta» and «Avvis» carry the same weight: refusing must be as easy as saying yes (Datatilsynet) */
 :root body :is(.consent_button_accept, .consent_button_reject, .consent_placeholder_accept) {
   background-color: var(--s-orange) !important; color: var(--s-ink) !important;
 }
-:root body :is(.consent_button_prefs, .consent_placeholder_prefs) {
+:root body :is(.consent_button_prefs, .consent_button_prefs-submit, .consent_placeholder_prefs) {
   background-color: var(--s-paper) !important; color: var(--s-ink) !important;
 }
 :root body :is(.consent_button_accept, .consent_button_reject, .consent_button_prefs,
-  .consent_placeholder_accept, .consent_placeholder_prefs):hover {
+  .consent_button_prefs-submit, .consent_placeholder_accept, .consent_placeholder_prefs):hover {
   transform: translate(-1px, -1px); box-shadow: 5px 6px 0 0 var(--s-ink) !important;
 }
 :root body :is(.consent_button_accept, .consent_button_reject, .consent_placeholder_accept):hover {
   background-color: var(--s-orange-light) !important;
 }
 :root body :is(.consent_button_accept, .consent_button_reject, .consent_button_prefs,
-  .consent_placeholder_accept, .consent_placeholder_prefs):active {
+  .consent_button_prefs-submit, .consent_placeholder_accept, .consent_placeholder_prefs):active {
   transform: translate(1px, 1px); box-shadow: 1px 1px 0 0 var(--s-ink) !important;
 }
 :root body .consent_prefs_close { color: var(--s-ink) !important; background: transparent !important; }
