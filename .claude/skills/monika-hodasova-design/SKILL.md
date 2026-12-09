@@ -249,6 +249,7 @@ Classes added on 7. 12. 2026:
   - Lost with the old ¶ in content6: inline link "práca so ženami na seminároch" → Prebudenie. Re-add only if Monika agrees.
   - Typos fixed: sprievodkyňa, vraciať, jedna z vás, "mi mi" → mi, "práci na sebe" → práce, hyphen → en dash.
   - Staging publish for this round was denied by the user: ask before publishing.
+  - Monika asked for a smiling photo under "A aká som dnes?": hvar-423.jpg (asset `6b12d1ac98bdac6e4eee1ed0`, big laugh, red dress) prepended inside content6 `paragraph_wrapper` (so it inherits the grid slot, no w-node work). Classes: `about-page_smile-wrapper` (3:2, frame-border radius var, gap-large bottom margin) + `cover-image is-smile` (object-position 50% 12%). hvar-426 (also laughing) is already used on the homepage.
 - **Verify without publishing:**
   - Run `STAGED=1 node typeaudit/audit.js`. It injects `typeaudit/staged.css`, a mirror of the staged state, as a `<style>` tag.
   - **Never append to Webflow's CSS file through a route.** The `<link>` has an SRI integrity hash, so the browser drops the whole stylesheet.
