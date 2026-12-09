@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gårdsbutikker i Norge</title>
+<meta name="claude:search" content="A prospecting dashboard of Norwegian farm shops (gårdsbutikker) drawn from the Brønnøysund business register and web directories. Every shop is a dot on a map of Norway; filter by county, postal code, name or evidence level, open a shop for its address, phone, email and sources, and track outreach status shared with the team. Works like a sales territory map and CRM lead list in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working sales desk, calm and exact; the finding first, then the territory, then the list.
+   IDEA: a school atlas sheet turned into a territory map, every farm shop a pin printed on it.
+   PICTURE: Norway in olive-brown land, pins by evidence level, the county ledger beside it.
+   COLOUR and TYPE: Nøttanrop's cream, almond, brown and key ink, orange for confirmed shops; Fraunces titles, DM Sans body.
+   LAYOUT: finding and figures in a band, map left and ledger right, filters, then the list with a detail drawer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f3,#16100a);--paper:light-dark(#fff,#20170f);--ink:light-dark(#1b1108,#f5e9dc);--soft:light-dark(#5a3a1c,#d8c2a6);
+--line:light-dark(#ead8c2,#3a2b1d);--land:light-dark(#f5e0c6,#3a2a1a);--landedge:light-dark(#c49a6c,#7a5a3a);
+--a:#e8641c;--w:light-dark(#2c7a8c,#5fb3c4);--b:light-dark(#8a6a48,#b8946c);--ok:light-dark(#2f7a3a,#7cc488);--no:light-dark(#b23a2e,#f08a7e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:22px;margin-bottom:10px}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.lead{max-width:62ch;color:var(--soft);margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:600 30px/1.1 Fraunces,serif}.kpi span{font-size:13px;color:var(--soft)}
+.kpi i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.map{position:relative;aspect-ratio:4/5;max-height:78vh;margin:0 auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.land{fill:var(--land);stroke:var(--landedge);stroke-width:.8}
+.pin{stroke:var(--paper);stroke-width:.8;cursor:pointer}.pin.A{fill:var(--a)}.pin.W{fill:var(--w)}.pin.B{fill:var(--b);opacity:.75}
+.pin.sel{stroke:var(--ink);stroke-width:2.4}.pin.dim{opacity:.12}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:8px}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;background:none;border:0;color:inherit;padding:4px 6px;border-radius:8px;cursor:pointer;text-align:left;min-height:34px;font-family:inherit}
+.row:hover,.row.on{background:var(--land)}.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.bar i{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=search],input[type=text],select,textarea{background:var(--paper);border:1px solid var(--landedge);border-radius:10px;padding:9px 11px;min-height:44px}
+textarea{width:100%;min-height:80px;font:inherit}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:44px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--landedge)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--land)}
+.tag{display:inline-block;font:500 12px/1 "DM Mono",monospace;padding:4px 7px;border-radius:6px;color:#fff;white-space:nowrap}
+.tag.A{background:var(--a)}.tag.W{background:var(--w)}.tag.B{background:var(--b)}
+.st{font-size:12px;white-space:nowrap}.st.Interessert,.st.Avtale{color:var(--ok);font-weight:600}.st.Nei{color:var(--no)}
+.muted{color:var(--soft);font-size:13px}
+.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--paper);border-left:1px solid var(--line);box-shadow:-12px 0 40px #0003;padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:5}
+.drawer.open{transform:none}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 10px;font-size:14px;margin:14px 0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+a{color:inherit;text-decoration-color:var(--a);text-underline-offset:3px}
+.note{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+#load{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <h1 id="title">Gårdsbutikker i Norge</h1>
+  <p class="lead" id="lead">Henter registeret …</p>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<section class="band grid" aria-label="Kart og fylker">
+  <div class="card">
+    <div class="map" id="map"><svg id="svg" viewBox="0 0 800 1000" role="img" aria-label="Kart over Norge med gårdsbutikker"></svg></div>
+    <div class="legend">
+      <span><i class="tag A">A</i> Bekreftet gårdsbutikk (register eller nett + register)</span>
+      <span><i class="tag W">W</i> Kun nettkilde, ikke funnet i registeret</span>
+      <span><i class="tag B">B</i> Kandidat: lokalmat / direktesalg</span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Per fylke</h2>
+    <p class="muted">Klikk et fylke for å filtrere. Søylen viser A, W og B.</p>
+    <div class="rows" id="fylker"></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Liste">
+  <div class="filters card">
+    <label class="f">Søk navn, sted, kommune<input type="search" id="q" placeholder="f.eks. Hadeland, ysteri"></label>
+    <label class="f">Postnummer starter med<input type="text" id="pn" inputmode="numeric" maxlength="4" placeholder="f.eks. 14" style="width:8em"></label>
+    <label class="f">Fylke<select id="fy"><option value="">Alle fylker</option></select></label>
+    <label class="f">Status<select id="sf"><option value="">Alle</option></select></label>
+    <span class="chk"><input type="checkbox" id="tA" checked><label for="tA">A</label></span>
+    <span class="chk"><input type="checkbox" id="tW" checked><label for="tW">W</label></span>
+    <span class="chk"><input type="checkbox" id="tB"><label for="tB">B</label></span>
+    <span class="chk"><input type="checkbox" id="hc"><label for="hc">Har telefon eller e-post</label></span>
+    <button class="btn ghost" id="reset" type="button">Nullstill</button>
+    <button class="btn" id="copy" type="button">Kopier utvalg som CSV</button>
+  </div>
+  <p class="muted" id="count" aria-live="polite"></p>
+  <div class="card scroll">
+    <table class="stack"><thead><tr><th>Navn</th><th>Sted</th><th>Fylke</th><th>Kontakt</th><th>Nivå</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="pager"><button class="btn ghost" id="prev" type="button">Forrige</button><span class="muted" id="pg"></span><button class="btn ghost" id="next" type="button">Neste</button></div>
+  </div>
+  <p class="note">Kilder: Enhetsregisteret og Underenhetsregisteret (Brønnøysundregistrene, NLOD), lastet ned 9. desember 2026, og offentlige nettsider (HANEN, visitnorway, regionale reiselivssider). Koordinater: Kartverkets adresse-API. Nivå A betyr at registerteksten eller en nettside kaller stedet gårdsbutikk/gardsutsal; B er et søkeord-treff som må sjekkes før kontakt. Status og notater deles med alle som har tilgang til siden. <span id="dbnote"></span></p>
+</section>
+
+<aside class="drawer" id="drawer" aria-label="Detaljer" aria-hidden="true">
+  <button class="btn ghost" id="close" type="button">Lukk</button>
+  <h2 id="dName" style="margin-top:16px"></h2>
+  <p class="muted" id="dCo"></p>
+  <dl id="dl"></dl>
+  <label class="f">Status<select id="dStatus"></select></label>
+  <label class="f" style="margin-top:10px">Notat<textarea id="dNote" placeholder="Hvem snakket du med, hva er neste steg?"></textarea></label>
+  <p style="display:flex;gap:10px;margin-top:10px"><button class="btn" id="save" type="button">Lagre</button><span class="muted" id="saved" aria-live="polite"></span></p>
+</aside>
+
+<script>
+{
+const STATUSES = ["Ikke kontaktet", "Kontaktet", "Interessert", "Avtale", "Nei", "Feil / nedlagt"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const safeUrl = (u) => { u = String(u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u; return /^https:\/\//i.test(u) || /^http:\/\//i.test(u) ? u.replace(/^http:/i, "https:") : ""; };
+const PER = 50;
+let shops = [], view = [], page = 0, sel = null, fyFilter = "";
+const status = new Map(); // id -> {s, note, at}
+let db = null;
+
+const statusOf = (r) => (status.get(r.id) || {}).s || "Ikke kontaktet";
+
+function readFilters() {
+  return { q: $("q").value.trim().toLowerCase(), pn: $("pn").value.trim(), fy: $("fy").value, sf: $("sf").value,
+    t: { A: $("tA").checked, W: $("tW").checked, B: $("tB").checked }, hc: $("hc").checked };
+}
+function apply() {
+  const f = readFilters();
+  view = shops.filter((r) => f.t[r.t] && (!f.fy || r.fy === f.fy) && (!f.pn || (r.pn || "").startsWith(f.pn))
+    && (!f.hc || r.p || r.e) && (!f.sf || statusOf(r) === f.sf)
+    && (!f.q || (r.n + " " + (r.co || "") + " " + (r.ps || "") + " " + (r.k || "") + " " + (r.akt || "")).toLowerCase().includes(f.q)));
+  page = 0; renderList(); renderPins(); renderFylker();
+  try { localStorage.setItem("gb-filters", JSON.stringify(f)); } catch (e) {}
+}
+
+function renderKpis() {
+  const c = (t) => shops.filter((r) => r.t === t).length;
+  const contact = shops.filter((r) => r.t !== "B" && (r.p || r.e)).length;
+  const done = [...status.values()].filter((v) => v.s && v.s !== "Ikke kontaktet").length;
+  const hot = [...status.values()].filter((v) => v.s === "Interessert" || v.s === "Avtale").length;
+  const A = c("A"), W = c("W"), B = c("B");
+  $("lead").textContent = `${A + W} gårdsbutikker er bekreftet, og ${B} lokalmat-produsenter er kandidater. De ligger i alle ${new Set(shops.map((r) => r.fy).filter(Boolean)).size} fylker, og ${contact} av de bekreftede har telefon eller e-post i registeret.`;
+  $("kpis").innerHTML = [
+    [A, "Bekreftet i registeret", "var(--a)"], [W, "Kun funnet på nett", "var(--w)"], [B, "Kandidater (B)", "var(--b)"],
+    [contact, "Bekreftede med kontaktinfo", ""], [done, "Kontaktet så langt", ""], [hot, "Interessert eller avtale", "var(--ok)"],
+  ].map(([n, l, col]) => `<div class="kpi"><b>${n}</b><span>${col ? `<i style="background:${col}"></i>` : ""}${esc(l)}</span></div>`).join("");
+}
+
+function renderFylker() {
+  const f = readFilters(), by = {};
+  for (const r of shops) { if (!f.t[r.t]) continue; const k = r.fy || "Ukjent"; (by[k] ||= { A: 0, W: 0, B: 0 })[r.t]++; }
+  const list = Object.entries(by).map(([k, v]) => [k, v, v.A + v.W + v.B]).sort((a, b) => b[2] - a[2]);
+  const max = Math.max(1, ...list.map((x) => x[2]));
+  $("fylker").innerHTML = list.map(([k, v, n]) => `<button class="row${k === f.fy ? " on" : ""}" type="button" data-fy="${esc(k)}"><span>${esc(k)}</span>
+    <span class="bar" style="width:${(n / max * 100).toFixed(1)}%">${["A", "W", "B"].map((t) => v[t] ? `<i style="width:${(v[t] / n * 100).toFixed(1)}%;background:var(--${t.toLowerCase()})"></i>` : "").join("")}</span>
+    <span class="n">${n}</span></button>`).join("");
+}
+
+function renderPins() {
+  const inView = new Set(view.map((r) => r.id));
+  const pins = shops.filter((r) => r.x != null).sort((a, b) => "BWA".indexOf(a.t) - "BWA".indexOf(b.t));
+  $("pins").innerHTML = pins.map((r) => `<circle class="pin ${r.t}${inView.has(r.id) ? "" : " dim"}${sel && sel.id === r.id ? " sel" : ""}" data-id="${esc(r.id)}" cx="${r.x}" cy="${r.y}" r="${r.t === "B" ? 3.2 : 4.6}"><title>${esc(r.n)}, ${esc(r.ps || r.k || "")}</title></circle>`).join("");
+}
+
+function contactCell(r) {
+  const bits = [];
+  if (r.p) bits.push(esc(r.p));
+  if (r.e) bits.push(esc(r.e));
+  if (r.w && safeUrl(r.w)) bits.push(`<a href="${esc(safeUrl(r.w))}" target="_blank" rel="noopener">nettside</a>`);
+  return bits.join("<br>") || '<span class="muted">mangler</span>';
+}
+function renderList() {
+  const pages = Math.max(1, Math.ceil(view.length / PER));
+  page = Math.min(page, pages - 1);
+  const rows = view.slice(page * PER, page * PER + PER);
+  $("count").textContent = `${view.length} treff`;
+  $("tb").innerHTML = rows.map((r) => `<tr data-id="${esc(r.id)}"><td><b>${esc(r.n)}</b>${r.co && r.co !== r.n ? `<br><span class="muted">${esc(r.co)}</span>` : ""}</td>
+    <td>${esc([r.pn, r.ps].filter(Boolean).join(" ") || r.k || "")}</td><td>${esc(r.fy || "")}</td><td>${contactCell(r)}</td>
+    <td><span class="tag ${r.t}">${r.t}</span></td><td><span class="st ${esc(statusOf(r).split(" ")[0])}">${esc(statusOf(r))}</span></td></tr>`).join("")
+    || `<tr><td colspan="6" class="muted">Ingen treff. Prøv færre filtre.</td></tr>`;
+  $("pg").textContent = `Side ${page + 1} av ${pages}`;
+  $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+}
+
+function openShop(id) {
+  sel = shops.find((r) => r.id === id); if (!sel) return;
+  const r = sel, st = status.get(r.id) || {};
+  $("dName").textContent = r.n;
+  $("dCo").textContent = r.co && r.co !== r.n ? "Foretak: " + r.co : "";
+  const link = (u, txt) => safeUrl(u) ? `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(txt || u)}</a>` : "";
+  const items = [
+    ["Nivå", `<span class="tag ${r.t}">${r.t}</span> ${esc({ A: "bekreftet", W: "kun nettkilde", B: "kandidat" }[r.t])}`],
+    ["Adresse", esc([r.a, [r.pn, r.ps].filter(Boolean).join(" ")].filter(Boolean).join(", "))],
+    ["Kommune", esc([r.k, r.fy].filter(Boolean).join(", "))],
+    ["Telefon", esc([r.p, r.m].filter(Boolean).join(" / "))], ["E-post", esc(r.e)], ["Nettside", link(r.w)],
+    ["Org.nr.", r.org ? `${esc(r.org)} · <a href="https://virksomhet.brreg.no/oppslag/${r.src === "Underenhet" || r.src === "Underenhet+web" ? "underenheter" : "enheter"}/${encodeURIComponent(r.org)}" target="_blank" rel="noopener">Brønnøysund</a>` : ""],
+    ["Næring", esc([r.nk, r.nb].filter(Boolean).join(" "))], ["Aktivitet", esc(r.akt)],
+    ["Funnet via", esc(r.why ? `«${r.why}» i ${r.src}` : r.src)], ["Nettkilde", link(r.u, "åpne kilden")],
+    ["Kartpunkt", esc({ adresse: "adresse", postnummer: "postnummerområde (omtrentlig)", sted: "sted (omtrentlig)" }[r.gp] || "mangler")],
+  ].filter(([, v]) => v);
+  $("dl").innerHTML = items.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("");
+  $("dStatus").value = st.s || "Ikke kontaktet"; $("dNote").value = st.note || "";
+  $("saved").textContent = st.at ? "Sist lagret " + new Date(st.at).toLocaleString("nb-NO") : (db ? "" : "Lagring er ikke tilgjengelig i denne visningen.");
+  $("save").disabled = !db;
+  $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+  renderPins();
+}
+function closeShop() { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); sel = null; renderPins(); }
+
+async function save() {
+  if (!db || !sel) return;
+  const v = { s: $("dStatus").value, note: $("dNote").value.slice(0, 4000), at: Date.now() };
+  $("save").disabled = true; $("saved").textContent = "Lagrer …";
+  try { await db.doc("status/" + sel.id).set(v); status.set(sel.id, v); $("saved").textContent = "Lagret."; renderKpis(); renderList(); }
+  catch (e) { $("saved").textContent = "Kunne ikke lagre: " + (e && e.message || "ukjent feil"); }
+  $("save").disabled = false;
+}
+
+async function copyCsv() {
+  const cols = [["navn", "n"], ["foretak", "co"], ["orgnr", "org"], ["adresse", "a"], ["postnummer", "pn"], ["poststed", "ps"], ["kommune", "k"], ["fylke", "fy"], ["telefon", "p"], ["mobil", "m"], ["epost", "e"], ["hjemmeside", "w"], ["niva", "t"]];
+  const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const txt = [cols.map((c) => c[0]).concat("status").join(","), ...view.map((r) => cols.map((c) => q(r[c[1]])).concat(q(statusOf(r))).join(","))].join("\n");
+  try { await navigator.clipboard.writeText(txt); $("copy").textContent = `Kopierte ${view.length} rader`; }
+  catch (e) { $("copy").textContent = "Kopiering ble avvist"; }
+  setTimeout(() => { $("copy").textContent = "Kopier utvalg som CSV"; }, 2500);
+}
+
+async function connectDb() {
+  try {
+    db = await claude.use("db");
+    if (!db) { $("dbnote").textContent = "Status kan ikke lagres i denne visningen."; return; }
+    db.collection("status").onSnapshot((snap) => {
+      for (const d of snap.docs) { const v = d.data(); if (v && typeof v.s === "string") status.set(d.id, { s: v.s, note: String(v.note || ""), at: v.at }); }
+      renderKpis(); renderList();
+    }, () => { $("dbnote").textContent = "Klarte ikke å hente delt status."; });
+  } catch (e) { db = null; }
+}
+
+async function load() {
+  const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); };
+  try {
+    const [norge, data] = await Promise.all([get("norge.json"), get("shops.json")]);
+    $("svg").innerHTML = `<path class="land" d="${esc(norge.land)}"/><g id="pins"></g>`;
+    shops = data;
+    const fy = [...new Set(shops.map((r) => r.fy).filter(Boolean))].sort((a, b) => a.localeCompare(b, "nb"));
+    $("fy").insertAdjacentHTML("beforeend", fy.map((f) => `<option>${esc(f)}</option>`).join(""));
+    $("sf").insertAdjacentHTML("beforeend", STATUSES.map((s) => `<option>${esc(s)}</option>`).join(""));
+    $("dStatus").innerHTML = STATUSES.map((s) => `<option>${esc(s)}</option>`).join("");
+    try { const f = JSON.parse(localStorage.getItem("gb-filters") || "null"); if (f) { $("q").value = f.q || ""; $("pn").value = f.pn || ""; $("fy").value = f.fy || ""; $("sf").value = f.sf || ""; $("tA").checked = f.t.A; $("tW").checked = f.t.W; $("tB").checked = f.t.B; $("hc").checked = !!f.hc; } } catch (e) {}
+    renderKpis(); apply();
+  } catch (e) { $("lead").textContent = "Klarte ikke å laste dataene: " + e.message; }
+}
+
+["q", "pn"].forEach((id) => $(id).addEventListener("input", apply));
+["fy", "sf", "tA", "tW", "tB", "hc"].forEach((id) => $(id).addEventListener("change", apply));
+$("reset").addEventListener("click", () => { $("q").value = ""; $("pn").value = ""; $("fy").value = ""; $("sf").value = ""; $("tA").checked = $("tW").checked = true; $("tB").checked = false; $("hc").checked = false; apply(); });
+$("fylker").addEventListener("click", (e) => { const b = e.target.closest("[data-fy]"); if (!b) return; $("fy").value = $("fy").value === b.dataset.fy ? "" : b.dataset.fy; apply(); });
+$("svg").addEventListener("click", (e) => { const c = e.target.closest("[data-id]"); if (c) openShop(c.dataset.id); });
+$("tb").addEventListener("click", (e) => { if (e.target.closest("a")) return; const tr = e.target.closest("tr[data-id]"); if (tr) openShop(tr.dataset.id); });
+$("prev").addEventListener("click", () => { page--; renderList(); });
+$("next").addEventListener("click", () => { page++; renderList(); });
+$("close").addEventListener("click", closeShop);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeShop(); });
+$("save").addEventListener("click", save);
+$("copy").addEventListener("click", copyCsv);
+load(); connectDb();
+}
+</script>
+</body>
+</html>
