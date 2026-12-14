@@ -68,6 +68,11 @@ What the file does about it:
 |---|---|---|
 | Top bar, every page, 992–1279 | The page scrolled sideways (by 160 px at 1100) and Kontakt sat off the right edge. Cause: the bar's grid is `1fr 3fr 1fr`. An `fr` column is never narrower than its content, and the template sets type 17 % larger below 1280. Logo + links + cart and Kontakt needed about 1,220 px in a 1,033 px bar | Side columns take what they hold, the middle takes the rest. 1120–1279: link row in 12.4–15 px type, about 18 px clear of the logo and the basket. 992–1119: links fold into the menu button, as on tablets |
 
+Staging log: 14 Dec 2026, head code repinned to `a1973e82bb7feb43d9f4e5b7d57bac297f305ba6` and published to
+nottanrop-staging.webflow.io only. Measured there on `/` and `/produkt/mandelykke`: scrollWidth equals clientWidth at
+every width from 992 to 1280 (1 px steps), and at 375, 768, 1440 and 1920. **Not on the live domains yet.** The pin is in
+the site head code, so the next publish to the custom domains will ship it, together with every other pending change.
+
 ### Phones and tablets (section 5 of the file, 27 Nov 2026)
 
 A second pass, only for the smaller breakpoints. Nothing in it applies above 991 px, except five bugs that showed on desktop too (5.1).
