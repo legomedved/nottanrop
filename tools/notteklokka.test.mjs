@@ -4,10 +4,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
-import { vinkelNatt, timeFraVinkel, himmellegeme, levendeKlokke } from "../src/notteklokka-tid.js";
+import { vinkelNatt, timeFraVinkel, levendeKlokke } from "../src/notteklokka-tid.js";
 import { duotone, lagLys } from "../src/notteklokka-lys.js";
 import { SONER, soneVed, etikett, NOTT_SRC } from "../src/notteklokka-soner.js";
 import { lysVed } from "../src/dagklokka.js";
+import { ryggY, solVed, maaneVed, glitterVed } from "../src/notteklokka-himmel.js";
+const HORISONT = JSON.parse(readFileSync(new URL("../src/notteklokka-horisont.json", import.meta.url), "utf8"));
 
 test("vinkelNatt: midnight top, clockwise", () => {
   assert.equal(vinkelNatt(0), 0); assert.equal(vinkelNatt(6), 90); assert.equal(vinkelNatt(12), 180); assert.equal(vinkelNatt(18), 270);
@@ -16,20 +18,34 @@ test("vinkelNatt: midnight top, clockwise", () => {
 test("timeFraVinkel: nearest dot, wrapping", () => {
   assert.equal(timeFraVinkel(0), 0); assert.equal(timeFraVinkel(97), 6); assert.equal(timeFraVinkel(353), 0); assert.equal(timeFraVinkel(-15), 23);
 });
-test("himmellegeme: moon by night, glitter by day, only the sun at the horizon", () => {
-  const eq = (t, e) => assert.deepEqual(himmellegeme(t), e, "t=" + t);
-  eq(0, { maane: 1, glitter: 0, sol: 0 });
-  eq(12, { maane: 0, glitter: 1, sol: 0 });
-  eq(5, { maane: 1, glitter: 0, sol: 0 });
-  eq(5.5, { maane: 0.5, glitter: 0, sol: 0.5 });
-  eq(6, { maane: 0, glitter: 0, sol: 1 });
-  eq(6.5, { maane: 0, glitter: 0.5, sol: 0.5 });
-  eq(7, { maane: 0, glitter: 1, sol: 0 });
-  eq(17, { maane: 0, glitter: 1, sol: 0 });
-  eq(17.5, { maane: 0, glitter: 0.5, sol: 0.5 });
-  eq(18, { maane: 0, glitter: 0, sol: 1 });
-  eq(18.5, { maane: 0.5, glitter: 0, sol: 0.5 });
-  eq(19, { maane: 1, glitter: 0, sol: 0 });
+const naer = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-9, m + ": " + a + " vs " + b);
+test("solVed: up in the east at 06, half up exactly at its edge hour, highest at 12, gone at night", () => {
+  let s = solVed(6); naer(s.x, 0.9, "x at 6"); naer(s.y, ryggY(0.9), "y at 6"); naer(s.h, 0, "h at 6");
+  s = solVed(12); naer(s.x, 0.5, "x at 12"); naer(s.y, ryggY(0.5) - 0.2, "y at 12"); naer(s.h, 1, "h at 12");
+  s = solVed(18); naer(s.x, 0.1, "x at 18");
+  assert.ok(solVed(5) && solVed(19), "the edge hours 5 and 19 are in");
+  assert.equal(solVed(0), null); assert.equal(solVed(4.9), null); assert.equal(solVed(19.1), null);
+});
+test("maaneVed: rises at 18 in the east, top at midnight, sets at 06 in the west, gone at noon", () => {
+  let m = maaneVed(18); naer(m.x, 0.86, "x at 18"); naer(m.y, ryggY(0.86), "y at 18");
+  m = maaneVed(0); naer(m.x, 0.5, "x at 0"); naer(m.y, ryggY(0.5) - 0.31, "y at 0");
+  m = maaneVed(6); naer(m.x, 0.14, "x at 6");
+  assert.ok(maaneVed(17) && maaneVed(7), "17 and 07 are in");
+  assert.equal(maaneVed(12), null); assert.equal(maaneVed(16.9), null); assert.equal(maaneVed(7.1), null);
+});
+test("glitterVed follows the sun's x and is absent at night", () => {
+  const g = glitterVed(9), s = solVed(9);
+  naer(g.x, s.x, "x"); naer(g.y, 0.68, "y"); naer(g.alfa, Math.min(1, 2.5 * s.h), "alfa");
+  naer(glitterVed(12).alfa, 1, "full at noon");
+  assert.equal(glitterVed(6), null, "h is 0 at 06");
+  assert.equal(glitterVed(0), null); assert.equal(glitterVed(22), null);
+});
+test("the treeline: 25 points, x from 0 to 1, y between 0.40 and 0.48", () => {
+  assert.equal(HORISONT.length, 25);
+  assert.equal(HORISONT[0][0], 0); assert.equal(HORISONT[24][0], 1);
+  for (const [x, y] of HORISONT) assert.ok(y >= 0.4 && y <= 0.48, "y " + y);
+  naer(ryggY(0), HORISONT[0][1], "ryggY at 0"); naer(ryggY(1), HORISONT[24][1], "ryggY at 1");
+  naer(ryggY((HORISONT[3][0] + HORISONT[4][0]) / 2), (HORISONT[3][1] + HORISONT[4][1]) / 2, "linear between points");
 });
 test("levendeKlokke: flag, URL, default on (gate: the living clock is the default; NAN_KLOKKE_LEVENDE=false shows the static one)", () => {
   const L = (s) => ({ hostname: "nottanrop-staging.webflow.io", protocol: "https:", search: s });
@@ -70,7 +86,7 @@ function falskLerret(miljo, clientWidth = 0) {
         if (miljo.tainted) throw new Error("SecurityError");
         return { data: new Uint8ClampedArray(w * h * 4), width: w, height: h };
       };
-      if (k === "createConicGradient") return () => ({ addColorStop() {} });
+      if (k === "createConicGradient" || k === "createRadialGradient") return () => ({ addColorStop() {} });
       if (k === "drawImage") return (img, ...rest) => {
         if ("naturalWidth" in img && !img.naturalWidth) throw new Error("InvalidStateError");
         logg.push(["drawImage", img, ...rest]);

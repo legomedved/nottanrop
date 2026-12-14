@@ -30,7 +30,6 @@ export const KUNST = {
   snu: false,
   maane: "assets/produktunivers/klokke/nan-ill-notteklokka-maane-160.webp",
   glitter: "assets/produktunivers/klokke/nan-ill-notteklokka-glitter-320.webp",
-  sol: "assets/produktunivers/klokke/nan-ill-notteklokka-sol-160.webp",
 };
 export const HVILE_MS = 2500; // let go: the hand rests this long where it was left
 export const HJEM_MS = 1200; // then swings home the short way, eased
@@ -141,7 +140,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
   // the sprites: a late one is drawn from the next frame on (redraw once it has loaded). One that only loaded without CORS
   // (the retry) is never handed to the canvas, so it can't taint it.
   const sprites = {};
-  for (const navn of ["maane", "glitter", "sol"]) {
+  for (const navn of ["maane", "glitter"]) {
     const img = bilde(base + KUNST[navn], "nan-nkl_sprite", null, (lastet) => { if (lastet) tegnNaa(); }, erStoppet, true);
     Object.defineProperty(sprites, navn, { enumerable: true, get: () => (img.hasAttribute("crossorigin") ? img : null) });
   }

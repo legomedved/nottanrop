@@ -1,10 +1,11 @@
 /*
   Nøtteklokka: the light (spec docs/superpowers/specs/2026-12-05-notteklokka-levende-design.md, 2.4).
   The face rests in a warm duotone (ink to cream); colour shows only where the hand points, through a soft light map,
-  and lingers as a fading trail. Moon, glitter and a low sun ride the hand. The caller owns the DOM, the size and the
+  and lingers as a fading trail. The sun and the moon travel their own arcs behind the treeline, glitter under the sun. The caller owns the DOM, the size and the
   clock: it calls tegn() per frame. No timers here.
 */
-import { himmellegeme } from "./notteklokka-tid.js";
+import HORISONT from "./notteklokka-horisont.json" with { type: "json" };
+import { solVed, maaneVed, glitterVed } from "./notteklokka-himmel.js";
 
 const BLEKK = [27, 17, 8]; // #1b1108, brown-darkest: the dark ink, never black
 const PAPIR = [251, 247, 243]; // #fbf7f3, cream: the paper, never white
@@ -130,50 +131,66 @@ export function lagLys(canvas, farge, sprites, opts) {
     klar = true;
   }
 
-  function himmel(a, t, r) {
-    const s = side / 2, v = rad(a - 90), w = himmellegeme(t);
-    const px = s + 0.62 * r * Math.cos(v), py = s + 0.62 * r * Math.sin(v);
-    if (w.maane > 0) {
-      ctx.globalAlpha = w.maane;
-      if (maal(sp.maane)) bilde(sp.maane, px, py, 0.2 * r, 0);
+  // a printed sun: glow, twelve short rays, a flat disc, a lighter plate offset up-left, an ink contour offset down-right
+  function sol(x, y, rr) {
+    const gl = ctx.createRadialGradient(x, y, rr * 0.6, x, y, rr * 2.4);
+    gl.addColorStop(0, "rgba(255,161,105,.55)"); gl.addColorStop(1, "rgba(255,161,105,0)");
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y, rr * 2.4, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = SOL_CSS; ctx.lineWidth = rr * 0.16; ctx.lineCap = "round";
+    for (let i = 0; i < 12; i++) {
+      const v = (i * Math.PI) / 6;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(v) * rr * 1.35, y + Math.sin(v) * rr * 1.35);
+      ctx.lineTo(x + Math.cos(v) * rr * 1.75, y + Math.sin(v) * rr * 1.75);
+      ctx.stroke();
+    }
+    ctx.fillStyle = SOL_CSS; ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = "#ffa169"; ctx.beginPath(); ctx.arc(x - rr * 0.18, y - rr * 0.18, rr * 0.62, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = BLEKK_CSS; ctx.lineWidth = Math.max(1.5, rr * 0.09);
+    ctx.beginPath(); ctx.arc(x + rr * 0.06, y + rr * 0.05, rr, 0, 2 * Math.PI); ctx.stroke();
+  }
+
+  // the sun and the moon on their own arcs, clipped to the sky above the treeline; the glitter under the sun
+  function himmel(t, r) {
+    const f = side;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    for (const [x, y] of HORISONT) ctx.lineTo(x * f, y * f);
+    ctx.lineTo(f, 0);
+    ctx.closePath();
+    ctx.clip();
+    const s = solVed(t), m = maaneVed(t);
+    if (s) sol(s.x * f, s.y * f, 0.075 * r);
+    if (m) {
+      const mx = m.x * f, my = m.y * f;
+      if (maal(sp.maane)) bilde(sp.maane, mx, my, 0.2 * r, 0);
       else {
         ctx.beginPath();
-        ctx.arc(px, py, 0.1 * r, 0, 2 * Math.PI);
+        ctx.arc(mx, my, 0.1 * r, 0, 2 * Math.PI);
         ctx.fillStyle = PAPIR_CSS; ctx.fill();
         ctx.lineWidth = Math.max(1, 0.01 * r); ctx.strokeStyle = BLEKK_CSS; ctx.stroke();
       }
     }
-    if (w.glitter > 0) {
-      ctx.globalAlpha = w.glitter;
-      // drawn upright at midday (hand pointing down), turned with the hand otherwise
-      if (maal(sp.glitter)) bilde(sp.glitter, px, py, 0.2 * r, rad(a - 180));
+    ctx.restore();
+    const g = glitterVed(t);
+    if (g) {
+      const gx = g.x * f, gy = g.y * f;
+      ctx.globalAlpha = g.alfa;
+      if (maal(sp.glitter)) bilde(sp.glitter, gx, gy, 0.3 * r, 0);
       else {
-        // streaks across the hand, spread over a 0.4 r band along it, longer towards the rim
-        const ux = Math.cos(v), uy = Math.sin(v), nx = -uy, ny = ux;
+        // streaks across the water, longer towards the shore
         ctx.strokeStyle = PAPIR_CSS; ctx.lineCap = "round"; ctx.lineWidth = Math.max(1, 0.018 * r);
         ctx.beginPath();
         for (let i = 0; i < 5; i++) {
-          const avst = (0.42 + 0.1 * i) * r, halv = (0.04 + 0.015 * i) * r;
-          const x = s + avst * ux, y = s + avst * uy;
-          ctx.moveTo(x - halv * nx, y - halv * ny);
-          ctx.lineTo(x + halv * nx, y + halv * ny);
+          const y = gy + (i - 2) * 0.05 * r, halv = (0.04 + 0.015 * i) * r;
+          ctx.moveTo(gx - halv, y);
+          ctx.lineTo(gx + halv, y);
         }
         ctx.stroke();
       }
+      ctx.globalAlpha = 1;
     }
-    if (w.sol > 0) {
-      ctx.globalAlpha = w.sol;
-      // on the horizon: east (right) around 06, west (left) around 18
-      const sx = s + (Math.abs(t - 6) <= Math.abs(t - 18) ? 0.82 : -0.82) * r;
-      if (maal(sp.sol)) bilde(sp.sol, sx, s, 0.36 * r, 0);
-      else {
-        ctx.beginPath();
-        ctx.arc(sx, s, 0.18 * r, Math.PI, 2 * Math.PI);
-        ctx.closePath();
-        ctx.fillStyle = SOL_CSS; ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
   }
 
   // a sprite centred at (x, y), bredde wide, turned by vri radians
@@ -227,7 +244,7 @@ export function lagLys(canvas, farge, sprites, opts) {
     ctx.clip();
     ctx.drawImage(duo, 0, 0);
     ctx.drawImage(lys, 0, 0);
-    himmel(a, t, r);
+    himmel(t, r);
     ctx.restore();
     return !reduce && ms - flyttet < SPOR;
   }
