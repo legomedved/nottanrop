@@ -91,3 +91,17 @@ the cards and «Mens Hasselhoff venter» stepping down below the clock.
 ## 5. Not in this round
 
 A moon phase, a moon glitter path, and seasonal sun heights.
+
+## 6. Built (14 Dec 2026, staging only)
+
+Built subagent-driven from `docs/superpowers/plans/2026-12-14-notteklokka-ny-form.md`, commits e17c41d..d89c4db, pinned on
+the product template at d89c4db with SRI and published to the webflow.io subdomain only. `npm run test:produkt` passes
+locally (191 checks) and against `https://nottanrop-staging.webflow.io/produkt/mandelykke` (170 checks).
+
+Where the build differs from the text above:
+- Phone (§3): the case is `min(100vw − 110px, 420px)`, 280 px at 390 wide and 210 px at 320, not about 296 px. The scene
+  is capped at 100vw − 22px, so the ring may sit in the page's padding but never scrolls the page sideways.
+- The ring draws the arc of the zone the hand is in 1.75× bolder, and a focused arc gets an ink stroke, not an outline.
+- On the left and right arcs the tooltip reaches inward, over the clock, so it doesn't cover the block's label.
+- Two things only the staging page showed, now fixed and covered by checks: Webflow's `svg:not(:root){overflow:hidden}`
+  clipped the ring, and the site CSS took the underline off the line's jar link.
