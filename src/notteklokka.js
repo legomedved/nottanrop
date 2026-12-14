@@ -42,7 +42,7 @@ export const KUNST = {
 };
 export const HVILE_MS = 2500; // let go: the hand rests this long where it was left
 export const HJEM_MS = 1200; // then swings home the short way, eased
-export const GREP_MIN_PX = 44; // the grip's width; its length is the hand's (over 44 px at every size: 73 px at 320, 90 at 390, 171 on desktop)
+export const GREP_MIN_PX = 44; // the grip's width; its length is the hand's (0.265 × the case, over 44 px at every size: 56 px at 320, 74 at 390, up to 170 on desktop)
 export const SNAP_GRADER = 15; // the hand clicks into the 24 dots (timeFraVinkel)
 export const TIKK_MS = 8; // the vibrate tick per dot while dragging (6-10 ms; never on keys)
 

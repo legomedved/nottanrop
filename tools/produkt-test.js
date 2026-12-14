@@ -508,9 +508,11 @@ function check(name, ok, detail) {
     const sc = k.querySelector(".nan-nkl_scene").getBoundingClientRect(), mk = k.getBoundingClientRect(), cs = getComputedStyle(k);
     const innhold = { l: mk.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), r: mk.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) };
     return { ur: r(u), ring: ring && r(ring), nott: n ? r(n.getBoundingClientRect()) : null, blokk: b ? r(b.getBoundingClientRect()) : null, iw: innerWidth,
-      sw: document.documentElement.scrollWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5 };
+      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5 };
   });
   const blokkPlass = {};
+  // on a phone: the scene, the ring and the nut between 0 and innerWidth, no sideways scroll, and the case at least `min` px
+  const iSkjerm = (x, min) => !!x && !!x.ring && !!x.nott && x.sw <= x.cw && [x.scene, x.ring, x.nott].every((q) => q.l >= 0 && q.r <= x.iw) && x.ur.r - x.ur.l >= min;
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }], ["mobil-320", { width: 320, height: 640 }]]) {
     const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
@@ -691,11 +693,13 @@ function check(name, ok, detail) {
   }
 
   // phones (Review Focus 4): at 320 and 390 nothing scrolls sideways, the ring and the nut stay on screen, the block under
-  // the clock; and the scene keeps to its container's width (not the viewport's), so a padded parent can't push it out
+  // the clock; the scene may bleed into its parent's padding but never past the viewport, and the clock keeps its size
   if (blokkPlass.mobil || blokkPlass["mobil-320"]) {
     const ok = (x) => !!x && x.sw <= x.iw && !!x.ring && !!x.nott && x.ring.l >= 0 && x.ring.r <= x.iw && x.nott.l >= 0 && x.nott.r <= x.iw
       && !!x.blokk && x.blokk.t >= Math.max(x.ring.b, x.nott.b);
     check("nøtteklokka 320/390: no sideways scroll, ring and nut inside the viewport, block under the clock", ok(blokkPlass.mobil) && ok(blokkPlass["mobil-320"]), [blokkPlass.mobil, blokkPlass["mobil-320"]]);
+    check("nøtteklokka 320/390: the scene, ring and nut inside the viewport, no sideways scroll, the case ≥ 270 px at 390 and ≥ 200 px at 320",
+      iSkjerm(blokkPlass.mobil, 270) && iSkjerm(blokkPlass["mobil-320"], 200), [blokkPlass.mobil, blokkPlass["mobil-320"]].map((x) => x && { scene: x.scene, ur: x.ur, sw: x.sw, cw: x.cw, iw: x.iw }));
   }
 
   // desktop: the block beside the clock, right of the ring; phone: under it (spec 2c, §3 Layout)
@@ -1152,6 +1156,15 @@ function check(name, ok, detail) {
       lenker: document.querySelectorAll("a.nan-nkl_bue[href]").length, linje: (document.querySelector(".nan-nkl_linje") || {}).textContent || "" }));
     check("nøtteklokka embed: on an aktiv host one clock mounts, no aria-current anywhere, no page errors (dist/notteklokka.min.js built)",
       harDist && e1.klokker === 1 && e1.cur === 0 && e1.egen === 0 && e1.lenker === 6 && /^Klokka er \d\d:\d\d ved Oslofjorden\./.test(e1.linje) && feil.length === 0, [harDist, e1, feil]);
+    // the same embed on a phone, in its 16 px-padded body: the scene may bleed into the padding, never past the viewport
+    for (const w of [320, 390]) {
+      await p.setViewportSize({ width: w, height: 700 });
+      await p.waitForTimeout(300);
+      const m = await ringOgNott(p);
+      check("nøtteklokka " + w + " embed in a 16 px-padded parent: the scene, ring and nut inside the viewport, no sideways scroll, the case ≥ " + (w === 390 ? 270 : 200) + " px",
+        iSkjerm(m, w === 390 ? 270 : 200), m);
+    }
+    await p.setViewportSize({ width: 1440, height: 900 });
     // the same page and bundle served from a live domain
     await ctx.route(/^https:\/\/www\.nottanrop\.no\//, (rt) => { const f = path.join(ROOT, new URL(rt.request().url()).pathname);
       if (!f.startsWith(ROOT) || !fs.existsSync(f)) return rt.fulfill({ status: 404, body: "" });
