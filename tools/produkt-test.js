@@ -737,7 +737,7 @@ function check(name, ok, detail) {
   {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
     // the rule goes into <head> as soon as it exists, before the page's scripts (and the mount) run
-    await ctx.addInitScript(() => { const st = document.createElement("style"); st.textContent = "svg:not(:root){overflow:hidden}";
+    await ctx.addInitScript(() => { const st = document.createElement("style"); st.textContent = "svg:not(:root){overflow:hidden}a{text-decoration:none}";
       new MutationObserver((l, o) => { if (document.head) { document.head.prepend(st); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
     await ctx.addInitScript(BUETREFF);
     const p = await ctx.newPage();
@@ -749,12 +749,16 @@ function check(name, ok, detail) {
       await tilKlokka(p); await p.waitForTimeout(300);
       const r = await p.evaluate(() => {
         const ov = (sel) => { const n = document.querySelector(sel); return n ? getComputedStyle(n).overflow : null; };
-        return { regel: [...document.querySelectorAll("style")].some((s) => s.textContent === "svg:not(:root){overflow:hidden}"),
+        return { regel: [...document.querySelectorAll("style")].some((s) => s.textContent === "svg:not(:root){overflow:hidden}a{text-decoration:none}"),
+          lenke: (() => { const a = document.querySelector(".nan-nkl_linjelenke:not([hidden])"); return a ? getComputedStyle(a).textDecorationLine : null; })(),
           overflow: { buer: ov("svg.nan-nkl_buer"), prikker: ov("svg.nan-nkl_prikker"), viser: ov("svg.nan-nkl_viser") },
           treff: [...document.querySelectorAll("a.nan-nkl_bue")].map((a) => [a.dataset.slug, window.__buetreff(a)]) };
       });
       check("nøtteklokka ring: survives Webflow's svg overflow rule (arcs drawn and clickable)",
         r.regel && Object.values(r.overflow).every((v) => v === "visible") && r.treff.length === 6 && r.treff.every(([, t]) => t.every(Boolean)) && feil.length === 0, [r, feil]);
+      // Webflow's site CSS takes the underline off links (a { text-decoration: none }); the line's jar link is the text's own
+      // colour, so the underline is what marks it as a link (WCAG 1.4.1), and it must survive that rule
+      check("nøtteklokka block: the line's jar link stays underlined against Webflow's a { text-decoration: none }", r.lenke === "underline", r.lenke);
     }
     await ctx.close();
   }

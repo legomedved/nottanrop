@@ -69,7 +69,9 @@
 .nan-nkl_glassnavn { margin: 0 0 18px; font: 700 36px/1.05 Recoleta, Fraunces, Georgia, serif; text-shadow: none; overflow-wrap: break-word; }
 .nan-nkl_linje { margin: 0; font-size: 1.15rem; line-height: 1.5; }
 .nan-nkl_tid { display: block; margin: 0 0 6px; font: 400 .95rem/1.5 Dmmono, "DM Mono", ui-monospace, monospace; }
-.nan-nkl_linjelenke { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* the jar link is the text's own colour, so its underline is what marks it as a link (WCAG 1.4.1); (0,2,0) beats Webflow's
+   site rule that takes underlines off links */
+.nan-nkl .nan-nkl_linjelenke { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .nan-nkl_linjelenke:focus-visible { outline: 2px solid #1b1108; outline-offset: 2px; }
 .nan-nkl_linjelenke[hidden] { display: none; }
 
