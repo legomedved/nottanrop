@@ -1,9 +1,13 @@
-/* Nøtteklokka: the living kitchen clock (src/notteklokka.js; spec 2026-12-05-notteklokka-levende-design.md).
-   Everything under .nan-nkl. Inks only: brown-darkest #1b1108, cream #fbf7f3; orange #ff7a2a marks the light the hand
-   is in (underline) and this page's jar (dot). One type system: the light in DM Mono capitals, the jar in Recoleta. */
-.nan-nkl { max-width: 100%; }
-.nan-nkl_scene { position: relative; width: min(86vw, 420px); margin: 0 auto; }
-.nan-nkl_ur { position: relative; aspect-ratio: 1; }
+/* Nøtteklokka: the living kitchen clock (src/notteklokka.js; specs 2026-12-05-notteklokka-levende-design.md and
+   2026-12-07-notteklokka-ny-form-design.md). Everything under .nan-nkl. Brand inks only: brown-darkest #1b1108, cream
+   #fbf7f3; the six accents on the ring. Type: the label and the time in DM Mono (Webflow "Dmmono", 500 at most), the
+   jar in Recoleta. Focus rings in ink.
+   Layout: one column (the clock, then the block under it); from 1100 px the clock and the block side by side, centred
+   together. The scene's padding is the room the ring and the nut need outside the case, so nothing overflows. */
+.nan-nkl { max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+/* the case (.nan-nkl_ur) is the clock's size; the scene round it keeps the ring and the nut's room */
+.nan-nkl_scene { position: relative; flex: none; padding: 44px; }
+.nan-nkl_ur { position: relative; aspect-ratio: 1; width: min(calc(100vw - 94px), 420px); }
 /* the picture (role=img): everything but the grip, in the case's box */
 .nan-nkl_bilde { position: absolute; inset: 0; }
 /* face, reserve face, studs and hand share one box (set in the script): the measured window's centre */
@@ -21,42 +25,59 @@
 .nan-nkl_grep { position: absolute; transform-origin: 50% 100%; border-radius: 22px; touch-action: none; cursor: grab;
   user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .nan-nkl_grep.is-holdt { cursor: grabbing; }
-.nan-nkl_grep:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 2px; }
+.nan-nkl_grep:focus-visible { outline: 3px solid #1b1108; outline-offset: 2px; }
 /* the hand clicks into a dot: a 2° overshoot the way it was going, settling back (two names, so each click restarts it) */
 .nan-nkl_viser.is-sett-a { animation: nan-nkl-sett-a .18s ease-out; }
 .nan-nkl_viser.is-sett-b { animation: nan-nkl-sett-b .18s ease-out; }
 @keyframes nan-nkl-sett-a { from { transform: rotate(var(--nkl-sett, 0deg)); } to { transform: none; } }
 @keyframes nan-nkl-sett-b { from { transform: rotate(var(--nkl-sett, 0deg)); } to { transform: none; } }
 
-/* the six names: a two-column list under the clock (phones), in the dial's order from midnight */
-.nan-nkl_navn { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
-.nan-nkl_glass { margin: 0; padding: 0; }
-.nan-nkl_lenke { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 48px; padding: 4px 0; color: #1b1108; text-decoration: none; }
-.nan-nkl_lys { font: 400 12px/1.3 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #1b1108; }
-.nan-nkl_glassnavn { font: 700 18px/1.15 "Recoleta", "Fraunces", Georgia, serif; color: #1b1108; text-shadow: none;
-  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 5px; transition: text-decoration-color .2s ease; }
-.nan-nkl_lenke:hover .nan-nkl_glassnavn, .nan-nkl_lenke:focus-visible .nan-nkl_glassnavn { text-decoration-color: #1b1108; }
-.nan-nkl_lenke:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 4px; }
-/* mark one: the light the hand is in (at rest, now) */
-.nan-nkl .is-lys-naa .nan-nkl_glassnavn, .nan-nkl .is-lys-naa .nan-nkl_lenke:hover .nan-nkl_glassnavn { text-decoration-color: #ff7a2a; }
-/* mark two: this page's jar, a small filled dot before its name; no hover (it is where you are) */
-.nan-nkl .is-egen .nan-nkl_glassnavn::before { content: ""; display: inline-block; width: .4em; height: .4em; margin: 0 .4em 0 0; border-radius: 50%;
-  background: #ff7a2a; box-shadow: 0 0 0 1.5px #1b1108; vertical-align: .12em; }
-.nan-nkl .is-egen .nan-nkl_lenke { cursor: default; }
-.nan-nkl .is-egen:not(.is-lys-naa) .nan-nkl_lenke:hover .nan-nkl_glassnavn { text-decoration-color: transparent; }
+/* the ring: six arcs in the jars' accents, round caps; the zone the hand is in a little bolder. Each arc is a link: its
+   hit stroke (transparent, 24 px) takes the pointer, the svg itself lets it through to the grip and the face */
+.nan-nkl_buer { position: absolute; overflow: visible; pointer-events: none; }
+.nan-nkl_treff { fill: none; stroke: transparent; stroke-width: var(--nkl-treff, 24px); pointer-events: stroke; }
+.nan-nkl_strek { fill: none; stroke-width: var(--nkl-strok, 4px); stroke-linecap: round; pointer-events: none; transition: stroke-width .2s ease; }
+.nan-nkl_bue { cursor: pointer; outline: none; }
+.nan-nkl_bue.is-naa .nan-nkl_strek, .nan-nkl_bue:hover .nan-nkl_strek, .nan-nkl_bue:focus-visible .nan-nkl_strek { stroke-width: calc(var(--nkl-strok, 4px) * 1.75); }
+/* the focus ring: an ink stroke 2 px wider each side than the (bolder) arc, under it */
+.nan-nkl_fokus { display: none; fill: none; stroke: #1b1108; stroke-width: calc(var(--nkl-strok, 4px) * 1.75 + 4px); stroke-linecap: round; pointer-events: none; }
+.nan-nkl_bue:focus-visible .nan-nkl_fokus { display: inline; }
+/* the arc's name: one small label at its middle, on hover and focus */
+.nan-nkl_tips { position: absolute; z-index: 2; pointer-events: none; white-space: nowrap; transform: translate(-50%, -130%);
+  font: 700 15px/1 Recoleta, Fraunces, Georgia, serif; color: #1b1108; background: #fbf7f3; border: 1.5px solid #1b1108;
+  border-radius: 999px; padding: 6px 10px; box-shadow: 2px 2px 0 #1b1108; }
+.nan-nkl_tips[data-side="h"] { transform: translate(calc(-100% + 14px), -130%); }
+.nan-nkl_tips[data-side="v"] { transform: translate(-14px, -130%); }
+.nan-nkl_tips[hidden] { display: none; }
+/* the nut: placed and rolled by the script (on the box's top-left, moved by transform); its sprite tips out and pops in */
+.nan-nkl_nott { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.nan-nkl_nott img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0;
+  object-fit: contain; filter: drop-shadow(1.5px 1.5px 0 #1b1108); }
+.nan-nkl_nott img.is-inn { animation: nan-nkl-inn .26s ease-out both; }
+.nan-nkl_nott img.is-ut { animation: nan-nkl-ut .22s ease-in both; }
+@keyframes nan-nkl-inn { 0% { transform: scale(0); } 65% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes nan-nkl-ut { from { transform: none; opacity: 1; } to { transform: translateY(35%) rotate(70deg) scale(.7); opacity: 0; } }
 
-.nan-nkl_linje { margin: 32px auto 0; max-width: 34em; text-align: center; font-size: 1.15rem; line-height: 1.5; }
-.nan-nkl_tid { font-family: Dmmono, "DM Mono", ui-monospace, monospace; font-size: .95em; }
+/* the text block: one column, left-aligned; under the clock on a phone */
+.nan-nkl_blokk { width: 100%; max-width: 34em; margin: 4px 0 0; text-align: left; color: #1b1108; }
+.nan-nkl_etikett { margin: 0 0 10px; font: 500 13px/1.3 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.nan-nkl_glassnavn { margin: 0 0 18px; font: 700 36px/1.05 Recoleta, Fraunces, Georgia, serif; text-shadow: none; overflow-wrap: break-word; }
+.nan-nkl_linje { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.nan-nkl_tid { display: block; margin: 0 0 6px; font: 400 .95rem/1.5 Dmmono, "DM Mono", ui-monospace, monospace; }
 .nan-nkl_linjelenke { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.nan-nkl_linjelenke:focus-visible { outline: 2px solid #1b1108; outline-offset: 2px; }
 .nan-nkl_linjelenke[hidden] { display: none; }
 
-/* wide screens: the names on the wall round the clock, each on its light's ray, all at one distance (placed by the
-   script, which also sets the room they need above and below) */
+/* desktop: the clock and the block side by side, centred together */
 @media (min-width: 1100px) {
-  .nan-nkl_scene { width: clamp(320px, min(calc(62vw - 240px), calc(100vh - 270px)), 640px); margin: calc(var(--nkl-over, 140px) + 64px) auto calc(var(--nkl-under, 140px) + 40px); }
-  .nan-nkl_navn { display: block; margin: 0; }
-  .nan-nkl_glass { position: absolute; left: var(--x, 0); top: var(--y, 0); white-space: nowrap; }
-  .nan-nkl_glass[data-side="v"] { text-align: right; }
-  .nan-nkl_glass[data-side="o"], .nan-nkl_glass[data-side="n"] { text-align: center; }
+  .nan-nkl { flex-direction: row; justify-content: center; gap: 48px; }
+  .nan-nkl_scene { padding: 64px; }
+  .nan-nkl_ur { width: clamp(320px, min(calc(62vw - 240px), calc(100vh - 270px)), 640px); }
+  .nan-nkl_blokk { width: 22em; max-width: none; margin: 0; flex: none; }
+  .nan-nkl_glassnavn { font-size: 46px; }
 }
-@media (prefers-reduced-motion: reduce) { .nan-nkl_glassnavn { transition: none; } .nan-nkl_viser.is-sett-a, .nan-nkl_viser.is-sett-b { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nan-nkl_strek { transition: none; }
+  .nan-nkl_nott img.is-inn, .nan-nkl_nott img.is-ut { animation: none; }
+  .nan-nkl_viser.is-sett-a, .nan-nkl_viser.is-sett-b { animation: none; }
+}

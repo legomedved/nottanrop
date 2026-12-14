@@ -1,16 +1,22 @@
 /*
-  Nøtteklokka: the living kitchen clock (spec docs/superpowers/specs/2026-12-05-notteklokka-levende-design.md).
-  Night at the top, clockwise. The face rests in two inks and comes alive in colour where the hand points (the canvas
-  light, notteklokka-lys.js); 24 glazed studs and the hand are SVG on the one measured centre of the case window
-  (notteklokka-vindu.json); the six jars sit round it at one distance (a list on a phone); the line under it speaks of
-  the hour the hand is in. The hand turns: drag its grip (pointer or thumb) or use the keys on it, and it clicks into the
-  24 dots (a short vibrate tick per dot where the phone has one); 2.5 s after it is let go it swings home to the real Oslo
-  time the short way round. settTime(h) and slipp() do the same from code.
+  Nøtteklokka: the living kitchen clock (spec docs/superpowers/specs/2026-12-05-notteklokka-levende-design.md, new form
+  2026-12-07-notteklokka-ny-form-design.md). Night at the top, clockwise. The face rests in two inks and comes alive in
+  colour where the hand points (the canvas light, notteklokka-lys.js); 24 glazed studs and the hand are SVG on the one
+  measured centre of the case window (notteklokka-vindu.json). Round the case: a thin ring of six arcs in the jars'
+  accents, each a link to its jar, and one nut, the zone's, rolling just outside the ring at the hand's angle. Beside the
+  clock (under it on a phone) one still text block: the zone's label, its jar, and the line; it changes only when the
+  hand is parked (let go, keys settled, home, the minute at rest), never mid-drag. The hand turns: drag its grip (pointer
+  or thumb) or use the keys on it, and it clicks into the 24 dots (a short vibrate tick per dot where the phone has one);
+  2.5 s after it is let go it swings home to the real Oslo time the short way round. settTime(h) and slipp() do the same
+  from code; parker() brings the block up to date with the hand now.
 
   DOM: .nan-nkl > .nan-nkl_scene > .nan-nkl_ur > (.nan-nkl_bilde[role=img] > canvas.nan-nkl_lerret, img.nan-nkl_reserve,
        svg.nan-nkl_prikker, img.nan-nkl_kasse, svg.nan-nkl_viser) + .nan-nkl_grep[role=slider] (beside the picture: the
-       children of role=img are hidden from screen readers), ol.nan-nkl_navn > li.nan-nkl_glass > a;
-       then p.nan-nkl_linje, built once (its words change in place, so a tick never pulls a keyboard user's focus).
+       children of role=img are hidden from screen readers);
+       .nan-nkl_scene > svg.nan-nkl_buer > a.nan-nkl_bue[href][aria-label] × 6 (the ring), .nan-nkl_tips (one tooltip),
+       .nan-nkl_nott > img (the nut); all three on the case's box (px of an S×S case, laid over .nan-nkl_ur);
+       .nan-nkl > .nan-nkl_blokk > p.nan-nkl_etikett, p.nan-nkl_glassnavn, p.nan-nkl_linje (built once: its words change
+       in place, so a tick never pulls a keyboard user's focus).
   Fallback (no canvas, a picture the canvas can't read): the colour face as a plain picture, turned like the canvas
   one, with the hand at the real time. The face missing altogether: the six skies blended round the dial.
 */
@@ -21,9 +27,12 @@ import { osloTid, lysVed } from "./dagklokka.js";
 import { vinkelNatt, timeFraVinkel } from "./notteklokka-tid.js";
 import { lagLys } from "./notteklokka-lys.js";
 import { klokkeLinje } from "./klokke-tekst.js";
+import { SONER, soneVed, etikett, NOTT_SRC } from "./notteklokka-soner.js";
+import { bane, ved, rull } from "./notteklokka-bane.js";
 
 // The approved art, under the site's base: the painted face (already turned, so no code rotation), the case, and the
-// three sprites the canvas light draws over the sky (moon by night, glitter by day, sun at 06 and 18).
+// two sprites the canvas light draws over the sky (the moon by night, the glitter on the water by day; the sun is drawn
+// in code, notteklokka-lys.js).
 export const KUNST = {
   skive: "assets/produktunivers/klokke/nan-ill-notteklokka-skive-960.webp",
   kasse: "assets/produktunivers/klokke/nan-ill-notteklokka-kasse-960.webp",
@@ -40,8 +49,14 @@ export const TIKK_MS = 8; // the vibrate tick per dot while dragging (6-10 ms; n
 const FLATE = 1.04; // the face's radius, × the window's: it tucks under the rim
 const PRIKK = 0.86; // the studs' circle, × the face's radius
 const VISER = 0.41; // the hand's length (pivot to tip), × the face box (the blade runs from 50 to 9 in its 100 box)
-const KANT = 28; // px: every name's nearest edge is this far from the case's box
-const BRED = "(min-width: 1100px)"; // the names on the wall round the clock; below this, a list under it
+const STOR = "(min-width: 1100px)"; // desktop: the block beside the clock, the ring at its desktop size
+const RING = [10, 7]; // px: the ring's line, this far outside the case (desktop, phone)
+const STROK = [4, 3]; // px: the arcs' stroke (desktop, phone)
+const GAP = 3; // degrees: each arc stops this short of its zone's edges
+const TREFF = 24; // px: the arcs' hit stroke (WCAG 2.5.8)
+const NOTT_LUFT = 6; // px between the ring's outer edge and the nut
+export const SETTLE_MS = 250; // keys: the block is parked this long after the last key
+const UT_MS = 300; // a nut tipping out is gone by this at the latest (its animation is 220 ms)
 const SVG = "http://www.w3.org/2000/svg";
 
 const lag = (tag, cls, parent) => { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; };
@@ -80,12 +95,6 @@ function himmelRing() {
   const stopp = TIMER.map((l) => [vinkelNatt(l.dial), l.himmel[0]]).sort((a, b) => a[0] - b[0]);
   const forste = stopp[0], siste = stopp[stopp.length - 1];
   return "conic-gradient(from 0deg, " + [[siste[0] - 360, siste[1]]].concat(stopp, [[forste[0] + 360, forste[1]]]).map(([a, c]) => c + " " + a.toFixed(1) + "deg").join(", ") + ")";
-}
-
-// which side of the case a name sits on, from its light's angle on the turned dial (the static clock's plass() logic)
-function side(a) {
-  const s = Math.sin((a * Math.PI) / 180), c = Math.cos((a * Math.PI) / 180);
-  return s > 0.5 ? "h" : s < -0.5 ? "v" : c > 0 ? "o" : "n";
 }
 
 // the 24 hour studs: glazed cream, an ink edge, a 2 px ink plate (CSS) down-right; large at 00, 06, 12 and 18
@@ -180,62 +189,129 @@ function bygg(mount, egenSlug, base, opts, dod) {
   }
   vise();
 
-  // the six names, clockwise from midnight (the phone's list keeps this order)
-  const ol = lag("ol", "nan-nkl_navn", scene);
-  ol.setAttribute("aria-label", "Seks glass, ett døgn");
-  const li = {}, navn = [];
-  TIMER.slice().sort((a, b) => vinkelNatt(a.dial) - vinkelNatt(b.dial)).forEach((l) => {
-    const a = vinkelNatt(l.dial), item = lag("li", "nan-nkl_glass", ol);
-    item.setAttribute("data-slug", l.slug);
-    item.setAttribute("data-side", side(a));
-    const lenke = lag("a", "nan-nkl_lenke", item);
-    lenke.href = "/produkt/" + l.slug;
-    if (l.slug === egenSlug) { lenke.setAttribute("aria-current", "page"); item.classList.add("is-egen"); }
-    lag("span", "nan-nkl_lys", lenke).textContent = l.lys;
-    lag("span", "nan-nkl_glassnavn", lenke).textContent = l.navn;
-    li[l.slug] = item;
-    navn.push({ li: item, side: side(a), a });
+  // The ring: six arcs, clockwise from midnight, each a link to its jar (named for a screen reader, its name in the
+  // tooltip on hover and focus). A transparent stroke 24 px wide under each is its hit area; an ink stroke just wider
+  // than the arc is its focus ring (an outline would box the whole arc). Their paths come in bygRing().
+  const buer = document.createElementNS(SVG, "svg");
+  buer.setAttribute("class", "nan-nkl_buer");
+  scene.appendChild(buer);
+  const bue = {};
+  SONER.forEach((z) => {
+    const a = document.createElementNS(SVG, "a");
+    a.setAttribute("class", "nan-nkl_bue");
+    a.setAttribute("href", "/produkt/" + z.slug);
+    a.setAttribute("data-slug", z.slug);
+    a.setAttribute("aria-label", z.navn);
+    a.setAttribute("tabindex", "0"); // an SVG link is not in every browser's tab order on its own
+    if (z.slug === egenSlug) a.setAttribute("aria-current", "page");
+    const treff = document.createElementNS(SVG, "path"), fokus = document.createElementNS(SVG, "path"), strek = document.createElementNS(SVG, "path");
+    treff.setAttribute("class", "nan-nkl_treff");
+    fokus.setAttribute("class", "nan-nkl_fokus");
+    strek.setAttribute("class", "nan-nkl_strek");
+    strek.setAttribute("stroke", z.aksent);
+    a.appendChild(treff); a.appendChild(fokus); a.appendChild(strek);
+    buer.appendChild(a);
+    bue[z.slug] = { a, deler: [treff, fokus, strek], z };
+  });
+  // one tooltip: the jar's name at its arc's middle, while a pointer is on the arc or it has focus
+  const tips = lag("div", "nan-nkl_tips", scene);
+  tips.setAttribute("aria-hidden", "true");
+  tips.hidden = true;
+  let tipsSlug = null;
+  function visTips(slug) {
+    if (stoppet || !geo) return;
+    const z = bue[slug].z, til = z.til < z.fra ? z.til + 24 : z.til, p = ved(geo.ring, (((z.fra + til) / 2) % 24) * 15);
+    tipsSlug = slug;
+    sett(tips, z.navn);
+    // on the case's sides the label reaches in over the clock, not out over the page (or the block beside it)
+    tips.setAttribute("data-side", p.x > 0.75 * geo.S ? "h" : p.x < 0.25 * geo.S ? "v" : "m");
+    tips.style.left = (geo.ox + p.x).toFixed(1) + "px";
+    tips.style.top = (geo.oy + p.y).toFixed(1) + "px";
+    tips.style.removeProperty("margin-left");
+    tips.hidden = false;
+    // kept on the screen: a long name at the side of the case would push past the page's edge
+    const q = tips.getBoundingClientRect(), vw = document.documentElement.clientWidth || window.innerWidth, d = q.left < 4 ? 4 - q.left : q.right > vw - 4 ? vw - 4 - q.right : 0;
+    if (d) tips.style.marginLeft = d.toFixed(1) + "px";
+  }
+  function skjulTips(slug) { if (slug === tipsSlug) { tipsSlug = null; tips.hidden = true; } }
+  Object.keys(bue).forEach((slug) => {
+    const a = bue[slug].a;
+    a.addEventListener("pointerenter", () => visTips(slug));
+    a.addEventListener("focus", () => visTips(slug));
+    a.addEventListener("pointerleave", () => { if (document.activeElement !== a) skjulTips(slug); });
+    a.addEventListener("blur", () => skjulTips(slug));
   });
 
-  const linjeP = lag("p", "nan-nkl_linje", mount);
+  // the nut: the zone's sprite, on its track at the hand's angle, rolled by the distance along it
+  const nott = lag("div", "nan-nkl_nott", scene);
+  nott.setAttribute("aria-hidden", "true");
+  let nottImg = null, nottSlug = null, utImg = null, utId = null;
+  function nyNott(z, inn) {
+    const i = lag("img", inn ? "is-inn" : "", nott);
+    i.alt = "";
+    i.decoding = "async";
+    i.addEventListener("error", () => { i.style.visibility = "hidden"; });
+    i.addEventListener("animationend", () => i.classList.remove("is-inn"));
+    i.src = base + NOTT_SRC(z.nott);
+    return i;
+  }
+  function fjernUt() {
+    clearTimeout(utId); utId = null;
+    if (utImg && utImg.parentNode) utImg.parentNode.removeChild(utImg);
+    utImg = null;
+  }
+  // crossing an edge: the old nut tips out, the new pops in; never more than one tipping out (a new swap ends it at once)
+  function bytt(z) {
+    if (z.slug === nottSlug) return;
+    const forste = nottSlug === null;
+    nottSlug = z.slug;
+    fjernUt();
+    if (nottImg) {
+      if (reduce) nottImg.parentNode.removeChild(nottImg);
+      else {
+        const ut = nottImg;
+        utImg = ut;
+        ut.classList.remove("is-inn");
+        ut.classList.add("is-ut");
+        ut.addEventListener("animationend", () => { if (ut === utImg) fjernUt(); else if (ut.parentNode) ut.parentNode.removeChild(ut); });
+        utId = setTimeout(() => { if (ut === utImg) fjernUt(); }, UT_MS);
+      }
+    }
+    nottImg = nyNott(z, !forste && !reduce);
+  }
+
+  // the text block: changed only by parker()
+  const blokk = lag("div", "nan-nkl_blokk", mount);
+  const etikettP = lag("p", "nan-nkl_etikett", blokk), glassP = lag("p", "nan-nkl_glassnavn", blokk);
+  const linjeP = lag("p", "nan-nkl_linje", blokk);
   const tid = lag("span", "nan-nkl_tid", linjeP), midt = document.createTextNode("");
   linjeP.appendChild(midt);
   const lenke2 = lag("a", "nan-nkl_linjelenke", linjeP), slutt = document.createTextNode(".");
   linjeP.appendChild(slutt);
 
-  // On a wide screen every name sits on its own light's ray, its nearest edge one even distance (KANT) from the case.
-  // Measured, since the names' sizes come from the fonts; the scene gets the room they need above and below.
-  const bred = window.matchMedia ? window.matchMedia(BRED) : { matches: false };
-  function plasser() {
-    if (stoppet) return;
-    if (!bred.matches) {
-      navn.forEach((n) => { n.li.style.removeProperty("--x"); n.li.style.removeProperty("--y"); });
-      scene.style.removeProperty("--nkl-over"); scene.style.removeProperty("--nkl-under");
-      return;
-    }
+  // The ring and the nut's track, for the case's size now (rebuilt in maal() when it changes). Arcs from fra·15 + 3° to
+  // til·15 − 3°, sampled every 0.5°, on a rounded square RING px outside the case; the nut on one just outside the ring.
+  const stor = window.matchMedia ? window.matchMedia(STOR) : { matches: false };
+  let geo = null, geoNokkel = "";
+  function bygRing() {
     const S = ur.offsetWidth;
-    if (!S) return;
-    const cx = V.x * S, cy = V.y * S;
-    const boksVed = (n, t) => {
-      const v = (n.a * Math.PI) / 180, px = cx + t * Math.sin(v), py = cy - t * Math.cos(v), w = n.w, h = n.h;
-      const x0 = n.side === "h" ? px : n.side === "v" ? px - w : px - w / 2;
-      const y0 = n.side === "o" ? py - h : n.side === "n" ? py : py - h / 2;
-      return [x0, y0, x0 + w, y0 + h];
-    };
-    // gap between a name's box and the case's box (0 when they touch or overlap); it only grows as the name moves out
-    const luft = (q) => Math.hypot(Math.max(-q[2], 0, q[0] - S), Math.max(-q[3], 0, q[1] - S));
-    let over = 0, under = 0;
-    navn.forEach((n) => {
-      n.w = n.li.offsetWidth; n.h = n.li.offsetHeight;
-      let lo = 0, hi = 3 * S;
-      for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (luft(boksVed(n, m)) >= KANT) hi = m; else lo = m; }
-      const q = boksVed(n, hi);
-      n.li.style.setProperty("--x", q[0].toFixed(2) + "px");
-      n.li.style.setProperty("--y", q[1].toFixed(2) + "px");
-      over = Math.max(over, -q[1]); under = Math.max(under, q[3] - S);
+    if (!S) return false;
+    const i = stor.matches ? 0 : 1, ox = ur.offsetLeft, oy = ur.offsetTop, nokkel = [S, i, ox, oy].join(" ");
+    if (nokkel === geoNokkel) return false;
+    geoNokkel = nokkel;
+    const ring = bane(S, RING[i], V), storrelse = Math.max(24, Math.min(40, 0.06 * S));
+    geo = { S, ox, oy, ring, storrelse, spor: bane(S, RING[i] + STROK[i] / 2 + NOTT_LUFT + storrelse / 2, V) };
+    buer.setAttribute("viewBox", "0 0 " + S + " " + S);
+    buer.style.cssText = "left:" + ox + "px;top:" + oy + "px;width:" + S + "px;height:" + S + "px;--nkl-strok:" + STROK[i] + "px;--nkl-treff:" + TREFF + "px";
+    Object.keys(bue).forEach((slug) => {
+      const z = bue[slug].z, a0 = z.fra * 15 + GAP, a1 = (z.til < z.fra ? z.til + 24 : z.til) * 15 - GAP, d = [];
+      for (let q = a0; q <= a1 + 1e-9; q += 0.5) { const p = ved(ring, q % 360); d.push(p.x.toFixed(1) + " " + p.y.toFixed(1)); }
+      const path = "M" + d.join(" L");
+      bue[slug].deler.forEach((n) => n.setAttribute("d", path));
     });
-    scene.style.setProperty("--nkl-over", Math.ceil(over) + "px");
-    scene.style.setProperty("--nkl-under", Math.ceil(under) + "px");
+    nott.style.width = nott.style.height = storrelse.toFixed(1) + "px";
+    if (tipsSlug) visTips(tipsSlug);
+    return true;
   }
 
   // ---- time, modes and drawing ----
@@ -252,8 +328,9 @@ function bygg(mount, egenSlug, base, opts, dod) {
     const d = ((vinkelNatt(naaT) - hjemFra + 540) % 360) - 180; // the short way round
     return (hjemFra + d * e + 360) % 360;
   }
+  // the hand lands home: at rest, and the block is parked at the real time
   function steg(t) {
-    if (modus === "hjem" && t - hjemStart >= HJEM_MS) { modus = "hvile"; clearTimeout(hjemId); hjemId = null; }
+    if (modus === "hjem" && t - hjemStart >= HJEM_MS) { modus = "hvile"; clearTimeout(hjemId); hjemId = null; parker(); }
   }
   function vinkelVed(t) {
     if (modus === "holdt") return vinkelNatt(holdtTime);
@@ -261,27 +338,47 @@ function bygg(mount, egenSlug, base, opts, dod) {
     return vinkelNatt(naaT);
   }
 
-  // the hand, the marks, the slider's value and the line, for the hand's angle now
+  // the hour the hand shows: held or swinging, the dot it is on ("titt", whole hours); at rest, the real time
+  function hvorNaa(t) {
+    const a = vinkelVed(t), titt = modus !== "hvile", time = titt ? timeFraVinkel(a) : naaT;
+    return { a, titt, time, hhmm: titt ? String(time).padStart(2, "0") + ":00" : naaHhmm };
+  }
+
+  // the hand, the arcs' mark, the nut and the slider's value, for the hand's angle now (every frame; the block is not
+  // touched here: it changes only in parker())
+  let nottForm = "";
   function vis(t) {
     steg(t);
-    const a = vinkelVed(t), titt = modus !== "hvile";
+    const h = hvorNaa(t), a = h.a, l = lysVed(h.time), z = soneVed(h.time);
     blad.setAttribute("transform", "rotate(" + a.toFixed(3) + " 50 50)");
     attr(viser, "data-vinkel", String(Math.round(a * 1000) / 1000));
     grep.style.transform = "rotate(" + a.toFixed(3) + "deg)";
-    const time = titt ? timeFraVinkel(a) : naaT, hhmm = titt ? String(time).padStart(2, "0") + ":00" : naaHhmm;
-    const l = lysVed(time), ln = klokkeLinje(time, hhmm, egenSlug, titt ? "titt" : "naa");
     attr(bildeBoks, "aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
-    Object.keys(li).forEach((s) => li[s].classList.toggle("is-lys-naa", s === l.slug));
+    Object.keys(bue).forEach((s) => bue[s].a.classList.toggle("is-naa", s === z.slug));
     // the slider keeps its value through the swing home and takes the real time once, when the hand lands
     if (modus !== "hjem") {
-      attr(grep, "aria-valuenow", String(Math.floor(time)));
-      attr(grep, "aria-valuetext", hhmm + ", " + l.lys + ", " + l.navn);
+      attr(grep, "aria-valuenow", String(Math.floor(h.time)));
+      attr(grep, "aria-valuetext", h.hhmm + ", " + l.lys + ", " + l.navn);
     }
+    bytt(z);
+    if (geo) {
+      const p = ved(geo.spor, a), r = reduce ? 0 : rull(p, geo.storrelse), half = geo.storrelse / 2;
+      const f = "translate(" + (geo.ox + p.x - half).toFixed(2) + "px," + (geo.oy + p.y - half).toFixed(2) + "px) rotate(" + r.toFixed(4) + "rad)";
+      if (f !== nottForm) { nottForm = f; nott.style.transform = f; }
+    }
+    return a;
+  }
+  // the block: the zone's label and jar, and the line, for where the hand is now. Called only when the hand is parked:
+  // let go (pointerup, a lost capture, blur, slipp()), the keys settled, home, the minute at rest, and once at mount.
+  function parker() {
+    if (stoppet) return;
+    const h = hvorNaa(ms()), z = soneVed(h.time), ln = klokkeLinje(h.time, h.hhmm, egenSlug, h.titt ? "titt" : "naa");
+    sett(etikettP, etikett(z));
+    sett(glassP, z.navn);
     sett(tid, ln.tid);
     sett(midt, " " + ln.tekst);
     lenke2.hidden = !ln.lenke;
     if (ln.lenke) { attr(lenke2, "href", "/produkt/" + ln.lenke.slug); sett(lenke2, ln.lenke.navn); }
-    return a;
   }
   // one frame; more frames only while the trail fades or the hand swings home, and only on screen in a shown tab
   function ramme() {
@@ -305,6 +402,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
     const o = osloTid(naa());
     naaT = o.t; naaHhmm = o.hhmm;
     tegnNaa(); // a held or swinging hand stays where it is; the swing lands on the new minute
+    if (modus === "hvile") parker(); // at rest the block follows the minute
   }
   // once a minute, on the minute (Oslo's offset is whole hours, so a UTC minute is an Oslo minute); never while hidden
   function arm() {
@@ -326,7 +424,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
     settFase = !settFase;
     viser.classList.toggle("is-sett-a", settFase); viser.classList.toggle("is-sett-b", !settFase);
   }
-  // settTime: like a drag to hour h (the hand held there); slipp: like letting go
+  // settTime: like a drag to hour h (the hand held there); slipp: like letting go (the block parks at once)
   function settTime(h) {
     if (stoppet) return;
     clearTimeout(slippId); slippId = null; clearTimeout(hjemId); hjemId = null;
@@ -338,11 +436,16 @@ function bygg(mount, egenSlug, base, opts, dod) {
   }
   function slipp() {
     if (stoppet || modus !== "holdt") return;
+    hvileFra();
+    parker();
+  }
+  // the 2.5 s rest, then home (a key restarts it without parking the block: the settle timer does that)
+  function hvileFra() {
     clearTimeout(slippId);
     slippId = setTimeout(() => {
       slippId = null;
       if (stoppet) return;
-      if (reduce) { modus = "hvile"; tegnNaa(); return; } // reduced motion: home at once, no swing
+      if (reduce) { modus = "hvile"; tegnNaa(); parker(); return; } // reduced motion: home at once, no swing
       hjemFra = vinkelNatt(holdtTime); hjemStart = ms(); modus = "hjem";
       hjemId = setTimeout(() => { if (!stoppet) tegnNaa(); }, HJEM_MS + 20); // lands even if no frame runs (off screen, hidden tab)
       tegnNaa();
@@ -410,20 +513,26 @@ function bygg(mount, egenSlug, base, opts, dod) {
 
   // Keys: arrows ±1 h (wrapping), PageUp/PageDown ±6 h, Home now. A key holds the hand like a drag and, like letting go,
   // starts the 2.5 s rest again, so the hand goes home 2.5 s after the last key. No vibrate tick.
+  // The block is parked 250 ms after the last of these keys (the keyboard's settle).
   const STEG = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 6, PageDown: -6 };
+  let settleId = null;
+  const settleNaa = () => { clearTimeout(settleId); settleId = setTimeout(() => { settleId = null; parker(); }, SETTLE_MS); };
   grep.addEventListener("keydown", (e) => {
     if (stoppet || draId !== null || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "Home") { e.preventDefault(); hjemNaa(); return; }
+    if (e.key === "Home") { e.preventDefault(); hjemNaa(); settleNaa(); return; }
     if (!STEG[e.key]) return;
     e.preventDefault();
     settTime((verdi() + STEG[e.key] + 24) % 24);
-    slipp();
+    hvileFra();
+    settleNaa();
   });
 
-  // size: the canvas follows its displayed size (× DPR, capped at 2, in lagLys); the names follow the case's size
+  // size: the canvas follows its displayed size (× DPR, capped at 2, in lagLys); the ring and the nut's track follow the
+  // case's size (and the desktop/phone ring)
   let sistBredde = -1;
   function maal() {
-    plasser();
+    if (stoppet) return;
+    if (bygRing()) tegnNaa();
     if (lerret.clientWidth !== sistBredde) {
       sistBredde = lerret.clientWidth;
       if (lys && lys.ok) { lys.storrelse(); vise(); tegnNaa(); }
@@ -432,11 +541,9 @@ function bygg(mount, egenSlug, base, opts, dod) {
   let ro = null, io = null;
   if (window.ResizeObserver) {
     ro = new ResizeObserver(maal);
-    ro.observe(scene); ro.observe(lerret);
-    navn.forEach((n) => ro.observe(n.li));
+    ro.observe(scene); ro.observe(ur); ro.observe(lerret);
   } else window.addEventListener("resize", maal);
-  if (bred.addEventListener) bred.addEventListener("change", plasser);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plasser, () => {});
+  if (stor.addEventListener) stor.addEventListener("change", maal);
   if (window.IntersectionObserver) {
     io = new IntersectionObserver((e) => {
       paaSkjerm = e[e.length - 1].isIntersecting;
@@ -447,20 +554,20 @@ function bygg(mount, egenSlug, base, opts, dod) {
   document.addEventListener("visibilitychange", synlig);
   // the face may already be there (from the cache)
   if (reserve.complete && reserve.naturalWidth > 0 && lys && lys.ok) { lys.storrelse(); vise(); }
-  plasser();
+  bygRing();
   oppdater(); arm();
 
   const api = {
-    oppdater, settTime, slipp, tilstand,
+    oppdater, settTime, slipp, parker, tilstand,
     // test hook: frames run by rAF and calls to the light's tegn
     get tellere() { return { rammer, tegn: tegninger }; },
     stopp() {
       stoppet = true;
-      clearTimeout(tikkId); clearTimeout(slippId); clearTimeout(hjemId); hvil();
+      clearTimeout(tikkId); clearTimeout(slippId); clearTimeout(hjemId); clearTimeout(settleId); clearTimeout(utId); hvil();
       window.removeEventListener("blur", blur);
       if (ro) ro.disconnect(); else window.removeEventListener("resize", maal);
       if (io) io.disconnect();
-      if (bred.removeEventListener) bred.removeEventListener("change", plasser);
+      if (stor.removeEventListener) stor.removeEventListener("change", maal);
       document.removeEventListener("visibilitychange", synlig);
     },
   };
