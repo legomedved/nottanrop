@@ -231,3 +231,38 @@ test("etikett: Norwegian zone hours", () => {
 test("every zone has a brand accent and a nut sprite on disk", () => {
   for (const s of SONER) { assert.match(s.aksent, /^#[0-9A-F]{6}$/); assert.ok(existsSync(NOTT_SRC(s.nott)), s.nott); }
 });
+
+// ---- the track (src/notteklokka-bane.js) ----
+import { bane, ved, rull } from "../src/notteklokka-bane.js";
+const VINDU = JSON.parse(readFileSync(new URL("../src/notteklokka-vindu.json", import.meta.url), "utf8"));
+{
+  const S = 520, g = 10, k0 = 0.075 * S;
+  // distance from a point to the rounded case box (corner radius 0.075*S)
+  const avstand = (p) => {
+    const dx = Math.max(k0 - p.x, p.x - (S - k0), 0), dy = Math.max(k0 - p.y, p.y - (S - k0), 0);
+    return Math.hypot(dx, dy) - k0;
+  };
+  test("bane: every point at least g outside the case box, and the arc length grows", () => {
+    const b = bane(S, g, VINDU);
+    assert.equal(b.length, 4 * 200 + 4 * 60);
+    for (const p of b) assert.ok(avstand(p) >= g - 1e-6, "point " + p.x + "," + p.y + " is " + avstand(p));
+    assert.equal(b[0].s, 0);
+    for (let i = 1; i < b.length; i++) assert.ok(b[i].s > b[i - 1].s, "s grows at " + i);
+    assert.ok(Math.abs(b[0].x - (-g + 0.075 * S + g)) < 1e-9 && Math.abs(b[0].y + g) < 1e-9, "starts at the top-left straight");
+  });
+  test("ved(…, 0) is on the top edge above the window centre; ved(…, 90) on the right edge", () => {
+    const b = bane(S, g, VINDU);
+    const up = ved(b, 0), right = ved(b, 90);
+    assert.ok(Math.abs(up.y + g) < 1e-9, "top edge y");
+    assert.ok(Math.abs(up.x - VINDU.x * S) < 3, "above the window centre: " + up.x);
+    assert.ok(Math.abs(right.x - (S + g)) < 1e-9, "right edge x");
+    assert.ok(Math.abs(right.y - VINDU.y * S) < 3, "level with the window centre: " + right.y);
+    assert.ok(Math.abs(ved(b, 360).y - up.y) < 1e-9 && Math.abs(ved(b, -360).x - up.x) < 1e-9, "wraps at 360");
+  });
+  test("rull: one full turn per 2π·(size/2) of track", () => {
+    const naerT = (a, c) => assert.ok(Math.abs(a - c) < 1e-9, a + " vs " + c);
+    naerT(rull({ s: 0 }, 40), 0);
+    naerT(rull({ s: Math.PI * 40 }, 40), 2 * Math.PI);
+    naerT(rull({ s: 100 }, 40), 5);
+  });
+}
