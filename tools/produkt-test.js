@@ -511,10 +511,17 @@ function check(name, ok, detail) {
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5 };
   });
   const blokkPlass = {};
+  // the hit probe for an arc (window.__buetreff, added to the contexts that probe the ring): at the arc's middle and 11 px either side along its
+  // normal, does elementFromPoint land on that arc's link?
+  const BUETREFF = `window.__buetreff = (a) => { const hit = a.querySelector("path.nan-nkl_treff"), L = hit.getTotalLength(), m = hit.getScreenCTM();
+    const pt = (l) => { const q = hit.getPointAtLength(l); return [m.a * q.x + m.c * q.y + m.e, m.b * q.x + m.d * q.y + m.f]; };
+    const [x, y] = pt(L / 2), [x0, y0] = pt(L / 2 - 1), [x1, y1] = pt(L / 2 + 1), d = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / d, ny = (x1 - x0) / d;
+    return [-11, 0, 11].map((o) => { const e = document.elementFromPoint(x + o * nx, y + o * ny); return !!e && e.closest("a.nan-nkl_bue") === a; }); };`;
   // on a phone: the scene, the ring and the nut between 0 and innerWidth, no sideways scroll, and the case at least `min` px
   const iSkjerm = (x, min) => !!x && !!x.ring && !!x.nott && x.sw <= x.cw && [x.scene, x.ring, x.nott].every((q) => q.l >= 0 && q.r <= x.iw) && x.ur.r - x.ur.l >= min;
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }], ["mobil-320", { width: 320, height: 640 }]]) {
     const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
+    await ctx.addInitScript(BUETREFF);
     const p = await ctx.newPage();
     const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
     const notter = new Set(); p.on("request", (q) => { const m = /assets\/nan-ill-([a-z-]+)-160\.webp$/.exec(new URL(q.url()).pathname); if (m) notter.add(m[1]); });
@@ -583,10 +590,7 @@ function check(name, ok, detail) {
         const sel = 'a.nan-nkl_bue[data-slug="' + s.slug + '"]';
         await p.focus(sel);
         buerA11y.push(await p.evaluate((sel) => {
-          const a = document.querySelector(sel), hit = a.querySelector("path.nan-nkl_treff"), L = hit.getTotalLength(), m = hit.getScreenCTM();
-          const pt = (l) => { const q = hit.getPointAtLength(l); return [m.a * q.x + m.c * q.y + m.e, m.b * q.x + m.d * q.y + m.f]; };
-          const [x, y] = pt(L / 2), [x0, y0] = pt(L / 2 - 1), [x1, y1] = pt(L / 2 + 1), d = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / d, ny = (x1 - x0) / d;
-          const treff = [-11, 0, 11].map((o) => { const e = document.elementFromPoint(x + o * nx, y + o * ny); return !!e && e.closest("a.nan-nkl_bue") === a; });
+          const a = document.querySelector(sel), hit = a.querySelector("path.nan-nkl_treff"), treff = window.__buetreff(a);
           const t = document.querySelector(".nan-nkl_tips"), vist = !!t && !t.hidden && getComputedStyle(t).display !== "none";
           return { slug: a.dataset.slug, bredde: parseFloat(getComputedStyle(hit).strokeWidth), treff, fokus: document.activeElement === a, tips: vist ? t.textContent : null,
             // the focus ring: an ink stroke round the arc (not orange)
@@ -724,6 +728,33 @@ function check(name, ok, detail) {
       await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
       const etter = await farge(p, NKL_VINKEL, SPOR_F);
       check("nøtteklokka light, reduced motion: the old spot is grey on the next frame (< 3)", for_ > 30 && etter < 3, [for_, etter]);
+    }
+    await ctx.close();
+  }
+
+  // Webflow's normalize CSS sets svg:not(:root) { overflow: hidden } (0,1,1): the clock's SVGs that draw outside their box
+  // (the ring round the case, the studs' plate, the hand's stroke) must keep overflow visible against it
+  {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
+    // the rule goes into <head> as soon as it exists, before the page's scripts (and the mount) run
+    await ctx.addInitScript(() => { const st = document.createElement("style"); st.textContent = "svg:not(:root){overflow:hidden}";
+      new MutationObserver((l, o) => { if (document.head) { document.head.prepend(st); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); });
+    await ctx.addInitScript(BUETREFF);
+    const p = await ctx.newPage();
+    const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    await p.clock.install({ time: NKL_TID });
+    await p.goto(levende(page(SLUG)), { waitUntil: "load" });
+    await p.waitForTimeout(400);
+    if (await harKlokke(p)) {
+      await tilKlokka(p); await p.waitForTimeout(300);
+      const r = await p.evaluate(() => {
+        const ov = (sel) => { const n = document.querySelector(sel); return n ? getComputedStyle(n).overflow : null; };
+        return { regel: [...document.querySelectorAll("style")].some((s) => s.textContent === "svg:not(:root){overflow:hidden}"),
+          overflow: { buer: ov("svg.nan-nkl_buer"), prikker: ov("svg.nan-nkl_prikker"), viser: ov("svg.nan-nkl_viser") },
+          treff: [...document.querySelectorAll("a.nan-nkl_bue")].map((a) => [a.dataset.slug, window.__buetreff(a)]) };
+      });
+      check("nøtteklokka ring: survives Webflow's svg overflow rule (arcs drawn and clickable)",
+        r.regel && Object.values(r.overflow).every((v) => v === "visible") && r.treff.length === 6 && r.treff.every(([, t]) => t.every(Boolean)) && feil.length === 0, [r, feil]);
     }
     await ctx.close();
   }
