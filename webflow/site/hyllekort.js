@@ -1,4 +1,4 @@
-/* Nøttanrop · hyllekort v0.5.2 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
+/* Nøttanrop · hyllekort v0.5.3 — the product cards as 1965 riso shelf cards with a herbarium pinned to each plate.
    Every product is an ecosystem: the plate carries one specimen from the life around the nut — its creature where the
    product universe has sourced one, otherwise the plant — with a typed herbarium label. The plate is one flat ink,
    nothing else; the recipe is drawn with the house ingredient illustrations instead of the shared tags, and the shared
@@ -6,6 +6,7 @@
    v0.4: the plate's ink drips down onto the paper — an SVG drip drawn per product from a seed (thick almond butter,
    long glossy chocolate, berry drops …) — and the old «Se glasset» link becomes a spoon button: «Ta en skje» / «Pakk opp».
    v0.5: the drips gather only toward the right edge, away from the title, as soft lopsided single shapes; milder.
+   v0.5.3: DM Mono only at the weights the site loads (300–500): the stamp and the percent pill drop from 600 to 500.
    GSAP (Webflow's) runs the press pass on scroll and a quiet parallax on hover; nothing moves under reduced motion.
    Works on any .produkt-kort[data-verden], including cards injected later (the «Passer godt med» row);
    a product missing from the table R keeps its old look untouched. */
@@ -131,7 +132,7 @@
   '.hk-herb figcaption i{display:block;font:italic 500 10.5px/1.15 Georgia,serif;letter-spacing:0}'+
   // catalogue number, stamped in the second ink
   '.produkt-kort.hk .produkt-kort_bilde>.hk-nr{position:absolute!important;z-index:3!important;top:12px;left:12px;width:40px;height:40px;border-radius:50%;display:grid;place-content:center;text-align:center;'+
-    'border:1.5px solid var(--hk-dd);color:var(--hk-dd);rotate:-8deg;font:600 7.5px/1 '+MONO+';letter-spacing:.12em;text-transform:uppercase}'+
+    'border:1.5px solid var(--hk-dd);color:var(--hk-dd);rotate:-8deg;font:500 7.5px/1 '+MONO+';letter-spacing:.12em;text-transform:uppercase}'+
   '.hk-nr b{display:block;font:700 15px/1 '+SERIF+';letter-spacing:0;margin-top:1px}'+
   // ── the content: two-ink headline, the recipe instead of the tags
   '.produkt-kort.hk .produkt-kort_merker{display:none!important}'+
@@ -144,7 +145,7 @@
   '.hk-ingr li{position:relative;margin:0;padding:0;flex:0 1 44px;min-width:0}'+
   '.hk-ingr img{display:block;width:100%;height:auto}'+
   '.hk-pst{position:absolute;top:-7px;right:-6px;padding:2px 4px 1px;border-radius:999px;background:var(--hk-b);color:var(--hk-dd);'+
-    'font:600 9px/1 '+MONO+';letter-spacing:.02em;white-space:nowrap;rotate:-7deg;box-shadow:1.5px 1.5px 0 var(--hk-dd)}'+
+    'font:500 9px/1 '+MONO+';letter-spacing:.02em;white-space:nowrap;rotate:-7deg;box-shadow:1.5px 1.5px 0 var(--hk-dd)}'+
   '.hk-linje{margin:.5rem 0 0;font:400 13px/1.45 '+SANS+';color:rgba(90,58,28,.85)}'+
   '.hk-linje:first-letter{text-transform:uppercase}'+
   // ── the till: a big printed price and a button that asks for a spoonful
