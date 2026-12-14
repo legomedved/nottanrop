@@ -17,7 +17,7 @@
    LAYOUT headline and bold filter on the band, the cards start inside the hero; 4 columns laptop, 2 on a phone */
 :root{--paper:#FBF7F3;--almond:#F5E0C6;--ink:#1B1108;--brown:#5A3A1C;--orange:#FF7A2A;--orange-d:#CC6121;--red:#E23C2E;
   --display:"Recoleta","Fraunces",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;
-  --g:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));color-scheme:light}
+  --g:max(20px,4.2vw,env(safe-area-inset-left,0px));--gr:max(20px,4.2vw,env(safe-area-inset-right,0px));color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
@@ -37,14 +37,14 @@ a{color:inherit}
 .drypp-bunn{position:absolute;left:0;right:0;top:470px;height:56px;z-index:-1}
 .topp{max-width:1320px;margin:0 auto;padding-top:clamp(2.2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
 .kicker{font:700 .8rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-h1{margin:.4rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-.035em;color:var(--paper);
+h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-.035em;color:var(--paper);
   text-shadow:.04em .035em 0 var(--ink)}
-.linje{margin:.6rem 0 0;font:italic 600 clamp(1.2rem,2vw,1.6rem)/1.2 var(--display);color:var(--ink)}
+.linje{margin:.9rem 0 0;font:italic 600 clamp(1.2rem,2vw,1.6rem)/1.2 var(--display);color:var(--ink)}
 .teller{font:700 .85rem/1.3 var(--mono);color:var(--ink);text-align:right}
 .teller b{display:block;font:800 3rem/1 var(--display);color:var(--paper);text-shadow:.04em .035em 0 var(--ink)}
 
 /* ---------- the bold filter ---------- */
-.filter{max-width:1320px;margin:1.6rem auto 0;display:grid;gap:.7rem}
+.filter{max-width:1320px;margin:clamp(1.8rem,3vw,2.6rem) auto 0;display:grid;gap:.7rem}
 .rad{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
 .rad>span{font:700 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-right:.3rem}
 .chip{appearance:none;cursor:pointer;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);
@@ -58,14 +58,14 @@ h1{margin:.4rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .chip i{font-style:normal}
 
 /* ---------- the cards ---------- */
-.grid{max-width:1320px;margin:2.4rem auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+.grid{max-width:1320px;margin:clamp(2.2rem,3.4vw,3.2rem) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
 .kort{--c:#FF7A2A;--k:#4C240C;--t:var(--k);position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--paper);
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--ink);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
 .kort:hover{transform:translate(-2px,-4px) rotate(-.4deg);box-shadow:8px 10px 0 var(--ink)}
-.verden{position:relative;background:var(--c);padding:1.1rem 1.1rem 2.2rem;aspect-ratio:1/1.02;isolation:isolate}
-.verden::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:radial-gradient(circle,var(--k) 1.2px,transparent 1.7px) 0 0/9px 9px;
+.verden{position:relative;background:var(--c);padding:1.1rem 1.1rem 1.4rem;aspect-ratio:1/1.02;isolation:isolate}
+.verden::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:radial-gradient(circle,var(--k) .7px,transparent 1.05px) 0 0/5px 5px;
   -webkit-mask:linear-gradient(180deg,transparent 30%,#000);mask:linear-gradient(180deg,transparent 30%,#000)}
-.verden svg.dr{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;color:var(--paper)}
+.verden svg.dr{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:38px;color:var(--c);z-index:2;pointer-events:none;overflow:visible}
 .sym{width:84%;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--k);transition:transform .4s}
 .sym img{width:100%;height:auto;border-radius:50%}
 .kort:hover .sym{transform:rotate(-4deg) scale(1.02)}
@@ -73,7 +73,7 @@ h1{margin:.4rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .kort:hover .glass{transform:rotate(2deg) translateY(-8px)}
 .time{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
   font:700 .7rem/1 var(--mono);letter-spacing:.04em;padding:.4rem .6rem;display:flex;gap:.35rem;align-items:center}
-.tekst{padding:.4rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.tekst{padding:1.9rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
 .tekst h3{margin:0;font:800 clamp(1.55rem,2.1vw,2rem)/1 var(--display);font-variation-settings:"SOFT" 60;letter-spacing:-.02em;color:var(--t)}
 .tekst p{margin:0;color:var(--brown);font-size:.98rem;line-height:1.4}
 .sted{font:700 .68rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--brown);opacity:.85}
@@ -91,8 +91,27 @@ h1{margin:.4rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 /* side cards: other rooms of the product world */
 .side{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;text-decoration:none;background:var(--ink);color:var(--paper);
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--orange);transition:transform .25s}
-.side:hover{transform:translate(-2px,-4px)}
-.side picture{display:block;height:100%}.side img{width:100%;height:100%;object-fit:cover}
+.side .knapp{text-decoration:none}
+.nv .klode{position:relative;align-self:center;padding:1.2rem;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.nv canvas{display:block;width:100%;cursor:grab}.nv .tatt canvas{cursor:grabbing}
+.nv .hint{position:absolute;left:50%;bottom:.5rem;transform:translateX(-50%);font:700 .7rem/1 var(--mono);color:var(--almond);opacity:.8;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.nv .tatt .hint{opacity:0}
+.nv .lapp{position:absolute;transform:translate(-50%,calc(-100% - 14px));background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;
+  padding:.35rem .6rem;font:400 .8rem/1.25 var(--body);white-space:nowrap;box-shadow:2px 3px 0 var(--ink);pointer-events:none}
+.nv .lapp span{font:700 .66rem/1 var(--mono);color:var(--brown)}
+.kj-bilde{display:block;position:relative;padding:1.2rem;text-decoration:none;align-self:center}
+.kj-ramme{display:block;border-radius:50%;overflow:hidden;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);background:var(--paper)}
+.kj-ramme img{width:100%;height:auto;aspect-ratio:1}
+.kj-ramme.ny{animation:snu .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes snu{from{transform:rotate(-8deg) scale(.86);opacity:.3}to{transform:none;opacity:1}}
+.kj-tid{position:absolute;right:.6rem;bottom:1.4rem;background:var(--orange);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:.35rem .6rem;font:700 .72rem/1 var(--mono);box-shadow:2px 3px 0 var(--ink);transform:rotate(-4deg)}
+.kj-glass{display:flex;flex-wrap:wrap;gap:.25rem;margin:.2rem 0}
+.kj-glass button{width:2.9rem;padding:.2rem;background:none;border:2px solid transparent;border-radius:12px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.kj-glass button:hover{transform:translateY(-4px) rotate(-4deg)}
+.kj-glass button[aria-pressed=true]{border-color:var(--ink);background:var(--paper);transform:translateY(-4px) rotate(-4deg);box-shadow:2px 3px 0 var(--ink)}
+.kj-glass img{width:100%;height:auto}
+.kj-navn{font:700 1.05rem/1.25 var(--display);color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;min-height:2.5em}
+
 .side div{padding:1.6rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem}
 .side small{font:700 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#FFA169}
 .side h3{margin:0;font:800 clamp(1.7rem,2.4vw,2.4rem)/1.02 var(--display);letter-spacing:-.02em}
@@ -113,11 +132,11 @@ h1{margin:.4rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   .rad>span{display:none}.filter{gap:.3rem}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .kort{border-radius:16px;box-shadow:3px 4px 0 var(--ink)}
-  .verden{padding:.7rem .7rem 1.6rem}.time{left:.5rem;top:.5rem;font-size:.6rem;padding:.3rem .45rem}
-  .tekst{padding:.3rem .8rem .9rem}.tekst p,.sted{display:none}.tekst h3{font-size:1.25rem}
+  .verden{padding:.7rem .7rem 1rem}.time{left:.5rem;top:.5rem;font-size:.6rem;padding:.3rem .45rem}
+  .tekst{padding:1.5rem .8rem .9rem}.tekst p,.sted{display:none}.tekst h3{font-size:1.25rem}
   .bunn{flex-direction:column;align-items:stretch;gap:.5rem}.knapp{text-align:center;font-size:.82rem;padding:.55rem}
   .snart .stempel{font-size:.6rem;right:.5rem;top:2.3rem}
-  .side{grid-column:1/-1;grid-template-columns:1fr}.side picture{aspect-ratio:16/9}
+  .side{grid-column:1/-1;grid-template-columns:1fr}.nv .klode,.kj-bilde{max-width:340px;width:100%;justify-self:center;padding-bottom:.4rem}.side div{padding:1.1rem 1.2rem 1.4rem}
 }
 @media (prefers-reduced-motion:reduce){.kort,.sym,.glass,.chip,.side{transition:none}}
 .notat{max-width:46rem;margin:0 auto;padding:1rem var(--gr) 5rem var(--g)}
@@ -174,7 +193,29 @@ const ICON={morgen:'☀',dag:'◯',kveld:'◑',natt:'☾','':'♥'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=(base,alt,sizes)=>`<picture><source type="image/avif" srcset="${base}.avif"><img src="${base}.webp" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
 const sym=s=>`<picture><source type="image/avif" srcset="produkter-v3/img/sym-${s}-240.avif 240w, produkter-v3/img/sym-${s}-480.avif 480w" sizes="(max-width:760px) 42vw, 300px"><img src="produkter-v3/img/sym-${s}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></picture>`;
-const DRIP=`<svg class="dr" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 34V20c14 0 16-12 30-12s14 22 28 22 12-16 26-16 16 10 30 10 14-20 30-20 14 26 30 26 12-14 26-14 16 18 32 18 14-22 30-22 16 12 30 12 12-8 28-8v24z"/></svg>`;
+// organic drips, a different pour for every jar (seeded by its name)
+function drip(seedStr){
+  let seed=[...seedStr].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0||1;
+  const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  let x=0,d='M0 0',drops='';
+  d+='H300V3';
+  // walk right to left, alternating a wobbling lip with hanging tongues
+  x=300;
+  while(x>12){
+    const gap=6+r()*26; x-=gap;
+    d+=`Q${(x+gap/2).toFixed(1)} ${(3+r()*4).toFixed(1)} ${x.toFixed(1)} 3`;
+    const w=7+r()*15, L=6+r()*r()*28, neck=.28+r()*.12;
+    if(x-w<4) break;
+    // tongue: narrows to a neck, swells into a round bead
+    d+=`C${(x-w*.08).toFixed(1)} ${(3+L*.35).toFixed(1)} ${(x-w*neck).toFixed(1)} ${(L*.55).toFixed(1)} ${(x-w*neck).toFixed(1)} ${(L*.78).toFixed(1)}`
+      +`C${(x-w*neck).toFixed(1)} ${(L+w*.42).toFixed(1)} ${(x-w*(1-neck)).toFixed(1)} ${(L+w*.42).toFixed(1)} ${(x-w*(1-neck)).toFixed(1)} ${(L*.78).toFixed(1)}`
+      +`C${(x-w*(1-neck)).toFixed(1)} ${(L*.55).toFixed(1)} ${(x-w*.92).toFixed(1)} ${(3+L*.35).toFixed(1)} ${(x-w).toFixed(1)} 3`;
+    if(L>18&&r()>.45) drops+=`<circle cx="${(x-w/2).toFixed(1)}" cy="${(L+w*.42+4+r()*5).toFixed(1)}" r="${(1.4+r()*1.6).toFixed(1)}"/>`;
+    x-=w;
+  }
+  d+='L0 3Z';
+  return `<svg class="dr" viewBox="0 0 300 38" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="currentColor"><path d="${d}"/>${drops}</g></svg>`;
+}
 
 function card(p){
   const snart=p.kat==='snart', pakke=!!p.pakke, t=p.lys?'#FBF7F3':p.k;
@@ -183,22 +224,117 @@ function card(p){
     : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic('produkter-v3/glass/glass-'+p.s,'')}</div>`;
   return `<a class="kort${snart?' snart':''}${pakke?' pakke':''}" href="/produkt/${p.s}" data-kat="${p.kat}" data-tid="${p.tid}"
     style="--c:${p.c};--k:${p.k};--t:${p.lys?p.k:p.k};--t2:${p.lys?'#FBF7F3':'#1B1108'}">
-    <div class="verden"><span class="time"><span aria-hidden="true">${ICON[p.tid]}</span>${esc(p.t)}</span>${snart?'<span class="stempel">Kommer snart</span>':''}${top}${DRIP}</div>
+    <div class="verden"><span class="time"><span aria-hidden="true">${ICON[p.tid]}</span>${esc(p.t)}</span>${snart?'<span class="stempel">Kommer snart</span>':''}${top}${drip(p.s)}</div>
     <div class="tekst"><h3>${esc(p.n)}</h3>${p.sted?`<div class="sted">${esc(p.sted)}</div>`:''}<p>${esc(p.l)}</p>
       <div class="bunn"><span class="pris">${snart?'Snart i butikken':'fra '+p.p+' kr'}</span><span class="knapp">${snart?'Si ifra':pakke?'Gi bort':'Kjøp'}</span></div></div></a>`;
 }
-const SIDE={
- nv:`<a class="side" href="/notteverden" data-side><picture><source type="image/avif" srcset="produkter-v3/img/side-notteverden.avif"><img src="produkter-v3/img/side-notteverden.webp" alt="Nøtteverden: en jordklode med ruter fra åkrene til Nesodden" loading="lazy"></picture><div><small>Nøtteverden</small><h3>Hvor kommer nøttene fra?</h3><p>Følg hver ingrediens fra åker til glass, på globusen.</p><span class="knapp">Snurr kloden</span></div></a>`,
- kj:`<a class="side lys" href="/nottekjokkenet" data-side><picture><source type="image/avif" srcset="produkter-v3/img/side-kjokken.avif"><img src="produkter-v3/img/side-kjokken.webp" alt="Nøttekjøkkenet: et kjøkkenbord med oppskrifter" loading="lazy"></picture><div><small>Nøttekjøkkenet</small><h3>Hva gjør jeg med glasset?</h3><p>Oppskrifter der nøttepålegget gjør jobben: frokost, baking, dessert.</p><span class="knapp">Til oppskriftene</span></div></a>`
-};
+// ---------- the two side cards: small, playful previews of the bigger worlds ----------
+const ORIG=[ // from src/notter.json ("vaare" = where OUR raw material comes from; only confirmed entries)
+ ['Mandel','USA','Mandelykke',37,-120.5,'#ff7a2a'],['Hasselnøtt','Tyrkia','Sunntella',40.9,38.4,'#e23c2e'],
+ ['Cashew','India','Cashewdrøm',12,76,'#bee6db'],['Kokos','Sri Lanka','Cashewdrøm',7.5,80,'#bee6db'],
+ ['Pistasj','Tyrkia','Pistasjel',37.1,37.4,'#b8be6e'],['Kakao','Brasil','Sunntella',-14.8,-39.2,'#a0724a'],
+ ['Matcha','Japan','Cashewdrøm med matcha',34.9,135.8,'#7fa233'],['Jordbær','Slovakia','Cashewdrøm med jordbær',48.7,19.7,'#e2506e'],
+ ['Rørsukker','Brasil','fire av glassene',-21.5,-48.5,'#f5e0c6'],['Kakaosmør','Peru','Pistasjel',-6.5,-76.4,'#a0724a'],
+ ['Olivenolje','Hellas','Pistasjel',39.1,22,'#b8be6e'],['Salt','Italia','alle glassene',37.9,12.5,'#fbf7f3']];
+const HJEM=[59.74,10.77];
+const OPPS={ // real recipes from the Nøttekjøkkenet CMS, keyed by the jar they use
+ 'mandelykke':[['havregrot-med-mandelykke','Bestemors havregrøt med Mandelykke','10 min','grot'],['salatdressing-med-mandelykke','Salatdressing med soya og lønnesirup','5 min','dressing'],['bananbrod-i-to-etasjer','Bananbrød i to etasjer','1 t 10 min','bananbrod']],
+ 'sunntella':[['norske-vafler-med-sunntella','Norske vafler med Sunntella','35 min','vafler'],['bananbrod-i-to-etasjer','Bananbrød i to etasjer','1 t 10 min','bananbrod']],
+ 'cashewdrom':[['rod-karri-med-cashewdrom','Rød karri med kikerter og Cashewdrøm','35 min','karri'],['frosne-energibiter-med-cashewdrom','Frosne energibiter','10 min + 2 t','energibiter']],
+ 'cashewdrom-med-jordbaer':[['riskrem-med-cashewdrom-jordbaer','Riskrem med Cashewdrøm jordbær','1 t + natten','riskrem']],
+ 'cashewdrom-med-matcha':[['birchermusli-med-cashewdrom-matcha','Birchermüsli med Cashewdrøm matcha','5 min + natten','bircher']],
+ 'pistasjel':[['julekringle-med-pistasjel','Julekringle med Pistasjel','2 t','kringle']]};
+const opp=k=>`<picture><source type="image/avif" srcset="produkter-v3/oppskrift/${k}.avif"><img src="produkter-v3/oppskrift/${k}.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></picture>`;
+function lagSider(){
+  const nv=document.createElement('div'); nv.className='side nv'; nv.dataset.side='';
+  nv.innerHTML=`<div class="klode"><canvas role="img" aria-label="Jordklode med prikker der ingrediensene våre kommer fra, og linjer hjem til Oslofjorden"></canvas><span class="lapp" hidden></span><span class="hint" aria-hidden="true">↔ Dra i kloden</span></div>
+    <div><small>Nøtteverden</small><h3>Hvor kommer nøttene fra?</h3><p>Tolv ingredienser fra ti land, rørt sammen ved Oslofjorden. Dra i kloden, eller trykk på en prikk.</p><a class="knapp" href="/notteverden">Hele Nøtteverden</a></div>`;
+  const kj=document.createElement('div'); kj.className='side lys kj'; kj.dataset.side='';
+  const jar=Object.keys(OPPS);
+  kj.innerHTML=`<a class="kj-bilde" href="#"><span class="kj-ramme">${opp('vafler')}</span><span class="kj-tid"></span></a>
+    <div><small>Nøttekjøkkenet</small><h3>Hva gjør jeg med glasset?</h3>
+      <div class="kj-glass" role="group" aria-label="Velg et glass">${jar.map(s=>`<button type="button" data-s="${s}" aria-pressed="false" title="${esc(P.find(p=>p.s===s).n)}"><img src="produkter-v3/glass/glass-${s}.webp" alt="${esc(P.find(p=>p.s===s).n)}" loading="lazy"></button>`).join('')}</div>
+      <a class="kj-navn" href="#"></a>
+      <a class="knapp" href="/nottekjokkenet">Alle oppskrifter</a></div>`;
+  // kitchen: pick a jar, get a recipe; tap the same jar again for the next one
+  const st={s:'sunntella',i:0};
+  const vis=()=>{ const r=OPPS[st.s][st.i%OPPS[st.s].length], href='/nottekjokkenet/'+r[0];
+    const b=kj.querySelector('.kj-ramme'); b.classList.remove('ny'); void b.offsetWidth; b.innerHTML=opp(r[3]); b.classList.add('ny');
+    kj.querySelector('.kj-tid').textContent=r[2];
+    const n=kj.querySelector('.kj-navn'); n.textContent=r[1]+' →'; n.href=href; kj.querySelector('.kj-bilde').href=href;
+    kj.querySelector('.kj-bilde').setAttribute('aria-label',r[1]);
+    kj.querySelectorAll('.kj-glass button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.s?'true':'false')); };
+  kj.querySelectorAll('.kj-glass button').forEach(x=>x.onclick=()=>{ if(st.s===x.dataset.s) st.i++; else {st.s=x.dataset.s;st.i=0;} vis(); });
+  vis();
+  klode(nv.querySelector('.klode'));
+  return {nv,kj};
+}
+
+// a small riso globe: land as dots, our ingredients as coloured beads, threads home to the fjord
+function klode(box){
+  const cv=box.querySelector('canvas'), cx=cv.getContext('2d'), lapp=box.querySelector('.lapp');
+  const RAD=Math.PI/180, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let land=[], lam=25, phi=22, v=still?0:-.06, drag=null, synlig=true, mål=null, W=0, R=0, dpr=1, aktiv=-1;
+  fetch('produkter-v3/klode-prikker.json').then(r=>r.json()).then(a=>{ for(let i=0;i<a.length;i+=2) land.push([a[i]/10,a[i+1]/10]); tegn(); }).catch(()=>{});
+  const proj=(la,lo)=>{ const p=la*RAD,l=(lo-lam)*RAD,p0=phi*RAD;
+    const z=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l);
+    return [W/2+R*Math.cos(p)*Math.sin(l), W/2-R*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l)), z]; };
+  const slerp=(a,b,t)=>{ const v3=([la,lo])=>[Math.cos(la*RAD)*Math.cos(lo*RAD),Math.cos(la*RAD)*Math.sin(lo*RAD),Math.sin(la*RAD)];
+    const A=v3(a),B=v3(b),d=Math.acos(Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])),s1=Math.sin((1-t)*d)/Math.sin(d),s2=Math.sin(t*d)/Math.sin(d);
+    const x=s1*A[0]+s2*B[0],y=s1*A[1]+s2*B[1],z=s1*A[2]+s2*B[2]; return [Math.atan2(z,Math.hypot(x,y))/RAD,Math.atan2(y,x)/RAD]; };
+  const buer=ORIG.map(o=>Array.from({length:33},(_,i)=>slerp([o[3],o[4]],HJEM,i/32)));
+  function størrelse(){ dpr=Math.min(2,devicePixelRatio||1); W=box.clientWidth; R=W*.42; cv.width=W*dpr; cv.height=W*dpr; cv.style.height=W+'px'; tegn(); }
+  function tegn(){
+    if(!W) return; cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,W);
+    // sea, a flat riso plate with a soft offset shadow
+    cx.fillStyle='#0f0a05'; cx.beginPath(); cx.arc(W/2+5,W/2+6,R,0,7); cx.fill();
+    cx.fillStyle='#BEE6DB'; cx.beginPath(); cx.arc(W/2,W/2,R,0,7); cx.fill();
+    cx.lineWidth=2.5; cx.strokeStyle='#1B1108'; cx.stroke();
+    const dot=Math.max(1.1,R*.016);
+    for(const [la,lo] of land){ const [x,y,z]=proj(la,lo); if(z<=0) continue;
+      cx.globalAlpha=.25+.75*z; cx.fillStyle='#394541'; cx.beginPath(); cx.arc(x,y,dot*(.55+.45*z),0,7); cx.fill(); }
+    cx.globalAlpha=1;
+    // threads home
+    cx.setLineDash([3,4]); cx.lineWidth=1.4; cx.strokeStyle='#CC6121';
+    buer.forEach(b=>{ cx.beginPath(); let pen=false; for(const q of b){ const [x,y,z]=proj(q[0],q[1]); if(z>0){ pen?cx.lineTo(x,y):cx.moveTo(x,y); pen=true; } else pen=false; } cx.stroke(); });
+    cx.setLineDash([]);
+    ORIG.forEach((o,i)=>{ const [x,y,z]=proj(o[3],o[4]); o.xy=z>.05?[x,y]:null; if(!o.xy) return;
+      const r=(i===aktiv?1.5:1)*Math.max(3.5,R*.045);
+      cx.fillStyle=o[5]; cx.strokeStyle='#1B1108'; cx.lineWidth=2; cx.beginPath(); cx.arc(x,y,r,0,7); cx.fill(); cx.stroke(); });
+    const [hx,hy,hz]=proj(HJEM[0],HJEM[1]);
+    if(hz>0){ cx.fillStyle='#FF7A2A'; cx.strokeStyle='#1B1108'; cx.lineWidth=2; cx.beginPath();
+      for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=(k%2?.45:1)*Math.max(6,R*.075); cx.lineTo(hx+rr*Math.cos(a),hy+rr*Math.sin(a)); } cx.closePath(); cx.fill(); cx.stroke(); }
+    if(aktiv>=0&&ORIG[aktiv].xy){ const o=ORIG[aktiv]; lapp.hidden=false; lapp.style.left=o.xy[0]+'px'; lapp.style.top=o.xy[1]+'px';
+      lapp.innerHTML=`<b>${esc(o[0])}</b> fra ${esc(o[1])}<br><span>i ${esc(o[2])}</span>`; } else lapp.hidden=true;
+  }
+  function løkke(){ if(synlig&&!drag){ if(mål){ const d=((mål[0]-lam+540)%360)-180; lam+=d*.12; phi+=(mål[1]-phi)*.12; if(Math.abs(d)<.2&&Math.abs(mål[1]-phi)<.2) mål=null; }
+      else if(Math.abs(v)>.001){ lam+=v; if(Math.abs(v)>.07) v*=.96; } tegn(); } requestAnimationFrame(løkke); }
+  const nær=(e)=>{ const b=cv.getBoundingClientRect(), x=e.clientX-b.left, y=e.clientY-b.top; let best=-1,bd=22*22;
+    ORIG.forEach((o,i)=>{ if(!o.xy) return; const d=(o.xy[0]-x)**2+(o.xy[1]-y)**2; if(d<bd){bd=d;best=i;} }); return best; };
+  cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,t:e.clientX,lam,phi,moved:0,touch:e.pointerType==='touch'}; mål=null; cv.setPointerCapture(e.pointerId); box.classList.add('tatt'); });
+  cv.addEventListener('pointermove',e=>{
+    if(!drag){ const i=nær(e); if(i!==aktiv){ aktiv=i; tegn(); } cv.style.cursor=i>=0?'pointer':'grab'; return; }
+    const k=57.3/R, dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
+    lam=drag.lam-dx*k; if(!drag.touch) phi=Math.max(-55,Math.min(70,drag.phi+dy*k)); v=-(e.clientX-drag.t)*k*.6; drag.t=e.clientX; tegn(); });
+  const slipp=e=>{ if(!drag) return; if(drag.moved<6){ const i=nær(e); aktiv=i; if(i>=0){ mål=[ORIG[i][4],Math.max(-40,Math.min(60,ORIG[i][3]))]; v=0; } }
+    if(still) v=0; drag=null; tegn(); };
+  cv.addEventListener('pointerup',slipp); cv.addEventListener('pointercancel',slipp);
+  cv.addEventListener('pointerleave',()=>{ if(!drag&&aktiv>=0&&!mål){ aktiv=-1; tegn(); } });
+  new ResizeObserver(størrelse).observe(box);
+  new IntersectionObserver(es=>{ synlig=es[0].isIntersecting; }).observe(box);
+  requestAnimationFrame(løkke);
+}
+const SIDE=lagSider();
 
 const grid=document.getElementById('grid');
 let kat='alle', tid='alle';
 function render(){
   const vis=P.filter(p=>(kat==='alle'||p.kat===kat)&&(tid==='alle'||p.tid===tid));
   let h=vis.map(card);
-  if(kat==='alle'&&tid==='alle'){ h.splice(4,0,SIDE.nv); h.push(SIDE.kj); }
+  const med=kat==='alle'&&tid==='alle';
+  if(med){ h.splice(4,0,'<i data-slot="nv"></i>'); h.push('<i data-slot="kj"></i>'); }
   grid.innerHTML=h.length?h.join(''):'<p class="tom">Ingen glass her ennå. Prøv en annen tid på døgnet.</p>';
+  if(med) grid.querySelectorAll('[data-slot]').forEach(el=>el.replaceWith(SIDE[el.dataset.slot]));
   document.getElementById('antall').textContent=vis.length;
 }
 function chips(id,list,get,set,cls){
