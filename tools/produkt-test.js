@@ -557,7 +557,7 @@ function check(name, ok, detail) {
       check("nøtteklokka: names on the turned dial (Cashewdrøm top, jordbær bottom, Mandelykke left)", /^[oh]$/.test(r.sider.cashewdrom) && r.sider["cashewdrom-med-jordbaer"] === "n" && r.sider.mandelykke === "v", r.sider);
       check("nøtteklokka: two marks only (one light now: Cashewdrøm; one aria-current: this jar; no offset shadow)",
         JSON.stringify(r.lysNaa) === '["cashewdrom"]' && JSON.stringify(r.cur) === JSON.stringify(["/produkt/" + SLUG]) && JSON.stringify(r.egne) === JSON.stringify([SLUG]) && r.skygge.length === 0, [r.lysNaa, r.cur, r.egne, r.skygge]);
-      check("nøtteklokka: one type system (one family and size for the lights, one for the jars)", r.typer.lys.length === 1 && r.typer.navn.length === 1 && /Space Mono/.test(r.typer.lys[0]) && /Recoleta/.test(r.typer.navn[0]), r.typer);
+      check("nøtteklokka: one type system (one family and size for the lights, one for the jars)", r.typer.lys.length === 1 && r.typer.navn.length === 1 && /DM Mono|Dmmono/.test(r.typer.lys[0]) && /Recoleta/.test(r.typer.navn[0]), r.typer);
       check("nøtteklokka: six names link to /produkt/<slug>", r.links === 6, r.links);
       check("nøtteklokka: no name on the case", r.paaKassa.length === 0, r.paaKassa);
       check("nøtteklokka: names at one distance from the case (± 4 px)", !!r.avstand && Math.max(...r.avstand) - Math.min(...r.avstand) <= 4, r.avstand);

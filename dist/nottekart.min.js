@@ -10,7 +10,7 @@
   --nk-display: "Recoleta", "Fraunces", Georgia, serif;
   --nk-display-w: 600;
   --nk-body: "Dmsans Variablefont Opsz Wght", "DM Sans", Inter, system-ui, sans-serif;
-  --nk-mono: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace;
+  --nk-mono: "Dmmono", "DM Mono", ui-monospace, monospace;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 4.5rem);

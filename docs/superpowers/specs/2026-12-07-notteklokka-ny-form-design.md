@@ -4,6 +4,10 @@ Follows `2026-12-05-notteklokka-levende-design.md` (the living clock, on staging
 holds unless this note changes it. Lego approved the brief below on 7 Dec ("3c - lets finish the clock first").
 Everything marked **[call]** is mine and open to his correction.
 
+Design approved by Lego on 14 Dec 2026 after the spec and proof («approved the brief for now»). Type decided the same
+day: DM Mono, the site's Webflow font "Dmmono", for the label and times («dm mono»). Space Mono is retired from the
+website for good («take out space mono of the website - we will stick to dm mono for good»).
+
 ## 1. Intent
 
 The clock was right but busy: six labels round it, sun and moon pinned to the hand. The new form is quieter. The
@@ -36,7 +40,7 @@ b. **The six labels go.** One small nut, about the size of a painted nut on the 
 
 c. **One fixed text block** that changes only when the hand is parked: on pointerup, on keyboard settle, and when the
    hand arrives home. Never mid-drag. Desktop: to the right of the clock. Phone: below it. Left-aligned, one column:
-   - a Space Mono label, e.g. «SKUMRING · 18–22.30»
+   - a DM Mono label (Webflow "Dmmono", weight 500 at most), e.g. «SKUMRING · 18–22.30»
    - the jar's name, large, in Recoleta
    - the approved microcopy, unchanged
    - a quiet link to the jar

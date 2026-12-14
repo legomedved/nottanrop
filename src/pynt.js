@@ -10,7 +10,7 @@
   Print rules (nottanrop-art-direction): brown-darkest ink, flat spot fills, one plate offset to the lower right.
 */
 const INK = "#1b1108", KREM = "#fbf7f3", KAMEL = "#c49a6c", AKVA = "#bee6db", AKVA_M = "#98b8af";
-const SERIF = "Recoleta, Fraunces, Georgia, serif", MONO = "'Space Mono', ui-monospace, monospace";
+const SERIF = "Recoleta, Fraunces, Georgia, serif", MONO = "Dmmono, 'DM Mono', ui-monospace, monospace";
 
 function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
 

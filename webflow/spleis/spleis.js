@@ -29,7 +29,7 @@
     ".nan-sp *{box-sizing:border-box}" +
     ".nan-sp__wrap{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(32px,6vw,88px);align-items:start}" +
     "@media (max-width:767px){.nan-sp__wrap{grid-template-columns:1fr}.nan-sp__jar{max-width:240px;margin:0 auto}}" +
-    ".nan-sp__mono{font:700 .75rem/1.2 'Space Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}" +
+    ".nan-sp__mono{font:500 .75rem/1.2 Dmmono,'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}" +
     ".nan-sp__h{font:700 clamp(2.2rem,5vw,3.6rem)/1 Recoleta,Fraunces,Georgia,serif;margin:.4em 0 .3em;color:var(--sp-brown)}" +
     ".nan-sp__sum{font:700 clamp(2.6rem,7vw,4.6rem)/1 Recoleta,Fraunces,Georgia,serif;color:var(--sp-brown);margin:0}" +
     ".nan-sp__of{margin:.4em 0 0;font-size:1.1rem}" +
@@ -46,7 +46,7 @@
     ".nan-sp__row[hidden]{display:none}" +
     ".nan-sp__row .nan-sp__mono{color:var(--sp-camel);padding-top:.25em}" +
     ".nan-sp__navn{font:700 1.2rem/1.2 Recoleta,Fraunces,Georgia,serif;color:var(--sp-brown)}" +
-    ".nan-sp__belop{font:700 1rem/1.4 'Space Mono',ui-monospace,monospace;white-space:nowrap}" +
+    ".nan-sp__belop{font:500 1rem/1.4 Dmmono,'DM Mono',ui-monospace,monospace;white-space:nowrap}" +
     ".nan-sp__msg{grid-column:2/4;margin:0;font-size:1rem}" +
     ".nan-sp__msg::before{content:'\\201C'}.nan-sp__msg::after{content:'\\201D'}" +
     ".nan-sp__row.is-ny{animation:nan-sp-ring 1.2s ease-out 2}" +
@@ -107,7 +107,7 @@
       '<path d="M120 4 V10 M98 14 L102 19 M142 14 L138 19" stroke="#1b1108" stroke-width="3.5" stroke-linecap="round"/>' +
       '<rect x="72" y="100" width="96" height="56" rx="6" fill="#fbf7f3" stroke="#1b1108" stroke-width="3"/>' +
       '<text class="nan-sp__jarn" x="120" y="130" text-anchor="middle" font-family="Recoleta,Fraunces,Georgia,serif" font-weight="700" font-size="30" fill="#5a3a1c">0</text>' +
-      '<text x="120" y="148" text-anchor="middle" font-family="Space Mono,ui-monospace,monospace" font-weight="700" font-size="11" letter-spacing="1.5" fill="#5a3a1c">ANROP</text>' +
+      '<text x="120" y="148" text-anchor="middle" font-family="Dmmono,DM Mono,ui-monospace,monospace" font-weight="500" font-size="11" letter-spacing="1.5" fill="#5a3a1c">ANROP</text>' +
       "</svg>";
     return w;
   }

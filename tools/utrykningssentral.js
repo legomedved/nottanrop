@@ -23,7 +23,7 @@ const km = (a, b) => { const r = Math.PI / 180; return Math.acos(Math.sin(a.lat 
 const shops = Object.entries(reserve).map(([navn, s]) => ({ navn: navn.replace(/^Gårdsbutikken på /, ""), sted: STED[navn] || "", status: s.status, d: km(HJEM, s), xy: proj([s.lon, s.lat]) })).sort((a, b) => a.d - b.d);
 const [hx, hy] = proj([HJEM.lon, HJEM.lat]), perKm = proj.scale() / 6371;
 const f = (n) => n.toFixed(1);
-const mono = "font-family:'Space Mono',ui-monospace,monospace", serif = "font-family:'Recoleta','Fraunces',Georgia,serif";
+const mono = "font-family:Dmmono,'DM Mono',ui-monospace,monospace", serif = "font-family:'Recoleta','Fraunces',Georgia,serif";
 const nord = shops.slice().sort((a, b) => a.xy[1] - b.xy[1])[0];
 const stat = (s) => s.status === "Ny" ? ["NY", "#FF7A2A"] : /Prøve/.test(s.status) ? ["PRØVEDRIFT", "#EA766C"] : ["I DRIFT", "#A5BE70"];
 const sweepA = -1.35, sweepB = -0.8, SR = 300;
@@ -34,7 +34,7 @@ const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Norgeskart med 
 <use href="#us-land" fill="#5A3A1C" fill-opacity="0.6"/>
 <use href="#us-land" fill="none" stroke="#FF7A2A" stroke-opacity="0.35" stroke-width="4"/>
 <use href="#us-land" fill="none" stroke="#FBF7F3" stroke-width="1"/>
-${[100, 250, 400].map((r) => `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(r * perKm)}" fill="none" stroke="#FBF7F3" stroke-opacity="0.38" stroke-dasharray="3 6"/><text x="${f(hx + r * perKm * 0.71 + 5)}" y="${f(hy - r * perKm * 0.71)}" font-family="'Space Mono',ui-monospace,monospace" font-size="9" fill="#FBF7F3" fill-opacity="0.75">${r} KM</text>`).join("")}
+${[100, 250, 400].map((r) => `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(r * perKm)}" fill="none" stroke="#FBF7F3" stroke-opacity="0.38" stroke-dasharray="3 6"/><text x="${f(hx + r * perKm * 0.71 + 5)}" y="${f(hy - r * perKm * 0.71)}" font-family="Dmmono,'DM Mono',ui-monospace,monospace" font-size="9" fill="#FBF7F3" fill-opacity="0.75">${r} KM</text>`).join("")}
 <path class="us-sweep" d="M${f(hx)},${f(hy)} L${f(hx + SR * Math.cos(sweepA))},${f(hy + SR * Math.sin(sweepA))} A${SR} ${SR} 0 0 1 ${f(hx + SR * Math.cos(sweepB))},${f(hy + SR * Math.sin(sweepB))} Z" fill="url(#us-sweep)" style="transform-origin:${f(hx)}px ${f(hy)}px"/>
 ${shops.map((s) => `<circle cx="${f(s.xy[0])}" cy="${f(s.xy[1])}" r="11" fill="url(#us-glow)"/><circle cx="${f(s.xy[0])}" cy="${f(s.xy[1])}" r="3.4" fill="#FFA169" stroke="#1B1108"/>`).join("")}
 <circle cx="${f(hx)}" cy="${f(hy)}" r="22" fill="url(#us-glow)"/><path d="M${f(hx - 7)} ${f(hy + 1)} A7 7 0 0 1 ${f(hx + 7)} ${f(hy + 1)} Z" fill="#E23C2E" stroke="#FBF7F3" stroke-width="1.2"/><rect x="${f(hx - 9)}" y="${f(hy + 1)}" width="18" height="4" rx="1" fill="#FBF7F3"/>

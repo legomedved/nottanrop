@@ -51,7 +51,7 @@
 .nan-klokke_viser { position: absolute; overflow: visible; }
 .nan-klokke_navn { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
 .nan-klokke_lenke { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 4px 0; color: #1b1108; text-decoration: none; }
-.nan-klokke_lys { font: 400 12px/1.3 "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #4c240c; }
+.nan-klokke_lys { font: 400 12px/1.3 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #4c240c; }
 .nan-klokke_glassnavn { font: 700 18px/1.15 "Recoleta", "Fraunces", Georgia, serif; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .nan-klokke_lenke:hover .nan-klokke_glassnavn, .nan-klokke_lenke:focus-visible .nan-klokke_glassnavn { text-decoration-color: #1b1108; }
 .nan-klokke_lenke:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 4px; }
@@ -63,7 +63,7 @@
 .nan-klokke .is-egen:not(.is-lys-naa) .nan-klokke_glassnavn { text-decoration-line: none; }
 .nan-klokke .is-egen .nan-klokke_lenke { cursor: default; }
 .nan-klokke_linje { margin: 32px auto 0; max-width: 34em; text-align: center; font-size: 1.15rem; line-height: 1.5; }
-.nan-klokke_tid { font-family: "Space Mono", ui-monospace, monospace; font-size: .95em; }
+.nan-klokke_tid { font-family: Dmmono, "DM Mono", ui-monospace, monospace; font-size: .95em; }
 .nan-klokke_linjelenke { color: inherit; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 /* wide screens: the names on the wall round the clock, each beside its light */
 @media (min-width: 1100px) {
@@ -88,7 +88,7 @@
 .nan-pu-seksjon .section-produkt_heading { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .nan-pu-seksjon .w-richtext p, .nan-pu-seksjon .nan-pu-tekst p { max-width: 38em; margin: 0 0 1em; }
 .nan-pu-seksjon [data-nan-timer] { margin-top: 32px; }
-.nan-pu-kilde { margin: 24px 0 0; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
+.nan-pu-kilde { margin: 24px 0 0; font-family: Dmmono, "DM Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .02em; }
 .nan-pu-kilde a { color: inherit; text-underline-offset: 3px; }
 .nan-pu-kilde a:focus-visible { outline: 3px solid #ff7a2a; outline-offset: 3px; }
 

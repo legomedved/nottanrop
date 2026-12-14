@@ -231,7 +231,7 @@ All icons share one grid, stroke and offset. Draw them as a set, never one at a 
 ## 9. Typography around illustration
 
 - Display type is **Recoleta Bold**. For HTML or PNG exports where Recoleta isn't available, the fallback is Fraunces (Soft); it was used in the julemarked carousel.
-- Body text is DM Sans. Labels, dates and "utrykning" tags are Space Mono.
+- Body text is DM Sans. Labels, dates and "utrykning" tags are DM Mono (Webflow font "Dmmono", weights 300–500). Space Mono is retired from the website (Lego, 14 Dec 2026: "we will stick to dm mono for good").
 - **No comic-lettering fonts.** The illustration is retro; the type stays now.
 - Labels can sit in pills or rounded tags in brand colours, as on the carousel. [proposed]
 
