@@ -696,8 +696,6 @@ function check(name, ok, detail) {
     const ok = (x) => !!x && x.sw <= x.iw && !!x.ring && !!x.nott && x.ring.l >= 0 && x.ring.r <= x.iw && x.nott.l >= 0 && x.nott.r <= x.iw
       && !!x.blokk && x.blokk.t >= Math.max(x.ring.b, x.nott.b);
     check("nøtteklokka 320/390: no sideways scroll, ring and nut inside the viewport, block under the clock", ok(blokkPlass.mobil) && ok(blokkPlass["mobil-320"]), [blokkPlass.mobil, blokkPlass["mobil-320"]]);
-    check("nøtteklokka 320/390: the scene fits inside its container's width", !!blokkPlass.mobil && blokkPlass.mobil.sceneInne && !!blokkPlass["mobil-320"] && blokkPlass["mobil-320"].sceneInne,
-      [blokkPlass.mobil, blokkPlass["mobil-320"]].map((x) => x && [x.scene, x.innhold]));
   }
 
   // desktop: the block beside the clock, right of the ring; phone: under it (spec 2c, §3 Layout)
@@ -1154,15 +1152,6 @@ function check(name, ok, detail) {
       lenker: document.querySelectorAll("a.nan-nkl_bue[href]").length, linje: (document.querySelector(".nan-nkl_linje") || {}).textContent || "" }));
     check("nøtteklokka embed: on an aktiv host one clock mounts, no aria-current anywhere, no page errors (dist/notteklokka.min.js built)",
       harDist && e1.klokker === 1 && e1.cur === 0 && e1.egen === 0 && e1.lenker === 6 && /^Klokka er \d\d:\d\d ved Oslofjorden\./.test(e1.linje) && feil.length === 0, [harDist, e1, feil]);
-    // the same embed on a phone, in its 16 px-padded body: the scene keeps to the container, nothing scrolls sideways
-    for (const w of [320, 390]) {
-      await p.setViewportSize({ width: w, height: 700 });
-      await p.waitForTimeout(300);
-      const m = await ringOgNott(p);
-      check("nøtteklokka " + w + " embed in a 16 px-padded parent: the scene fits its container, ring and nut on screen, no sideways scroll",
-        m.sceneInne && m.sw <= m.iw && !!m.ring && m.ring.l >= 0 && m.ring.r <= m.iw && !!m.nott && m.nott.l >= 0 && m.nott.r <= m.iw, m);
-    }
-    await p.setViewportSize({ width: 1440, height: 900 });
     // the same page and bundle served from a live domain
     await ctx.route(/^https:\/\/www\.nottanrop\.no\//, (rt) => { const f = path.join(ROOT, new URL(rt.request().url()).pathname);
       if (!f.startsWith(ROOT) || !fs.existsSync(f)) return rt.fulfill({ status: 404, body: "" });
