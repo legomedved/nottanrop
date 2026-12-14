@@ -3,9 +3,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { vinkelNatt, timeFraVinkel, himmellegeme, levendeKlokke } from "../src/notteklokka-tid.js";
 import { duotone, lagLys } from "../src/notteklokka-lys.js";
+import { SONER, soneVed, etikett, NOTT_SRC } from "../src/notteklokka-soner.js";
+import { lysVed } from "../src/dagklokka.js";
 
 test("vinkelNatt: midnight top, clockwise", () => {
   assert.equal(vinkelNatt(0), 0); assert.equal(vinkelNatt(6), 90); assert.equal(vinkelNatt(12), 180); assert.equal(vinkelNatt(18), 270);
@@ -196,4 +198,20 @@ test("nøtteklokka: the approved words", () => {
   const egen = klokkeLinje(20.2, "20:12", "mandelykke", "naa");
   assert.equal(egen.tid, "Klokka er 20:12 ved Oslofjorden.");
   assert.equal(egen.tekst + egen.lenke.navn + ".", "Skumring, Mandelykkes time. Neste: natt, Cashewdrøm.");
+});
+
+test("soner: six, clockwise from midnight, edges from the dial midpoints", () => {
+  assert.deepEqual(SONER.map((s) => [s.slug, s.fra, s.til]), [["cashewdrom", 22.5, 3.5], ["cashewdrom-med-matcha", 3.5, 7], ["sunntella", 7, 10.5],
+    ["cashewdrom-med-jordbaer", 10.5, 14.5], ["pistasjel", 14.5, 18], ["mandelykke", 18, 22.5]]);
+});
+test("soner agree with lysVed at every quarter hour and at the edges", () => {
+  for (let t = 0; t < 24; t += 0.25) assert.equal(soneVed(t).slug, lysVed(t).slug, "t=" + t);
+  assert.equal(soneVed(18).slug, "pistasjel"); assert.equal(soneVed(7).slug, "cashewdrom-med-matcha");
+});
+test("etikett: Norwegian zone hours", () => {
+  const e = (s) => etikett(SONER.find((z) => z.slug === s));
+  assert.equal(e("mandelykke"), "skumring · 18–22.30"); assert.equal(e("cashewdrom"), "natt · 22.30–03.30"); assert.equal(e("sunntella"), "morgen · 07–10.30");
+});
+test("every zone has a brand accent and a nut sprite on disk", () => {
+  for (const s of SONER) { assert.match(s.aksent, /^#[0-9A-F]{6}$/); assert.ok(existsSync(NOTT_SRC(s.nott)), s.nott); }
 });
