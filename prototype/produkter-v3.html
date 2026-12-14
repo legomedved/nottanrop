@@ -35,6 +35,7 @@ a{color:inherit}
   -webkit-mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%);mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%)}
 /* every product's colour drips from the top edge */
 .drypp{display:block;width:calc(100% + var(--g) + var(--gr));margin-left:calc(-1 * var(--g));height:64px}
+.valg{margin-left:1rem;white-space:nowrap}.valg a{color:inherit;margin-left:.6rem;padding:.1rem .5rem;border-radius:999px;border:1px solid currentColor;text-decoration:none}.valg a[aria-current=true]{background:#fbf4e8;color:#1b1108}
 .drypp-bunn{position:absolute;left:0;right:0;top:470px;height:56px;z-index:-1}
 .topp{max-width:1320px;margin:0 auto;padding-top:1.4rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
 .kicker{font:700 .8rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
@@ -128,7 +129,7 @@ h1{margin:.4rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 </style>
 </head>
 <body>
-<div class="ribbon">Prototype · Produkter v3 · hvert glass sitt eget univers · ikke publisert</div>
+<div class="ribbon">Prototype · Produkter v3 · ikke publisert <span class="valg">Toppen: <a data-topp href="#drypp">én drypp i alle farger</a> <a data-topp href="#uten">uten drypp</a></span></div>
 
 <section class="hero" aria-labelledby="h">
   <svg class="drypp" id="drypp" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -218,12 +219,24 @@ chips('kat',KAT,()=>kat,v=>kat=v);
 chips('tid',TID,()=>tid,v=>tid=v,'tid');
 render();
 
-// the top edge drips in every product colour
-const COLS=['#ff7a2a','#e23c2e','#bee6db','#e2506e','#7fa233','#b8be6e','#ffb02e','#7a2e68','#2f4b6e','#9a4a2c'];
-let d='', w=1000/COLS.length;
-COLS.forEach((c,i)=>{ const x=i*w, s=(i*37)%11;
-  d+=`<path fill="${c}" d="M${x} 0h${w+1}v${14+s%5}c0 0-4 ${8+s} -10 ${8+s}s-8-${10+s%4}-14-${10+s%4}-6 ${26+s*2}-14 ${26+s*2}-8-${24+s}-14-${24+s}-6 ${12}-12 12-6-${8}-12-${8}-6 ${18+s}-12 ${18+s}-8-${16}-${(w-60).toFixed(1)}-14V0z"/>`; });
-document.getElementById('drypp').innerHTML=d;
+// the top edge: one continuous drip, every product colour flowing into the next
+{
+const COLS=['#9a4a2c','#e23c2e','#ff7a2a','#ffb02e','#b8be6e','#7fa233','#bee6db','#2f4b6e','#7a2e68','#e2506e'];
+let seed=7; const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const b=17; let x=1000, d=`M0 0H1000V${b}`;
+while(x>30){
+  x-=14+rnd()*46; const dw=10+rnd()*16, L=b+8+rnd()*rnd()*42;
+  d+=`L${x.toFixed(1)} ${b}C${(x-dw*.12).toFixed(1)} ${b} ${(x-dw*.05).toFixed(1)} ${L.toFixed(1)} ${(x-dw/2).toFixed(1)} ${L.toFixed(1)}C${(x-dw*.95).toFixed(1)} ${L.toFixed(1)} ${(x-dw*.88).toFixed(1)} ${b} ${(x-dw).toFixed(1)} ${b}`;
+  x-=dw;
+}
+d+=`L0 ${b}Z`;
+const stops=COLS.map((c,i)=>`<stop offset="${(i/(COLS.length-1)).toFixed(3)}" stop-color="${c}"/>`).join('');
+document.getElementById('drypp').innerHTML=`<defs><linearGradient id="regnbue" x1="0" x2="1" y1="0" y2="0">${stops}</linearGradient></defs><path fill="url(#regnbue)" d="${d}"/><path fill="none" stroke="#1b1108" stroke-opacity=".18" stroke-width="1.2" vector-effect="non-scaling-stroke" d="${d.replace(/^M0 0H1000V/,'M1000 ').replace(/L0 \d+Z$/,'')}"/>`;
+// prototype switch: #uten shows the top with no drip at all
+const topp=()=>{ document.getElementById('drypp').hidden=location.hash==='#uten';
+  document.querySelectorAll('[data-topp]').forEach(a=>a.setAttribute('aria-current',(a.getAttribute('href')==='#uten')===(location.hash==='#uten')?'true':'false')); };
+addEventListener('hashchange',topp); topp();
+}
 
 document.querySelector('#tabell tbody').innerHTML=P.filter(p=>p.sym).map(p=>`<tr><td><b>${esc(p.n)}</b></td><td>${esc(p.t)}</td><td>${esc(p.sted)}</td><td>${esc(p.sym)}</td></tr>`).join('');
 }
