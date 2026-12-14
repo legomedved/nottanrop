@@ -504,13 +504,18 @@ function check(name, ok, detail) {
     const r = (q) => ({ l: Math.round(q.left), t: Math.round(q.top), r: Math.round(q.right), b: Math.round(q.bottom) });
     const ring = ps.length ? { left: Math.min(...ps.map((q) => q.left)), top: Math.min(...ps.map((q) => q.top)), right: Math.max(...ps.map((q) => q.right)), bottom: Math.max(...ps.map((q) => q.bottom)) } : null;
     const b = k.querySelector(".nan-nkl_blokk");
-    return { ur: r(u), ring: ring && r(ring), nott: n ? r(n.getBoundingClientRect()) : null, blokk: b ? r(b.getBoundingClientRect()) : null, iw: innerWidth };
+    // the scene inside the clock's own box (the mount's content box: its container's width, not the viewport's)
+    const sc = k.querySelector(".nan-nkl_scene").getBoundingClientRect(), mk = k.getBoundingClientRect(), cs = getComputedStyle(k);
+    const innhold = { l: mk.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), r: mk.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) };
+    return { ur: r(u), ring: ring && r(ring), nott: n ? r(n.getBoundingClientRect()) : null, blokk: b ? r(b.getBoundingClientRect()) : null, iw: innerWidth,
+      sw: document.documentElement.scrollWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5 };
   });
   const blokkPlass = {};
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }], ["mobil-320", { width: 320, height: 640 }]]) {
     const ctx = await b.newContext({ viewport: vp, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
     const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
+    const notter = new Set(); p.on("request", (q) => { const m = /assets\/nan-ill-([a-z-]+)-160\.webp$/.exec(new URL(q.url()).pathname); if (m) notter.add(m[1]); });
     await p.clock.install({ time: NKL_TID });
     await p.goto(levende(page(SLUG)), { waitUntil: "load" });
     await p.waitForTimeout(400);
@@ -590,6 +595,9 @@ function check(name, ok, detail) {
       const tipsEtter = await p.evaluate(() => { const t = document.querySelector(".nan-nkl_tips"); return !!t && !t.hidden && getComputedStyle(t).display !== "none"; });
       check("nøtteklokka ring: each arc's hit area ≥ 24 px and its tooltip shows the jar's name on focus",
         forsteTab === SONER[0].slug && buerA11y.length === 6 && buerA11y.every((x, i) => x.bredde >= 24 && x.treff.every(Boolean) && x.fokus && x.ring && x.tips === SONER[i].navn) && !tipsEtter, [forsteTab, buerA11y, tipsEtter]);
+      // the six nut sprites are fetched at mount, so the first swap pops in a loaded picture (no swap has happened yet)
+      const nottInn = SONER.map((z) => z.nott).filter((n) => !notter.has(n));
+      check("nøtteklokka nut: all six sprites requested at mount, before the first swap", nottInn.length === 0 && r.nott.length === 1 && /cashew/.test(r.nott[0].src), [nottInn, [...notter]]);
       // the nut (spec 2b): one, the zone's sprite, outside the case
       check("nøtteklokka nut: one nut, the zone's sprite (cashew at 23:45), outside the case box",
         r.nott.length === 1 && /(^|\/)assets\/nan-ill-cashew-160\.webp$/.test(r.nott[0].src) && r.nott[0].alt === "" && !r.nott[0].paaKassa && r.nott[0].w >= 24, r.nott);
@@ -655,9 +663,10 @@ function check(name, ok, detail) {
       }
       await p.setViewportSize(vp);
       await p.waitForTimeout(300);
-      // a swap across an edge and back, four times within 50 ms: once settled, one nut (the last zone's)
-      const sw = await p.evaluate(() => { const A = document.querySelector(".nan-nkl").__nanKlokke, t0 = performance.now(), d0 = Date.now();
-        [3, 4, 3, 4].forEach((h) => A.settTime(h)); return { ms: Date.now() - d0, imgs: document.querySelectorAll(".nan-nkl_nott img").length, ut: document.querySelectorAll(".nan-nkl_nott img.is-ut").length }; });
+      // a swap across an edge and back, four times within 50 ms (timed by the page's performance.now(), which the installed
+      // clock runs at real speed): once settled, one nut (the last zone's)
+      const sw = await p.evaluate(() => { const A = document.querySelector(".nan-nkl").__nanKlokke, t0 = performance.now();
+        [3, 4, 3, 4].forEach((h) => A.settTime(h)); return { ms: Math.round((performance.now() - t0) * 10) / 10, imgs: document.querySelectorAll(".nan-nkl_nott img").length, ut: document.querySelectorAll(".nan-nkl_nott img.is-ut").length }; });
       await p.clock.fastForward(400); await p.waitForTimeout(400);
       const swEtter = await p.evaluate(() => [...document.querySelectorAll(".nan-nkl_nott img")].map((i) => i.getAttribute("src") + (i.className ? " ." + i.className : "")));
       check("nøtteklokka nut swap leaves one nut", sw.ms < 50 && sw.ut <= 1 && sw.imgs <= 2 && swEtter.length === 1 && /nan-ill-matcha-160\.webp$/.test(swEtter[0]), [sw, swEtter]);
@@ -679,6 +688,14 @@ function check(name, ok, detail) {
       await p.screenshot({ path: path.join(out, "nkl-" + crop + ".png") });
     }
     await ctx.close();
+  }
+
+  // phones (Review Focus 4): at 320 and 390 nothing scrolls sideways, the ring and the nut stay on screen, the block under
+  // the clock; and the scene keeps to its container's width (not the viewport's), so a padded parent can't push it out
+  if (blokkPlass.mobil || blokkPlass["mobil-320"]) {
+    const ok = (x) => !!x && x.sw <= x.iw && !!x.ring && !!x.nott && x.ring.l >= 0 && x.ring.r <= x.iw && x.nott.l >= 0 && x.nott.r <= x.iw
+      && !!x.blokk && x.blokk.t >= Math.max(x.ring.b, x.nott.b);
+    check("nøtteklokka 320/390: no sideways scroll, ring and nut inside the viewport, block under the clock", ok(blokkPlass.mobil) && ok(blokkPlass["mobil-320"]), [blokkPlass.mobil, blokkPlass["mobil-320"]]);
   }
 
   // desktop: the block beside the clock, right of the ring; phone: under it (spec 2c, §3 Layout)
@@ -742,18 +759,31 @@ function check(name, ok, detail) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: "Asia/Tokyo" });
     const p = await ctx.newPage();
     const feil = []; p.on("pageerror", (e) => { if (ikkeWebflow(e)) feil.push(e.message); });
-    await ctx.route(/klokke\/nan-ill-notteklokka-skive-960\.webp/, (rt) => rt.abort());
+    await ctx.route("**/nan-ill-notteklokka-skive-960.webp", (rt) => rt.abort());
     await p.clock.install({ time: NKL_TID });
     await p.goto(levende(page(SLUG)), { waitUntil: "load" });
     await p.waitForTimeout(300);
     if (await harKlokke(p)) {
       await tilKlokka(p); await p.waitForTimeout(1500);
-      const r = await p.evaluate(() => { const k = document.querySelector(".nan-nkl"), res = k.querySelector("img.nan-nkl_reserve"), c = k.querySelector("canvas.nan-nkl_lerret");
+      const les = () => p.evaluate(() => { const k = document.querySelector(".nan-nkl"), res = k.querySelector("img.nan-nkl_reserve"), c = k.querySelector("canvas.nan-nkl_lerret");
+        const nott = [...k.querySelectorAll(".nan-nkl_nott img")], u = k.querySelector(".nan-nkl_ur").getBoundingClientRect();
         return { reserveSkjult: res.hidden || getComputedStyle(res).display === "none", himmel: /gradient/.test(getComputedStyle(c).backgroundImage) && !c.hidden,
           vinkel: +k.querySelector("svg.nan-nkl_viser").dataset.vinkel, prikker: k.querySelectorAll(".nan-nkl_ring circle").length,
-          links: k.querySelectorAll("a.nan-nkl_bue[href]").length, linje: k.querySelector(".nan-nkl_linje").textContent }; });
-      check("nøtteklokka: the face fails, the clock still works (sky ring, no broken picture, hand, 24 dots, 6 links, the line, no error)",
-        r.reserveSkjult && r.himmel && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && feil.length === 0, [r, feil]);
+          links: k.querySelectorAll("a.nan-nkl_bue[href]").length, strek: [...k.querySelectorAll("a.nan-nkl_bue path.nan-nkl_strek")].filter((s) => (s.getAttribute("d") || "").length > 10).length,
+          naa: [...k.querySelectorAll("a.nan-nkl_bue.is-naa")].map((a) => a.dataset.slug),
+          nott: nott.map((i) => { const q = i.getBoundingClientRect(); return { src: (i.getAttribute("src") || "").split("/").pop(), ok: i.complete && i.naturalWidth > 0, ute: q.bottom <= u.top || q.top >= u.bottom || q.right <= u.left || q.left >= u.right }; }),
+          etikett: k.querySelector(".nan-nkl_etikett").innerText, linje: k.querySelector(".nan-nkl_linje").textContent }; });
+      const r = await les();
+      // the hand still turns and the block still parks
+      await p.evaluate(() => { const A = document.querySelector(".nan-nkl").__nanKlokke; A.settTime(12); A.slipp(); });
+      await p.waitForTimeout(300);
+      const r2 = await les();
+      check("nøtteklokka fallback: face blocked (route aborts the skive) → reserve ring, arcs, nut and block still work, no page errors",
+        r.reserveSkjult && r.himmel && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.strek === 6 && JSON.stringify(r.naa) === '["cashewdrom"]'
+        && r.nott.length === 1 && r.nott[0].src === "nan-ill-cashew-160.webp" && r.nott[0].ok && r.nott[0].ute
+        && r.etikett === "NATT · 22.30–03.30" && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.")
+        && JSON.stringify(r2.naa) === '["cashewdrom-med-jordbaer"]' && r2.nott.length >= 1 && r2.nott[r2.nott.length - 1].src === "nan-ill-jordbaer-160.webp" && r2.linje.startsWith("Klokka 12 ved Oslofjorden.")
+        && feil.length === 0, [r, r2, feil]);
       await p.screenshot({ path: path.join(out, "nkl-uten-skive.png") });
     }
     await ctx.close();
@@ -940,6 +970,20 @@ function check(name, ok, detail) {
     await ff(p, 2600); await ff(p, 1400);
 
     if (crop === "desktop") {
+      // a key, then a drag within 100 ms: the key's 250 ms settle must not write the block while the hand is held
+      const kd0 = (await grepen(p)).linje;
+      await p.focus(".nan-nkl_grep");
+      await p.keyboard.press("ArrowRight");
+      await ff(p, 50);
+      await dra(p, 120);
+      await ff(p, 300);
+      const kd1 = await grepen(p);
+      check("nøtteklokka block: a key then a drag within 100 ms: the settle never writes the block mid-drag",
+        /^Klokka er 23:4\d ved Oslofjorden\. /.test(kd0) && kd1.t.modus === "holdt" && kd1.t.time === 8 && kd1.linje === kd0, [kd0, kd1.t, kd1.linje]);
+      await p.mouse.up();
+      await ff(p, 2600); await ff(p, 1400);
+      await p.evaluate(() => document.activeElement && document.activeElement.blur());
+
       // ruling R8: the slider sits beside the picture (children of role=img are hidden from screen readers)
       const a = await api(p, () => { const g = document.querySelector(".nan-nkl_grep"); return { iBilde: !!g.closest("[role=img]"), bilder: document.querySelectorAll(".nan-nkl [role=img]").length }; });
       const snap = await p.locator(".nan-nkl").ariaSnapshot();
@@ -1037,7 +1081,19 @@ function check(name, ok, detail) {
     await p.waitForTimeout(300);
     if (await harKlokke(p)) {
       await tilKlokka(p); await malt(p);
-      await dra(p, 120); await p.mouse.up();
+      // the nut under reduced motion: watched while the hand is dragged 23:45 → 08 (across the natt/morgentåke and
+      // morgentåke/morgen edges): it never rolls, and swaps at once (no tip-out, no pop-in)
+      await api(p, () => { const n = document.querySelector(".nan-nkl_nott"); window.__rull = [n.style.transform]; window.__klasser = [];
+        window.__nmo = new MutationObserver((l) => l.forEach((m) => { if (m.target === n && m.attributeName === "style") window.__rull.push(n.style.transform);
+          if (m.target.tagName === "IMG" && m.target.className) window.__klasser.push(m.target.className);
+          m.addedNodes.forEach((a) => { if (a.className) window.__klasser.push(a.className); }); }));
+        window.__nmo.observe(n, { attributes: true, attributeFilter: ["style", "class"], childList: true, subtree: true }); });
+      await dra(p, 120);
+      const rn = await api(p, () => { window.__nmo.disconnect(); return { rull: [...new Set(window.__rull.map((t) => (/rotate\(([^)]*)\)/.exec(t) || [])[1]))], klasser: window.__klasser,
+        imgs: [...document.querySelectorAll(".nan-nkl_nott img")].map((i) => i.getAttribute("src").split("/").pop() + (i.className ? " ." + i.className : "")), flytt: new Set(window.__rull).size }; });
+      check("nøtteklokka nut, reduced motion: no roll while dragging across a zone edge, an instant swap (no is-ut/is-inn)",
+        JSON.stringify(rn.rull) === '["0rad"]' && rn.flytt > 2 && rn.klasser.length === 0 && JSON.stringify(rn.imgs) === '["nan-ill-hasselnott-160.webp"]', rn);
+      await p.mouse.up();
       await ff(p, 2400);
       const a1 = await vinkelNaa2(p);
       await ff(p, 200);

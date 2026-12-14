@@ -279,6 +279,8 @@ function bygg(mount, egenSlug, base, opts, dod) {
     }
     nottImg = nyNott(z, !forste && !reduce);
   }
+  // the six sprites fetched once at mount, so a swap pops in a picture that is already there (kept here so none is dropped)
+  const nottForhand = SONER.map((z) => { const i = new Image(); i.decoding = "async"; i.src = base + NOTT_SRC(z.nott); return i; });
 
   // the text block: changed only by parker()
   const blokk = lag("div", "nan-nkl_blokk", mount);
@@ -483,6 +485,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
     // no preventDefault: the press focuses the grip the browser's own way (so the keys work next, with no focus ring);
     // user-select: none on the grip keeps a drag from selecting text, touch-action: none keeps the page still
     draId = e.pointerId;
+    clearTimeout(settleId); settleId = null; // a key's settle would park the block mid-drag; letting go parks it
     try { grep.setPointerCapture(e.pointerId); } catch (err) { /* already gone */ }
     grep.classList.add("is-holdt");
     settTime(modus === "holdt" ? holdtTime : timeFraVinkel(vinkelVed(ms())));
@@ -559,6 +562,8 @@ function bygg(mount, egenSlug, base, opts, dod) {
 
   const api = {
     oppdater, settTime, slipp, parker, tilstand,
+    // test hook: the six nut sprites fetched at mount
+    get notter() { return nottForhand.map((i) => i.src); },
     // test hook: frames run by rAF and calls to the light's tegn
     get tellere() { return { rammer, tegn: tegninger }; },
     stopp() {
