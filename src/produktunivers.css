@@ -83,6 +83,9 @@
    the type uses the template's own classes (section-produkt_label, _heading, _big-text). */
 /* side padding as the template's own sections (1.3rem), so text never sits on the screen edge on a phone */
 .nan-pu-seksjon { padding: clamp(56px, 9vw, 120px) 1.3rem; background: var(--_color-schemes---body-bg, #fffcfb); color: #1b1108; }
+/* desktop: the clock's scene already carries 64 px of air under the ring, so its section adds none: the clock and the cards
+   under it read as one run. On a phone the text block sits under the clock and keeps the padding. */
+@media (min-width: 1100px) { .nan-pu-seksjon[data-nan-slot="time"] { padding-bottom: 0; } }
 /* a long Norwegian compound in a heading («Svartehavskysten») must not push a 320 px phone sideways: hyphenate where
    the browser can, break the word where it can't */
 .nan-pu-seksjon .section-produkt_heading { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }

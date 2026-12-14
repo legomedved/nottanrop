@@ -67,7 +67,8 @@
 /* the text block: one column, left-aligned; under the clock on a phone */
 .nan-nkl_blokk { width: 100%; max-width: 34em; margin: 4px 0 0; text-align: left; color: #1b1108; }
 .nan-nkl_etikett { margin: 0 0 10px; font: 500 13px/1.3 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
-.nan-nkl_glassnavn { margin: 0 0 18px; font: 700 36px/1.05 Recoleta, Fraunces, Georgia, serif; text-shadow: none; overflow-wrap: break-word; }
+/* the jar name in the page headings' brown, without their print shadow */
+.nan-nkl_glassnavn { margin: 0 0 18px; font: 700 36px/1.05 Recoleta, Fraunces, Georgia, serif; color: #5a3a1c; text-shadow: none; overflow-wrap: break-word; }
 .nan-nkl_linje { margin: 0; font-size: 1.15rem; line-height: 1.5; }
 .nan-nkl_tid { display: block; margin: 0 0 6px; font: 400 .95rem/1.5 Dmmono, "DM Mono", ui-monospace, monospace; }
 /* the jar link is the text's own colour, so its underline is what marks it as a link (WCAG 1.4.1); (0,2,0) beats Webflow's

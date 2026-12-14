@@ -508,7 +508,9 @@ function check(name, ok, detail) {
     const sc = k.querySelector(".nan-nkl_scene").getBoundingClientRect(), mk = k.getBoundingClientRect(), cs = getComputedStyle(k);
     const innhold = { l: mk.left + parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth), r: mk.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth) };
     return { ur: r(u), ring: ring && r(ring), nott: n ? r(n.getBoundingClientRect()) : null, blokk: b ? r(b.getBoundingClientRect()) : null, iw: innerWidth,
-      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5 };
+      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5,
+      seksjonB: (() => { const t = k.closest('[data-nan-slot="time"]'); return t ? Math.round(t.getBoundingClientRect().bottom) : null; })(),
+      navn: (() => { const g = k.querySelector("p.nan-nkl_glassnavn"), c = g && getComputedStyle(g); return c ? { farge: c.color, skygge: c.textShadow } : null; })() };
   });
   const blokkPlass = {};
   // the hit probe for an arc (window.__buetreff, added to the contexts that probe the ring): at the arc's middle and 11 px either side along its
@@ -737,6 +739,17 @@ function check(name, ok, detail) {
     const under = (x) => !x || (!!x.blokk && !!x.ring && x.blokk.t >= Math.max(x.ring.b, x.nott ? x.nott.b : 0) && x.blokk.l < x.ur.r);
     check("nøtteklokka block: desktop beside the clock (block left ≥ ring right), phone under it",
       !!d && !!d.blokk && !!d.ring && d.blokk.l >= d.ring.r && d.blokk.t < d.ur.b && d.blokk.b > d.ur.t && under(m) && under(m3), blokkPlass);
+  }
+  // the jar name in the block wears the page headings' brown, without their print shadow (Lego, 14 Dec: «yes»)
+  if (blokkPlass.desktop || blokkPlass.mobil) {
+    const navn = [blokkPlass.desktop, blokkPlass.mobil].filter(Boolean).map((x) => x.navn);
+    check("nøtteklokka block: the jar name is brown #5a3a1c, no text shadow", navn.every((n) => !!n && n.farge === "rgb(90, 58, 28)" && n.skygge === "none"), navn);
+  }
+  // desktop: the clock section ends 40–100 px below the ring (was 184 px: the scene's 64 px plus the section's 120 px), so the
+  // clock and the cards under it read as one run (Lego, 14 Dec: «yes»)
+  if (blokkPlass.desktop && blokkPlass.desktop.seksjonB !== null) {
+    const d = blokkPlass.desktop, luft = d.seksjonB - d.ring.b;
+    check("nøtteklokka desktop: the clock section ends 40–100 px below the ring", luft >= 40 && luft <= 100, { luft, ring: d.ring, seksjonB: d.seksjonB });
   }
 
   // reduced motion: the colour does not linger
