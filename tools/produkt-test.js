@@ -550,6 +550,13 @@ function check(name, ok, detail) {
         rolle: bilde ? bilde.getAttribute("role") : null, urRolle: ur ? ur.getAttribute("role") : null, alt: bilde ? bilde.getAttribute("aria-label") || "" : "",
         grep: grep ? [grep.getAttribute("role"), grep.getAttribute("tabindex")] : null,
         prikker: k ? k.querySelectorAll(".nan-nkl_ring circle").length : 0,
+        // the studs as glazed enamel (Lego, 14 Dec: «lets go with B»): an almond gradient lit from the upper left, a brown edge, a
+        // soft brown shadow, sizes a little uneven as if set by hand; never the flat cream disc with an ink outline
+        perler: k ? (() => { const sv = k.querySelector("svg.nan-nkl_prikker"), cs = [...k.querySelectorAll(".nan-nkl_ring circle")];
+          const fyll = cs.map((c) => c.getAttribute("fill")), id = (fyll[0] || "").replace(/^url\(#(.+)\)$/, "$1"), gr = id && sv.querySelector("radialGradient#" + CSS.escape(id));
+          return { ettFyll: new Set(fyll).size === 1 && !!gr, stopp: gr ? [...gr.querySelectorAll("stop")].map((s) => s.getAttribute("stop-color").toLowerCase()) : [],
+            kant: [...new Set(cs.map((c) => c.getAttribute("stroke").toLowerCase()))], radier: new Set(cs.map((c) => c.getAttribute("r"))).size,
+            skygge: getComputedStyle(sv).filter }; })() : null,
         // the ring: each arc a link with its jar's name, its visible stroke in the accent
         buer: buer.map((a) => { const s = a.querySelector("path.nan-nkl_strek");
           return { slug: a.dataset.slug, href: a.getAttribute("href"), navn: a.getAttribute("aria-label"), cur: a.getAttribute("aria-current"), farge: s ? getComputedStyle(s).stroke : null }; }),
@@ -576,6 +583,9 @@ function check(name, ok, detail) {
       check("nøtteklokka: behind its switch the living clock replaces the static one", r.levende && !r.statisk, r);
       check("nøtteklokka: the parts (face canvas, reserve face, studs, case, hand, grip) in the case", JSON.stringify(r.deler) === "[]" && r.rolle === "img" && r.urRolle === null && JSON.stringify(r.grep) === '["slider","0"]', [r.deler, r.rolle, r.urRolle, r.grep]);
       check("nøtteklokka: 24 studs", r.prikker === 24, r.prikker);
+      check("nøtteklokka studs: glazed enamel (almond gradient from the upper left, brown edge, soft brown shadow, hand-set sizes)",
+        !!r.perler && r.perler.ettFyll && JSON.stringify(r.perler.stopp) === '["#fbf7f3","#f5e0c6","#c49a6c"]' && JSON.stringify(r.perler.kant) === '["#5a3a1c"]'
+          && r.perler.radier > 2 && /rgba\(90, 58, 28/.test(r.perler.skygge) && !/rgb\(27, 17, 8\)/.test(r.perler.skygge), r.perler);
       check("nøtteklokka: alt text names the light the hand is in", /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på natt\.$/.test(r.alt), r.alt);
       // the ring (spec 2d): six arcs, clockwise from midnight, each a link to its jar in its accent
       const ventet = SONER.map((s) => ({ slug: s.slug, href: "/produkt/" + s.slug, navn: s.navn, cur: s.slug === SLUG ? "page" : null, farge: rgb(s.aksent) }));

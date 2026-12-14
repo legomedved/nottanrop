@@ -97,18 +97,28 @@ function himmelRing() {
   return "conic-gradient(from 0deg, " + [[siste[0] - 360, siste[1]]].concat(stopp, [[forste[0] + 360, forste[1]]]).map(([a, c]) => c + " " + a.toFixed(1) + "deg").join(", ") + ")";
 }
 
-// the 24 hour studs: glazed cream, an ink edge, a 2 px ink plate (CSS) down-right; large at 00, 06, 12 and 18
+// the 24 hour studs, large at 00, 06, 12 and 18.
+// The studs, glazed enamel set into the ceramic (Lego, 14 Dec 2026: «lets go with B»): an almond bead lit from the upper left
+// like the rest of the art, a brown edge, sizes and places a hair uneven, as if set by hand (the same every load). The soft
+// brown shadow is the svg's CSS filter. One gradient per clock, so two clocks on a page never share an id.
+let perleNr = 0;
 function studs(svg) {
+  const id = "nan-nkl-perle-" + perleNr++;
+  const defs = document.createElementNS(SVG, "defs");
+  defs.innerHTML = '<radialGradient id="' + id + '" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="#fbf7f3"/>' +
+    '<stop offset=".45" stop-color="#f5e0c6"/><stop offset="1" stop-color="#c49a6c"/></radialGradient>';
+  svg.appendChild(defs);
   const g = document.createElementNS(SVG, "g");
   g.setAttribute("class", "nan-nkl_ring");
   for (let h = 0; h < 24; h++) {
     const v = (h * 15 * Math.PI) / 180, r = 50 * PRIKK, c = document.createElementNS(SVG, "circle");
-    c.setAttribute("cx", (50 + r * Math.sin(v)).toFixed(3));
+    const j = Math.sin(h * 12.9898) * 0.5; // the hand-set unevenness, −0.5…0.5
+    c.setAttribute("cx", (50 + r * Math.sin(v) + j * 0.12).toFixed(3));
     c.setAttribute("cy", (50 - r * Math.cos(v)).toFixed(3));
-    c.setAttribute("r", h % 6 === 0 ? "1.75" : "1.1");
-    c.setAttribute("fill", "#fbf7f3");
-    c.setAttribute("stroke", "#1b1108");
-    c.setAttribute("stroke-width", "1.5");
+    c.setAttribute("r", ((h % 6 === 0 ? 1.75 : 1.1) * (1 + j * 0.12)).toFixed(3));
+    c.setAttribute("fill", "url(#" + id + ")");
+    c.setAttribute("stroke", "#5a3a1c");
+    c.setAttribute("stroke-width", "0.9");
     c.setAttribute("vector-effect", "non-scaling-stroke");
     g.appendChild(c);
   }

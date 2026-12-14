@@ -18,8 +18,8 @@
 .nan-nkl_reserve { border-radius: 50%; object-fit: cover; opacity: 0; max-width: none; }
 .nan-nkl_reserve.is-vist { opacity: 1; }
 .nan-nkl_lerret[hidden], .nan-nkl_reserve[hidden], .nan-nkl_kasse[hidden] { display: none; }
-/* the studs' ink plate, printed 2 px down-right */
-.nan-nkl_prikker { filter: drop-shadow(2px 2px 0 #1b1108); pointer-events: none; }
+/* the studs' soft brown shadow, down-right (light from the upper left), as glazed beads cast it on the face */
+.nan-nkl_prikker { filter: drop-shadow(1.5px 2px 1px rgba(90, 58, 28, .45)); pointer-events: none; }
 .nan-nkl_kasse { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 .nan-nkl_viser { pointer-events: none; }
 /* the clock's SVGs draw outside their boxes (the studs' plate, the hand's stroke, the ring round the case): overflow stays
