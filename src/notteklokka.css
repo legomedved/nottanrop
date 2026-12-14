@@ -21,7 +21,8 @@
 /* the studs' soft brown shadow, down-right (light from the upper left), as glazed beads cast it on the face */
 .nan-nkl_prikker { filter: drop-shadow(1.5px 2px 1px rgba(90, 58, 28, .45)); pointer-events: none; }
 .nan-nkl_kasse { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
-.nan-nkl_viser { pointer-events: none; }
+/* the hand's soft print shadow, down-right like the studs' */
+.nan-nkl_viser { pointer-events: none; filter: drop-shadow(1.2px 1.6px .6px rgba(90, 58, 28, .4)); }
 /* the clock's SVGs draw outside their boxes (the studs' plate, the hand's stroke, the ring round the case): overflow stays
    visible against Webflow's normalize rule svg:not(:root) { overflow: hidden } (0,1,1), so these selectors are (0,2,1) */
 .nan-nkl svg.nan-nkl_prikker, .nan-nkl svg.nan-nkl_viser, .nan-nkl svg.nan-nkl_buer { overflow: visible; }

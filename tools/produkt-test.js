@@ -550,6 +550,18 @@ function check(name, ok, detail) {
         rolle: bilde ? bilde.getAttribute("role") : null, urRolle: ur ? ur.getAttribute("role") : null, alt: bilde ? bilde.getAttribute("aria-label") || "" : "",
         grep: grep ? [grep.getAttribute("role"), grep.getAttribute("tabindex")] : null,
         prikker: k ? k.querySelectorAll(".nan-nkl_ring circle").length : 0,
+        // the hand as an enamel almond (Lego, 14 Dec: «c - 5% smaller so it does not touch the dots, let it breathe»): one almond
+        // blade in a brown-edged orange glaze with its seam and a nut counterweight, a cream bead at the pivot, never the black
+        // outline; scaled to 95 % round the pivot, so the tip stays clear of the top stud
+        mandel: k ? (() => { const sv = k.querySelector("svg.nan-nkl_viser"), skala = sv.querySelector(".nan-nkl_blad > g.nan-nkl_skala"),
+          form = sv.querySelector("path.nan-nkl_mandel"), som = sv.querySelector("path.nan-nkl_som"), nav = sv.querySelector("circle.nan-nkl_nav");
+          if (!skala || !form) return { skala: !!skala, form: !!form };
+          const m = skala.transform.baseVal.consolidate().matrix, bb = form.getBBox(), tipp = m.d * bb.y + m.f;
+          const topp = k.querySelector(".nan-nkl_ring circle"), studBunn = +topp.getAttribute("cy") + +topp.getAttribute("r");
+          const grad = (u) => { const id = (u || "").replace(/^url\(#(.+)\)$/, "$1"); return id && k.querySelector("#" + CSS.escape(id)); }; // in this clock (the bead shares the studs' glaze)
+          return { skala: +m.a.toFixed(3), fyll: !!grad(form.getAttribute("fill")), kant: form.getAttribute("stroke"), som: !!som,
+            navFyll: !!grad(nav.getAttribute("fill")), navKant: nav.getAttribute("stroke"), luft: +(tipp - studBunn).toFixed(2),
+            svart: [...sv.querySelectorAll("[stroke]")].some((n) => n.getAttribute("stroke").toLowerCase() === "#1b1108") }; })() : null,
         // the studs as glazed enamel (Lego, 14 Dec: «lets go with B»): an almond gradient lit from the upper left, a brown edge, a
         // soft brown shadow, sizes a little uneven as if set by hand; never the flat cream disc with an ink outline
         perler: k ? (() => { const sv = k.querySelector("svg.nan-nkl_prikker"), cs = [...k.querySelectorAll(".nan-nkl_ring circle")];
@@ -583,6 +595,9 @@ function check(name, ok, detail) {
       check("nøtteklokka: behind its switch the living clock replaces the static one", r.levende && !r.statisk, r);
       check("nøtteklokka: the parts (face canvas, reserve face, studs, case, hand, grip) in the case", JSON.stringify(r.deler) === "[]" && r.rolle === "img" && r.urRolle === null && JSON.stringify(r.grep) === '["slider","0"]', [r.deler, r.rolle, r.urRolle, r.grep]);
       check("nøtteklokka: 24 studs", r.prikker === 24, r.prikker);
+      check("nøtteklokka hand: the enamel almond (seam, nut counterweight, brown edge, cream bead pivot) at 95 %, its tip clear of the studs",
+        !!r.mandel && r.mandel.skala === 0.95 && r.mandel.fyll && r.mandel.kant === "#5a3a1c" && r.mandel.som && r.mandel.navFyll && r.mandel.navKant === "#5a3a1c"
+          && !r.mandel.svart && r.mandel.luft >= 1.5, r.mandel);
       check("nøtteklokka studs: glazed enamel (almond gradient from the upper left, brown edge, soft brown shadow, hand-set sizes)",
         !!r.perler && r.perler.ettFyll && JSON.stringify(r.perler.stopp) === '["#fbf7f3","#f5e0c6","#c49a6c"]' && JSON.stringify(r.perler.kant) === '["#5a3a1c"]'
           && r.perler.radier > 2 && /rgba\(90, 58, 28/.test(r.perler.skygge) && !/rgb\(27, 17, 8\)/.test(r.perler.skygge), r.perler);

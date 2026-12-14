@@ -48,7 +48,10 @@ export const TIKK_MS = 8; // the vibrate tick per dot while dragging (6-10 ms; n
 
 const FLATE = 1.04; // the face's radius, × the window's: it tucks under the rim
 const PRIKK = 0.86; // the studs' circle, × the face's radius
-const VISER = 0.41; // the hand's length (pivot to tip), × the face box (the blade runs from 50 to 9 in its 100 box)
+// the hand's length (pivot to tip), × the face box: the almond runs from 50 to 9 in its 100 box, drawn at 95 % round the
+// pivot (Lego, 14 Dec 2026: «5% smaller so it does not touch the dots, let it breathe»), so its tip sits at 11.05
+const VISER_SKALA = 0.95;
+const VISER = 0.41 * VISER_SKALA;
 const STOR = "(min-width: 1100px)"; // desktop: the block beside the clock, the ring at its desktop size
 const RING = [10, 7]; // px: the ring's line, this far outside the case (desktop, phone)
 const STROK = [4, 3]; // px: the arcs' stroke (desktop, phone)
@@ -110,6 +113,7 @@ function studs(svg) {
   svg.appendChild(defs);
   const g = document.createElementNS(SVG, "g");
   g.setAttribute("class", "nan-nkl_ring");
+  studs.id = id; // the hand's pivot bead takes the same glaze
   for (let h = 0; h < 24; h++) {
     const v = (h * 15 * Math.PI) / 180, r = 50 * PRIKK, c = document.createElementNS(SVG, "circle");
     const j = Math.sin(h * 12.9898) * 0.5; // the hand-set unevenness, −0.5…0.5
@@ -171,10 +175,21 @@ function bygg(mount, egenSlug, base, opts, dod) {
   bilde(base + KUNST.kasse, "nan-nkl_kasse", bildeBoks, null, erStoppet);
   const viser = svgLag("nan-nkl_viser", bildeBoks);
   viser.style.cssText = boks;
+  // the hand, an enamel almond (Lego, 14 Dec 2026: «c»): the kernel at the tip with its seam, a slim stem, a round nut as
+  // the counterweight; orange glaze lit from the upper left, a brown edge, the pivot a cream bead in the studs' glaze. Its
+  // soft print shadow is the svg's CSS filter, so it falls down-right whichever way the hand points.
+  const emalje = "nan-nkl-emalje-" + studs.id.replace(/\D/g, "");
   viser.innerHTML =
-    '<g class="nan-nkl_blad"><path d="M50 9 L53.2 50 L50 58 L46.8 50 Z" fill="#ff7a2a" stroke="#1b1108" stroke-width="1.4" stroke-linejoin="round"/>' +
-    '<path d="M50 9 L53.2 50 L50 58 Z" fill="#cc6121" opacity=".55" transform="translate(.8 .6)"/></g>' +
-    '<circle class="nan-nkl_nav" cx="50" cy="50" r="4.2" fill="#c49a6c" stroke="#1b1108" stroke-width="1.3"/><circle cx="49" cy="49" r="1.3" fill="#fbf7f3" opacity=".8"/>';
+    '<defs><linearGradient id="' + emalje + '" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#ffa169"/>' +
+    '<stop offset=".45" stop-color="#ff7a2a"/><stop offset="1" stop-color="#cc6121"/></linearGradient></defs>' +
+    '<g class="nan-nkl_blad"><g class="nan-nkl_skala" transform="translate(50 50) scale(' + VISER_SKALA + ') translate(-50 -50)">' +
+    '<path class="nan-nkl_mandel" d="M50 9 C53.6 14 54.2 20 52.2 24.2 C51.6 25.3 51 25.8 50.8 26.2 L50.8 50 L51 55 A2.9 2.9 0 1 1 49 55 ' +
+    'L49.2 50 L49.2 26.2 C49 25.8 48.4 25.3 47.8 24.2 C45.8 20 46.4 14 50 9 Z" fill="url(#' + emalje + ')" stroke="#5a3a1c" ' +
+    'stroke-width=".9" stroke-linejoin="round"/>' +
+    '<path class="nan-nkl_som" d="M50 12 C51.4 16 51.4 20.5 50 24" fill="none" stroke="#5a3a1c" stroke-width=".55" stroke-linecap="round" opacity=".7"/>' +
+    '</g></g>' +
+    '<circle class="nan-nkl_nav" cx="50" cy="50" r="3.6" fill="url(#' + studs.id + ')" stroke="#5a3a1c" stroke-width=".9"/>' +
+    '<circle cx="50" cy="50" r="1" fill="#c49a6c" stroke="#5a3a1c" stroke-width=".5"/>';
   const blad = viser.querySelector(".nan-nkl_blad");
   // the grip: over the hand's length, turned with it from the pivot; beside the picture, so it stays a slider
   const grep = lag("div", "nan-nkl_grep", ur);
