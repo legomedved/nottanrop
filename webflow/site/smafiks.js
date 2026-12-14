@@ -15,7 +15,7 @@
 (function () {
   "use strict";
   if (window.NanSmafiks) return;
-  window.NanSmafiks = { v: "1.1.0" };
+  window.NanSmafiks = { v: "1.1.1" };
 
   var css =
     /* 1 – strike */
@@ -32,7 +32,7 @@
     "background:radial-gradient(circle at 50% 42%,#fff1e9 0,#f5e0c6 62%)}" +
     ".oo-label__back .nan-ekorn-bak img{width:auto;max-width:78%;height:100%;max-height:100%;min-height:0;object-fit:contain;" +
     "transform:rotate(-4deg);filter:drop-shadow(4px 6px 0 rgba(90,58,28,.18))}" +
-    ".nan-ekorn-bak p{margin:0;font:700 .72rem/1.45 'Space Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5a3a1c;text-align:center}";
+    ".nan-ekorn-bak p{margin:0;font:500 .72rem/1.45 'Dmmono','DM Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5a3a1c;text-align:center}";
 
   var st = document.createElement("style");
   st.id = "nan-smafiks";

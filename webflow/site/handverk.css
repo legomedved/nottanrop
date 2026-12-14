@@ -182,7 +182,7 @@ html .footer-section_newsletter-grid::before {
 html .footer-newsletter_content-wrapper { position: relative; }
 html .footer-newsletter_content-wrapper::before {
   content: "Postkort \00B7  Nøttpost"; display: block; margin-bottom: .9rem;
-  font: 700 .72rem/1 Dmmono, "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  font: 500 .72rem/1 "Dmmono", "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
   color: #B43024;
 }
 html .footer-newsletter_heading-text {
@@ -272,7 +272,7 @@ html .footer-link:focus-visible .footer-link_text { text-decoration-color: #FF7A
 /* payment marks: printed tickets, one ink, slightly off-square */
 html [data-betaling="vipps"] { display: none !important; }
 html .footer-payments_heading-text {
-  font: 700 .74rem/1.2 Dmmono, "Space Mono", monospace !important;
+  font: 500 .74rem/1.2 "Dmmono", "DM Mono", monospace !important;
   letter-spacing: .14em; text-transform: uppercase; color: #FFA169 !important;
 }
 html .footer-payments_icons-grid {
@@ -317,12 +317,12 @@ html [data-oo-marked]::before { left: 34px; transform: rotate(-4deg); }
 html [data-oo-marked]::after { left: 47%; transform: rotate(2.5deg); width: 92px; }
 html [data-oo-marked-merke] {
   position: absolute; top: -18px; right: 26px; z-index: 3;
-  font: 500 .74rem/1 "Dmmono", "DM Mono", "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
+  font: 500 .74rem/1 "Dmmono", "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase;
   color: #1b1108; background: #FF7A2A; border: 2px solid #1b1108; padding: .5rem .8rem; transform: rotate(3deg);
 }
 html [data-oo-marked-tekst] {
   margin: 0; padding: .95rem .3rem 1.05rem; display: flex; gap: .8rem; align-items: baseline;
-  font: 400 .92rem/1.45 "Dmmono", "DM Mono", "Space Mono", monospace; color: #5a3a1c; text-align: left;
+  font: 400 .92rem/1.45 "Dmmono", "DM Mono", monospace; color: #5a3a1c; text-align: left;
 }
 html [data-oo-marked-tekst]::before { content: "\2116  1"; color: #E23C2E; white-space: nowrap; }
 @media (max-width: 767px) {
@@ -408,7 +408,7 @@ html .section-utforsk_grid .nav-card_content-wrapper { display: flex !important;
 html .section-utforsk_grid .nav-card_content-wrapper::before { /* booklet number over a double rule, as on the footer titles */
   content: "Nº " counter(utforsk, decimal-leading-zero); order: -1;
   display: block; width: max-content; margin-bottom: .6rem; padding-bottom: .5rem;
-  font: 500 .72rem/1 "Dmmono", "DM Mono", "Space Mono", monospace; letter-spacing: .16em; color: #B43024;
+  font: 500 .72rem/1 "Dmmono", "DM Mono", monospace; letter-spacing: .16em; color: #B43024;
   background: linear-gradient(#FF7A2A, #FF7A2A) 0 100% / 2.2rem 1px no-repeat,
               linear-gradient(#FF7A2A, #FF7A2A) 0 calc(100% - 3px) / 2.2rem 2px no-repeat;
 }
@@ -448,7 +448,7 @@ html:root:root body .fh-bli .fh-bli_step { box-shadow: 6px 7px 0 #FF7A2A !import
 html:root:root body .fh-bli_step::before, html .fh-bli_step::after { display: none !important; }
 /* step numbers: «Nº 1» over a double rule, the booklet numbering used on Utforsk */
 html:root:root body .fh-bli_num {
-  font: 500 .78rem/1 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .16em !important;
+  font: 500 .78rem/1 "Dmmono", "DM Mono", monospace !important; letter-spacing: .16em !important;
   color: #B43024 !important; margin: 0 0 1rem !important; padding-bottom: .55rem;
   width: max-content;
   background: linear-gradient(#FF7A2A, #FF7A2A) 0 100% / 2.2rem 1px no-repeat,
@@ -483,7 +483,7 @@ html:root:root body .fh-bli_portal .fh-eyebrow { color: #B43024 !important; }
 /* the two buttons */
 html:root:root body .fh-bli_actions { gap: 1rem 1.2rem !important; }
 html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit) {
-  font: 700 .95rem/1 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .02em !important;
+  font: 500 .95rem/1 "Dmmono", "DM Mono", monospace !important; letter-spacing: .02em !important;
   padding: 1rem 1.5rem !important;
   border: 2px solid #1b1108 !important;
   border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
@@ -500,7 +500,7 @@ html:root:root body :is(.fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit):focus-v
 /* fields: paper slips, mono labels, focus prints the orange plate off register */
 html:root:root body .fh-pris_form { padding: clamp(1.6rem, 3vw, 2.4rem) !important; transform: rotate(.6deg); }
 html:root:root body :is(.fh-pris_label, .footer-newsletter_form label) {
-  font: 500 .74rem/1.2 "Dmmono", "DM Mono", "Space Mono", monospace !important; letter-spacing: .14em !important;
+  font: 500 .74rem/1.2 "Dmmono", "DM Mono", monospace !important; letter-spacing: .14em !important;
   text-transform: uppercase; color: #B43024 !important; margin: 0 0 .5rem !important;
 }
 html:root:root body .fh-pris_input {
@@ -595,7 +595,7 @@ html:root:root body :is(.nl-q, .bk-sok input):focus { outline: none !important; 
 html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .section-enkel_button, .nl-more, .nan-sp__cta,
   .nk-opp_cta, .legal_btn, .fh-bli_btn, .fh-bli_btn-ghost, .fh-pris_submit, .nvf-hopp, .nut_back, .nan-sp__more,
   .oo-label__flip, .nk-more, .bk-btn, .fh-hero_scroll, .bk-ctl-txt) {
-  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important;
+  font-family: "Dmmono", "DM Mono", ui-monospace, monospace !important;
   font-weight: 700 !important; letter-spacing: .02em !important;
   border: 2px solid #1b1108 !important;
   border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
@@ -642,7 +642,7 @@ html:root:root body :is(.hj-knapp, .oo-btn, .lv-lenke, .faq-more, .nh-btn, .sect
 }
 /* chips: filters and tags */
 html:root:root body :is(.bk-chip, .nk-chip, .nan-emne, .nl-sort button, .nl-types button, .nl-reset, .nh-pill, .nh-tag) {
-  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; letter-spacing: .03em !important;
+  font-family: "Dmmono", "DM Mono", ui-monospace, monospace !important; letter-spacing: .03em !important;
   border: 1.5px solid #1b1108 !important;
   border-radius: 1.2em .8em 1.1em .9em / .9em 1.2em .8em 1.1em !important;
   box-shadow: none !important;
@@ -656,7 +656,7 @@ html:root:root body .fn-next.is-lenke:active { transform: translate(3px, 4px); b
 html:root:root body .fn-next.is-lenke:has(.fn-next-cue:focus-visible) { outline: 3px solid #FF7A2A; outline-offset: 5px; }
 html:root:root body .fn-next-cue {
   display: inline-block; align-self: flex-start; justify-self: start; width: auto !important; margin-top: .9rem; padding: .45em 1em .5em;
-  font: 700 .82rem/1.2 "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; letter-spacing: .04em;
+  font: 500 .82rem/1.2 "Dmmono", "DM Mono", ui-monospace, monospace !important; letter-spacing: .04em;
   color: #1b1108 !important; text-decoration: none !important;
   background: #FF7A2A; border: 2px solid #1b1108;
   border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em;
@@ -725,7 +725,7 @@ html:root:root body .nan-ig_play::after {
 }
 html:root:root body .nan-ig_foot {
   display: flex; justify-content: space-between; gap: .6rem; padding: 0 2px;
-  font: 700 11px/1.2 "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase;
+  font: 500 11px/1.2 "Dmmono", "DM Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase;
 }
 html:root:root body .nan-ig_foot span:last-child { color: #A8261B; text-transform: none; letter-spacing: .02em; }
 html:root:root body .nan-ig_print:hover { transform: rotate(0deg) translate(-2px, -4px); box-shadow: 10px 12px 0 var(--ig-plate); }
@@ -744,7 +744,7 @@ html:root:root body .nan-ig_print:focus-visible { outline: 3px solid #FF7A2A; ou
 }
 /* «Følg oss» joins the button family: primary, printed */
 html:root:root body .insta-feed_section .section-heading_button-wrapper .button {
-  font-family: "Dmmono", "DM Mono", "Space Mono", ui-monospace, monospace !important; font-weight: 700 !important;
+  font-family: "Dmmono", "DM Mono", ui-monospace, monospace !important; font-weight: 500 !important;
   color: #1b1108 !important; background: #FF7A2A var(--nan-speck) 0 0 / 140px 140px !important;
   border: 2px solid #1b1108 !important; box-shadow: 4px 5px 0 #1b1108 !important;
   border-radius: 2.3em 1.6em 2.1em 1.8em / 1.8em 2.2em 1.6em 2.1em !important;
@@ -922,7 +922,7 @@ html:root:root body .nan-venter_tekst {
   padding-top: 0 !important; padding-bottom: clamp(2.2rem, 4.5vw, 3.6rem) !important;
 }
 html:root:root body .nan-venter_eyebrow {
-  font-family: "Space Mono", "Dmmono", ui-monospace, monospace; font-weight: 700;
+  font-family: "Dmmono", "DM Mono", ui-monospace, monospace; font-weight: 500;
   font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #5A3A1C; margin: 0 0 .9rem;
 }
 html:root:root body .nan-venter_tittel {
