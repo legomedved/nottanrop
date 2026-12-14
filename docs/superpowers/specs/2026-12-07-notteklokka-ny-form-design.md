@@ -105,3 +105,9 @@ Where the build differs from the text above:
 - On the left and right arcs the tooltip reaches inward, over the clock, so it doesn't cover the block's label.
 - Two things only the staging page showed, now fixed and covered by checks: Webflow's `svg:not(:root){overflow:hidden}`
   clipped the ring, and the site CSS took the underline off the line's jar link.
+
+After review, on Lego's picks (staging only, pinned at 0d1da35; local 193 checks, staging 172):
+- The 24 studs are glazed enamel beads: an almond-to-camel gradient lit from the upper left, a brown edge, a soft brown
+  shadow to the lower right, and slightly uneven hand-set sizes (larger at 00, 06, 12 and 18). Lego: «lets go with B».
+- The hand is an enamel almond on a thin stem with a nut counterweight and a cream bead pivot, drawn at 95 % so its tip
+  clears the top stud by 2.3 units. Lego: «c - 5% smaller so it does not touch the dots, let it breathe».
