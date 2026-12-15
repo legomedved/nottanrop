@@ -115,37 +115,40 @@ const sym=s=>`<picture><source type="image/avif" srcset="${B}img/sym-${s}-240.av
 // printed highlight. Seeded by the jar's name so every card pours the same way each time. No flying dots.
 function drip(seedStr){
   let seed=[...seedStr].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0||1;
+  const id='dr'+seed.toString(36), n0=seed%997;
   const r=()=>(seed=seed*16807%2147483647)/2147483647, f=n=>n.toFixed(1);
-  const b=6;
-  // three or four drips, unevenly spaced: soft swells, one medium, one long pour on the right half
-  const N=3+Math.floor(r()*2), kinds=['lang','mid'].concat(Array(N-2).fill('svulm'));
-  const xs=[]; let tries=0;
-  while(xs.length<N&&tries++<200){ const c=24+r()*252; if(xs.every(o=>Math.abs(o-c)>46)) xs.push(c); }
+  const b=5;
+  // small and quiet: three or four drips, a little lopsided, the long one on the right half
+  const N=3+Math.floor(r()*2), xs=[]; let tries=0;
+  while(xs.length<N&&tries++<200){ const c=24+r()*252; if(xs.every(o=>Math.abs(o-c)>44)) xs.push(c); }
   xs.sort((p,q)=>p-q);
-  // the long pour takes the rightmost-but-one or rightmost slot, the medium one somewhere left of it
   const hero=xs.length-1-Math.floor(r()*2), mid=Math.floor(r()*hero);
-  let d=`M-4 0V${b}`, x=-4, glans='';
+  let d=`M-4 0V${b}`, x=-4;
   xs.forEach((cx,i)=>{
     const kind=i===hero?'lang':i===mid?'mid':'svulm';
-    const w=kind==='lang'?15+r()*3:kind==='mid'?11+r()*3:12+r()*8;
-    const L=kind==='lang'?27+r()*5:kind==='mid'?14+r()*6:6+r()*4;
-    const a=cx-w*1.2, hw=w*.42, bw=w*.5, by=b+L;
-    d+=`Q${f((x+a)/2)} ${f(b+(r()-.4)*2)} ${f(a)} ${b}`;
-    if(kind==='svulm'){ // a soft swell of butter that has not let go yet
-      d+=`C${f(cx-w*.55)} ${b} ${f(cx-w*.6)} ${f(by+1)} ${f(cx)} ${f(by+1)}C${f(cx+w*.6)} ${f(by+1)} ${f(cx+w*.55)} ${b} ${f(cx+w*1.2)} ${b}`;
+    const w=kind==='lang'?10+r()*2.5:kind==='mid'?7+r()*2:8+r()*5;
+    const L=kind==='lang'?11+r()*4:kind==='mid'?5+r()*3:2+r()*1.5;
+    const lean=(r()-.5)*w*.3, sk=.85+r()*.3;   // the bead drifts a little, one shoulder is softer
+    const a=cx-w*1.25*sk, hw=w*.42, bw=w*.5, by=b+L, bx=cx+lean;
+    d+=`Q${f((x+a)/2)} ${f(b+(r()-.4)*1.8)} ${f(a)} ${b}`;
+    if(kind==='svulm'){
+      d+=`C${f(cx-w*.5)} ${b} ${f(bx-w*.65)} ${f(by+1)} ${f(bx)} ${f(by+1)}C${f(bx+w*.6)} ${f(by+1)} ${f(cx+w*.6)} ${b} ${f(cx+w*1.25/sk)} ${b}`;
     } else {
-      d+=`C${f(cx-w*.6)} ${b} ${f(cx-hw)} ${f(b+w*.3)} ${f(cx-hw)} ${f(b+w*.85)}`
-        +`L${f(cx-hw)} ${f(by-bw*1.2)}`
-        +`C${f(cx-bw*1.05)} ${f(by-bw*.55)} ${f(cx-bw*.7)} ${f(by+bw*.2)} ${f(cx)} ${f(by+bw*.2)}`
-        +`C${f(cx+bw*.7)} ${f(by+bw*.2)} ${f(cx+bw*1.05)} ${f(by-bw*.55)} ${f(cx+hw)} ${f(by-bw*1.2)}`
-        +`L${f(cx+hw)} ${f(b+w*.85)}`
-        +`C${f(cx+hw)} ${f(b+w*.3)} ${f(cx+w*.6)} ${b} ${f(cx+w*1.2)} ${b}`;
-      if(kind==='lang') glans=`<path d="M${f(cx-hw*.45)} ${f(b+w*.9)}V${f(by-bw*1.3)}" stroke="#FBF7F3" stroke-opacity=".45" stroke-width="${f(w*.13)}" stroke-linecap="round" fill="none"/>`;
+      d+=`C${f(cx-w*.6*sk)} ${b} ${f(cx-hw)} ${f(b+w*.3)} ${f(cx-hw)} ${f(b+w*.8)}`
+        +`C${f(cx-hw)} ${f(by-bw*2)} ${f(bx-bw*1.1)} ${f(by-bw*1.1)} ${f(bx-bw*1.02)} ${f(by-bw*.35)}`
+        +`C${f(bx-bw*.95)} ${f(by+bw*.3)} ${f(bx-bw*.45)} ${f(by+bw*.45)} ${f(bx+bw*.05)} ${f(by+bw*.42)}`
+        +`C${f(bx+bw*.7)} ${f(by+bw*.4)} ${f(bx+bw*1.05)} ${f(by)} ${f(bx+bw*.95)} ${f(by-bw*.5)}`
+        +`C${f(bx+bw*.85)} ${f(by-bw*1.2)} ${f(cx+hw)} ${f(by-bw*2)} ${f(cx+hw)} ${f(b+w*.8)}`
+        +`C${f(cx+hw)} ${f(b+w*.3)} ${f(cx+w*.7/sk)} ${b} ${f(cx+w*1.25/sk)} ${b}`;
     }
-    x=cx+w*1.2;
+    x=cx+w*1.25/sk;
   });
   d+=`Q${f((x+304)/2)} ${f(b+1)} 304 ${b}V0Z`;
-  return `<svg class="dr" viewBox="0 0 300 48" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="currentColor" d="${d}"/>${glans}</svg>`;
+  // printed, not plotted: the ink spreads a little at the edge, and the riso grain runs through the drip
+  return `<svg class="dr" viewBox="0 0 300 48" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>`
+    +`<filter id="${id}" x="-5%" y="-30%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="${n0}"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>`
+    +`<pattern id="${id}p" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".7" fill="#1B1108"/></pattern></defs>`
+    +`<g filter="url(#${id})"><path fill="currentColor" d="${d}"/><path fill="url(#${id}p)" opacity=".16" d="${d}"/></g></svg>`;
 }
 
 function card(p){
@@ -330,7 +333,7 @@ chips('tid',TID,()=>tid,v=>tid=v,'tid');
 render();
 // the band ends just above the cards, whatever wraps above them
 const heroEl=grid.closest('.hero')||grid.parentNode;
-const bandH=()=>heroEl.style.setProperty('--band',Math.max(200,grid.offsetTop-70)+'px');
+const bandH=()=>heroEl.style.setProperty('--band',Math.max(200,grid.offsetTop-52)+'px');
 bandH(); addEventListener('resize',bandH); addEventListener('load',bandH); if(document.fonts) document.fonts.ready.then(bandH);
 
 // out of the jar: the lid lifts, then an exponential dive through the mouth (constant-feeling speed)
