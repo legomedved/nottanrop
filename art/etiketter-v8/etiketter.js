@@ -71,20 +71,22 @@ function etikett(id, p, gram) {
   const gtin = p.gtin && p.gtin[gram];
   // type sizes in mm (EU 1169/2011: x-height ≥ 1.2 mm on labels ≥ 80 cm², ≥ 0.9 mm below; DM Sans x-height ≈ 0.5 em)
   const T = { hoy: { body: 2.75, navn: 15, smak: 9.5, mono: 2.0 }, mid: { body: 2.45, navn: 10.5, smak: 6.6, mono: 1.8 },
-              lav: { body: 2.3, navn: 7.6, smak: 4.8, mono: 1.6 }, stripe: { body: 2.1, navn: 5.6, smak: 3.6, mono: 1.4 } }[k];
+              lav: { body: 2.3, navn: 7.6, smak: 4.8, mono: 1.6 }, stripe: { body: 1.95, navn: 5.6, smak: 3.6, mono: 1.4 } }[k];
   const sceneH = { hoy: 47, mid: 44, lav: 36, stripe: 34 }[k]; // % of height
+  const kol = k === "lav" ? 3 : s.b * .36 > 62 ? 3 : 2; // small-size table columns
   const naering = p.naering
     ? (k === "hoy"
         ? `<div class="pill">Næringsinnhold · per 100 g</div><div class="tab">${NUT.map((n, i) => `<div><span>${n}</span><span>${p.naering[i]}</span></div>`).join("")}</div>`
         : k === "mid"
         ? `<div class="pill">Næringsinnhold · per 100 g</div><div class="tab2">${NUTK.map((n, i) => `<div><span>${n}</span><span>${p.naering[i].replace(" / ", " / ")}</span></div>`).join("")}</div>`
-        : `<b>Næring per 100 g:</b> ${NUTK.map((n, i) => `${n} ${p.naering[i]}`).join(" · ")}. `)
+        : `<div class="pill">Næring · per 100 g</div><div class="tab3"><div class="e"><span>energi</span><span>${p.naering[0]}</span></div>${NUTK.slice(1).map((n, i) => `<div${i % kol === 0 ? ' class="f"' : ""}><span>${n}</span><span>${p.naering[i + 1]}</span></div>`).join("")}</div>`)
     : `<span class="utkast">NÆRINGSINNHOLD MANGLER – analyse</span> `;
   const oppb = p.oppbevaring || OPPB;
   const info = (k === "hoy" || k === "mid")
     ? `<div class="panel info"><div class="pill">Ingredienser</div><p>${p.ingredienser} ${p.allergener}</p>${naering}
        <p class="oppb">${oppb}</p>${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}${stempel(id + gram)}</div>`
-    : `<div class="info flat"><p><b>Ingredienser:</b> ${p.ingredienser} ${p.allergener} ${naering}${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""}${k === "stripe" ? " <b>Best før og batch: se lokket.</b>" : ""}</p></div>`;
+    : `<div class="panel info liten"><p><b>Ingredienser:</b> ${p.ingredienser} ${p.allergener}</p>${naering}
+       ${k === "lav" ? `<p class="oppb">${oppb}</p>` : ""}${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}</div>`;
   const kontakt = k === "hoy" || k === "mid"
     ? `<div class="panel tlf"><div class="tape"></div><div class="tlfhead"><span>Telefonbeskjed</span><span>Haster</span></div>
        <div class="tlfbody"><div class="nod">Ved nøtt-nød<br>ring oss:</div><div class="nr">${ADR.tlf}</div>
@@ -94,7 +96,7 @@ function etikett(id, p, gram) {
        <img class="ekorn" src="${url(path.join(ROOT, "carousel/art/nan-ill-heltnotta-telefon-800.webp"))}"></div></div>`
     : k === "lav"
     ? `<div class="kontakt"><div class="nod">Ved nøtt-nød<br>ring oss:</div><div class="nr">${ADR.tlf}</div><p>${ADR.web}<br>${ADR.firma}<br>Nessetveien 75<br>1407 Vinterbro<br>Batch og best før:<br>se lokket</p></div>`
-    : `<div class="kontakt"><p><b>Ved nøtt-nød ${ADR.tlf}</b> · ${ADR.web}<br>${ADR.firma} · ${ADR.adr}</p></div>`;
+    : `<div class="kontakt"><p><b>Ved nøtt-nød ${ADR.tlf}</b> · ${ADR.web}<br>${ADR.firma} · ${ADR.adr}<br>${oppb} <b>Batch og best før: se lokket.</b></p></div>`;
   const ean = `<div class="ean">${gtin ? ean13(gtin) : `<span>GTIN<br>mangler</span>`}</div>`;
   const recoleta = fs.existsSync(recoletaFile) ? `@font-face{font-family:"Recoleta";font-weight:600;src:url(${url(recoletaFile)})}` : "";
 
@@ -127,6 +129,13 @@ b{font-weight:700}
 .tab2{display:grid;grid-template-columns:1fr 1fr;column-gap:4mm;margin-bottom:1.2mm}
 .tab2 div{border:0;padding:0}
 .tab2 div:first-child{grid-column:1/-1}
+.liten{padding:1.5mm 2mm 1.6mm}.liten p{margin:0 0 .9mm;line-height:1.22}.liten .pill{margin-bottom:.6mm}
+.tab3{display:grid;grid-template-columns:repeat(var(--kol),1fr);margin-bottom:.9mm;border-top:.2mm solid var(--ink)}
+.tab3 div{display:flex;justify-content:space-between;gap:1.2mm;padding:.2mm 1.1mm;border-bottom:.15mm solid rgba(58,37,18,.4);line-height:1.2}
+.tab3 div:not(.e):not(.f){border-left:.15mm solid rgba(58,37,18,.4)}
+.tab3 .e{grid-column:1/-1;padding-left:0;font-weight:700}
+.tab3 .f{padding-left:0}
+.tab3 span:last-child{white-space:nowrap}
 .opp{display:flex;align-items:center;gap:1.4mm;margin:0!important}
 .opp img{width:${T.body * 1.6}mm;height:${T.body * 1.6}mm;object-fit:contain}
 .utkast{font:500 ${T.mono}mm/1.2 "DM Mono";color:#fff;background:#c8385a;padding:.3mm 1mm;letter-spacing:.06em}
@@ -168,16 +177,16 @@ ${k === "mid" ? `
 .vekt{left:${s.b * .55}mm;bottom:3.2mm}
 .sticker{width:${s.h * .27}mm;left:${s.b * .3}mm;bottom:3mm}` : ""}
 ${k === "lav" ? `
-.flat{width:${s.b * .29}mm}.mitte{top:1.6mm}
+.info{left:3mm;top:2.2mm;width:${s.b * .34}mm;--kol:${kol}}.mitte{top:1.6mm}
 .ean{right:4mm;top:2.6mm;width:${s.b * .14}mm;height:${s.h * .5}mm}
 .kontakt{right:${s.b * .14 + 8}mm;width:${s.b * .14}mm}
 .vekt{left:${s.b * .56}mm;bottom:2.6mm}
-.sticker{width:${s.h * .3}mm;left:${s.b * .3}mm;bottom:2mm}` : ""}
+.sticker{width:${s.h * .3}mm;left:${s.b * .37}mm;bottom:2mm}` : ""}
 ${k === "stripe" ? `
-.flat{width:${s.b * .36}mm;font-size:${T.body}mm;line-height:1.2}.mitte{top:1.4mm}
+.info{left:2.5mm;top:1.5mm;width:${s.b * .36}mm;--kol:${kol}}.mitte{top:1.4mm}
 .ean{right:3mm;top:1.8mm;width:${s.b * .2}mm;height:${s.h * .38}mm}
-.kontakt{font-size:${T.body * .92}mm;background:var(--paper);border:.25mm solid var(--ink);border-radius:1.2mm;padding:.5mm 1.2mm;box-shadow:.5mm .5mm 0 var(--aks)}
-.vekt{left:${s.b * .57}mm;bottom:${s.h * .2}mm}
+.kontakt{width:${s.b * .36}mm;font-size:${T.body * .92}mm;background:var(--paper);border:.25mm solid var(--ink);border-radius:1.2mm;padding:.5mm 1.2mm;box-shadow:.5mm .5mm 0 var(--aks)}
+.vekt{left:${s.b * .5}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
 .sticker{display:none}` : ""}
 </style></head><body>
 <div class="scene"></div>
