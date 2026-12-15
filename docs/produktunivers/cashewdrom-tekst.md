@@ -144,3 +144,16 @@ and … not resembling the brand color": recoloured; of teal and aqua he chose "
 - Tried and blocked from this session (not used): Vietnamese trade press and agencies (itpc.hochiminhcity.gov.vn,
   vietnamnews.vn, vov.vn, vietnamnet.vn), ijdvl.com, ICAR (krishi.icar.gov.in, cashew.icar.gov.in), vi.wikipedia;
   PMC answered with a bot check, not passed.
+
+## In the CMS (15 Dec 2026, staging only)
+
+Lego (15 Dec): «yes go on with first». Draft copy put in the Produktunivers item `cashewdrom` (published; shows on
+staging, hidden on the live domains by aktiv()). Every line is still **utkast**. Calls made, for Lego to check:
+- Timen: the draft text; the heading shown is the template's «Hvert glass har sin time», because the collection has
+  no time heading field. «Lyst på natta» (approved) is therefore not on the page yet.
+- Feltet: SNL facts only (the linked source). The Portuguese sentence (Wikipedia, partly *citation needed*) and the
+  production figure left out. Text 3 reworded from «Derfor får du aldri kjøpt cashew med skall» to «derfor selges
+  cashew nesten aldri med skall», because the source says «typically not sold in the shell».
+- Skapningen: empty, so the section stays hidden (no source yet).
+- Optional Vietnam-time line left out (true only in winter).
+- Ornaments: the 14 hours on stone in the jar's aqua, loose cashews on the recipe sheet.

@@ -210,3 +210,16 @@ veganske vaffelrøre" with a link. Lego decides; he may also have a family batte
   page would carry all six. Proposal: give the Produktunivers collection a reference field to Produkter and filter
   the list to the current product.
 - Bonus fact for Nøtteverden: hazelnuts were found in the Oseberg ship, buried in 850 (SNL «hassel», upd. 5 Nov 2026).
+
+## In the CMS (15 Dec 2026, staging only)
+
+Lego (15 Dec): «yes go on with first». Draft copy put in the Produktunivers item `sunntella` (published; shows on
+staging, hidden on the live domains by aktiv()). Every line is still **utkast**. Calls made, for Lego to check:
+- Timen: the memory draft as the text; the heading stays the template's «Hvert glass har sin time» (the collection
+  has no time heading field, so «En lørdag jeg husker» is not shown).
+- Feltet: Text 1 + Text 3 only, both from the linked USDA report; Text 2 (FAO, Pacchiarelli) and the optional line
+  left out so the one source link covers every fact shown.
+- Skyggesiden: option A («Foreløpig ingenting»). Option B only once Lego has asked the importer. Brazil not mentioned.
+- Oppskrift: Text 1 only; the Wilfa batter and the SNL waffle history wait for Lego.
+- Ornaments: the 24 hours on stone as a ring figure, loose hazelnuts on the recipe sheet. The world band prints in
+  red-dark (#b43024): on the brand red neither ink reaches 4.5:1.
