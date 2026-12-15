@@ -69,6 +69,31 @@ const P = {
     allergener: "<b>Mandler.</b> Kan inneholde spor av andre nøtter.",
     oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
   },
+  // Cashewdrøm med matcha and med jordbær in the illustrated 2027 style (15 Dec, Lego: «take your pick» → fjord scenes like
+  // Solbær, the jar's hour on the Oslofjord with its ingredient in the corner). Taglines, ingredients and allergens are the
+  // 1 Dec labels' own (art/etiketter on claude/amazing-allen-eh3ctp); the tags are the hours their product pages use.
+  matcha: {
+    navn: "Matcha", over: "Cashewdrøm",
+    tagline: "Grønn te møter kokos",
+    art: "src/matcha-a.webp", artPos: "0% 50%", artSize: "auto 100%", paper: "#a3a780", dark: false, left: true,
+    nameCol: "#668229", nameShadow: "4px 4px 0 #26310f", ui: "#668229",
+    c: { base: "#7fa233", light: "#a5be70", lighter: "#e4ebd4", lightest: "#f1f5e9", dark: "#668229", darkest: "#26310f" },
+    tid: ["Morgen", "Morgentåke"],
+    ingredienser: "Tørristede <b>cashewnøtter</b>, kokos, rørsukker, matcha (2 %), havsalt.",
+    allergener: "<b>Cashewnøtter.</b> Kan inneholde spor av andre nøtter, peanøtter og sesam. Inneholder litt koffein.",
+    oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+  },
+  jordbaer: {
+    navn: "Jordbær", over: "Cashewdrøm",
+    tagline: "Cashewdrøm, med sommer i",
+    art: "src/jordbaer-a.webp", artPos: "40% 0%", artSize: "auto 132%", paper: "#7fb7d8", dark: true, left: true,
+    nameShadow: "4px 4px 0 #b54058",
+    c: { base: "#e2506e", light: "#eb859a", lighter: "#f9dae1", lightest: "#fcecef", dark: "#b54058", darkest: "#441821" },
+    tid: ["Middag", "Midtsommer"],
+    ingredienser: "Tørristede <b>cashewnøtter</b>, kokos, frysetørkede jordbær (10 %), rørsukker, havsalt.",
+    allergener: "<b>Cashewnøtter.</b> Kan inneholde spor av andre nøtter, peanøtter og sesam.",
+    oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+  },
 };
 
 const NUT = ["Energi", "Fett", "hvorav mettede fettsyrer", "Karbohydrat", "hvorav sukkerarter", "Kostfiber", "Protein", "Salt"];
@@ -97,6 +122,7 @@ body{background:${p.c.base};padding:28px;font-family:"DM Sans",system-ui,sans-se
 .mid>*{position:relative;z-index:1}
 .mark{width:84px}
 .word{width:290px;margin-top:14px;${p.dark ? "filter:brightness(0) invert(.97) sepia(.15)" : ""}}
+.over{font:700 40px/1 "Fraunces",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;margin-top:22px;opacity:.92}
 .name{font:700 ${p.nameSize || (p.left ? 138 : 150)}px/0.95 "Recoleta","Fraunces",Georgia,serif;letter-spacing:-.02em;color:${nameCol};margin-top:26px;${p.nameShadow ? "text-shadow:" + p.nameShadow : p.dark ? "text-shadow:0 2px 0 rgba(14,22,33,.4)" : ""}}
 .tag{font:500 32px/1.2 "DM Sans";margin-top:14px}
 .gram{font:700 64px/1 "Fraunces",Georgia,serif;margin-top:34px}
@@ -126,7 +152,7 @@ body{background:${p.c.base};padding:28px;font-family:"DM Sans",system-ui,sans-se
     <div class="tid">${p.tid.map((t) => `<span>${t}</span>`).join("")}</div>
     <img class="mark" src="${url(path.join(DIR, "src/logo-mark.png"))}">
     <img class="word" src="${url(path.join(DIR, "src/logo-wordmark.png"))}">
-    <div class="name">${p.navn}</div>
+    ${p.over ? `<div class="over">${p.over}</div>` : ""}<div class="name"${p.over ? ' style="margin-top:6px"' : ""}>${p.navn}</div>
     <div class="tag">${p.tagline}</div>
     <div class="gram">${gram} g</div>
     <div class="web">www.nøttanrop.no</div>
