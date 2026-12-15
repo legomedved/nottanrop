@@ -69,6 +69,53 @@ const P = {
     allergener: "<b>Mandler.</b> Kan inneholde spor av andre nøtter.",
     oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
   },
+  // the four classics in the 2027 face (15 Dec, Lego: «update all the labels»). Each scene is the product's own hour
+  // from the day strip (src/timer.js) on the Oslofjord, with its nut in the corner. Taglines, legal names, ingredients,
+  // allergens and nutrition are the 1 Dec labels' (art/etiketter on claude/amazing-allen-eh3ctp, from the Webflow CMS).
+  mandelykke: {
+    navn: "Mandelykke", tagline: "100% mandelsmør, 0% tull",
+    art: "src/mandelykke-a.webp", artPos: "40% 0%", artSize: "auto 112%", paper: "#f36652", dark: true, left: true,
+    nameShadow: "4px 4px 0 #4d250d",
+    c: { base: "#ff7a2a", light: "#ffa26a", lighter: "#ffe3d2", lightest: "#fff0e8", dark: "#cc6222", darkest: "#4d250d" },
+    tid: ["Skumring", "Tirsdag"],
+    ingredienser: "Ristede <b>mandler</b>, havsalt.",
+    allergener: "<b>Mandler.</b> Kan inneholde spor av andre nøtter.",
+    oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+    naering: ["2494 kJ / 596 kcal", "52,3 g", "4,1 g", "20,9 g", "4,9 g", "10,9 g", "20,9 g", "0,34 g"],
+  },
+  sunntella: {
+    navn: "Sunntella", tagline: "Hasselnøttpålegg uten drama",
+    art: "src/sunntella-a.webp", artPos: "40% 0%", artSize: "auto 112%", paper: "#fbcd6b", dark: false, left: true,
+    nameCol: "#e23c2e", nameShadow: "4px 4px 0 #44120e", ui: "#b53025",
+    c: { base: "#e23c2e", light: "#eb776d", lighter: "#f9d6d3", lightest: "#fceae8", dark: "#b53025", darkest: "#44120e" },
+    tid: ["Morgen", "Søndag"],
+    ingredienser: "<b>Hasselnøtter</b>, kakao, rørsukker, havsalt.",
+    allergener: "<b>Hasselnøtter.</b> Kan inneholde spor av andre nøtter.",
+    oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+    naering: ["2656 kJ / 643 kcal", "56,8 g", "4,8 g", "12,7 g", "10,3 g", "9,7 g", "14,9 g", "0,22 g"],
+  },
+  cashewdrom: {
+    navn: "Cashewdrøm", tagline: "Cashew-kokos pålegg som redder dagen",
+    art: "src/cashewdrom-a.webp", artPos: "40% 0%", artSize: "auto 112%", paper: "#16343d", dark: true, left: true,
+    nameShadow: "4px 4px 0 #21332e",
+    c: { base: "#6fa99a", light: "#9ac3b8", lighter: "#e1edea", lightest: "#eff6f4", dark: "#59877b", darkest: "#21332e" },
+    tid: ["Natt", "Klokka to"],
+    ingredienser: "<b>Cashewnøtter</b>, kokosnøtt, rørsukker, havsalt.",
+    allergener: "<b>Cashewnøtter.</b> Kan inneholde spor av andre nøtter.",
+    oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+    naering: ["2537 kJ / 613 kcal", "50,7 g", "28,9 g", "22,9 g", "11,2 g", "8,8 g", "11,8 g", "0,19 g"],
+  },
+  pistasjel: {
+    navn: "Pistasjel", tagline: "Pistasjkrem med sjel",
+    art: "src/pistasjel-a.webp", artPos: "40% 0%", artSize: "auto 112%", paper: "#a08127", dark: true, left: true,
+    nameShadow: "4px 4px 0 #2c3016",
+    c: { base: "#93a04a", light: "#b3bd80", lighter: "#e8ebd9", lightest: "#f3f5eb", dark: "#76803b", darkest: "#2c3016" },
+    tid: ["Kveld", "Gyllen time"],
+    ingredienser: "Ristede <b>pistasjnøtter</b> (85 %), kakaosmør, rørsukker, jaggery, olivenolje, havsalt.",
+    allergener: "<b>Pistasjnøtter.</b> Kan inneholde spor av andre nøtter.",
+    oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+    naering: ["2480 kJ / 598 kcal", "46,9 g", "9,1 g", "21,7 g", "12,8 g", "8,8 g", "18,0 g", "0,31 g"],
+  },
   // Cashewdrøm med matcha and med jordbær in the illustrated 2027 style (15 Dec, Lego: «take your pick» → fjord scenes like
   // Solbær, the jar's hour on the Oslofjord with its ingredient in the corner). Taglines, ingredients and allergens are the
   // 1 Dec labels' own (art/etiketter on claude/amazing-allen-eh3ctp); the tags are the hours their product pages use.
@@ -82,6 +129,7 @@ const P = {
     ingredienser: "Tørristede <b>cashewnøtter</b>, kokos, rørsukker, matcha (2 %), havsalt.",
     allergener: "<b>Cashewnøtter.</b> Kan inneholde spor av andre nøtter, peanøtter og sesam. Inneholder litt koffein.",
     oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+    naering: ["2508 kJ / 606 kcal", "49,8 g", "28,3 g", "22,5 g", "11,0 g", "9,4 g", "12,2 g", "0,30 g"],
   },
   jordbaer: {
     navn: "Jordbær", over: "Cashewdrøm",
@@ -93,6 +141,7 @@ const P = {
     ingredienser: "Tørristede <b>cashewnøtter</b>, kokos, frysetørkede jordbær (10 %), rørsukker, havsalt.",
     allergener: "<b>Cashewnøtter.</b> Kan inneholde spor av andre nøtter, peanøtter og sesam.",
     oppbevaring: "Romtemperatur, tørt og mørkt. Rør før bruk.",
+    naering: ["2409 kJ / 581 kcal", "46 g", "26 g", "25,7 g", "15,1 g", "9,4 g", "11,4 g", "0,30 g"],
   },
 };
 
@@ -102,7 +151,7 @@ function label(p, gram) {
   const ink = p.dark ? "#fbf7f3" : p.c.darkest;
   const nameCol = p.nameCol || (p.dark ? "#fbf7f3" : p.c.base);
   const ui = p.ui || p.c.base; // headings in the facts column: light accents (mango) need a darker step
-  const rows = NUT.map((n, i) => `<div class="row${n.startsWith("hvorav") ? " sub" : ""}"><span>${n}</span><span>–</span></div>`).join("");
+  const rows = NUT.map((n, i) => `<div class="row${n.startsWith("hvorav") ? " sub" : ""}"><span>${n}</span><span>${p.naering ? p.naering[i] : "–"}</span></div>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:2000px;height:778px}
@@ -165,7 +214,7 @@ body{background:${p.c.base};padding:28px;font-family:"DM Sans",system-ui,sans-se
     <h3 style="margin-top:14px">Oppbevaring</h3><p>${p.oppbevaring}</p>
     <div class="best">Best før (ofte god etter)</div>
   </div>
-  <div class="draft">Utkast · oppskrift ikke endelig</div>
+  ${p.naering ? "" : `<div class="draft">Utkast · oppskrift ikke endelig</div>`}
 </div></body></html>`;
 }
 
