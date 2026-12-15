@@ -27,6 +27,24 @@ const VEKT = [85, 120, 230, 250, 350, 400];
 // second sticker per jar, as in v7.4
 const ILL2 = { sunntella: "kakao", cashewdrom: "kokos", jordbaer: "jordbaer", matcha: "matcha" };
 
+function ean13(code) {
+  if (!/^\d{13}$/.test(code || "")) return "";
+  const L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+  const R = L.map((s) => s.split("").map((b) => (b === "0" ? "1" : "0")).join(""));
+  const G = R.map((s) => s.split("").reverse().join(""));
+  const PAR = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+  const d = code.split("").map(Number), par = PAR[d[0]];
+  let bits = "101";
+  for (let i = 1; i <= 6; i++) bits += (par[i - 1] === "L" ? L : G)[d[i]];
+  bits += "01010";
+  for (let i = 7; i <= 12; i++) bits += R[d[i]];
+  bits += "101";
+  const rects = [...bits].map((b, i) => (b === "1" ? `<rect x="${i}" y="0" width="1" height="${[0,1,2,45,46,47,48,49,92,93,94].includes(i) ? 100 : 88}"/>` : "")).join("");
+  // bars stretch to the box (a strip label can lower the bars, not narrow them); digits sit under them as text
+  return `<svg viewBox="0 0 95 100" preserveAspectRatio="none">${rects}</svg><div class="sifre"><span>${code[0]}</span><span>${code.slice(1, 7)}</span><span>${code.slice(7)}</span></div>`;
+}
+
+// postmark
 const stempel = `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="r" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
 <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/>
 <text font-family="DM Mono" font-size="8.4" letter-spacing="1.6" fill="currentColor"><textPath href="#r">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text>
@@ -81,14 +99,18 @@ b{font-weight:700}
 .utg{font:600 5.6mm/1 "Recoleta",serif;color:var(--aks);text-shadow:.15mm .15mm 0 var(--plate);margin-top:.6mm}
 .tag{font-size:2.6mm;line-height:1.3;margin-top:1.6mm}
 .ekorn{position:absolute;left:79.5%;bottom:-1mm;width:32mm;transform:translateX(-50%);z-index:3}
-.vekt{position:absolute;left:6mm;bottom:5mm;z-index:4;font:500 5.4mm/1 "DM Mono";letter-spacing:.04em;background:var(--paper);border:.35mm solid var(--ink);border-radius:20mm;padding:1.1mm 3mm;box-shadow:.9mm .9mm 0 #e48aa0}
-.stempel{position:absolute;left:46mm;bottom:4mm;width:16mm;color:#7a4a26;opacity:.8;transform:rotate(-14deg);mix-blend-mode:multiply;z-index:4}
+.vekt{position:absolute;left:44mm;bottom:5mm;z-index:4;font:500 5.4mm/1 "DM Mono";letter-spacing:.04em;background:var(--paper);border:.35mm solid var(--ink);border-radius:20mm;padding:1.1mm 3mm;box-shadow:.9mm .9mm 0 #e48aa0}
+.ean{position:absolute;left:6mm;bottom:5mm;width:34mm;height:21mm;background:#fff;border:.3mm solid var(--ink);border-radius:1.6mm;z-index:4;overflow:hidden}
+.ean .dummy{position:absolute;inset:1.4mm 1.8mm;opacity:.16;display:flex;flex-direction:column}.ean svg{flex:1;width:100%;min-height:0;fill:var(--ink)}
+.ean .sifre{display:grid;grid-template-columns:7% 46.5% 46.5%;font:500 1.9mm/1 "DM Mono";letter-spacing:.12em;text-align:center;margin-top:.4mm}
+.ean .mangler{position:absolute;left:50%;top:42%;translate:-50% -50%;font:500 1.9mm/1 "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:#c8385a;border:.3mm solid #c8385a;border-radius:.8mm;padding:.6mm 1.2mm;background:rgba(255,255,255,.85);transform:rotate(-6deg)}
+.stempel{position:absolute;left:43mm;bottom:17mm;width:14mm;color:#7a4a26;opacity:.8;transform:rotate(-14deg);mix-blend-mode:multiply;z-index:4}
 </style></head><body><div class="flate">
 <div class="scene"></div>
 <div class="panel tlf"><span class="tape"></span><div class="head"><span>TELEFONBESKJED</span><span>HASTER</span></div><div class="body">
 <p><span class="nod">Ved nøtt-nød – ring oss</span><span class="nr">929 70 305</span></p>
 <p>Inneholder <b>nøtter</b>. Ingredienser, allergener og næring står på hvert glass.</p>
-<p>Oppbevares i romtemperatur, helst <span style="white-space:nowrap">18–22 °C</span>, unna direkte sol. Holdbar 12 mnd. uåpnet.</p>
+<p>Oppbevares i romtemperatur, helst <span style="white-space:nowrap">18–22 °C</span>, unna direkte sol. Glassene kan komme fra ulike batcher: <b>batch og best før står på lokket til hvert glass.</b></p>
 <p class="mild">Pakket for hånd ved Oslofjorden. Ingen skjeer ble skadet.</p>
 <p class="mild">Åpnes ved nøtt-nød. Eller nå.</p></div></div>
 <div class="mitte"><div class="logo"><img class="m" src="${url(path.join(ROOT, "art/nye-glass/src/logo-mark.png"))}"><img class="w" src="${url(path.join(ROOT, "art/nye-glass/src/logo-wordmark.png"))}"></div>
@@ -96,6 +118,7 @@ b{font-weight:700}
 <div class="panel glass"><div class="head"><span>TRE GLASS I PAKKEN</span><span>3 × ${g} G</span></div><div class="body">${rader}
 <div class="adr">nottanrop.no · Nessetveien 75, 1407 Vinterbro<br>Ramen &amp; Pho AS · org.nr. 827 387 932</div></div></div>
 <img class="ekorn" src="${url(path.join(ROOT, "carousel/art/nan-ill-heltnotta-telefon-800.webp"))}">
+<div class="ean"><div class="dummy">${ean13("7090071000000")}</div><span class="mangler">GTIN mangler</span></div>
 <div class="vekt">3 × ${g} g</div>
 ${stempel}
 <div class="grain"></div>
@@ -119,7 +142,7 @@ ${stempel}
         const box = (q) => document.querySelector(q).getBoundingClientRect(), out = [], fl = box(".flate");
         for (const q of [".tlf", ".glass", ".mitte", ".vekt"]) { const r = box(q); if (r.left < fl.left || r.right > fl.right || r.top < fl.top || r.bottom > fl.bottom) out.push(`${q} utenfor`); }
         const hit = (a, c) => { const x = box(a), y = box(c); return x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; };
-        for (const [a, c] of [[".mitte", ".tlf"], [".mitte", ".glass"], [".vekt", ".tlf"], [".mitte", ".ekorn"]]) if (hit(a, c)) out.push(`${a}×${c}`);
+        for (const [a, c] of [[".mitte", ".tlf"], [".mitte", ".glass"], [".vekt", ".tlf"], [".ean", ".tlf"], [".ean", ".vekt"], [".mitte", ".ekorn"]]) if (hit(a, c)) out.push(`${a}×${c}`);
         return out;
       });
       const png = path.join(OUT, `nan-gave-v8-${id}-3x${g}g.png`);
