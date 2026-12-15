@@ -17,14 +17,16 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 img{display:block;max-width:100%}
 .pv3 a{color:inherit}
 .pv3 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.pv3-hero{position:relative;isolation:isolate;padding:0 var(--gr) 4rem var(--g);
-  background:linear-gradient(180deg,#F3E6D2 0,#EEDDC4 520px,var(--paper) 520px)}
-.pv3-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:520px;z-index:-1;opacity:.13;mix-blend-mode:multiply;
+.pv3-hero{position:relative;isolation:isolate;padding:0 var(--gr) 4rem var(--g);background:var(--paper)}
+.pv3 .band{position:absolute;left:0;right:0;top:0;height:calc(var(--band,520px) + 64px);z-index:-1;pointer-events:none;isolation:isolate;
+  background:linear-gradient(180deg,#F3E6D2,#EEDDC4 calc(100% - 64px));
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 63px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='64' viewBox='0 0 720 64'%3E%3Cpath d='M0 0V9Q13.7 9.1 27.4 9C36.4 9 39.1 13.5 39.1 21.8L39.1 18.3C37.5 23.2 40.2 28.8 45.4 28.8C50.7 28.8 53.3 23.2 51.8 18.3L51.8 21.8C51.8 13.5 54.5 9 63.5 9Q91.9 9.1 120.4 9C131.4 9 134.7 14.5 134.7 24.6L134.7 38.7C132.8 44.7 136.0 51.6 142.4 51.6C148.8 51.6 152.0 44.7 150.1 38.7L150.1 24.6C150.1 14.5 153.4 9 164.4 9Q203.6 8.6 242.7 9C252.5 9 255.4 13.9 255.4 22.9L255.4 18.2C253.7 23.5 256.6 29.6 262.3 29.6C268.0 29.6 270.8 23.5 269.1 18.2L269.1 22.9C269.1 13.9 272.1 9 281.8 9Q304.3 9.4 326.9 9C336.2 9 338.9 13.7 338.9 22.2L338.9 25.3C337.3 30.3 340.0 36.1 345.5 36.1C350.9 36.1 353.6 30.3 352.0 25.3L352.0 22.2C352.0 13.7 354.8 9 364.1 9Q402.1 8.2 440.1 9C452.1 9 455.7 15.0 455.7 26.0L455.7 44.8C453.6 51.3 457.1 58.8 464.1 58.8C471.1 58.8 474.6 51.3 472.5 44.8L472.5 26.0C472.5 15.0 476.1 9 488.1 9Q514.7 8.4 541.4 9C551.3 9 554.2 13.9 554.2 23.0L554.2 19.5C552.5 24.8 555.4 31.0 561.1 31.0C566.9 31.0 569.8 24.8 568.0 19.5L568.0 23.0C568.0 13.9 571.0 9 580.9 9Q609.1 10.0 637.4 9C645.5 9 647.9 13.0 647.9 20.5L647.9 21.4C646.5 25.8 648.8 30.8 653.5 30.8C658.3 30.8 660.6 25.8 659.2 21.4L659.2 20.5C659.2 13.0 661.6 9 669.7 9Q694.9 10 720 9V0Z'/%3E%3C/svg%3E") 0 100%/720px 64px repeat-x;
+  mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 63px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='64' viewBox='0 0 720 64'%3E%3Cpath d='M0 0V9Q13.7 9.1 27.4 9C36.4 9 39.1 13.5 39.1 21.8L39.1 18.3C37.5 23.2 40.2 28.8 45.4 28.8C50.7 28.8 53.3 23.2 51.8 18.3L51.8 21.8C51.8 13.5 54.5 9 63.5 9Q91.9 9.1 120.4 9C131.4 9 134.7 14.5 134.7 24.6L134.7 38.7C132.8 44.7 136.0 51.6 142.4 51.6C148.8 51.6 152.0 44.7 150.1 38.7L150.1 24.6C150.1 14.5 153.4 9 164.4 9Q203.6 8.6 242.7 9C252.5 9 255.4 13.9 255.4 22.9L255.4 18.2C253.7 23.5 256.6 29.6 262.3 29.6C268.0 29.6 270.8 23.5 269.1 18.2L269.1 22.9C269.1 13.9 272.1 9 281.8 9Q304.3 9.4 326.9 9C336.2 9 338.9 13.7 338.9 22.2L338.9 25.3C337.3 30.3 340.0 36.1 345.5 36.1C350.9 36.1 353.6 30.3 352.0 25.3L352.0 22.2C352.0 13.7 354.8 9 364.1 9Q402.1 8.2 440.1 9C452.1 9 455.7 15.0 455.7 26.0L455.7 44.8C453.6 51.3 457.1 58.8 464.1 58.8C471.1 58.8 474.6 51.3 472.5 44.8L472.5 26.0C472.5 15.0 476.1 9 488.1 9Q514.7 8.4 541.4 9C551.3 9 554.2 13.9 554.2 23.0L554.2 19.5C552.5 24.8 555.4 31.0 561.1 31.0C566.9 31.0 569.8 24.8 568.0 19.5L568.0 23.0C568.0 13.9 571.0 9 580.9 9Q609.1 10.0 637.4 9C645.5 9 647.9 13.0 647.9 20.5L647.9 21.4C646.5 25.8 648.8 30.8 653.5 30.8C658.3 30.8 660.6 25.8 659.2 21.4L659.2 20.5C659.2 13.0 661.6 9 669.7 9Q694.9 10 720 9V0Z'/%3E%3C/svg%3E") 0 100%/720px 64px repeat-x}
+.pv3 .band::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .106 0 0 0 0 .067 0 0 0 0 .031 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-.pv3-hero::after{content:"";position:absolute;inset:0 0 auto 0;height:520px;z-index:-1;opacity:.2;
+.pv3 .band::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;
   background:radial-gradient(circle,#5A3A1C .9px,transparent 1.3px) 0 0/7px 7px;
   -webkit-mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%);mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%)}
-.pv3 .drypp-bunn{position:absolute;left:0;right:0;width:100%;display:block;top:470px;height:56px;z-index:-1}
 .pv3 .topp{max-width:1320px;margin:0 auto;padding-top:clamp(2.2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
 .pv3 .kicker{font:500 .8rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .pv3 h1{margin:.7rem 0 0;font:600 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);letter-spacing:-.035em;color:var(--ink);
@@ -44,7 +46,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .chip[aria-pressed=true] small{background:var(--orange);color:var(--ink)}
 .pv3 .chip.tid{font-size:.9rem;padding:.55rem .9rem;box-shadow:2px 3px 0 var(--ink)}
 .pv3 .chip i{font-style:normal}
-.pv3 .grid{max-width:1320px;margin:clamp(2.2rem,3.4vw,3.2rem) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+.pv3 .grid{max-width:1320px;margin:clamp(5rem,6vw,5.8rem) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
 .pv3 .kort{--c:#FF7A2A;--k:#4C240C;--t:var(--k);position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--paper);
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--ink);transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
 .pv3 .kort:hover{transform:translate(-2px,-4px) rotate(-.4deg);box-shadow:8px 10px 0 var(--ink)}
@@ -137,9 +139,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 @media (max-width:1100px){.pv3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pv3 .side{grid-column:span 3}
 }
-@media (max-width:760px){.pv3-hero{background:linear-gradient(180deg,#F3E6D2 0,#EEDDC4 470px,var(--paper) 470px)}
-.pv3-hero::before,.pv3-hero::after{height:470px}
-.pv3 .drypp-bunn{top:420px}
+@media (max-width:760px){.pv3-hero::before,.pv3-hero::after{height:470px}
 .pv3 .topp{grid-template-columns:1fr}
 .pv3 .teller{display:none}
 .pv3 .rad{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--g)) calc(-1 * var(--gr));padding:4px var(--gr) 8px var(--g);scrollbar-width:none}
@@ -152,7 +152,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .kort{border-radius:16px;box-shadow:3px 4px 0 var(--ink)}
 .pv3 .verden{padding:.7rem .7rem 1rem}
 .pv3 .time{left:.5rem;top:.5rem;font-size:.6rem;padding:.3rem .45rem}
-.pv3 .tekst{padding:2.2rem .8rem .9rem}
+.pv3 .tekst{padding:2.7rem .8rem .9rem}
 .pv3 .tekst p,.pv3 .sted{display:none}
 .pv3 .tekst h3{font-size:1.25rem}
 .pv3 .bunn{flex-direction:column;align-items:stretch;gap:.5rem}
@@ -187,11 +187,8 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .ut-tekst{position:static;opacity:1;transform:none;margin:1rem max(20px,4.2vw)}
 }
 
-/* Webflow's nav sits on top of the page (position:absolute): the band starts under it and grows by its height */
-.pv3-hero{--n:var(--pv3-nav,0px);padding-top:var(--n);background:linear-gradient(180deg,#F3E6D2 0,#EEDDC4 calc(var(--n) + 520px),var(--paper) calc(var(--n) + 520px))}
-.pv3-hero::before,.pv3-hero::after{height:calc(var(--n) + 520px)}.pv3 .drypp-bunn{top:calc(var(--n) + 470px)}
-@media (max-width:760px){.pv3-hero{background:linear-gradient(180deg,#F3E6D2 0,#EEDDC4 calc(var(--n) + 470px),var(--paper) calc(var(--n) + 470px))}
-  .pv3-hero::before,.pv3-hero::after{height:calc(var(--n) + 470px)}.pv3 .drypp-bunn{top:calc(var(--n) + 420px)}}
+/* Webflow's nav sits on top of the page (position:absolute): the hero starts under it; the band follows (JS measures it) */
+.pv3-hero{padding-top:var(--pv3-nav,0px)}
 /* the site's 12 px floor for real text; the hour pill stays on one line */
 .pv3 :is(.time,.sted,.stempel,.chip small,.rad>span,.hint,.lapp span,.kj-tid,.pil b,.ut-tekst small,.side small){font-size:12px}
 .pv3 .time{font-size:12px;white-space:nowrap;max-width:calc(100% - 1rem);overflow:hidden;text-overflow:ellipsis;display:block}

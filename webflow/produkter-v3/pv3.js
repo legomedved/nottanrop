@@ -7,7 +7,7 @@ const me=document.currentScript||[].slice.call(document.scripts).filter(s=>/prod
 const B=(me&&me.src?me.src.replace(/[^/]*$/,''):'');
 const old=document.querySelector('.products-hero_section');
 const hero=document.createElement('section'); hero.className='pv3 pv3-hero'; hero.setAttribute('aria-labelledby','pv3-h');
-hero.innerHTML=`<svg class="drypp-bunn" viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true"><path fill="#EEDDC4" d="M0 0H1000V18c-20 0-24 26-40 26s-14-30-34-30-18 38-38 38-14-26-34-26-20 18-40 18-18-32-40-32-16 28-36 28-20-16-40-16-22 36-42 36-18-30-38-30-20 20-40 20-20-26-40-26-18 34-38 34-20-24-40-24-22 16-42 16-18-28-38-28-20 38-40 38-20-30-40-30-18 20-38 20-22-26-42-26-18 32-38 32-20-22-40-22-20 14-40 14-18-30-38-30-22 36-42 36-18-26-38-26-20 18-40 18V0z"/></svg>
+hero.innerHTML=`<div class="band" aria-hidden="true"></div>
   <div class="topp">
     <div>
       <div class="kicker">Nettbutikk · håndlaget ved Oslofjorden</div>
@@ -110,33 +110,43 @@ const ICON={morgen:'☀',dag:'◯',kveld:'◑',natt:'☾','':'♥'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=(base,alt,sizes)=>`<picture><source type="image/avif" srcset="${base}.avif"><img src="${base}.webp" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
 const sym=s=>`<picture><source type="image/avif" srcset="${B}img/sym-${s}-240.avif 240w, ${B}img/sym-${s}-480.avif 480w" sizes="(max-width:760px) 42vw, 300px"><img src="${B}img/sym-${s}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></picture>`;
-// organic drips, a different pour for every jar (seeded by its name):
-// a thick wobbling lip, and tongues that neck in with soft fillets and end in a heavy round bead
+// the drips: thick, glossy nut butter, slow. A soft lip, four or five drips per jar, each with smooth shoulders, a straight
+// body and a round, slightly heavy bead; one longer pour on the right half (away from the start of the title), with a
+// printed highlight. Seeded by the jar's name so every card pours the same way each time. No flying dots.
 function drip(seedStr){
   let seed=[...seedStr].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0||1;
   const r=()=>(seed=seed*16807%2147483647)/2147483647, f=n=>n.toFixed(1);
-  const b=7; let x=-4, d=`M-4 0V${b}`, drops='', n=0; const hero=1+Math.floor(r()*4);
-  while(x<300){
-    const gap=10+r()*34;
-    // the lip between drips swells and sags a little
-    const mid=x+gap/2, sag=b+(r()*2-.6)*2.2; x+=gap;
-    d+=`Q${f(mid)} ${f(sag)} ${f(x)} ${b}`;
-    if(x>292) break;
-    const big=hero===n++?1:r()*.8, w=5+big*12, L=Math.max(w*.6, 3+big*big*(hero===n-1?24:16)+r()*5), k=Math.min(6.5,w*.6);
-    const nL=x+k, cx=nL+w*.42, nR=cx+w*.42;
-    // left fillet, neck, side down to the bead, bead, back up, right fillet
-    d+=`C${f(x+k*.75)} ${b} ${f(nL)} ${f(b+k*.35)} ${f(nL)} ${f(b+k)}`
-     +`L${f(cx-w*.5)} ${f(b+L-w*.5)}`
-     +`A${f(w*.5)} ${f(w*.5)} 0 0 0 ${f(cx+w*.5)} ${f(b+L-w*.5)}`
-     +`L${f(nR)} ${f(b+k)}`
-     +`C${f(nR)} ${f(b+k*.35)} ${f(nR+k*.25)} ${b} ${f(nR+k)} ${b}`;
-    if(L>14&&L<24&&r()>.45) drops+=`<ellipse cx="${f(cx)}" cy="${f(b+L+3+w*.35+r()*3)}" rx="${f(w*.26)}" ry="${f(w*.32)}"/>`;
-    x=nR+k;
-  }
-  d+=`L304 ${b}V0Z`;
-  return `<svg class="dr" viewBox="0 0 300 48" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="currentColor"><path d="${d}"/>${drops}</g></svg>`;
+  const b=6;
+  // three or four drips, unevenly spaced: soft swells, one medium, one long pour on the right half
+  const N=3+Math.floor(r()*2), kinds=['lang','mid'].concat(Array(N-2).fill('svulm'));
+  const xs=[]; let tries=0;
+  while(xs.length<N&&tries++<200){ const c=24+r()*252; if(xs.every(o=>Math.abs(o-c)>46)) xs.push(c); }
+  xs.sort((p,q)=>p-q);
+  // the long pour takes the rightmost-but-one or rightmost slot, the medium one somewhere left of it
+  const hero=xs.length-1-Math.floor(r()*2), mid=Math.floor(r()*hero);
+  let d=`M-4 0V${b}`, x=-4, glans='';
+  xs.forEach((cx,i)=>{
+    const kind=i===hero?'lang':i===mid?'mid':'svulm';
+    const w=kind==='lang'?15+r()*3:kind==='mid'?11+r()*3:12+r()*8;
+    const L=kind==='lang'?27+r()*5:kind==='mid'?14+r()*6:6+r()*4;
+    const a=cx-w*1.2, hw=w*.42, bw=w*.5, by=b+L;
+    d+=`Q${f((x+a)/2)} ${f(b+(r()-.4)*2)} ${f(a)} ${b}`;
+    if(kind==='svulm'){ // a soft swell of butter that has not let go yet
+      d+=`C${f(cx-w*.55)} ${b} ${f(cx-w*.6)} ${f(by+1)} ${f(cx)} ${f(by+1)}C${f(cx+w*.6)} ${f(by+1)} ${f(cx+w*.55)} ${b} ${f(cx+w*1.2)} ${b}`;
+    } else {
+      d+=`C${f(cx-w*.6)} ${b} ${f(cx-hw)} ${f(b+w*.3)} ${f(cx-hw)} ${f(b+w*.85)}`
+        +`L${f(cx-hw)} ${f(by-bw*1.2)}`
+        +`C${f(cx-bw*1.05)} ${f(by-bw*.55)} ${f(cx-bw*.7)} ${f(by+bw*.2)} ${f(cx)} ${f(by+bw*.2)}`
+        +`C${f(cx+bw*.7)} ${f(by+bw*.2)} ${f(cx+bw*1.05)} ${f(by-bw*.55)} ${f(cx+hw)} ${f(by-bw*1.2)}`
+        +`L${f(cx+hw)} ${f(b+w*.85)}`
+        +`C${f(cx+hw)} ${f(b+w*.3)} ${f(cx+w*.6)} ${b} ${f(cx+w*1.2)} ${b}`;
+      if(kind==='lang') glans=`<path d="M${f(cx-hw*.45)} ${f(b+w*.9)}V${f(by-bw*1.3)}" stroke="#FBF7F3" stroke-opacity=".45" stroke-width="${f(w*.13)}" stroke-linecap="round" fill="none"/>`;
+    }
+    x=cx+w*1.2;
+  });
+  d+=`Q${f((x+304)/2)} ${f(b+1)} 304 ${b}V0Z`;
+  return `<svg class="dr" viewBox="0 0 300 48" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="currentColor" d="${d}"/>${glans}</svg>`;
 }
-
 
 function card(p){
   const snart=p.kat==='snart', pakke=!!p.pakke, t=p.lys?'#FBF7F3':p.k;
@@ -318,6 +328,10 @@ function chips(id,list,get,set,cls){
 chips('kat',KAT,()=>kat,v=>kat=v);
 chips('tid',TID,()=>tid,v=>tid=v,'tid');
 render();
+// the band ends just above the cards, whatever wraps above them
+const heroEl=grid.closest('.hero')||grid.parentNode;
+const bandH=()=>heroEl.style.setProperty('--band',Math.max(200,grid.offsetTop-70)+'px');
+bandH(); addEventListener('resize',bandH); addEventListener('load',bandH); if(document.fonts) document.fonts.ready.then(bandH);
 
 // out of the jar: the lid lifts, then an exponential dive through the mouth (constant-feeling speed)
 { const ut=utS, munn=ut.querySelector('.ut-munn'), kant=ut.querySelector('.ut-kant'), kant2=ut.querySelector('.ut-kant2');

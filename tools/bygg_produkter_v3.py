@@ -90,11 +90,8 @@ REVIEWS = (ROOT / 'webflow/produkt-collage/kl.css').read_text()
 REVIEWS = REVIEWS[REVIEWS.index('/* ===== Anmeldelser'):]
 REVIEWS = REVIEWS.replace('Dmmono,"Space Mono",monospace', 'Dmmono,"DM Mono",ui-monospace,monospace').replace('font:700 .', 'font:500 .')
 TAIL_CSS = '''
-/* Webflow's nav sits on top of the page (position:absolute): the band starts under it and grows by its height */
-.pv3-hero{--n:var(--pv3-nav,0px);padding-top:var(--n);background:linear-gradient(180deg,#F3E6D2 0,#EEDDC4 calc(var(--n) + 520px),var(--paper) calc(var(--n) + 520px))}
-.pv3-hero::before,.pv3-hero::after{height:calc(var(--n) + 520px)}.pv3 .drypp-bunn{top:calc(var(--n) + 470px)}
-@media (max-width:760px){.pv3-hero{background:linear-gradient(180deg,#F3E6D2 0,#EEDDC4 calc(var(--n) + 470px),var(--paper) calc(var(--n) + 470px))}
-  .pv3-hero::before,.pv3-hero::after{height:calc(var(--n) + 470px)}.pv3 .drypp-bunn{top:calc(var(--n) + 420px)}}
+/* Webflow's nav sits on top of the page (position:absolute): the hero starts under it; the band follows (JS measures it) */
+.pv3-hero{padding-top:var(--pv3-nav,0px)}
 /* the site's 12 px floor for real text; the hour pill stays on one line */
 .pv3 :is(.time,.sted,.stempel,.chip small,.rad>span,.hint,.lapp span,.kj-tid,.pil b,.ut-tekst small,.side small){font-size:12px}
 .pv3 .time{font-size:12px;white-space:nowrap;max-width:calc(100% - 1rem);overflow:hidden;text-overflow:ellipsis;display:block}
@@ -107,7 +104,7 @@ TAIL_CSS = '''
 def between(a, b, s=SRC):
     i = s.index(a); return s[i:s.index(b, i)]
 
-hero_inner = between('<svg class="drypp-bunn"', '\n</section>')
+hero_inner = between('<div class="band"', '\n</section>')
 hero_inner = hero_inner.replace('id="h"', 'id="pv3-h"').replace('id="antall"', 'data-pv3="antall"') \
     .replace('id="kat"', 'data-pv3="kat"').replace('id="tid"', 'data-pv3="tid"').replace('class="grid" id="grid"', 'class="grid" id="glassene"')
 ut_inner = between('<div class="ut-scene">', '\n</section>').replace('produkter-v3/', '${B}').replace('id="ut-h"', 'id="pv3-ut-h"')
