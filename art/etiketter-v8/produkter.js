@@ -6,7 +6,7 @@
 // key = name plate (ink), plate = offset light plate, aksent = flavour line, pills, phone header
 module.exports = {
   mandelykke: {
-    navn: "Mandelykke", betegnelse: "Mandelsmør",
+    navn: "Mandelykke", betegnelse: "100% mandelsmør, 0% tull.",
     key: "#8a3c12", plate: "#ffb07a", aksent: "#e0661c",
     tid: ["Skumring", "Tirsdag"],
     ingredienser: "Ristede <b>mandler</b>, havsalt.",
@@ -16,7 +16,7 @@ module.exports = {
     sticker: "mandel",
   },
   sunntella: {
-    navn: "Sunntella", betegnelse: "Hasselnøttkrem med kakao",
+    navn: "Sunntella", betegnelse: "Hasselnøttpålegg uten drama.",
     key: "#7a2117", plate: "#f2a08f", aksent: "#d23a2c",
     tid: ["Morgen", "Søndag"],
     ingredienser: "<b>Hasselnøtter</b>, kakao, rørsukker, havsalt.",
@@ -26,7 +26,7 @@ module.exports = {
     sticker: "hasselnott",
   },
   cashewdrom: {
-    navn: "Cashewdrøm", betegnelse: "Cashew- og kokoskrem",
+    navn: "Cashewdrøm", betegnelse: "Cashew-kokoskrem som redder dagen.",
     key: "#3e5a4f", plate: "#b9d6cc", aksent: "#4f8f80",
     tid: ["Natt", "Klokka to"],
     ingredienser: "<b>Cashewnøtter</b>, kokosnøtt, rørsukker, havsalt.",
@@ -37,7 +37,7 @@ module.exports = {
     sticker: "cashew",
   },
   jordbaer: {
-    navn: "Cashewdrøm", smak: "jordbær", betegnelse: "Cashew- og kokoskrem med jordbær",
+    navn: "Cashewdrøm", smak: "jordbær", betegnelse: "Cashew-kokoskrem med jordbær som smaker juli.",
     key: "#3e5a4f", plate: "#b9d6cc", aksent: "#c8385a",
     tid: ["Sommer", "Oslofjorden"],
     ingredienser: "Tørristede <b>cashewnøtter</b>, kokos, frysetørkede jordbær (10 %), rørsukker, havsalt.",
@@ -49,7 +49,7 @@ module.exports = {
     gtin: { 120: "7090071940414", 250: "7090071940421", 400: "7090071940438" }, // from v8
   },
   matcha: {
-    navn: "Cashewdrøm", smak: "matcha", betegnelse: "Cashew- og kokoskrem med matcha",
+    navn: "Cashewdrøm", smak: "matcha", betegnelse: "Cashew-kokoskrem med matcha for stille morgener.",
     key: "#3e5a4f", plate: "#b9d6cc", aksent: "#5f8a1f",
     tid: ["Morgen", "Morgentåke"],
     ingredienser: "Tørristede <b>cashewnøtter</b>, kokos, rørsukker, matcha (2 %), havsalt.",
@@ -60,7 +60,7 @@ module.exports = {
     sticker: "matcha",
   },
   pistasjel: {
-    navn: "Pistasjel", betegnelse: "Pistasjkrem",
+    navn: "Pistasjel", betegnelse: "Pistasjkrem som stjeler showet.",
     key: "#45501c", plate: "#cdd59a", aksent: "#7f8f2c",
     tid: ["Kveld", "Gyllen time"],
     ingredienser: "Ristede <b>pistasjnøtter</b> (85 %), kakaosmør, rørsukker, jaggery, olivenolje, havsalt.",
@@ -72,7 +72,7 @@ module.exports = {
     sticker: "pistasj",
   },
   kastanjetta: {
-    navn: "Kastanjetta", betegnelse: "Kastanjekrem",
+    navn: "Kastanjetta", betegnelse: "Kastanjekrem som holder takten.",
     key: "#6b2e17", plate: "#e6b49d", aksent: "#9a4a2c",
     tid: ["Kveld", "Vinter"],
     ingredienser: "<b>Ristede kastanjer</b> (55 %), rørsukker, norsk rapsolje, kakaosmør, bourbonvanilje, havsalt.",
@@ -81,17 +81,17 @@ module.exports = {
     sticker: "kastanje",
   },
   hjernetrim: {
-    navn: "Hjernetrim", betegnelse: "Valnøttsmør",
+    navn: "Hjernetrim", betegnelse: "Valnøttsmør for lange tanker.",
     key: "#22384f", plate: "#a9bcd2", aksent: "#2f4b6e",
     tid: ["Kveld", "Hele året"],
     ingredienser: "Lett ristede <b>valnøtter</b> (95 %), rørsukker, havsalt.",
     allergener: "Kan inneholde spor av andre <b>nøtter</b>.",
     naering: null, opprinnelse: "Valnøtter fra Slovakia",
     sticker: "valnott",
-    oppbevaring: "Oppbevares kjølig og mørkt. Etter åpning: i kjøleskap.", // from the 2027 labels; Lego to confirm vs the room-temperature rule
+    oppbevaring: "Oppbevares kjølig og mørkt. Etter åpning: i kjøleskap.", // walnuts must be kept cool: confirmed by Lego 15 Dec
   },
   chillimangaro: {
-    navn: "Chillimangaro", betegnelse: "Mandelkrem med mango og chili",
+    navn: "Chillimangaro", betegnelse: "Mandelkrem med mango og chili som biter tilbake.",
     key: "#7a4a06", plate: "#ffd48a", aksent: "#d9841a",
     tid: ["Dag", "Sommer", "Litt sterk"],
     ingredienser: "Hvite <b>mandler</b> (45 %), kakaosmør, frysetørket mango (15 %), rørsukker, frysetørket ananas (5 %), bourbonvanilje, cayennepepper, havsalt.",
@@ -100,7 +100,7 @@ module.exports = {
     sticker: "mango",
   },
   solbaer: {
-    navn: "Solbær", betegnelse: "Mandelkrem med solbær",
+    navn: "Solbær", betegnelse: "Mandelkrem med solbær som smaker august.",
     key: "#4e1a41", plate: "#d9a9cc", aksent: "#7a2e68",
     tid: ["Kveld", "Sensommer"],
     ingredienser: "Hvite <b>mandler</b> (45 %), kakaosmør, rørsukker, frysetørket solbær (12 %), bourbonvanilje, havsalt.",

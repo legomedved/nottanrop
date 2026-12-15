@@ -21,15 +21,18 @@ const recoletaFile = path.join(ROOT, "fonts-local", "Recoleta-SemiBold.otf"); //
 const SEGL = 16;
 const omkrets = (d) => Math.round((Math.PI * d - SEGL) * 2) / 2;
 const STR = {
-  700: { b: omkrets(85.4), h: 127, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
-  400: { b: omkrets(85.4), h: 67, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
-  250: { b: omkrets(85.4), h: 44, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
-  120: { b: omkrets(69.3), h: 31, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
-  350: { b: omkrets(82), h: 78, serie: "gammel", anslag: true, glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø82 × 114,5" },
-  230: { b: omkrets(70), h: 78, serie: "gammel", anslag: true, glass: "Sturz Rovný 0.277 T.O. 66 · Ø70 × 113" },
-  85: { b: omkrets(59.8), h: 34, serie: "gammel", anslag: true, glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
+  700: { d: 85.4, H: 154.8, b: omkrets(85.4), h: 127, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
+  400: { d: 85.4, H: 94.5, b: omkrets(85.4), h: 67, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
+  250: { d: 85.4, H: 68.9, b: omkrets(85.4), h: 44, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
+  120: { d: 69.3, H: 53.2, b: omkrets(69.3), h: 31, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
+  350: { d: 82, H: 114.5, b: omkrets(82), h: 78, serie: "gammel", anslag: true, glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø82 × 114,5" },
+  230: { d: 70, H: 113, b: omkrets(70), h: 78, serie: "gammel", anslag: true, glass: "Sturz Rovný 0.277 T.O. 66 · Ø70 × 113" },
+  85: { d: 59.8, H: 60, b: omkrets(59.8), h: 34, serie: "gammel", anslag: true, glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
 };
 // layout class by label height
+/* EU 1169/2011 art. 13(2) + Annex I(10): for a cylinder the "largest surface" is 40 % of height × circumference.
+   Under 80 cm² the mandatory text needs x-height ≥ 0.9 mm, else ≥ 1.2 mm. */
+const xMin = (s) => (0.4 * s.H * Math.PI * s.d >= 8000 ? 1.2 : 0.9);
 const klasse = (h) => (h >= 100 ? "hoy" : h >= 60 ? "mid" : h >= 40 ? "lav" : "stripe");
 
 const NUT = ["Energi", "Fett", "– hvorav mettede fettsyrer", "Karbohydrat", "– hvorav sukkerarter", "Kostfiber", "Protein", "Salt"];
@@ -128,7 +131,7 @@ b{font-weight:700}
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 38%);mask-image:linear-gradient(to bottom,transparent 0,#000 38%)}
 .grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;pointer-events:none;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:30mm 30mm}
-.pill{display:inline-block;font:500 ${T.mono}mm/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:.55mm 1.8mm .45mm;
+.pill{display:inline-block;font:500 ${Math.max(T.mono, xMin(s) / 0.49)}mm/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:.55mm 1.8mm .45mm;
   border:.28mm solid var(--ink);border-radius:9mm;background:var(--paper);box-shadow:.45mm .45mm 0 var(--aks);margin:0 0 1.1mm}
 .panel{position:absolute;z-index:1}
 .panel::before{content:"";position:absolute;inset:0;transform:translate(1.1mm,1.1mm);z-index:-2;border-radius:2mm;
@@ -207,7 +210,7 @@ ${k === "stripe" ? `
 .tlf{top:auto;bottom:${M}mm;width:${s.b * .36}mm;font-size:${T.body * .92}mm;z-index:3}.tlfbody{padding:.7mm 1.4mm .8mm}.tlfhead{padding:.45mm 1.4mm;font-size:${T.mono * .8}mm}
 .vekt{left:${s.b * .5}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
 .sticker{display:none}` : ""}
-</style></head><body data-k="${k}">
+</style></head><body data-k="${k}" data-xmin="${xMin(s)}">
 <div class="scene"></div>
 ${info}
 <div class="mitte"><div class="logo"><img class="m" src="${url(path.join(ROOT, "art/nye-glass/src/logo-mark.png"))}"><img class="w" src="${url(path.join(ROOT, "art/nye-glass/src/logo-wordmark.png"))}"></div>
@@ -248,6 +251,14 @@ ${ean}
         for (let i = 0; i < 40 && Math.max(n.scrollWidth, sm ? sm.scrollWidth : 0) > room; i++) {
           for (const e of [n, sm]) if (e) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.97 + "px";
         }
+        // and the whole block (name, flavour, tagline) shrinks until it clears the weight pill below
+        // the tagline is the legal name: it never shrinks below the EU x-height floor
+        const v = document.querySelector(".vekt"), bt = document.querySelector(".bet");
+        const btMin = (+document.body.dataset.xmin / 0.504) * 96 / 25.4;
+        for (let i = 0; i < 30 && m.getBoundingClientRect().bottom > v.getBoundingClientRect().top - 4; i++) {
+          for (const e of [n, sm]) if (e) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.96 + "px";
+          bt.style.fontSize = Math.max(btMin, parseFloat(getComputedStyle(bt).fontSize) * 0.96) + "px";
+        }
       });
       // guard: panels and text must stay inside the label and must not collide
       const feil = await pg.evaluate(() => {
@@ -259,6 +270,16 @@ ${ean}
         }
         const hit = (a, c) => { const x = box(a), y = box(c); return x && y && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; };
         for (const [a, c] of [[".mitte", ".info"], [".mitte", ".tlf"], [".mitte", ".ean"], [".tlf", ".ean"], [".tlf", ".vekt"], [".vekt", ".ean"], [".mitte", ".vekt"]]) if (hit(a, c)) out.push(`${a}×${c}`);
+        // x-height of every mandatory text element (DM Sans x = 0.504 em, DM Mono ≈ 0.5, Recoleta ≈ 0.5)
+        const mm = 25.4 / 96, min = +document.body.dataset.xmin, lav = {};
+        for (const e of document.querySelectorAll(".bet, .bet *, .info, .info *, .tlfbody, .tlfbody *")) {
+          if (e.closest(".stempel, .ekorn, .utkast")) continue;
+          const xr = getComputedStyle(e).fontFamily.includes("Mono") ? 0.496 : 0.504;
+          if (![...e.childNodes].some((t) => t.nodeType === 3 && t.textContent.trim())) continue;
+          const x = parseFloat(getComputedStyle(e).fontSize) * mm * xr;
+          if (x < min - 0.005) { const c = (e.className || e.tagName).toString().split(" ")[0]; lav[c] = Math.min(lav[c] || 9, x); }
+        }
+        for (const [c, x] of Object.entries(lav)) out.push(`x ${x.toFixed(2)}<${min} ${c}`);
         return out;
       });
       const png = path.join(OUT, `nan-etikett-v8-${id}-${gram}g.png`);
