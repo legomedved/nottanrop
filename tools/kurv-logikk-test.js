@@ -13,7 +13,7 @@ function last(nanShop) {
   const L = ctx.window.NanKurvLogikk;
   // results come from another realm (vm); copy them into this one so deepEqual compares values
   const plain = (x) => JSON.parse(JSON.stringify(x));
-  return { ...L, PAR: plain(L.PAR), velgForslag: (o) => plain(L.velgForslag(o)) };
+  return { ...L, PAR: plain(L.PAR), velgForslag: (o) => plain(L.velgForslag(o)), visStorrelser: (v) => plain(L.visStorrelser(v)) };
 }
 const L = last();
 
@@ -119,3 +119,27 @@ test("top bar: a label that isn't text is ignored", () => { assert.equal(ns(L.to
 test("buy box line: empty cart", () => { assert.equal(ns(L.kjopTekst(0, 1000, 75)), "Fri frakt over 1 000 kr (Norge), ellers 75 kr."); });
 test("buy box line: under the threshold", () => { assert.equal(ns(L.kjopTekst(109, 1000, 75)), "Du er 891 kr unna fri frakt."); });
 test("buy box line: at the threshold", () => { assert.equal(ns(L.kjopTekst(1000, 1000, 75)), "Du har fri frakt."); });
+
+/* Buy box (15 Dec): only what can be bought now, new and old labels in one row, light to heavy.
+   Nothing in stock: the preorder sizes, and the button says «Forhåndsbestill». */
+const sv = (tittel, tilgjengelig, forhand = false) => ({ tittel, tilgjengelig, forhand });
+const titler = (r) => r.varianter.map((x) => x.tittel);
+test("buy box: Mandelykke today, only in-stock sizes, old and new together by weight", () => {
+  const r = L.visStorrelser([sv("100 g", false), sv("250 g", false), sv("400 g", false), sv("700 g", true), sv("85 g", true), sv("350 g", true)]);
+  assert.equal(r.modus, "lager"); assert.deepEqual(titler(r), ["85 g", "350 g", "700 g"]);
+});
+test("buy box: an in-stock size hides the preorder sizes", () => {
+  const r = L.visStorrelser([sv("100 g", false, true), sv("250 g", true)]);
+  assert.equal(r.modus, "lager"); assert.deepEqual(titler(r), ["250 g"]);
+});
+test("buy box: nothing in stock → the preorder sizes", () => {
+  const r = L.visStorrelser([sv("250 g", false, true), sv("100 g", false, true), sv("400 g", false)]);
+  assert.equal(r.modus, "forhand"); assert.deepEqual(titler(r), ["100 g", "250 g"]);
+});
+test("buy box: nothing in stock, nothing to preorder → empty", () => {
+  const r = L.visStorrelser([sv("100 g", false), sv("250 g", false)]);
+  assert.equal(r.modus, "tom"); assert.deepEqual(titler(r), []);
+});
+test("buy box: gift packs sort by total weight", () => {
+  assert.deepEqual(titler(L.visStorrelser([sv("3 × 400 g", true), sv("3 × 250 g", true)])), ["3 × 250 g", "3 × 400 g"]);
+});

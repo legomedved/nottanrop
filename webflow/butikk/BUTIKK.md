@@ -38,7 +38,14 @@ meant to sit in the page; never paste the private one anywhere.
 ## What is sold where
 
 `PRODUKTER` at the top of `handlekurv.js` maps each Webflow slug to a Shopify handle, plus the sizes shown on the site.
-A size listed there but missing in Shopify is skipped. A size at 0 stock shows as *utsolgt*.
+A size listed there but missing in Shopify is skipped.
+
+**The buy box (15 Dec 2026, Lego: «just those available, and if nothing is available show the preorder button»).**
+One row of sizes, light to heavy: only what is in stock now, new and old labels together, each chip with its price
+and nothing else. A size in stock hides the preorder sizes. Nothing in stock: the sizes that can be preordered, the
+button says «Forhåndsbestill» and the small-batch note shows. Nothing at all: «Utsolgt akkurat nå», no chips. «Fra … kr»
+in the hero is set to the cheapest size shown. The Spleis gift card line under the hero is hidden on product pages
+(the Spleis link in the top bar stays). «Passer godt med» in the drawer offers old-label jars too, while in stock.
 
 | Webflow slug | Shopify handle | Sizes on the site | Price (kr) |
 |---|---|---|---|
@@ -79,11 +86,11 @@ Images: `art/gledespakke/lag.py` fans out the three jar stickers. Replace them w
 
 ## Old-label jars and preorders (2 Dec 2026)
 
-- **Old sizes** (85 / 230 / 350 g, old prices) are back in Shopify while the last old-label jars sell. The cart shows them
-  in their own row, «Siste glass med gammel etikett», only while in stock; a sold-out old size disappears by itself.
+- **Old sizes** (85 / 230 / 350 g, old prices) are back in Shopify while the last old-label jars sell. The buy box shows them
+  among the other sizes only while in stock (never as a preorder); a sold-out old size disappears by itself.
   Afterwards, delete or hide those variants in Shopify to tidy up. Listed under `gamle` in `PRODUKTER`.
-- **Preorder:** a variant with inventory policy «continue selling when out of stock» shows «forhåndsbestill» and a note
-  about small batches. On now: Cashewdrøm 250 g and 400 g, and both gift packs (they need Cashewdrøm). Shopify counts a
+- **Preorder:** a variant with inventory policy «continue selling when out of stock» is offered as a preorder (when no
+  size is in stock), with a note about small batches. On now: Cashewdrøm 250 g and 400 g, and both gift packs (they need Cashewdrøm). Shopify counts a
   pack's stock from the jars in stock only, so the cart marks a pack as preorder when any jar inside it is.
 - Shopify reports «out of stock» in a cart as a warning, not an error; the cart now shows that message instead of
   claiming the item was added.
@@ -97,7 +104,7 @@ to 1 or less. Example: 10 × 250 g + 6 × 400 g = 10/20 + 6/12 = 1 batch.
 To sell a batch before it's filled:
 1. Shopify → product → size: enter the planned number as stock. Keep «sell when out of stock» OFF (that's the cap).
 2. Tick **Forhåndsbestilling** on that size (variant metafield `custom.forhandsbestilling`, visible to the site).
-   The site shows «forhåndsbestill», the button says «Forhåndsbestill», and the small-batch note appears.
+   When no size is in stock, the buy box offers it: the button says «Forhåndsbestill», and the small-batch note appears.
    Gift packs containing that jar are labelled the same way, and share the same stock.
 3. When the jars are filled and labelled: untick Forhåndsbestilling. Same stock, sold as normal.
 

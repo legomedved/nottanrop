@@ -18,6 +18,12 @@ async function side(b, url, vp, opts = {}) {
   if (!pub) await p.route(/webflow\/butikk\/(handlekurv|produktside)\.js/, (r) => r.abort()); // the published versions
   if (opts.avbrytForslag) await p.route(/graphql\.json/, (r) => (/query forslag/.test(r.request().postData() || "") ? r.abort() : r.continue()));
   if (opts.forsinkForslag) await p.route(/graphql\.json/, (r) => (/query forslag/.test(r.request().postData() || "") ? setTimeout(() => r.continue(), opts.forsinkForslag) : r.continue()));
+  if (opts.lager) await p.route(/graphql\.json/, async (r) => { // rewrite Shopify's stock answer for the product query
+    if (!/product\(handle: \$h\)/.test(r.request().postData() || "")) return r.continue();
+    const res = await r.fetch(), j = await res.json();
+    if (j.data && j.data.product) j.data.product.variants.nodes.forEach(opts.lager);
+    r.fulfill({ response: res, json: j });
+  });
   if (opts.foer) await p.addInitScript(opts.foer);
   await p.addInitScript(() => {
     window.__hendelser = [];
@@ -41,6 +47,16 @@ const variant = (p, handle, tittel) => p.evaluate(async ([handle, tittel]) => {
   const j = await r.json();
   return j.data.product.variants.nodes.find((v) => v.title.replace(/\s/g, "") === tittel).id;
 }, [handle, tittel]);
+// the n-th cheapest size in stock right now (stock moves; tests must not depend on one jar): { id, tittel }
+const paaLager = (p, handle, n = 0) => p.evaluate(async ([handle, n]) => {
+  const c = window.NAN_SHOP;
+  const r = await fetch("https://" + c.domain + "/api/2025-10/graphql.json", { method: "POST",
+    headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": c.token },
+    body: JSON.stringify({ query: 'query($h:String!){product(handle:$h){variants(first:20){nodes{id title availableForSale currentlyNotInStock price{amount}}}}}', variables: { h: handle } }) });
+  const vs = (await r.json()).data.product.variants.nodes.filter((v) => v.availableForSale && !v.currentlyNotInStock)
+    .sort((a, b) => a.price.amount - b.price.amount);
+  return { id: vs[n].id, tittel: vs[n].title.replace(/\s/g, "").replace(/(\d)g$/, "$1 g") };
+}, [handle, n]);
 const tekst = (p, sel) => p.$eval(sel, (e) => e.textContent).then(nbsp).catch(() => null);
 const synlig = (p, sel) => p.$eval(sel, (e) => !e.hidden && e.offsetParent !== null).catch(() => false);
 
@@ -49,15 +65,15 @@ async function frakt(b) {
   await p.evaluate(() => NanKurv.open());
   sjekk("empty cart: no free-shipping bar", !(await synlig(p, ".nan-kurv_frakt")));
   await p.evaluate(() => NanKurv.close());
-  const s100 = await variant(p, "sunntella", "100g");
+  const billig = (await paaLager(p, "mandelykke")).id;
   await p.click(".nan-kjop_add"); // the buy box, default size
   await p.waitForFunction(() => window.__hendelser.length > 0, null, { timeout: 15000 }).catch(() => {});
   const h = await p.evaluate(() => window.__hendelser[0]);
   sjekk("buy box add fires nankurv:add with kilde produktside", h && h.kilde === "produktside" && h.handle === "sunntella" && h.antall === 1, h);
   await p.evaluate(() => NanKurv.close());
-  // reset to a known cart: drop to exactly one Sunntella 100 g by building a fresh cart
+  // reset to a known cart: exactly one cheap jar, in a fresh cart
   await p.evaluate(() => localStorage.removeItem("nan-kurv-id"));
-  await p.evaluate((v) => NanKurv.add(v, 1), s100);
+  await p.evaluate((v) => NanKurv.add(v, 1), billig);
   await p.evaluate(() => NanKurv.open());
   const sub = await p.evaluate(() => Math.round(parseFloat(document.querySelector("[data-sum]").textContent.replace(/[^\d,]/g, "").replace(",", "."))));
   sjekk("bar text: «N kr unna fri frakt»", (await tekst(p, ".nan-kurv_frakttekst")) === (1000 - sub).toLocaleString("nb-NO").replace(/ /g, " ") + " kr unna fri frakt", await tekst(p, ".nan-kurv_frakttekst"));
@@ -66,7 +82,7 @@ async function frakt(b) {
   sjekk("fee line", (await tekst(p, ".nan-kurv_note")) === "Frakt 75 kr · fri over 1 000 kr (Norge). Grensen regnes etter rabattkode. Du betaler trygt hos Shopify.", await tekst(p, ".nan-kurv_note"));
   await p.waitForTimeout(700); // the drawer slides in (.45s)
   await p.screenshot({ path: path.join(out, "kurv-desk.png") });
-  await p.evaluate((v) => NanKurv.add(v, 9), s100); // 10 × 100 g ≥ 1 000 kr
+  await p.evaluate((v) => NanKurv.add(v, 13), billig); // 14 × ≥ 79 kr ≥ 1 000 kr
   await p.waitForTimeout(500);
   sjekk("reached: «Fri frakt. Helt Nøtta bærer pakka.»", (await tekst(p, ".nan-kurv_frakttekst")) === "Fri frakt. Helt Nøtta bærer pakka.", await tekst(p, ".nan-kurv_frakttekst"));
   await p.close();
@@ -76,8 +92,8 @@ const rader = (p) => p.$$eval(".nan-kurv_forslag-rad", (rs) => rs.map((r) => r.t
 
 async function forslag(b) {
   const p = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 });
-  const s100 = await variant(p, "sunntella", "100g");
-  await p.evaluate((v) => NanKurv.add(v, 1), s100);
+  await p.evaluate((v) => NanKurv.add(v, 1), (await paaLager(p, "sunntella")).id);
+  const mBillig = await paaLager(p, "mandelykke"); // in stock, old label or new: the drawer offers what can be bought
   await p.evaluate(() => NanKurv.open());
   await p.waitForSelector(".nan-kurv_forslag-rad", { timeout: 15000 }).catch(() => {});
   let r = await rader(p);
@@ -90,7 +106,7 @@ async function forslag(b) {
   const linjer = await p.$$eval(".nan-kurv_line h3", (hs) => hs.map((x) => x.textContent));
   sjekk("Mandelykke is now in the cart", linjer.includes("Mandelykke"), linjer);
   await p.waitForTimeout(300);
-  sjekk("live region confirms", nbsp(await p.$eval(".nan-sr", (e) => e.textContent)) === "Mandelykke 100 g lagt i kurven.", await p.$eval(".nan-sr", (e) => e.textContent));
+  sjekk("live region confirms (the cheapest Mandelykke in stock, old label included)", nbsp(await p.$eval(".nan-sr", (e) => e.textContent)) === "Mandelykke " + mBillig.tittel + " lagt i kurven.", [await p.$eval(".nan-sr", (e) => e.textContent), mBillig.tittel]);
   await p.waitForFunction(() => document.querySelectorAll(".nan-kurv_forslag-rad").length && ![...document.querySelectorAll(".nan-kurv_forslag-rad")].some((x) => /Mandelykke/.test(x.textContent)), null, { timeout: 15000 }).catch(() => {});
   r = await rader(p);
   sjekk("a new suggestion takes the freed place", r.length >= 1 && !r.some((x) => /Mandelykke|Sunntella/.test(x)), r);
@@ -98,7 +114,7 @@ async function forslag(b) {
 
   // phone, three lines: «Til kassen» stays in view
   const m = await side(b, "/produkt/sunntella?butikk", { width: 390, height: 844 });
-  for (const [hd, t] of [["sunntella", "100g"], ["mandelykke", "100g"], ["mandelykke", "250g"]]) { const id = await variant(m, hd, t); await m.evaluate((v) => NanKurv.add(v, 1), id); }
+  for (const [hd, n] of [["sunntella", 0], ["mandelykke", 0], ["mandelykke", 1]]) { const id = (await paaLager(m, hd, n)).id; await m.evaluate((v) => NanKurv.add(v, 1), id); }
   await m.evaluate(() => NanKurv.open());
   await m.waitForSelector(".nan-kurv_forslag-rad", { timeout: 15000 }).catch(() => {});
   await m.waitForTimeout(700);
@@ -109,7 +125,7 @@ async function forslag(b) {
 
   // suggestions request fails: the cart still works
   const f = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, { avbrytForslag: true });
-  await f.evaluate((v) => NanKurv.add(v, 1), await variant(f, "sunntella", "100g"));
+  await f.evaluate((v) => NanKurv.add(v, 1), (await paaLager(f, "sunntella")).id);
   await f.evaluate(() => NanKurv.open());
   await f.waitForTimeout(2500);
   const href = await f.$eval(".nan-kurv_kasse", (e) => e.getAttribute("href"));
@@ -123,7 +139,7 @@ async function robust(b) {
     cfg: () => { window.NAN_SHOP.par = { sunntella: "mandelykke" }; window.NAN_SHOP.fraktfri = { belop: 1 }; }
   });
   sjekk("broken NAN_SHOP.par / fraktfri: the buy box still appears", (await p.$$(".nan-kjop_add")).length === 1);
-  await p.evaluate(async (v) => { try { await NanKurv.add(v, 1); } catch (e) { window.__feil = String(e); } }, await variant(p, "sunntella", "100g"));
+  await p.evaluate(async (v) => { try { await NanKurv.add(v, 1); } catch (e) { window.__feil = String(e); } }, (await paaLager(p, "sunntella")).id);
   await p.evaluate(() => NanKurv.open());
   await p.waitForTimeout(1500);
   const href = await p.$eval(".nan-kurv_kasse", (e) => e.getAttribute("href"));
@@ -133,7 +149,7 @@ async function robust(b) {
 
   // the last line goes while the suggestions are still on their way: no «Passer godt med» under an empty cart
   const t = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, { forsinkForslag: 2500 });
-  await t.evaluate((v) => NanKurv.add(v, 1), await variant(t, "sunntella", "100g"));
+  await t.evaluate((v) => NanKurv.add(v, 1), (await paaLager(t, "sunntella")).id);
   await t.evaluate(() => NanKurv.open());
   await t.waitForTimeout(400);
   await t.click(".nan-kurv_line .nan-antall button:first-child"); // − to 0
@@ -143,7 +159,7 @@ async function robust(b) {
 
   // [+] once = one jar, even while the next suggestions are loading
   const d = await side(b, "/produkt/sunntella?butikk", { width: 1440, height: 900 }, { forsinkForslag: 2500 });
-  await d.evaluate((v) => NanKurv.add(v, 1), await variant(d, "sunntella", "100g"));
+  await d.evaluate((v) => NanKurv.add(v, 1), (await paaLager(d, "sunntella")).id);
   await d.evaluate(() => NanKurv.open());
   await d.waitForSelector(".nan-kurv_forslag-rad", { timeout: 15000 });
   await d.click(".nan-kurv_forslag-rad .nan-kurv_pluss");
@@ -190,6 +206,37 @@ async function steder(b) {
   await m.close();
 }
 
+// the hero buy box (15 Dec): only sizes in stock, one row, light to heavy; price only; no Spleis line; «Fra» = cheapest shown
+async function kjopsboks(b) {
+  const p = await side(b, "/produkt/mandelykke?butikk", { width: 1440, height: 900 });
+  const chips = await p.$$eval(".section-produkt-hero_actions .nan-kjop_size", (ls) => ls.map((l) => ({
+    str: l.querySelector("span").firstChild.textContent.replace(/\s+/g, " ").trim(),
+    under: l.querySelector("small").textContent.replace(/\s/g, " ").trim(), av: l.querySelector("input").disabled })));
+  const g = (t) => { const m = t.replace(/\s/g, "").match(/^(?:(\d+)×)?(\d+)g$/); return m ? (m[1] ? +m[1] : 1) * +m[2] : NaN; };
+  const knapp = await tekst(p, ".section-produkt-hero_actions .nan-kjop_add");
+  sjekk("buy box: chips show a price and nothing else", chips.length > 0 && chips.every((c) => /^\d[\d ]* kr$/.test(c.under) && !c.av), chips);
+  sjekk("buy box: one row, light to heavy", !(await p.$(".nan-kjop_gamle")) && chips.every((c, i) => !i || g(chips[i - 1].str) < g(c.str)), chips.map((c) => c.str));
+  sjekk("buy box: Mandelykke shows what's in stock (85, 350, 700 g today)", JSON.stringify(chips.map((c) => c.str)) === JSON.stringify(["85 g", "350 g", "700 g"]) && knapp === "Legg i kurven", [chips.map((c) => c.str), knapp]);
+  sjekk("hero: no Spleis line", !(await synlig(p, ".section-produkt-hero_note")));
+  const fra = await tekst(p, ".section-produkt-hero_price-value");
+  const billigst = Math.min(...chips.map((c) => +c.under.replace(/\D/g, "")));
+  sjekk("hero: «Fra» is the cheapest size shown", fra === String(billigst), [fra, billigst]);
+  await p.screenshot({ path: path.join(out, "kjopsboks.png") });
+  await p.close();
+  // nothing in stock, Shopify sells out of stock → the preorder button, new sizes only (old labels never preorder)
+  const f = await side(b, "/produkt/mandelykke?butikk", { width: 1440, height: 900 }, { lager: (v) => { v.availableForSale = true; v.currentlyNotInStock = true; } });
+  const fs2 = await f.$$eval(".section-produkt-hero_actions .nan-kjop_size span", (ss) => ss.map((s) => s.firstChild.textContent.trim()));
+  sjekk("nothing in stock: «Forhåndsbestill», new sizes only", (await tekst(f, ".section-produkt-hero_actions .nan-kjop_add")) === "Forhåndsbestill" &&
+    JSON.stringify(fs2) === JSON.stringify(["100 g", "250 g", "400 g", "700 g"]) && (await synlig(f, ".section-produkt-hero_actions .nan-kjop_forhand")), fs2);
+  await f.screenshot({ path: path.join(out, "kjopsboks-forhand.png") });
+  await f.close();
+  // nothing to buy at all
+  const u = await side(b, "/produkt/mandelykke?butikk", { width: 1440, height: 900 }, { lager: (v) => { v.availableForSale = false; } });
+  const ub = await u.$eval(".section-produkt-hero_actions .nan-kjop_add", (x) => [x.textContent, x.disabled]).catch(() => null);
+  sjekk("sold out: no chips, «Utsolgt akkurat nå» disabled", ub && ub[0] === "Utsolgt akkurat nå" && ub[1] && !(await u.$(".section-produkt-hero_actions .nan-kjop_size")), ub);
+  await u.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   const kun = process.env.KURV_TEST;
@@ -199,6 +246,7 @@ async function steder(b) {
     if (!kun || kun === "produktside") await produktside(b);
     if (!kun || kun === "robust") await robust(b);
     if (!kun || kun === "steder") await steder(b);
+    if (!kun || kun === "kjopsboks") await kjopsboks(b);
   } finally { await b.close(); }
   console.log(feil ? `\n${feil} failed` : "\nall passed");
   process.exit(feil ? 1 : 0);

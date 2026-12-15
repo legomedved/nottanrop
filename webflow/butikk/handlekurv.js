@@ -29,10 +29,11 @@
   var d = document;
   var IKON = 'https://cdn.jsdelivr.net/gh/legomedved/nottanrop@8811e92480065b977c7fbbc99d0c03f0bb75d205/webflow/butikk/ikoner/nan-emb-kurv.svg'; // riso basket emblem, same print language as the menu emblems (tools/kurv-ikon.py)
   /* Webflow slug -> Shopify handle, and the sizes that are for sale on the site.
-     A size missing from Shopify is simply not shown; a size at 0 stock shows as "utsolgt", or as a preorder
-     when Shopify sells it out of stock (inventory policy CONTINUE).
-     gamle: the last jars with the old label (85/230/350 g). Shown in their own row ONLY while in stock, so they
-     disappear by themselves when sold out. Draft them in Shopify afterwards to tidy up. */
+     The buy box shows only what is in stock now, new and old labels in one row, light to heavy (visStorrelser).
+     Nothing in stock: the sizes Shopify sells as a preorder, with «Forhåndsbestill». A size missing from Shopify
+     is simply not shown.
+     gamle: the last jars with the old label (85/230/350 g). Shown ONLY while in stock (never as a preorder), so
+     they disappear by themselves when sold out. Draft them in Shopify afterwards to tidy up. */
   var PRODUKTER = CFG.produkter || {
     'mandelykke':              { handle: 'mandelykke',              storrelser: ['100g', '250g', '400g', '700g'], gamle: ['85g', '350g'] },
     'sunntella':               { handle: 'sunntella',               storrelser: ['100g', '250g', '400g', '700g'], gamle: ['85g', '230g', '350g'] },
@@ -119,7 +120,21 @@
     }
     return ut;
   }
-  window.NanKurvLogikk = { PAR: PAR, fraktfriBelop: fraktfriBelop, toppTekst: toppTekst, kjopTekst: kjopTekst, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
+  // grams in a size title: «85 g», «700g», «3 × 250 g», «1 kg»
+  function vekt(t) {
+    var m = String(t).replace(/\s/g, '').toLowerCase().match(/^(?:(\d+)[x×])?(\d+(?:[.,]\d+)?)(kg|g)$/);
+    if (!m) return Infinity;
+    return (m[1] ? +m[1] : 1) * parseFloat(m[2].replace(',', '.')) * (m[3] === 'kg' ? 1000 : 1);
+  }
+  // varianter: [{ tittel, tilgjengelig (in stock now), forhand (can be preordered) }]
+  function visStorrelser(varianter) {
+    var etter = function (a, b) { return vekt(a.tittel) - vekt(b.tittel); };
+    var lager = varianter.filter(function (v) { return v.tilgjengelig; }).sort(etter);
+    if (lager.length) return { modus: 'lager', varianter: lager };
+    var pre = varianter.filter(function (v) { return v.forhand; }).sort(etter);
+    return pre.length ? { modus: 'forhand', varianter: pre } : { modus: 'tom', varianter: [] };
+  }
+  window.NanKurvLogikk = { PAR: PAR, visStorrelser: visStorrelser, fraktfriBelop: fraktfriBelop, toppTekst: toppTekst, kjopTekst: kjopTekst, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
 
   // no token yet = shop not connected: change nothing on the page
   if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
@@ -238,8 +253,6 @@
     '.nan-kjop_add:hover{transform:translate(-1px,-2px) rotate(-.6deg);box-shadow:6px 6px 0 var(--k-orange)}',
     '.nan-kjop_add:focus-visible{outline:3px solid var(--k-ink);outline-offset:4px}',
     '.nan-kjop_add[disabled]{opacity:.55;cursor:wait}',
-    '.nan-kjop_gamle{display:flex;flex-direction:column;gap:.5rem;margin-top:.2rem}',
-    '.nan-kjop_gamle .nan-kjop_label{opacity:.75}',
     '.nan-kjop_size.is-forhand span small{font-weight:700}',
     '.nan-kjop_forhand{margin:0;max-width:34rem;font:400 .9rem/1.45 Dmmono,"DM Mono",monospace;padding:.7rem .9rem;border:2px dashed currentColor;border-radius:.9rem}',
     '.nan-kjop_forhand[hidden]{display:none}',
@@ -497,7 +510,12 @@
           if (!pr) { kandCache[s] = null; return; }
           var merk = function (v) { return !!(v && v.metafield && v.metafield.value === 'true'); };
           kandCache[s] = { handle: conf.handle, tittel: pr.title, bilde: pr.featuredImage ? pr.featuredImage.url : null,
-            varianter: pr.variants.nodes.filter(function (v) { return conf.storrelser.indexOf(v.title.replace(/\s/g, '').toLowerCase()) >= 0; })
+            // the site's sizes; old labels only while in stock (as in the buy box)
+            varianter: pr.variants.nodes.filter(function (v) {
+              var t = v.title.replace(/\s/g, '').toLowerCase();
+              if (conf.storrelser.indexOf(t) >= 0) return true;
+              return (conf.gamle || []).indexOf(t) >= 0 && v.availableForSale && !v.currentlyNotInStock && !merk(v);
+            })
               .map(function (v) {
                 var pakke = v.components && v.components.nodes.some(function (c) { var cv = c.productVariant; return cv && (cv.currentlyNotInStock || merk(cv)); });
                 return { id: v.id, tittel: gram(v.title), pris: parseFloat(v.price.amount), tilgjengelig: !!v.availableForSale,
@@ -558,6 +576,8 @@
     var m = location.pathname.toLowerCase().match(/^\/produkt\/([^\/?#]+)/);
     var host = d.querySelector('.section-produkt-hero_actions');
     if (m && host && PRODUKTER[m[1]]) mount(host, m[1], true);
+    // the hero's Spleis gift card line (written by nanspleis) is gone from product pages
+    if (m) d.querySelectorAll('.section-produkt-hero_note').forEach(function (e) { e.style.setProperty('display', 'none', 'important'); });
     d.querySelectorAll('[data-nan-kjop]').forEach(function (h) { var k = h.getAttribute('data-nan-kjop'); if (PRODUKTER[k]) mount(h, k, false); });
   }
 
@@ -571,10 +591,8 @@
         }).filter(Boolean);
       }
       // old-label jars: only while there is stock (a sold-out old size simply disappears)
-      var gamle = finn(conf.gamle).filter(function (v) { return v.availableForSale && !v.currentlyNotInStock; });
-      var variants = finn(conf.storrelser).concat(gamle);
-      if (!variants.length) return;
-      var antNye = variants.length - gamle.length;
+      var nye = finn(conf.storrelser), gamle = finn(conf.gamle);
+      if (!nye.length && !gamle.length) return;
       // a preorder: Shopify sells it out of stock, or it's planned-batch stock (tick box below). For a gift pack,
       // Shopify counts only the jars in stock, so a pack is a preorder when any jar inside it is.
       // The tick box «Forhåndsbestilling» (variant metafield custom.forhandsbestilling) marks planned-batch stock:
@@ -585,23 +603,22 @@
         if (v.currentlyNotInStock || merket(v)) return true;
         return !!(v.components && v.components.nodes.some(function (c) { var cv = c.productVariant; return cv && (cv.currentlyNotInStock || merket(cv)); }));
       }
+      // only what can be bought now (old labels too, never as a preorder); nothing in stock → the preorder sizes
+      function rad(v, gammel) { var pre = forhand(v); return { v: v, tittel: gram(v.title), tilgjengelig: v.availableForSale && !pre, forhand: !gammel && pre }; }
+      var valg = visStorrelser(nye.map(function (v) { return rad(v, false); }).concat(gamle.map(function (v) { return rad(v, true); })));
+      var variants = valg.varianter.map(function (x) { return x.v; });
 
       var box = el('div', 'nan-kjop');
       var name = 'nan-str-' + slug + '-' + (++uid);
-      var first = -1;
       function chip(v, i) {
-        var ok = v.availableForSale, pre = forhand(v);
-        if (ok && first < 0) first = i;
-        return '<label class="nan-kjop_size' + (pre ? ' is-forhand' : '') + '"><input type="radio" name="' + name + '" value="' + i + '"' + (ok ? '' : ' disabled') + '>' +
-          '<span>' + esc(gram(v.title)) + '<small>' + (ok ? kr(v.price) + (pre ? ' · forhåndsbestill' : '') : 'utsolgt') + '</small></span></label>';
+        return '<label class="nan-kjop_size' + (valg.modus === 'forhand' ? ' is-forhand' : '') + '"><input type="radio" name="' + name + '" value="' + i + '">' +
+          '<span>' + esc(gram(v.title)) + '<small>' + kr(v.price) + '</small></span></label>';
       }
-      var html = '<p class="nan-kjop_label" id="' + name + '-l">Velg størrelse</p><fieldset class="nan-kjop_sizes" aria-labelledby="' + name + '-l">';
-      for (var i = 0; i < antNye; i++) html += chip(variants[i], i);
-      html += '</fieldset>';
-      if (gamle.length) {
-        html += '<div class="nan-kjop_gamle"><p class="nan-kjop_label" id="' + name + '-g">Siste glass med gammel etikett</p><fieldset class="nan-kjop_sizes" aria-labelledby="' + name + '-g">';
-        for (var j = antNye; j < variants.length; j++) html += chip(variants[j], j);
-        html += '</fieldset></div>';
+      var html = '';
+      if (variants.length) {
+        html += '<p class="nan-kjop_label" id="' + name + '-l">Velg størrelse</p><fieldset class="nan-kjop_sizes" aria-labelledby="' + name + '-l">';
+        for (var i = 0; i < variants.length; i++) html += chip(variants[i], i);
+        html += '</fieldset>';
       }
       html += '<p class="nan-kjop_forhand" hidden>Vi lager i små batcher, og denne er på vei fra steinkverna. Bestill nå, så setter vi av et glass til deg og gir beskjed om når den sendes. Lageret fylles på etter hvert som glassene blir fylt.</p>';
       box.innerHTML = html;
@@ -620,9 +637,9 @@
         var pre = forhand(variants[+sel.value]);
         note.hidden = !pre; addBtn.textContent = pre ? 'Forhåndsbestill' : 'Legg i kurven';
       }
-      if (first < 0) {
+      if (!variants.length) {
         addBtn.disabled = true; addBtn.textContent = 'Utsolgt akkurat nå';
-      } else { radios[first].checked = true; velg(); }
+      } else { radios[0].checked = true; velg(); }
       for (var r = 0; r < radios.length; r++) radios[r].addEventListener('change', velg);
 
       addBtn.onclick = function () {
@@ -641,7 +658,12 @@
       };
 
       // hero: replace the pre-launch button, keep "finn en forhandler"
-      if (isHero) { var old = host.querySelector('.section-produkt-hero_button'); if (old) old.style.display = 'none'; }
+      if (isHero) {
+        var old = host.querySelector('.section-produkt-hero_button'); if (old) old.style.display = 'none';
+        // «Fra … kr»: the cheapest size the box offers, not a CMS number that may point at a sold-out size
+        var fra = d.querySelector('.section-produkt-hero_price-value');
+        if (fra && variants.length) fra.textContent = tall(Math.min.apply(null, variants.map(function (v) { return parseFloat(v.price.amount); })));
+      }
       host.insertBefore(box, host.firstChild);
       kjopFraktNa();
     }).catch(function (e) { if (DEBUG) console.warn('[kurv] produkt', e); });
