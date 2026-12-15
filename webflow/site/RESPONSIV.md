@@ -70,8 +70,10 @@ What the file does about it:
 
 Staging log: 14 Dec 2026, head code repinned to `a1973e82bb7feb43d9f4e5b7d57bac297f305ba6` and published to
 nottanrop-staging.webflow.io only. Measured there on `/` and `/produkt/mandelykke`: scrollWidth equals clientWidth at
-every width from 992 to 1280 (1 px steps), and at 375, 768, 1440 and 1920. **Not on the live domains yet.** The pin is in
-the site head code, so the next publish to the custom domains will ship it, together with every other pending change.
+every width from 992 to 1280 (1 px steps), and at 375, 768, 1440 and 1920.
+15 Dec 2026: live (the owner's yes). Published to nottanrop.no, www.nottanrop.no, xn--nttanrop-54a.no and www. Same
+measurements on www.nottanrop.no, same result. That publish also shipped everything staged since 9 Dec, including
+newer pins for hyllekort.js, fjordnotat.js, handverk.css, insta.js, venter.js and drips.js.
 
 ### Phones and tablets (section 5 of the file, 27 Nov 2026)
 
