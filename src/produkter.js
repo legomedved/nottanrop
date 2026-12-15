@@ -23,6 +23,10 @@ export const PRODUKTER = {
     aksent: "#FF7A2A",
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: "agner",
+    // Helt Nøtta mid-leap (Lego picked a separate jump pose, 15 Dec; Magnific LwEJwYtswO, cut out N2LGnh36D9): the opening
+    // loads it and jumps him in from the right, the way he faces, onto the branch. w/h: the picture's pixels, drawn at
+    // the same scale as the standing figure (640 px canvas)
+    hopp: { src: H + "hopp.webp", w: 615, h: 347 },
     // plates that stay a little out of register at rest (px), like every printed asset
     hvile: { fjordplate: [2, 1.5] },
     alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet, der Helt Nøtta holder utkikk fra en mandelgrein.",
@@ -56,7 +60,10 @@ export const PRODUKTER = {
         // the near almond tree (Lego, 5 Dec: "he flies on a branch to the middle of the window"): its bough runs in behind the
         // centre post at the branch's height, so Helt Nøtta's branch has a tree to grow from; warmed to the dusk light
         { id: "tre", src: H + "tre.webp", z: 3, box: [74.78, 27.2, 18.29, 49.0] },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] }, // the lookout (Lego, 4 Dec): his almond branch tucks in behind the centre post, below the nav
+        // the lookout (Lego, 4 Dec): his almond branch tucks in behind the centre post, below the nav. Branch and figure are
+        // two layers on one canvas (Lego, 15 Dec: "separate him from the branch"), so the opening can land him on it
+        { id: "grein", src: H + "grein.webp", z: 3, box: [61, 30.4, 14, 16.81] },
+        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] },
         { id: "rom", src: H + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [67.65, 52.5, 11.7, 28.5] },
       ],
@@ -64,6 +71,7 @@ export const PRODUKTER = {
         { id: "california", src: H + "california-mobil.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [16, 42.4, 68.6, 13.3], fit: "cover", blend: "multiply" },
         { id: "tre", src: H + "tre.webp", z: 3, box: [50, 43.79, 35.37, 25.87] }, // trunk runs down through both right panes
+        { id: "grein", src: H + "grein.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [44.75, 72.4, 20.5, 13.6] },

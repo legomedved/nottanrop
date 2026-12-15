@@ -33,3 +33,20 @@ test("Pistasjel has its world: the svaberg at golden hour, with the jar on its o
   }
   assert.match(p.alt, /Helt Nøtta/);
 });
+
+test("Mandelykke: the branch is its own layer, so Helt Nøtta can jump onto it", () => {
+  const p = PRODUKTER.mandelykke;
+  for (const crop of ["desktop", "mobil"]) {
+    const lag = Object.fromEntries(p.lag[crop].map((l) => [l.id, l]));
+    assert.ok(lag.grein, crop + ": no grein layer");
+    assert.ok(lag.heltnotta, crop + ": no heltnotta layer");
+    // same canvas, same box: the figure stands exactly where the branch is
+    assert.deepEqual(lag.grein.box, lag.heltnotta.box, crop + ": grein and heltnotta boxes differ");
+    assert.deepEqual(size(path.join(ROOT, lag.grein.src)), size(path.join(ROOT, lag.heltnotta.src)));
+    assert.ok(lag.grein.z <= lag.heltnotta.z, crop + ": branch must sit under the figure");
+  }
+  // the leap pose is loaded by the opening, not as a layer
+  assert.ok(p.hopp && fs.existsSync(path.join(ROOT, p.hopp.src)), "no hopp picture");
+  const [w, h] = size(path.join(ROOT, p.hopp.src));
+  assert.ok(Math.abs(w / h - p.hopp.w / p.hopp.h) < 0.01, "hopp ratio");
+});

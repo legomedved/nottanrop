@@ -180,7 +180,8 @@ function check(name, ok, detail) {
     const st = document.querySelector(".nan-pu-stage"); const q = (id) => st && st.querySelector('[data-lag="' + id + '"]');
     const m = (n) => { if (!n) return null; const t = new DOMMatrixReadOnly(getComputedStyle(n).transform); return [t.e, t.f, t.a]; };
     return { fjord: m(q("fjordplate")), helt: m(q("heltnotta")), glass: m(q("glass")), rest: (window.NanProduktunivers.hvile || {}).fjordplate || null,
-      loose: st ? st.querySelectorAll(".nan-pu-agn, .nan-pu-mandel").length : -1, layers: st ? st.querySelectorAll("[data-lag]").length : 0 };
+      loose: st ? st.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp").length : -1,
+      heltOp: q("heltnotta") ? +getComputedStyle(q("heltnotta")).opacity : null, greinOp: q("grein") ? +getComputedStyle(q("grein")).opacity : null, layers: st ? st.querySelectorAll("[data-lag]").length : 0 };
   };
   const atRest = (r) => r.fjord && r.rest && Math.abs(r.fjord[0] - r.rest[0]) <= 3 && Math.abs(r.fjord[1] - r.rest[1]) <= 3
     && r.helt && Math.abs(r.helt[0]) < 0.5 && Math.abs(r.helt[1]) < 0.5 && r.glass && Math.abs(r.glass[2] - 1) < 0.01;
@@ -199,12 +200,14 @@ function check(name, ok, detail) {
     const mid = await p.evaluate(restState);
     const harAapning = await p.evaluate(() => !!window.NanProduktunivers.produkter[window.__SLUG].aapning);
     if (harAapning) check("opening: something is moving at 0.9 s", mid.loose > 0 || !atRest(mid), mid);
+    if (harAapning) check("opening: the branch waits empty at 0.9 s (Helt Nøtta not yet landed)", mid.greinOp === 1 && mid.heltOp === 0, mid);
     else check("opening: none yet, so the final frame at once", atRest(mid) && mid.loose === 0, mid);
     await p.screenshot({ path: path.join(out, "pu-aapning-0900.png") });
     await p.waitForTimeout(3100);
     r = await p.evaluate(restState);
     check("opening: plates in register by 4 s", atRest(r), r);
     check("opening: chaff gone by 4 s", r.loose === 0, r);
+    check("opening: Helt Nøtta standing on the branch by 4 s", r.heltOp === 1 && r.greinOp === 1, r);
     await ctx.close();
     // resize mid-animation: snap to the mobile final frame
     ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });

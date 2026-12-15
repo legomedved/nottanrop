@@ -79,7 +79,7 @@ export function mountHero(section, cfg, opts) {
   }
   // a resize stops the opening and shows the final frame for the new size
   window.addEventListener("resize", () => {
-    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel")); ryddLost(stage); }
+    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp")); ryddLost(stage); }
     const ny = crop();
     if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; }
     else legg(stage, api.plate, cfg, ny);
