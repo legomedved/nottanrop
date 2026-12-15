@@ -24,7 +24,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3-hero::after{content:"";position:absolute;inset:0 0 auto 0;height:520px;z-index:-1;opacity:.2;
   background:radial-gradient(circle,#5A3A1C .9px,transparent 1.3px) 0 0/7px 7px;
   -webkit-mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%);mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%)}
-.pv3 .drypp-bunn{position:absolute;left:0;right:0;top:470px;height:56px;z-index:-1}
+.pv3 .drypp-bunn{position:absolute;left:0;right:0;width:100%;display:block;top:470px;height:56px;z-index:-1}
 .pv3 .topp{max-width:1320px;margin:0 auto;padding-top:clamp(2.2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
 .pv3 .kicker{font:500 .8rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .pv3 h1{margin:.7rem 0 0;font:600 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);letter-spacing:-.035em;color:var(--ink);
