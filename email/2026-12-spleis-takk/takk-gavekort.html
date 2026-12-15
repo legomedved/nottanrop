@@ -3,67 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gavekortet ditt er her, og nettbutikken er åpen</title>
+<title>Anropet ble hørt – her er gavekortet ditt</title>
 <style>
 body{margin:0;padding:0;-webkit-text-size-adjust:100%}table{border-collapse:collapse}img{border:0;display:block}
-@media (max-width:600px){.col-50{display:block!important;width:100%!important;max-width:100%!important}}
 </style>
 </head>
 <body style="margin:0;padding:0;background-color:#FBF7F3;font-family:'DM Sans', Arial, Helvetica, sans-serif;">
-<div style="display:none;max-height:0;overflow:hidden;">Takk for at du svarte på nødanropet. Her er koden din, og her finner du oss i helga.</div>
+<div style="display:none;max-height:0;overflow:hidden;">Spleisen er over. Her er gavekortet ditt, slik skriver du det ut, og her finner du oss før jul.</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center" style="padding-top:0px;padding-right:10px;padding-bottom:0px;padding-left:10px;">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#FBF7F3;">
 <tr><td data-role="logo" align="center" style="padding:32px 40px 24px 40px;background-color:#FBF7F3;"><a href="https://www.nottanrop.no" target="_blank"><img src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@ac5b110664ccc4069a351ec413687cd6b02250d0/email/2026-12-spleis-takk/bilder/nan-logo-ordmerke.png" width="170" alt="Nøttanrop" style="display:block;width:170px;height:auto;"></a></td></tr>
 <tr><td data-role="hero-image" style="padding:0px;background-color:#FBF7F3;"><img src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@ac5b110664ccc4069a351ec413687cd6b02250d0/email/2026-12-spleis-takk/bilder/nan-gavekort-{{ contact.GAVEKORT_BELOP | default:'250' }}.jpg" width="600" alt="Gavekort fra Nøttanrop på {{ contact.GAVEKORT_BELOP | default:'250' }} kroner, med ekornet Helt Nøtta i full flukt" style="display:block;width:100%;max-width:600px;height:auto;"></td></tr>
 <tr><td style="padding:36px 40px 32px 40px;background-color:#FBF7F3;">
-<h1 data-role="headline" style="margin:0 0 18px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:34px;line-height:1.15;font-weight:600;color:#5A3A1C;">Takk for at du svarte på anropet.</h1>
-<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">{% if contact.FIRSTNAME %}Hei {{ contact.FIRSTNAME }},{% else %}Hei,{% endif %} da vi sendte ut nødanropet i november, visste vi ikke om noen ville ta telefonen. Du gjorde det. Tusen takk.</p>
-<p data-role="body-text" style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Bidraget ditt går til det som må på plass i vinter: nettbutikken, kverna som trenger en reparasjon, og emballasje så vi kan sende glass til hele landet.{% if contact.EKSTRA_BIDRAG %} Og du la {{ contact.EKSTRA_BIDRAG }} kroner ekstra på toppen. Det merket vi oss.{% endif %}</p>
+<h1 data-role="headline" style="margin:0 0 18px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:34px;line-height:1.15;font-weight:600;color:#5A3A1C;">Anropet ble hørt.</h1>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">{% if contact.FIRSTNAME %}Hei {{ contact.FIRSTNAME }},{% else %}Hei,{% endif %} Spleisen stengte ved midnatt. Da vi sendte ut nødanropet i november, visste vi ikke om noen ville ta telefonen. Du gjorde det. Tusen takk.</p>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Bidraget ditt går til nettbutikken, kverna som trenger en reparasjon, og emballasje så vi kan sende glass til hele landet.{% if contact.EKSTRA_BIDRAG %} Og du la {{ contact.EKSTRA_BIDRAG }} kroner ekstra på toppen. Det merket vi oss.{% endif %}</p>
+<p data-role="body-text" style="margin:0 0 0px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Og det har allerede begynt å virke. Mange av dere har funnet veien til glassene våre, og flere har kjøpt dem til sine aller nærmeste. At nøttesmøret vårt skal ligge under juletrær i år, gjør oss mer rørt enn vi klarer å si.</p>
 </td></tr>
 <tr><td style="padding:36px 40px 36px 40px;background-color:#F5E0C6;">
 <p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">DITT GAVEKORT</p>
 <h2 data-role="headline" style="margin:0 0 18px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">{{ contact.GAVEKORT_BELOP | default:'250' }} kroner til nøttesmør</h2>
 <p data-role="promo-code" style="margin:0 0 20px;font-family:'DM Mono', 'Courier New', monospace;font-size:24px;line-height:1.3;letter-spacing:3px;color:#5A3A1C;"><span style="display:inline-block;background-color:#FBF7F3;border:2px dashed #FF7A2A;border-radius:12px;padding:12px 20px;">{{ contact.GAVEKORT_KODE }}</span></p>
 <p data-role="body-text" style="margin:0 0 8px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;"><strong>Slik bruker du det</strong></p>
-<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">1. Legg glassene du vil ha i handlekurven på nøttanrop.no.</p>
-<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">2. I kassen skriver du koden over i feltet for rabattkode eller gavekort.</p>
-<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">3. Beløpet trekkes fra. Er det penger igjen på kortet, blir de stående til neste gang. Koster handelen mer, betaler du mellomlegget som vanlig.</p>
-<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">Gavekortet gjelder til og med 10. desember 2027, og du kan bruke det så mange ganger du vil, til det er tomt.</p>
-<p data-role="body-text" style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">Skal det under treet? {% if contact.GAVEKORT_PDF %}<a href="{{ contact.GAVEKORT_PDF }}" target="_blank" style="color:#5A3A1C;text-decoration:underline;font-weight:bold;">Last ned gavekortet som PDF</a>{% else %}Svar på denne e-posten, så sender vi gavekortet som PDF{% endif %}. Det er det samme kortet som vi selger på julemarkedene: skriv det ut, klipp og brett, skriv Til og Fra på klistremerket, og la noen andre få redde dagen.</p>
+<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">1. Velg glassene dine på nottanrop.no og legg dem i handlekurven.</p>
+<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">2. I kassen skriver du koden over i feltet «Rabattkode eller gavekort».</p>
+<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">3. Velg frakt, eller gratis henting i Vinterbro.</p>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">4. Beløpet trekkes fra. Det som er igjen, blir stående på kortet til neste gang. Koster handelen mer, betaler du mellomlegget som vanlig.</p>
+<p data-role="body-text" style="margin:0 0 0px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">Gavekortet gjelder til og med 10. desember 2027.</p>
+</td></tr>
+<tr><td style="padding:36px 40px 32px 40px;background-color:#FBF7F3;">
+<p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">SKAL DET UNDER TREET?</p>
+<h2 data-role="headline" style="margin:0 0 14px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Skriv det ut og gi det bort</h2>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Gavekortet er laget for å gis bort, i samme design som kortene vi selger på julemarkedene. {% if contact.GAVEKORT_PDF %}<a href="{{ contact.GAVEKORT_PDF }}" target="_blank" style="color:#5A3A1C;text-decoration:underline;font-weight:bold;">Last ned gavekortet som PDF</a>{% else %}Svar på denne e-posten, så sender vi deg gavekortet som PDF{% endif %}, og gjør slik:</p>
+<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">1. Skriv ut på A4 i 100 % størrelse (ikke «tilpass til side»), gjerne på litt tykt papir eller kartong.</p>
+<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">2. Klipp langs hjørnemerkene og brett på den stiplede linja, så forsiden havner utenpå.</p>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">3. Klipp ut det runde klistremerket, skriv Til og Fra, og bruk det til å lukke konvolutten.</p>
+<p data-role="body-text" style="margin:0 0 0px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:16px;line-height:1.7;color:#5A3A1C;">Koden står på baksiden av kortet, og den er verdt penger. Ta gjerne bilde av forsiden, men ikke del baksiden før gaven er åpnet.</p>
 </td></tr>
 <tr><td style="padding:40px 40px 36px 40px;background-color:#FBF7F3;">
-<p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">ÅPENT DØGNET RUNDT</p>
-<h2 data-role="headline" style="margin:0 0 14px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Nettbutikken er åpen</h2>
-<p data-role="body-text" style="margin:0 0 6px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Nå kan du bestille glassene hjem, uansett hvor i landet du bor. Mandelykke, Sunntella og Cashewdrøm, og vinterens nyheter: Cashewdrøm med jordbær, Cashewdrøm med matcha og Pistasjel.</p>
+<p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">FRA VERKSTEDET</p>
+<h2 data-role="headline" style="margin:0 0 14px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Vi er fortsatt i full sving</h2>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Kverna går, glassene fylles, og vi pakker og sender bestillinger hele veien fram mot jul. I nettbutikken finner du Mandelykke, Sunntella og Cashewdrøm, og vinterens nyheter: Cashewdrøm med jordbær, Cashewdrøm med matcha og Pistasjel.</p>
+<p data-role="body-text" style="margin:0 0 0px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">I jula tar vi noen dager fri for å være sammen med familiene våre. Vil du ha glassene før jul, er det lurt å bestille snart.</p>
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:24px auto 0;"><tr><td data-role="cta-primary" align="center" style="background-color:#FF7A2A;border-radius:999px;padding:15px 30px;width:44%;"><a href="https://www.nottanrop.no/produkter" target="_blank" style="display:block;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;font-weight:bold;color:#1B1108;text-decoration:none;">Handle nøttesmør</a></td></tr></table>
 </td></tr>
-<tr><td style="padding:1px 24px 36px 24px;background-color:#FBF7F3;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="padding:0px 16px 14px 16px;">
-<h2 data-role="headline" style="margin:0 0 8px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Møt oss i helga</h2>
-<p data-role="body-text" style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Vi deler oss i to denne helga, så du finner oss begge steder, begge dager. Kom og smak, slå av en prat og si hei.</p>
+<tr><td style="padding:36px 40px 24px 40px;background-color:#F5E0C6;">
+<p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">SLIK FÅR DU GLASSENE</p>
+<h2 data-role="headline" style="margin:0 0 18px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Sendt, hentet eller levert på døra</h2>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 12px;"><tr><td style="background-color:#FFF1E9;border-radius:16px;padding:18px 22px;">
+<p style="margin:0 0 4px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:20px;line-height:1.3;font-weight:600;color:#5A3A1C;">Med posten</p>
+<p style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:15px;line-height:1.6;color:#5A3A1C;">Vi sender til hele landet.</p>
 </td></tr></table>
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
-<td width="50%" class="col-50" valign="top" style="padding:10px 16px 0px 16px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="background-color:#FFF1E9;border-radius:16px;padding:20px 22px;">
-<p style="margin:0 0 6px;font-family:'DM Mono', 'Courier New', monospace;font-size:12px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">12. OG 13. DESEMBER</p>
-<p style="margin:0 0 4px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:21px;line-height:1.25;font-weight:600;color:#5A3A1C;">Oslos Supermarked</p>
-<p style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:15px;line-height:1.6;color:#5A3A1C;">Vippa, Oslo</p>
-</td></tr></table></td>
-<td width="50%" class="col-50" valign="top" style="padding:10px 16px 0px 16px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="background-color:#FFF1E9;border-radius:16px;padding:20px 22px;">
-<p style="margin:0 0 6px;font-family:'DM Mono', 'Courier New', monospace;font-size:12px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">12. OG 13. DESEMBER</p>
-<p style="margin:0 0 4px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:21px;line-height:1.25;font-weight:600;color:#5A3A1C;">Julemarked på Haneborg Gård</p>
-<p style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:15px;line-height:1.6;color:#5A3A1C;">Drøbak</p>
-</td></tr></table></td>
-</tr></table>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 12px;"><tr><td style="background-color:#FFF1E9;border-radius:16px;padding:18px 22px;">
+<p style="margin:0 0 4px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:20px;line-height:1.3;font-weight:600;color:#5A3A1C;">Gratis henting i Vinterbro</p>
+<p style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:15px;line-height:1.6;color:#5A3A1C;">Velg henting i kassen. Vi sender deg en melding når bestillingen er klar, vanligvis innen et døgn, og du henter den i Nessetveien 75, 1407 Vinterbro.</p>
+</td></tr></table>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 12px;"><tr><td style="background-color:#FFF1E9;border-radius:16px;padding:18px 22px;">
+<p style="margin:0 0 4px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:20px;line-height:1.3;font-weight:600;color:#5A3A1C;">Bor du på Nesodden?</p>
+<p style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:15px;line-height:1.6;color:#5A3A1C;">Denne uka kjører Lubomir ut bestillinger selv, så vi kan levere glassene rett på døra din, gratis. Send oss en melding, eller skriv til <a href="mailto:hei@nottanrop.no" target="_blank" style="color:#5A3A1C;text-decoration:underline;">hei@nottanrop.no</a>, så avtaler vi.</p>
+</td></tr></table>
+</td></tr>
+<tr><td style="padding:40px 40px 36px 40px;background-color:#FBF7F3;">
+<p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">MØT OSS FØR JUL</p>
+<h2 data-role="headline" style="margin:0 0 8px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Julemarked hos Momo</h2>
+<p style="margin:0 0 14px;font-family:'DM Mono', 'Courier New', monospace;font-size:14px;line-height:1.5;letter-spacing:1.5px;color:#E23C2E;">SØNDAG 20. DESEMBER · KL. 11–16</p>
+<p data-role="body-text" style="margin:0 0 0px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Kom og smak, kjøp et siste glass til noen du er glad i, eller bare si hei. Vi vil gjerne takke deg ansikt til ansikt.</p>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:24px auto 0;"><tr><td data-role="cta-primary" align="center" style="background-color:#FF7A2A;border-radius:999px;padding:15px 30px;width:44%;"><a href="https://www.facebook.com/share/1EQDBq5X4t/?mibextid=wwXIfr" target="_blank" style="display:block;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;font-weight:bold;color:#1B1108;text-decoration:none;">Se arrangementet</a></td></tr></table>
 </td></tr>
 <tr><td style="padding:36px 40px 36px 40px;background-color:#F5E0C6;">
 <p style="margin:0 0 10px;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#5A3A1C;">NØTTPOST</p>
 <h2 data-role="headline" style="margin:0 0 14px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:28px;line-height:1.2;font-weight:600;color:#5A3A1C;">Vil du høre fra oss igjen?</h2>
-<p data-role="body-text" style="margin:0;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Vi sender Nøttpost når vi har noe å fortelle: nye smaker, Fjordnotater og en sesongoppskrift eller to. Vi legger deg ikke på lista uten at du selv sier ja.</p>
+<p data-role="body-text" style="margin:0 0 0px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Vi sender Nøttpost når vi har noe å fortelle: nye smaker, Fjordnotater og en sesongoppskrift eller to. Vi legger deg ikke på lista uten at du selv sier ja.</p>
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:24px auto 0;"><tr><td data-role="cta-primary" align="center" style="background-color:#FF7A2A;border-radius:999px;padding:15px 30px;width:44%;"><a href="https://www.nottanrop.no/#Footer-Contact-Form" target="_blank" style="display:block;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;font-weight:bold;color:#1B1108;text-decoration:none;">Ja takk, Nøttpost</a></td></tr></table>
 </td></tr>
 <tr><td style="padding:40px 40px 40px 40px;background-color:#FBF7F3;">
-<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Spleisen står åpen til mandag 14. desember. Kjenner du noen som fortjener et gavekort under treet, <a href="https://www.spleis.no/project/513075" target="_blank" style="color:#5A3A1C;text-decoration:underline;">del den gjerne</a>.</p>
-<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Takk igjen for at du ringte inn. Vi svarer, en skje om gangen.</p>
+<p data-role="body-text" style="margin:0 0 16px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Takk for at du ringte inn da det gjaldt. Vi ønsker deg og dine en riktig god jul, med god tid, varme hender og et glass på bordet.</p>
 <p data-role="body-text" style="margin:0 0 4px;font-family:'DM Sans', Arial, Helvetica, sans-serif;font-size:17px;line-height:1.7;color:#5A3A1C;">Varm hilsen fra fjorden,</p>
 <p style="margin:0 0 18px;font-family:Recoleta, Georgia, 'Times New Roman', serif;font-size:22px;line-height:1.3;font-weight:600;color:#5A3A1C;">Barbora og Lubomir (og sjefssmakeren)</p>
 <p style="margin:0;font-family:'DM Mono', 'Courier New', monospace;font-size:13px;line-height:1.4;letter-spacing:2px;color:#E23C2E;">VED NØTT-NØD – RING OSS.</p>
