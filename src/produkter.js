@@ -12,6 +12,7 @@
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
 const S = "assets/produktunivers/sunntella/nan-hero-sunntella-";
 const C = "assets/produktunivers/cashewdrom/nan-hero-cashewdrom-";
+const P = "assets/produktunivers/pistasjel/nan-hero-pistasjel-";
 
 export const PRODUKTER = {
   mandelykke: {
@@ -165,6 +166,36 @@ export const PRODUKTER = {
         { id: "rom", src: C + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [15, 44.2, 34, 11.07] },
         { id: "glass", src: C + "glass.webp", z: 5, box: [36, 78.5, 26, 19.16] },
+      ],
+    },
+  },
+  pistasjel: {
+    slug: "pistasjel",
+    navn: "Pistasjel",
+    time: "gyllen-time",
+    lys: "gyllen time",
+    aksent: "#B8BE6E",
+    // ornaments from the copy (docs/produktunivers/pistasjel-tekst.md): loose pistachios on the recipe sheet. No hours on
+    // stone: the copy names none
+    pynt: { strø: { src: "assets/nan-ill-pistasj-160.webp", i: { oppskrift: 3 } } },
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    aapning: null,
+    hvile: { fjordplate: [2, 1.5] },
+    himmel: "linear-gradient(180deg, #674349 0%, #c9603f 22%, #f57d35 45%, #fc9e46 100%)",
+    alt: "Gyllen time på svaberget ved Oslofjorden: Helt Nøtta holder et glass Pistasjel opp mot den lave sola, så det grønne lyser. Ved siden av står en croissant på et emaljefat, med smørkniv og åpne pistasjnøtter. På andre siden av vannet går fjorden over i rader av pistasjtrær i Iran.",
+    // sketch B (Svaberg), final 15 Dec, Lego: «b is better glass». One scene per crop (the sky outpainted for each
+    // shape) with the real lettering printed into the jar's label; the jar is cut from the same art onto its own layer,
+    // pixel on pixel, so the label can be swapped without touching the scene. Mobile layers total about 270 KB.
+    format: { desktop: 1600 / 1232, mobil: 752 / 1544 },
+    fokus: { desktop: [100, 0], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "rom", src: P + "svaberg-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: P + "glass-desktop.webp", z: 5, box: [51.73, 34.15, 11.6, 14.2] },
+      ],
+      mobil: [
+        { id: "rom", src: P + "svaberg-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: P + "glass-mobil.webp", z: 5, box: [15.36, 56.14, 20.71, 9.04] },
       ],
     },
   },

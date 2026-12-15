@@ -248,7 +248,7 @@ function check(name, ok, detail) {
         kildeOnHidden: document.querySelectorAll('[data-nan-slot][hidden] .nan-pu-kilde').length,
         gate: [P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, {}), P.aktiv({ hostname: "nottanrop.no", protocol: "https:" }, {}),
           P.aktiv({ hostname: "nottanrop-staging.webflow.io", protocol: "https:" }, {}), P.aktiv({ hostname: "www.nottanrop.no", protocol: "https:" }, { NAN_PU_PAA: true })],
-        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella"), window.NAN_PH_ONLY.indexOf("cashewdrom"), window.NAN_PH_ONLY.indexOf("pistasjel")] : null,
+        ph: window.NAN_PH_ONLY ? [window.NAN_PH_ONLY.indexOf("mandelykke"), window.NAN_PH_ONLY.indexOf("sunntella"), window.NAN_PH_ONLY.indexOf("cashewdrom"), window.NAN_PH_ONLY.indexOf("pistasjel"), window.NAN_PH_ONLY.indexOf("cashewdrom-med-matcha")] : null,
         // rhythm: each shown spine section's paper, and the contrast of its heading and text on it
         ark: [...document.querySelectorAll(".nan-pu-seksjon[data-nan-slot]")].filter((n) => !n.hidden).map((n) => {
           const bg = getComputedStyle(n).backgroundColor, L = P.lysstyrke(bg);
@@ -290,7 +290,7 @@ function check(name, ok, detail) {
         check("no CMS item yet: the template's own sections stay (ingredienser, historie)", f.historie && f.ingredienser, f);
         check("no CMS item yet: no other jar's sections show", !f.time && !f.felt && f.items === 0, f);
         check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
-        check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella, Cashewdrøm), not the others", JSON.stringify(u.ph) === "[-1,-1,-1,0]", u.ph);
+        check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella, Cashewdrøm, Pistasjel), not the others", JSON.stringify(u.ph) === "[-1,-1,-1,-1,0]", u.ph);
       }
       await ctx.close();
       continue;
@@ -302,7 +302,7 @@ function check(name, ok, detail) {
       check("univers: a slot with a source links to it", !!u.kilde && (SLUG !== "mandelykke" || u.kilde[0] === "https://snl.no/mandel") && u.kilde[1] === "Kilde: " + new URL(u.kilde[0]).hostname.replace(/^www\./, "") && u.kilde[2] === "_blank", u.kilde);
       check("univers: hidden slots get no source link", u.kildeOnHidden === 0, u.kildeOnHidden);
       check("gate: off on the live domains, on for staging and when switched on", JSON.stringify(u.gate) === "[false,false,true,true]", u.gate);
-      check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella, Cashewdrøm), not the others", JSON.stringify(u.ph) === "[-1,-1,-1,0]", u.ph);
+      check("gate: produkt-hero.js steps aside for the jars with a world (Mandelykke, Sunntella, Cashewdrøm, Pistasjel), not the others", JSON.stringify(u.ph) === "[-1,-1,-1,-1,0]", u.ph);
       check("rhythm: heading, text and label on every spine sheet reach 4.5:1", u.ark.every((a) => a.slice(2).every((k) => k === null || k >= 4.5)), u.ark);
       // a neighbouring sheet is either the same colour or clearly another one: no near-match that makes a hairline seam
       const rgb = (c) => (String(c).match(/[\d.]+/g) || []).slice(0, 3).map(Number);
