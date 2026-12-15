@@ -168,7 +168,7 @@ b{font-weight:700}
 .tlfbody{position:relative;padding:1.8mm 2.4mm 2.2mm}
 .tape{position:absolute;left:38%;top:-${k === "hoy" ? 1.8 : 1.3}mm;width:${k === "hoy" ? 13 : 9}mm;height:${k === "hoy" ? 3.4 : 2.4}mm;background:rgba(222,206,176,.82);transform:rotate(-5deg);z-index:2;box-shadow:0 .2mm .4mm rgba(58,37,18,.15)}
 .nod{font:600 ${T.body * (k === "lav" ? 1.3 : 1.55)}mm/1.05 "Recoleta",serif}
-.nr{font:500 ${T.body * (k === "lav" ? 1.35 : 1.6)}mm/1.1 "DM Mono";color:var(--ink);text-shadow:.35mm .35mm 0 #e48aa0;letter-spacing:.04em;margin:.6mm 0 1.4mm}
+.nr{font:500 ${T.body * (k === "lav" ? 1.35 : 1.6)}mm/1.1 "DM Mono";color:var(--ink);text-shadow:.35mm .35mm 0 #e48aa0;letter-spacing:.04em;white-space:nowrap;margin:.6mm 0 1.4mm}
 .tlf ul{list-style:none}.tlf li{display:flex;align-items:center;gap:1.4mm;margin:.35mm 0}
 .tlf li svg{width:${T.body * 1.15}mm;height:${T.body * 1.15}mm;flex:none}
 .ekorn{position:absolute;right:${{ hoy: 2.4, mid: 1.8, lav: 1.2, stripe: 1 }[k]}mm;top:${{ hoy: 1.4, mid: 1, lav: .4, stripe: .3 }[k]}mm;width:${{ hoy: 15.5, mid: 10.5, lav: 7.6, stripe: 6.2 }[k]}mm}
