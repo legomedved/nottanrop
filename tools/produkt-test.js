@@ -703,6 +703,14 @@ function check(name, ok, detail) {
       check("nøtteklokka block: settTime(12) mid-drag leaves the block as it was; slipp() parks it at «Klokka 12 ved Oslofjorden.» and MIDT PÅ DAGEN",
         !!for0 && JSON.stringify(midtI) === JSON.stringify(for0) && !!parkert && parkert.linje.startsWith("Klokka 12 ved Oslofjorden. ") && parkert.etikett === "MIDT PÅ DAGEN · 10.30–14.30"
         && parkert.navn === "Cashewdrøm med jordbær", [for0, midtI, parkert]);
+      // the note card (Lego, 15 Dec: «mock looks great, keep it such»): taped, tilted, the zone's accent as its ink;
+      // a new park swaps the card in
+      const kort = await p.evaluate(() => { const b = document.querySelector(".nan-nkl_blokk"), c = getComputedStyle(b), g = getComputedStyle(b.querySelector(".nan-nkl_glassnavn"));
+        return { a: b.style.getPropertyValue("--nk-a").trim(), d: b.style.getPropertyValue("--nk-d").trim(), rot: c.rotate, ny: b.classList.contains("is-ny"),
+          tape: getComputedStyle(b, "::after").content, brudd: [g.overflowWrap, g.wordBreak] }; });
+      check("nøtteklokka card: the jordbær zone's accent as the card's ink, tilted, taped, swapped in on park, the name never broken mid-word",
+        kort.a.toLowerCase() === "#e2506e" && /^#[0-9a-f]{6}$/i.test(kort.d) && kort.d.toLowerCase() !== kort.a.toLowerCase() && /deg/.test(kort.rot) && kort.rot !== "0deg"
+        && kort.tape !== "none" && kort.ny && kort.brudd[0] === "normal" && kort.brudd[1] === "normal", kort);
       await p.clock.fastForward(2600);
       const hjem = await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.tilstand().modus);
       await p.clock.fastForward(1300);

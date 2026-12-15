@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { vinkelNatt, timeFraVinkel, levendeKlokke } from "../src/notteklokka-tid.js";
-import { duotone, lagLys } from "../src/notteklokka-lys.js";
+import { duotone, lagLys, styrke } from "../src/notteklokka-lys.js";
 import { SONER, soneVed, etikett, NOTT_SRC } from "../src/notteklokka-soner.js";
 import { lysVed } from "../src/dagklokka.js";
 import { ryggY, solVed, maaneVed, glitterVed } from "../src/notteklokka-himmel.js";
@@ -266,3 +266,19 @@ const VINDU = JSON.parse(readFileSync(new URL("../src/notteklokka-vindu.json", i
     naerT(rull({ s: 100 }, 40), 5);
   });
 }
+
+test("the light is wide (Lego, 15 Dec: 16/48): full colour 16° each side of the hand, gone by 48°", () => {
+  assert.equal(styrke(0), 1);
+  assert.equal(styrke(16), 1);
+  assert.ok(styrke(17) < 1 && styrke(17) > 0.99);
+  assert.ok(styrke(32) > 0.4 && styrke(32) < 0.6);
+  assert.ok(styrke(47) > 0 && styrke(47) < 0.02);
+  assert.equal(styrke(48), 0);
+});
+
+test("the note card's time stamp reads at 4.5:1 or better in every zone, and stays the accent where it already does", async () => {
+  const { stempel, kontrast } = await import("../src/notteklokka-farge.js");
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  for (const a of ["#FF7A2A", "#E23C2E", "#7FA233", "#E2506E", "#B8BE6E", "#98B8AF"]) assert.ok(kontrast(rgb(stempel(a)), [251, 247, 243]) >= 4.5, a + " → " + stempel(a));
+  assert.equal(stempel("#5A3A1C").toLowerCase(), "#5a3a1c");
+});

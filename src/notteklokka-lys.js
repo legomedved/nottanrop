@@ -11,8 +11,8 @@ const BLEKK = [27, 17, 8]; // #1b1108, brown-darkest: the dark ink, never black
 const PAPIR = [251, 247, 243]; // #fbf7f3, cream: the paper, never white
 const BLEKK_CSS = "#1b1108", PAPIR_CSS = "#fbf7f3", SOL_CSS = "#ff7a2a";
 
-const KJERNE = 8; // degrees each side of the hand in full colour
-const KANT = 30; // degrees each side where the light has fallen to nothing
+const KJERNE = 16; // degrees each side of the hand in full colour (Lego, 15 Dec: wider, "16/48"; was 8)
+const KANT = 48; // degrees each side where the light has fallen to nothing (was 30)
 const HALVERING = 400; // ms: the trail is multiplied by exp(-dt / 400) as time passes
 // The fade is written into the 8-bit trail only in steps of at least 50 ms (1 - k ~ 30/255), so small alphas keep
 // falling at any frame rate instead of rounding back to themselves; the time not yet written is applied when the
@@ -35,7 +35,7 @@ export function duotone(src) {
 }
 
 // strength of the light d degrees from the hand: 1 within the core, smoothstep down to 0 at the edge
-function styrke(d) {
+export function styrke(d) {
   if (d <= KJERNE) return 1;
   if (d >= KANT) return 0;
   const x = (KANT - d) / (KANT - KJERNE);

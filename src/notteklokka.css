@@ -64,13 +64,33 @@
 @keyframes nan-nkl-inn { 0% { transform: scale(0); } 65% { transform: scale(1.15); } 100% { transform: scale(1); } }
 @keyframes nan-nkl-ut { from { transform: none; opacity: 1; } to { transform: translateY(35%) rotate(70deg) scale(.7); opacity: 0; } }
 
-/* the text block: one column, left-aligned; under the clock on a phone */
-.nan-nkl_blokk { width: 100%; max-width: 34em; margin: 4px 0 0; text-align: left; color: #1b1108; }
-.nan-nkl_etikett { margin: 0 0 10px; font: 500 13px/1.3 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
-/* the jar name in the page headings' colour (the jar's Webflow colour mode; brown where there is none), without their print shadow */
-.nan-nkl_glassnavn { margin: 0 0 18px; font: 700 36px/1.05 Recoleta, Fraunces, Georgia, serif; color: var(--_color-schemes---heading, #5a3a1c); text-shadow: none; overflow-wrap: break-word; }
-.nan-nkl_linje { margin: 0; font-size: 1.15rem; line-height: 1.5; }
-.nan-nkl_tid { display: block; margin: 0 0 6px; font: 400 .95rem/1.5 Dmmono, "DM Mono", ui-monospace, monospace; }
+/* the text block as a note card (drypp/hyllekort's mock; Lego, 15 Dec: «mock looks great, keep it such»): lined cream
+   paper with the riso grain, a band and an offset shadow in the zone's accent (--nk-a, its darker step --nk-d, set in
+   parker()), a strip of tape, a slight tilt. Under the clock on a phone. */
+.nan-nkl_blokk { --nk-a: #ff7a2a; --nk-d: #b4561e; position: relative; box-sizing: border-box; max-width: 370px; width: 100%; margin: 18px 0 0;
+  padding: 30px 26px 24px 30px; text-align: left; color: #1b1108;
+  background: repeating-linear-gradient(180deg, transparent 0 23px, rgba(90, 58, 28, .13) 23px 24px) 0 54px / 100% calc(100% - 70px) no-repeat,
+    url(https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/6af9a593636a0bf37f89436b_nan-grain.png) 0 0 / 320px, #fbf7f3;
+  background-blend-mode: normal, soft-light, normal;
+  border: 1.5px solid var(--nk-d); border-radius: 3px; box-shadow: 4px 5px 0 var(--nk-d); rotate: -2deg; transform-origin: 30% 0; }
+.nan-nkl_blokk::before { content: ""; position: absolute; inset: 0 0 auto; height: 9px; background: var(--nk-a); translate: 1px 1px; mix-blend-mode: multiply; border-radius: 2px 2px 0 0; }
+.nan-nkl_blokk::after { content: ""; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: 3deg; background: rgba(236, 214, 180, .88);
+  clip-path: polygon(2% 8%, 6% 0, 12% 9%, 20% 1%, 30% 8%, 42% 0, 55% 7%, 68% 0, 80% 8%, 90% 1%, 98% 6%, 100% 50%, 97% 94%, 90% 100%, 80% 92%, 66% 100%, 52% 93%, 38% 100%, 25% 92%, 12% 100%, 4% 93%, 0 50%); }
+/* a new park swaps the card in: it drops onto the table and settles */
+.nan-nkl_blokk.is-ny { animation: nan-nkl-kort .38s cubic-bezier(.2, .9, .3, 1.25) both; }
+@keyframes nan-nkl-kort { from { transform: translate(14px, -12px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.nan-nkl_etikett { margin: 0 0 6px; font: 500 11px/1.4 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+/* the jar name in the page headings' colour (the jar's Webflow colour mode; brown where there is none), without their print
+   shadow; never broken mid-word («Cashewdrøm med jordbær» wraps between words) */
+.nan-nkl_glassnavn { margin: 0 0 14px; font: 700 clamp(28px, 2.4vw, 36px)/1.02 Recoleta, Fraunces, Georgia, serif; color: var(--_color-schemes---heading, #5a3a1c);
+  text-shadow: none; overflow-wrap: normal; word-break: normal; }
+.nan-nkl_linje { margin: 0; font-size: 1.15rem; line-height: 24px; }
+/* the time as a rubber stamp in the accent, its ink darkened to read (--nk-s, ≥ 4.5:1) */
+.nan-nkl_tid { display: table; margin: 0 0 12px -2px; padding: 5px 9px 4px; font: 500 11.5px/1.3 Dmmono, "DM Mono", ui-monospace, monospace; color: var(--nk-s, #1b1108);
+  border: 1.5px solid currentColor; border-radius: 6px; rotate: 4deg; mix-blend-mode: multiply; translate: 1px 1px;
+  -webkit-mask: url(https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/6af9a593636a0bf37f89436b_nan-grain.png) 0 0 / 180px;
+  mask: url(https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/6af9a593636a0bf37f89436b_nan-grain.png) 0 0 / 180px; }
+@media (max-width: 479px) { .nan-nkl_blokk { rotate: -1deg; width: calc(100% - 12px); margin-left: 6px; margin-right: 6px; } }
 /* the jar link is the text's own colour, so its underline is what marks it as a link (WCAG 1.4.1); (0,2,0) beats Webflow's
    site rule that takes underlines off links */
 .nan-nkl .nan-nkl_linjelenke { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -82,11 +102,11 @@
   .nan-nkl { flex-direction: row; justify-content: center; gap: 48px; }
   .nan-nkl_scene { max-width: none; padding: 64px; }
   .nan-nkl_ur { width: clamp(320px, min(calc(62vw - 240px), calc(100vh - 270px)), 640px); }
-  .nan-nkl_blokk { width: 22em; max-width: none; margin: 0; flex: none; }
-  .nan-nkl_glassnavn { font-size: 46px; }
+  .nan-nkl_blokk { width: 370px; margin: 0; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nan-nkl_strek { transition: none; }
   .nan-nkl_nott img.is-inn, .nan-nkl_nott img.is-ut { animation: none; }
   .nan-nkl_viser.is-sett-a, .nan-nkl_viser.is-sett-b { animation: none; }
+  .nan-nkl_blokk.is-ny { animation: none; }
 }

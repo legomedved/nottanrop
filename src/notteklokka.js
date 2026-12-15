@@ -29,6 +29,7 @@ import { lagLys } from "./notteklokka-lys.js";
 import { klokkeLinje } from "./klokke-tekst.js";
 import { SONER, soneVed, etikett, NOTT_SRC } from "./notteklokka-soner.js";
 import { bane, ved, rull } from "./notteklokka-bane.js";
+import { moerk, stempel } from "./notteklokka-farge.js";
 
 // The approved art, under the site's base: the painted face (already turned, so no code rotation), the case, and the
 // two sprites the canvas light draws over the sky (the moon by night, the glitter on the water by day; the sun is drawn
@@ -400,6 +401,15 @@ function bygg(mount, egenSlug, base, opts, dod) {
   function parker() {
     if (stoppet) return;
     const h = hvorNaa(ms()), z = soneVed(h.time), ln = klokkeLinje(h.time, h.hhmm, egenSlug, h.titt ? "titt" : "naa");
+    // the note card takes the zone's accent; a new zone swaps the card in (reduced motion: the CSS drops the animation)
+    if (blokk.dataset.sone !== z.slug) {
+      const forste = !blokk.dataset.sone;
+      blokk.dataset.sone = z.slug;
+      blokk.style.setProperty("--nk-a", z.aksent);
+      blokk.style.setProperty("--nk-d", moerk(z.aksent));
+      blokk.style.setProperty("--nk-s", stempel(z.aksent));
+      if (!forste) { blokk.classList.remove("is-ny"); void blokk.offsetWidth; blokk.classList.add("is-ny"); }
+    }
     sett(etikettP, etikett(z));
     sett(glassP, z.navn);
     sett(tid, ln.tid);
