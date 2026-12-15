@@ -15,20 +15,23 @@ const url = (f) => "file://" + f;
 const font = (pkg, f) => url(path.join(ROOT, "node_modules/@fontsource", pkg, "files", f));
 const recoletaFile = path.join(ROOT, "fonts-local", "Recoleta-SemiBold.otf"); // licensed, git-ignored
 
-/* Sizes in mm. Jars from bricol.sk (read 15 Dec 2026). Width = circumference − 16 mm: a 12 mm seal strip plus
-   2 mm air each side (Lego, 15 Dec: strip 10–15 mm, label covers as much of the jar as it can).
-   Heights: new series from v8, old series from the 1 Dec engine — not yet measured on a jar (`anslag`). */
-const SEGL = 16;
+/* Sizes in mm, from Bricol's technical drawings (bricol.sk product images, read 15 Dec 2026).
+   Width = circumference of the glass BODY − 16 mm: a 12 mm seal strip plus 2 mm air each side (Lego, 15 Dec).
+   Height = the straight label panel − 3 mm (1.5 mm air top and bottom). Panel values marked ≈ are measured
+   off the drawing's scale (Kaviár, Sturz 0.435) or inferred from the sibling jars (Organic 0.41); the rest are
+   dimensioned on the drawing. The Sturz jars' bodies are narrower than their finish: Ø63.2 (0.277), Ø77.3 (0.435). */
+const SEGL = 16, LUFT = 3;
 const omkrets = (d) => Math.round((Math.PI * d - SEGL) * 2) / 2;
 const STR = {
-  700: { d: 85.4, H: 154.8, b: omkrets(85.4), h: 127, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
-  400: { d: 85.4, H: 94.5, b: omkrets(85.4), h: 67, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
-  250: { d: 85.4, H: 68.9, b: omkrets(85.4), h: 44, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
-  120: { d: 69.3, H: 53.2, b: omkrets(69.3), h: 31, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
-  350: { d: 82, H: 114.5, b: omkrets(82), h: 78, serie: "gammel", anslag: true, glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø82 × 114,5" },
-  230: { d: 70, H: 113, b: omkrets(70), h: 78, serie: "gammel", anslag: true, glass: "Sturz Rovný 0.277 T.O. 66 · Ø70 × 113" },
-  85: { d: 59.8, H: 60, b: omkrets(59.8), h: 34, serie: "gammel", anslag: true, glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
+  700: { d: 85.4, H: 154.8, panel: 126.5, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
+  400: { d: 85.4, H: 94.5, panel: 66, anslag: true, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
+  250: { d: 85.4, H: 68.9, panel: 42.9, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
+  120: { d: 69.3, H: 53.2, panel: 28.8, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
+  350: { d: 77.3, H: 114.5, panel: 93, anslag: true, serie: "gammel", glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø77,3 × 114,5" },
+  230: { d: 63.2, H: 113, panel: 87.4, serie: "gammel", glass: "Sturz Rovný 0.277 T.O. 66 · Ø63,2 × 113" },
+  85: { d: 59.8, H: 60, panel: 40.6, anslag: true, serie: "gammel", glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
 };
+for (const s of Object.values(STR)) { s.b = omkrets(s.d); s.h = Math.floor((s.panel - LUFT) * 2) / 2; }
 // layout class by label height
 /* EU 1169/2011 art. 13(2) + Annex I(10): for a cylinder the "largest surface" is 40 % of height × circumference.
    Under 80 cm² the mandatory text needs x-height ≥ 0.9 mm, else ≥ 1.2 mm. */
@@ -205,9 +208,13 @@ ${k === "lav" ? `
 .vekt{left:${s.b * .45}mm;bottom:2.6mm}
 .sticker{width:${s.h * .3}mm;left:${s.b * .37}mm;bottom:2mm}` : ""}
 ${k === "stripe" ? `
-.info{left:${M}mm;top:${M * .7}mm;width:${s.b * .38}mm;--kol:${kol}}.mitte{top:1.4mm}
+.info{left:${M}mm;top:${M * .7}mm;width:${s.b * (s.h < 30 ? .34 : .38)}mm;--kol:${kol}}.mitte{top:1.4mm}
+${s.h < 30 ? `
+.ean{right:${M}mm;top:${M * .7}mm;bottom:${M * .7}mm;width:30mm;height:auto}
+.mitte,.vekt{left:${(M + s.b * .34 + s.b - M - 32 - 52) / 2}mm!important}.logo .m{display:none}.liten{padding:1.1mm 1.8mm 1mm}.liten p{margin:0 0 .5mm;line-height:1.16}.liten .pill{margin-bottom:.4mm;padding:.4mm 1.6mm .3mm}
+.tlf{top:auto;bottom:${M * .7}mm;right:${M + 32}mm;width:52mm;` : `
 .ean{right:${M}mm;top:${M * .7}mm;width:${Math.max(30, s.b * .2)}mm;height:${s.h * .38}mm}
-.tlf{top:auto;bottom:${M}mm;width:${s.b * .36}mm;font-size:${T.body * .92}mm;z-index:3}.tlfbody{padding:.7mm 1.4mm .8mm}.tlfhead{padding:.45mm 1.4mm;font-size:${T.mono * .8}mm}
+.tlf{top:auto;bottom:${M}mm;width:${s.b * .36}mm;`}font-size:${T.body * .92}mm;z-index:3}.tlfbody{padding:.7mm 1.4mm .8mm}.tlfhead{padding:.45mm 1.4mm;font-size:${T.mono * .8}mm}
 .vekt{left:${s.b * .5}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
 .sticker{display:none}` : ""}
 </style></head><body data-k="${k}" data-xmin="${xMin(s)}">
@@ -245,8 +252,8 @@ ${ean}
       await pg.evaluate(() => {
         const W = innerWidth, m = document.querySelector(".mitte"), n = document.querySelector(".navn"), sm = document.querySelector(".smak");
         const info = document.querySelector(".info").getBoundingClientRect();
-        const right = document.querySelector(document.body.dataset.k === "stripe" ? ".ean" : ".tlf").getBoundingClientRect();
-        const room = 2 * Math.min(W / 2 - info.right, right.left - W / 2) - 12; // ≈ 3 mm air on each side
+        const right = [".tlf", ".ean"].map((q) => document.querySelector(q).getBoundingClientRect()).filter((r) => r.top < innerHeight * .6).sort((x, y) => x.left - y.left)[0];
+        const c = parseFloat(getComputedStyle(m).left), room = 2 * Math.min(c - info.right, right.left - c) - 12; // ≈ 3 mm air on each side
         m.style.maxWidth = room + "px";
         for (let i = 0; i < 40 && Math.max(n.scrollWidth, sm ? sm.scrollWidth : 0) > room; i++) {
           for (const e of [n, sm]) if (e) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.97 + "px";
@@ -286,7 +293,7 @@ ${ean}
       await pg.screenshot({ path: png });
       await pg.close();
       fs.unlinkSync(f);
-      made.push(`${id} ${gram} g · ${s.b} × ${s.h} mm${s.anslag ? " (mål anslått)" : ""}${feil.length ? "  !! " + feil.join(", ") : ""}`);
+      made.push(`${id} ${gram} g · ${s.b} × ${s.h} mm${s.anslag ? " (panel ≈, fra tegning)" : ""}${feil.length ? "  !! " + feil.join(", ") : ""}`);
     }
   }
   await b.close();
