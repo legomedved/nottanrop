@@ -510,7 +510,10 @@ function check(name, ok, detail) {
     return { ur: r(u), ring: ring && r(ring), nott: n ? r(n.getBoundingClientRect()) : null, blokk: b ? r(b.getBoundingClientRect()) : null, iw: innerWidth,
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, scene: r(sc), innhold: { l: Math.round(innhold.l), r: Math.round(innhold.r) }, sceneInne: sc.left >= innhold.l - 0.5 && sc.right <= innhold.r + 0.5,
       seksjonB: (() => { const t = k.closest('[data-nan-slot="time"]'); return t ? Math.round(t.getBoundingClientRect().bottom) : null; })(),
-      navn: (() => { const g = k.querySelector("p.nan-nkl_glassnavn"), c = g && getComputedStyle(g); return c ? { farge: c.color, skygge: c.textShadow } : null; })() };
+      navn: (() => { const g = k.querySelector("p.nan-nkl_glassnavn"), c = g && getComputedStyle(g); return c ? { farge: c.color, skygge: c.textShadow } : null; })(),
+      // the page headings' colour: Webflow's per-jar colour mode (--_color-schemes---heading) where the page has one
+      overskrift: (() => { const v = getComputedStyle(k).getPropertyValue("--_color-schemes---heading").trim(); if (!v) return null;
+        const h = document.createElement("span"); h.style.color = "var(--_color-schemes---heading)"; k.append(h); const f = getComputedStyle(h).color; h.remove(); return f; })() };
   });
   const blokkPlass = {};
   // the hit probe for an arc (window.__buetreff, added to the contexts that probe the ring): at the arc's middle and 11 px either side along its
@@ -743,7 +746,9 @@ function check(name, ok, detail) {
   // the jar name in the block wears the page headings' brown, without their print shadow (Lego, 14 Dec: «yes»)
   if (blokkPlass.desktop || blokkPlass.mobil) {
     const navn = [blokkPlass.desktop, blokkPlass.mobil].filter(Boolean).map((x) => x.navn);
-    check("nøtteklokka block: the jar name is brown #5a3a1c, no text shadow", navn.every((n) => !!n && n.farge === "rgb(90, 58, 28)" && n.skygge === "none"), navn);
+    const ventet = (x) => x.overskrift || "rgb(90, 58, 28)";
+    check("nøtteklokka block: the jar name wears the page headings' colour (brown #5a3a1c without a colour mode), no text shadow",
+      [blokkPlass.desktop, blokkPlass.mobil].filter(Boolean).every((x) => !!x.navn && x.navn.farge === ventet(x) && x.navn.skygge === "none"), navn.map((n, i) => [n, ventet([blokkPlass.desktop, blokkPlass.mobil].filter(Boolean)[i])]));
   }
   // desktop: the clock section ends 40–100 px below the ring (was 184 px: the scene's 64 px plus the section's 120 px), so the
   // clock and the cards under it read as one run (Lego, 14 Dec: «yes»)
@@ -789,6 +794,8 @@ function check(name, ok, detail) {
         const ov = (sel) => { const n = document.querySelector(sel); return n ? getComputedStyle(n).overflow : null; };
         return { regel: [...document.querySelectorAll("style")].some((s) => s.textContent === "svg:not(:root){overflow:hidden}a{text-decoration:none}"),
           lenke: (() => { const a = document.querySelector(".nan-nkl_linjelenke:not([hidden])"); return a ? getComputedStyle(a).textDecorationLine : null; })(),
+          navnModus: (() => { const g = document.querySelector("p.nan-nkl_glassnavn"); if (!g) return null; const r = document.documentElement.style;
+            r.setProperty("--_color-schemes---heading", "#663010"); const f = getComputedStyle(g).color; r.removeProperty("--_color-schemes---heading"); return f; })(),
           overflow: { buer: ov("svg.nan-nkl_buer"), prikker: ov("svg.nan-nkl_prikker"), viser: ov("svg.nan-nkl_viser") },
           treff: [...document.querySelectorAll("a.nan-nkl_bue")].map((a) => [a.dataset.slug, window.__buetreff(a)]) };
       });
@@ -797,6 +804,7 @@ function check(name, ok, detail) {
       // Webflow's site CSS takes the underline off links (a { text-decoration: none }); the line's jar link is the text's own
       // colour, so the underline is what marks it as a link (WCAG 1.4.1), and it must survive that rule
       check("nøtteklokka block: the line's jar link stays underlined against Webflow's a { text-decoration: none }", r.lenke === "underline", r.lenke);
+      check("nøtteklokka block: the jar name follows the jar's heading colour mode (--_color-schemes---heading #663010 → rgb(102, 48, 16))", r.navnModus === "rgb(102, 48, 16)", r.navnModus);
     }
     await ctx.close();
   }
