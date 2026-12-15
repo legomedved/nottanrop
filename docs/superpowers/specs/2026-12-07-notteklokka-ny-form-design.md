@@ -111,3 +111,7 @@ After review, on Lego's picks (staging only, pinned at 0d1da35; local 193 checks
   shadow to the lower right, and slightly uneven hand-set sizes (larger at 00, 06, 12 and 18). Lego: «lets go with B».
 - The hand is an enamel almond on a thin stem with a nut counterweight and a cream bead pivot, drawn at 95 % so its tip
   clears the top stud by 2.3 units. Lego: «c - 5% smaller so it does not touch the dots, let it breathe».
+- The jar name in the block takes the page headings' colour, `var(--_color-schemes---heading, #5a3a1c)`: Webflow's per-jar
+  colour mode (#663010 on Mandelykke), brown where a page has none, no print shadow. At 1100 px and up the clock section
+  drops its bottom padding, so the ring sits 144 px above the cards' first line instead of 264 px. Lego, 14 Dec: «yes».
+  Pinned at c1c59db; local 196 checks, staging 175.
