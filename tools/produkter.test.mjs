@@ -50,3 +50,27 @@ test("Mandelykke: the branch is its own layer, so Helt Nøtta can jump onto it",
   const [w, h] = size(path.join(ROOT, p.hopp.src));
   assert.ok(Math.abs(w / h - p.hopp.w / p.hopp.h) < 0.01, "hopp ratio");
 });
+
+// matcha B (morning fog, the stone mill at the window) and jordbær B (midsummer noon on the Nesodden ferry), Lego 15 Dec:
+// «matcha b jordbær b» … «fix the jars according to the organic shape from bricol». Built like Pistasjel: one scene per
+// crop, and the jar cut onto its own layer pixel on pixel (blank label until the final labels land)
+for (const [slug, time] of [["cashewdrom-med-matcha", "morgentaake"], ["cashewdrom-med-jordbaer", "midtsommer-middag"]]) {
+  test(`${slug} has its world, with the jar on its own layer`, () => {
+    const p = PRODUKTER[slug];
+    assert.ok(p, "no entry for " + slug);
+    assert.equal(p.slug, slug);
+    assert.equal(p.time, time);
+    for (const crop of ["desktop", "mobil"]) {
+      assert.deepEqual(p.lag[crop].map((l) => l.id), ["rom", "glass"], crop);
+      const rom = p.lag[crop][0], [w, h] = size(path.join(ROOT, rom.src));
+      assert.deepEqual(rom.box, [0, 0, 100, 100]);
+      assert.ok(Math.abs(p.format[crop] - w / h) < 0.002, `${crop} format ${p.format[crop]} vs art ${w / h}`);
+      const g = p.lag[crop][1], [gw, gh] = size(path.join(ROOT, g.src));
+      assert.ok(Math.abs((g.box[2] * w) / (g.box[3] * h) - gw / gh) < 0.02, `${crop} jar box ratio`);
+      assert.ok(g.z > rom.z, crop + ": jar under the room");
+    }
+    assert.match(p.alt, /Helt Nøtta/);
+    // never imply Norwegian berries (they are grown in Slovakia): the alt names the fjord, not the berries' origin
+    if (slug.endsWith("jordbaer")) assert.doesNotMatch(p.alt, /norske jordbær|jordbær fra Norge/i);
+  });
+}

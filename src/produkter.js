@@ -13,6 +13,8 @@ const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
 const S = "assets/produktunivers/sunntella/nan-hero-sunntella-";
 const C = "assets/produktunivers/cashewdrom/nan-hero-cashewdrom-";
 const P = "assets/produktunivers/pistasjel/nan-hero-pistasjel-";
+const M = "assets/produktunivers/cashewdrom-med-matcha/nan-hero-matcha-";
+const J = "assets/produktunivers/cashewdrom-med-jordbaer/nan-hero-jordbaer-";
 
 export const PRODUKTER = {
   mandelykke: {
@@ -204,6 +206,63 @@ export const PRODUKTER = {
       mobil: [
         { id: "rom", src: P + "svaberg-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: P + "glass-mobil.webp", z: 5, box: [15.36, 56.14, 20.71, 9.04] },
+      ],
+    },
+  },
+  "cashewdrom-med-matcha": {
+    slug: "cashewdrom-med-matcha",
+    navn: "Cashewdrøm med matcha",
+    time: "morgentaake",
+    lys: "morgentåke",
+    aksent: "#7FA233",
+    // the page sections wait for their sourced copy (none written yet): the hero and the hour only
+    slots: ["hero", "time"],
+    aapning: null,
+    himmel: "linear-gradient(180deg, #c4d1c0 0%, #dfe4d9 55%, #eef0e8 100%)",
+    alt: "Morgentåke ved Oslofjorden: Helt Nøtta smaker på matchakremen fra steinkverna, med et glass Cashewdrøm med matcha, en skål cashewnøtter og en matchavisp på bordet. I vinduet ligger tefeltene i tåke.",
+    // sketch B (morning fog, the stone mill at the window), Lego 15 Dec: «matcha b»; the jar redrawn as the wide, straight
+    // Bricol jar with the deep copper twist lid («now its better on matcha»). Desktop is outpainted to about 1.3:1 (plain wall
+    // left and above), like Cashewdrøm and Pistasjel, so the scene sits right of the text column when the shop block makes
+    // the hero tall; mobile is outpainted upward to calm wall for the text. The jar is cut from the same art onto its own
+    // layer, pixel on pixel: its label is blank until the final labels land (session «Final labels across sizes»), then
+    // only the two glass files change. Mobile layers about 218 KB.
+    format: { desktop: 1600 / 1229, mobil: 752 / 1548 },
+    fokus: { desktop: [100, 100], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "rom", src: M + "morgentaake-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: M + "glass-desktop.webp", z: 5, box: [61.56, 67.37, 9.62, 14.73] },
+      ],
+      mobil: [
+        { id: "rom", src: M + "morgentaake-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: M + "glass-mobil.webp", z: 5, box: [36.44, 82.17, 20.21, 11.56] },
+      ],
+    },
+  },
+  "cashewdrom-med-jordbaer": {
+    slug: "cashewdrom-med-jordbaer",
+    navn: "Cashewdrøm med jordbær",
+    time: "midtsommer-middag",
+    lys: "midt på dagen",
+    aksent: "#E2506E",
+    slots: ["hero", "time"],
+    aapning: null,
+    himmel: "linear-gradient(180deg, #8ccde6 0%, #bfe2ef 55%, #eaf6fa 100%)",
+    alt: "Midtsommer, midt på dagen, på Nesoddferja inn mot Oslo: Helt Nøtta står ved rekka i baugen og holder opp et glass Cashewdrøm med jordbær. Bak ham ligger en vaffel med rosa krem på benken, og over fjorden ser vi Rådhuset.",
+    // sketch B (midsummer noon on the Nesodden ferry, which only sails Nesoddtangen–Oslo), Lego 15 Dec: «jordbær b»; the
+    // lid widened to the jar's diameter («better now»). Built like matcha: desktop outpainted to about 1.3:1 (sky and sea
+    // to the left), mobile outpainted upward to open sky; the source's thin print border is cropped off before each
+    // outpaint, or it shows as a seam. Blank label until the final labels land. Mobile layers about 317 KB.
+    format: { desktop: 1600 / 1229, mobil: 752 / 1555 },
+    fokus: { desktop: [100, 100], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "rom", src: J + "ferje-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: J + "glass-desktop.webp", z: 5, box: [63.69, 47.27, 8.19, 12.45] },
+      ],
+      mobil: [
+        { id: "rom", src: J + "ferje-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: J + "glass-mobil.webp", z: 5, box: [23.27, 64.76, 17.29, 9.77] },
       ],
     },
   },
