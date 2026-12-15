@@ -15,24 +15,27 @@ const url = (f) => "file://" + f;
 const font = (pkg, f) => url(path.join(ROOT, "node_modules/@fontsource", pkg, "files", f));
 const recoletaFile = path.join(ROOT, "fonts-local", "Recoleta-SemiBold.otf"); // licensed, git-ignored
 
-/* Sizes in mm. Jars from bricol.sk (read 15 Dec 2026). Width = circumference − 28.5 mm, the gap v8 leaves on the
-   new jars (400 g: π·85.4 − 240 = 28.3; 120 g: π·69.3 − 189 = 28.7). New heights from v8; old heights from the
-   1 Dec engine (art/etiketter/etiketter.js) — not measured on a jar, so `anslag` stays until checked. */
+/* Sizes in mm. Jars from bricol.sk (read 15 Dec 2026). Width = circumference − 16 mm: a 12 mm seal strip plus
+   2 mm air each side (Lego, 15 Dec: strip 10–15 mm, label covers as much of the jar as it can).
+   Heights: new series from v8, old series from the 1 Dec engine — not yet measured on a jar (`anslag`). */
+const SEGL = 16;
+const omkrets = (d) => Math.round((Math.PI * d - SEGL) * 2) / 2;
 const STR = {
-  700: { b: 240, h: 127, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
-  400: { b: 240, h: 67, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
-  250: { b: 240, h: 44, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
-  120: { b: 189, h: 31, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
-  350: { b: 229, h: 78, serie: "gammel", anslag: true, glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø82 × 114,5" },
-  230: { b: 191, h: 78, serie: "gammel", anslag: true, glass: "Sturz Rovný 0.277 T.O. 66 · Ø70 × 113" },
-  85: { b: 159, h: 34, serie: "gammel", anslag: true, glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
+  700: { b: omkrets(85.4), h: 127, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
+  400: { b: omkrets(85.4), h: 67, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
+  250: { b: omkrets(85.4), h: 44, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
+  120: { b: omkrets(69.3), h: 31, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
+  350: { b: omkrets(82), h: 78, serie: "gammel", anslag: true, glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø82 × 114,5" },
+  230: { b: omkrets(70), h: 78, serie: "gammel", anslag: true, glass: "Sturz Rovný 0.277 T.O. 66 · Ø70 × 113" },
+  85: { b: omkrets(59.8), h: 34, serie: "gammel", anslag: true, glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
 };
 // layout class by label height
 const klasse = (h) => (h >= 100 ? "hoy" : h >= 60 ? "mid" : h >= 40 ? "lav" : "stripe");
 
 const NUT = ["Energi", "Fett", "– hvorav mettede fettsyrer", "Karbohydrat", "– hvorav sukkerarter", "Kostfiber", "Protein", "Salt"];
 const NUTK = ["energi", "fett", "mettede", "karbohydrat", "sukkerarter", "fiber", "protein", "salt"];
-const OPPB = "Oppbevares i romtemperatur, ikke i kjøleskap. Holdbar 12 mnd. uåpnet, ca. 3 mnd. etter åpning.";
+const OPPB = "Oppbevares i romtemperatur, helst 18–22 °C, unna direkte sol."; // Lego 15 Dec
+const HOLDBAR = "Holdbar 12 mnd. uåpnet.";
 const ADR = { web: "nottanrop.no", adr: "Nessetveien 75, 1407 Vinterbro", firma: "Ramen &amp; Pho AS", org: "org.nr. 827 387 932", tlf: "929 70 305" };
 
 function ean13(code) {
@@ -87,7 +90,7 @@ function etikett(id, p, gram) {
             return `<div class="pill">Næring · per 100 g</div><div class="tab3">${kol === 3 ? `${cell(0, "e e2")}${cell(7, "")}${rest}` : `${cell(0, "e")}${rest}${cell(7, "f s")}`}</div>`;
           })())
     : `<span class="utkast">NÆRINGSINNHOLD MANGLER – analyse</span> `;
-  const oppb = p.oppbevaring || OPPB;
+  const oppb = `${p.oppbevaring || OPPB} ${HOLDBAR}`;
   const info = (k === "hoy" || k === "mid")
     ? `<div class="panel info"><div class="pill">Ingredienser</div><p>${p.ingredienser} ${p.allergener}</p>${naering}
        <p class="oppb">${oppb}</p>${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}${stempel(id + gram)}</div>`
@@ -212,7 +215,7 @@ ${info}
 ${k === "stripe" ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
 ${kontakt}
 <img class="sticker" src="${url(sticker)}">
-<div class="vekt">${gram} g</div>
+<div class="vekt">${(p.vekt && p.vekt[gram]) || gram} g</div>
 ${ean}
 <div class="grain"></div>
 </body></html>`;

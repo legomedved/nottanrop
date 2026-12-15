@@ -33,6 +33,7 @@ module.exports = {
     allergener: "Kan inneholde spor av andre <b>nøtter</b>.",
     naering: ["2537 kJ / 613 kcal", "50,7 g", "28,9 g", "22,9 g", "11,2 g", "8,8 g", "11,8 g", "0,19 g"],
     opprinnelse: "Cashewnøtter fra Vietnam",
+    oppbevaring: "Oppbevares i romtemperatur, helst 18–22 °C, unna direkte sol. Vil du ha den fastere, sett den kaldt før servering.",
     sticker: "cashew",
   },
   jordbaer: {
@@ -43,6 +44,7 @@ module.exports = {
     allergener: "Kan inneholde spor av andre <b>nøtter</b>, <b>peanøtter</b> og <b>sesam</b>.",
     naering: ["2409 kJ / 581 kcal", "46,0 g", "26,0 g", "25,7 g", "15,1 g", "9,4 g", "11,4 g", "0,30 g"],
     opprinnelse: "Cashewnøtter fra Vietnam, jordbær fra EU",
+    oppbevaring: "Oppbevares i romtemperatur, helst 18–22 °C, unna direkte sol. Vil du ha den fastere, sett den kaldt før servering.",
     sticker: "jordbaer",
     gtin: { 120: "7090071940414", 250: "7090071940421", 400: "7090071940438" }, // from v8
   },
@@ -54,6 +56,7 @@ module.exports = {
     allergener: "Kan inneholde spor av andre <b>nøtter</b>, <b>peanøtter</b> og <b>sesam</b>. Inneholder litt koffein.",
     naering: ["2508 kJ / 606 kcal", "49,8 g", "28,3 g", "22,5 g", "11,0 g", "9,4 g", "12,2 g", "0,30 g"],
     opprinnelse: "Cashewnøtter fra Vietnam, matcha fra Japan",
+    oppbevaring: "Oppbevares i romtemperatur, helst 18–22 °C, unna direkte sol. Vil du ha den fastere, sett den kaldt før servering.",
     sticker: "matcha",
   },
   pistasjel: {
@@ -64,6 +67,8 @@ module.exports = {
     allergener: "Kan inneholde spor av andre <b>nøtter</b>.",
     naering: ["2480 kJ / 598 kcal", "46,9 g", "9,1 g", "21,7 g", "12,8 g", "8,8 g", "18,0 g", "0,31 g"],
     opprinnelse: "Pistasjnøtter fra Iran",
+    oppbevaring: "Oppbevares i romtemperatur, unna varme. Stivner i kulde.",
+    vekt: { 85: 100 }, // Lego: Pistasjel fills the Kaviár jar to 100 g
     sticker: "pistasj",
   },
   kastanjetta: {
@@ -83,7 +88,7 @@ module.exports = {
     allergener: "Kan inneholde spor av andre <b>nøtter</b>.",
     naering: null, opprinnelse: "Valnøtter fra Slovakia",
     sticker: "valnott",
-    oppbevaring: "Oppbevares kjølig og mørkt. Etter åpning: i kjøleskap.",
+    oppbevaring: "Oppbevares kjølig og mørkt. Etter åpning: i kjøleskap.", // from the 2027 labels; Lego to confirm vs the room-temperature rule
   },
   chillimangaro: {
     navn: "Chillimangaro", betegnelse: "Mandelkrem med mango og chili",
