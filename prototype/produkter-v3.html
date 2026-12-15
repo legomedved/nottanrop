@@ -108,17 +108,17 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .kj-glass img{width:100%;height:auto}
 .kj{--kc:#e23c2e;--ki:#5A3A1C}
 .krukke{position:relative;align-self:center;aspect-ratio:1;margin:1.2rem;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 58%,#FBF7F3 0 52%,transparent 53%)}
-.krukke-knapp{position:absolute;inset:0;width:100%;padding:8% 14% 4%;background:none;border:0;cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .5s .35s}
+.krukke-knapp{position:absolute;inset:0;width:100%;padding:9% 15% 11%;background:none;border:0;cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .5s .35s}
 .krukke-svg{width:100%;height:100%;overflow:visible}
 .krukke .smor{fill:var(--ki);transition:fill .4s}.krukke .bånd{fill:var(--kc);transition:fill .4s}
-.et-navn{font:800 22px var(--display);fill:#1B1108;letter-spacing:-.02em}.et-merke{font:500 9px var(--mono);fill:#5A3A1C;letter-spacing:2px}
+.et-navn{font:800 68px var(--display);fill:#1B1108;letter-spacing:-1.5px}.et-merke{font:500 18px var(--mono);fill:#5A3A1C;letter-spacing:5px}
 .krukke .lokk{transform-box:fill-box;transform-origin:50% 50%;animation:vrikk 3.2s 1.5s infinite;transition:transform .55s cubic-bezier(.3,1.3,.5,1),opacity .4s .2s}
 @keyframes vrikk{0%,82%,100%{transform:none}86%{transform:rotate(-5deg)}90%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}
-.krukke-knapp:hover .lokk{transform:translateY(-6px) rotate(-6deg);animation:none}
+.krukke-knapp:hover .lokk{transform:translateY(-16px) rotate(-6deg);animation:none}
 .pil{position:absolute;right:4%;top:9%;width:34%;display:flex;flex-direction:column;align-items:flex-end;transform:rotate(6deg);pointer-events:none;transition:opacity .3s}
 .pil svg{width:100%;height:auto}.pil b{font:500 .78rem/1 var(--mono);color:var(--ink);background:var(--orange);border:2px solid var(--ink);border-radius:999px;padding:.3rem .55rem;box-shadow:2px 3px 0 var(--ink);white-space:nowrap;margin-top:-.2rem}
 /* opened: the lid spins off, the camera falls into the mouth of the jar */
-.krukke[data-open=true] .lokk{animation:none;transform:translate(70px,-150px) rotate(-200deg);opacity:0}
+.krukke[data-open=true] .lokk{animation:none;transform:translate(170px,-380px) rotate(-200deg);opacity:0}
 .krukke[data-open=true] .pil{opacity:0}
 .krukke[data-open=true] .krukke-knapp{transform:scale(4.2) translateY(22%);opacity:0;pointer-events:none}
 .inni{position:absolute;inset:6%;border-radius:50%;display:block;clip-path:circle(0% at 50% 30%);transition:clip-path .7s .45s cubic-bezier(.6,0,.2,1);
@@ -346,27 +346,34 @@ function lagSider(){
   const INNI={'mandelykke':'#C08A55','sunntella':'#5A3A1C','cashewdrom':'#EFE2C8','cashewdrom-med-jordbaer':'#E9A0AE','cashewdrom-med-matcha':'#A9BF6A','pistasjel':'#B9B46A'};
   kj.innerHTML=`<div class="krukke" data-open="false">
       <button type="button" class="krukke-knapp" aria-label="Skru opp lokket og se en oppskrift">
-        <svg class="krukke-svg" viewBox="0 0 200 250" aria-hidden="true">
-          <defs><pattern id="kj-raster" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".8" fill="#1B1108"/></pattern>
-            <clipPath id="kj-kropp"><rect x="30" y="66" width="140" height="166" rx="28"/></clipPath></defs>
-          <ellipse cx="104" cy="238" rx="72" ry="8" fill="#1B1108" opacity=".22"/>
+        <svg class="krukke-svg" viewBox="262 360 476 568" aria-hidden="true">
+          <defs><pattern id="kj-raster" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.3" fill="#1B1108"/></pattern>
+            <pattern id="kj-raster-fin" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#1B1108"/></pattern>
+            <linearGradient id="kj-kobber" x1="0" x2="1"><stop offset="0" stop-color="#9A4E26"/><stop offset=".22" stop-color="#E9A56C"/><stop offset=".38" stop-color="#C9763F"/><stop offset=".78" stop-color="#A8582B"/><stop offset="1" stop-color="#6E3418"/></linearGradient>
+            <clipPath id="kj-kropp"><path d="M282 538c0-14 10-22 26-24h384c16 2 26 10 26 24v318c0 30-22 50-52 50H334c-30 0-52-20-52-50z"/></clipPath></defs>
+          <ellipse cx="510" cy="912" rx="250" ry="16" fill="#1B1108" opacity=".2"/>
           <g class="kropp">
-            <rect x="30" y="66" width="140" height="166" rx="28" fill="#FBF7F3" opacity=".55"/>
             <g clip-path="url(#kj-kropp)">
-              <path class="smor" d="M30 96c22-10 40 6 62-2s38-10 78 2V232H30z"/>
-              <rect x="30" y="66" width="140" height="166" fill="url(#kj-raster)" opacity=".16"/>
-              <rect x="44" y="76" width="12" height="140" rx="6" fill="#FBF7F3" opacity=".55"/>
+              <rect class="smor" x="270" y="500" width="460" height="420"/>
+              <path d="M270 556c70-18 120 8 190-2s140-22 270 2V500H270z" fill="#FBF7F3" opacity=".55"/>
+              <rect x="270" y="500" width="460" height="420" fill="url(#kj-raster)" opacity=".14"/>
+              <rect x="306" y="560" width="20" height="300" rx="10" fill="#FBF7F3" opacity=".6"/>
+              <rect x="674" y="580" width="8" height="250" rx="4" fill="#FBF7F3" opacity=".35"/>
             </g>
-            <rect x="30" y="66" width="140" height="166" rx="28" fill="none" stroke="#1B1108" stroke-width="3.5"/>
-            <rect x="52" y="54" width="96" height="16" rx="4" fill="#FBF7F3" stroke="#1B1108" stroke-width="3.5"/>
-            <g class="etikett"><rect x="46" y="120" width="108" height="74" rx="8" fill="#FBF7F3" stroke="#1B1108" stroke-width="3"/>
-              <rect class="bånd" x="46" y="120" width="108" height="16" rx="8"/><rect class="bånd" x="46" y="128" width="108" height="8"/>
-              <text x="100" y="164" text-anchor="middle" class="et-navn"></text>
-              <text x="100" y="183" text-anchor="middle" class="et-merke">NØTTANROP</text></g>
+            <path d="M282 538c0-14 10-22 26-24h384c16 2 26 10 26 24v318c0 30-22 50-52 50H334c-30 0-52-20-52-50z" fill="none" stroke="#1B1108" stroke-width="8" stroke-linejoin="round"/>
+            <g class="etikett"><rect x="336" y="628" width="328" height="196" rx="18" fill="#FBF7F3" stroke="#1B1108" stroke-width="7"/>
+              <path class="bånd" d="M336 668v-22a18 18 0 0 1 18-18h292a18 18 0 0 1 18 18v22z" stroke="#1B1108" stroke-width="7"/>
+              <text x="500" y="756" text-anchor="middle" class="et-navn"></text>
+              <text x="500" y="798" text-anchor="middle" class="et-merke">NØTTANROP</text></g>
           </g>
-          <g class="lokk"><rect x="40" y="22" width="120" height="36" rx="9" fill="#1B1108"/>
-            <path d="M54 26v28M66 26v28M78 26v28M90 26v28M102 26v28M114 26v28M126 26v28M138 26v28M150 26v28" stroke="#FBF7F3" stroke-opacity=".28" stroke-width="2"/>
-            <rect x="40" y="22" width="120" height="9" rx="4.5" fill="#FBF7F3" opacity=".16"/></g>
+          <g class="lokk">
+            <path d="M296 418c0-16 12-26 28-26h352c16 0 28 10 28 26v100H296z" fill="url(#kj-kobber)"/>
+            <path d="M296 418c0-16 12-26 28-26h352c16 0 28 10 28 26v100H296z" fill="url(#kj-raster-fin)" opacity=".16"/>
+            <rect x="288" y="506" width="424" height="22" rx="11" fill="url(#kj-kobber)" stroke="#1B1108" stroke-width="7"/>
+            <path d="M296 418c0-16 12-26 28-26h352c16 0 28 10 28 26v90H296z" fill="none" stroke="#1B1108" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M318 404h364" stroke="#F6C99A" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+            <path d="M342 430v66" stroke="#F6C99A" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+          </g>
         </svg>
         <span class="pil" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M110 70C96 40 70 22 26 24" fill="none" stroke="#1B1108" stroke-width="3" stroke-linecap="round"/><path d="M38 12 24 24l14 12" fill="none" stroke="#1B1108" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Skru opp!</b></span>
       </button>
@@ -382,7 +389,7 @@ function lagSider(){
   const rett=()=>OPPS[st.s][st.i%OPPS[st.s].length];
   const fyll=()=>{ const p=P.find(x=>x.s===st.s);
     kj.style.setProperty('--kc',p.c); kj.style.setProperty('--ki',INNI[st.s]);
-    const et=kj.querySelector('.et-navn'); et.textContent=navn(st.s); et.setAttribute('font-size',navn(st.s).length>9?17:22);
+    const et=kj.querySelector('.et-navn'); et.textContent=navn(st.s); et.style.fontSize=navn(st.s).length>9?'52px':'68px';
     kj.querySelectorAll('.kj-glass button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.s?'true':'false')); };
   const vis=()=>{ const r=rett(), href='/nottekjokkenet/'+r[0];
     kj.querySelector('.munn').innerHTML=opp(r[3]); kj.querySelector('.kj-tid').textContent=r[2];
