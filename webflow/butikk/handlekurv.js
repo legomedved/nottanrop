@@ -35,7 +35,7 @@
      gamle: the last jars with the old label (85/230/350 g). Shown ONLY while in stock (never as a preorder), so
      they disappear by themselves when sold out. Draft them in Shopify afterwards to tidy up. */
   var PRODUKTER = CFG.produkter || {
-    'mandelykke':              { handle: 'mandelykke',              storrelser: ['100g', '250g', '400g', '700g'], gamle: ['85g', '350g'] },
+    'mandelykke':              { handle: 'mandelykke',              storrelser: ['100g', '250g', '400g', '700g'], gamle: ['85g', '230g', '350g'] },
     'sunntella':               { handle: 'sunntella',               storrelser: ['100g', '250g', '400g', '700g'], gamle: ['85g', '230g', '350g'] },
     'cashewdrom':              { handle: 'cashewdrom',              storrelser: ['100g', '250g', '400g'], gamle: ['85g', '230g', '350g'] },
     'cashewdrom-med-jordbaer': { handle: 'cashewdrom-med-jordbaer', storrelser: ['100g', '250g'], gamle: ['85g'] },

@@ -49,7 +49,7 @@ in the hero is set to the cheapest size shown. The Spleis gift card line under t
 
 | Webflow slug | Shopify handle | Sizes on the site | Price (kr) |
 |---|---|---|---|
-| mandelykke | mandelykke | 100, 250, 400, 700 g | 89 / 129 / 199 / 329 |
+| mandelykke | mandelykke | 100, 250, 400, 700 g (+ old 85, 230, 350 g while in stock) | 89 / 129 / 199 / 329 (old 79 / 119 / 179) |
 | sunntella | sunntella | 100, 250, 400, 700 g | 109 / 159 / 249 / 409 |
 | cashewdrom | cashewdrom | 100, 250, 400 g | 99 / 149 / 229 |
 | cashewdrom-med-jordbaer | cashewdrom-med-jordbaer | 100, 250 g | 119 / 179 |

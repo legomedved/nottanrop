@@ -216,7 +216,7 @@ async function kjopsboks(b) {
   const knapp = await tekst(p, ".section-produkt-hero_actions .nan-kjop_add");
   sjekk("buy box: chips show a price and nothing else", chips.length > 0 && chips.every((c) => /^\d[\d ]* kr$/.test(c.under) && !c.av), chips);
   sjekk("buy box: one row, light to heavy", !(await p.$(".nan-kjop_gamle")) && chips.every((c, i) => !i || g(chips[i - 1].str) < g(c.str)), chips.map((c) => c.str));
-  sjekk("buy box: Mandelykke shows what's in stock (85, 350, 700 g today)", JSON.stringify(chips.map((c) => c.str)) === JSON.stringify(["85 g", "350 g", "700 g"]) && knapp === "Legg i kurven", [chips.map((c) => c.str), knapp]);
+  sjekk("buy box: Mandelykke shows what's in stock (85, 230, 350, 700 g today)", JSON.stringify(chips.map((c) => c.str)) === JSON.stringify(["85 g", "230 g", "350 g", "700 g"]) && knapp === "Legg i kurven", [chips.map((c) => c.str), knapp]);
   sjekk("hero: no Spleis line", !(await synlig(p, ".section-produkt-hero_note")));
   const fra = await tekst(p, ".section-produkt-hero_price-value");
   const billigst = Math.min(...chips.map((c) => +c.under.replace(/\D/g, "")));
