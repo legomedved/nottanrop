@@ -75,6 +75,14 @@ export const PRODUKTER = {
     time: "sondag-morgen",
     lys: "morgen",
     aksent: "#E23C2E",
+    // the world band (prosess) in red-dark: on the brand red neither ink reaches 4.5:1 (brown 4.4, cream 3.9)
+    verdenMoerk: "#b43024",
+    // ornaments from the copy (docs/produktunivers/sunntella-tekst.md): the 24 hours on stone, and loose hazelnuts on the
+    // recipe sheet. No branch and no section figures yet: those need new art (a hazel branch, the nøttekråke)
+    pynt: {
+      grafikk: { prosess: { type: "timer", timer: 24, natt: false, plate: "#e23c2e", krever: ["rundt 24 timer"] } },
+      strø: { src: "assets/nan-ill-hasselnott-160.webp", i: { oppskrift: 3 } },
+    },
     // the spec's slots (5.4). Until the jar has its Produktunivers CMS item (copy approved by Lego), the page keeps the
     // template's own sections instead (UTEN_UNIVERS in produktunivers.js)
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
@@ -116,6 +124,12 @@ export const PRODUKTER = {
     time: "klokka-to",
     lys: "natt",
     aksent: "#98B8AF",
+    // ornaments from the copy (docs/produktunivers/cashewdrom-tekst.md): the 14 hours on stone in the jar's aqua, and
+    // loose cashews on the recipe sheet. Section figures wait for new art
+    pynt: {
+      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#98b8af", krever: ["rundt 14 timer"] } },
+      strø: { src: "assets/nan-ill-cashew-160.webp", i: { oppskrift: 3 } },
+    },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
     hvile: { fjordplate: [2, 1.5] },

@@ -154,9 +154,16 @@ export function lysstyrke(farge) {
   const lin = v.map((x) => (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)));
   return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
 }
-export function blekk(root) {
+// WCAG contrast of an ink (relative luminance) on a band
+const kontrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const BRUN = 0.0065, KREM = 0.9350; // #1b1108, #fbf7f3
+export function blekk(root, cfg) {
   root.querySelectorAll('.nan-pu-seksjon[data-nan-slot="prosess"]').forEach((n) => {
-    const l = lysstyrke(getComputedStyle(n).backgroundColor);
+    let l = lysstyrke(getComputedStyle(n).backgroundColor);
+    // a world neither ink reads on at 4.5:1 (Sunntella red) prints the band in the jar's darker step
+    if (l !== null && cfg && cfg.verdenMoerk && Math.max(kontrast(l, BRUN), kontrast(l, KREM)) < 4.5) {
+      n.style.backgroundColor = cfg.verdenMoerk; l = lysstyrke(getComputedStyle(n).backgroundColor);
+    }
     // whichever ink gives more contrast: brown-darkest and cream cross at a band luminance of about .185
     if (l !== null && l < 0.185) n.setAttribute("data-nan-blekk", "lys"); else n.removeAttribute("data-nan-blekk");
   });
@@ -249,7 +256,7 @@ export function boot() {
   ordne(hero, spine, document);
   flyttKlokke(document);
   kildeLenker(document);
-  blekk(document);
+  blekk(document, cfg);
   stil();
   // the living clock (Nøtteklokka) behind its own switch (?klokke=levende or NAN_KLOKKE_LEVENDE), else the static one
   const monter = levendeKlokke(location, window) ? monterNotteklokka : monterKlokke;

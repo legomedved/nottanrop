@@ -56,21 +56,23 @@ export function halvparten(o) {
     `<text x="${cx}" y="${cy + 76}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">AV VERDENS MANDLER</text>`);
 }
 
-// "elleve timer, om natten": a ring of twelve hours, eleven of them printed, a moon in the middle
+// "elleve timer, om natten": a ring of twelve hours, eleven of them printed, a moon in the middle.
+// More than twelve hours (Sunntella's 24, Cashewdrøm's 14) take a ring of twenty-four. natt: false = no moon and no
+// "om natten" (only Mandelykke's copy says when)
 export function timer(o) {
-  const n = o.timer || 11, cx = 180, cy = 165, R = 140, r = 100, gap = 3.2;
-  const seg = (i) => bue(cx, cy, R, r, 90 - 30 * i - gap / 2, 90 - 30 * (i + 1) + gap / 2);
+  const n = o.timer || 11, natt = o.natt !== false, ring = n > 12 ? 24 : 12, steg = 360 / ring, cx = 180, cy = 165, R = 140, r = 100, gap = ring > 12 ? 2.4 : 3.2;
+  const seg = (i) => bue(cx, cy, R, r, 90 - steg * i - gap / 2, 90 - steg * (i + 1) + gap / 2);
   let fylt = "", tom = "", under = "";
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < ring; i++) {
     if (i < n) { fylt += `<path d="${seg(i)}" fill="${KREM}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`; under += `<path d="${seg(i)}"/>`; }
     else tom += `<path d="${seg(i)}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/>`;
   }
   // a crescent: one circle less another
   const mane = `<path d="M${cx - 12} ${cy - 66}a22 22 0 1 0 26 30a17 17 0 1 1 -26 -30z" fill="${KREM}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
-  return svg(360, 370, plate(o.plate || "#e23c2e", under) + fylt + tom + mane +
+  return svg(360, 370, plate(o.plate || "#e23c2e", under) + fylt + tom + (natt ? mane : "") +
     `<text x="${cx}" y="${cy + 30}" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="62" fill="${INK}">${n}</text>` +
     `<text x="${cx}" y="${cy + 56}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">TIMER</text>` +
-    `<text x="${cx}" y="${cy + R + 42}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">PÅ STEIN · OM NATTEN</text>`);
+    `<text x="${cx}" y="${cy + R + 42}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">PÅ STEIN${natt ? " · OM NATTEN" : ""}</text>`);
 }
 
 // "1,4 til 1,5 meter vann i året" and "vokste mandelarealet … med 79 prosent": a gauge rod and two bars

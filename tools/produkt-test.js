@@ -228,6 +228,9 @@ function check(name, ok, detail) {
         gaveButton: slot("gave") ? slot("gave").querySelectorAll("a, button").length : -1,
         gaveBilde: slot("gave") ? [...slot("gave").querySelectorAll(".nan-pu-grafikk--bilde img")].map((i) => i.getAttribute("src").split("/").pop()) : null,
         gaveStro: slot("gave") ? slot("gave").querySelectorAll(".nan-pu-strø").length : -1,
+        // the hours on stone (the number printed in the ring) and the loose nuts on the recipe sheet
+        timer: slot("prosess") ? [...slot("prosess").querySelectorAll(".nan-pu-grafikk--timer text")].map((t) => t.textContent).join("|") : null,
+        stro: slot("oppskrift") ? [...slot("oppskrift").querySelectorAll(".nan-pu-strø")].map((i) => i.getAttribute("src").split("/").pop()) : null,
       };
     });
     const u = await p.evaluate(() => {
@@ -265,6 +268,12 @@ function check(name, ok, detail) {
         moerk: (() => { const n = document.querySelector('[data-nan-slot="prosess"]'); if (!n) return null; const f = n.style.background;
           n.style.background = "#7a2e68"; P.blekk(document); const a = n.getAttribute("data-nan-blekk");
           n.style.background = "#ff7a2a"; P.blekk(document); const b = n.getAttribute("data-nan-blekk"); n.style.background = f; P.blekk(document); return [a, b]; })(),
+        // a world neither ink can read on at 4.5:1 (Sunntella red #E23C2E: brown 4.4, cream 3.9) prints the band in the
+        // jar's darker step instead (cfg.verdenMoerk), with cream ink
+        rod: (() => { const n = document.querySelector('[data-nan-slot="prosess"]'); if (!n) return null; const f = n.style.background;
+          n.style.background = "#e23c2e"; P.blekk(document, { verdenMoerk: "#b43024" }); const a = [getComputedStyle(n).backgroundColor, n.getAttribute("data-nan-blekk")];
+          n.style.background = "#ff7a2a"; P.blekk(document, { verdenMoerk: "#b43024" }); const b = [getComputedStyle(n).backgroundColor, n.getAttribute("data-nan-blekk")];
+          n.style.background = f; P.blekk(document, {}); return [a, b]; })(),
       };
     });
     // a jar whose Produktunivers CMS item is not published yet (staging before Lego approves the copy): the hero runs,
@@ -302,6 +311,7 @@ function check(name, ok, detail) {
       check("rhythm: the spine is not one long cream scroll (at least four papers)", new Set(u.ark.map((a) => a[1])).size >= 4, u.ark.map((a) => a[0] + " " + a[1]));
       if (u.soem !== null) check("rhythm: every colour change along the spine drips", u.soem.length === 0, u.soem);
       check("rhythm: the world band switches to cream ink on a dark world, brown on orange", JSON.stringify(u.moerk) === '["lys",null]', u.moerk);
+      check("rhythm: a world no ink reads on (red) prints the band in the jar's darker step with cream ink; orange stays", JSON.stringify(u.rod) === '[["rgb(180, 48, 36)","lys"],["rgb(255, 122, 42)",null]]', u.rod);
     }
     if (crop === "desktop") {
       check("slots: a slot outside the jar's list is hidden (not just transparent)", r.outside, r);
@@ -310,6 +320,10 @@ function check(name, ok, detail) {
       check("slots: listed slots without a source gate stay", r.shown, r);
       check("gift: text only, no button", r.gaveButton === 0, r.gaveButton);
       // Lego and Jakob, 6 Dec: the guest slippers (B2) instead of the two almonds; the picture rides on the heading «Ta med et glass»
+      const TIMER_VENT = { mandelykke: "11|TIMER|PÅ STEIN · OM NATTEN", sunntella: "24|TIMER|PÅ STEIN", cashewdrom: "14|TIMER|PÅ STEIN" };
+      const NOTT_VENT = { mandelykke: "nan-ill-mandel-160.webp", sunntella: "nan-ill-hasselnott-160.webp", cashewdrom: "nan-ill-cashew-160.webp" };
+      if (TIMER_VENT[SLUG]) check("ornaments: the hours on stone are the copy's own (" + TIMER_VENT[SLUG] + ")", r.timer === TIMER_VENT[SLUG], r.timer);
+      if (NOTT_VENT[SLUG]) check("ornaments: three of the jar's own nuts on the recipe sheet", r.stro && r.stro.length === 3 && r.stro.every((f) => f === NOTT_VENT[SLUG]), r.stro);
       if (SLUG === "mandelykke") check("gift: the guest slippers by the door, no loose almonds", JSON.stringify(r.gaveBilde) === '["nan-ill-gjestetofler-480.webp"]' && r.gaveStro === 0, [r.gaveBilde, r.gaveStro]);
       // the source gate is live: give skapning a source and run the gate again
       const r2 = await p.evaluate(() => {
