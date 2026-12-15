@@ -151,6 +151,26 @@ items still need publishing. The ingredient list now reads «…kakaosmør, rør
 havsalt»: **the printed label must say the same.** Left as is: the Nøtteverden art manifest's jaggery illustration
 (not used by any page).
 
+## In the CMS (15 Dec 2026, staging only)
+
+Lego (15 Dec): «yes add the time heading field, then go on with Pistasjel». Draft copy put in the Produktunivers item
+`pistasjel` (published; shows on staging, hidden on the live domains by aktiv()). Every line is still **utkast**. Calls
+made, for Lego to check:
+- Timen: heading «Hold den opp mot lyset» (field time-tittel), the draft text. The optional story lines (people asking,
+  the low margin) left out until Lego words them.
+- Feltet: SNL facts only (the linked source): «opprinnelig hjemme i ørkenområder i Sentral-Asia», «tørt klima, med varme
+  somre og kjølige vintre», hann- og hunntrær, the shell splitting at one end. Left out because they rest on Wikipedia,
+  not the linked SNL page: «og Iran», «lange» summers, 8–12 females per male, the audible pop, and the optionals.
+- Skapningen: empty, so the section stays hidden.
+- Prosess: Text 1, and only the first sentence of Text 2 (pistakē = «stamper», Wikipedia «Pistachio»). The «over tusen
+  år» sentence was an inference and is out.
+- Skygge: Text 1 (Rafsanjan, the linked source) and the «Hva gjør vi med det?» line. The 2008–2015 drought sentence
+  left out: it comes from the «Pistachio» page, not the linked one.
+- Oppskrift and Gave as drafted.
+- Hero: final art B (Svaberg) on staging, the real «Pistasjel» lettering printed into the jar's label (Fraunces; Recoleta
+  is not in the repo). Alt text in `src/produkter.js`. Ornaments: loose pistachios on the recipe sheet; no hours on
+  stone, since the copy names none.
+
 ## Sources read
 
 - SNL «pistasjnøtter» and «pistasjtre» (Finn Ervik), https://snl.no/pistasjn%C3%B8tter, https://snl.no/pistasjtre

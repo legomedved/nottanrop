@@ -147,6 +147,8 @@ and … not resembling the brand color": recoloured; of teal and aqua he chose "
 
 ## In the CMS (15 Dec 2026, staging only)
 
+Update, same day: the collection now has a time heading field (time-tittel), bound to the Timen heading. This jar\'s heading is «Lyst på natta»; the note below about the template heading is out of date.
+
 Lego (15 Dec): «yes go on with first». Draft copy put in the Produktunivers item `cashewdrom` (published; shows on
 staging, hidden on the live domains by aktiv()). Every line is still **utkast**. Calls made, for Lego to check:
 - Timen: the draft text; the heading shown is the template's «Hvert glass har sin time», because the collection has
