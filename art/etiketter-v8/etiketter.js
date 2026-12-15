@@ -15,15 +15,17 @@ const url = (f) => "file://" + f;
 const font = (pkg, f) => url(path.join(ROOT, "node_modules/@fontsource", pkg, "files", f));
 const recoletaFile = path.join(ROOT, "fonts-local", "Recoleta-SemiBold.otf"); // licensed, git-ignored
 
-/* Sizes in mm. New series (Bricol) from v8; the old series (85/230/350 g) is estimated (`anslag`) until Lego sends the real label sizes. */
+/* Sizes in mm. Jars from bricol.sk (read 15 Dec 2026). Width = circumference − 28.5 mm, the gap v8 leaves on the
+   new jars (400 g: π·85.4 − 240 = 28.3; 120 g: π·69.3 − 189 = 28.7). New heights from v8; old heights from the
+   1 Dec engine (art/etiketter/etiketter.js) — not measured on a jar, so `anslag` stays until checked. */
 const STR = {
-  700: { b: 240, h: 127, serie: "ny" },
-  400: { b: 240, h: 67, serie: "ny" },
-  250: { b: 240, h: 44, serie: "ny" },
-  120: { b: 189, h: 31, serie: "ny" },
-  350: { b: 215, h: 80, serie: "gammel", anslag: true },
-  230: { b: 200, h: 70, serie: "gammel", anslag: true },
-  85: { b: 160, h: 38, serie: "gammel", anslag: true },
+  700: { b: 240, h: 127, serie: "ny", glass: "Organic 0.72 T.O. 82 Deep · Ø85,4 × 154,8" },
+  400: { b: 240, h: 67, serie: "ny", glass: "Organic 0.41 T.O. 82 Deep · Ø85,4 × 94,5" },
+  250: { b: 240, h: 44, serie: "ny", glass: "Organic 0.29 T.O. 82 Deep · Ø85,4 × 68,9" },
+  120: { b: 189, h: 31, serie: "ny", glass: "Organic 0.136 T.O. 66 Deep · Ø69,3 × 53,2" },
+  350: { b: 229, h: 78, serie: "gammel", anslag: true, glass: "Sturz Vysoký Rovný 0.435 T.O. 82 · Ø82 × 114,5" },
+  230: { b: 191, h: 78, serie: "gammel", anslag: true, glass: "Sturz Rovný 0.277 T.O. 66 · Ø70 × 113" },
+  85: { b: 159, h: 34, serie: "gammel", anslag: true, glass: "Kaviár 0.125 T.O. 66 · Ø59,8 × 60" },
 };
 // layout class by label height
 const klasse = (h) => (h >= 100 ? "hoy" : h >= 60 ? "mid" : h >= 40 ? "lav" : "stripe");
@@ -79,7 +81,11 @@ function etikett(id, p, gram) {
         ? `<div class="pill">Næringsinnhold · per 100 g</div><div class="tab">${NUT.map((n, i) => `<div><span>${n}</span><span>${p.naering[i]}</span></div>`).join("")}</div>`
         : k === "mid"
         ? `<div class="pill">Næringsinnhold · per 100 g</div><div class="tab2">${NUTK.map((n, i) => `<div><span>${n}</span><span>${p.naering[i].replace(" / ", " / ")}</span></div>`).join("")}</div>`
-        : `<div class="pill">Næring · per 100 g</div><div class="tab3"><div class="e"><span>energi</span><span>${p.naering[0]}</span></div>${NUTK.slice(1).map((n, i) => `<div${i % kol === 0 ? ' class="f"' : ""}><span>${n}</span><span>${p.naering[i + 1]}</span></div>`).join("")}</div>`)
+        : (() => {
+            const cell = (j, cls) => `<div${cls ? ` class="${cls}"` : ""}><span>${NUTK[j]}</span><span>${p.naering[j]}</span></div>`;
+            const rest = [1, 2, 3, 4, 5, 6].map((j, i) => cell(j, i % kol === 0 ? "f" : "")).join("");
+            return `<div class="pill">Næring · per 100 g</div><div class="tab3">${kol === 3 ? `${cell(0, "e e2")}${cell(7, "")}${rest}` : `${cell(0, "e")}${rest}${cell(7, "f s")}`}</div>`;
+          })())
     : `<span class="utkast">NÆRINGSINNHOLD MANGLER – analyse</span> `;
   const oppb = p.oppbevaring || OPPB;
   const info = (k === "hoy" || k === "mid")
@@ -89,15 +95,16 @@ function etikett(id, p, gram) {
        </div>`;
   const M = { hoy: 4, mid: 3.5, lav: 3, stripe: 2.5 }[k]; // one margin for every edge
   const ekorn = `<img class="ekorn" src="${url(path.join(ROOT, "carousel/art/nan-ill-heltnotta-telefon-800.webp"))}">`;
+  const stempel2 = k === "hoy" || k === "mid" ? stempel(id + gram + "b").replace('class="stempel"', 'class="stempel s2"') : "";
   const head = `<div class="tape"></div><div class="tlfhead"><span>Telefonbeskjed</span><span>Haster</span></div>`;
   const kontakt = k === "stripe"
-    ? `<div class="panel tlf">${head}<div class="tlfbody"><p><b>Ved nøtt-nød ${ADR.tlf}</b> · ${ADR.web}<br>${ADR.firma} · ${ADR.adr}<br>${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""} <b>Batch og best før: se lokket.</b></p></div></div>`
-    : `<div class="panel tlf">${head}<div class="tlfbody">${k === "lav" ? "" : ekorn}${k === "lav" ? `<div class="nod">Ved nøtt-nød ring oss: <span class="nr">${ADR.tlf}</span></div>` : `<div class="nod">Ved nøtt-nød<br>ring oss:</div><div class="nr">${ADR.tlf}</div>`}
+    ? `<div class="panel tlf">${head}<div class="tlfbody">${ekorn}<p><b>Ved nøtt-nød ${ADR.tlf}</b> · ${ADR.web}<br>${ADR.firma} · ${ADR.adr}<br>${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""} <b>Batch og best før: se lokket.</b></p></div></div>`
+    : `<div class="panel tlf">${head}<div class="tlfbody">${ekorn}${k === "lav" ? `<div class="nod">Ved nøtt-nød ring oss: <span class="nr">${ADR.tlf}</span></div>` : `<div class="nod">Ved nøtt-nød<br>ring oss:</div><div class="nr">${ADR.tlf}</div>`}
        ${k === "hoy"
          ? `<ul><li>${ikon.web}${ADR.web}</li><li>${ikon.pin}${ADR.adr}</li><li>${ikon.hus}${ADR.firma} · ${ADR.org}</li><li>${ikon.boks}Batch og best før: se lokket</li></ul>`
          : k === "mid"
          ? `<ul><li>${ikon.web}${ADR.web} · ${ADR.firma}</li><li>${ikon.pin}${ADR.adr}</li><li>${ikon.boks}Batch og best før: se lokket</li></ul>`
-         : `<p>${ADR.web} · ${ADR.firma} · ${ADR.adr}<br>${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""} <b>Batch og best før: se lokket.</b></p>`}</div></div>`;
+         : `<p>${ADR.web} · ${ADR.firma} · ${ADR.adr}<br>${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""} <b>Batch og best før: se lokket.</b></p>`}</div>${stempel2}</div>`;
   // no GTIN yet: faint placeholder bars under a stamp, so the layout reads as it will print
   const ean = `<div class="ean">${gtin ? ean13(gtin) : `<div class="dummy">${ean13("7090071000000")}</div><span class="mangler">GTIN mangler</span>`}</div>`;
   const recoleta = fs.existsSync(recoletaFile) ? `@font-face{font-family:"Recoleta";font-weight:600;src:url(${url(recoletaFile)})}` : "";
@@ -135,12 +142,14 @@ b{font-weight:700}
 .tab3{display:grid;grid-template-columns:repeat(var(--kol),1fr);margin-bottom:.9mm;border-top:.2mm solid var(--ink)}
 .tab3 div{display:flex;justify-content:space-between;gap:1.2mm;padding:.2mm 1.1mm;border-bottom:.15mm solid rgba(58,37,18,.4);line-height:1.2}
 .tab3 div:not(.e):not(.f){border-left:.15mm solid rgba(58,37,18,.4)}
-.tab3 .e{grid-column:1/-1;padding-left:0;font-weight:700}
+.tab3 .e{grid-column:1/-1;padding-left:0;font-weight:700}.tab3 .e2{grid-column:span 2}.tab3 .s{grid-column:1/-1}
 .tab3 .f{padding-left:0}
 .tab3 span:last-child{white-space:nowrap}
 .opp{display:flex;align-items:center;gap:1.4mm;margin:0!important}
 .opp img{width:${T.body * 1.6}mm;height:${T.body * 1.6}mm;object-fit:contain}
 .utkast{font:500 ${T.mono}mm/1.2 "DM Mono";color:#fff;background:#c8385a;padding:.3mm 1mm;letter-spacing:.06em}
+.tlfhead span:first-child{margin-left:${k === "hoy" || k === "mid" ? (k === "hoy" ? 6 : 4.2) : 0}mm}
+.stempel.s2{right:auto;bottom:auto;left:-${k === "hoy" ? 7 : 5.5}mm;top:-${k === "hoy" ? 6 : 4.5}mm;width:${k === "hoy" ? 15 : 10.5}mm;transform:rotate(12deg);z-index:3;opacity:.7}
 .stempel{position:absolute;width:${k === "hoy" ? 17 : 12}mm;right:-${k === "hoy" ? 7 : 5}mm;bottom:-${k === "hoy" ? 8 : 5}mm;color:#7a4a26;opacity:.78;transform:rotate(-14deg);mix-blend-mode:multiply}
 .flat{position:absolute;left:3mm;top:2.2mm;font-size:var(--b);line-height:1.28}
 .mitte{position:absolute;left:50%;transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -159,7 +168,9 @@ b{font-weight:700}
 .nr{font:500 ${T.body * (k === "lav" ? 1.35 : 1.6)}mm/1.1 "DM Mono";color:var(--ink);text-shadow:.35mm .35mm 0 #e48aa0;letter-spacing:.04em;margin:.6mm 0 1.4mm}
 .tlf ul{list-style:none}.tlf li{display:flex;align-items:center;gap:1.4mm;margin:.35mm 0}
 .tlf li svg{width:${T.body * 1.15}mm;height:${T.body * 1.15}mm;flex:none}
-.ekorn{position:absolute;right:${k === "hoy" ? 2.4 : 1.8}mm;top:${k === "hoy" ? 1.4 : 1}mm;width:${k === "hoy" ? 15.5 : 10.5}mm}
+.ekorn{position:absolute;right:${{ hoy: 2.4, mid: 1.8, lav: 1.2, stripe: 1 }[k]}mm;top:${{ hoy: 1.4, mid: 1, lav: .4, stripe: .3 }[k]}mm;width:${{ hoy: 15.5, mid: 10.5, lav: 7.6, stripe: 6.2 }[k]}mm}
+.tlfbody{padding-right:${{ hoy: 2.4, mid: 2.4, lav: 9.6, stripe: 7.8 }[k]}mm!important}
+.tlf ul,.tlf .nr,.tlf .nod{position:relative}
 .ean{position:absolute;background:#fff;border:.3mm solid var(--ink);border-radius:1.6mm;padding:${M * .3}mm ${M * .4}mm;z-index:3}
 .ean{display:flex;flex-direction:column;align-items:stretch;justify-content:stretch}
 .ean svg{flex:1;width:100%;min-height:0;fill:var(--ink)}
@@ -177,7 +188,7 @@ ${k === "hoy" ? `
 .vekt{left:${s.b * .56}mm;bottom:9mm}
 .sticker{width:24mm;left:${s.b * .31}mm;bottom:5mm}` : ""}
 ${k === "mid" ? `
-.info{left:${M}mm;top:${M}mm;width:${s.b * .29}mm}.tlf{width:${s.b * .25}mm}.mitte{top:3.6mm}
+.info{left:${M}mm;top:${M}mm;width:${Math.max(s.b * .29, 63)}mm}.tlf{width:${s.b * .25}mm}.mitte{top:3.6mm}
 .ean{right:${M}mm;bottom:${M}mm;width:${s.b * .14}mm;height:${s.h * .3}mm}
 .vekt{left:${s.b * .55}mm;bottom:3.2mm}
 .sticker{width:${s.h * .27}mm;left:${s.b * .3}mm;bottom:3mm}` : ""}
