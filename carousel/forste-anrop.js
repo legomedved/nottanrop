@@ -16,7 +16,7 @@ const RUTER = [
   { pos: "tr", tittel: "Kl. 07.12. Glasset er tomt.", linje: "Det er nøtt-nød." },
   { pos: "bl", tittel: "Nøtteskrika hører det først.", linje: "Hun slår alarm over hele fjorden." },
   { pos: "br", tittel: "Jakob svarer fra hagen.", linje: "Eikenøttfløyta sender beskjeden videre." },
-  { pos: "tr", tittel: "Utrykningssentralen.", linje: "Lubomir tar imot anropet. Hasselhoff varsler resten." },
+  { pos: "tr", tittel: "Utrykningssentralen.", linje: "Lego tar imot anropet. Hasselhoff varsler resten." },
   { pos: "br", tittel: "Barbora fyller et nytt glass.", linje: "Kvernet på stein, samme morgen." },
   { pos: "bl", tittel: "Helt Nøtta er allerede i lufta.", linje: "Ved nøtt-nød – ring oss." },
 ];

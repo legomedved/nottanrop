@@ -24,7 +24,7 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **Where she lives:** the pine above the kitchen at Vinterbro, and the windowsill at dispatch. [proposed]
 - **Never:** big glossy eyes, open-beak grin, speech bubbles with AI lettering.
 
-### Lubomir: dispatch (Utrykningssentralen) [decided: role]
+### Lego: dispatch (Utrykningssentralen) [decided: role]
 - **Face:** real likeness, from the existing sheets (uploads *nan-ekorn-lego* and the "Redraw the man" likeness series in Personal), **with all squirrel traits removed** (no ears, tail, whiskers, fur tint). Lean angular face, high forehead, thick straight dark eyebrows, deep-set brown eyes with laugh lines, long straight nose, ironic sideways grin. [from existing sheets]
 - **Moustache:** shorter than on the sheets, but present, with a short goatee and a little grey. [decided]
 - **Hair:** top-knot bun with black scrunchie, undercut. [from sheets]
@@ -43,7 +43,7 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **His real everyday outfit** (from the photos) is a candidate alternative to the football kit: olive-green softshell with small yellow diggers, navy trousers, aqua rubber boots, navy backpack. Both fit the inks.
 - **Age:** six, as on his sheet. [from sheet]
 - **Kit: goalkeeper.** Yellow jersey with black panels, long black padded goalkeeper trousers, goalkeeper gloves, cream socks, dark boots, plus the **acorn whistle** on a cord. [decided 4 Dec] In ink terms: yellow = mango gold `#FFB02E`, black = brown-darkest `#1B1108` (never pure black). [proposed]
-- **Line style:** Lubomir's line is the family standard (decided 5 Dec); Jakob is being redrawn in it.
+- **Line style:** Lego's line is the family standard (decided 5 Dec); Jakob is being redrawn in it.
 - **Drawing base:** the earlier sheet *nan-ekorn-jakob* (pose with hands on hips, foot on the ball), with the face redrawn from the photos and the squirrel traits removed. [decided 4 Dec]
 - **Job:** when Nøtteskrike screams, he's the one who hears her and blows the acorn whistle.
 - **Face rule:** a real, lively child, but natural-size eyes and a closed or small smile in canonical poses. No open-mouth grin on the sheet. This keeps Barbora's veto on childish illustration. [proposed]
@@ -90,7 +90,7 @@ A knotted scarf striped in the cape colours (red, orange, cream, brown), as in t
 
 **1. References.**
 - Nøtteskrike: 4–6 licensed real jay photos (Magnific stock): side view, alarm with crest raised, flight from below, wing-patch close-up, perched in a pine.
-- Hasselhoff: a photo of the drum from Lubomir.
+- Hasselhoff: a photo of the drum from Lego.
 - Family likeness: the three *nan-ekorn-** uploads, plus real photos if Lego wants closer likeness (see open questions).
 
 **2. Character sheets** (one per character, 2–3 generation rounds each). Each sheet: front, three-quarter, profile, back, plus two expressions on a cream background. For Nøtteskrike also: flight and the alarm pose. Attach Helt Nøtta's character sheet as the style reference every time. Lego and Barbora pick one per character; its face becomes the canonical reference, like Helt Nøtta's.
@@ -101,7 +101,7 @@ A knotted scarf striped in the cape colours (red, orange, cream, brown), as in t
 1. A kitchen table at 07:12 from above; empty jar, a hand on the phone.
 2. Nøtteskrike in the pine, crest up, screaming.
 3. Jakob in the garden, acorn whistle to his lips.
-4. Utrykningssentralen: Lubomir with headphones, both hands on Hasselhoff.
+4. Utrykningssentralen: Lego with headphones, both hands on Hasselhoff.
 5. Barbora at the stone mill, filling the jar.
 6. Helt Nøtta in flight over the fjord with the jar.
 Copy in Norwegian, brand voice. First version carries the red "Utkast · ikke publiser" pill.
@@ -114,11 +114,11 @@ Exact prompt wording, number of variants per round, which existing jay photos to
 ## Builder's calls (Claude, open to correction)
 - **Approval first.** (Lego asked to start with Jakob on 4 Dec, so his sheet goes ahead.) Nothing else is generated and the codex isn't touched until Lego and Barbora approve this document. Rejected [proposed] items are changed here first.
 - **Codex edits.** The art-direction skill is managed outside the repo. Steps 0 and 5 write the new sections as a ready-to-paste file, `docs/kodeks-gjengen.md`, and Lego updates the skill from it. Until then, that file is the canon.
-- **Hasselhoff without a photo.** Lubomir's sheet is drawn without the drum (headphones and drumsticks only). Hasselhoff is added in a separate round once the photo arrives. The group image and panel 4 wait for it. A generic drum is never invented.
+- **Hasselhoff without a photo.** Lego's sheet is drawn without the drum (headphones and drumsticks only). Hasselhoff is added in a separate round once the photo arrives. The group image and panel 4 wait for it. A generic drum is never invented.
 - **Wing patch.** Aqua first. Blue only if Lego, looking at the jay's sheet, says the aqua is wrong. **Settled 5 Dec: aqua stays** (canonical v1). The §3 inks entry can now be written: wing patch = `green-dark #98B8AF` with `brown-darkest` bars.
 
 ## Open questions for Lego (to settle before step 2)
 1. ~~Freckles~~ settled: none drawn for either.
-2. Likeness source: real photos for Jakob (shared 4 Dec). Lubomir: his own earlier sheet (confirmed). Barbora: her earlier sheet so far; photos if she wants a closer likeness.
+2. Likeness source: real photos for Jakob (shared 4 Dec). Lego: his own earlier sheet (confirmed). Barbora: her earlier sheet so far; photos if she wants a closer likeness.
 3. ~~A photo of Hasselhoff~~ shared 5 Dec (eight photos). Height 70 cm (given 5 Dec).
 4. Is there a date this must be ready for?

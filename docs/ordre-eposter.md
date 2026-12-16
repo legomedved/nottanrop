@@ -6,7 +6,7 @@ The four order emails tell *Første anrop* in short form. The status of the orde
 
 | Step | Image (Magnific) | Who |
 |---|---|---|
-| Mottatt | Panel 4, `nan-ill-forste-anrop-04` (SyEbJ8NUb8) | Lubomir and Hasselhoff |
+| Mottatt | Panel 4, `nan-ill-forste-anrop-04` (SyEbJ8NUb8) | Lego and Hasselhoff |
 | Pakkes | Panel 5, `nan-ill-forste-anrop-05` (ks8ajVz16B) | Barbora |
 | Sendt | Panel 6, `nan-ill-forste-anrop-06` (p86ABw3ehw) | Helt Nøtta |
 | Levert | **New:** the doorstep with the jay feather (see the end of this file) | Nøtteskrike's feather, Helt Nøtta far away |
@@ -27,11 +27,11 @@ Rules carried over from the codex:
 
 - **Emne:** Anropet er mottatt
 - **Forhåndstekst:** Utrykningssentralen har notert bestillingen din.
-- **Bilde:** panel 4. *Alt:* «Lubomir tar imot anropet med hodetelefoner på og begge hendene på trommen Hasselhoff.»
+- **Bilde:** panel 4. *Alt:* «Lego tar imot anropet med hodetelefoner på og begge hendene på trommen Hasselhoff.»
 - **Overskrift:** Anropet er mottatt.
 - **Tekst:**
   Hei {fornavn}.
-  Lubomir har tatt imot bestilling {ordrenummer} på Utrykningssentralen, og Hasselhoff har varslet resten av gjengen.
+  Lego har tatt imot bestilling {ordrenummer} på Utrykningssentralen, og Hasselhoff har varslet resten av gjengen.
   Du hører fra oss igjen når glassene er pakket.
 - **Knapp:** Se bestillingen
 
