@@ -179,10 +179,14 @@
 /* Home · "Hvorfor Nøttanrop?" The four notes had a fixed height and their last
    line hung out below the paper from 1280 down; at tablet they stood in one row,
    wider than the screen, with the button printed across them. */
-@media (max-width: 1439px) {
-  .product-proof_content-block { height: auto; }
-  .product-proof_content-block > .product-proof_card { height: auto; min-height: 16.5rem; }
-}
+/* From 1440 up the fixed height came back: the last line sat 2–4 px past the
+   paper, and the copy was held to a 160 px column (three lines of 2–3 words).
+   Now at every width: the note grows with its text, the copy gets 15rem, the
+   title keeps a little air from the edges. Phones still lift the cap (5.4). */
+.product-proof_content-block { height: auto; }
+.product-proof_content-block > .product-proof_card { height: auto; min-height: 17rem; padding-bottom: 1.75rem; }
+.proof-card_paragraph-wrapper { max-width: 15rem; margin-inline: auto; }
+.proof-card_heading-text { padding-inline: .25rem; }
 @media (min-width: 768px) and (max-width: 991px) {
   .product-proof_component { grid-template-columns: minmax(0, 1fr); }
   .product-proof_content-block { flex-wrap: wrap; gap: 1.8rem 1rem; max-width: 36rem; margin-inline: auto; }
