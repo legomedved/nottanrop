@@ -153,6 +153,8 @@ ${css}
     }, TAB * PX);
     await pg.screenshot({ path: path.join(OUT, `skisse-250-${v}-${id}.png`) });
     await pg.close();
+    fs.unlinkSync(f);
+    require("child_process").execFileSync("python3", ["-c", "import sys;from PIL import Image;Image.open(sys.argv[1]).save(sys.argv[2],'WEBP',quality=88)", path.join(OUT, `skisse-250-${v}-${id}.png`), path.join(OUT, `skisse-250-${v}-${id}.webp`)]);
     console.log(`${v} ${id}${feil.length ? "  !! " + feil.join(", ") : ""}`);
   }
   await b.close();
