@@ -6,7 +6,7 @@ Lim inn under «Oppdateringer» på spleis.no/project/513075. Bilde: `bilder/nan
 
 **Anropet ble hørt.**
 
-Spleisen stengte ved midnatt. Da vi sendte ut nødanropet i november, visste vi ikke om noen ville ta telefonen. Dere gjorde det. Til Ragnhild, til deg som skrev «Lykke til!», og til dere som ga helt anonymt: vi har ikke e-posten deres, så vi sier det her, høyt nok til at det når fram. Tusen takk.
+Spleisen stengte mandag. Da vi sendte ut nødanropet i november, visste vi ikke om noen ville ta telefonen. Dere gjorde det. Til Ragnhild, til deg som skrev «Lykke til!», og til dere som ga helt anonymt: vi har ikke e-posten deres, så vi sier det her, høyt nok til at det når fram. Tusen takk.
 
 Bidragene går til nettbutikken, kverna som trenger en reparasjon, og emballasje så vi kan sende glass til hele landet. Og det har allerede begynt å virke. Mange av dere har funnet veien til glassene våre, og flere har kjøpt dem til sine aller nærmeste. At nøttesmøret vårt skal ligge under juletrær i år, gjør oss mer rørt enn vi klarer å si.
 

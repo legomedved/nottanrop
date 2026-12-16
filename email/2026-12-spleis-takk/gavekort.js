@@ -20,7 +20,7 @@ const MIME = { ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg"
 const data = (f) => `data:${MIME[path.extname(f)]};base64,${fs.readFileSync(f).toString("base64")}`;
 const kunst = (f) => data(path.join(HER, "kort-v3", f));
 const fnt = (f) => data(path.join(ROOT, "fonts-local/gavekort-v3", f));
-const GYLDIG = "10.12.2027";
+const GYLDIG = "31.12.2027";
 const TLF = "929 70 305";
 
 /* Kortet tegnes i 300 dpi-piksler (1594 × 1122 = 135 × 95 mm), som trykkfilene ble målt i. */
