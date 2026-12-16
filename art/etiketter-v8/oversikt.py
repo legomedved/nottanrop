@@ -44,7 +44,8 @@ def lokkfarge(f, w, h):
     return Image.fromarray(np.repeat(row[None], h, axis=0))
 
 
-def glass(i, g, bak, S):
+def glass(i, g, phi, S):
+    """phi = how far the jar is turned, in degrees: 0 front, 90 one side, 180 back (seam and strip), 270 the other side"""
     """one jar in elevation at S px/mm; returns RGBA"""
     d, H, panel, LD, LH, LF = STR[g]
     r = d / 2
@@ -77,7 +78,7 @@ def glass(i, g, bak, S):
     px = np.arange(round((cx - r) * S), round((cx + r) * S))
     xm = np.clip((px / S - cx) / r, -0.9999, 0.9999)
     th = np.arcsin(xm)
-    u = r * th + (math.pi * r if bak else 0)
+    u = r * th + r * math.radians(phi)
     xl = (b / 2 + u) % C
     ok = xl < b
     la = np.array(lab_im)
@@ -106,21 +107,23 @@ def glass(i, g, bak, S):
     for k in range(1, int(LD / 1.6)):
         x = round((cx - LD / 2 + k * 1.6) * S)
         ribb.line([(x, y0(lt) + round(1.5 * S)), (x, y0(lt - LH) - round(1.2 * S))], fill=(0, 0, 0, 38), width=max(1, round(S * 0.18)))
-    # the seal strip in the label gap (back only): skip the rim part (8 mm + 2 mm bleed), run from the lid top down
-    if bak:
+    # the seal strip in the label gap, wherever the seam faces the viewer: skip the rim part (8 mm + 2 mm bleed), run from the lid top down
+    ts = math.pi - math.radians(phi)
+    ts = (ts + math.pi) % (2 * math.pi) - math.pi
+    if math.cos(ts) > 0.12:
         s = segl.rotate(-90, expand=True)  # lid end on top
         s = s.crop((round(2 * PXMM), round(10 * PXMM), s.width - round(2 * PXMM), s.height - round(2 * PXMM)))
-        s = s.resize((round(12 * S), round(50 * S)), Image.LANCZOS)
+        s = s.resize((max(2, round(12 * S * math.cos(ts))), round(50 * S)), Image.LANCZOS)
         sa = np.array(s).astype(np.float32) * 0.97
         s = Image.fromarray(sa.astype(np.uint8)).convert("RGBA")
-        im.alpha_composite(s, (round((cx - 6) * S), y0(lt)))
+        im.alpha_composite(s, (round((cx + r * math.sin(ts)) * S - s.width / 2), y0(lt)))
     # contact shadow
     sk = Image.new("RGBA", im.size, (0, 0, 0, 0))
     return im
 
 
-def rad_glass(bak, S):
-    jars = [glass(FRONT[k], g, bak, S) for k, g in enumerate(G)]
+def rad_glass(phi, S):
+    jars = [glass(FRONT[k], g, phi, S) for k, g in enumerate(G)]
     gap = round(22 * S)
     W = sum(j.width for j in jars) + gap * (len(jars) - 1)
     Hm = max(j.height for j in jars)
@@ -176,13 +179,15 @@ def lagre(im, navn, maxw=None, bg=None):
 
 PAPIR = (241, 234, 223)
 
-# 1 · jars front and back, 8 px/mm
+# 1 · jars to scale, turned a quarter at a time: 0° front, 90°, 180° back with the strip, 270°; 8 px/mm
 S = 8
-f, b = rad_glass(False, S), rad_glass(True, S)
-gap = round(18 * S)
-gl = Image.new("RGBA", (f.width, f.height + b.height + gap), (0, 0, 0, 0))
-gl.alpha_composite(f, (0, 0))
-gl.alpha_composite(b, (0, f.height + gap))
+rader = [rad_glass(a, S) for a in (0, 90, 180, 270)]
+gap = round(14 * S)
+gl = Image.new("RGBA", (rader[0].width, sum(r.height for r in rader) + gap * 3), (0, 0, 0, 0))
+y = 0
+for r_ in rader:
+    gl.alpha_composite(r_, (0, y))
+    y += r_.height + gap
 lagre(gl, "glass.webp", bg=PAPIR)
 
 # 2 · lids from above (T.O. 66 black, T.O. 66 Deep copper, T.O. 82 black, T.O. 82 Deep copper) + flat art, 8 px/mm

@@ -42,7 +42,7 @@ const NUT = ["Energi", "Fett", "– hvorav mettede fettsyrer", "Karbohydrat", "�
 const NUTK = ["energi", "fett", "mettede", "karbohydrat", "sukkerarter", "fiber", "protein", "salt"];
 const OPPB = "Oppbevares i romtemperatur, helst 18–22 °C, unna direkte sol."; // Lego 15 Dec
 const HOLDBAR = "Holdbar 12 mnd. uåpnet.";
-const ADR = { web: "nottanrop.no", adr: "Nessetveien 75, 1407 Vinterbro", firma: "Ramen &amp; Pho AS", org: "org.nr. 827 387 932", tlf: "929 70 305" };
+const ADR = { web: "nottanrop.no", adr: "Nessetveien 75, 1407&nbsp;Vinterbro", firma: "Ramen&nbsp;&amp;&nbsp;Pho&nbsp;AS", org: "org.nr. 827 387 932", tlf: "929 70 305" };
 
 function ean13(code) {
   if (!/^\d{13}$/.test(code || "")) return "";
@@ -75,7 +75,7 @@ const ikon = {
   boks: `<svg viewBox="0 0 24 24"><path d="M3 7h18v4H3zM5 11h14v9H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 14h4" stroke="currentColor" stroke-width="2"/></svg>`,
 };
 
-function etikett(id, p, gram) {
+function etikett(id, p, gram, HC) {
   const s = STR[gram], k = klasse(s.h);
   const scene = path.join(DIR, "scener", `${id}.webp`);
   const sticker = path.join(ROOT, "carousel/art/notter", `nan-ill-${p.sticker}-512.webp`);
@@ -101,13 +101,23 @@ function etikett(id, p, gram) {
     ? `<div class="panel info"><div class="pill">Ingredienser</div><p>${p.ingredienser} ${p.allergener}</p>${naering}
        <p class="oppb">${oppb}</p>${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}${stempel(id + gram)}</div>`
     : `<div class="panel info liten"><p><b>Ingredienser:</b> ${p.ingredienser} ${p.allergener}</p>${naering}
-       </div>`;
+       ${s.h >= 30 ? `<p class="oppb">${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""}</p>` : ""}</div>`;
   const M = { hoy: 4, mid: 3.5, lav: 3, stripe: 2.5 }[k]; // one margin for every edge
+  /* «Rundt glasset» grid: the jar is read from four sides. Front = the label's centre, opposite the seam.
+     Two columns mirror each other round the seam: same width, same distance from the strip, same top line,
+     same bottom line. Left column = what is in the jar, right column = who to call + barcode at the seam.
+     HC (card band height) is measured over every flavour of the size, so a size reads the same in all ten. */
+  const Mt = k === "stripe" ? M * .7 : M;
+  const Wc = k === "hoy" ? 72 : k === "mid" ? Math.max(s.b * .29, 63) : s.h < 30 ? 76 : s.b * .38;
+  const band = k === "stripe" ? s.h - 2 * Mt : HC;
+  const xL = M + Wc, xR = s.b - M - Wc, c = s.b / 2, dd = (xR - xL) / 4; // front zone and its two halves
   const ekorn = `<img class="ekorn" src="${url(path.join(ROOT, "carousel/art/nan-ill-heltnotta-telefon-800.webp"))}">`;
   const stempel2 = k === "hoy" || k === "mid" ? stempel(id + gram + "b").replace('class="stempel"', 'class="stempel s2"') : "";
   const head = `<div class="tape"></div><div class="tlfhead"><span>Telefonbeskjed</span><span>Haster</span></div>`;
   const kontakt = k === "stripe"
-    ? `<div class="panel tlf">${head}<div class="tlfbody">${ekorn}<p><b>Ved nøtt-nød ${ADR.tlf}</b> · ${ADR.web}<br>${ADR.firma} · ${ADR.adr}<br>${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""} <b>Batch og best før: se lokket.</b></p></div></div>`
+    ? (s.h >= 30
+      ? `<div class="panel tlf">${head}<div class="tlfbody">${ekorn}<div class="nod">Ved nøtt-nød<br>ring oss:</div><div class="nr">${ADR.tlf}</div><p>${ADR.web} · ${ADR.firma}<br>${ADR.adr}</p><p class="batch"><b>Batch og best før: se lokket.</b></p></div></div>${stempel(id + gram + "k").replace('class="stempel"', 'class="stempel s3"')}`
+      : `<div class="panel tlf">${head}<div class="tlfbody">${ekorn}<p><b>Ved nøtt-nød ${ADR.tlf}</b> · ${ADR.web}<br>${ADR.firma} · ${ADR.adr}${s.h < 30 ? `<br>${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""}` : ""}</p><p class="batch"><b>Batch og best før: se lokket.</b></p></div></div>`)
     : `<div class="panel tlf">${head}<div class="tlfbody">${ekorn}${k === "lav" ? `<div class="nod">Ved nøtt-nød ring oss: <span class="nr">${ADR.tlf}</span></div>` : `<div class="nod">Ved nøtt-nød<br>ring oss:</div><div class="nr">${ADR.tlf}</div>`}
        ${k === "hoy"
          ? `<ul><li>${ikon.web}${ADR.web}</li><li>${ikon.pin}${ADR.adr}</li><li>${ikon.hus}${ADR.firma} · ${ADR.org}</li><li>${ikon.boks}Batch og best før: se lokket</li></ul>`
@@ -169,7 +179,14 @@ b{font-weight:700}
 .smak{font:600 ${T.smak}mm/1 "Recoleta",Georgia,serif;color:var(--aks);text-shadow:${T.smak * .025}mm ${T.smak * .025}mm 0 var(--plate);margin-top:.2mm}
 .bet{font:500 ${T.body * 1.05}mm/1.2 "DM Sans";text-wrap:balance;margin-top:${k === "hoy" ? 1.6 : .8}mm}
 .mitte .pill{margin:${k === "hoy" ? 1.8 : 1}mm 0 0;font-size:${T.mono * .85}mm}
-.tlf{right:${M}mm;top:${M}mm;overflow:visible}
+.info{left:${M}mm;top:${Mt}mm;width:${Wc}mm;${band ? `height:${band}mm;` : ""}display:flex;flex-direction:column}
+.info .oppb{margin-top:auto}
+.kh{position:absolute;right:${M}mm;top:${Mt}mm;width:${Wc}mm;${band ? `height:${band}mm;` : ""}display:flex;flex-direction:${k === "stripe" ? "row" : "column"};gap:${k === "stripe" ? 1.6 : 2.5}mm;z-index:1}
+.kh .tlf{position:relative;flex:1 1 auto;display:flex;flex-direction:column;overflow:visible}
+.tlfbody{flex:1;display:flex;flex-direction:column}.tlf ul,.tlf .batch{margin-top:auto}
+.stempel.s3{right:9.5mm;left:auto;top:.8mm;bottom:auto;width:11mm;transform:rotate(10deg);z-index:4;opacity:.72}
+.kh .ean{position:relative;flex:none;${k === "stripe" ? (s.h < 30 ? "width:30mm;align-self:stretch" : "width:30mm;height:22mm;align-self:flex-end") : k === "hoy" ? "width:40mm;height:22mm;align-self:flex-end" : `width:${s.b * .14}mm;height:${s.h * .3}mm;align-self:flex-end`}}
+.mitte{left:${c}mm}
 .tlfhead{display:flex;justify-content:space-between;background:var(--aks);color:#fff;font:500 ${T.mono * .85}mm/1 "DM Mono";letter-spacing:.1em;text-transform:uppercase;padding:.8mm 2.2mm;border-radius:1.6mm 1.6mm 0 0}
 .tlfbody{position:relative;padding:1.8mm 2.4mm 2.2mm}
 .tape{position:absolute;left:38%;top:-${k === "hoy" ? 1.8 : 1.3}mm;width:${k === "hoy" ? 13 : 9}mm;height:${k === "hoy" ? 3.4 : 2.4}mm;background:rgba(222,206,176,.82);transform:rotate(-5deg);z-index:2;box-shadow:0 .2mm .4mm rgba(58,37,18,.15)}
@@ -191,31 +208,15 @@ b{font-weight:700}
 .vekt{position:absolute;z-index:3;font:500 ${{ hoy: 8, mid: 6, lav: 5, stripe: 3.6 }[k]}mm/1 "DM Mono";letter-spacing:.04em;background:var(--paper);border:.35mm solid var(--ink);border-radius:20mm;
   padding:${{ hoy: 1.6, mid: 1.2, lav: 1, stripe: .7 }[k]}mm ${{ hoy: 4.4, mid: 3.4, lav: 2.8, stripe: 2 }[k]}mm;box-shadow:.9mm .9mm 0 #e48aa0}
 .sticker{position:absolute;z-index:2;filter:drop-shadow(0 0 0 var(--paper)) drop-shadow(.35mm 0 0 #fff) drop-shadow(-.35mm 0 0 #fff) drop-shadow(0 .35mm 0 #fff) drop-shadow(0 -.35mm 0 #fff) drop-shadow(.6mm .6mm 0 rgba(58,37,18,.55))}
-${k === "hoy" ? `
-.info{left:${M}mm;top:${M}mm;width:72mm}.tlf{width:72mm}.mitte{top:5mm}
-.ean{right:${M}mm;bottom:${M}mm;width:40mm;height:22mm}
-.vekt{left:${s.b * .56}mm;bottom:9mm}
-.sticker{width:24mm;left:${s.b * .31}mm;bottom:5mm}` : ""}
-${k === "mid" ? `
-.info{left:${M}mm;top:${M}mm;width:${Math.max(s.b * .29, 63)}mm}.tlf{width:${s.b * .25}mm}.mitte{top:3.6mm}
-.ean{right:${M}mm;bottom:${M}mm;width:${s.b * .14}mm;height:${s.h * .3}mm}
-.vekt{left:${s.b * .55}mm;bottom:3.2mm}
-.sticker{width:${s.h * .27}mm;left:${s.b * .3}mm;bottom:3mm}` : ""}
-${k === "lav" ? `
-.info{left:${M}mm;top:${M}mm;width:${s.b * .34}mm;--kol:${kol}}.mitte{top:1.6mm}
-.ean{right:${M}mm;top:${M}mm;width:${s.b * .14}mm;height:${s.h * .52}mm}
-.tlf{right:${M + s.b * .14 + 2.5}mm;width:${s.b * .2}mm}.tlf .nr{font-size:${T.body * 1.3}mm;margin:0}.tlf p{margin-top:.6mm}
-.vekt{left:${s.b * .45}mm;bottom:2.6mm}
-.sticker{width:${s.h * .3}mm;left:${s.b * .37}mm;bottom:2mm}` : ""}
+${k === "hoy" || k === "mid" ? `
+.mitte{top:${k === "hoy" ? 5 : 3.6}mm}
+.vekt{left:${c + dd}mm;transform:translateX(-50%);bottom:${M + 1}mm}
+.sticker{width:${k === "hoy" ? 24 : s.h * .27}mm;left:${c - dd}mm;transform:translateX(-50%);bottom:${M}mm}` : ""}
 ${k === "stripe" ? `
-.info{left:${M}mm;top:${M * .7}mm;width:${s.b * (s.h < 30 ? .34 : .38)}mm;--kol:${kol}}.mitte{top:1.4mm}
-${s.h < 30 ? `
-.ean{right:${M}mm;top:${M * .7}mm;bottom:${M * .7}mm;width:30mm;height:auto}
-.mitte,.vekt{left:${(M + s.b * .34 + s.b - M - 32 - 52) / 2}mm!important}.logo .m{display:none}.liten{padding:1.1mm 1.8mm 1mm}.liten p{margin:0 0 .5mm;line-height:1.16}.liten .pill{margin-bottom:.4mm;padding:.4mm 1.6mm .3mm}
-.tlf{top:auto;bottom:${M * .7}mm;right:${M + 32}mm;width:52mm;` : `
-.ean{right:${M}mm;top:${M * .7}mm;width:${Math.max(30, s.b * .2)}mm;height:${s.h * .38}mm}
-.tlf{top:auto;bottom:${M}mm;width:${s.b * .36}mm;`}font-size:${T.body * .92}mm;z-index:3}.tlfbody{padding:.7mm 1.4mm .8mm}.tlfhead{padding:.45mm 1.4mm;font-size:${T.mono * .8}mm}
-.vekt{left:${s.b * .5}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
+.info{--kol:${kol}}.mitte{top:1.4mm}
+${s.h < 30 ? `.logo .m{display:none}.liten{padding:1.1mm 1.8mm 1mm}.liten p{margin:0 0 .5mm;line-height:1.16}.liten .pill{margin-bottom:.4mm;padding:.4mm 1.6mm .3mm}` : ""}
+.tlf{font-size:${T.body * .92}mm;z-index:3}.tlfbody{padding:.7mm 1.4mm .8mm}.tlfhead{padding:.45mm 1.4mm;font-size:${T.mono * .8}mm}
+.vekt{left:${c}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
 .sticker{display:none}` : ""}
 </style></head><body data-k="${k}" data-xmin="${xMin(s)}">
 <div class="scene"></div>
@@ -223,10 +224,9 @@ ${info}
 <div class="mitte"><div class="logo"><img class="m" src="${url(path.join(ROOT, "art/nye-glass/src/logo-mark.png"))}"><img class="w" src="${url(path.join(ROOT, "art/nye-glass/src/logo-wordmark.png"))}"></div>
 <div class="navn">${p.navn}</div>${p.smak ? `<div class="smak">${p.smak}</div>` : ""}<div class="bet">${p.betegnelse}</div>
 ${k === "stripe" ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
-${kontakt}
+<div class="kh">${kontakt}${ean}</div>
 <img class="sticker" src="${url(sticker)}">
 <div class="vekt">${(p.vekt && p.vekt[gram]) || gram} g</div>
-${ean}
 <div class="grain"></div>
 </body></html>`;
 }
@@ -238,6 +238,24 @@ ${ean}
   const only = args.filter((a, i) => !a.startsWith("--") && !(si >= 0 && i === si + 1));
   const PX = 96 / 25.4, made = [];
   const b = await chromium.launch();
+  // pass 1: the card band per size = the tallest natural column over ALL flavours (whatever the CLI filter)
+  const HC = {};
+  for (const gram of sizes) {
+    const s = STR[gram];
+    if (klasse(s.h) === "stripe") continue;
+    let mx = 0;
+    for (const [id, p] of Object.entries(P)) {
+      if (!fs.existsSync(path.join(DIR, "scener", `${id}.webp`))) continue;
+      const pg = await b.newPage({ viewport: { width: Math.round(s.b * PX), height: Math.round(s.h * PX) } });
+      const f = path.join(OUT, `_m-${id}-${gram}.html`);
+      fs.writeFileSync(f, etikett(id, p, gram, 0));
+      await pg.goto(url(f), { waitUntil: "load" });
+      await pg.evaluate(() => document.fonts.ready);
+      mx = Math.max(mx, await pg.evaluate(() => Math.max(...[".info", ".kh"].map((q) => document.querySelector(q).getBoundingClientRect().height)) * 25.4 / 96));
+      await pg.close(); fs.unlinkSync(f);
+    }
+    HC[gram] = Math.ceil(mx * 2) / 2;
+  }
   for (const [id, p] of Object.entries(P)) {
     if (only.length && !only.includes(id)) continue;
     if (!fs.existsSync(path.join(DIR, "scener", `${id}.webp`))) { made.push(`${id}: scene mangler (scener/${id}.webp)`); continue; }
@@ -245,14 +263,14 @@ ${ean}
       const s = STR[gram];
       const pg = await b.newPage({ viewport: { width: Math.round(s.b * PX), height: Math.round(s.h * PX) }, deviceScaleFactor: 300 / 96 });
       const f = path.join(OUT, `_${id}-${gram}.html`);
-      fs.writeFileSync(f, etikett(id, p, gram));
+      fs.writeFileSync(f, etikett(id, p, gram, HC[gram]));
       await pg.goto(url(f), { waitUntil: "load" });
       await pg.evaluate(() => document.fonts.ready);
       // fit: the name shrinks until the centre column clears the side panels (long names: Cashewdrøm, Chillimangaro)
       await pg.evaluate(() => {
         const W = innerWidth, m = document.querySelector(".mitte"), n = document.querySelector(".navn"), sm = document.querySelector(".smak");
         const info = document.querySelector(".info").getBoundingClientRect();
-        const right = [".tlf", ".ean"].map((q) => document.querySelector(q).getBoundingClientRect()).filter((r) => r.top < innerHeight * .6).sort((x, y) => x.left - y.left)[0];
+        const right = [".kh"].map((q) => document.querySelector(q).getBoundingClientRect()).filter((r) => r.top < innerHeight * .6).sort((x, y) => x.left - y.left)[0];
         const c = parseFloat(getComputedStyle(m).left), room = 2 * Math.min(c - info.right, right.left - c) - 12; // ≈ 3 mm air on each side
         m.style.maxWidth = room + "px";
         for (let i = 0; i < 40 && Math.max(n.scrollWidth, sm ? sm.scrollWidth : 0) > room; i++) {
@@ -271,12 +289,23 @@ ${ean}
       const feil = await pg.evaluate(() => {
         const W = innerWidth, H = innerHeight, out = [];
         const box = (q) => { const e = document.querySelector(q); return e && e.getBoundingClientRect(); };
-        for (const q of [".info", ".tlf", ".mitte", ".ean", ".vekt"]) {
-          const r = box(q); if (!r) continue;
+        for (const q of [".info", ".kh", ".tlf", ".mitte", ".ean", ".vekt", ".sticker"]) {
+          const r = box(q); if (!r || !r.width) continue;
           if (r.left < -0.5 || r.top < -0.5 || r.right > W + 0.5 || r.bottom > H + 0.5) out.push(`${q} utenfor`);
         }
+        // nothing may spill out of a fixed-height card
+        for (const q of [".info", ".tlfbody"]) {
+          const e = document.querySelector(q), r = e.getBoundingClientRect(), bunn = r.bottom - parseFloat(getComputedStyle(e).paddingBottom);
+          const low = Math.max(...[...e.children].filter((c) => !c.matches(".stempel, .ekorn")).map((c) => c.getBoundingClientRect().bottom));
+          if (low > bunn + 1) out.push(`${q} renner over ${((low - bunn) * 25.4 / 96).toFixed(1)} mm`);
+        }
+        const kh = box(".kh"), t = box(".tlf"), ea = box(".ean");
+        if (t.bottom > kh.bottom + 1 || ea.bottom > kh.bottom + 1) out.push("kh renner over");
+        const sp = (x) => x.right > x.left; // mirror check: same top and bottom, same air to the seam
+        const inf = box(".info");
+        if (Math.abs(inf.top - kh.top) > 1 || Math.abs(inf.bottom - kh.bottom) > 1 || Math.abs(inf.left - (W - kh.right)) > 1) out.push("speil skjevt");
         const hit = (a, c) => { const x = box(a), y = box(c); return x && y && x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom; };
-        for (const [a, c] of [[".mitte", ".info"], [".mitte", ".tlf"], [".mitte", ".ean"], [".tlf", ".ean"], [".tlf", ".vekt"], [".vekt", ".ean"], [".mitte", ".vekt"]]) if (hit(a, c)) out.push(`${a}×${c}`);
+        for (const [a, c] of [[".mitte", ".info"], [".mitte", ".kh"], [".tlf", ".ean"], [".kh", ".vekt"], [".info", ".vekt"], [".kh", ".sticker"], [".info", ".sticker"], [".mitte", ".vekt"], [".mitte", ".sticker"]]) if (hit(a, c)) out.push(`${a}×${c}`);
         // x-height of every mandatory text element (DM Sans x = 0.504 em, DM Mono ≈ 0.5, Recoleta ≈ 0.5)
         const mm = 25.4 / 96, min = +document.body.dataset.xmin, lav = {};
         for (const e of document.querySelectorAll(".bet, .bet *, .info, .info *, .tlfbody, .tlfbody *")) {
@@ -293,7 +322,7 @@ ${ean}
       await pg.screenshot({ path: png });
       await pg.close();
       fs.unlinkSync(f);
-      made.push(`${id} ${gram} g · ${s.b} × ${s.h} mm${s.anslag ? " (panel ≈, fra tegning)" : ""}${feil.length ? "  !! " + feil.join(", ") : ""}`);
+      made.push(`${id} ${gram} g · ${s.b} × ${s.h} mm${HC[gram] ? ` · kortbånd ${HC[gram]} mm` : ""}${s.anslag ? " (panel ≈, fra tegning)" : ""}${feil.length ? "  !! " + feil.join(", ") : ""}`);
     }
   }
   await b.close();
