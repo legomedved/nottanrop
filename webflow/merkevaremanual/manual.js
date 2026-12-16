@@ -406,6 +406,7 @@ app.addEventListener("click",e=>{const el=e.target.closest("[data-copy]");if(!el
 }
 
   })(Object.assign(shim, { __root: root }), MutationObserver);
+  root.querySelectorAll('img[src^="img/"]').forEach(function (i) { i.src = base + i.getAttribute("src"); });
   root.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;

@@ -48,6 +48,7 @@ const out = `/* Nøttanrop · Merkevaremanual (staging). Generert av build.mjs �
   (function (document, MutationObserver) {
 ${scripts.map(s => s.replace(/\.observe\(document,/g, ".observe(document.__root,")).join("\n;\n")}
   })(Object.assign(shim, { __root: root }), MutationObserver);
+  root.querySelectorAll('img[src^="img/"]').forEach(function (i) { i.src = base + i.getAttribute("src"); });
   root.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
