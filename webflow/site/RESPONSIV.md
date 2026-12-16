@@ -47,7 +47,7 @@ What the file does about it:
 |---|---|---|
 | Footer, last row (all pages) | Legal links ran into the copyright from 1280 up, and were printed on top of it at 1024 | Links keep their own width; the row wraps |
 | Newsletter band (all pages) | Helt Nøtta covered the end of the consent line | The line turns before it reaches him |
-| Home, "Hvorfor Nøttanrop?" | Card text hung out below the paper (991–1280, and again 2–4 px from 1440 up, copy squeezed to a 160 px column); at tablet four cards in one row, wider than the screen, button on top | Cards grow with their text at every width, copy 15rem wide; 2 × 2 at tablet |
+| Home, "Hvorfor Nøttanrop?" | Card text hung out below the paper (991–1280, and again 2–4 px from 1440 up, copy squeezed to a 160 px column); at tablet four cards in one row, wider than the screen, button on top | One system at every width: card grows with its text, fixed picture box so the four titles share one line, smaller title (the page embed forced it with !important), balanced line breaks, copy 15rem; 2 × 2 at tablet; phone step so long words fit |
 | Home, "Nøtta i glasset" | At tablet the third jar sat alone on the right beside a blank half-screen | Two jars, third centred below |
 | Section headings with a button | On phones the button was squeezed to a 100 px blob | Stacked |
 | FAQ block (FAQ, Forhandlere, Kontakt) | Tablet: the photo stayed pinned while the questions slid over it. Desktop: photo taller than the window | Tablet: a 4:3 picture above the list. Desktop: never taller than the window |

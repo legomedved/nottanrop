@@ -179,14 +179,31 @@
 /* Home · "Hvorfor Nøttanrop?" The four notes had a fixed height and their last
    line hung out below the paper from 1280 down; at tablet they stood in one row,
    wider than the screen, with the button printed across them. */
-/* From 1440 up the fixed height came back: the last line sat 2–4 px past the
-   paper, and the copy was held to a 160 px column (three lines of 2–3 words).
-   Now at every width: the note grows with its text, the copy gets 15rem, the
-   title keeps a little air from the edges. Phones still lift the cap (5.4). */
-.product-proof_content-block { height: auto; }
-.product-proof_content-block > .product-proof_card { height: auto; min-height: 17rem; padding-bottom: 1.75rem; }
-.proof-card_paragraph-wrapper { max-width: 15rem; margin-inline: auto; }
-.proof-card_heading-text { padding-inline: .25rem; }
+/* One system for the four notes, at every width. The page's own embed sets the
+   title with !important (clamp up to 1.85rem) and the card's paddings, so these
+   need :root body and !important too. What it fixes: the fixed height (the last
+   line sat past the paper from 1440 up), titles running edge to edge, the four
+   titles at four heights (content was centred under illustrations of different
+   sizes), and copy held to a 160 px column. Now: a fixed 7rem picture box, so
+   the titles share one line; a smaller title; balanced line breaks. */
+:root body .product-proof_content-block { height: auto !important; }
+:root body .product-proof_content-block > .product-proof_card { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; row-gap: 0 !important; padding: 2.25rem 1.75rem 1.9rem !important; }
+:root body .product-proof_card .proof-card_image-wrapper { height: 7rem !important; width: 100% !important; display: flex; align-items: center; justify-content: center; flex: none; }
+:root body .product-proof_card .proof-card_image-wrapper > img { height: 100%; width: auto; max-width: 10rem; object-fit: contain; }
+:root body .product-proof_card .proof-card_content-wrapper { margin-top: 1.1rem; gap: .6rem; width: 100%; }
+:root body .product-proof_card .proof-card_heading-text { font-size: 1.5rem !important; line-height: 1.12 !important; letter-spacing: -.01em; text-wrap: balance; }
+:root body .product-proof_card .proof-card_paragraph-text { text-wrap: balance; line-height: 1.5 !important; }
+@media (min-width: 480px) {
+  :root body .product-proof_card .proof-card_paragraph-wrapper { max-width: 15rem !important; margin-inline: auto; }
+}
+/* Phones, two notes per row (~165 px each): "plantebasert" and "familiedrevet"
+   are single words wider than the paper at 24 px. */
+@media (max-width: 479px) {
+  :root body .product-proof_content-block > .product-proof_card { padding: 1.9rem .75rem 1.4rem !important; }
+  :root body .product-proof_card .proof-card_image-wrapper { height: 5rem !important; }
+  :root body .product-proof_card .proof-card_heading-text { font-size: 1.125rem !important; }
+  :root body .product-proof_card .proof-card_paragraph-text { font-size: .9375rem !important; }
+}
 @media (min-width: 768px) and (max-width: 991px) {
   .product-proof_component { grid-template-columns: minmax(0, 1fr); }
   .product-proof_content-block { flex-wrap: wrap; gap: 1.8rem 1rem; max-width: 36rem; margin-inline: auto; }
