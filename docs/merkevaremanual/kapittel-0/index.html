@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapittel 0 · Hvor vi står</title>
+<meta name="claude:search" content="Første kapittel i en merkevaremanual for et norsk nøttesmørmerke: en tidslinje over fire uker med design, de ni utgavene av emballasjen side om side, hva som er bestemt, antatt og aldri spurt, og fem åpne spørsmål. Kremfarget, rolig side i merkets egen typografi, som et speil før neste steg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+@font-face{font-family:"Recoleta";font-weight:600;src:url(fonts/recoleta.otf) format("opentype");font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF7F3,#1b1108);--paper:light-dark(#F5E0C6,#24170b);--ink:light-dark(#5A3A1C,#F5E0C6);--soft:light-dark(#7a5a3a,#c9ae8c);
+--or:light-dark(#d9601a,#ff7a2a);--line:light-dark(#e3d2bd,#3a2a1a);--deep:#5A3A1C;--cream:#FBF7F3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Recoleta",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:.5em}
+h3{font-size:22px;margin-bottom:.3em}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--or);text-underline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
+.mono{font-family:"DM Mono",monospace;font-size:14px}
+.scroll{overflow-x:auto;display:flex;gap:18px;white-space:nowrap;padding:14px 0;font-size:15px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--or)}
+nav{background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 0;border:0}
+.lead{font-size:clamp(19px,2vw,22px);max-width:60ch;margin-top:.6em}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:clamp(28px,4vw,44px) 0 0}
+.pair figure{margin:0}
+.pair figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:15px;color:var(--soft)}
+.pair figcaption b{color:var(--ink)}
+.band{background:var(--deep);color:var(--cream);margin-top:clamp(28px,4vw,44px);padding:clamp(24px,4vw,36px) 0}
+.band p{max-width:none;margin:0;font-size:clamp(18px,2vw,21px)}
+.band b{color:#ffa169}
+
+/* timeline */
+.tl{display:grid;gap:0;margin-top:24px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.row .d{font-family:"DM Mono",monospace;font-size:14px;padding-top:3px;color:var(--soft)}
+.row .t b{display:block;font-weight:700}
+.tag{display:inline-block;font:500 12.5px/1 "DM Mono",monospace;padding:4px 8px;border-radius:20px;border:1px solid currentColor;margin:0 6px 4px 0;vertical-align:2px}
+.tag.e{color:var(--or)}.tag.n{color:var(--soft)}
+.grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:30px}
+.big{font-family:"Recoleta",Georgia,serif;font-size:clamp(44px,6vw,64px);line-height:1}
+.big span{color:var(--or)}
+.grow p{color:var(--soft);font-size:15px;margin-top:6px}
+
+/* versions */
+.ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.v{background:var(--bg);padding:20px 20px 18px;display:flex;flex-direction:column}
+.v .n{font-family:"DM Mono",monospace;font-size:14px;color:var(--or)}
+.v h3{margin-top:4px}
+.v p{font-size:15.5px;margin-bottom:.6em}
+.v .k{color:var(--soft);font-size:14.5px}
+.v a{margin-top:auto;font-size:14.5px}
+
+/* loops */
+.loops{display:grid;gap:26px;margin-top:20px}
+.loop{display:grid;gap:8px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span{background:var(--paper);padding:6px 11px;border-radius:4px;font-size:15px}
+.steps i{font-style:normal;color:var(--or)}
+.steps span.now{background:var(--or);color:#fff}
+
+/* status columns */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,36px);margin-top:20px}
+.cols h3{padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.cols .a h3{border-color:var(--or)}
+.cols .q h3{border-color:var(--soft);border-bottom-style:dashed}
+.cols ul{list-style:none;padding:0;margin:0}
+.cols li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.cols li small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+
+/* table */
+table{border-collapse:collapse;width:100%;margin-top:18px;font-size:15.5px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 13.5px "DM Mono",monospace;color:var(--soft)}
+td:first-child{font-weight:700}
+
+/* devices */
+.dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px;margin-top:22px;align-items:start}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 34px;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:22px;background:var(--paper);border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--ink)}
+.bar.hl .tr i{background:var(--or)}
+.bar b{font-family:"DM Mono",monospace;font-weight:500;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:14px;border:1px solid var(--line);padding:4px 9px;border-radius:20px}
+
+/* questions */
+.qs{counter-reset:q;display:grid;gap:0;margin-top:20px}
+.qq{counter-increment:q;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.qq::before{content:counter(q);font-family:"Recoleta",Georgia,serif;font-size:40px;line-height:1;color:var(--or)}
+.qq p{font-size:19px;margin-bottom:.4em}
+.qq .lines{height:58px;background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--line) 27px 28px)}
+.qq small{color:var(--soft);font-size:14.5px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.next div{background:var(--bg);padding:16px 18px;font-size:15px}
+.next b{font-family:"Recoleta",Georgia,serif;font-size:19px;font-weight:600;display:block;margin-bottom:2px}
+.next .z{background:var(--paper)}
+footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}.bar{grid-template-columns:96px minmax(0,1fr) 28px}.row{grid-template-columns:70px minmax(0,1fr);gap:12px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:500 12.5px "DM Mono",monospace;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="w">
+  <p class="mono" style="color:var(--or);margin-bottom:14px">Merkevaremanual · kapittel 0 · 16. desember 2026</p>
+  <h1>Hvor vi står</h1>
+  <p class="lead">På fire uker har vi bygget en verden: en nøtteglobus, produktsider, en helt, 70 etiketter. Alt holder håndverksmessig. Men det meste ble bestemt i farta, ett godt svar om gangen. Dette kapitlet er et speil, ikke et nytt forslag: hva vi faktisk har bestemt, hva vi bare har antatt, og hva ingen har spurt om ennå.</p>
+  <div class="pair">
+   <figure><img src="img/nov30-hjernetrim-230.webp" width="1400" height="544" alt="Hjernetrim 230 g fra 30. november: hele fronten er en mørkeblå kveldsscene over fjorden med ferje, stort hvitt navn, en valnøtt og et «vegansk»-merke."><figcaption><span><b>30. november</b> · Hjernetrim 230 g, «nye glass»</span><span>Én scene, ett navn, én nøtt</span></figcaption></figure>
+   <figure><img src="img/dec16-hjernetrim-400.webp" width="1600" height="399" alt="Hjernetrim 400 g fra 16. desember: kremfarget etikett med metallramme, infokort til venstre, telefonlapp med ekorn og strekkode til høyre, navnet i midten og en fjordscene i nedre del."><figcaption><span><b>16. desember</b> · Hjernetrim 400 g, v9</span><span>Mer informasjon, mer orden, flere elementer</span></figcaption></figure>
+  </div>
+ </div>
+ <div class="band"><div class="w"><p>Samme smak, to uker mellom. Den første roper fra hylla. Den andre forklarer seg godt på nært hold. <b>Ingen av dem er feil, men de svarer på hvert sitt spørsmål, og vi har aldri bestemt hvilket spørsmål som gjelder.</b></p></div></div>
+</header>
+
+<nav><div class="w scroll">
+ <a href="#tidslinje">Tidslinje</a><a href="#utgaver">Ni utgaver</a><a href="#sirkler">Sirkler</a><a href="#status">Bestemt · antatt · aldri spurt</a><a href="#kilder">Kildene er uenige</a><a href="#elementer">Elementer</a><a href="#sporsmal">Fem spørsmål</a><a href="#videre">Videre</a>
+</div></nav>
+
+<section id="tidslinje"><div class="w">
+ <h2>Fire uker, to spor</h2>
+ <p>Nettsiden og emballasjen har vokst side om side. Emballasjen har hentet uttrykket sitt fra nettsiden, ikke fra hylla.</p>
+ <div class="tl" id="tl"></div>
+ <div class="grow">
+  <div><div class="big">3 <span>→</span> 10</div><p>smaker i serien (merkevarehåndboka fra lanseringen beskriver tre)</p></div>
+  <div><div class="big">2 <span>→</span> 7</div><p>glasstørrelser: 230 og 350 g ble 85, 120, 230, 250, 350, 400 og 700 g</p></div>
+  <div><div class="big">70</div><p>glassetiketter, hvis hver smak skal finnes i hver størrelse. Det er ikke bestemt.</p></div>
+ </div>
+</div></section>
+
+<section id="utgaver"><div class="w">
+ <h2>Ni utgaver av emballasjen</h2>
+ <p>Alle ligger på lerretet «Emballasjesystem 2027». Hver utgave løste et reelt problem. Under hver står hva den bestemte, og hva den ga fra seg.</p>
+ <div class="ver" id="ver"></div>
+ <p style="margin-top:18px;font-size:15px;color:var(--soft)">Datoene mellom 26. november og 15. desember er ikke registrert for hver utgave, så rekkefølgen er lerretets egen.</p>
+</div></section>
+
+<section id="sirkler"><div class="w">
+ <h2>Tre beslutninger har gått i sirkel</h2>
+ <p>Det er ikke noe galt i å snu. Men når et spørsmål kommer tilbake til der det startet, var det sjelden spørsmålet som var problemet, men at ingen regel avgjorde det.</p>
+ <div class="loops" id="loops"></div>
+</div></section>
+
+<section id="status"><div class="w">
+ <h2>Bestemt, antatt, aldri spurt</h2>
+ <p>Bestemt betyr at Lego sa ja, eller at en kilde er lest og lagt inn. Antatt betyr at noe ble bygget som om det var bestemt. Aldri spurt er det som ligger under alt det andre.</p>
+ <div class="cols">
+  <div><h3>Bestemt</h3><ul id="c1"></ul></div>
+  <div class="a"><h3>Antatt</h3><ul id="c2"></ul></div>
+  <div class="q"><h3>Aldri spurt</h3><ul id="c3"></ul></div>
+ </div>
+</div></section>
+
+<section id="kilder"><div class="w">
+ <h2>Kildene våre sier ikke det samme</h2>
+ <p>Merkevarehåndboka fra lanseringen, kunstretningen fra november og etikettene fra i dag var hver riktige da de ble skrevet. Sammen beskriver de ikke lenger ett merke.</p>
+ <table class="stack"><thead><tr><th>Tema</th><th>Merkevarehåndboka (2025)</th><th>Kunstretning og etiketter (nov.–des. 2026)</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+
+<section id="elementer"><div class="w">
+ <h2>Det er antallet, ikke ekornet</h2>
+ <p>Uroen handler kanskje ikke om Helt Nøtta. Han er løftet «Ved nøtt-nød – ring oss» gjort synlig. Det som har vokst, er antallet ting en etikett bærer. Hver kom inn av en god grunn; ingen har gått ut.</p>
+ <div class="dev">
+  <div class="bars" id="bars"></div>
+  <div><h3>Hva 400 g-fronten bærer i dag</h3><div class="chips" id="chips"></div>
+  <p style="margin-top:16px;font-size:15px;color:var(--soft)">Elementene er talt på fronten. Tallet for «et rent merke» er vårt skjønn, ikke en målt norm. Poenget er retningen, ikke tallet.</p></div>
+ </div>
+</div></section>
+
+<section id="sporsmal"><div class="w">
+ <h2>Fem spørsmål før neste runde</h2>
+ <p>Svarene skal være korte, med egne ord. De blir grunnmuren i kapittel 1, og v9 måles mot dem etterpå. Noe vil holde; noe vil falle bort av seg selv.</p>
+ <div class="qs" id="qs"></div>
+ <p style="margin-top:18px;font-size:15px;color:var(--soft)">Skriv svarene som kommentarer på denne siden, eller i chatten.</p>
+</div></section>
+
+<section id="videre"><div class="w">
+ <h2>Hva manualen blir</h2>
+ <p>Kapittel 0 er speilet. Resten bygges på svarene.</p>
+ <div class="next" id="next"></div>
+</div></section>
+
+<footer><div class="w">Nøttanrop · merkevaremanual · kapittel 0 · laget av Ampers&amp; house · kilder: prosjektets git-historikk, lerretet «Emballasjesystem 2027», merkevarehåndboka og kunstretningen for Nøttanrop</div></footer>
+
+<script>
+{
+const C="https://claude.ai/artifact/38dDCv6NNFGZxwreDZFCQA#artboard-";
+const tl=[
+ ["17.11","n","Nøtteglobusen","Første versjon av det interaktive nøttekartet til nettsiden."],
+ ["24.–25.11","n","Nordstjerna","«Et norsk trykt tegneserieblad fra ca. 1965 som viser Oslofjorden i dag.» Helt Nøtta får navnet sitt. Barbora: aldri barnslig."],
+ ["26.11","e","Emballasjen starter","«Rammen»: ett blekksett, én metallic, børstet ramme med forskjøvet oransje plate."],
+ ["30.11","e","Fire nye glass","Kastanjetta, Hjernetrim, Chillimangaro og Solbær får etiketter med helbilde-scener."],
+ ["2.–3.12","n","Produktuniverset","Produktsider som små verdener. Regler: aldri «økologisk», ingen konkurrent, alt med kilde."],
+ ["26.11–14.12","e","v2–v7 på lerretet","Full informasjon, øyeblikk ved fjorden, rundt glasset, ekte størrelser, trykkmastere, gledespakke."],
+ ["15.12","e","v8 · Riso","Nettsidens trykk på glasset: én motor for 7 størrelser og 10 smaker, 70 etiketter."],
+ ["16.12","e","v9 · Hele systemet","Rundt glasset, metallramme i smaksfarge, rotert strekkode, 250 g bygget som 400 g."]
+];
+document.getElementById("tl").innerHTML=tl.map(r=>`<div class="row"><div class="d">${r[0]}</div><div class="t"><span class="tag ${r[1]}">${r[1]=="e"?"emballasje":"nettside"}</span><b>${r[2]}</b>${r[3]}</div></div>`).join("");
+
+const ver=[
+ ["v1","Rammen","Main","Én ramme, ett blekksett, én metallic. Blekk #1B1108, aldri svart. Papir krem, aldri hvitt.","Ga fra seg: ingenting ennå. Dette er grunnloven som senere utgaver har bøyd."],
+ ["v2","Full informasjon","E2-250","Alt loven krever, i målestokk. Strekkode i 80 %.","Ga fra seg: på 120 g forsvant Helt Nøtta, stempel og verdiikoner."],
+ ["v3","Øyeblikk ved Oslofjorden","V3-Fronter","Hvert produkt får sitt sted og sin tid på døgnet. Navnet står på en plate i produktets farge, så det står klart mot himmelen.","Platen forsvant i neste utgave og har ikke kommet tilbake."],
+ ["v4","Rundt glasset, hvitt og metallic","V4-Serie","Panorama rundt hele glasset som toner ut i hvitt. Alle titler i folie.","Ga fra seg: fargen bak navnet. Fronten ble hvit."],
+ ["v5","Ekte størrelser","V5-Serie","Etikettene tegnet fra Bricols faktiske flater. Informasjonen trappes ned med størrelsen.","Ga fra seg: frihet. Nå styrer millimeterne."],
+ ["v6","Trykkmastere","Serie-Master","24 mastere fra samme skript, maskinelt kontrollert. Én kaldfolieplate per etikett.","Ga fra seg: lite synlig. Her handlet alt om trykk."],
+ ["v7","Gledespakke desember","Gaver4","Helt Nøtta er gaven. Overskrifter i hel farge.","Ga fra seg: navnet «Beredskap» fra forrige pakkerunde."],
+ ["v8","Riso","Riso-Jordbaer","Nettsidens uttrykk på glasset: korn, spotfarger, mono-piller, tegneseriepanel, telefonlapp med Helt Nøtta. «Ingen folie.»","Ga fra seg: metallic, og hylla som målestokk."],
+ ["v9","Hele systemet","V9-System","10 smaker × 7 glass, lokk, forseglingsstripe, gavepakker. Rundt glasset. Metallramme i smaksfarge.","Ga fra seg: luft. 14 elementer på en 400 g-front."]
+];
+document.getElementById("ver").innerHTML=ver.map(v=>`<div class="v"><div class="n">${v[0]}</div><h3>${v[1]}</h3><p>${v[3]}</p><p class="k">${v[4]}</p><a href="${C}${v[2]}">Se på lerretet</a></div>`).join("");
+
+const loops=[
+ ["Metallic",["v1: én metallic","v4: alle titler i folie","v6: kaldfolie","v8: «ingen folie»","v9: metallramme"],"Ingen regel sier hva metallet betyr. Er det kvalitet, er det fest, eller er det produktfargen?"],
+ ["Gavepakkens navn",["Gledespakke","Beredskap","Nød-familien","Helt Nøtta-hylser","Gledespakke"],"Ingen regel sier om pakkene er humor (nød) eller varme (glede)."],
+ ["Navnet mot bildet",["v3: navn på farget plate","v4–v8: navn rett på scenen","v9: metallnavn med skygge"],"Lesbarheten av navnet er løst tre ganger, fordi det aldri ble bestemt hvor langt unna det skal leses."]
+];
+document.getElementById("loops").innerHTML=loops.map(l=>`<div class="loop"><h3>${l[0]}</h3><div class="steps">${l[1].map((s,i)=>`${i?"<i>→</i>":""}<span class="${i==l[1].length-1?"now":""}">${s}</span>`).join("")}</div><p style="font-size:15.5px;color:var(--soft)">${l[2]}</p></div>`).join("");
+
+const c1=[
+ ["Nordstjerna: trykt tegneserie fra ca. 1965, Oslofjorden i dag","24.11, kunstretningen"],
+ ["Helt Nøtta heter Helt Nøtta, og er aldri barnslig","25.11, Barboras veto"],
+ ["Ekornet skal på alle glass","Lego, 15.12"],
+ ["Aldri «økologisk», «øko» eller «bio»; ingen konkurrent nevnes; ingen helsepåstander","Produktuniverset, 3.12"],
+ ["Opprinnelse: mandler California, cashew Vietnam, jordbær EU","Lego og leverandører"],
+ ["Glass og lokk fra Bricol, etikett = omkrets − 16 mm, 12 mm forseglingsstripe","Lego, 15.12"],
+ ["Holdbar 12 mnd. uåpnet, batch og best før på lokket","Lego, 15.12"],
+ ["Taglines med vidd: «100% mandler, 0% tull» og to til","Lego"],
+ ["Metallramme i smaksfarge på alle etiketter","Lego, 16.12"]
+];
+const c2=[
+ ["Hver smak finnes i hver størrelse","70 etiketter er bygget som om det var planen"],
+ ["Emballasjen skal se ut som nettsiden","v8-briefen, ikke en vurdering av hylla"],
+ ["Risoscenene leses på avstand i butikk","Ikke testet på en hylle"],
+ ["Kunden er «Hedda, 32»","Står i håndboka; Lego beskriver nå familier, delikatesseelskere og veganere"],
+ ["Metallic kan trykkes rimelig","Forslag: sølvbunn med overtrykk, ikke avklart med trykkeri"],
+ ["Taglines for Jordbær, Matcha, Pistasjel, Chillimangaro, Solbær","Utkast, ikke godkjent"]
+];
+const c3=[
+ ["Hvem tar glasset først?","Forelderen, delikatesseelskeren eller veganeren"],
+ ["Hvilken følelse skal treffe på halvannen meters avstand?","Ren, varm eller vittig"],
+ ["Hvilke smaker i hvilke størrelser produseres i 2027?","Grunnlaget for hele etikettsystemet"],
+ ["Hva gjør Helt Nøtta for kjøperen?","Forteller, signaliserer familie, eller bærer vitsene"],
+ ["Hva fra det første merket må aldri gå tapt?","Renheten, oransje, «redder dagen»?"],
+ ["Hvor står glassene, og ved siden av hva?","Butikk, hylle og prisnivå for de nye størrelsene"]
+];
+const li=a=>a.map(x=>`<li>${x[0]}<small>${x[1]}</small></li>`).join("");
+document.getElementById("c1").innerHTML=li(c1);document.getElementById("c2").innerHTML=li(c2);document.getElementById("c3").innerHTML=li(c3);
+
+const tb=[
+ ["Telefon","980 48 585","929 70 305"],
+ ["Størrelser","230 og 350 g","85, 120, 230, 250, 350, 400 og 700 g"],
+ ["Serien","3 produkter pluss arbeidsnavn","10 navngitte smaker"],
+ ["Kunden","«Hedda, 32», leser ingredienslister","Familier, delikatesseelskere, veganere på jakt etter protein"],
+ ["Markedssetning","«Norwegian-made organic nut spreads»","Regel: aldri «økologisk», «øko» eller «bio»"],
+ ["Hovedramme","Oransje ramme for alle produkter","Metallramme i hver smaks farge"],
+ ["Monofont","Space Mono","DM Mono"],
+ ["Ekornet","Ikke nevnt","Helt Nøtta, på hvert glass"],
+ ["Etikettens oppbygging","EST. 2025-merke, rotert Nesodden-stripe, tre ikoner","Telefonlapp, poststempler, tidspille, scene"]
+];
+document.getElementById("tb").innerHTML=tb.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+const bars=[["30.11 · 230 g",8,0],["v9 · 400 g",14,1],["et rent merke",6,0]];
+document.getElementById("bars").innerHTML=bars.map(b=>`<div class="bar ${b[2]?"hl":""}"><span>${b[0]}</span><div class="tr"><i style="width:${b[1]/14*100}%"></i></div><b>${b[1]}</b></div>`).join("");
+document.getElementById("chips").innerHTML=["metallramme","logo","navn","tagline","tidspille","scene","klistremerke","vektpille","ingredienskort","telefonlapp","Helt Nøtta","poststempel","poststempel","strekkodekort"].map(s=>`<span>${s}</span>`).join("");
+
+const qs=[
+ ["Hvem tar glasset først: forelderen, delikatesseelskeren eller veganeren?","Velg én som leder. De to andre følger."],
+ ["Hvilken følelse skal treffe på halvannen meters avstand: ren, varm eller vittig?","Bare én kan lede."],
+ ["Hvilke kombinasjoner av smak og størrelse skal faktisk lages i 2027?","Kanskje halve rutenettet holder."],
+ ["Hva gjør Helt Nøtta for kjøperen?","Forteller han, signaliserer han familie, eller bærer han vitsene?"],
+ ["Hvilke tre ting fra det første merket må aldri gå tapt?","Det som var der før alt det nye."]
+];
+document.getElementById("qs").innerHTML=qs.map(q=>`<div class="qq"><div><p>${q[0]}</p><small>${q[1]}</small><div class="lines"></div></div></div>`).join("");
+
+const nx=[
+ ["0 · Hvor vi står","Denne siden: speilet.",1],
+ ["1 · Hvorfor og for hvem","Historien, posisjonen, tre kunder, hva vi ikke er."],
+ ["2 · Merkearkitektur","Hovedmerke, baser og varianter, navneregel, størrelsesstige, gaver."],
+ ["3 · Stemme","Taglineformelen, påstandsregler, godkjente og forbudte ord."],
+ ["4 · Visuell identitet","Logo, farger og metall, tre skrifter, rundt glasset."],
+ ["5 · Helt Nøtta og illustrasjon","Karakterbibel og doseregel: hvor han er, og hvor aldri."],
+ ["6 · Emballasje","Etikettens anatomi per størrelse, elementbudsjett, lokk, stripe, gaver, trykk."],
+ ["7 · Digitalt","Produktverdener på nettsiden, sosiale medier, foto."],
+ ["8 · Forvaltning","Hvem bestemmer, versjoner, åpne beslutninger."]
+];
+document.getElementById("next").innerHTML=nx.map(n=>`<div class="${n[2]?"z":""}"><b>${n[0]}</b>${n[1]}</div>`).join("");
+}
+</script>
+</body>
+</html>
