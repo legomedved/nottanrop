@@ -110,45 +110,10 @@ const ICON={morgen:'☀',dag:'◯',kveld:'◑',natt:'☾','':'♥'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pic=(base,alt,sizes)=>`<picture><source type="image/avif" srcset="${base}.avif"><img src="${base}.webp" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
 const sym=s=>`<picture><source type="image/avif" srcset="${B}img/sym-${s}-240.avif 240w, ${B}img/sym-${s}-480.avif 480w" sizes="(max-width:760px) 42vw, 300px"><img src="${B}img/sym-${s}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></picture>`;
-// the drips: thick, glossy nut butter, slow. A soft lip, four or five drips per jar, each with smooth shoulders, a straight
-// body and a round, slightly heavy bead; one longer pour on the right half (away from the start of the title), with a
-// printed highlight. Seeded by the jar's name so every card pours the same way each time. No flying dots.
+// the drips: the site's own hand-drawn line (drips.js), each jar showing a different stretch of it, seeded by its name
 function drip(seedStr){
-  let seed=[...seedStr].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)>>>0||1;
-  const id='dr'+seed.toString(36), n0=seed%997;
-  const r=()=>(seed=seed*16807%2147483647)/2147483647, f=n=>n.toFixed(1);
-  const b=5;
-  // small and quiet: three or four drips, a little lopsided, the long one on the right half
-  const N=3+Math.floor(r()*2), xs=[]; let tries=0;
-  while(xs.length<N&&tries++<200){ const c=24+r()*252; if(xs.every(o=>Math.abs(o-c)>44)) xs.push(c); }
-  xs.sort((p,q)=>p-q);
-  const hero=xs.length-1-Math.floor(r()*2), mid=Math.floor(r()*hero);
-  let d=`M-4 0V${b}`, x=-4;
-  xs.forEach((cx,i)=>{
-    const kind=i===hero?'lang':i===mid?'mid':'svulm';
-    const w=kind==='lang'?10+r()*2.5:kind==='mid'?7+r()*2:8+r()*5;
-    const L=kind==='lang'?11+r()*4:kind==='mid'?5+r()*3:2+r()*1.5;
-    const lean=(r()-.5)*w*.3, sk=.85+r()*.3;   // the bead drifts a little, one shoulder is softer
-    const a=cx-w*1.25*sk, hw=w*.42, bw=w*.5, by=b+L, bx=cx+lean;
-    d+=`Q${f((x+a)/2)} ${f(b+(r()-.4)*1.8)} ${f(a)} ${b}`;
-    if(kind==='svulm'){
-      d+=`C${f(cx-w*.5)} ${b} ${f(bx-w*.65)} ${f(by+1)} ${f(bx)} ${f(by+1)}C${f(bx+w*.6)} ${f(by+1)} ${f(cx+w*.6)} ${b} ${f(cx+w*1.25/sk)} ${b}`;
-    } else {
-      d+=`C${f(cx-w*.6*sk)} ${b} ${f(cx-hw)} ${f(b+w*.3)} ${f(cx-hw)} ${f(b+w*.8)}`
-        +`C${f(cx-hw)} ${f(by-bw*2)} ${f(bx-bw*1.1)} ${f(by-bw*1.1)} ${f(bx-bw*1.02)} ${f(by-bw*.35)}`
-        +`C${f(bx-bw*.95)} ${f(by+bw*.3)} ${f(bx-bw*.45)} ${f(by+bw*.45)} ${f(bx+bw*.05)} ${f(by+bw*.42)}`
-        +`C${f(bx+bw*.7)} ${f(by+bw*.4)} ${f(bx+bw*1.05)} ${f(by)} ${f(bx+bw*.95)} ${f(by-bw*.5)}`
-        +`C${f(bx+bw*.85)} ${f(by-bw*1.2)} ${f(cx+hw)} ${f(by-bw*2)} ${f(cx+hw)} ${f(b+w*.8)}`
-        +`C${f(cx+hw)} ${f(b+w*.3)} ${f(cx+w*.7/sk)} ${b} ${f(cx+w*1.25/sk)} ${b}`;
-    }
-    x=cx+w*1.25/sk;
-  });
-  d+=`Q${f((x+304)/2)} ${f(b+1)} 304 ${b}V0Z`;
-  // printed, not plotted: the ink spreads a little at the edge, and the riso grain runs through the drip
-  return `<svg class="dr" viewBox="0 0 300 48" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>`
-    +`<filter id="${id}" x="-5%" y="-30%" width="110%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="${n0}"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>`
-    +`<pattern id="${id}p" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".7" fill="#1B1108"/></pattern></defs>`
-    +`<g filter="url(#${id})"><path fill="currentColor" d="${d}"/><path fill="url(#${id}p)" opacity=".16" d="${d}"/></g></svg>`;
+  let h=7; for(const c of seedStr) h=(h*31+c.charCodeAt(0))>>>0; h=(h*1664525+1013904223)>>>0;
+  return `<i class="dr" style="--dx:${(h/4294967296).toFixed(3)}" aria-hidden="true"></i>`;
 }
 
 function card(p){
@@ -333,7 +298,8 @@ chips('tid',TID,()=>tid,v=>tid=v,'tid');
 render();
 // the band ends just above the cards, whatever wraps above them
 const heroEl=grid.closest('.hero')||grid.parentNode;
-const bandH=()=>heroEl.style.setProperty('--band',Math.max(200,grid.offsetTop-52)+'px');
+// the drip's lip sits just above the cards; the long drips run on behind them (--pv3-dh in px: clamp(44px,6.6vw,128px))
+const bandH=()=>{ const dh=Math.min(128,Math.max(44,innerWidth*.066)); heroEl.style.setProperty('--band',Math.max(200,grid.offsetTop-24-dh*.3)+'px'); };
 bandH(); addEventListener('resize',bandH); addEventListener('load',bandH); if(document.fonts) document.fonts.ready.then(bandH);
 
 // out of the jar: the lid lifts, then an exponential dive through the mouth (constant-feeling speed)
