@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kapittel 0 · Hvor vi står</title>
-<meta name="claude:search" content="Første kapittel i en merkevaremanual for et norsk nøttesmørmerke: en tidslinje over fire uker med design, de ni utgavene av emballasjen side om side, hva som er bestemt, antatt og aldri spurt, og fem åpne spørsmål. Kremfarget, rolig side i merkets egen typografi, som et speil før neste steg.">
+<title>Nøttanrop · Merkevaremanual</title>
+<meta name="claude:search" content="Merkevaremanual for et norsk nøttesmørmerke, skrevet som en lang, rolig side i merkets egen typografi. Kapittel 0 er et speil av fire ukers arbeid; kapittel 1 beskriver historien, posisjonen og kunden; kapittel 2 beskriver merkearkitekturen: serien, navneregelen, størrelsene, gaver og lokk. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -125,6 +125,52 @@ td:first-child{font-weight:700}
 .cons li::before{content:counter(k);font:600 26px/1 "Recoleta",Georgia,serif;color:var(--or)}
 .cons li b{display:block}
 .flag{background:var(--paper);padding:16px 18px;border-left:3px solid var(--or);margin-top:22px;font-size:16px}
+
+.kap{background:var(--deep);color:var(--cream);padding:clamp(56px,9vw,110px) 0 clamp(40px,6vw,70px);border:0}
+.kap .nr{font:600 clamp(80px,14vw,150px)/.8 "Recoleta",Georgia,serif;color:#ff7a2a}
+.kap h2{font-size:clamp(36px,5.4vw,58px);margin:.25em 0 .35em}
+.kap p{font-size:clamp(18px,2vw,21px);max-width:62ch;color:#f5e0c6}
+.st{display:inline-block;font:500 12.5px/1 "DM Mono",monospace;padding:4px 8px;border-radius:20px;margin-left:8px;vertical-align:4px;border:1px solid currentColor}
+.st.b{color:var(--ink)}.st.f{color:var(--or)}.st.a{color:var(--soft);border-style:dashed}
+.quote{font:600 clamp(24px,3vw,34px)/1.2 "Recoleta",Georgia,serif;max-width:30ch;margin:6px 0 18px}
+.quote.en{font-size:clamp(20px,2.4vw,26px)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.order{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.order div{background:var(--bg);display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 18px;align-items:start}
+.order b{font:600 34px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.order h3{font-size:21px}
+.needs{list-style:none;padding:0;margin:12px 0 0}
+.needs li{padding:12px 0 12px 28px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.needs li::before{content:"";position:absolute;left:0;top:19px;width:12px;height:12px;border-radius:50%;background:var(--or)}
+.not{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.not span{padding:8px 14px;border:1.5px solid var(--ink);border-radius:30px;font-size:15.5px;text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:2px}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.traits div{background:var(--bg);padding:18px}
+.traits b{font:600 24px/1 "Recoleta",Georgia,serif;display:block;margin-bottom:6px}
+.logo{display:flex;align-items:center;gap:clamp(18px,3vw,36px);flex-wrap:wrap;background:var(--cream);border-radius:6px;padding:clamp(24px,4vw,44px);margin-top:18px;border:1px solid var(--line)}
+.logo img.m{height:clamp(90px,12vw,140px);width:auto}.logo img.w{height:clamp(34px,5vw,56px);width:auto}
+.fam{display:grid;gap:28px;margin-top:22px}
+.fam h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fam h3 small{font:500 13.5px "DM Mono",monospace;color:var(--soft)}
+.flav{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px;margin-top:10px}
+.fl{border-radius:6px;padding:16px 16px 14px;color:#fff;min-height:132px;display:flex;flex-direction:column}
+.fl b{font:600 25px/1 "Recoleta",Georgia,serif}
+.fl i{font-style:normal;font:600 17px/1.1 "Recoleta",Georgia,serif;opacity:.9}
+.fl p{font-size:15px;margin:auto 0 0;padding-top:12px;line-height:1.35}
+.fl small{font:500 12px "DM Mono",monospace;opacity:.85;margin-top:6px}
+.ladder{display:flex;align-items:flex-end;gap:clamp(12px,3vw,40px);margin-top:26px;padding-bottom:6px;border-bottom:2px solid var(--ink);overflow-x:auto}
+.jar{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.jar .lid{background:#b06a3a;border-radius:3px 3px 1px 1px}
+.jar .body{background:var(--paper);border:2px solid var(--ink);border-radius:5px 5px 7px 7px;display:flex;align-items:center;justify-content:center}
+.jar .lab{background:var(--or);width:100%;opacity:.9}
+.jar .g{font:600 20px "Recoleta",Georgia,serif}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.jobs div{background:var(--bg);padding:16px 18px;font-size:15.5px}
+.jobs b{font:600 22px/1 "Recoleta",Georgia,serif;display:block}.jobs small{display:block;font:500 13px "DM Mono",monospace;color:var(--or);margin:6px 0 8px}
+.rules{display:grid;gap:0;margin-top:14px}
+.rules div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.rules div b{font-weight:700}
+@media(max-width:600px){.rules div{grid-template-columns:minmax(0,1fr);gap:4px}}
 footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.bar{grid-template-columns:96px minmax(0,1fr) 28px}.row{grid-template-columns:70px minmax(0,1fr);gap:12px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:500 12.5px "DM Mono",monospace;color:var(--soft)}}
@@ -135,8 +181,8 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 
 <header class="hero">
  <div class="w">
-  <p class="mono" style="color:var(--or);margin-bottom:14px">Merkevaremanual · kapittel 0 · 16. desember 2026</p>
-  <h1>Hvor vi står</h1>
+  <p class="mono" style="color:var(--or);margin-bottom:14px">Nøttanrop · merkevaremanual · utkast 16. desember 2026</p>
+  <h1>Kapittel 0 · Hvor vi står</h1>
   <p class="lead">På fire uker har vi bygget en verden: en nøtteglobus, produktsider, en helt, 70 etiketter. Alt holder håndverksmessig. Men det meste ble bestemt i farta, ett godt svar om gangen. Dette kapitlet er et speil, ikke et nytt forslag: hva vi faktisk har bestemt, hva vi bare har antatt, og hva ingen har spurt om ennå.</p>
   <div class="pair">
    <figure><img src="img/nov30-hjernetrim-230.webp" width="1400" height="544" alt="Hjernetrim 230 g fra 30. november: hele fronten er en mørkeblå kveldsscene over fjorden med ferje, stort hvitt navn, en valnøtt og et «vegansk»-merke."><figcaption><span><b>30. november</b> · Hjernetrim 230 g, «nye glass»</span><span>Én scene, ett navn, én nøtt</span></figcaption></figure>
@@ -147,7 +193,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </header>
 
 <nav><div class="w scroll">
- <a href="#tidslinje">Tidslinje</a><a href="#utgaver">Ni utgaver</a><a href="#sirkler">Sirkler</a><a href="#status">Bestemt · antatt · aldri spurt</a><a href="#kilder">Kildene er uenige</a><a href="#elementer">Elementer</a><a href="#sporsmal">Fem spørsmål</a><a href="#svar">Hva svarene betyr</a><a href="#videre">Videre</a>
+ <a href="#tidslinje">0 · Hvor vi står</a><a href="#sporsmal">Fem svar</a><a href="#kapittel-1">1 · Hvorfor og for hvem</a><a href="#kapittel-2">2 · Merkearkitektur</a><a href="#videre">3–8 · Videre</a>
 </div></nav>
 
 <section id="tidslinje"><div class="w">
@@ -228,13 +274,147 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <div class="flag"><b>Ett ord må avklares: «organic».</b> Som følelse passer det: rent, ekte, god mat. Som påstand er «økologisk» et vernet ord, og vår egen regel sier aldri «økologisk», «øko» eller «bio» uten sertifisering. Forslag: følelsen bæres av ord som «ren», «ekte» og en kort ingrediensliste, ikke av ordet selv. Hvis målet er ekte økologisk sertifisering, er det et eget prosjekt.</div>
 </div></section>
 
+
+<section class="kap" id="kapittel-1"><div class="w">
+ <div class="nr">1</div>
+ <h2>Hvorfor og for hvem</h2>
+ <p>Historien, hva vi står for, og hvem som tar glasset ned fra hylla. Alt annet i manualen skal kunne føres tilbake hit.</p>
+</div></section>
+
+<section id="historien"><div class="w split">
+ <div>
+  <h2>Historien <span class="st b">bestemt</span></h2>
+  <p>Nøttanrop begynte med Barboras hjemmelagde mandelsmør, gitt bort som gaver. De som fikk et glass, sa det samme: <i>dette redder dagen</i>. Den setningen ble motoren i merket. Et nøtteglass som redningstjeneste, en alarm i en mandel, og et løfte på hvert glass.</p>
+  <p>Grunnlagt på Nesodden i 2025 av Barbora og Lubomir. Laget i kjøkkenet på Vinterbro, ved Oslofjorden.</p>
+ </div>
+ <div>
+  <p class="quote">Ved nøtt-nød – ring oss.</p>
+  <p style="color:var(--soft);font-size:15.5px">Hovedlinjen. Står på hvert glass sammen med telefonnummeret, og er grunnen til at Helt Nøtta holder en telefon.</p>
+ </div>
+</div></section>
+
+<section id="posisjon"><div class="w">
+ <h2>Posisjonen</h2>
+ <div class="split">
+  <div>
+   <p class="mono" style="color:var(--soft);margin-bottom:6px">Legos svar, ordrett <span class="st b">bestemt</span></p>
+   <p class="quote en">«clean, organic, good food brand - reliable food brand delivering the really good product»</p>
+  </div>
+  <div>
+   <p class="mono" style="color:var(--soft);margin-bottom:6px">Som setning <span class="st f">forslag</span></p>
+   <p class="quote" style="font-size:clamp(22px,2.6vw,28px)">Nøttanrop er det rene, pålitelige nøttesmøret fra Oslofjorden. Ekte god mat du stoler på med én gang, og et smil på kjøpet.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:26px">Rekkefølgen <span class="st f">forslag</span></h3>
+ <p>Merket har tre gode egenskaper. Rekkefølgen avgjør hvilken som snakker først.</p>
+ <div class="order">
+  <div><b>1</b><div><h3>Ren</h3>Leder på fronten. Navn, produktsannhet, vekt, bilde. Kort ingrediensliste. Det hun ser på halvannen meter.</div></div>
+  <div><b>2</b><div><h3>Varm</h3>Bor i bildet. Oslofjorden, bordet, kjøkkenet. Det hun føler før hun har lest noe.</div></div>
+  <div><b>3</b><div><h3>Vittig</h3>Gjemmer seg i detaljene. Navnene, taglinene, telefonlappen, mikroteksten. Det hun oppdager ved frokostbordet.</div></div>
+ </div>
+</div></section>
+
+<section id="kunden"><div class="w split">
+ <div>
+  <h2>Hvem tar glasset først</h2>
+  <p class="mono" style="color:var(--soft);margin-bottom:6px">Legos svar, ordrett <span class="st b">bestemt</span></p>
+  <p class="quote en">«forelderen, kvinne/mor/ung kvinne mellom 25-45»</p>
+  <p style="font-size:15.5px;color:var(--soft)">Erstatter «Hedda, 32» i den gamle merkevarehåndboka.</p>
+  <h3 style="margin-top:26px">De som følger</h3>
+  <p><b>Delikatesseelskeren</b> finner smaksprøvene i 120 g og de sjeldne 700 g-glassene. <b>Veganeren</b> leser ingredienslisten og næringstabellen selv. Vi lover ingenting om helse eller protein: tabellen snakker, ikke vi.</p>
+ </div>
+ <div>
+  <h3>Hva hun trenger fra glasset <span class="st f">forslag</span></h3>
+  <ul class="needs">
+   <li><b>Å stole på det med ett blikk.</b> Tydelig navn, hva det er, kort ingrediensliste.</li>
+   <li><b>At hele familien vil ha det.</b> Smaken først. Helt Nøtta som tegn på at glasset er for alle.</li>
+   <li><b>At det er verdt prisen.</b> Ekte nøtter, laget for hånd, og et glass som tåler å stå fremme.</li>
+   <li><b>At det ikke blir et prosjekt.</b> Lett å velge riktig smak og riktig størrelse.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="egenskaper"><div class="w">
+ <h2>Fire egenskaper</h2>
+ <p>Fra den første merkevarehåndboka, ordnet etter rekkefølgen over. Ærligheten flytter fremst.</p>
+ <div class="traits">
+  <div><b>Ærlig</b>Ingredienser i klartekst, ingen tilsetninger vi må forklare bort, ingen mirakelpåstander.</div>
+  <div><b>Håndlaget</b>Tid, stein, hender. Synlig i små ujevnheter, aldri som pynt.</div>
+  <div><b>Varm</b>Mat som omsorg. Kjent, rolig, aldri søtladen.</div>
+  <div><b>Leken</b>Smiler av sin egen alvorlighet. Humor som ikke angriper, men gjør det morsomt.</div>
+ </div>
+</div></section>
+
+<section id="ikke"><div class="w">
+ <h2>Hva vi ikke er</h2>
+ <p>Like viktig som det vi er. Hver av disse er en regel vi allerede har brukt.</p>
+ <div class="not"><span>mirakelpåstander</span><span>«superfood»</span><span>helse- og proteinløfter</span><span>«økologisk» uten sertifisering</span><span>barnslig</span><span>billigst</span><span>andre merkers navn</span><span>humor på noens bekostning</span></div>
+ <p style="margin-top:18px;font-size:15.5px;color:var(--soft)">«organic» i svaret over er en følelse, ikke en påstand. Følelsen bæres av ord som «ren» og «ekte» og av korte ingredienslister. Ordet «økologisk» brukes ikke før en eventuell sertifisering.</p>
+</div></section>
+
+<section class="kap" id="kapittel-2"><div class="w">
+ <div class="nr">2</div>
+ <h2>Merkearkitektur</h2>
+ <p>Hvordan merket henger sammen: hovedmerket, familiene, navnene, størrelsene, gavene og lokket.</p>
+</div></section>
+
+<section id="hovedmerket"><div class="w">
+ <h2>Hovedmerket <span class="st b">bestemt</span></h2>
+ <div class="logo"><img class="m" src="img/logo-mark.png" width="108" height="176" alt="Mandelalarmen: en mandel med et varsellys under en oransje kuppel."><img class="w" src="img/logo-wordmark.png" width="335" height="52" alt="Ordmerket Nøttanrop i håndskrevet brunt."></div>
+ <p style="margin-top:18px">Mandelalarmen og ordmerket står urørt. Ingen ny pynt rundt dem, ingen omtegning. De gjør jobben sin.</p>
+ <p class="mono" style="color:var(--soft)">«almond alarm symbol and logotype are strong as they are, lets keep them playing their role» · Lego</p>
+</div></section>
+
+<section id="serien"><div class="w">
+ <h2>Serien i tre familier</h2>
+ <p>Ti smaker i 2027. Familiene styrer gavepakkene og rekkefølgen i butikk og nettbutikk.</p>
+ <div class="fam" id="fam"></div>
+ <p style="margin-top:16px;font-size:15px;color:var(--soft)">Taglinene merket «utkast» er Claudes forslag og ikke godkjent. Navnet på den tredje familien er åpent.</p>
+</div></section>
+
+<section id="navn"><div class="w split">
+ <div>
+  <h2>Navneregelen</h2>
+  <p>Den gamle håndboka sa tre stavelser. Det stemmer ikke: Mandelykke har fire, Chillimangaro fem, Solbær to. Det som faktisk binder navnene sammen, er dette:</p>
+  <p class="quote" style="font-size:clamp(22px,2.6vw,28px)">Ett ord. Smaken pluss et glimt.</p>
+  <p>Mandel + lykke. Cashew + drøm. Hjerne + trim. Chilli + mango + ro. Navnet skal kunne sies høyt i butikken uten å staves.</p>
+ </div>
+ <div class="rules">
+  <div><b>Ny base</b><span>Eget navn etter regelen over. <span class="st f">forslag</span></span></div>
+  <div><b>Smak på en base</b><span>Basens navn, smaken på egen linje i egen farge: Cashewdrøm <i>jordbær</i>. <span class="st b">bestemt</span></span></div>
+  <div><b>Taglinen</b><span>Produktsannhet med et glimt: hva det er, pluss en vri. «100% mandelsmør, 0% tull.» <span class="st b">bestemt</span></span></div>
+  <div><b>Solbær</b><span>Det eneste navnet uten glimt. Arbeidsnavn eller endelig? <span class="st a">åpent</span></span></div>
+ </div>
+</div></section>
+
+<section id="storrelser"><div class="w">
+ <h2>Fire størrelser, fire jobber <span class="st b">bestemt</span></h2>
+ <p>85, 230 og 350 g går ut av 2027-serien. Det som er igjen, har hver sin oppgave.</p>
+ <div class="ladder" id="ladder"></div>
+ <div class="jobs" id="jobs"></div>
+ <p style="margin-top:16px;font-size:15px;color:var(--soft)">Glassene er tegnet skjematisk i riktig innbyrdes høyde. Hvilke smaker som finnes i hvilken størrelse, står i tabellen i kapittel 0.</p>
+</div></section>
+
+<section id="gaver"><div class="w split">
+ <div>
+  <h2>Gaver</h2>
+  <p><b>Gledespakke</b> er navnet. Etter fire runder (Gledespakke, Beredskap, Nød-familien, Helt Nøtta) landet det der det startet. <span class="st f">forslag: lås det</span></p>
+  <p>To utgaver: <b>Klassikere</b> og <b>Cashew &amp; Kokos</b>. 120 g er gavestørrelsen: tre-pakninger og flyplasspakker.</p>
+ </div>
+ <div>
+  <h2>Lokket</h2>
+  <p>Batch og best før står alltid på lokket, fordi glass i samme pakke kan komme fra ulike batcher. Forseglingsstripen over lokkanten sier «FORSEGLET»: ubrutt betyr uåpnet. <span class="st b">bestemt</span></p>
+  <p>Lokket er der glasset åpnes, og derfor stedet for livredningen: «Ved nøtt-nød – ring oss». <span class="st f">forslag</span></p>
+ </div>
+</div></section>
+
 <section id="videre"><div class="w">
  <h2>Hva manualen blir</h2>
- <p>Kapittel 0 er speilet. Resten bygges på svarene.</p>
+ <p>Kapittel 0 til 2 er skrevet som utkast. Kapittel 3 til 8 bygges på dem.</p>
  <div class="next" id="next"></div>
 </div></section>
 
-<footer><div class="w">Nøttanrop · merkevaremanual · kapittel 0 · laget av Ampers&amp; house · kilder: prosjektets git-historikk, lerretet «Emballasjesystem 2027», merkevarehåndboka og kunstretningen for Nøttanrop</div></footer>
+<footer><div class="w">Nøttanrop · merkevaremanual · utkast · laget av Ampers&amp; house · kilder: prosjektets git-historikk, lerretet «Emballasjesystem 2027», merkevarehåndboka og kunstretningen for Nøttanrop</div></footer>
 
 <script>
 {
@@ -360,10 +540,21 @@ const cons=[
  ["Kunden i håndboka skrives om","«Hedda, 32» blir en mor mellom 25 og 45. Kapittel 1 beskriver henne."]
 ];
 document.getElementById("cons").innerHTML=cons.map(c=>`<li><div><b>${c[0]}</b>${c[1]}</div></li>`).join("");
+const fam=[
+ ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsmør, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasselnøttpålegg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem som stjeler showet.","#7f8f2c","utkast"]]],
+ ["Cashew-kokos","Gledespakke Cashew & Kokos",[["Cashewdrøm","","Cashew-kokoskrem som redder dagen.","#4f8f80","Lego"],["Cashewdrøm","matcha","Cashew-kokoskrem med matcha for stille morgener.","#5f8a1f","utkast"],["Cashewdrøm","jordbær","Cashew-kokoskrem med jordbær som smaker juli.","#c8385a","utkast"]]],
+ ["Nye smaker 2026","familienavn åpent",[["Hjernetrim","","Valnøttsmør for lange tanker.","#2f4b6e","fra etiketten"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","utkast"],["Solbær","","Mandelkrem med solbær som smaker august.","#7a2e68","utkast"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
+];
+document.getElementById("fam").innerHTML=fam.map(f=>`<div><h3>${f[0]} <small>${f[1]}</small></h3><div class="flav">${f[2].map(x=>`<div class="fl" style="background:${x[3]}"><b>${x[0]}</b>${x[1]?`<i>${x[1]}</i>`:""}<p>${x[2]}</p><small>tagline: ${x[4]}</small></div>`).join("")}</div></div>`).join("");
+const jars=[["120 g",25.5,69,0],["250 g",39.5,85.5,1],["400 g",63,85.5,1],["700 g",123.5,85.5,0]];
+const k=1.25;
+document.getElementById("ladder").innerHTML=jars.map(j=>`<div class="jar"><div class="lid" style="width:${j[2]*k*1.02}px;height:${(j[2]>80?12:10)*k}px"></div><div class="body" style="width:${j[2]*k}px;height:${(j[1]+12)*k}px"><div class="lab" style="height:${j[1]*k}px;${j[3]?"":"opacity:.45"}"></div></div><div class="g">${j[0]}</div></div>`).join("");
+const jobs=[["120 g","smaksprøve og gave","Smaksprøver, flyplasspakker, tre-pakninger og marked. Pakken rundt bærer historien."],["250 g","butikk og nettbutikk","Hverdagsglasset. Må vinne hylla på halvannen meter."],["400 g","butikk og nettbutikk","Familieglasset. Samme jobb som 250 g, mer plass til navnet."],["700 g","begrenset opplag","Noen få glass innimellom, etter behov. Bare Mandelykke og Sunntella."]];
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<div><b>${j[0]}</b><small>${j[1]}</small>${j[2]}</div>`).join("");
 const nx=[
- ["0 · Hvor vi står","Denne siden: speilet.",1],
- ["1 · Hvorfor og for hvem","Historien, posisjonen, tre kunder, hva vi ikke er."],
- ["2 · Merkearkitektur","Hovedmerke, baser og varianter, navneregel, størrelsesstige, gaver."],
+ ["0 · Hvor vi står","Speilet.",1],
+ ["1 · Hvorfor og for hvem","Skrevet: historien, posisjonen, kunden, hva vi ikke er.",1],
+ ["2 · Merkearkitektur","Skrevet: hovedmerket, familiene, navneregelen, størrelsene, gaver, lokk.",1],
  ["3 · Stemme","Taglineformelen, påstandsregler, godkjente og forbudte ord."],
  ["4 · Visuell identitet","Logo, farger og metall, tre skrifter, rundt glasset."],
  ["5 · Helt Nøtta og illustrasjon","Karakterbibel og doseregel: hvor han er, og hvor aldri."],
