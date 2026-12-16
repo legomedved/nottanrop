@@ -459,3 +459,34 @@ html .nut_page .nut_article > .nut_rich + .nut_rich > h2:first-child { margin-to
 @media (max-width: 991px) {
   html .nl-sum { margin: -1.1rem; padding: 1.1rem; }
 }
+
+/* ==========================================================================
+   6 · Top bar on small laptops, 992–1279 (14 Dec 2026)
+   The page scrolled sideways here, by 160 px at 1100 and 150 at 1200, and
+   "Kontakt" sat off the right edge. The bar is a three-column grid,
+   1fr 3fr 1fr. An fr column never gets narrower than its content, and up
+   to 1279 the template sets the body size at 1.32vw, 17 % more than at
+   1280 (1.13vw) and 32 % more than at 1440 (1vw). Logo, link row and
+   cart + Kontakt then needed about 1,220 px in a 1,033 px bar at 1100.
+   The grid grew past the window and pushed the last column, cart and
+   Kontakt, out. "OM OSS" broke onto two lines as well.
+   Now the side columns take what they hold and the middle takes the rest.
+   1120–1279: the link row is set smaller (12.4–15 px) and tracked tighter,
+   so it keeps about 18 px from the logo and the basket. Measured: the row
+   is about 45 times its type size wide, and the room for it grows by
+   0.75 px for every pixel of window.
+   992–1119: there is no room for a row of readable size, so the links fold
+   into the menu button, as they do on tablets. The full menu behind it
+   carries all of them.
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1279px) {
+  html .nav-main_grid { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html .nav-main_links-wrapper { min-width: 0; grid-column-gap: .25rem; }
+  html .nav-main_link { font-size: calc(1.6vw - 5.5px); letter-spacing: .06em; padding-left: .55em; padding-right: .55em; white-space: nowrap; }
+  /* "Ressurser" is set one step smaller than the links in the template; it keeps that ratio */
+  html .nav-link_dropdown-toggle, html .nav-link_dropdown-text { font-size: calc((1.6vw - 5.5px) / 1.13); letter-spacing: .06em; white-space: nowrap; }
+  html .nav-contact_button-wrapper { grid-column: 3; }
+}
+@media (min-width: 992px) and (max-width: 1119px) {
+  html .nav-main_links-wrapper { display: none; }
+}
