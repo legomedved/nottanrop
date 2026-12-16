@@ -1,0 +1,88 @@
+{
+/* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
+const KAP=[
+ [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
+ [1,"Hvorfor og for hvem","kapittel-1","skrevet","Historien, posisjonen, kunden, egenskapene."],
+ [2,"Ideen","","kommer","Én regel hele merket følger. Forslaget: «Ren først. Så et glimt.» Med nei/ja/nei-eksempler."],
+ [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
+ [4,"Logo","","kommer","Former, minstestørrelser i mm og px, luft, feilbruk, på farge og foto."],
+ [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
+ [6,"Typografi","","kommer","Recoleta, DM Sans, DM Mono: prøver, skala, etikett-typografi i mm, reserver."],
+ [7,"Grafisk system","","kommer","Trykkstabelen, lyset fra øvre venstre, mønstre, ikoner, 1965-atlaset."],
+ [8,"Illustrasjon og Helt Nøtta","","kommer","Figurark, poser, nøttebiblioteket, AI-merking, QA-sjekkliste."],
+ [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
+ [10,"Stemme","","kommer","Betegnelsesformelen, navneregelen, ordliste, registre, det vi aldri sier."],
+ [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
+ [12,"Emballasje","","kommer","Alle etikettstørrelser i mm, lokk, segl, lovpålagt tekst, EAN, trykkmaster, gaveeske."],
+ [13,"Digitalt","","kommer","Tokens fra Webflow, komponenter, produktsidemal, Instagram, nyhetsbrev."],
+ [14,"Fysisk","","kommer","Markedsstand, hyllekit, flyplasspakke, tre-pakk, klistremerker, kort, merch, trykksaker."],
+ [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
+ [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
+ [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
+ [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
+ [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
+];
+const LOGG=[
+ ["16.12.2026","Ny oppbygging: sidemeny, søk, kopier-farge, veikart og endringslogg. Kapittel 3 · Symboler og mening og kapittel 5 · Farge skrevet. Merkearkitektur flyttet fra kapittel 2 til 11."],
+ ["16.12.2026","Kapittel 1 · Hvorfor og for hvem og merkearkitekturen skrevet. Skjult staging-side på Webflow."],
+ ["16.12.2026","Kapittel 0 · Hvor vi står, med svarene på de fem spørsmålene."]
+];
+const $=id=>document.getElementById(id);
+const app=$("app");
+const tag={skrevet:"",ny:"ny",kommer:"kommer"};
+
+/* sidemeny: kapitler + underseksjoner fra dokumentet selv */
+const kids=id=>{
+ const start=$(id);if(!start)return[];
+ const out=[];let el=start.nextElementSibling;
+ while(el&&!el.classList.contains("kap")&&el.id!=="veikart"){
+  if(el.tagName==="SECTION"&&el.id){const h=el.querySelector("h2");if(h)out.push([el.id,h.childNodes[0].textContent.trim()])}
+  el=el.nextElementSibling}
+ return out};
+$("toc").innerHTML=`<details open><summary>Innhold</summary><ol>${KAP.map(k=>{
+ const href=k[2]?"#"+k[2]:"#veikart";
+ const sub=k[2]?kids(k[2]):[];
+ return `<li class="${k[3]}"><a href="${href}" data-kap="${k[2]}"><span class="n">${k[0]}</span><span>${k[1]}</span>${tag[k[3]]?`<i>${tag[k[3]]}</i>`:""}</a>${sub.length?`<ol>${sub.map(s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`).join("")}</ol>`:""}</li>`}).join("")}</ol></details>`;
+if(matchMedia("(max-width:1039px)").matches)$("toc").querySelector("details").removeAttribute("open");
+
+/* veikart og logg */
+$("road").innerHTML=KAP.map(k=>`<div class="${k[3]==="kommer"?"":"ok"}"><small>${k[0]} · ${k[3]==="kommer"?"kommer":"skrevet"}</small><b>${k[1]}</b>${k[4]}</div>`).join("");
+$("logg").innerHTML=LOGG.map(l=>`<li><span>${l[0]}</span><div>${l[1]}</div></li>`).join("");
+
+/* hvor er vi: marker aktiv lenke */
+const links=[...$("toc").querySelectorAll("a[href^='#']")];
+const byId=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+const targets=[...app.querySelectorAll("main [id]")].filter(e=>byId.has(e.id));
+let cur=null;
+const obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
+ const a=byId.get(e.target.id);if(!a||a===cur)continue;
+ links.forEach(l=>l.classList.remove("akt"));a.classList.add("akt");cur=a;
+ const sub=a.closest("ol ol"),li=sub?sub.parentElement:a.parentElement;
+ if(sub)li.querySelector("a").classList.add("akt");
+ $("toc").querySelectorAll("li.open").forEach(x=>x!==li&&x.classList.remove("open"));li.classList.add("open");
+ const side=a.closest(".side");if(side&&side.scrollHeight>side.clientHeight){const y=a.offsetTop;if(y<side.scrollTop+80||y>side.scrollTop+side.clientHeight-80)side.scrollTo({top:y-side.clientHeight/3,behavior:"smooth"})}
+}},{rootMargin:"0px 0px -70% 0px"});
+targets.forEach(t=>obs.observe(t));
+
+/* søk i hele manualen */
+const idx=[...app.querySelectorAll("main section[id], main header[id]")].map(s=>{
+ const h=s.querySelector("h1,h2");
+ return{id:s.id,t:h?h.childNodes[0].textContent.trim():s.id,x:(s.innerText||s.textContent).replace(/\s+/g," ")}});
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const box=$("treff"),inp=$("sok");
+inp.addEventListener("input",()=>{
+ const q=inp.value.trim().toLowerCase();
+ if(q.length<2){box.classList.remove("on");box.innerHTML="";return}
+ const hits=idx.map(s=>{const i=s.x.toLowerCase().indexOf(q);return i<0?null:{s,i,n:s.x.toLowerCase().split(q).length-1}}).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,14);
+ box.innerHTML=hits.length?hits.map(h=>{const a=Math.max(0,h.i-40),sn=h.s.x.slice(a,h.i+q.length+60);
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig");
+  return `<a href="#${h.s.id}"><b>${esc(h.s.t)}</b><span>${a?"… ":""}${esc(sn).replace(re,m=>`<mark>${m}</mark>`)} …</span></a>`}).join(""):`<div class="tom">Ingen treff på «${esc(inp.value)}».</div>`;
+ box.classList.add("on")});
+box.addEventListener("click",e=>{if(e.target.closest("a")){box.classList.remove("on");inp.value=""}});
+
+/* klikk for å kopiere en verdi */
+const toast=$("toast");let tt;
+app.addEventListener("click",e=>{const el=e.target.closest("[data-copy]");if(!el)return;
+ const v=el.getAttribute("data-copy");
+ (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{toast.textContent=`Kopiert: ${v}`},()=>{toast.textContent=v}).finally(()=>{toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1600)})});
+}

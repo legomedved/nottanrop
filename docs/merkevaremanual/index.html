@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual for et norsk nøttesmørmerke, skrevet som en lang, rolig side i merkets egen typografi. Kapittel 0 er et speil av fire ukers arbeid; kapittel 1 beskriver historien, posisjonen og kunden; kapittel 2 beskriver merkearkitekturen: serien, navneregelen, størrelsene, gaver og lokk. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -28,9 +28,6 @@ section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
 .scroll{overflow-x:auto;display:flex;gap:18px;white-space:nowrap;padding:14px 0;font-size:15px}
 .scroll a{flex:none;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
 .scroll a:hover,.scroll a:focus-visible{border-color:var(--or)}
-nav{background:var(--bg);border-bottom:1px solid var(--line)}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-html{scroll-padding-top:72px}
 
 /* hero */
 .hero{padding:clamp(36px,6vw,72px) 0 0;border:0}
@@ -174,12 +171,169 @@ td:first-child{font-weight:700}
 footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.bar{grid-template-columns:96px minmax(0,1fr) 28px}.row{grid-template-columns:70px minmax(0,1fr);gap:12px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:500 12.5px "DM Mono",monospace;color:var(--soft)}}
+
+/* ---------- shell: sidebar, search, roadmap, changelog ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1040px){.app{grid-template-columns:288px minmax(0,1fr)}}
+.side{background:var(--paper);border-bottom:1px solid var(--line);padding:18px 18px 14px;font-size:14.5px}
+@media(min-width:1040px){.side{position:sticky;top:0;height:100vh;overflow:auto;border-bottom:0;border-right:1px solid var(--line);padding:26px 20px 40px}}
+.side .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.side .brand img{height:42px;width:auto}
+.side .brand b{font:600 20px/1 "Recoleta",Georgia,serif;display:block}
+.side .brand small{font:500 11.5px "DM Mono",monospace;color:var(--soft)}
+.sok{position:relative;margin-bottom:14px}
+.sok input{width:100%;font:15px "DM Sans",system-ui,sans-serif;padding:9px 12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sok input:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.treff{display:none;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;max-height:60vh;overflow:auto}
+.treff.on{display:block}
+.treff a{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.treff a:hover,.treff a:focus-visible{background:var(--paper)}
+.treff a b{display:block;font-size:14.5px}.treff a span{font-size:13px;color:var(--soft)}
+.treff mark{background:#ffd3b8;color:inherit}
+.treff .tom{padding:10px 12px;color:var(--soft)}
+.toc details summary{cursor:pointer;font:500 13px "DM Mono",monospace;color:var(--soft);padding:4px 0;list-style:none}
+@media(min-width:1040px){.toc details summary{display:none}}
+.toc ol{list-style:none;padding:0;margin:6px 0 0}
+.toc>details>ol>li{margin:0 0 2px}
+.toc a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:5px 6px;border-radius:5px;color:var(--ink);text-decoration:none;line-height:1.3}
+.toc a:hover,.toc a:focus-visible{background:var(--bg)}
+.toc a.akt{background:var(--ink);color:var(--bg)}
+.toc a .n{font:500 12.5px "DM Mono",monospace;color:var(--or)}
+.toc a.akt .n{color:#ffa169}
+.toc a i{font:normal 500 10.5px "DM Mono",monospace;padding:2px 6px;border-radius:10px;border:1px solid currentColor;opacity:.75}
+.toc li.kommer>a{color:var(--soft)}
+.toc ol ol{margin:2px 0 6px 32px;display:none}
+.toc li.open>ol{display:block}
+.toc ol ol a{display:block;padding:3px 6px;font-size:13.5px;color:var(--soft)}
+.toc ol ol a.akt{background:transparent;color:var(--ink);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.legend .st{margin-left:0}
+.bruk{background:var(--paper);border-bottom:1px solid var(--line);padding:16px 0;font-size:15px}
+.bruk .w{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.bruk p{margin:0;max-width:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--deep);color:var(--cream);padding:9px 16px;border-radius:30px;font:500 14px "DM Mono",monospace;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+[data-copy]{cursor:copy}
+.road{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.road div{background:var(--bg);padding:16px 18px;font-size:15px}
+.road b{font:600 20px/1.1 "Recoleta",Georgia,serif;display:block;margin:2px 0 6px}
+.road small{font:500 12.5px "DM Mono",monospace;color:var(--or)}
+.road .ok{background:var(--paper)}
+.log{list-style:none;padding:0;margin:18px 0 0}
+.log li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.log li span{font:500 13.5px "DM Mono",monospace;color:var(--soft)}
+.kap .ing{font:500 14px "DM Mono",monospace;color:#ffa169;margin-top:10px}
+
+/* ---------- shared blocks for the new chapters ---------- */
+.sec-nr{font:500 13px "DM Mono",monospace;color:var(--or);display:block;margin-bottom:8px}
+.ingress{font-size:clamp(18px,1.8vw,20px);max-width:64ch}
+.kart{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.kart a{background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none;min-height:100%}
+.kart a:hover,.kart a:focus-visible{background:var(--paper)}
+.kart .bilde{height:96px;display:flex;align-items:center;justify-content:center}
+.kart .bilde img,.kart .bilde svg{max-height:96px;width:auto;max-width:100%}
+.kart b{font:600 19px/1.1 "Recoleta",Georgia,serif}
+.kart span{font-size:14px;color:var(--soft);line-height:1.4}
+.sym{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:22px}
+@media(max-width:820px){.sym{grid-template-columns:minmax(0,1fr)}}
+.plate{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,3vw,32px);display:flex;align-items:center;justify-content:center;position:relative;min-height:220px}
+.plate img{max-height:340px;width:auto}
+.plate.mork{background:var(--deep)}
+.plate figcaption{position:absolute;left:12px;bottom:8px;font:500 12px "DM Mono",monospace;color:var(--soft)}
+.fakta{display:grid;gap:0;margin:6px 0 0}
+.fakta div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px}
+.fakta dt,.fakta div>b:first-child{font:500 13px "DM Mono",monospace;color:var(--soft);padding-top:2px;font-weight:500}
+.fakta dd{margin:0}
+@media(max-width:520px){.fakta div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.anat{position:relative;display:inline-block}
+.anat img{height:240px;width:auto;max-height:none}
+.anat .pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--deep);color:var(--cream);font:600 13px/26px "DM Mono",monospace;text-align:center;box-shadow:0 0 0 3px var(--cream)}
+.deler{counter-reset:d;list-style:none;padding:0;margin:0}
+.deler li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.deler li b{display:block}
+.deler li>span{width:26px;height:26px;border-radius:50%;background:var(--deep);color:var(--cream);font:600 13px/26px "DM Mono",monospace;text-align:center}
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.dd>div{border-top:4px solid var(--ink);padding-top:10px}
+.dd>div.nei{border-color:var(--or)}
+.dd h3{font-size:18px;font-family:"DM Sans",system-ui,sans-serif;font-weight:700}
+.dd ul{margin:6px 0 0;padding-left:18px;font-size:15.5px}
+.dd li{margin-bottom:6px}
+.mat{overflow-x:auto;margin-top:20px}
+.mat table{min-width:820px;font-size:14px}
+.mat th{text-align:center;white-space:nowrap;padding:8px 6px}
+.mat th:first-child,.mat td:first-child{text-align:left}
+.mat td{text-align:center;padding:9px 6px;font-weight:400}
+.mat td:first-child{font-weight:700;white-space:nowrap}
+.mat .f{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.mat .k{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.mat .x{color:var(--or);font-weight:700}
+.mat td.b{background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.regel{background:var(--deep);color:var(--cream);border-radius:6px;padding:clamp(22px,3vw,34px);margin-top:20px}
+.regel b{font:600 clamp(24px,3vw,34px)/1.15 "Recoleta",Georgia,serif;display:block;margin-bottom:10px;color:#ffa169}
+.regel p{color:var(--cream);margin:0}
+.apne{counter-reset:a;list-style:none;padding:0;margin:16px 0 0}
+.apne li{counter-increment:a;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.apne li::before{content:counter(a);font:600 24px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.apne li small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+
+/* colour */
+.kjerne{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.kf{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.kf .flate{height:130px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.kf .flate b{font:600 24px/1 "Recoleta",Georgia,serif}
+.kf .flate span{font:500 12.5px "DM Mono",monospace}
+.kf .info{padding:12px 14px;font-size:14.5px;display:grid;gap:6px;flex:1}
+.kf .info p{margin:0}
+.kf .verdi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font:500 12.5px "DM Mono",monospace;color:var(--soft);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.kf .verdi b{color:var(--ink);font-weight:500}
+.sw{display:inline-flex;align-items:center;gap:6px;font:500 12.5px "DM Mono",monospace}
+.sw i{width:16px;height:16px;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.drift{margin-top:20px}
+.drift table{min-width:860px}
+.drift td{vertical-align:middle}
+.ok{color:#2f7a3b;font-weight:700}.bad{color:#b43024;font-weight:700}.mid{color:#8a6a00;font-weight:700}
+.ramper{display:grid;gap:10px;margin-top:20px}
+.rampe{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center}
+.rampe>b{font-size:14.5px}.rampe>b small{display:block;font:500 11.5px "DM Mono",monospace;color:var(--soft);font-weight:500}
+.trinn{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+.trinn button{all:unset;cursor:copy;height:54px;border-radius:3px;display:flex;align-items:flex-end;padding:4px 5px;font:500 10.5px "DM Mono",monospace;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.trinn button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.trinn .tomt{background:repeating-linear-gradient(45deg,transparent 0 5px,var(--line) 5px 6px);border-radius:3px}
+.trinn.hode span{font:500 11px "DM Mono",monospace;color:var(--soft);text-align:center}
+.rampe.ny>b{color:var(--or)}
+@media(max-width:700px){.rampe{grid-template-columns:minmax(0,1fr)}.trinn button{height:42px;font-size:0}}
+.verdener{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:20px}
+.verdener div{height:150px;border-radius:6px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.verdener b{font:600 22px/1 "Recoleta",Georgia,serif}
+.verdener span{font:500 11.5px "DM Mono",monospace;opacity:.85;margin-top:4px}
+.prop{display:flex;height:74px;border-radius:6px;overflow:hidden;margin-top:20px;border:1px solid var(--line)}
+.prop div{display:flex;align-items:flex-end;padding:8px;font:500 12px "DM Mono",monospace}
+.kontrast td:nth-child(n+3){font-family:"DM Mono",monospace;font-weight:500}
+.prove{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:700;font-size:15px}
+
+@media print{
+ .side,.bruk,.toast,.sok{display:none!important}
+ .app{display:block}
+ .kap{break-before:page}
+ section{break-inside:avoid-page}
+ body{background:#fff}
+}
+
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
+</script>
 </head>
 <body>
-
-<header class="hero">
+<div class="app" id="app">
+<aside class="side" aria-label="Innhold">
+ <div class="brand"><img src="img/logo-mark.png" width="108" height="176" alt=""><div><b>Nøttanrop</b><small>merkevaremanual · utkast</small></div></div>
+ <div class="sok"><label for="sok" class="mono" style="display:block;color:var(--soft);font-size:12px;margin-bottom:4px">Søk i manualen</label><input id="sok" type="search" autocomplete="off" placeholder="farge, ekorn, lokk …"><div class="treff" id="treff" role="listbox"></div></div>
+ <nav class="toc" id="toc"></nav>
+ <div class="legend"><span><span class="st b">bestemt</span></span><span><span class="st f">forslag</span></span><span><span class="st a">åpent</span></span></div>
+</aside>
+<main>
+<div class="bruk"><div class="w"><p><b>Slik leses manualen.</b> Hver regel har en status: <span class="st b">bestemt</span> av dere, <span class="st f">forslag</span> fra oss, eller <span class="st a">åpent</span>. Klikk på en fargeverdi for å kopiere den. Søket finner alt.</p></div></div>
+<header class="hero" id="kapittel-0">
  <div class="w">
   <p class="mono" style="color:var(--or);margin-bottom:14px">Nøttanrop · merkevaremanual · utkast 16. desember 2026</p>
   <h1>Kapittel 0 · Hvor vi står</h1>
@@ -192,9 +346,6 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <div class="band"><div class="w"><p>Samme smak, to uker mellom. Den første roper fra hylla. Den andre forklarer seg godt på nært hold. <b>Ingen av dem er feil, men de svarer på hvert sitt spørsmål, og vi har aldri bestemt hvilket spørsmål som gjelder.</b></p></div></div>
 </header>
 
-<nav><div class="w scroll">
- <a href="#tidslinje">0 · Hvor vi står</a><a href="#sporsmal">Fem svar</a><a href="#kapittel-1">1 · Hvorfor og for hvem</a><a href="#kapittel-2">2 · Merkearkitektur</a><a href="#videre">3–8 · Videre</a>
-</div></nav>
 
 <section id="tidslinje"><div class="w">
  <h2>Fire uker, to spor</h2>
@@ -352,8 +503,406 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <p style="margin-top:18px;font-size:15.5px;color:var(--soft)">«organic» i svaret over er en følelse, ikke en påstand. Følelsen bæres av ord som «ren» og «ekte» og av korte ingredienslister. Ordet «økologisk» brukes ikke før en eventuell sertifisering.</p>
 </div></section>
 
-<section class="kap" id="kapittel-2"><div class="w">
- <div class="nr">2</div>
+
+<section class="kap" id="kapittel-3"><div class="w">
+ <div class="nr">3</div>
+ <h2>Symboler og mening</h2>
+ <p>Nøttanrop snakker med tegn før det snakker med ord: en mandel som slår alarm, en telefonlapp, et poststempel, et segl. Dette kapitlet er ordboka. Hvert tegn får sin anatomi, sin mening, sin jobb, stedene det hører hjemme, og stedene det aldri skal være.</p>
+ <p class="ing">14 tegn · én grammatikk · én matrise · åpne spørsmål</p>
+</div></section>
+
+<section id="s3-kart"><div class="w">
+ <span class="sec-nr">3.1</span>
+ <h2>Alle tegnene på ett ark</h2>
+ <p class="ingress">Tegnene deler seg i tre familier. <b>Alarmen</b> sier at det haster (mandelalarmen, telefonen, seglet). <b>Stedet</b> sier hvor det kommer fra (stempelet, fjorden, lyset). <b>Varmen</b> sier hvem som står bak (Helt Nøtta, nøtteknekkeren, skjeen). Rundt dem står <b>rammen</b>, som bærer smaken. Merket trenger alle familiene, men aldri alle på én gang.</p>
+ <div class="kart" id="s3-kartet"></div>
+ <p class="mono" style="color:var(--soft);margin-top:14px">Kilder: logoen, etikettmotoren v9 (etiketter.js, lokk.js, segl.js), nøttekartet (nottekart.js), kunstretningen for Nøttanrop og den første merkevarehåndboka.</p>
+</div></section>
+
+<section id="s3-mandelalarmen"><div class="w">
+ <span class="sec-nr">3.2 · alarmen</span>
+ <h2>Mandelalarmen <span class="st b">bestemt</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0"><div class="anat"><img src="img/logo-mark.png" width="108" height="176" alt="Mandelalarmen: en mandelform med et rødt varsellys under en oransje kuppel med stråler.">
+   <span class="pin" style="left:96%;top:50%">1</span><span class="pin" style="left:30%;top:22%">2</span><span class="pin" style="left:72%;top:22%">3</span><span class="pin" style="left:50%;top:47%">4</span><span class="pin" style="left:20%;top:67%">5</span><span class="pin" style="left:50%;top:84%">6</span></div><figcaption>anatomi</figcaption></figure>
+  <div>
+   <p>Merkets ansikt. En mandel som inneholder et varsellys: kilden og ropet i én form. Navnet er Legos eget: «almond alarm».</p>
+   <ol class="deler">
+    <li><span>1</span><div><b>Mandelformen</b>Silhuetten er en mandel. Det er det første glasset, Barboras mandelsmør, og nøtta som opphav.</div></li>
+    <li><span>2</span><div><b>Strålene</b>Korte streker som går ut fra lyset. Anropet som sendes. Det er her «anrop» i navnet blir synlig.</div></li>
+    <li><span>3</span><div><b>Det oransje feltet</b>Energi og redning. Samme oransje som Mandelykke og som knappene på nettsiden.</div></li>
+    <li><span>4</span><div><b>Varsellyset</b>Rødt, rundt og med glans. En alarm, men en vennlig en: <i>nød møter trøst</i>.</div></li>
+    <li><span>5</span><div><b>Lysfoten</b>Det kremfargede båndet lyset står på. Papiret, glasset, roen.</div></li>
+    <li><span>6</span><div><b>Den brune bunnen</b>Jorda, blekket, sjokoladen. Brunt er merkets eneste mørke.</div></li>
+   </ol>
+  </div>
+ </div>
+ <dl class="fakta" style="margin-top:24px">
+  <div><dt>Jobb</dt><dd>Signere. Der mandelalarmen står, er det Nøttanrop. Den forteller hvem, ikke hva.</dd></div>
+  <div><dt>Alltid</dt><dd>Øverst i midten på etiketten, på lokket, på seglet, som favicon og profilbilde.</dd></div>
+  <div><dt>Aldri</dt><dd>Strekkes, roteres, fargelegges på nytt, tegnes om, får ny pynt rundt seg eller står på et urolig bilde uten luft.</dd></div>
+  <div><dt>Kilde</dt><dd>«almond alarm symbol and logotype are strong as they are, lets keep them playing their role» · Lego, 16.12.2026. Betydningene av delene er fra den første merkevarehåndboka (mandel = kilde, sirene = redning, oransje = energi).</dd></div>
+ </dl>
+</div></section>
+
+<section id="s3-ordmerket"><div class="w">
+ <span class="sec-nr">3.3 · alarmen</span>
+ <h2>Ordmerket <span class="st b">bestemt</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0"><img src="img/logo-wordmark.png" width="335" height="52" alt="Ordmerket Nøttanrop i håndtegnet brun skrift." style="height:auto;width:100%;max-width:340px"><figcaption>ordmerket</figcaption></figure>
+  <div>
+   <p><b>Nøtt + anrop.</b> Et nøtterop, et nødanrop. Navnet er selve vitsen, og den er sann: vi er nummeret du ringer når det står om nøtter. Alt det andre i merket, telefonlappen, seglet, «Ved nøtt-nød – ring oss», bygger på dette ene ordet.</p>
+   <dl class="fakta">
+    <div><dt>Skrives</dt><dd><b>Nøttanrop</b>, med ø og stor N. I nettadresser: nottanrop.no (og nøttanrop.no).</dd></div>
+    <div><dt>Aldri</dt><dd>«Nottanrop», «NøttAnrop», «Nøtt-anrop». Bildeverktøy skriver ofte «Nottanrop» uten ø. Bytt alltid ut AI-tekst med det ekte ordmerket.</dd></div>
+    <div><dt>Merk</dt><dd>Den første håndboka sier at ordmerket er satt i Recoleta Bold. Filen vi bruker er tegnet for hånd og er ikke Recoleta. <span class="st a">åpent</span> Håndboka må rettes, ikke ordmerket.</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="s3-ringoss"><div class="w">
+ <span class="sec-nr">3.4 · alarmen</span>
+ <h2>«Ved nøtt-nød – ring oss» <span class="st b">bestemt</span></h2>
+ <div class="regel"><b>Ved nøtt-nød – ring oss.</b><p>Hovedlinja. Den er en vits og et ekte telefonnummer på samme tid: 929 70 305.</p></div>
+ <div class="split" style="margin-top:22px">
+  <div>
+   <p>Linja er merkets løfte i ett pust: det haster litt, og noen svarer. Den står på etiketten, på lokket og på seglet, og den skal kunne leses som et ekte tilbud. Derfor står nummeret alltid helt ut.</p>
+   <p>Den har tre former, etter hvor mye plass det er:</p>
+   <ul class="needs">
+    <li><b>Hel:</b> «Ved nøtt-nød – ring oss.» Slagord, nettside, kampanjer.</li>
+    <li><b>Med nummer:</b> «Ved nøtt-nød ring oss: 929 70 305». Etikettens telefonlapp og lokket.</li>
+    <li><b>Kort:</b> «Åpnes ved nøtt-nød.» Seglet. Med en hale når det er plass: «Eller nå.»</li>
+   </ul>
+  </div>
+  <dl class="fakta">
+   <div><dt>Jobb</dt><dd>Gjøre navnet til en handling. Leseren skal smile og samtidig ha nummeret.</dd></div>
+   <div><dt>Nummer</dt><dd>929 70 305. Det gamle nummeret 980 48 585 står fortsatt i den første håndboka og skal ikke brukes.</dd></div>
+   <div><dt>Aldri</dt><dd>Byttes til et skjema eller en e-post. Linja virker fordi det er en telefon.</dd></div>
+   <div><dt>Åpent</dt><dd>Hvem svarer, og når? Et løfte på glasset er et løfte. <span class="st a">åpent</span></dd></div>
+  </dl>
+ </div>
+</div></section>
+
+<section id="s3-telefonlapp"><div class="w">
+ <span class="sec-nr">3.5 · alarmen</span>
+ <h2>Telefonbeskjeden <span class="st b">bestemt i v9</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0"><img src="img/sym-telefonbeskjed.webp" width="500" height="466" alt="En telefonlapp med teip øverst, påskriften «Telefonbeskjed – Haster», teksten «Ved nøtt-nød ring oss: 929 70 305», et ekorn med en oransje telefon, og kontaktlinjer." style="max-height:300px"><figcaption>Mandelykke 400 g, v9</figcaption></figure>
+  <div>
+   <p>Anropet gjort til papir. En lapp fra en 1960-tallsblokk, teipet fast, med «Telefonbeskjed» og «Haster» i toppen. Her bor alt det praktiske: nummeret, nettsiden, firmaet, adressen og «Batch og best før: se lokket».</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Gjøre kontaktinformasjonen til en del av fortellingen i stedet for liten skrift.</dd></div>
+    <div><dt>Deler</dt><dd>Teipbit · toppbånd i smaksfargens metall med «TELEFONBESKJED» og «HASTER» · Helt Nøtta med telefon · nummeret i DM Mono · ikonlinjer · poststempel i hjørnet.</dd></div>
+    <div><dt>Alltid</dt><dd>På etiketten (høyre side). På lokket som skjema for batch og best før.</dd></div>
+    <div><dt>Aldri</dt><dd>På fronten som blikkfang. Den forklarer på nært hold, den roper ikke fra hylla.</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="s3-segl"><div class="w">
+ <span class="sec-nr">3.6 · alarmen</span>
+ <h2>Seglet <span class="st b">bestemt i v8</span></h2>
+ <figure class="plate" style="margin:22px 0 0;min-height:0"><img src="img/sym-segl.webp" width="756" height="188" alt="Forseglingsstripe: fargebånd i smaksfargene, et oransje felt med «FORSEGLET», en stiplet rivelinje med «RIV HER», og mandelalarmen med «Åpnes ved nøtt-nød. BRUTT? RING 929 70 305»." style="width:100%;max-width:760px;height:auto;max-height:none"><figcaption>forseglingsstripe 12 × 60 mm</figcaption></figure>
+ <div class="split" style="margin-top:20px">
+  <p>Stripen over lokkanten. Lest fra lokket og ned: smaksfargenes bånd, «FORSEGLET» på skjørtet, rivelinja i lokkets kant, så merket og nummeret på glasset. Ubrutt betyr uåpnet. Brutt betyr: ring oss. Trygghet, sagt med et smil.</p>
+  <dl class="fakta">
+   <div><dt>Jobb</dt><dd>Vise at glasset er urørt, og gjøre åpningen til et lite øyeblikk.</dd></div>
+   <div><dt>Mål</dt><dd>12 × 60 mm. Lengdene er utledet fra lokkene og må bekreftes med linjal. <span class="st a">åpent</span></dd></div>
+  </dl>
+ </div>
+</div></section>
+
+<section id="s3-lokket"><div class="w">
+ <span class="sec-nr">3.7 · alarmen</span>
+ <h2>Lokket og fargeringen <span class="st b">bestemt i v8</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0"><img src="img/sym-lokk.webp" width="600" height="600" alt="Rund lokketikett: en ring av fargefelt i smaksfargene rundt et kremfarget felt med mandelalarmen, ordmerket, Helt Nøtta med telefon, et poststempel og en telefonlapp med linjer for batch og best før." style="max-height:320px"><figcaption>lokk Ø 64 mm</figcaption></figure>
+  <div>
+   <p>Lokket er der glasset åpnes, og derfor stedet for redningen. Ringen rundt kanten bærer alle smakene i serien, så hvert glass har hele familien med seg. Midten er en telefonbeskjed med linjer for batch og best før, skrevet inn per produksjon.</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Bære det som endrer seg (batch, best før) slik at etiketten kan være lik for alle glass.</dd></div>
+    <div><dt>Hvorfor</dt><dd>Glass i samme gaveeske kan komme fra ulike batcher. Derfor står batch og best før aldri på etiketten.</dd></div>
+    <div><dt>Størrelser</dt><dd>Ø 50 mm og Ø 64 mm.</dd></div>
+    <div><dt>Ringen</dt><dd>Den bruker alle smaksfargene. Når en smak kommer til, skal den inn i ringen. <span class="st f">forslag</span></dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="s3-rammen"><div class="w">
+ <span class="sec-nr">3.8 · rammen</span>
+ <h2>Metallrammen <span class="st b">bestemt i v9</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0;padding:0;overflow:hidden"><img src="img/sym-ramme-hjorne.webp" width="900" height="744" alt="Venstre del av Mandelykke-etiketten: en kobberaktig metallramme rundt kanten, og et infokort med ingredienser og næringsinnhold." style="width:100%;height:auto;max-height:none"><figcaption style="background:var(--cream);padding:2px 6px;border-radius:3px">Mandelykke 400 g, v9</figcaption></figure>
+  <div>
+   <p>Hver etikett har en metallisk ramme i smaksfargen. Rammen gjør glasset til noe verdifullt og forteller smaken på avstand, før navnet kan leses. Den samme metallfargen går igjen i navnet og i toppen av telefonlappen.</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Holde alt sammen, og si smaken fra tre meter.</dd></div>
+    <div><dt>Farge</dt><dd>En gradient laget av smakens aksentfarge (se kapittel 5). Én farge per smak, aldri to.</dd></div>
+    <div><dt>Historikk</dt><dd>Den første håndboka hadde én oransje ramme for hele merket. I v9 ble den en ramme per smak, i metall: «colored border around the label that will be in metallic color correlating ith the brand product colors» · Lego</dd></div>
+    <div><dt>Åpent</dt><dd>Trykkmetode: metallfolie, metallisk blekk eller en trykt illusjon. <span class="st a">åpent</span> Må avklares med trykkeriet før første opplag.</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="s3-stempel"><div class="w">
+ <span class="sec-nr">3.9 · stedet</span>
+ <h2>Poststempelet <span class="st b">bestemt i v9</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0;color:#7a4a26"><svg viewBox="0 0 100 100" width="240" height="240" role="img" aria-label="Rundt poststempel med teksten «Ved Oslofjorden · Vinterbro · Laget for hånd» rundt kanten, og bølger, et fjell og en sol i midten."><defs><path id="pm-k3" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/><text font-family="DM Mono, monospace" font-size="8.4" letter-spacing="1.6" fill="currentColor"><textPath href="#pm-k3">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text><path d="M30 58 q5 -4 10 0 t10 0 t10 0 t10 0 M28 64 q5 -4 10 0 t10 0 t10 0 t10 0 M33 70 q5 -3 9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M36 52 l8 -14 l5 7 l4 -5 l9 12 z" fill="currentColor"/><circle cx="62" cy="37" r="3.4" fill="currentColor"/></svg><figcaption>vektor, fra etikettmotoren</figcaption></figure>
+  <div>
+   <p>Et poststempel fra stedet glasset ble sendt fra: <b>VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND</b>. I midten bølger, et fjell og en sol. Det sier opphav og håndarbeid uten å skryte, slik et stempel på et brev bare er et faktum.</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Stedfeste. Det eneste tegnet som sier hvor.</dd></div>
+    <div><dt>Form</dt><dd>Brun #7a4a26, 78 % dekning, rotert −14° (eller +10° og +12° når det står to). Halvt utenfor kanten, som et ekte stempel.</dd></div>
+    <div><dt>Alltid</dt><dd>Etiketten, lokket. Godt egnet for pakkesedler, gaveesker, konvolutter og klistremerker. <span class="st f">forslag</span></dd></div>
+    <div><dt>Aldri</dt><dd>Rett opp og ned, sentrert, eller i en smaksfarge. Et stempel er alltid litt skjevt og alltid blekk.</dd></div>
+    <div><dt>Merk</dt><dd>Stempelet sier Vinterbro, der produksjonen er. Den første håndboka sier Nesodden. <span class="st a">åpent</span> Hvilket sted er merkets hjem i tekst?</dd></div>
+   </dl>
+  </div>
+ </div>
+</div></section>
+
+<section id="s3-fjorden"><div class="w">
+ <span class="sec-nr">3.10 · stedet</span>
+ <h2>Fjorden, fergen og lyset <span class="st b">bestemt</span></h2>
+ <figure class="plate" style="margin:22px 0 0;padding:0;overflow:hidden;min-height:0"><img src="img/sym-etikett-mandelykke-400.webp" width="1600" height="399" alt="Mandelykke 400 g-etiketten: en skål med mandler på et bord ved Oslofjorden i ettermiddagslys, med brygge, svaberg og blomster." style="width:100%;height:auto;max-height:none"></figure>
+ <div class="split" style="margin-top:20px">
+  <div>
+   <p>Alle scener foregår ved Oslofjorden i dag, tegnet som et norsk trykt blad fra rundt 1965. Lokalt, men åpent: den som flyttet hit i fjor skal føle seg invitert. Hver etikett har sitt øyeblikk, som «skumring · tirsdag»: en tid på døgnet, ikke en reklame.</p>
+   <p>Lyset kommer alltid fra øvre venstre, lavt, som kveldssol fra vest. Skyggene faller mot nedre høyre på alt, så bildene kan settes sammen.</p>
+  </div>
+  <dl class="fakta">
+   <div><dt>Motiver</dt><dd>Nesoddhalvøya («tanna»), holmer, svaberg, furu og gran, rødhvite naust, seilbåter, kjøkkenting fra 1960-tallet.</dd></div>
+   <div><dt>Fergen</dt><dd>Hvit med svart skrog. Den går bare mellom Nesoddtangen og Oslo, og tegnes aldri andre steder på fjorden.</dd></div>
+   <div><dt>Aldri</dt><dd>Verdensrom, raketter, hjelmer, sci-fi. Jordnært, aldri romalder.</dd></div>
+  </dl>
+ </div>
+</div></section>
+
+<section id="s3-heltnotta"><div class="w">
+ <span class="sec-nr">3.11 · varmen</span>
+ <h2>Helt Nøtta <span class="st b">bestemt</span></h2>
+ <div class="sym">
+  <figure class="plate" style="margin:0"><img src="img/sym-heltnotta-flyr.webp" width="360" height="200" alt="Helt Nøtta, et oransje ekorn med rød kappe, flyr med utstrakte poter." style="width:100%;max-width:360px;height:auto"><figcaption>flyr, fra nøttekartet</figcaption></figure>
+  <div>
+   <p>Et ekorn som er superhelt. Navnet betyr både «helt nøtta» og «helten Nøtta». Han er rolig, våken og trygg, stille stolt av å hjelpe folk, og tar oppdraget på alvor: å redde Norge fra nøttenød.</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Varme. Han er beviset på at noen bryr seg, og han gjør nummeret til en person.</dd></div>
+    <div><dt>Utseende</dt><dd>Oransje ekorn med nokså ekte anatomi. Ingen maske. Kappe bare i logoens farger: rød, oransje, brun og krem. Brystmerke som ligner mandelalarmen. En oransje nøtteknekker i hånda.</dd></div>
+    <div><dt>Bevegelse</dt><dd>Flyr, henger eller er midt i et heltehopp. Han ser alt ovenfra.</dd></div>
+    <div><dt>Snakker til</dt><dd>Foreldre, mest mødre mellom 25 og 45. Ikke til barn.</dd></div>
+    <div><dt>Alltid</dt><dd>På alle glass. «squirrel should be on all jars» · Lego</dd></div>
+    <div><dt>Navn</dt><dd>Skrives alltid <b>Helt Nøtta</b>, med stor N.</dd></div>
+   </dl>
+  </div>
+ </div>
+ <div class="dd">
+  <div><h3>Han er</h3><ul><li>Voksen i proporsjonene: lang snute, mandelformede øyne med tunge lokk, øredusker.</li><li>Sterk i posituren: én pote på greina, den andre holder glasset fast.</li><li>Av og til smilende, aldri flirende.</li></ul></div>
+  <div class="nei"><h3>Han er aldri</h3><ul><li>Store blanke øyne, glis med tenner, babyproporsjoner, rosa kinn.</li><li>En kopi av noen annen tegneserie-ekorn.</li><li>Med AI-skrevet tekst på kroppen eller tingene.</li><li>I en kappe utenfor logoens farger.</li></ul></div>
+ </div>
+ <p style="margin-top:18px">Dose på nettsiden: bare i signaturøyeblikk (forside, 404, nyhetsbrev, tom handlekurv, bunnen av siden, kampanjer), ikke på produktsidene, der produktet er helten. <span class="st f">forslag</span></p>
+</div></section>
+
+<section id="s3-kappe"><div class="w">
+ <span class="sec-nr">3.12 · varmen</span>
+ <h2>Kappen og nøtteknekkeren <span class="st b">bestemt som retning</span></h2>
+ <div class="split" style="margin-top:12px">
+  <div>
+   <h3>Kappen</h3>
+   <p>Kappen er sporet hans, og kan stå uten ham: som en ramme rundt et avsnitt, et bånd mellom seksjoner, eller et hjørne som stikker inn i bildet. Bevegelse vises med blekkstreker og en litt forskjøvet fargeplate, aldri med digital uskarphet.</p>
+   <p><span class="st f">forslag</span> Bruk den sparsomt: høyst én kappe per side.</p>
+  </div>
+  <div>
+   <h3>Nøtteknekkeren</h3>
+   <p>En oransje nøtteknekker fra bruktbutikken er merkets symbol og Helt Nøttas faste rekvisitt. Den er en ekte gjenstand, ikke en tegning ennå.</p>
+   <p><span class="st a">åpent</span> Den bør fotograferes og tegnes som eget ikon, så den kan stå alene på trykksaker og merch.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="s3-stempler"><div class="w">
+ <span class="sec-nr">3.13 · varmen</span>
+ <h2>Nøttedommene <span class="st b">bestemt</span></h2>
+ <p class="ingress">På nøttekartet får hver nøtt en botanisk dom, satt som et stempel. Ærlighet gjort til et tegn: vi sier også når noe ikke er en nøtt.</p>
+ <div class="roles">
+  <div><small>stempel</small><b>Ekte nøtt</b>Botanisk en nøtt.</div>
+  <div><small>stempel · rødt, alarm</small><b>Ikke nøtt</b>Kalles nøtt, men er det ikke. Avsløringen er poenget.</div>
+  <div><small>stempel</small><b>Omstridt</b>Fagfolk er uenige.</div>
+  <div><small>stempel</small><b>Ingrediens</b>I glassene våre, men ikke en nøtt.</div>
+ </div>
+ <p style="margin-top:16px">Kan brukes utenfor kartet: på Instagram («Nøtt eller bedrager?»), på markedet, på klistremerker. <span class="st f">forslag</span></p>
+</div></section>
+
+<section id="s3-skje"><div class="w">
+ <span class="sec-nr">3.14 · varmen</span>
+ <h2>Skjeen, nøtta og lydbølgene <span class="st a">fra første håndbok</span></h2>
+ <p class="ingress">Den første håndboka hadde fem motiver. Tre lever i merket i dag, to venter på en jobb.</p>
+ <table class="stack">
+  <thead><tr><th>Motiv</th><th>Mening (første håndbok)</th><th>I bruk nå</th><th>Forslag</th></tr></thead>
+  <tbody>
+   <tr><td>Mandelen / nøtta</td><td>Natur, kilde, enkelhet</td><td>Ja: logoen, nøttebiblioteket</td><td>Behold</td></tr>
+   <tr><td>Varsellyset</td><td>Redning, at det haster, glede</td><td>Ja: logoen</td><td>Behold</td></tr>
+   <tr><td>Telefonen</td><td>«Anrop», humor, en hotline for sug</td><td>Ja: telefonlappen, Helt Nøtta med telefon</td><td>Behold</td></tr>
+   <tr><td>Skjeen</td><td>Trøst, nytelse, hverdagsritual</td><td>Nei</td><td>Bruk i foto og i verdi-ikonet «Bare det du trenger»</td></tr>
+   <tr><td>Lydbølgene</td><td>Fellesskap, smak som sprer seg</td><td>Nei</td><td>Pensjoner. Strålene i logoen gjør allerede jobben</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="s3-grammatikk"><div class="w">
+ <span class="sec-nr">3.15</span>
+ <h2>Hvordan tegnene snakker sammen <span class="st f">forslag</span></h2>
+ <div class="regel"><b>Ett tegn roper. Resten hvisker.</b><p>På hver flate får ett tegn lov å lede. Alle andre står mindre, i blekk eller i ett hjørne. Ren først, så et glimt.</p></div>
+ <div class="dd" style="margin-top:22px">
+  <div><h3>Ja</h3><ul><li>Fronten: navnet leder, mandelalarmen signerer, scenen bærer stemningen.</li><li>Infosiden: telefonlappen leder, stempelet hvisker i hjørnet.</li><li>Lokket: telefonbeskjeden leder, ringen rammer inn.</li></ul></div>
+  <div class="nei"><h3>Nei</h3><ul><li>Helt Nøtta, telefonen, seglet og stempelet i samme blikk, alle like store.</li><li>Varsellyset brukt som pynt der ingenting haster.</li><li>Et nytt tegn fordi det er tomt rom. Tomt rom er en del av designet.</li></ul></div>
+  <div><h3>Hvor langt</h3><ul><li>Høyst tre av de 14 tegnene på én flate, i tillegg til mandelalarmen.</li><li>Høyst ett tegn fra alarm-familien som roper.</li><li>Smaksfargen bare der smaken faktisk er.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="s3-matrise"><div class="w">
+ <span class="sec-nr">3.16</span>
+ <h2>Hvilke tegn hvor <span class="st f">forslag</span></h2>
+ <p class="ingress">Én matrise for alle flater, fra glasset til forkleet. Den gjør det lett å si nei til et tegn som ikke hører hjemme.</p>
+ <div class="mat"><table id="s3-mat"></table></div>
+ <div class="key"><span><i class="f" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink)"></i>alltid</span><span><i style="display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)"></i>kan</span><span><b style="color:var(--or)">×</b>&nbsp;aldri</span><span>tomt = ikke vurdert</span><span>grått felt = bestemt i v9 eller av Lego</span></div>
+</div></section>
+
+<section id="s3-apne"><div class="w">
+ <span class="sec-nr">3.17</span>
+ <h2>Åpne spørsmål om tegnene</h2>
+ <ol class="apne">
+  <li><div>Hvilket sted er merkets hjem i tekst: Vinterbro (stempelet, adressen), Nesodden (første håndbok) eller «ved Oslofjorden» som dekker begge?<small>Påvirker stempelet, «Laget lokalt på …», nettsiden og pressetekster.</small></div></li>
+  <li><div>Hvem svarer på 929 70 305, og når?<small>Et nummer på glasset er et løfte. Kanskje en telefonsvarer med Helt Nøtta?</small></div></li>
+  <li><div>Hvilket utstyr bærer Helt Nøtta for verdiene, for eksempel et tegn for at alt er plantebasert?<small>Åpent i kunstretningen.</small></div></li>
+  <li><div>Skal nøtteknekkeren fotograferes og tegnes som eget ikon?</div></li>
+  <li><div>Pensjonere lydbølgene for godt?</div></li>
+  <li><div>Vi har bare mandelalarmen og ordmerket som små PNG-filer (108 × 176 px) i prosjektet. Hvor er vektorfilene (SVG, PDF eller AI)?<small>De trengs før kapittel 4 · Logo, og før alt trykk og all merch.</small></div></li>
+  <li><div>Godtar dere regelen «Ett tegn roper. Resten hvisker.»?<small>Den henger sammen med kapittel 2 · Ideen.</small></div></li>
+ </ol>
+</div></section>
+
+<section class="kap" id="kapittel-5"><div class="w">
+ <div class="nr">5</div>
+ <h2>Farge</h2>
+ <p>Fargen i Nøttanrop kommer fra glasset. Papiret er krem, blekket er brunt, og hver smak har sin egen farge. Alt annet er variasjoner av det. Her står hver farge med verdi, mening og jobb, og hver verdi kopieres med ett klikk.</p>
+ <p class="ing">7 kjernefarger · 10 smaker · 11 ramper fra Webflow · 2 nye ramper · kontrast regnet live</p>
+</div></section>
+
+<section id="s5-prinsipp"><div class="w">
+ <span class="sec-nr">5.1</span>
+ <h2>Tre lag farge <span class="st b">bestemt</span></h2>
+ <div class="roles" style="margin-top:20px">
+  <div><small>lag 1 · glasset</small><b>Papir og blekk</b>Krem, mandel, kamel, brunt. Bakgrunn, tekst, linjer. Til stede på alt, alltid.</div>
+  <div><small>lag 2 · alarmen</small><b>Oransje og rødt</b>Fra mandelalarmen. Handling, at det haster. Brukes lite, så det virker.</div>
+  <div><small>lag 3 · smaken</small><b>Én farge per smak</b>Bare der smaken faktisk er: glasset, produktsiden, en dråpe i en illustrasjon.</div>
+ </div>
+ <p style="margin-top:18px">«En smaks aksentfarge vises i en illustrasjon bare når produktet er i scenen.» · kunstretningen. Brunt er merkets eneste mørke, aldri svart. Krem er merkets eneste lyse, aldri rent hvitt.</p>
+</div></section>
+
+<section id="s5-kjerne"><div class="w">
+ <span class="sec-nr">5.2</span>
+ <h2>Kjernen <span class="st b">bestemt</span></h2>
+ <p class="ingress">Sju farger bærer hele merket. Klikk på en verdi for å kopiere den.</p>
+ <div class="kjerne" id="s5-kjernen"></div>
+ <p class="mono" style="color:var(--soft);margin-top:14px">CMYK er enkle omregninger, ikke prøvetrykt. Pantone TCX for tekstil står i prosjektdokumentet «Nøttanrop_Pantone_TCX_Colors.md», som ikke er lest her. Mandel og kamel er ubekreftet der.</p>
+ <div class="flag"><b>Kull er pensjonert.</b> Den første håndboka hadde kull #3D3D3D som tekstfarge. Den finnes ikke i Webflow, og kunstretningen sier at brunt er merkets eneste mørke. <span class="st b">bestemt</span></div>
+</div></section>
+
+<section id="s5-smaker"><div class="w">
+ <span class="sec-nr">5.3</span>
+ <h2>Smakene, og avviket <span class="st a">åpent</span></h2>
+ <p class="ingress">Hver smak har i dag to farger som ikke er laget for hverandre: én i Webflow (nettsiden) og én i etikettmotoren (glasset). Av de åtte smakene som har begge, avviker sju synlig. To smaker, Kastanjetta og Hjernetrim, har ingen farge på nettsiden ennå. Det er her merket begynner å gå seg vill.</p>
+ <div class="mat drift"><table id="s5-drift"></table></div>
+ <p class="mono" style="color:var(--soft);margin-top:10px">Kontrast mot krem #FBF7F3, regnet live. ΔE er CIE76: under 5 ser like ut ved siden av hverandre, over 15 er tydelig to farger.</p>
+ <div class="regel" style="margin-top:26px"><b>Forslag: Én rampe per smak, med et niende trinn som heter blekk.</b><p>Webflow-rampen er kilden. Etikettfargen fra v9 flyttes inn i rampen som trinnet <b>blekk</b>, og etikettmotoren leser den derfra. <b>Base</b> eier flater og verdener. <b>Blekk</b> eier navnet, metallrammen og stor tekst. Liten tekst er alltid brun.</p></div>
+ <div class="dd" style="margin-top:20px">
+  <div><h3>Hvorfor blekk, og ikke dark-trinnet</h3><ul><li>Dark-trinnet (base × 0,8) er like langt fra etikettfargene som basen er: ΔE rundt 10, for Cashewdrøm og Pistasjel rundt 20.</li><li>Fem av åtte dark-trinn klarer ikke 4,5 mot krem, og tre klarer ikke engang 3:1.</li><li>Blekk-fargene er de du allerede har sett og likt på glasset i v9.</li></ul></div>
+  <div><h3>Hva det krever</h3><ul><li>Chillimangaro-blekket mørknes litt, fra #D9841A til #CB7C18, for å nå 3:1. Alle andre er klare.</li><li>Kastanjetta og Hjernetrim får hver sin rampe, regnet fra v9-fargen (se 5.4).</li><li>Regelen: smaksfarge på krem bare for tekst på 24 px eller mer. Under det, brunt.</li></ul></div>
+  <div class="nei"><h3>Hva det ikke løser</h3><ul><li>Cashewdrøms aqua og blekk er to ulike farger (lys aqua, dyp blågrønn). Det er riktig: lys flate, dypt blekk. Men det må være et valg, ikke et uhell.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="s5-ramper"><div class="w">
+ <span class="sec-nr">5.4</span>
+ <h2>Alle rampene <span class="st b">fra Webflow</span></h2>
+ <p class="ingress">Hver familie har åtte trinn, regnet likt: white blandes med 97 % hvitt, lightest 89 %, lighter 79 %, light 30 %; dark er base × 0,8, darker × 0,4, darkest × 0,3. Klikk et trinn for å kopiere hex-koden.</p>
+ <div class="ramper" id="s5-rampene"></div>
+ <p class="mono" style="color:var(--soft);margin-top:12px" id="s5-kilde"></p>
+ <div class="flag">To ting å vite. <b>«green» i Webflow er Cashewdrøms aqua</b>, ikke en bladgrønn; de ekte grønne er matcha og pistasj. <b>Brun-rampen bryter regelen</b>: lighter er mandel #F5E0C6 og lightest er #EEEBE8, som er mørkere enn lighter. Den er laget for hånd og bør beholdes slik, men skal ikke brukes som mal.</div>
+</div></section>
+
+<section id="s5-verdener"><div class="w">
+ <span class="sec-nr">5.5</span>
+ <h2>Verdener <span class="st b">i Webflow</span></h2>
+ <p class="ingress">Hver smak har en verden: en gradient i tre trinn (topp, midt, bunn) og én tekstfarge. Den brukes i heroer, dråper, kort og bunnen av siden. Lyse smaker får mørkt blekk, dype smaker får krem.</p>
+ <div class="verdener" id="s5-verdenene"></div>
+</div></section>
+
+<section id="s5-proporsjon"><div class="w">
+ <span class="sec-nr">5.6</span>
+ <h2>Hvor mye av hver <span class="st f">forslag</span></h2>
+ <p class="ingress">Ren først, så et glimt. Krem og blekk gjør nesten hele jobben. Alarmfargene er krydder.</p>
+ <div class="prop" id="s5-prop"></div>
+ <div class="dd" style="margin-top:18px">
+  <div><h3>På en side eller flate</h3><ul><li>Minst ~35 % rolig flate: himmel, vann eller papir (kunstretningen).</li><li>Smaksfargen eier sin side, men aldri en annen smaks side.</li><li>Rødt bare for alarm og Sunntella, aldri som pynt.</li></ul></div>
+  <div class="nei"><h3>Aldri</h3><ul><li>Rent svart #000 eller rent hvitt #FFF.</li><li>To smaksfarger side om side uten at begge smakene er der (gaveesker og lokkringen er unntaket).</li><li>Jordbær og Sunntella byttet om. Jordbær ligger på den rosa siden.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="s5-kontrast"><div class="w">
+ <span class="sec-nr">5.7</span>
+ <h2>Kontrast <span class="st b">regnet live</span></h2>
+ <p class="ingress">Tallene under regnes av siden selv fra hex-kodene, etter WCAG 2.2. Krav: 4,5 for vanlig tekst, 3 for stor tekst (24 px, eller 19 px fet) og for grafikk.</p>
+ <div class="mat"><table class="kontrast" id="s5-kontrasten"></table></div>
+</div></section>
+
+<section id="s5-trykk"><div class="w">
+ <span class="sec-nr">5.8</span>
+ <h2>På trykk <span class="st a">delvis åpent</span></h2>
+ <table class="stack">
+  <thead><tr><th>Flate</th><th>Hvordan fargen lages</th><th>Status</th></tr></thead>
+  <tbody>
+   <tr><td>Etiketter</td><td>CMYK, 300 dpi i full størrelse. Fargene må prøvetrykkes før første opplag.</td><td><span class="st a">åpent</span></td></tr>
+   <tr><td>Metallrammen</td><td>Metallfolie, metallisk blekk eller trykt illusjon av metall.</td><td><span class="st a">åpent</span></td></tr>
+   <tr><td>Risograf</td><td>Høyst 4 spotfarger pluss papir per illustrasjon. Platene skilles.</td><td><span class="st b">bestemt</span></td></tr>
+   <tr><td>Tekstil og merch</td><td>Pantone TCX fra prosjektdokumentet. Mandel og kamel er ubekreftet.</td><td><span class="st a">delvis</span></td></tr>
+   <tr><td>Skjerm</td><td>Hex fra Webflow-rampene. Webflow er kilden.</td><td><span class="st b">bestemt</span></td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="s5-nysmak"><div class="w">
+ <span class="sec-nr">5.9</span>
+ <h2>Når en ny smak kommer <span class="st f">forslag</span></h2>
+ <ol class="cons">
+  <li><div><b>Velg én farge, ikke to.</b>Den skal skille seg fra nabosmakene på hylla og fra rødt, som er alarm.</div></li>
+  <li><div><b>Regn rampen.</b>Åtte trinn med regelen i 5.4, pluss blekk. Sjekk at blekket holder 3:1 mot krem.</div></li>
+  <li><div><b>Legg den inn i Webflow.</b>Base → palett, color modes, verdener, og en page_wrapper-klasse.</div></li>
+  <li><div><b>Gi etikettmotoren blekk-fargen.</b>Rammen, navnet og telefonlappens topp leser blekk-trinnet.</div></li>
+  <li><div><b>Legg den inn i lokkets fargering og seglet.</b></div></li>
+  <li><div><b>Skriv den inn her.</b>Kapittel 5 og endringsloggen.</div></li>
+ </ol>
+</div></section>
+
+<section id="s5-apne"><div class="w">
+ <span class="sec-nr">5.10</span>
+ <h2>Åpne spørsmål om farge</h2>
+ <ol class="apne">
+  <li><div>Godtar dere regelen «én rampe per smak, med blekk som niende trinn»?<small>Den fjerner avviket mellom glass og nettside for godt, og beholder v9-fargene.</small></div></li>
+  <li><div>Oransje er både Mandelykke og merkets handlingsfarge (knapper). Skal det være slik?<small>Alternativ: knapper i brunt, oransje bare for Mandelykke og alarm.</small></div></li>
+  <li><div>Hvilken metode for metallrammen, og hvilket trykkeri?</div></li>
+  <li><div>Godkjenner dere de foreslåtte rampene for Kastanjetta og Hjernetrim?</div></li>
+  <li><div>Pantone TCX for mandel og kamel må bekreftes før merch.</div></li>
+ </ol>
+</div></section>
+
+<section class="kap" id="kapittel-11"><div class="w">
+ <div class="nr">11</div>
  <h2>Merkearkitektur</h2>
  <p>Hvordan merket henger sammen: hovedmerket, familiene, navnene, størrelsene, gavene og lokket.</p>
 </div></section>
@@ -408,14 +957,20 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  </div>
 </div></section>
 
-<section id="videre"><div class="w">
- <h2>Hva manualen blir</h2>
- <p>Kapittel 0 til 2 er skrevet som utkast. Kapittel 3 til 8 bygges på dem.</p>
- <div class="next" id="next"></div>
+
+<section id="veikart"><div class="w">
+ <h2>Veikart: alle 20 kapitler</h2>
+ <p class="ingress">Manualen bygges kapittel for kapittel. Hvert nytt kapittel følger samme mønster: mening, regler med status, eksempler med ja og nei, og åpne spørsmål til slutt.</p>
+ <div class="road" id="road"></div>
 </div></section>
-
-<footer><div class="w">Nøttanrop · merkevaremanual · utkast · laget av Ampers&amp; house · kilder: prosjektets git-historikk, lerretet «Emballasjesystem 2027», merkevarehåndboka og kunstretningen for Nøttanrop</div></footer>
-
+<section id="endringer"><div class="w">
+ <h2>Endringslogg</h2>
+ <ul class="log" id="logg"></ul>
+</div></section>
+<footer><div class="w">Nøttanrop · merkevaremanual · utkast · laget av Ampers&amp; house · kilder: prosjektets git-historikk, etikettmotoren v9, Webflow-stilarket, lerretet «Emballasjesystem 2027», den første merkevarehåndboka og kunstretningen for Nøttanrop</div></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const C="https://claude.ai/artifact/38dDCv6NNFGZxwreDZFCQA#artboard-";
@@ -551,18 +1106,245 @@ const k=1.25;
 document.getElementById("ladder").innerHTML=jars.map(j=>`<div class="jar"><div class="lid" style="width:${j[2]*k*1.02}px;height:${(j[2]>80?12:10)*k}px"></div><div class="body" style="width:${j[2]*k}px;height:${(j[1]+12)*k}px"><div class="lab" style="height:${j[1]*k}px;${j[3]?"":"opacity:.45"}"></div></div><div class="g">${j[0]}</div></div>`).join("");
 const jobs=[["120 g","smaksprøve og gave","Smaksprøver, flyplasspakker, tre-pakninger og marked. Pakken rundt bærer historien."],["250 g","butikk og nettbutikk","Hverdagsglasset. Må vinne hylla på halvannen meter."],["400 g","butikk og nettbutikk","Familieglasset. Samme jobb som 250 g, mer plass til navnet."],["700 g","begrenset opplag","Noen få glass innimellom, etter behov. Bare Mandelykke og Sunntella."]];
 document.getElementById("jobs").innerHTML=jobs.map(j=>`<div><b>${j[0]}</b><small>${j[1]}</small>${j[2]}</div>`).join("");
-const nx=[
- ["0 · Hvor vi står","Speilet.",1],
- ["1 · Hvorfor og for hvem","Skrevet: historien, posisjonen, kunden, hva vi ikke er.",1],
- ["2 · Merkearkitektur","Skrevet: hovedmerket, familiene, navneregelen, størrelsene, gaver, lokk.",1],
- ["3 · Stemme","Taglineformelen, påstandsregler, godkjente og forbudte ord."],
- ["4 · Visuell identitet","Logo, farger og metall, tre skrifter, rundt glasset."],
- ["5 · Helt Nøtta og illustrasjon","Karakterbibel og doseregel: hvor han er, og hvor aldri."],
- ["6 · Emballasje","Etikettens anatomi per størrelse, elementbudsjett, lokk, stripe, gaver, trykk."],
- ["7 · Digitalt","Produktverdener på nettsiden, sosiale medier, foto."],
- ["8 · Forvaltning","Hvem bestemmer, versjoner, åpne beslutninger."]
+}
+</script>
+<script>
+{
+/* 14 tegn: [navn, familie, en linje, anker, bilde] */
+const T=[
+ ["Mandelalarmen","alarmen","Kilden og ropet i én form. Signerer alt.","s3-mandelalarmen","img/logo-mark.png"],
+ ["Ordmerket","alarmen","Nøtt + anrop. Navnet er vitsen.","s3-ordmerket","img/logo-wordmark.png"],
+ ["«Ved nøtt-nød – ring oss»","alarmen","Hovedlinja, og et ekte nummer.","s3-ringoss",""],
+ ["Telefonbeskjeden","alarmen","Kontaktinfo som en lapp som haster.","s3-telefonlapp","img/sym-telefonbeskjed.webp"],
+ ["Seglet","alarmen","Ubrutt er uåpnet. Brutt: ring oss.","s3-segl","img/sym-segl.webp"],
+ ["Lokket","alarmen","Hele familien i ringen, batchen i midten.","s3-lokket","img/sym-lokk.webp"],
+ ["Metallrammen","rammen","Smaken på tre meters avstand.","s3-rammen",""],
+ ["Poststempelet","stedet","Ved Oslofjorden · Vinterbro · Laget for hånd.","s3-stempel",""],
+ ["Fjorden og lyset","stedet","Oslofjorden i dag, trykt som i 1965.","s3-fjorden",""],
+ ["Helt Nøtta","varmen","Helten som gjør nummeret til en person.","s3-heltnotta","img/sym-heltnotta-flyr.webp"],
+ ["Kappen","varmen","Sporet hans. Kan stå alene.","s3-kappe",""],
+ ["Nøtteknekkeren","varmen","Den oransje fra bruktbutikken.","s3-kappe",""],
+ ["Nøttedommene","varmen","Ekte nøtt, ikke nøtt, omstridt.","s3-stempler",""],
+ ["Skjeen","varmen","Trøst og hverdag. Venter på en jobb.","s3-skje",""]
 ];
-document.getElementById("next").innerHTML=nx.map(n=>`<div class="${n[2]?"z":""}"><b>${n[0]}</b>${n[1]}</div>`).join("");
+const pm=`<svg viewBox="0 0 100 100" style="color:#7a4a26;height:96px" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M30 58 q5 -4 10 0 t10 0 t10 0 t10 0 M28 64 q5 -4 10 0 t10 0 t10 0 t10 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M36 52 l8 -14 l5 7 l4 -5 l9 12 z" fill="currentColor"/><circle cx="62" cy="37" r="3.4" fill="currentColor"/></svg>`;
+const ord={
+ "«Ved nøtt-nød – ring oss»":`<span style="font:600 22px/1.05 Recoleta,Georgia,serif;text-align:center">Ved nøtt-nød<br><span style="font:500 17px 'DM Mono',monospace">929 70 305</span></span>`,
+ "Metallrammen":`<span style="display:block;width:150px;height:70px;border-radius:6px;border:7px solid transparent;background:linear-gradient(#fbf7f3,#fbf7f3) padding-box,linear-gradient(135deg,#f3a36a,#e0661c 40%,#8a3a0a 60%,#f0b080) border-box"></span>`,
+ "Poststempelet":pm,
+ "Fjorden og lyset":`<span style="display:block;width:150px;height:80px;border-radius:4px;background:linear-gradient(#ffa169,#ea766c 55%,#98b8af 56%,#4c5c57)"></span>`,
+ "Kappen":`<svg viewBox="0 0 120 80" style="height:80px" aria-hidden="true"><path d="M10 20 Q60 0 110 18 L96 72 Q60 56 22 74 Z" fill="#e23c2e"/><path d="M10 20 Q60 0 110 18 L104 30 Q60 14 16 32Z" fill="#ff7a2a"/></svg>`,
+ "Nøtteknekkeren":`<svg viewBox="0 0 120 80" style="height:80px" aria-hidden="true"><g fill="#ff7a2a" stroke="#5a3a1c" stroke-width="3"><path d="M20 66 L78 22 l10 8 L32 76Z"/><path d="M26 72 L96 40 l4 11 L34 80Z" transform="rotate(-8 60 60)"/></g><circle cx="88" cy="28" r="6" fill="#5a3a1c"/></svg>`,
+ "Nøttedommene":`<span style="font:600 15px 'DM Mono',monospace;color:#b43024;border:2.5px solid currentColor;padding:6px 10px;transform:rotate(-8deg);display:inline-block">IKKE NØTT</span>`,
+ "Skjeen":`<svg viewBox="0 0 120 60" style="height:60px" aria-hidden="true"><ellipse cx="30" cy="30" rx="22" ry="14" fill="#c49a6c" stroke="#5a3a1c" stroke-width="3"/><path d="M50 30 L112 26" stroke="#5a3a1c" stroke-width="6" stroke-linecap="round"/></svg>`
+};
+document.getElementById("s3-kartet").innerHTML=T.map(t=>`<a href="#${t[3]}"><div class="bilde">${t[4]?`<img src="${t[4]}" alt="" loading="lazy">`:(ord[t[0]]||"")}</div><small class="mono" style="color:var(--or)">${t[1]}</small><b>${t[0]}</b><span>${t[2]}</span></a>`).join("");
+
+/* matrise: flater × tegn. f = alltid, k = kan, x = aldri, "" = ikke vurdert. B = bestemt (grått felt) */
+const F=["Front","Infoside","Lokk","Segl","Gaveeske","Nettside","Instagram","Marked","Merch","Brev og faktura"];
+const M=[
+ ["Mandelalarmen","fB k fB fB f f f f f f"],
+ ["Ordmerket","fB k fB x f f k f f f"],
+ ["Ved nøtt-nød","x fB fB fB k f k f k k"],
+ ["Telefonbeskjeden","x fB fB x k k k k x k"],
+ ["Seglet","x x x fB k x k x x x"],
+ ["Lokkets fargering","x x fB x k k k k k x"],
+ ["Metallrammen","fB fB x x k x x x x x"],
+ ["Poststempelet","x fB fB x f k k f k f"],
+ ["Fjorden og lyset","fB k x x f f f k k x"],
+ ["Helt Nøtta","k fB fB x k k k f k k"],
+ ["Kappen","x x x x k k k k k x"],
+ ["Nøtteknekkeren","x x x x k k k f k x"],
+ ["Nøttedommene","x x x x x k f f k x"],
+ ["Skjeen","x x x x k k k k k x"]
+];
+const cell=c=>{const b=c.endsWith("B"),v=c.replace("B","");return `<td class="${b?"b":""}">${v==="f"?'<span class="f" title="alltid"></span>':v==="k"?'<span class="k" title="kan"></span>':v==="x"?'<span class="x" title="aldri">×</span>':""}</td>`};
+document.getElementById("s3-mat").innerHTML=`<thead><tr><th>Tegn</th>${F.map(f=>`<th>${f}</th>`).join("")}</tr></thead><tbody>${M.map(r=>`<tr><td>${r[0]}</td>${r[1].split(" ").map(cell).join("")}</tr>`).join("")}</tbody>`;
+}
+</script>
+<script>
+{const TOK={"kilde":"Webflow-stilarket til nottanrop-staging, lest 16.12.2026","palett":{"brown":{"lightest":"#eeebe8","lighter":"#f5e0c6","light":"#c49a6c","base":"#5a3a1c","dark":"#482e16","darker":"#24170b","darkest":"#1b1108"},"green":{"white":"#fcfffe","lightest":"#f8fcfb","lighter":"#f2faf7","light":"#d1ede5","base":"#bee6db","dark":"#98b8af","darker":"#4c5c57","darkest":"#394541"},"grey":{"lightest":"#fefefd","lighter":"#fefdfc","light":"#fcf9f6","base":"#fbf7f3","dark":"#c8c5c2","darker":"#646261","darkest":"#4b4a48"},"jordbaer":{"white":"#fefafb","lightest":"#fcecef","lighter":"#f9dae1","light":"#eb849a","base":"#e2506e","dark":"#b54058","darker":"#5a202c","darkest":"#441821"},"mango":{"white":"#fffdf9","lightest":"#fff6e8","lighter":"#ffeed3","light":"#ffc86d","base":"#ffb02e","dark":"#cc8d25","darker":"#664612","darkest":"#4c350e"},"matcha":{"white":"#fbfcf9","lightest":"#f1f5e9","lighter":"#e4ebd4","light":"#a5be70","base":"#7fa233","dark":"#668229","darker":"#334114","darkest":"#26310f"},"neutral":{"lightest":"#f2f2f2","lighter":"#e5e5e5","light":"#b6b4b3","base":"#868280","dark":"#55504d","darker":"#251e1b","darkest":"#0d0602"},"orange":{"white":"#fffcfb","lightest":"#fff1e9","lighter":"#ffe4d4","light":"#ffa169","base":"#ff7a2a","dark":"#cc6121","darker":"#663010","darkest":"#4c240c"},"pistasj":{"white":"#fdfdfb","lightest":"#f7f8ef","lighter":"#f0f1e1","light":"#cdd29a","base":"#b8be6e","dark":"#939858","darker":"#4a4c2c","darkest":"#373921"},"red":{"white":"#fcf7f7","lightest":"#fcebea","lighter":"#f9d8d5","light":"#ea766c","base":"#e23c2e","dark":"#b43024","darker":"#5a1812","darkest":"#43120d"},"solbaer":{"white":"#fbf9fa","lightest":"#f0e8ee","lighter":"#e3d3df","light":"#a26d95","base":"#7a2e68","dark":"#622553","darker":"#31122a","darkest":"#250e1f"}}};
+/* TOK settes inn av build.mjs fra src/tokens.json (Webflow-stilarket). */
+const P=TOK.palett;
+const $=id=>document.getElementById(id);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const hex=a=>"#"+a.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,"0")).join("");
+const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=0.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const lab=h=>{let[r,g,b]=rgb(h).map(v=>{v/=255;return v>0.04045?((v+.055)/1.055)**2.4:v/12.92});
+ const X=(r*.4124+g*.3576+b*.1805)/.95047,Y=r*.2126+g*.7152+b*.0722,Z=(r*.0193+g*.1192+b*.9505)/1.08883;
+ const t=v=>v>0.008856?Math.cbrt(v):7.787*v+16/116;return[116*t(Y)-16,500*(t(X)-t(Y)),200*(t(Y)-t(Z))]};
+const dE=(a,b)=>{const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
+const cmyk=h=>{const[r,g,b]=rgb(h).map(v=>v/255),k=1-Math.max(r,g,b);if(k===1)return"0,0,0,100";return[r,g,b].map(v=>Math.round((1-v-k)/(1-k)*100)).concat(Math.round(k*100)).join(",")};
+const KREM="#fbf7f3",BRUN="#5a3a1c";
+const fx=(n,d=2)=>n.toFixed(d).replace(".",",");
+const sw=(h,t)=>`<span class="sw" data-copy="${h}" title="Kopier ${h}"><i style="background:${h}"></i>${t||h}</span>`;
+const dom=(r,ok,stor)=>r>=4.5?`<span class="ok">${fx(r)} AA</span>`:r>=3?`<span class="mid">${fx(r)} stor tekst</span>`:`<span class="bad">${fx(r)} aldri tekst</span>`;
+
+/* 5.2 kjernen: [navn, token, hex, mening, jobb, cmyk fra første håndbok eller utregnet] */
+const K=[
+ ["Krem","grey · nan-cream","#fbf7f3","Papiret. Varmt, aldri klinisk.","Bakgrunn på alt. Erstatter rent hvitt overalt.","0,1,3,1"],
+ ["Mandel","brown-lighter · nan-almond","#f5e0c6","Den blancherte mandelen. Grunnfargen i merket.","Kort, flater, felt bak informasjon.","0,8,19,3"],
+ ["Kamel","brown-light · nan-camel","#c49a6c","Skall, bark, berg.","Sekundære flater, illustrasjon. Aldri tekst på krem.","0,21,44,23"],
+ ["Brun","brown · nan-brown","#5a3a1c","Blekket. Dybde, sjokolade, jord.","All tekst. Merkets eneste mørke.","0,35,68,64"],
+ ["Nøkkelblekk","brown-darkest","#1b1108","Penselstreken i illustrasjonene.","Konturer og rasterpunkter. Mørkeste mørke, aldri #000.",""],
+ ["Oransje","orange · nan-orange","#ff7a2a","Feltet i mandelalarmen. Energi, redning.","Mandelykke. Handling (knapper). Aldri liten tekst på krem.","0,52,83,0"],
+ ["Rød","red · nan-red","#e23c2e","Varsellyset. Det haster.","Sunntella. Alarm. Aldri pynt.","0,73,79,11"]
+];
+$("s5-kjernen").innerHTML=K.map(k=>{const lys=lum(k[2])>.4,ink=lys?BRUN:KREM;
+ return `<div class="kf"><div class="flate" style="background:${k[2]};color:${ink};${k[2]===KREM?"box-shadow:inset 0 -1px 0 var(--line)":""}"><b>${k[0]}</b><span data-copy="${k[2]}">${k[2].toUpperCase()}</span></div>
+ <div class="info"><p><b>${k[3]}</b></p><p>${k[4]}</p>
+ <div class="verdi"><span>token</span><b>${k[1]}</b><span>hex</span><b data-copy="${k[2]}">${k[2].toUpperCase()}</b><span>rgb</span><b data-copy="${rgb(k[2]).join(", ")}">${rgb(k[2]).join(", ")}</b><span>cmyk</span><b>${k[5]||cmyk(k[2])}${k[5]?"":" *"}</b><span>på krem</span><b>${fx(cr(k[2],KREM))}:1</b></div></div></div>`}).join("");
+
+/* 5.3 smakene: [smak, familie i Webflow, etikettfarge v9, foreslått blekk] */
+const S=[
+ ["Mandelykke","orange","#e0661c","#e0661c"],
+ ["Sunntella","red","#d23a2c","#d23a2c"],
+ ["Cashewdrøm","green","#4f8f80","#4f8f80"],
+ ["Cashewdrøm jordbær","jordbaer","#c8385a","#c8385a"],
+ ["Cashewdrøm matcha","matcha","#5f8a1f","#5f8a1f"],
+ ["Pistasjel","pistasj","#7f8f2c","#7f8f2c"],
+ ["Chillimangaro","mango","#d9841a","#cb7c18"],
+ ["Solbær","solbaer","#7a2e68","#7a2e68"],
+ ["Kastanjetta","","#9a4a2c","#9a4a2c"],
+ ["Hjernetrim","","#2f4b6e","#2f4b6e"]
+];
+$("s5-drift").innerHTML=`<thead><tr><th>Smak</th><th>Nettsiden (Webflow)</th><th>Glasset (v9)</th><th>ΔE</th><th>Nett på krem</th><th>Glass på krem</th><th>Forslag: blekk</th></tr></thead><tbody>${S.map(s=>{
+ const w=s[1]?P[s[1]].base:null,d=w?dE(w,s[2]):null;
+ return `<tr><td>${s[0]}</td><td>${w?sw(w,`${s[1]} ${w}`):'<span class="bad">mangler</span>'}</td><td>${sw(s[2])}</td><td>${d===null?"–":`<span class="${d<5?"ok":d<15?"mid":"bad"}">${fx(d,1)}</span>`}</td><td>${w?dom(cr(w,KREM)):"–"}</td><td>${dom(cr(s[2],KREM))}</td><td>${sw(s[3])}${s[3]!==s[2]?'<br><small class="mono" style="color:var(--or)">mørknet til 3:1</small>':""}</td></tr>`}).join("")}</tbody>`;
+
+/* 5.4 ramper */
+const STEG=["white","lightest","lighter","light","base","dark","darker","darkest"];
+const mix=(h,p)=>hex(rgb(h).map(v=>Math.floor(v*(1-p)+255*p)));
+const mul=(h,f)=>hex(rgb(h).map(v=>Math.floor(v*f)));
+const ramp=b=>({white:mix(b,.97),lightest:mix(b,.89),lighter:mix(b,.79),light:mix(b,.30),base:b,dark:mul(b,.8),darker:mul(b,.4),darkest:mul(b,.3)});
+const R=[
+ ["orange","Mandelykke"],["red","Sunntella"],["green","Cashewdrøm · aqua"],["jordbaer","Jordbær"],["matcha","Matcha"],["pistasj","Pistasjel"],["mango","Chillimangaro"],["solbaer","Solbær"],
+ ["kastanje","Kastanjetta","ny"],["valnott","Hjernetrim","ny"],
+ ["brown","Brun · blekk"],["grey","Krem · papir"],["neutral","Nøytral"]
+];
+const BLEKK=Object.fromEntries(S.map(s=>[s[1]||(s[0]==="Kastanjetta"?"kastanje":"valnott"),s[3]]));
+const NY={kastanje:ramp("#9a4a2c"),valnott:ramp("#2f4b6e")};
+const knapp=(h,steg,fam)=>{const ink=lum(h)>.35?"#1b1108":"#fbf7f3";return `<button type="button" data-copy="${h}" style="background:${h};color:${ink}" title="${fam}-${steg} ${h}" aria-label="${fam}-${steg} ${h}">${h.slice(1)}</button>`};
+$("s5-rampene").innerHTML=`<div class="rampe"><span></span><div class="trinn hode">${STEG.concat("blekk").map(s=>`<span>${s}</span>`).join("")}</div></div>`+R.map(r=>{
+ const fam=r[0],t=P[fam]||NY[fam];
+ return `<div class="rampe ${r[2]||""}"><b>${r[1]}<small>${fam}${r[2]?" · forslag":""}</small></b><div class="trinn">${STEG.map(s=>t[s]?knapp(t[s],s,fam):'<span class="tomt" title="finnes ikke"></span>').join("")}${BLEKK[fam]?knapp(BLEKK[fam],"blekk",fam):'<span class="tomt"></span>'}</div></div>`}).join("");
+$("s5-kilde").textContent=`Kilde: ${TOK.kilde}. Kastanje og valnøtt er regnet her fra v9-fargene med samme regel, og kan avvike med 1 i siste siffer fra slik Webflow runder. Blekk er v9-etikettfargen.`;
+
+/* 5.5 verdener: [smak, familie, topp, midt, bunn, tekst] */
+const V=[
+ ["Mandelykke","orange","light","base","dark","white"],["Sunntella","red","light","base","dark","orange.white"],["Cashewdrøm","green","lighter","light","base","darkest"],
+ ["Matcha","matcha","lighter","light","base","darkest"],["Jordbær","jordbaer","light","base","dark","white"],["Pistasjel","pistasj","lighter","light","base","darkest"],
+ ["Chillimangaro","mango","lighter","light","base","darkest"],["Solbær","solbaer","light","base","dark","white"]
+];
+const tok=(fam,s)=>s.includes(".")?P[s.split(".")[0]][s.split(".")[1]]:P[fam][s];
+$("s5-verdenene").innerHTML=V.map(v=>{const a=tok(v[1],v[2]),b=tok(v[1],v[3]),c=tok(v[1],v[4]),t=tok(v[1],v[5]);
+ return `<div style="background:linear-gradient(${a},${b} 55%,${c});color:${t}"><b>${v[0]}</b><span>${v[1]}-${v[2]} → ${v[3]} → ${v[4]} · tekst ${v[5].replace("."," ")}</span><span>tekst mot midt ${fx(cr(t,b))}:1</span></div>`}).join("");
+
+/* 5.6 proporsjon */
+const PR=[["Krem",55,"#fbf7f3",BRUN],["Brun",18,"#5a3a1c",KREM],["Mandel",15,"#f5e0c6",BRUN],["Smaken",9,"#e0661c",KREM],["Alarm",3,"#e23c2e",KREM]];
+$("s5-prop").innerHTML=PR.map(p=>`<div style="flex:${p[1]};background:${p[2]};color:${p[3]}" title="${p[0]} ${p[1]} %">${p[1]>5?`${p[0]} ${p[1]} %`:p[1]+"%"}</div>`).join("");
+
+/* 5.7 kontrast */
+const KP=[
+ ["Brun på krem",BRUN,KREM,"Brødtekst overalt"],["Brun på mandel",BRUN,"#f5e0c6","Tekst i kort og infofelt"],["Krem på brun",KREM,BRUN,"Mørke seksjoner"],
+ ["Nøkkelblekk på krem","#1b1108",KREM,"Illustrasjonskontur"],["Kamel på krem","#c49a6c",KREM,"Bare flate, aldri tekst"],
+ ["Oransje på krem","#ff7a2a",KREM,"Bare stor tekst og grafikk"],["Rød på krem","#e23c2e",KREM,"Alarm, stor tekst"],
+ ["Krem på oransje",KREM,"#ff7a2a","Knappetekst på oransje"],["Brun på oransje",BRUN,"#ff7a2a","Knappetekst, alternativ"],
+ ["Krem på rød",KREM,"#e23c2e","Sunntella-flater"],["Brun på aqua",BRUN,"#bee6db","Cashewdrøm-flater"]
+].concat(S.map(s=>[`${s[0]}: blekk på krem`,s[3],KREM,"Navnet og rammen"]));
+$("s5-kontrasten").innerHTML=`<thead><tr><th>Par</th><th>Prøve</th><th>Forhold</th><th>Brødtekst 4,5</th><th>Stor tekst 3</th><th>Bruk</th></tr></thead><tbody>${KP.map(k=>{const r=cr(k[1],k[2]);
+ return `<tr><td>${k[0]}</td><td><span class="prove" style="color:${k[1]};background:${k[2]};box-shadow:inset 0 0 0 1px var(--line)">Nøtt-nød</span></td><td>${fx(r)}:1</td><td>${r>=4.5?'<span class="ok">ja</span>':'<span class="bad">nei</span>'}</td><td>${r>=3?'<span class="ok">ja</span>':'<span class="bad">nei</span>'}</td><td style="font-family:inherit">${k[3]}</td></tr>`}).join("")}</tbody>`;
+}
+</script>
+<script>
+{
+/* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
+const KAP=[
+ [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
+ [1,"Hvorfor og for hvem","kapittel-1","skrevet","Historien, posisjonen, kunden, egenskapene."],
+ [2,"Ideen","","kommer","Én regel hele merket følger. Forslaget: «Ren først. Så et glimt.» Med nei/ja/nei-eksempler."],
+ [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
+ [4,"Logo","","kommer","Former, minstestørrelser i mm og px, luft, feilbruk, på farge og foto."],
+ [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
+ [6,"Typografi","","kommer","Recoleta, DM Sans, DM Mono: prøver, skala, etikett-typografi i mm, reserver."],
+ [7,"Grafisk system","","kommer","Trykkstabelen, lyset fra øvre venstre, mønstre, ikoner, 1965-atlaset."],
+ [8,"Illustrasjon og Helt Nøtta","","kommer","Figurark, poser, nøttebiblioteket, AI-merking, QA-sjekkliste."],
+ [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
+ [10,"Stemme","","kommer","Betegnelsesformelen, navneregelen, ordliste, registre, det vi aldri sier."],
+ [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
+ [12,"Emballasje","","kommer","Alle etikettstørrelser i mm, lokk, segl, lovpålagt tekst, EAN, trykkmaster, gaveeske."],
+ [13,"Digitalt","","kommer","Tokens fra Webflow, komponenter, produktsidemal, Instagram, nyhetsbrev."],
+ [14,"Fysisk","","kommer","Markedsstand, hyllekit, flyplasspakke, tre-pakk, klistremerker, kort, merch, trykksaker."],
+ [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
+ [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
+ [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
+ [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
+ [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
+];
+const LOGG=[
+ ["16.12.2026","Ny oppbygging: sidemeny, søk, kopier-farge, veikart og endringslogg. Kapittel 3 · Symboler og mening og kapittel 5 · Farge skrevet. Merkearkitektur flyttet fra kapittel 2 til 11."],
+ ["16.12.2026","Kapittel 1 · Hvorfor og for hvem og merkearkitekturen skrevet. Skjult staging-side på Webflow."],
+ ["16.12.2026","Kapittel 0 · Hvor vi står, med svarene på de fem spørsmålene."]
+];
+const $=id=>document.getElementById(id);
+const app=$("app");
+const tag={skrevet:"",ny:"ny",kommer:"kommer"};
+
+/* sidemeny: kapitler + underseksjoner fra dokumentet selv */
+const kids=id=>{
+ const start=$(id);if(!start)return[];
+ const out=[];let el=start.nextElementSibling;
+ while(el&&!el.classList.contains("kap")&&el.id!=="veikart"){
+  if(el.tagName==="SECTION"&&el.id){const h=el.querySelector("h2");if(h)out.push([el.id,h.childNodes[0].textContent.trim()])}
+  el=el.nextElementSibling}
+ return out};
+$("toc").innerHTML=`<details open><summary>Innhold</summary><ol>${KAP.map(k=>{
+ const href=k[2]?"#"+k[2]:"#veikart";
+ const sub=k[2]?kids(k[2]):[];
+ return `<li class="${k[3]}"><a href="${href}" data-kap="${k[2]}"><span class="n">${k[0]}</span><span>${k[1]}</span>${tag[k[3]]?`<i>${tag[k[3]]}</i>`:""}</a>${sub.length?`<ol>${sub.map(s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`).join("")}</ol>`:""}</li>`}).join("")}</ol></details>`;
+if(matchMedia("(max-width:1039px)").matches)$("toc").querySelector("details").removeAttribute("open");
+
+/* veikart og logg */
+$("road").innerHTML=KAP.map(k=>`<div class="${k[3]==="kommer"?"":"ok"}"><small>${k[0]} · ${k[3]==="kommer"?"kommer":"skrevet"}</small><b>${k[1]}</b>${k[4]}</div>`).join("");
+$("logg").innerHTML=LOGG.map(l=>`<li><span>${l[0]}</span><div>${l[1]}</div></li>`).join("");
+
+/* hvor er vi: marker aktiv lenke */
+const links=[...$("toc").querySelectorAll("a[href^='#']")];
+const byId=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+const targets=[...app.querySelectorAll("main [id]")].filter(e=>byId.has(e.id));
+let cur=null;
+const obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
+ const a=byId.get(e.target.id);if(!a||a===cur)continue;
+ links.forEach(l=>l.classList.remove("akt"));a.classList.add("akt");cur=a;
+ const sub=a.closest("ol ol"),li=sub?sub.parentElement:a.parentElement;
+ if(sub)li.querySelector("a").classList.add("akt");
+ $("toc").querySelectorAll("li.open").forEach(x=>x!==li&&x.classList.remove("open"));li.classList.add("open");
+ const side=a.closest(".side");if(side&&side.scrollHeight>side.clientHeight){const y=a.offsetTop;if(y<side.scrollTop+80||y>side.scrollTop+side.clientHeight-80)side.scrollTo({top:y-side.clientHeight/3,behavior:"smooth"})}
+}},{rootMargin:"0px 0px -70% 0px"});
+targets.forEach(t=>obs.observe(t));
+
+/* søk i hele manualen */
+const idx=[...app.querySelectorAll("main section[id], main header[id]")].map(s=>{
+ const h=s.querySelector("h1,h2");
+ return{id:s.id,t:h?h.childNodes[0].textContent.trim():s.id,x:(s.innerText||s.textContent).replace(/\s+/g," ")}});
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const box=$("treff"),inp=$("sok");
+inp.addEventListener("input",()=>{
+ const q=inp.value.trim().toLowerCase();
+ if(q.length<2){box.classList.remove("on");box.innerHTML="";return}
+ const hits=idx.map(s=>{const i=s.x.toLowerCase().indexOf(q);return i<0?null:{s,i,n:s.x.toLowerCase().split(q).length-1}}).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,14);
+ box.innerHTML=hits.length?hits.map(h=>{const a=Math.max(0,h.i-40),sn=h.s.x.slice(a,h.i+q.length+60);
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"ig");
+  return `<a href="#${h.s.id}"><b>${esc(h.s.t)}</b><span>${a?"… ":""}${esc(sn).replace(re,m=>`<mark>${m}</mark>`)} …</span></a>`}).join(""):`<div class="tom">Ingen treff på «${esc(inp.value)}».</div>`;
+ box.classList.add("on")});
+box.addEventListener("click",e=>{if(e.target.closest("a")){box.classList.remove("on");inp.value=""}});
+
+/* klikk for å kopiere en verdi */
+const toast=$("toast");let tt;
+app.addEventListener("click",e=>{const el=e.target.closest("[data-copy]");if(!el)return;
+ const v=el.getAttribute("data-copy");
+ (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{toast.textContent=`Kopiert: ${v}`},()=>{toast.textContent=v}).finally(()=>{toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1600)})});
 }
 </script>
 </body>

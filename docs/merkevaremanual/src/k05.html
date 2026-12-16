@@ -1,0 +1,114 @@
+<section class="kap" id="kapittel-5"><div class="w">
+ <div class="nr">5</div>
+ <h2>Farge</h2>
+ <p>Fargen i Nøttanrop kommer fra glasset. Papiret er krem, blekket er brunt, og hver smak har sin egen farge. Alt annet er variasjoner av det. Her står hver farge med verdi, mening og jobb, og hver verdi kopieres med ett klikk.</p>
+ <p class="ing">7 kjernefarger · 10 smaker · 11 ramper fra Webflow · 2 nye ramper · kontrast regnet live</p>
+</div></section>
+
+<section id="s5-prinsipp"><div class="w">
+ <span class="sec-nr">5.1</span>
+ <h2>Tre lag farge <span class="st b">bestemt</span></h2>
+ <div class="roles" style="margin-top:20px">
+  <div><small>lag 1 · glasset</small><b>Papir og blekk</b>Krem, mandel, kamel, brunt. Bakgrunn, tekst, linjer. Til stede på alt, alltid.</div>
+  <div><small>lag 2 · alarmen</small><b>Oransje og rødt</b>Fra mandelalarmen. Handling, at det haster. Brukes lite, så det virker.</div>
+  <div><small>lag 3 · smaken</small><b>Én farge per smak</b>Bare der smaken faktisk er: glasset, produktsiden, en dråpe i en illustrasjon.</div>
+ </div>
+ <p style="margin-top:18px">«En smaks aksentfarge vises i en illustrasjon bare når produktet er i scenen.» · kunstretningen. Brunt er merkets eneste mørke, aldri svart. Krem er merkets eneste lyse, aldri rent hvitt.</p>
+</div></section>
+
+<section id="s5-kjerne"><div class="w">
+ <span class="sec-nr">5.2</span>
+ <h2>Kjernen <span class="st b">bestemt</span></h2>
+ <p class="ingress">Sju farger bærer hele merket. Klikk på en verdi for å kopiere den.</p>
+ <div class="kjerne" id="s5-kjernen"></div>
+ <p class="mono" style="color:var(--soft);margin-top:14px">CMYK er enkle omregninger, ikke prøvetrykt. Pantone TCX for tekstil står i prosjektdokumentet «Nøttanrop_Pantone_TCX_Colors.md», som ikke er lest her. Mandel og kamel er ubekreftet der.</p>
+ <div class="flag"><b>Kull er pensjonert.</b> Den første håndboka hadde kull #3D3D3D som tekstfarge. Den finnes ikke i Webflow, og kunstretningen sier at brunt er merkets eneste mørke. <span class="st b">bestemt</span></div>
+</div></section>
+
+<section id="s5-smaker"><div class="w">
+ <span class="sec-nr">5.3</span>
+ <h2>Smakene, og avviket <span class="st a">åpent</span></h2>
+ <p class="ingress">Hver smak har i dag to farger som ikke er laget for hverandre: én i Webflow (nettsiden) og én i etikettmotoren (glasset). Av de åtte smakene som har begge, avviker sju synlig. To smaker, Kastanjetta og Hjernetrim, har ingen farge på nettsiden ennå. Det er her merket begynner å gå seg vill.</p>
+ <div class="mat drift"><table id="s5-drift"></table></div>
+ <p class="mono" style="color:var(--soft);margin-top:10px">Kontrast mot krem #FBF7F3, regnet live. ΔE er CIE76: under 5 ser like ut ved siden av hverandre, over 15 er tydelig to farger.</p>
+ <div class="regel" style="margin-top:26px"><b>Forslag: Én rampe per smak, med et niende trinn som heter blekk.</b><p>Webflow-rampen er kilden. Etikettfargen fra v9 flyttes inn i rampen som trinnet <b>blekk</b>, og etikettmotoren leser den derfra. <b>Base</b> eier flater og verdener. <b>Blekk</b> eier navnet, metallrammen og stor tekst. Liten tekst er alltid brun.</p></div>
+ <div class="dd" style="margin-top:20px">
+  <div><h3>Hvorfor blekk, og ikke dark-trinnet</h3><ul><li>Dark-trinnet (base × 0,8) er like langt fra etikettfargene som basen er: ΔE rundt 10, for Cashewdrøm og Pistasjel rundt 20.</li><li>Fem av åtte dark-trinn klarer ikke 4,5 mot krem, og tre klarer ikke engang 3:1.</li><li>Blekk-fargene er de du allerede har sett og likt på glasset i v9.</li></ul></div>
+  <div><h3>Hva det krever</h3><ul><li>Chillimangaro-blekket mørknes litt, fra #D9841A til #CB7C18, for å nå 3:1. Alle andre er klare.</li><li>Kastanjetta og Hjernetrim får hver sin rampe, regnet fra v9-fargen (se 5.4).</li><li>Regelen: smaksfarge på krem bare for tekst på 24 px eller mer. Under det, brunt.</li></ul></div>
+  <div class="nei"><h3>Hva det ikke løser</h3><ul><li>Cashewdrøms aqua og blekk er to ulike farger (lys aqua, dyp blågrønn). Det er riktig: lys flate, dypt blekk. Men det må være et valg, ikke et uhell.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="s5-ramper"><div class="w">
+ <span class="sec-nr">5.4</span>
+ <h2>Alle rampene <span class="st b">fra Webflow</span></h2>
+ <p class="ingress">Hver familie har åtte trinn, regnet likt: white blandes med 97 % hvitt, lightest 89 %, lighter 79 %, light 30 %; dark er base × 0,8, darker × 0,4, darkest × 0,3. Klikk et trinn for å kopiere hex-koden.</p>
+ <div class="ramper" id="s5-rampene"></div>
+ <p class="mono" style="color:var(--soft);margin-top:12px" id="s5-kilde"></p>
+ <div class="flag">To ting å vite. <b>«green» i Webflow er Cashewdrøms aqua</b>, ikke en bladgrønn; de ekte grønne er matcha og pistasj. <b>Brun-rampen bryter regelen</b>: lighter er mandel #F5E0C6 og lightest er #EEEBE8, som er mørkere enn lighter. Den er laget for hånd og bør beholdes slik, men skal ikke brukes som mal.</div>
+</div></section>
+
+<section id="s5-verdener"><div class="w">
+ <span class="sec-nr">5.5</span>
+ <h2>Verdener <span class="st b">i Webflow</span></h2>
+ <p class="ingress">Hver smak har en verden: en gradient i tre trinn (topp, midt, bunn) og én tekstfarge. Den brukes i heroer, dråper, kort og bunnen av siden. Lyse smaker får mørkt blekk, dype smaker får krem.</p>
+ <div class="verdener" id="s5-verdenene"></div>
+</div></section>
+
+<section id="s5-proporsjon"><div class="w">
+ <span class="sec-nr">5.6</span>
+ <h2>Hvor mye av hver <span class="st f">forslag</span></h2>
+ <p class="ingress">Ren først, så et glimt. Krem og blekk gjør nesten hele jobben. Alarmfargene er krydder.</p>
+ <div class="prop" id="s5-prop"></div>
+ <div class="dd" style="margin-top:18px">
+  <div><h3>På en side eller flate</h3><ul><li>Minst ~35 % rolig flate: himmel, vann eller papir (kunstretningen).</li><li>Smaksfargen eier sin side, men aldri en annen smaks side.</li><li>Rødt bare for alarm og Sunntella, aldri som pynt.</li></ul></div>
+  <div class="nei"><h3>Aldri</h3><ul><li>Rent svart #000 eller rent hvitt #FFF.</li><li>To smaksfarger side om side uten at begge smakene er der (gaveesker og lokkringen er unntaket).</li><li>Jordbær og Sunntella byttet om. Jordbær ligger på den rosa siden.</li></ul></div>
+ </div>
+</div></section>
+
+<section id="s5-kontrast"><div class="w">
+ <span class="sec-nr">5.7</span>
+ <h2>Kontrast <span class="st b">regnet live</span></h2>
+ <p class="ingress">Tallene under regnes av siden selv fra hex-kodene, etter WCAG 2.2. Krav: 4,5 for vanlig tekst, 3 for stor tekst (24 px, eller 19 px fet) og for grafikk.</p>
+ <div class="mat"><table class="kontrast" id="s5-kontrasten"></table></div>
+</div></section>
+
+<section id="s5-trykk"><div class="w">
+ <span class="sec-nr">5.8</span>
+ <h2>På trykk <span class="st a">delvis åpent</span></h2>
+ <table class="stack">
+  <thead><tr><th>Flate</th><th>Hvordan fargen lages</th><th>Status</th></tr></thead>
+  <tbody>
+   <tr><td>Etiketter</td><td>CMYK, 300 dpi i full størrelse. Fargene må prøvetrykkes før første opplag.</td><td><span class="st a">åpent</span></td></tr>
+   <tr><td>Metallrammen</td><td>Metallfolie, metallisk blekk eller trykt illusjon av metall.</td><td><span class="st a">åpent</span></td></tr>
+   <tr><td>Risograf</td><td>Høyst 4 spotfarger pluss papir per illustrasjon. Platene skilles.</td><td><span class="st b">bestemt</span></td></tr>
+   <tr><td>Tekstil og merch</td><td>Pantone TCX fra prosjektdokumentet. Mandel og kamel er ubekreftet.</td><td><span class="st a">delvis</span></td></tr>
+   <tr><td>Skjerm</td><td>Hex fra Webflow-rampene. Webflow er kilden.</td><td><span class="st b">bestemt</span></td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="s5-nysmak"><div class="w">
+ <span class="sec-nr">5.9</span>
+ <h2>Når en ny smak kommer <span class="st f">forslag</span></h2>
+ <ol class="cons">
+  <li><div><b>Velg én farge, ikke to.</b>Den skal skille seg fra nabosmakene på hylla og fra rødt, som er alarm.</div></li>
+  <li><div><b>Regn rampen.</b>Åtte trinn med regelen i 5.4, pluss blekk. Sjekk at blekket holder 3:1 mot krem.</div></li>
+  <li><div><b>Legg den inn i Webflow.</b>Base → palett, color modes, verdener, og en page_wrapper-klasse.</div></li>
+  <li><div><b>Gi etikettmotoren blekk-fargen.</b>Rammen, navnet og telefonlappens topp leser blekk-trinnet.</div></li>
+  <li><div><b>Legg den inn i lokkets fargering og seglet.</b></div></li>
+  <li><div><b>Skriv den inn her.</b>Kapittel 5 og endringsloggen.</div></li>
+ </ol>
+</div></section>
+
+<section id="s5-apne"><div class="w">
+ <span class="sec-nr">5.10</span>
+ <h2>Åpne spørsmål om farge</h2>
+ <ol class="apne">
+  <li><div>Godtar dere regelen «én rampe per smak, med blekk som niende trinn»?<small>Den fjerner avviket mellom glass og nettside for godt, og beholder v9-fargene.</small></div></li>
+  <li><div>Oransje er både Mandelykke og merkets handlingsfarge (knapper). Skal det være slik?<small>Alternativ: knapper i brunt, oransje bare for Mandelykke og alarm.</small></div></li>
+  <li><div>Hvilken metode for metallrammen, og hvilket trykkeri?</div></li>
+  <li><div>Godkjenner dere de foreslåtte rampene for Kastanjetta og Hjernetrim?</div></li>
+  <li><div>Pantone TCX for mandel og kamel må bekreftes før merch.</div></li>
+ </ol>
+</div></section>

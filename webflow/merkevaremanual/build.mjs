@@ -57,7 +57,7 @@ ${scripts.map(s => s.replace(/\.observe\(document,/g, ".observe(document.__root,
     t.scrollIntoView({ behavior: "smooth", block: "start" });
     history.replaceState(null, "", a.getAttribute("href"));
   });
-  if (location.hash) { var t0 = root.getElementById(decodeURIComponent(location.hash.slice(1))); if (t0) setTimeout(function () { t0.scrollIntoView(); }, 50); }
+  if (location.hash) { var t0 = root.getElementById(decodeURIComponent(location.hash.slice(1))); if (t0) { setTimeout(function () { t0.scrollIntoView(); }, 50); addEventListener("load", function () { t0.scrollIntoView(); }); } }
 })();
 `;
 // ASCII-trygg: tegnsettet til verten spiller ingen rolle.
