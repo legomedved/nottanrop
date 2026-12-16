@@ -70,19 +70,29 @@ Rules carried over from the codex:
 
 ---
 
-## The new panel: «Levert» (draft v1, 16 Dec 2026)
+## The new panel: «Levert» (finished v2, 16 Dec 2026)
 
 A still life with no people: the jar with its orange bow on the granite doorstep, one Nøtteskrike feather leaning against it, the cream panelled door, and the fjord through a gap in the hedge. Far up in the sky, Helt Nøtta flies off. Summer, because order emails run all year (codex: universal means summer).
 
 | Version | Magnific | Verdict |
 |---|---|---|
-| **B** | jUCXlV4LD0 (`nan-ordre-levert-trapp-fjaer-v1-b`) | **Proposed.** Door, fjord, feather right (aqua with brown bars, white tip), blank label with orange band. Helt Nøtta is tiny; his cape reads brown rather than red-orange. |
+| **B** | jUCXlV4LD0 (`nan-ordre-levert-trapp-fjaer-v1-b`) | **Chosen [decided: Lego, 16 Dec 2026].** Door, fjord, feather right (aqua with brown bars, white tip), blank label with orange band. Helt Nøtta is tiny; his cape reads brown rather than red-orange. |
 | A | gOFIwpISXO (`nan-ordre-levert-trapp-fjaer-v1-a-ikke-valgt`) | Not chosen: no door, Helt Nøtta as a black silhouette. |
 
 References used: panel 6 (p86ABw3ehw), panel 5 (ks8ajVz16B), Nøtteskrike's sheet (LwvudzIswO). Model: Nano Banana Pro.
 
-To finish once chosen:
-1. Upscale from 896 × 1200 to the episode's 1080 × 1440, or larger.
-2. Wrap the real Mandelykke front panel on the jar (codex 5d), protected from the riso colour-plate step.
-3. Run the riso pass so it matches panels 1–6.
-4. Leave the upper-left sky clear for the email headline.
+**Finished panel** [made 16 Dec 2026]:
+
+| Step | Magnific | Notes |
+|---|---|---|
+| Upscale 2× (ultra-sublime) | UPqhyMpwny (`nan-ordre-levert-trapp-fjaer-v1-b-upscale-2x`) | 1792 × 2400, faithful |
+| **Final, master** | **IfWiuPhtvE (`nan-ordre-levert-trapp-fjaer-v2-riso-ekte-etikett-2160`)** | 2160 × 2880 |
+| **Final, panel size** | **JNKf3hGOq4 (`…-1080`)** | 1080 × 1440. Repo: `art/ordre-eposter/nan-ill-ordre-levert-1080.webp` (372 KB) |
+
+What was done:
+1. **Real label (codex 5d).** The Mandelykke front panel (`label700.png`, crop x 335–765, y 24–236) is cylinder-warped with a slight sag to follow the jar's ellipse, fitted to the lit part of the label (x 620–960, y 1397–1611 on the 2× upscale) and multiplied onto the cream only. The bow tails, the feather, the outline and the shadow-side halftone stay on top. The glass highlight takes the label at 80 % so the first stroke of the M still reads. The ø in *Nøttanrop* holds at 2160; at 1080 it is small but present.
+2. **Riso pass (codex 5d), scaled to 1792 px:** near-black pulled to `#1B1108`; 6 % paper show-through; ±4 % uneven ink; the colour plate slipped 3 px right and 1 px down with the ink plate sharp; 5 % monochrome grain. The label is protected from the slip. No extra halftone pass: the drawing already has its own.
+3. **3:4 crop.** The raw image is 0.747; 5 px were trimmed top and bottom of the 2× file to make 1080 × 1440 exact. The cream border and frame were restored from the source.
+4. The upper-left sky stays clear apart from Helt Nøtta, ready for the headline.
+
+**Still open:** Helt Nøtta's cape reads brown at this size, not red-orange. **[proposed]** Leave it: he is a speck on purpose, and repainting him risks the face rules. An email version at 600 × 800 can be cut from the 1080 file once the sending system is chosen.
