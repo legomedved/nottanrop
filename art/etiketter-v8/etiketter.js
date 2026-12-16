@@ -9,7 +9,9 @@ const { chromium } = require("playwright");
 const P = require("./produkter");
 
 const DIR = __dirname, ROOT = path.join(DIR, "..", "..");
-const OUT = path.join(DIR, "out");
+// UTKAST=1: the front-budget draft for the shelf sizes (Lego 16 Dec: 250/400 g lead with clean, reliable, really good product)
+const UTKAST = process.env.UTKAST === "1";
+const OUT = path.join(DIR, UTKAST ? "out/utkast" : "out");
 fs.mkdirSync(OUT, { recursive: true });
 const url = (f) => "file://" + f;
 const font = (pkg, f) => url(path.join(ROOT, "node_modules/@fontsource", pkg, "files", f));
@@ -85,6 +87,9 @@ function etikett(id, p, gram, HC) {
               lav: { body: 2.3, navn: 7.6, smak: 4.8, mono: 1.6 }, stripe: { body: 1.95, navn: 5.6, smak: 3.6, mono: 1.4 } }[k];
   const S250 = k === "stripe" && gram === 250; // Lego 16 Dec: 250 g should read like the 400 g – big name, pill, sticker, weight to the side
   if (S250) Object.assign(T, { navn: 10.5, smak: 5.4 });
+  // front budget: logo, name, product truth, weight, scene. No pill, sticker or postmarks; Helt Nøtta stays on the phone card at the seam
+  const FB = UTKAST && (gram === 250 || gram === 400);
+  if (FB) Object.assign(T, gram === 400 ? { navn: 16, smak: 8.4 } : { navn: 12, smak: 6 });
   const sceneH = { hoy: 64, mid: 60, lav: 36, stripe: 34 }[k]; // Lego 16 Dec: more picture // % of height
   const kol = k === "lav" ? 3 : s.b * .38 > 62 ? 3 : 2; // small-size table columns
   const naering = p.naering
@@ -101,7 +106,7 @@ function etikett(id, p, gram, HC) {
   const oppb = `${p.oppbevaring || OPPB} ${HOLDBAR}`;
   const info = (k === "hoy" || k === "mid")
     ? `<div class="panel info"><div class="pill">Ingredienser</div><p>${p.ingredienser} ${p.allergener}</p>${naering}
-       <p class="oppb">${oppb}</p>${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}${stempel(id + gram)}</div>`
+       <p class="oppb">${oppb}</p>${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}${FB ? "" : stempel(id + gram)}</div>`
     : `<div class="panel info liten"><p><b>Ingredienser:</b> ${p.ingredienser} ${p.allergener}</p>${naering}
        ${s.h >= 30 ? `<p class="oppb">${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""}</p>` : ""}</div>`;
   const M = { hoy: 4, mid: 3.5, lav: 3, stripe: 2.5 }[k]; // one margin for every edge
@@ -120,7 +125,7 @@ function etikett(id, p, gram, HC) {
   const ES = k === "hoy" ? 0.9 : 0.8, EW = 37.29 * ES, EH = 25.93 * ES, rot = s.h >= 30;
   const xL = M + Wc, xR = s.b - M - Wr, c = s.h < 30 ? (xL + xR) / 2 : s.b / 2, dd = (xR - xL) / 4; // front zone and its two halves
   const ekorn = `<img class="ekorn" src="${url(path.join(ROOT, "carousel/art/nan-ill-heltnotta-telefon-800.webp"))}">`;
-  const stempel2 = k === "hoy" || k === "mid" ? stempel(id + gram + "b").replace('class="stempel"', 'class="stempel s2"') : "";
+  const stempel2 = !FB && (k === "hoy" || k === "mid") ? stempel(id + gram + "b").replace('class="stempel"', 'class="stempel s2"') : "";
   const head = `<div class="tape"></div><div class="tlfhead"><span>Telefonbeskjed</span><span>Haster</span></div>`;
   const kontakt = k === "stripe"
     ? (s.h >= 30
@@ -234,12 +239,15 @@ ${S250 ? `.mitte{top:2mm}.logo .m{height:4.6mm}.logo .w{height:1.7mm}.navn{margi
 .vekt{left:${c + dd * 1.25}mm;transform:translateX(-50%);bottom:${Mt + .8}mm;font-size:4.4mm}
 .sticker{width:12.5mm;left:${c - dd * 1.25}mm;transform:translateX(-50%);bottom:${Mt}mm}` : `.vekt{left:${c}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
 .sticker{display:none}`}` : ""}
+${FB ? `.sticker{display:none!important}.vekt{left:${c}mm!important;transform:translateX(-50%)!important;bottom:${gram === 400 ? M + 1.2 : Mt + .9}mm!important}
+.bet{font-size:${T.body * (gram === 400 ? 1.25 : 1.15)}mm;font-weight:500;margin-top:${gram === 400 ? 1.6 : 1}mm;text-shadow:0 0 .6mm var(--paper),0 0 1.2mm var(--paper),0 0 1.8mm var(--paper)}
+.mitte{top:${gram === 400 ? 4.2 : 2.2}mm!important}` : ""}
 </style></head><body data-k="${k}" data-xmin="${xMin(s)}">
 <div class="scene"></div>
 ${info}
 <div class="mitte"><div class="logo"><img class="m" src="${url(path.join(ROOT, "art/nye-glass/src/logo-mark.png"))}"><img class="w" src="${url(path.join(ROOT, "art/nye-glass/src/logo-wordmark.png"))}"></div>
 <div class="navn">${p.navn}</div>${p.smak ? `<div class="smak">${p.smak}</div>` : ""}<div class="bet">${p.betegnelse}</div>
-${k === "stripe" && !S250 ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
+${(k === "stripe" && !S250) || FB ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
 <div class="kh">${kontakt}${rot ? `<div class="eanr">${ean}</div>` : ean}</div>
 <img class="sticker" src="${url(sticker)}">
 <div class="vekt">${(p.vekt && p.vekt[gram]) || gram} g</div>
