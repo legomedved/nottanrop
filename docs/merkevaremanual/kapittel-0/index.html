@@ -209,11 +209,11 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 
 <section id="svar"><div class="w">
  <h2>Hva svarene betyr</h2>
- <p>Svarene gjør det meste av jobben selv. Rutenettet krymper fra 70 til 25 etiketter, og hver størrelse får sin egen oppgave. Under er vår lesning av dem. Det er forslag, ikke vedtak.</p>
+ <p>Svarene gjør det meste av jobben selv. Rutenettet krymper fra 70 til 31 etiketter, og hver størrelse får sin egen oppgave. Under er vår lesning av dem. Det er forslag, ikke vedtak.</p>
  <h3 style="margin-top:28px">Serien i 2027</h3>
  <div class="mx" id="mx"></div>
- <div class="key"><span><i style="background:var(--ink)"></i>Legos svar</span><span><i style="border:2px dashed var(--ink)"></i>antatt: klassikerne i alle butikkstørrelser</span><span><i style="border:2px dashed var(--or)"></i>åpent: ikke nevnt i svaret</span></div>
- <p style="margin-top:14px;font-size:15px;color:var(--soft)">25 etiketter med svaret slik det står. 31 hvis matcha og jordbær følger Cashewdrøm. 85, 230 og 350 g går ut av 2027-serien.</p>
+ <div class="key"><span><i style="background:var(--ink)"></i>Legos svar</span><span><i style="border:2px dashed var(--ink)"></i>antatt: klassikerne i alle butikkstørrelser</span></div>
+ <p style="margin-top:14px;font-size:15px;color:var(--soft)">31 etiketter. Hele Cashew-kokos-serien (Cashewdrøm, matcha, jordbær) i 120, 250 og 400 g, presisert av Lego 16.12. 85, 230 og 350 g går ut av 2027-serien.</p>
 
  <h3 style="margin-top:40px">Hver størrelse sin jobb</h3>
  <div class="roles" id="roles"></div>
@@ -335,7 +335,7 @@ const qs=[
 document.getElementById("qs").innerHTML=qs.map(q=>`<div class="qq"><div><p>${q[0]}</p><small>${q[1]}</small><blockquote class="ans">${ans[qs.indexOf(q)]}</blockquote></div></div>`).join("");
 
 const S=["120 g","250 g","400 g","700 g"];
-const mx=[["Mandelykke","aaay"],["Sunntella","aaay"],["Pistasjel","yyoo"],["Cashewdrøm","yyyo"],["Hjernetrim","yyyo"],["Chillimangaro","yyyo"],["Solbær","yyyo"],["Kastanjetta","yyyo"],["Cashewdrøm matcha","qqqo"],["Cashewdrøm jordbær","qqqo"]];
+const mx=[["Mandelykke","aaay"],["Sunntella","aaay"],["Pistasjel","yyoo"],["Cashewdrøm","yyyo"],["Hjernetrim","yyyo"],["Chillimangaro","yyyo"],["Solbær","yyyo"],["Kastanjetta","yyyo"],["Cashewdrøm matcha","yyyo"],["Cashewdrøm jordbær","yyyo"]];
 const lab={y:"✓",a:"✓",q:"?",o:""};
 document.getElementById("mx").innerHTML='<div></div>'+S.map(x=>`<div class="h">${x}</div>`).join("")+mx.map(r=>`<div class="f">${r[0]}</div>`+[...r[1]].map(c=>`<div class="c ${c}">${lab[c]}</div>`).join("")).join("");
 const roles=[
@@ -352,7 +352,7 @@ const hn=[
 ];
 document.getElementById("hn").innerHTML=hn.map(r=>`<div><small>${r[0]}</small><b>${r[1]}</b>${r[2]}</div>`).join("");
 const cons=[
- ["Rutenettet krymper fra 70 til 25","Motoren beholdes; 85, 230 og 350 g faller ut av 2027. Mindre å trykke, mindre å holde orden på."],
+ ["Rutenettet krymper fra 70 til 31","Motoren beholdes; 85, 230 og 350 g faller ut av 2027. Mindre å trykke, mindre å holde orden på."],
  ["250 og 400 g får et elementbudsjett","Fronten leder med navn, produktsannhet og bilde. Poststemplene og tidspillen er første kandidater til å gå. Telefonlappen blir ved skjøten: den er livredningen."],
  ["Hylleprøven blir målestokken","30. november-etiketten ropte fra hylla, v9 forklarer seg på nært hold. Neste utkast prøves som utskrift på et ekte glass på halvannen meters avstand."],
  ["Logoen og logotypen står urørt","Mandelalarmen og ordmerket gjør jobben sin. Ingen ny pynt rundt dem."],
