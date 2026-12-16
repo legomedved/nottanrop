@@ -83,6 +83,8 @@ function etikett(id, p, gram, HC) {
   // type sizes in mm (EU 1169/2011: x-height ≥ 1.2 mm on labels ≥ 80 cm², ≥ 0.9 mm below; DM Sans x-height ≈ 0.5 em)
   const T = { hoy: { body: 2.75, navn: 18, smak: 10, mono: 2.0 }, mid: { body: 2.45, navn: 12.5, smak: 7, mono: 1.8 },
               lav: { body: 2.3, navn: 7.6, smak: 4.8, mono: 1.6 }, stripe: { body: 1.95, navn: 5.6, smak: 3.6, mono: 1.4 } }[k];
+  const S250 = k === "stripe" && gram === 250; // Lego 16 Dec: 250 g should read like the 400 g – big name, pill, sticker, weight to the side
+  if (S250) Object.assign(T, { navn: 10.5, smak: 5.4 });
   const sceneH = { hoy: 64, mid: 60, lav: 36, stripe: 34 }[k]; // Lego 16 Dec: more picture // % of height
   const kol = k === "lav" ? 3 : s.b * .38 > 62 ? 3 : 2; // small-size table columns
   const naering = p.naering
@@ -191,7 +193,7 @@ b{font-weight:700}
 .info{left:${M}mm;top:${Mt}mm;width:${Wc}mm;${band ? `height:${band}mm;` : ""}display:flex;flex-direction:column}
 .info .oppb{margin-top:auto}
 .kh{position:absolute;right:${M}mm;top:${Mt}mm;width:${Wr}mm;${band ? `height:${band}mm;` : ""}display:flex;flex-direction:row;align-items:${band ? "stretch" : "flex-start"};gap:${k === "stripe" ? 1.6 : 2.2}mm;z-index:1}
-.eanr{position:relative;flex:none;width:${EH}mm;height:${EW}mm;align-self:${band ? "flex-end" : "flex-start"}}
+.eanr{position:relative;flex:none;width:${EH}mm;min-height:${EW}mm;align-self:stretch}
 .kh .eanr .ean{position:absolute;left:50%;top:50%;width:${EW}mm;height:${EH}mm;transform:translate(-50%,-50%) rotate(-90deg)}
 .kh .tlf{position:relative;flex:1 1 auto;display:flex;flex-direction:column;overflow:visible}
 .tlfbody{flex:1;display:flex;flex-direction:column}.tlf ul,.tlf .batch{margin-top:auto}
@@ -228,14 +230,16 @@ ${k === "stripe" ? `
 .info{--kol:${kol}}.mitte{top:1.4mm}
 ${s.h < 30 ? `.logo .m{display:none}.liten{padding:1.1mm 1.8mm 1mm}.liten p{margin:0 0 .5mm;line-height:1.16}.liten .pill{margin-bottom:.4mm;padding:.4mm 1.6mm .3mm}` : ""}
 .tlf{font-size:${T.body * .92}mm;z-index:3}.tlfbody{padding:.7mm 1.4mm .8mm}.tlfhead{padding:.45mm 1.4mm;font-size:${T.mono * .8}mm}
-.vekt{left:${c}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
-.sticker{display:none}` : ""}
+${S250 ? `.mitte{top:2mm}.logo .m{height:4.6mm}.logo .w{height:1.7mm}.navn{margin-top:.9mm}.bet{font-size:${T.body * 1.12}mm}
+.vekt{left:${c + dd * 1.25}mm;transform:translateX(-50%);bottom:${Mt + .8}mm;font-size:4.4mm}
+.sticker{width:12.5mm;left:${c - dd * 1.25}mm;transform:translateX(-50%);bottom:${Mt}mm}` : `.vekt{left:${c}mm;transform:translateX(-50%);bottom:${s.h * .14}mm}
+.sticker{display:none}`}` : ""}
 </style></head><body data-k="${k}" data-xmin="${xMin(s)}">
 <div class="scene"></div>
 ${info}
 <div class="mitte"><div class="logo"><img class="m" src="${url(path.join(ROOT, "art/nye-glass/src/logo-mark.png"))}"><img class="w" src="${url(path.join(ROOT, "art/nye-glass/src/logo-wordmark.png"))}"></div>
 <div class="navn">${p.navn}</div>${p.smak ? `<div class="smak">${p.smak}</div>` : ""}<div class="bet">${p.betegnelse}</div>
-${k === "stripe" ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
+${k === "stripe" && !S250 ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
 <div class="kh">${kontakt}${rot ? `<div class="eanr">${ean}</div>` : ean}</div>
 <img class="sticker" src="${url(sticker)}">
 <div class="vekt">${(p.vekt && p.vekt[gram]) || gram} g</div>
@@ -276,10 +280,19 @@ ${k === "stripe" ? "" : `<div class="pill">${p.tid.join(" · ")}</div>`}</div>
         // the tagline is the legal name: it never shrinks below the EU x-height floor
         const v = document.querySelector(".vekt"), bt = document.querySelector(".bet");
         const btMin = (+document.body.dataset.xmin / 0.504) * 96 / 25.4;
-        for (let i = 0; i < 30 && m.getBoundingClientRect().bottom > Math.min(v.getBoundingClientRect().top, ...[document.querySelector(".sticker")].filter((e) => e.getBoundingClientRect().width).map((e) => e.getBoundingClientRect().top)) - 4; i++) {
+        const under = () => { const mr = m.getBoundingClientRect(); return [v, document.querySelector(".sticker")].filter((e) => { const r = e && e.getBoundingClientRect(); return r && r.width && r.left < mr.right && r.right > mr.left; }).map((e) => e.getBoundingClientRect().top); };
+        for (let i = 0; i < 30 && under().length && m.getBoundingClientRect().bottom > Math.min(...under()) - 4; i++) {
           for (const e of [n, sm]) if (e) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.96 + "px";
           bt.style.fontSize = Math.max(btMin, parseFloat(getComputedStyle(bt).fontSize) * 0.96) + "px";
         }
+      });
+      // barcode: runs the full height of its column
+      await pg.evaluate(() => {
+        const er = document.querySelector(".eanr"); if (!er) return;
+        const e = er.querySelector(".ean"), w0 = e.offsetWidth, h0 = e.offsetHeight;
+        // stretched along the code only: modules widen to fill the column, bar length stays, so the phone card keeps its width
+        const f = Math.min(er.getBoundingClientRect().height / w0, 2.2);
+        e.style.transform = `translate(-50%,-50%) rotate(-90deg) scale(${f},1)`;
       });
       // guard: panels and text must stay inside the label and must not collide
       const feil = await pg.evaluate(() => {
