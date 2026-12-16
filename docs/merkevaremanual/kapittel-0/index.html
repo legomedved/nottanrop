@@ -109,6 +109,22 @@ td:first-child{font-weight:700}
 .next div{background:var(--bg);padding:16px 18px;font-size:15px}
 .next b{font-family:"Recoleta",Georgia,serif;font-size:19px;font-weight:600;display:block;margin-bottom:2px}
 .next .z{background:var(--paper)}
+.ans{margin:12px 0 0;padding:12px 16px;background:var(--paper);border-left:3px solid var(--or);font-size:16.5px;max-width:70ch}
+.mx{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:3px;margin-top:22px;max-width:760px}
+.mx div{padding:9px 8px;font-size:15px}
+.mx .h{font:500 13.5px "DM Mono",monospace;color:var(--soft);text-align:center}
+.mx .f{font-weight:700}
+.mx .c{text-align:center;border-radius:3px;font:500 13px "DM Mono",monospace}
+.c.y{background:var(--ink);color:var(--bg)}.c.a{border:2px dashed var(--ink)}.c.q{border:2px dashed var(--or);color:var(--or)}.c.o{background:var(--paper);opacity:.5}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:14px;color:var(--soft)}
+.key span{display:inline-flex;gap:6px;align-items:center}.key i{width:18px;height:14px;border-radius:2px;display:inline-block}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.roles div{background:var(--bg);padding:16px 18px;font-size:15.5px}.roles b{display:block;font-family:"Recoleta",Georgia,serif;font-size:20px;font-weight:600}.roles small{display:block;color:var(--or);font:500 13px "DM Mono",monospace;margin-bottom:6px}
+.cons{counter-reset:k;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.cons li{counter-increment:k;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.cons li::before{content:counter(k);font:600 26px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.cons li b{display:block}
+.flag{background:var(--paper);padding:16px 18px;border-left:3px solid var(--or);margin-top:22px;font-size:16px}
 footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:600px){table{font-size:14px}.bar{grid-template-columns:96px minmax(0,1fr) 28px}.row{grid-template-columns:70px minmax(0,1fr);gap:12px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:500 12.5px "DM Mono",monospace;color:var(--soft)}}
@@ -131,7 +147,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </header>
 
 <nav><div class="w scroll">
- <a href="#tidslinje">Tidslinje</a><a href="#utgaver">Ni utgaver</a><a href="#sirkler">Sirkler</a><a href="#status">Bestemt · antatt · aldri spurt</a><a href="#kilder">Kildene er uenige</a><a href="#elementer">Elementer</a><a href="#sporsmal">Fem spørsmål</a><a href="#videre">Videre</a>
+ <a href="#tidslinje">Tidslinje</a><a href="#utgaver">Ni utgaver</a><a href="#sirkler">Sirkler</a><a href="#status">Bestemt · antatt · aldri spurt</a><a href="#kilder">Kildene er uenige</a><a href="#elementer">Elementer</a><a href="#sporsmal">Fem spørsmål</a><a href="#svar">Hva svarene betyr</a><a href="#videre">Videre</a>
 </div></nav>
 
 <section id="tidslinje"><div class="w">
@@ -188,7 +204,28 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <h2>Fem spørsmål før neste runde</h2>
  <p>Svarene skal være korte, med egne ord. De blir grunnmuren i kapittel 1, og v9 måles mot dem etterpå. Noe vil holde; noe vil falle bort av seg selv.</p>
  <div class="qs" id="qs"></div>
- <p style="margin-top:18px;font-size:15px;color:var(--soft)">Skriv svarene som kommentarer på denne siden, eller i chatten.</p>
+ <p style="margin-top:18px;font-size:15px;color:var(--soft)">Legos svar 16. desember, ordrett.</p>
+</div></section>
+
+<section id="svar"><div class="w">
+ <h2>Hva svarene betyr</h2>
+ <p>Svarene gjør det meste av jobben selv. Rutenettet krymper fra 70 til 25 etiketter, og hver størrelse får sin egen oppgave. Under er vår lesning av dem. Det er forslag, ikke vedtak.</p>
+ <h3 style="margin-top:28px">Serien i 2027</h3>
+ <div class="mx" id="mx"></div>
+ <div class="key"><span><i style="background:var(--ink)"></i>Legos svar</span><span><i style="border:2px dashed var(--ink)"></i>antatt: klassikerne i alle butikkstørrelser</span><span><i style="border:2px dashed var(--or)"></i>åpent: ikke nevnt i svaret</span></div>
+ <p style="margin-top:14px;font-size:15px;color:var(--soft)">25 etiketter med svaret slik det står. 31 hvis matcha og jordbær følger Cashewdrøm. 85, 230 og 350 g går ut av 2027-serien.</p>
+
+ <h3 style="margin-top:40px">Hver størrelse sin jobb</h3>
+ <div class="roles" id="roles"></div>
+
+ <h3 style="margin-top:40px">Helt Nøtta: fire jobber, ikke alle samtidig</h3>
+ <p>Svaret gir ham fire roller: vitser, signal, livredning og historier. Alle fire stemmer med merket. Men på en front som skal lede med «clean» og «reliable», kan han ikke gjøre alle fire på samme flate. Forslag: én rolle per flate.</p>
+ <div class="roles" id="hn"></div>
+
+ <h3 style="margin-top:40px">Målt mot v9</h3>
+ <ol class="cons" id="cons"></ol>
+
+ <div class="flag"><b>Ett ord må avklares: «organic».</b> Som følelse passer det: rent, ekte, god mat. Som påstand er «økologisk» et vernet ord, og vår egen regel sier aldri «økologisk», «øko» eller «bio» uten sertifisering. Forslag: følelsen bæres av ord som «ren», «ekte» og en kort ingrediensliste, ikke av ordet selv. Hvis målet er ekte økologisk sertifisering, er det et eget prosjekt.</div>
 </div></section>
 
 <section id="videre"><div class="w">
@@ -281,6 +318,13 @@ const bars=[["30.11 · 230 g",8,0],["v9 · 400 g",14,1],["et rent merke",6,0]];
 document.getElementById("bars").innerHTML=bars.map(b=>`<div class="bar ${b[2]?"hl":""}"><span>${b[0]}</span><div class="tr"><i style="width:${b[1]/14*100}%"></i></div><b>${b[1]}</b></div>`).join("");
 document.getElementById("chips").innerHTML=["metallramme","logo","navn","tagline","tidspille","scene","klistremerke","vektpille","ingredienskort","telefonlapp","Helt Nøtta","poststempel","poststempel","strekkodekort"].map(s=>`<span>${s}</span>`).join("");
 
+const ans=[
+ "forelderen, kvinne/mor/ung kvinne mellom 25-45",
+ "clean, organic, good food brand - reliable food brand delivering the really good product",
+ "2027 - just 120, 250, 400, 700 - only mandelykke and sunntella in 700g, pistasjel only in 120 and 250, cashew-kokos + hjernetrim + chillimangaro + solbær + kastanjetta 120g, 250g and 400g<br><br>120g are smaksprøver, airport bundles, three packs and markets<br>250g and 400g is for the shops and eshop<br>700g are limited amount, doing few jars every now and then, according to the need",
+ "jokes, signaling, saving lives, telling stories",
+ "almond alarm symbol and logotype are strong as they are, lets keep them playing their role, alrwady an amount of humour that does not attack, but makes fun, naming convention, little details"
+];
 const qs=[
  ["Hvem tar glasset først: forelderen, delikatesseelskeren eller veganeren?","Velg én som leder. De to andre følger."],
  ["Hvilken følelse skal treffe på halvannen meters avstand: ren, varm eller vittig?","Bare én kan lede."],
@@ -288,8 +332,34 @@ const qs=[
  ["Hva gjør Helt Nøtta for kjøperen?","Forteller han, signaliserer han familie, eller bærer han vitsene?"],
  ["Hvilke tre ting fra det første merket må aldri gå tapt?","Det som var der før alt det nye."]
 ];
-document.getElementById("qs").innerHTML=qs.map(q=>`<div class="qq"><div><p>${q[0]}</p><small>${q[1]}</small><div class="lines"></div></div></div>`).join("");
+document.getElementById("qs").innerHTML=qs.map(q=>`<div class="qq"><div><p>${q[0]}</p><small>${q[1]}</small><blockquote class="ans">${ans[qs.indexOf(q)]}</blockquote></div></div>`).join("");
 
+const S=["120 g","250 g","400 g","700 g"];
+const mx=[["Mandelykke","aaay"],["Sunntella","aaay"],["Pistasjel","yyoo"],["Cashewdrøm","yyyo"],["Hjernetrim","yyyo"],["Chillimangaro","yyyo"],["Solbær","yyyo"],["Kastanjetta","yyyo"],["Cashewdrøm matcha","qqqo"],["Cashewdrøm jordbær","qqqo"]];
+const lab={y:"✓",a:"✓",q:"?",o:""};
+document.getElementById("mx").innerHTML='<div></div>'+S.map(x=>`<div class="h">${x}</div>`).join("")+mx.map(r=>`<div class="f">${r[0]}</div>`+[...r[1]].map(c=>`<div class="c ${c}">${lab[c]}</div>`).join("")).join("");
+const roles=[
+ ["120 g","Smaksprøve og gave","Smaksprøver, flyplasspakker, tre-pakninger, marked. Glasset vinner ikke hylla alene: pakken rundt bærer historien. Etiketten kan være den enkleste lovlige, ren og gjenkjennelig."],
+ ["250 og 400 g","Hylla og nettbutikken","Her møter mor mellom 25 og 45 glasset på halvannen meters avstand. Her gjelder svar 2 fullt ut: clean, reliable, really good product. Dette er etikettene som må vinne."],
+ ["700 g","Begrenset opplag","Noen få glass innimellom. Kan være historiefortelleren i serien: hele scenen, Helt Nøtta i aksjon, kanskje nummerert batch. Forslag, ikke bestemt."]
+];
+document.getElementById("roles").innerHTML=roles.map(r=>`<div><small>${r[0]}</small><b>${r[1]}</b>${r[2]}</div>`).join("");
+const hn=[
+ ["Front, 250 og 400 g","Signal","Han er der, men stille: et tegn på at dette er familiens glass. Ikke vitsen, ikke historien."],
+ ["Lokk og forseglingsstripe","Livredning","«Ved nøtt-nød – ring oss» hører hjemme der glasset åpnes."],
+ ["Bakside og telefonlapp","Vitser","De små detaljene, humor som ikke angriper. Leses når glasset står på frokostbordet."],
+ ["700 g, gaver, nettside","Historier","Der det er plass og tid: Oslofjorden, nøttene, redningen."]
+];
+document.getElementById("hn").innerHTML=hn.map(r=>`<div><small>${r[0]}</small><b>${r[1]}</b>${r[2]}</div>`).join("");
+const cons=[
+ ["Rutenettet krymper fra 70 til 25","Motoren beholdes; 85, 230 og 350 g faller ut av 2027. Mindre å trykke, mindre å holde orden på."],
+ ["250 og 400 g får et elementbudsjett","Fronten leder med navn, produktsannhet og bilde. Poststemplene og tidspillen er første kandidater til å gå. Telefonlappen blir ved skjøten: den er livredningen."],
+ ["Hylleprøven blir målestokken","30. november-etiketten ropte fra hylla, v9 forklarer seg på nært hold. Neste utkast prøves som utskrift på et ekte glass på halvannen meters avstand."],
+ ["Logoen og logotypen står urørt","Mandelalarmen og ordmerket gjør jobben sin. Ingen ny pynt rundt dem."],
+ ["Navneregelen og de små detaljene beholdes","Tre stavelser, ordspill som ikke angriper, mikrotekst med glimt i øyet."],
+ ["Kunden i håndboka skrives om","«Hedda, 32» blir en mor mellom 25 og 45. Kapittel 1 beskriver henne."]
+];
+document.getElementById("cons").innerHTML=cons.map(c=>`<li><div><b>${c[0]}</b>${c[1]}</div></li>`).join("");
 const nx=[
  ["0 · Hvor vi står","Denne siden: speilet.",1],
  ["1 · Hvorfor og for hvem","Historien, posisjonen, tre kunder, hva vi ikke er."],
