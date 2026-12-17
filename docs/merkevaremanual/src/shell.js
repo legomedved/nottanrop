@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["17.12.2026","Telefonen avklart: Lego svarer på 929 70 305 mandag til fredag kl. 9–17. Nytt forslag: telefonsvarer i merkets stemme utenom."],
  ["17.12.2026","Stedene avklart av Lego: firmaadressen er Nessetveien 75, 1407 Vinterbro; produksjonen skjer på Kiosken på Nesset. Kapittel 1 og 3 rettet. Nytt forslag: poststempelet sier Kiosken på Nesset."],
  ["16.12.2026","Ny oppbygging: sidemeny, søk, kopier-farge, veikart og endringslogg. Kapittel 3 · Symboler og mening og kapittel 5 · Farge skrevet. Merkearkitektur flyttet fra kapittel 2 til 11."],
  ["16.12.2026","Kapittel 1 · Hvorfor og for hvem og merkearkitekturen skrevet. Skjult staging-side på Webflow."],
