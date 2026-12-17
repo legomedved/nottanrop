@@ -15,7 +15,7 @@ Bidragene går til nettbutikken, kverna som trenger en reparasjon, og emballasje
 **Slik får du glassene**
 - Med posten, til hele landet.
 - Gratis henting i Nessetveien 75, Vinterbro. Velg henting i kassen, så gir vi beskjed når bestillingen er klar.
-- Bor du på Nesodden? Denne uka kjører Lubomir ut bestillinger selv, rett på døra, gratis. Send oss en melding, eller skriv til hei@nottanrop.no.
+- Bor du på Nesodden? Denne uka kjører Barbora ut bestillinger selv, rett på døra, gratis. Send oss en melding, eller skriv til hei@nottanrop.no.
 
 **Fikk du gavekort?** Sjekk innboksen: der ligger koden din og en PDF du kan skrive ut, klippe, brette og gi bort.
 
