@@ -47,7 +47,7 @@ function ean13(code) {
 // postmark
 const stempel = `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="r" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
 <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text font-family="DM Mono" font-size="8.4" letter-spacing="1.6" fill="currentColor"><textPath href="#r">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text>
+<text font-family="DM Mono" font-size="8.4" fill="currentColor"><textPath href="#r" textLength="236" lengthAdjust="spacing">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text>
 <path d="M30 58 q5 -4 10 0 t10 0 t10 0 t10 0 M28 64 q5 -4 10 0 t10 0 t10 0 t10 0 M33 70 q5 -3 9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M36 52 l8 -14 l5 7 l4 -5 l9 12 z" fill="currentColor"/><circle cx="62" cy="37" r="3.4" fill="currentColor"/></svg>`;
 
