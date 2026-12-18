@@ -8,7 +8,9 @@
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{width:210mm;height:297mm;padding:11mm 13mm 9mm;background:#FBF7F3;color:#5A3A1C;font:400 9pt/1.38 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:3.4mm}
+body{margin:0}
+.page{width:210mm;height:297mm;padding:9.5mm 13mm 8mm;background:#FBF7F3;color:#5A3A1C;font:400 9pt/1.38 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:2.8mm;overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
 .mono{font-family:"DM Mono",monospace}
 header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.4pt solid #5A3A1C;padding-bottom:3mm}
 header h1{margin:0;font:700 23pt/1 "DM Sans",sans-serif;letter-spacing:-.01em}
@@ -36,12 +38,18 @@ td:nth-child(2){font-weight:700;white-space:nowrap}
 .shots li{break-inside:avoid;padding-left:5mm;position:relative}
 .shots li::before{content:"";position:absolute;left:0;top:1.2mm;width:2.6mm;height:2.6mm;border:.8pt solid #5A3A1C;border-radius:.6mm}
 footer{margin-top:auto;display:flex;justify-content:space-between;font:500 7.2pt "DM Mono",monospace;color:#7a5a3a;border-top:.5pt solid #e3d2bd;padding-top:2mm}
+.sett{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8mm 3mm}
+.sett figure{margin:0}.sett svg{width:100%;height:auto;display:block;border-radius:1.6mm}
+.sett figcaption{font:500 6.6pt/1.3 "DM Mono",monospace;color:#7a5a3a;margin-top:.8mm}
+.sett figcaption b{display:block;font:700 8pt "DM Sans";color:#5A3A1C}
+.lys svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
+<div class="page">
 <header>
  <div><h1>Onsdag morgen<span>.</span></h1><p>Photo brief for Nøttanrop · how we shoot and how we edit</p></div>
- <div class="meta">For Barbora<br>Draft 18.12.2026<br>Brand manual 9.2</div>
+ <div class="meta">For Barbora<br>Draft 18.12.2026<br>Brand manual 9.2 · page 1 of 2</div>
 </header>
 
 <blockquote class="quote"><q>with dreams of far far lands, everydetail closeups to how it is to have wednesday morning with all it takes to continue</q><small>Lego · The drawings carry the far lands. The photos show the Wednesday morning: true, warm, lived in.</small></blockquote>
@@ -120,5 +128,56 @@ footer{margin-top:auto;display:flex;justify-content:space-between;font:500 7.2pt
 </section>
 
 <footer><span>Nøttanrop · Ramen &amp; Pho AS · Vinterbro</span><span>nottanrop.no</span></footer>
+</div>
+<div class="page">
+<header>
+ <div><h1>Trykkplaten<span>.</span></h1><p>Product photos · the 1960s print lives in the set, never in a filter</p></div>
+ <div class="meta">For Barbora<br>Draft 18.12.2026<br>Brand manual 9.3 · page 2 of 2</div>
+</header>
+<div class="quote" style="background:#F5E0C6"><b>Where they go.</b> The sticker with the drip stays the first image on every product page. Trykkplaten is image two, and the photo for press, newsletters and shops.<small>Two photo families: Onsdag morgen is life around the jar (page 1). Trykkplaten is the jar itself: graphic, colourful, everything sharp.</small></div>
+<div class="cols">
+ <section>
+  <h2>Seven rules for the set</h2>
+  <ol>
+   <li><b>Two inks and paper.</b> Wall in the flavour's light tone, table in a partner colour, a sun cut from coloured card. Never more than three surfaces.</li>
+   <li><b>The sun is paper.</b> The circle on the wall is the same sun as in our fjord drawings.</li>
+   <li><b>Hard sun from the upper left.</b> Direct sun through a window. The shadow falls down-right and is part of the picture. No flash.</li>
+   <li><b>Everything sharp.</b> f/5.6–8, 50–100 mm.</li>
+   <li><b>Straight on or straight down.</b> Front at label height, like a poster, or a flat lay from above. No tilted angles.</li>
+   <li><b>True props.</b> Only ingredients that are in the jar, plus one 1960s object: enamel spoon, teak, glazed stoneware.</li>
+   <li><b>Matte, not shiny.</b> Card, not fabric or plastic.</li>
+  </ol>
+ </section>
+ <section>
+  <h2>The light, seen from above</h2>
+  <div class="lys"><svg viewBox="0 0 360 250"><rect width="360" height="250" rx="10" fill="#F5E0C6"/><rect x="20" y="40" width="320" height="16" fill="#FFE4D4" stroke="#1B1108" stroke-width="2"/><text x="330" y="34" text-anchor="end" font-family="DM Mono" font-size="12" fill="#5A3A1C">wall</text><rect x="20" y="56" width="320" height="150" fill="#BEE6DB" stroke="#1B1108" stroke-width="2"/><text x="324" y="198" text-anchor="end" font-family="DM Mono" font-size="12" fill="#5A3A1C">table</text><rect x="4" y="4" width="70" height="20" fill="#FBF7F3" stroke="#1B1108" stroke-width="2" transform="rotate(-35 40 14)"/><text x="4" y="70" font-family="DM Mono" font-size="12" fill="#5A3A1C">window</text><g stroke="#FF7A2A" stroke-width="3" stroke-linecap="round"><line x1="58" y1="26" x2="150" y2="104"/><line x1="40" y1="44" x2="132" y2="122"/><line x1="76" y1="10" x2="168" y2="88"/></g><path d="M180 122 L262 182 L272 168 L196 106 Z" fill="#1B1108" opacity=".28"/><circle cx="180" cy="114" r="20" fill="#efe6da" stroke="#1B1108" stroke-width="2.5"/><circle cx="180" cy="114" r="8" fill="#e0661c"/><circle cx="250" cy="48" r="12" fill="#FF7A2A" stroke="#1B1108" stroke-width="2"/><text x="150" y="30" font-family="DM Mono" font-size="11" fill="#5A3A1C">paper sun on the wall</text><rect x="160" y="216" width="40" height="24" rx="4" fill="#5A3A1C"/><circle cx="180" cy="216" r="8" fill="#1B1108" stroke="#FBF7F3" stroke-width="2"/><text x="208" y="234" font-family="DM Mono" font-size="12" fill="#5A3A1C">camera, label height</text><text x="276" y="160" font-family="DM Mono" font-size="12" fill="#5A3A1C">shadow</text></svg></div>
+  <p class="cap">Same light as our drawings: low from the upper left, like dusk over the fjord. The shadow becomes the same down-right offset as our print misregistration.</p>
+ </section>
+</div>
+<section>
+ <h2>Ten sets, one per flavour · sketches, test with real card first</h2>
+ <div class="sett"><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#FFE4D4"/><rect y="122" width="240" height="78" fill="#BEE6DB"/><circle cx="78" cy="58" r="34" fill="#FF7A2A"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#88A59D" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#e0661c" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Mandelykke</b>wall #FFE4D4<br>table #BEE6DB<br>sun #FF7A2A<br><i>almonds, whole and cracked</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#F9D8D5"/><rect y="122" width="240" height="78" fill="#C49A6C"/><circle cx="78" cy="58" r="34" fill="#E23C2E"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#8D6E4D" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#d23a2c" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Sunntella</b>wall #F9D8D5<br>table #C49A6C<br>sun #E23C2E<br><i>what is on the label</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#BEE6DB"/><rect y="122" width="240" height="78" fill="#F5E0C6"/><circle cx="78" cy="58" r="34" fill="#FFA169"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#B0A18E" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#4f8f80" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Cashewdrøm</b>wall #BEE6DB<br>table #F5E0C6<br>sun #FFA169<br><i>cashews</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#F9DAE1"/><rect y="122" width="240" height="78" fill="#E4EBD4"/><circle cx="78" cy="58" r="34" fill="#E2506E"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#A4A998" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#c8385a" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Cashewdrøm jordbær</b>wall #F9DAE1<br>table #E4EBD4<br>sun #E2506E<br><i>cashews, strawberries</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#E4EBD4"/><rect y="122" width="240" height="78" fill="#F5E0C6"/><circle cx="78" cy="58" r="34" fill="#7FA233"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#B0A18E" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#5f8a1f" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Cashewdrøm matcha</b>wall #E4EBD4<br>table #F5E0C6<br>sun #7FA233<br><i>cashews, matcha powder</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#F0F1E1"/><rect y="122" width="240" height="78" fill="#C49A6C"/><circle cx="78" cy="58" r="34" fill="#B8BE6E"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#8D6E4D" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#7f8f2c" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Pistasjel</b>wall #F0F1E1<br>table #C49A6C<br>sun #B8BE6E<br><i>pistachios</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#FFEED3"/><rect y="122" width="240" height="78" fill="#EA766C"/><circle cx="78" cy="58" r="34" fill="#FFB02E"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#A8544D" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#d9841a" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Chillimangaro</b>wall #FFEED3<br>table #EA766C<br>sun #FFB02E<br><i>mango, chili</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#E3D3DF"/><rect y="122" width="240" height="78" fill="#CDD29A"/><circle cx="78" cy="58" r="34" fill="#A26D95"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#93976E" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#7a2e68" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Solbær</b>wall #E3D3DF<br>table #CDD29A<br>sun #A26D95<br><i>blackcurrants</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#E9D8D2"/><rect y="122" width="240" height="78" fill="#BEE6DB"/><circle cx="78" cy="58" r="34" fill="#C49A6C"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#88A59D" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#9a4a2c" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Kastanjetta</b>wall #E9D8D2<br>table #BEE6DB<br>sun #C49A6C<br><i>chestnuts</i></figcaption></figure><figure><svg viewBox="0 0 240 200"><rect width="240" height="122" fill="#D3D9E0"/><rect y="122" width="240" height="78" fill="#FFE4D4"/><circle cx="78" cy="58" r="34" fill="#FF7A2A"/><path d="M132 168 L196 196 L240 196 L240 182 L170 150 Z" fill="#B7A498" opacity=".55"/><rect x="100" y="86" width="56" height="84" rx="9" fill="#efe6da" stroke="#1B1108" stroke-width="2.4"/><rect x="96" y="78" width="64" height="14" rx="3" fill="#5A3A1C" stroke="#1B1108" stroke-width="2.4"/><rect x="100" y="110" width="56" height="40" fill="#2f4b6e" stroke="#1B1108" stroke-width="2.4"/><rect x="110" y="122" width="36" height="9" rx="2" fill="#FBF7F3"/></svg><figcaption><b>Hjernetrim</b>wall #D3D9E0<br>table #FFE4D4<br>sun #FF7A2A<br><i>what is on the label</i></figcaption></figure></div>
+</section>
+<div class="cols">
+ <section>
+  <h2>Five shots per flavour</h2>
+  <ul class="shots" style="columns:1">
+   <li>Hero: straight on at label height, sun behind, shadow down-right</li>
+   <li>Flat lay from above: jar open, ingredients around</li>
+   <li>The spoon lifted from the jar, close, so the texture shows</li>
+   <li>Lid and label in detail</li>
+   <li>Wide version with room for text (newsletter, press)</li>
+  </ul>
+ </section>
+ <section>
+  <div class="box">
+   <h2>Card and edit</h2>
+   Matte coloured card, at least 50 × 70 cm for wall and table, A4 for the suns. Choose by eye next to a printed swatch. Screen colours are not paper colours.<br><br>
+   <b>Edit:</b> the page 1 recipe, but <b>Highlights −15</b> instead of −30, so the hard sun keeps its edge. Untested.
+  </div>
+ </section>
+</div>
+<footer><span>Nøttanrop · Ramen &amp; Pho AS · Vinterbro</span><span>nottanrop.no</span></footer>
+</div>
 </body>
 </html>
