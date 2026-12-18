@@ -269,3 +269,13 @@
 .g8-prompt .mono{font-size:12px;color:var(--soft)}
 .g8-prompt p{font:400 14px/1.5 "DM Mono",monospace;margin:4px 0 14px;cursor:copy}
 .g8-prompt p:hover{color:var(--or)}
+/* Kapittel 9 · Foto */
+.g9-galleri{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:18px}
+.g9-galleri figure{margin:0}
+.g9-galleri img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.g9-galleri figcaption{font:500 12px "DM Mono",monospace;color:var(--soft);margin-top:5px}
+.g9-funn{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
+.g9-funn figure{margin:0}.g9-funn img{width:100%;height:auto;border-radius:10px;display:block}
+.g9-funn figcaption{font:500 12px "DM Mono",monospace;color:var(--soft);margin-top:5px}
+.g9-funn .apne{margin-top:0}
+@media (max-width:700px){.g9-funn{grid-template-columns:1fr}}
