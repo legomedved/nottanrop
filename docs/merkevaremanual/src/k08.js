@@ -8,7 +8,7 @@ g("s8-del-tab").innerHTML=tr([
  ["<b>Ansiktet</b>","Mandelformede øyne med tunge lokk, lang voksen snute, øredusker. Referanse: s7myK7Ql8e.",B],
  ["<b>Kappen</b>","Bare logoens farger: rød, oransje, brun og krem. I bildene som striper i den rekkefølgen.",B],
  ["<b>Brystmerket</b>","En nøtt med sirene, som mandelalarmen i logoen.",B],
- ["<b>Nøtteknekkeren</b>","Oransje, fra bruktbutikken. Kjennetegnet hans.",B],
+ ["<b>Nøtteknekkeren</b>","Oransje, fra bruktbutikken. Verktøyet hans: han knekker problemet og gjør det til et frø. Står i beltet på telefonbildet. Bør være med der han handler.",B+" · "+F+" hvor den vises"],
  ["<b>Beltet</b>","Brunt, med merket foran. Står i alle tre bildene, men er ikke skrevet ned som regel.",F+" lest av bildene"],
  ["<b>Masken</b>","Ingen.",B]]);
 g("s8-dose-tab").innerHTML=tr([
