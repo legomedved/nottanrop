@@ -17,12 +17,13 @@ const KAP=[
  [13,"Digitalt","kapittel-13","ny","Nettstedet slik det er bygget, variablene i Webflow, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram, nyhetsbrevet, sjekkliste og funn."],
  [14,"Fysisk","kapittel-14","ny","Det som finnes i dag, tegnene som får være med, boden, gaveesken og tre-pakken, flyplasspakken, klistremerker og stempler, kort, merch, trykkarket, sjekkliste og funn."],
  [15,"Kundereisen","kapittel-15","ny","Hvem som reiser, sju steg fra hun ser glasset til hun kommer tilbake, fire veier inn, telefonen, etter kjøpet, ni steder der glasset og nettsiden er uenige, regler, sjekkliste og funn."],
- [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
+ [16,"Tilgjengelighet","kapittel-16","ny","Nettsiden skannet, etiketten målt, regelverket, alt-tekst og en ny tekstoransje."],
  [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
  [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 16 · Tilgjengelighet. Nettsiden er skannet på staging, 10 sider på mobil og PC: oransje som liten tekst, en logolenke uten navn, ingen hopp-lenke og to h1 på Produkter. Etikettene klarer EU-kravet til x-høyde i alle sju størrelser, med 250 g nærmest grensen. Manualen er skannet også, og har samme oransjefeil. Forslag: tekstoransje #a74a14. Norsk lov er ikke lest og står som åpent."],
  ["18.12.2026","15.7 Godkjent av Lego, alle fire gruppene. Ti FAQ-svar er lagt inn i Webflow, svaret om trening er arkivert, og de strukturerte dataene på FAQ-siden er skrevet om til de nye tekstene. Alt ligger på staging. nottanrop.no er ikke publisert. Gamle tekster er lagret i webflow/faq/."],
  ["18.12.2026","15.7 Utkast til ti FAQ-svar i fire grupper: stedet, helse og protein, andre merker, og ordet. Dagens tekst er beholdt der den ikke bryter en regel. Ett svar foreslås tatt ned. Ingenting er lagt inn i Webflow før Lego sier ja."],
  ["18.12.2026","Kapittel 15 · Kundereisen. Sju steg, fire veier inn og telefonen som går gjennom alt. FAQ-en på nettstedet er lest: ni steder der den sier noe annet enn glasset eller manualen, blant dem Nesodden, 100 g mot 120 g, kjølig mot romtemperatur, et svar om trening og protein, et konkurrentnavn og ordet økologisk. Ingenting på nettsiden er endret. Ti funn, sju spørsmål."],
