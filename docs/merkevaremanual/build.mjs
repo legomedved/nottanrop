@@ -14,10 +14,11 @@ const delpunkt = gamle.indexOf('<section class="kap" id="kapittel-11">');
 const KAPITLER = [
   gamle.slice(0, delpunkt),   // 0, 1
   src("k03.html"),            // 3
+  src("k04.html"),            // 4
   src("k05.html"),            // 5
   gamle.slice(delpunkt),      // 11
 ];
-const SKRIPT = [src("k00-02.js"), src("k03.js"), src("k05.js").replace("{", "{const TOK=" + JSON.stringify(JSON.parse(src("tokens.json"))) + ";"), src("shell.js")];
+const SKRIPT = [src("k00-02.js"), src("k03.js"), src("k04.js"), src("k05.js").replace("{", "{const TOK=" + JSON.stringify(JSON.parse(src("tokens.json"))) + ";"), src("shell.js")];
 
 const html = `<!DOCTYPE html>
 <html lang="nb">
@@ -25,7 +26,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>

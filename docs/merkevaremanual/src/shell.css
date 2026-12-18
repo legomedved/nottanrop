@@ -144,3 +144,37 @@
  section{break-inside:avoid-page}
  body{background:#fff}
 }
+/* Kapittel 4 · Logo */
+.lg-former{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.lg-former .plate{min-height:230px;margin:0}
+.lg-to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.lg-to .plate{margin:0;min-height:300px}
+.lg-stablet{--h:150px;display:flex;flex-direction:column;align-items:center}
+.lg-stablet .m{height:var(--h);width:auto;max-height:none}
+.lg-stablet .o{height:calc(var(--h)*.3);width:auto;margin-top:calc(var(--h)*.13);max-height:none}
+.lg-maal{position:relative;padding:0 70px 0 0}
+.lg-dim{position:absolute;right:0;display:flex;align-items:center;padding-left:10px;border-left:1px solid var(--or);font:500 12px "DM Mono",monospace;color:var(--or);white-space:nowrap}
+.lg-luft{padding:var(--x);outline:1.5px dashed var(--or);outline-offset:0;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--or) 10%,transparent) 0 6px,transparent 6px 12px)}
+.lg-luft>*{background:var(--cream)}
+.lg-h3{font-family:"DM Sans",system-ui,sans-serif;font-size:18px;font-weight:700;margin:26px 0 10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lg-skriv{font:500 13px "DM Mono",monospace;background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:7px 12px;cursor:pointer}
+.lg-px,.lg-mm{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:18px 20px;overflow-x:auto}
+.lg-rad{display:flex;align-items:flex-end;gap:26px;padding:12px 0;min-width:640px}
+.lg-rad+.lg-rad{border-top:1px solid var(--line)}
+.lg-rad>span{width:120px;flex:none;color:#7a5a3a;font-size:12px;align-self:center}
+.lg-rad figure{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lg-rad figure img{max-height:none}
+.lg-rad figcaption{margin-top:8px;font:500 11.5px "DM Mono",monospace;color:#7a5a3a;line-height:1.3}
+.lg-rad figure.under figcaption{color:#b8461a}
+.lg-bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-top:18px}
+.lg-bg figure{margin:0;border-radius:6px;border:1px solid var(--line);padding:20px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:190px}
+.lg-bg figcaption{font:500 11.5px "DM Mono",monospace;text-align:center;line-height:1.4}
+.lg-bg figcaption b{font-weight:700}
+.lg-feil{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.lg-feil figure{margin:0}
+.lg-feil .v{position:relative;background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:6px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.lg-feil .v img{max-height:none}
+.lg-feil .v i{position:absolute;top:6px;right:10px;font-style:normal;font:700 20px "DM Sans",sans-serif;color:var(--or)}
+.lg-feil figcaption{font-size:14.5px;margin-top:8px}
+.lg-feil figcaption b{display:block;font-size:16px}
+.mat .st{width:auto;height:auto;background:none;border-radius:20px;margin-left:0;vertical-align:0;white-space:nowrap}

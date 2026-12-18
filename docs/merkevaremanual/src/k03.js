@@ -1,8 +1,8 @@
 {
 /* 14 tegn: [navn, familie, en linje, anker, bilde] */
 const T=[
- ["Mandelalarmen","alarmen","Kilden og ropet i én form. Signerer alt.","s3-mandelalarmen","img/logo-mark.png"],
- ["Ordmerket","alarmen","Nøtt + anrop. Navnet er vitsen.","s3-ordmerket","img/logo-wordmark.png"],
+ ["Mandelalarmen","alarmen","Kilden og ropet i én form. Signerer alt.","s3-mandelalarmen","img/logo-mark-hi.webp"],
+ ["Ordmerket","alarmen","Nøtt + anrop. Navnet er vitsen.","s3-ordmerket","img/ordmerke-brun.svg"],
  ["«Ved nøtt-nød – ring oss»","alarmen","Hovedlinja, og et ekte nummer.","s3-ringoss",""],
  ["Telefonbeskjeden","alarmen","Kontaktinfo som en lapp som haster.","s3-telefonlapp","img/sym-telefonbeskjed.webp"],
  ["Seglet","alarmen","Ubrutt er uåpnet. Brutt: ring oss.","s3-segl","img/sym-segl.webp"],

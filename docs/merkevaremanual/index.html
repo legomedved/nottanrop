@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -318,6 +318,40 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  section{break-inside:avoid-page}
  body{background:#fff}
 }
+/* Kapittel 4 · Logo */
+.lg-former{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.lg-former .plate{min-height:230px;margin:0}
+.lg-to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:18px}
+.lg-to .plate{margin:0;min-height:300px}
+.lg-stablet{--h:150px;display:flex;flex-direction:column;align-items:center}
+.lg-stablet .m{height:var(--h);width:auto;max-height:none}
+.lg-stablet .o{height:calc(var(--h)*.3);width:auto;margin-top:calc(var(--h)*.13);max-height:none}
+.lg-maal{position:relative;padding:0 70px 0 0}
+.lg-dim{position:absolute;right:0;display:flex;align-items:center;padding-left:10px;border-left:1px solid var(--or);font:500 12px "DM Mono",monospace;color:var(--or);white-space:nowrap}
+.lg-luft{padding:var(--x);outline:1.5px dashed var(--or);outline-offset:0;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--or) 10%,transparent) 0 6px,transparent 6px 12px)}
+.lg-luft>*{background:var(--cream)}
+.lg-h3{font-family:"DM Sans",system-ui,sans-serif;font-size:18px;font-weight:700;margin:26px 0 10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lg-skriv{font:500 13px "DM Mono",monospace;background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:7px 12px;cursor:pointer}
+.lg-px,.lg-mm{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:18px 20px;overflow-x:auto}
+.lg-rad{display:flex;align-items:flex-end;gap:26px;padding:12px 0;min-width:640px}
+.lg-rad+.lg-rad{border-top:1px solid var(--line)}
+.lg-rad>span{width:120px;flex:none;color:#7a5a3a;font-size:12px;align-self:center}
+.lg-rad figure{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lg-rad figure img{max-height:none}
+.lg-rad figcaption{margin-top:8px;font:500 11.5px "DM Mono",monospace;color:#7a5a3a;line-height:1.3}
+.lg-rad figure.under figcaption{color:#b8461a}
+.lg-bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-top:18px}
+.lg-bg figure{margin:0;border-radius:6px;border:1px solid var(--line);padding:20px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:190px}
+.lg-bg figcaption{font:500 11.5px "DM Mono",monospace;text-align:center;line-height:1.4}
+.lg-bg figcaption b{font-weight:700}
+.lg-feil{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.lg-feil figure{margin:0}
+.lg-feil .v{position:relative;background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:6px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.lg-feil .v img{max-height:none}
+.lg-feil .v i{position:absolute;top:6px;right:10px;font-style:normal;font:700 20px "DM Sans",sans-serif;color:var(--or)}
+.lg-feil figcaption{font-size:14.5px;margin-top:8px}
+.lg-feil figcaption b{display:block;font-size:16px}
+.mat .st{width:auto;height:auto;background:none;border-radius:20px;margin-left:0;vertical-align:0;white-space:nowrap}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -523,7 +557,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <span class="sec-nr">3.2 · alarmen</span>
  <h2>Mandelalarmen <span class="st b">bestemt</span></h2>
  <div class="sym">
-  <figure class="plate" style="margin:0"><div class="anat"><img src="img/logo-mark.png" width="108" height="176" alt="Mandelalarmen: en mandelform med et rødt varsellys under en oransje kuppel med stråler.">
+  <figure class="plate" style="margin:0"><div class="anat"><img src="img/logo-mark-hi.webp" width="501" height="813" alt="Mandelalarmen: en mandelform med et rødt varsellys under en oransje kuppel med stråler.">
    <span class="pin" style="left:96%;top:50%">1</span><span class="pin" style="left:30%;top:22%">2</span><span class="pin" style="left:72%;top:22%">3</span><span class="pin" style="left:50%;top:47%">4</span><span class="pin" style="left:20%;top:67%">5</span><span class="pin" style="left:50%;top:84%">6</span></div><figcaption>anatomi</figcaption></figure>
   <div>
    <p>Merkets ansikt. En mandel som inneholder et varsellys: kilden og ropet i én form. Navnet er Legos eget: «almond alarm».</p>
@@ -549,7 +583,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <span class="sec-nr">3.3 · alarmen</span>
  <h2>Ordmerket <span class="st b">bestemt</span></h2>
  <div class="sym">
-  <figure class="plate" style="margin:0"><img src="img/logo-wordmark.png" width="335" height="52" alt="Ordmerket Nøttanrop i håndtegnet brun skrift." style="height:auto;width:100%;max-width:340px"><figcaption>ordmerket</figcaption></figure>
+  <figure class="plate" style="margin:0"><img src="img/ordmerke-brun.svg" width="1272" height="184" alt="Ordmerket Nøttanrop i håndtegnet brun skrift." style="height:auto;width:100%;max-width:340px"><figcaption>ordmerket</figcaption></figure>
   <div>
    <p><b>Nøtt + anrop.</b> Et nøtterop, et nødanrop. Navnet er selve vitsen, og den er sann: vi er nummeret du ringer når det står om nøtter. Alt det andre i merket, telefonlappen, seglet, «Ved nøtt-nød – ring oss», bygger på dette ene ordet.</p>
    <dl class="fakta">
@@ -784,8 +818,196 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <li><div>Hvilket utstyr bærer Helt Nøtta for verdiene, for eksempel et tegn for at alt er plantebasert?<small>Åpent i kunstretningen.</small></div></li>
   <li><div>Skal nøtteknekkeren fotograferes og tegnes som eget ikon?</div></li>
   <li><div>Pensjonere lydbølgene for godt?</div></li>
-  <li><div>Vi har bare mandelalarmen og ordmerket som små PNG-filer (108 × 176 px) i prosjektet. Hvor er vektorfilene (SVG, PDF eller AI)?<small>De trengs før kapittel 4 · Logo, og før alt trykk og all merch.</small></div></li>
+  <li><div>Vektorfilene: ordmerket finnes som SVG i Webflow. Alarmen finnes bare som bilde, største 1000 px. Finnes en vektor fra den som tegnet den?<small>Kartlagt i <a href="#s4-filer">4.2</a>. Spørsmålet står videre i 4.11.</small></div></li>
   <li><div>Godtar dere regelen «Ett tegn roper. Resten hvisker.»?<small>Den henger sammen med kapittel 2 · Ideen.</small></div></li>
+ </ol>
+</div></section>
+
+<section class="kap" id="kapittel-4"><div class="w">
+ <div class="nr">4</div>
+ <h2>Logo</h2>
+ <p>Kapittel 3 forteller hva mandelalarmen og ordmerket betyr. Dette kapitlet handler om hvordan de brukes: hvilke former som finnes, hvilke filer som er de riktige, hvor mye luft de trenger, hvor små de kan bli, hvilke bakgrunner de tåler, og hva vi aldri gjør med dem.</p>
+ <p class="ing">2 tegn · 3 former · 9 filer funnet · 2 versjoner av alarmen · minstestørrelser testet live og i mm</p>
+ <p style="margin-top:14px">«almond alarm symbol and logotype are strong as they are, lets keep them playing their role» · Lego, 16.12.2026. Derfor tegner dette kapitlet ingenting nytt. Det rydder i det som finnes.</p>
+</div></section>
+
+<section id="s4-former"><div class="w">
+ <span class="sec-nr">4.1</span>
+ <h2>Tre former <span class="st b">bestemt</span></h2>
+ <p class="ingress">Det finnes to tegn, mandelalarmen og ordmerket. De står alene eller sammen, aldri i en fjerde form.</p>
+ <div class="lg-former">
+  <figure class="plate"><img src="img/logo-mark-hi.webp" width="501" height="813" alt="Mandelalarmen: en mandelform med et rødt varsellys på oransje bakgrunn og brun bunn." style="height:170px;width:auto"><figcaption>A · mandelalarmen</figcaption></figure>
+  <figure class="plate"><img src="img/ordmerke-brun.svg" width="1272" height="184" alt="Ordmerket Nøttanrop i håndtegnet brun skrift." style="width:88%;height:auto"><figcaption>B · ordmerket</figcaption></figure>
+  <figure class="plate"><div class="lg-stablet" style="--h:150px"><img src="img/logo-mark-hi.webp" alt="" class="m"><img src="img/ordmerke-brun.svg" alt="" class="o"></div><figcaption>C · stablet</figcaption></figure>
+ </div>
+ <div class="dd">
+  <div><h3>A · Mandelalarmen alene</h3><ul><li>Når merket allerede er kjent i rommet: lokket, seglet, profilbildet, favicon.</li><li>Når det er for lite plass til at ordmerket kan leses.</li></ul></div>
+  <div><h3>B · Ordmerket alene</h3><ul><li>Når alarmen allerede står i nærheten, eller formatet er bredt og lavt: toppmenyen, bunnteksten, en e-postsignatur.</li></ul></div>
+  <div><h3>C · Stablet</h3><ul><li>Hovedformen. Etikettens front, gaveesken, markedsboden, førstesiden på alt som presenterer merket.</li></ul></div>
+ </div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Liggende</dt><dd>En liggende form, med alarmen til venstre for ordmerket, finnes ikke som fil og står ikke på noe vi har laget. Den blir ikke laget før det er et konkret behov. <span class="st f">forslag</span></dd></div>
+  <div><dt>EST. 2025</dt><dd>Den første håndboka sier at et «EST. 2025»-merke står med alarmen på etiketten. Det står ikke på v9-etikettene. <span class="st a">åpent</span> Skal det tilbake, eller er det pensjonert?</dd></div>
+ </dl>
+</div></section>
+
+<section id="s4-filer"><div class="w">
+ <span class="sec-nr">4.2</span>
+ <h2>Filene som finnes <span class="st b">kartlagt 18.12.2026</span></h2>
+ <p class="ingress">Alt under er funnet i Webflow-biblioteket og i prosjektmappa, målt og sett på. Én fil er ekte vektor. Resten er bilder.</p>
+ <div class="mat"><table class="lg-filer">
+  <thead><tr><th>Fil</th><th>Hva</th><th>Format</th><th>Størrelse</th><th>Brukes i dag</th><th>Status</th></tr></thead>
+  <tbody>
+   <tr><td>nan-logo_final-beige.svg</td><td>Ordmerket</td><td>SVG, vektor</td><td>1272 × 184, én farge #F5E0C6 (mandel)</td><td>Nettsiden</td><td><span class="st b">kildefil</span></td></tr>
+   <tr><td>&amp; nan logo type.png</td><td>Ordmerket</td><td>PNG</td><td>1272 × 184, brun #5A3A1C</td><td>Webflow-biblioteket</td><td><span class="st f">erstattes av SVG</span></td></tr>
+   <tr><td>nan-label_mandelykke-logotype.png</td><td>Ordmerket</td><td>PNG</td><td>1307 × 189, mørkere brun #663010</td><td>Nettsiden (førstesiden)</td><td><span class="st a">annen brun</span></td></tr>
+   <tr><td>&amp; nan logo 1000pc.png</td><td>Alarmen, glatt bunn</td><td>PNG</td><td>1001 × 1001 med luft, selve merket 501 × 813</td><td>Webflow-biblioteket</td><td><span class="st b">beste alarm-fil</span></td></tr>
+   <tr><td>&amp; nan logo 500px.png</td><td>Alarmen, glatt bunn</td><td>PNG</td><td>501 × 501, merket 309 × 499</td><td>Nettsiden</td><td><span class="st f">grei for skjerm</span></td></tr>
+   <tr><td>&amp; nan logo symbol.png</td><td>Alarmen, <b>stripebunn</b></td><td>PNG</td><td>1079 × 1079, merket 665 × 1076</td><td>Ingen steder vi har sett</td><td><span class="st a">annen tegning</span></td></tr>
+   <tr><td>art/nye-glass/src/logo-mark.png</td><td>Alarmen, glatt bunn</td><td>PNG</td><td>108 × 176</td><td>Alle v9-etiketter og lokk</td><td><span class="st a">bare små flater</span></td></tr>
+   <tr><td>art/nye-glass/src/logo-wordmark.png</td><td>Ordmerket</td><td>PNG</td><td>335 × 52</td><td>Alle v9-etiketter og lokk</td><td><span class="st a">bare små flater</span></td></tr>
+   <tr><td>favicon-2.png / favicon.png</td><td><b>Ikke vårt merke</b></td><td>PNG</td><td>32 × 32 / 256 × 256</td><td>Fanen og hjemskjermen på nottanrop.no</td><td><span class="st a">feil</span></td></tr>
+  </tbody>
+ </table></div>
+ <div class="flag" style="margin-top:18px"><b>Etikettene trykkes med et alarm-bilde på 108 × 176 piksler og et ordmerke på 335 × 52.</b> På 700 g-etiketten, der merket er størst, blir det rundt 370 og 340 punkter per tomme, så det holder. Men det holder bare så lenge merket er lite. En markedsbod, en gaveeske eller et skilt trenger vektor. Ordmerket har det. Alarmen har det ikke. <span class="st a">åpent</span></div>
+</div></section>
+
+<section id="s4-to"><div class="w">
+ <span class="sec-nr">4.3</span>
+ <h2>To tegninger av alarmen <span class="st a">åpent</span></h2>
+ <p class="ingress">Bunnen er ulik. Den ene har én kremstripe under lysfoten og brun bunn. Den andre har en ekstra kremstripe nede i det brune.</p>
+ <div class="lg-to">
+  <figure class="plate"><img src="img/logo-mark-hi.webp" width="501" height="813" alt="Mandelalarmen med glatt brun bunn." style="height:240px;width:auto"><figcaption>glatt bunn · etiketter, lokk, nettside</figcaption></figure>
+  <figure class="plate"><img src="img/logo-mark-stripe.webp" width="309" height="500" alt="Mandelalarmen med en ekstra kremstripe i den brune bunnen." style="height:240px;width:auto"><figcaption>stripebunn · bare i biblioteket</figcaption></figure>
+ </div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Forslag</dt><dd><b>Glatt bunn er alarmen.</b> Den står på alt som er laget: v9-etikettene, lokkene og nettsiden. Den har også én detalj mindre, noe som hjelper når merket blir lite. Stripebunnen arkiveres. <span class="st f">forslag</span></dd></div>
+  <div><dt>Spørsmål</dt><dd>Er stripebunnen en eldre skisse, eller en bevisst variant, for eksempel for stempel eller brodering?</dd></div>
+ </dl>
+</div></section>
+
+<section id="s4-prop"><div class="w">
+ <span class="sec-nr">4.4</span>
+ <h2>Proporsjoner <span class="st f">forslag</span></h2>
+ <p class="ingress">Målt i filene. Tallene gjør at hvem som helst kan sette sammen formene likt, i Webflow, Canva eller hos trykkeriet.</p>
+ <div class="split">
+  <figure class="plate" style="margin:0"><div class="lg-maal"><div class="lg-stablet" style="--h:200px"><img src="img/logo-mark-hi.webp" alt="Mandelalarmen" class="m"><img src="img/ordmerke-brun.svg" alt="Ordmerket" class="o"></div>
+   <span class="lg-dim v" style="top:0;height:200px">H</span>
+   <span class="lg-dim v o2" style="top:226px;height:60px">0,30 H</span>
+  </div><figcaption>stablet, målsatt</figcaption></figure>
+  <dl class="fakta">
+   <div><dt>Alarmen</dt><dd>Bredde : høyde = <b>0,62 : 1</b> (501 × 813).</dd></div>
+   <div><dt>Ordmerket</dt><dd>Bredde : høyde = <b>6,91 : 1</b> (1272 × 184).</dd></div>
+   <div><dt>Stablet</dt><dd>Ordmerkets høyde = <b>0,30 × alarmens høyde</b>. Avstanden mellom dem = <b>0,13 × alarmens høyde</b>. Ordmerket blir da om lag 3,4 ganger så bredt som alarmen, og begge står midtstilt.</dd></div>
+   <div><dt>Hvorfor</dt><dd>Det er målene på 700 g-etiketten (12 mm alarm, 3,6 mm ordmerke, 1,6 mm luft). På 400 g er ordmerket 0,32 og luften 0,11, på 250 g og lokket 0,37 og 0,09, fordi de ble justert hver for seg. Ett forhold over alt gjør at merket ser likt ut på hylla. <span class="st f">forslag</span></dd></div>
+  </dl>
+ </div>
+</div></section>
+
+<section id="s4-luft"><div class="w">
+ <span class="sec-nr">4.5</span>
+ <h2>Luft rundt merket <span class="st f">forslag</span></h2>
+ <p class="ingress">Ingenting annet enn bakgrunnen får komme innenfor den stiplede linja.</p>
+ <div class="lg-to">
+  <figure class="plate"><div class="lg-luft" style="--x:26px"><img src="img/logo-mark-hi.webp" alt="Mandelalarmen med markert luft rundt." style="height:170px;width:auto;display:block"></div><figcaption>alarmen · x = ¼ av bredden</figcaption></figure>
+  <figure class="plate"><div class="lg-luft" style="--x:22px"><div class="lg-stablet" style="--h:130px"><img src="img/logo-mark-hi.webp" alt="" class="m"><img src="img/ordmerke-brun.svg" alt="" class="o"></div></div><figcaption>stablet · x = ¼ av alarmens bredde</figcaption></figure>
+ </div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Regelen</dt><dd>Luft = <b>x</b> på alle sider, der x er en firedel av alarmens bredde. For ordmerket alene: x = halvparten av ordmerkets høyde.</dd></div>
+  <div><dt>Hvorfor</dt><dd>Den første håndboka målte luften i «høyden på N-en i logotypen». Det fungerer ikke for alarmen alene, og ingen kan måle det likt. En firedel av bredden er lett å se og lett å regne: 7,4 mm bred alarm gir 1,9 mm luft.</dd></div>
+  <div><dt>Unntak</dt><dd>Lokket og seglet, der alarmen sitter i en ramme som er tegnet for den. Rammen er luften.</dd></div>
+ </dl>
+</div></section>
+
+<section id="s4-minst"><div class="w">
+ <span class="sec-nr">4.6</span>
+ <h2>Hvor lite kan den bli <span class="st a">testes på papir</span></h2>
+ <p class="ingress">På skjerm kan vi se det her og nå. På papir avgjør trykket, så rekka i millimeter må skrives ut og holdes i hånda.</p>
+ <h3 class="lg-h3">Skjerm, i piksler</h3>
+ <div class="lg-px" id="s4-px"></div>
+ <h3 class="lg-h3">Papir, i millimeter <button class="lg-skriv" type="button" id="s4-skriv">Skriv ut testarket</button></h3>
+ <p class="mono" style="color:var(--soft)">Vist i ekte størrelse når skjermen er 96 ppi. Det er sjelden helt riktig, derfor: skriv ut på 100 %.</p>
+ <div class="lg-mm" id="s4-mm"></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Skjerm</dt><dd>Alarmen minst <b>24 px</b> høy. Ordmerket minst <b>96 px</b> bredt. Under 24 px forsvinner strålene og glansen, så favicon trenger en egen forenklet tegning (se 4.9). <span class="st f">forslag</span></dd></div>
+  <div><dt>Papir</dt><dd>Alarmen minst <b>5 mm</b> høy. Ordmerket minst <b>1,7 mm</b> høyt (12 mm bredt). 85 g-etiketten bruker i dag 3,6 mm alarm og 1,3 mm ordmerke, og 120 g bare ordmerket på 1,3 mm, begge under grensen. <span class="st a">åpent</span> Avgjøres når testarket er skrevet ut på etikettpapiret.</dd></div>
+ </dl>
+</div></section>
+
+<section id="s4-farge"><div class="w">
+ <span class="sec-nr">4.7</span>
+ <h2>Farge og bakgrunn <span class="st f">forslag</span></h2>
+ <p class="ingress">Alarmen står alltid i sine egne fire farger. Ordmerket står i brunt, eller i krem når bakgrunnen er mørk.</p>
+ <div class="lg-bg" id="s4-bg"></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Alarmen</dt><dd>Alltid i fullfarge: brun #5A3A1C, oransje #FF7A2A, rød #E23C2F, krem #FBF7F3. På brun og mørk bakgrunn får den en kremring, ellers forsvinner konturen. <span class="st f">forslag</span></dd></div>
+  <div><dt>Ordmerket</dt><dd>Brunt på krem, mandel og hvitt. Krem på brunt og på mørke smaksfarger. Aldri i en smaksfarge, aldri i oransje.</dd></div>
+  <div><dt>Foto og scener</dt><dd>Bare på rolig flate: himmel, vann, papir. Står det på noe urolig, settes merket på en kremflate i stedet.</dd></div>
+  <div><dt>Én farge</dt><dd>Stempel, lasergravering, kvitteringer og svart-hvitt-trykk trenger en alarm i én farge. Den finnes ikke. <span class="st a">åpent</span></dd></div>
+  <div><dt>Merk</dt><dd>Nettsidens ordmerke-fil (nan-label_mandelykke-logotype.png) er #663010, en mørkere og rødere brun enn merkets #5A3A1C. <span class="st a">åpent</span> Bytte til SVG-en i merkets brune?</dd></div>
+ </dl>
+</div></section>
+
+<section id="s4-feil"><div class="w">
+ <span class="sec-nr">4.8</span>
+ <h2>Aldri <span class="st b">bestemt</span></h2>
+ <p class="ingress">Alt her er laget av det ekte merket, og alt er feil.</p>
+ <div class="lg-feil" id="s4-feil-g"></div>
+</div></section>
+
+<section id="s4-steder"><div class="w">
+ <span class="sec-nr">4.9</span>
+ <h2>Der merket står i dag</h2>
+ <div class="mat"><table>
+  <thead><tr><th>Flate</th><th>Form</th><th>Størrelse</th><th>Fil</th><th>Vurdering</th></tr></thead>
+  <tbody>
+   <tr><td>Etikett 700 g</td><td>C stablet</td><td>12 mm alarm, 3,6 mm ord</td><td>108 px PNG</td><td>Riktig, filen holder akkurat</td></tr>
+   <tr><td>Etikett 400 g</td><td>C stablet</td><td>7,5 mm alarm, 2,4 mm ord</td><td>108 px PNG</td><td>Riktig</td></tr>
+   <tr><td>Etikett 250 g</td><td>C stablet</td><td>4,6 mm alarm, 1,7 mm ord</td><td>108 px PNG</td><td>Alarmen under 5 mm, se 4.6</td></tr>
+   <tr><td>Etikett 120 g</td><td>B ordmerket</td><td>1,3 mm ord</td><td>335 px PNG</td><td>Alarmen skjult, ordet under 1,7 mm</td></tr>
+   <tr><td>Etikett 85 g</td><td>C stablet</td><td>3,6 mm alarm, 1,3 mm ord</td><td>108 px PNG</td><td>Under foreslått minstemål</td></tr>
+   <tr><td>Lokket Ø50 / Ø64</td><td>C stablet</td><td>4,6 / 5,9 mm alarm</td><td>108 px PNG</td><td>I rammen, se 4.5</td></tr>
+   <tr><td>Seglet</td><td>A alarmen</td><td>6,4 mm</td><td>108 px PNG</td><td>Riktig</td></tr>
+   <tr><td>Nettsiden, toppen</td><td>A og B</td><td>skjerm</td><td>500 px PNG, SVG, 1307 px PNG</td><td>To ulike brune ordmerker</td></tr>
+   <tr><td>Fanen i nettleseren</td><td>–</td><td>32 px</td><td>favicon-2.png</td><td><b>Ikke vårt merke</b></td></tr>
+  </tbody>
+ </table></div>
+ <div class="split" style="margin-top:20px;align-items:center">
+  <figure class="plate" style="margin:0"><img src="img/favicon-i-dag.png" width="32" height="32" alt="Dagens favicon: en rosa smultring med strøssel, ikke Nøttanrops merke." style="width:128px;height:128px;image-rendering:pixelated"><figcaption>favicon på nottanrop.no i dag</figcaption></figure>
+  <div class="flag"><b>Fanen på nottanrop.no viser en rosa smultring.</b> Det er standardikonet som fulgte med Webflow-malen, ikke Nøttanrops merke. Det er det første kunden ser av merket når siden er åpen i en fane. Rettelsen er liten: en forenklet alarm på 32 og 256 px. Den ligger på produksjonssiden og gjøres bare på Legos ja. <span class="st a">åpent</span></div>
+ </div>
+</div></section>
+
+<section id="s4-navn"><div class="w">
+ <span class="sec-nr">4.10</span>
+ <h2>Filnavn og hvor filene bor <span class="st f">forslag</span></h2>
+ <p class="ingress">Én mappe, ett navnemønster. Da finner alle den riktige fila, og ingen bruker en gammel.</p>
+ <div class="mat"><table>
+  <thead><tr><th>Navn</th><th>Innhold</th><th>Finnes</th></tr></thead>
+  <tbody>
+   <tr><td>nan-logo-alarm.svg</td><td>Alarmen, fullfarge, vektor</td><td><span class="st a">må tegnes</span></td></tr>
+   <tr><td>nan-logo-alarm-1farge.svg</td><td>Alarmen i én farge</td><td><span class="st a">må tegnes</span></td></tr>
+   <tr><td>nan-logo-ord-brun.svg</td><td>Ordmerket, #5A3A1C</td><td><span class="st b">laget fra kildefila</span></td></tr>
+   <tr><td>nan-logo-ord-krem.svg</td><td>Ordmerket, #FBF7F3</td><td><span class="st b">laget fra kildefila</span></td></tr>
+   <tr><td>nan-logo-ord-mandel.svg</td><td>Ordmerket, #F5E0C6 (kildefila)</td><td><span class="st b">finnes</span></td></tr>
+   <tr><td>nan-logo-stablet.svg</td><td>Form C satt etter 4.4</td><td><span class="st a">når alarmen er vektor</span></td></tr>
+   <tr><td>nan-favicon-32.png, -256.png</td><td>Forenklet alarm</td><td><span class="st a">må tegnes</span></td></tr>
+  </tbody>
+ </table></div>
+ <p class="mono" style="color:var(--soft);margin-top:12px">Mappe: brand/logo/ i prosjektet, og samme filer i en Webflow-mappe «Logo». PNG lages alltid fra SVG, aldri omvendt.</p>
+</div></section>
+
+<section id="s4-apne"><div class="w">
+ <span class="sec-nr">4.11</span>
+ <h2>Åpne spørsmål om logoen</h2>
+ <ol class="apne">
+  <li><div>Finnes alarmen som vektor et sted, fra den som tegnet den?<small>Hvis ikke kan den tegnes på nytt som eksakt vektor etter 1000 px-fila: samme former, ingen endringer, lagt over originalen for kontroll før den tas i bruk.</small></div></li>
+  <li><div>Glatt bunn eller stripebunn? (4.3)<small>Forslaget er glatt bunn, fordi det er den som står på alt.</small></div></li>
+  <li><div>Skal favicon byttes til alarmen nå?<small>Endringen er på nottanrop.no og gjøres bare på Legos ja.</small></div></li>
+  <li><div>Ett brunt ordmerke overalt, #5A3A1C, også på nettsiden?</div></li>
+  <li><div>Minstestørrelsene på papir (4.6), etter at testarket er skrevet ut på etikettpapiret.</div></li>
+  <li><div>Skal «EST. 2025» tilbake på etiketten, eller er det pensjonert?</div></li>
+  <li><div>Trengs en alarm i én farge nå (stempel, gravering, merch), eller kan den vente?</div></li>
  </ol>
 </div></section>
 
@@ -912,7 +1134,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 
 <section id="hovedmerket"><div class="w">
  <h2>Hovedmerket <span class="st b">bestemt</span></h2>
- <div class="logo"><img class="m" src="img/logo-mark.png" width="108" height="176" alt="Mandelalarmen: en mandel med et varsellys under en oransje kuppel."><img class="w" src="img/logo-wordmark.png" width="335" height="52" alt="Ordmerket Nøttanrop i håndskrevet brunt."></div>
+ <div class="logo"><img class="m" src="img/logo-mark-hi.webp" width="501" height="813" alt="Mandelalarmen: en mandel med et varsellys under en oransje kuppel."><img class="w" src="img/ordmerke-brun.svg" width="1272" height="184" alt="Ordmerket Nøttanrop i håndskrevet brunt."></div>
  <p style="margin-top:18px">Mandelalarmen og ordmerket står urørt. Ingen ny pynt rundt dem, ingen omtegning. De gjør jobben sin.</p>
  <p class="mono" style="color:var(--soft)">«almond alarm symbol and logotype are strong as they are, lets keep them playing their role» · Lego</p>
 </div></section>
@@ -1115,8 +1337,8 @@ document.getElementById("jobs").innerHTML=jobs.map(j=>`<div><b>${j[0]}</b><small
 {
 /* 14 tegn: [navn, familie, en linje, anker, bilde] */
 const T=[
- ["Mandelalarmen","alarmen","Kilden og ropet i én form. Signerer alt.","s3-mandelalarmen","img/logo-mark.png"],
- ["Ordmerket","alarmen","Nøtt + anrop. Navnet er vitsen.","s3-ordmerket","img/logo-wordmark.png"],
+ ["Mandelalarmen","alarmen","Kilden og ropet i én form. Signerer alt.","s3-mandelalarmen","img/logo-mark-hi.webp"],
+ ["Ordmerket","alarmen","Nøtt + anrop. Navnet er vitsen.","s3-ordmerket","img/ordmerke-brun.svg"],
  ["«Ved nøtt-nød – ring oss»","alarmen","Hovedlinja, og et ekte nummer.","s3-ringoss",""],
  ["Telefonbeskjeden","alarmen","Kontaktinfo som en lapp som haster.","s3-telefonlapp","img/sym-telefonbeskjed.webp"],
  ["Seglet","alarmen","Ubrutt er uåpnet. Brutt: ring oss.","s3-segl","img/sym-segl.webp"],
@@ -1163,6 +1385,56 @@ const M=[
 ];
 const cell=c=>{const b=c.endsWith("B"),v=c.replace("B","");return `<td class="${b?"b":""}">${v==="f"?'<span class="f" title="alltid"></span>':v==="k"?'<span class="k" title="kan"></span>':v==="x"?'<span class="x" title="aldri">×</span>':""}</td>`};
 document.getElementById("s3-mat").innerHTML=`<thead><tr><th>Tegn</th>${F.map(f=>`<th>${f}</th>`).join("")}</tr></thead><tbody>${M.map(r=>`<tr><td>${r[0]}</td>${r[1].split(" ").map(cell).join("")}</tr>`).join("")}</tbody>`;
+}
+</script>
+<script>
+{
+/* Kapittel 4 · Logo. Bildene er de ekte filene: img/logo-mark-hi.webp (alarmen, 501 × 813) og img/ordmerke-*.svg (1272 × 184). */
+const g=id=>document.getElementById(id);
+const ALARM="img/logo-mark-hi.webp",ORD=f=>`img/ordmerke-${f}.svg`;
+const KREM="#fbf7f3",BRUN="#5a3a1c";
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=0.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const fx=n=>n.toFixed(1).replace(".",",");
+
+/* 4.6 skjerm */
+g("s4-px").innerHTML=
+ `<div class="lg-rad"><span class="mono">alarmen, høyde</span>${[16,24,32,48,96].map(h=>`<figure class="${h<24?"under":""}"><img src="${ALARM}" alt="" style="height:${h}px;width:auto"><figcaption>${h} px${h<24?" · for lite":""}</figcaption></figure>`).join("")}</div>`+
+ `<div class="lg-rad"><span class="mono">ordmerket, bredde</span>${[48,64,96,128,200].map(w=>`<figure class="${w<96?"under":""}"><img src="${ORD("brun")}" alt="" style="width:${w}px;height:auto"><figcaption>${w} px${w<96?" · for lite":""}</figcaption></figure>`).join("")}</div>`;
+
+/* 4.6 papir: høyder i bruk i dag på v9 */
+const MM=[[3.6,1.3,"85 g (120 g: bare ordet)"],[4.6,1.7,"250 g · lokk Ø50"],[5.9,2.2,"lokk Ø64"],[7.5,2.4,"400 g"],[12,3.6,"700 g"]];
+const mmRad=()=>`<div class="lg-rad"><span class="mono">alarmen</span>${MM.map(m=>`<figure class="${m[0]<5?"under":""}"><img src="${ALARM}" alt="" style="height:${m[0]}mm;width:auto"><figcaption>${fx(m[0])} mm<br>${m[2]}</figcaption></figure>`).join("")}</div>`+
+ `<div class="lg-rad"><span class="mono">ordmerket</span>${MM.map(m=>`<figure class="${m[1]<1.7?"under":""}"><img src="${ORD("brun")}" alt="" style="height:${m[1]}mm;width:auto"><figcaption>${fx(m[1])} mm<br>${m[2]}</figcaption></figure>`).join("")}</div>`;
+g("s4-mm").innerHTML=mmRad();
+g("s4-skriv").addEventListener("click",()=>{
+ const host=g("s4-mm"),a=host.querySelector("img").src,o=host.querySelectorAll("img")[MM.length].src;
+ const html=`<!doctype html><meta charset="utf-8"><title>Nøttanrop · minstestørrelser</title><style>body{font:12px system-ui,sans-serif;color:#5a3a1c;margin:15mm}h1{font-size:16px}.lg-rad{display:flex;align-items:flex-end;gap:10mm;margin:10mm 0}.lg-rad>span{width:22mm}figure{margin:0;text-align:center}figcaption{margin-top:2mm;font:10px monospace}</style><h1>Minstestørrelser · skriv ut på 100 %, ikke «tilpass til side»</h1><p>Hold arket i en armlengdes avstand og på hyllehøyde. Kryss av den minste som fortsatt er tydelig.</p>${mmRad().split(ALARM).join(a).split(ORD("brun")).join(o)}<p>Kontroll: denne streken skal være 50 mm.</p><div style="width:50mm;border-top:1px solid #5a3a1c"></div>`;
+ const w=window.open(URL.createObjectURL(new Blob([html],{type:"text/html"})),"_blank");
+ if(w)w.addEventListener("load",()=>w.print());
+});
+
+/* 4.7 bakgrunner */
+const ring="filter:drop-shadow(1.5px 0 0 #fbf7f3) drop-shadow(-1.5px 0 0 #fbf7f3) drop-shadow(0 1.5px 0 #fbf7f3) drop-shadow(0 -1.5px 0 #fbf7f3)";
+const BG=[["Krem","#fbf7f3","primær"],["Mandel","#f5e0c6",""],["Hvit","#ffffff","bare når hvitt ikke kan unngås"],["Brun","#5a3a1c","alarmen får kremring"],
+ ["Mandelykke","#e0661c",""],["Sunntella","#d23a2c",""],["Cashewdrøm","#4f8f80",""],["Jordbær","#c8385a",""],["Matcha","#5f8a1f",""],["Pistasjel","#7f8f2c",""],["Chillimangaro","#cb7c18",""],["Solbær","#7a2e68",""],["Kastanjetta","#9a4a2c",""],["Hjernetrim","#2f4b6e",""]];
+g("s4-bg").innerHTML=BG.map(([n,h,note],i)=>{
+ const kb=cr(KREM,h),bb=cr(BRUN,h),lys=bb>=kb,ord=lys?"brun":"krem",r=lys?bb:kb,trengerRing=i>=3;
+ return `<figure style="background:${h};color:${lys?BRUN:KREM}"><div class="lg-stablet" style="--h:64px"><img src="${ALARM}" alt="" class="m" style="${trengerRing?ring:""}"><img src="${ORD(ord)}" alt="" class="o"></div><figcaption><b>${n}</b> ${h}<br>ordmerket ${ord} · ${fx(r)}:1${r<3?" · for svakt":""}${note?"<br>"+note:""}</figcaption></figure>`}).join("");
+
+/* 4.8 aldri */
+const F=[
+ ["Strukket","Aldri bredere eller smalere. Skaler alltid begge veier.",`<img src="${ALARM}" alt="" style="height:110px;width:110px">`],
+ ["Rotert","Merket står rett. Det skjeve hører stempelet til.",`<img src="${ALARM}" alt="" style="height:110px;transform:rotate(-20deg)">`],
+ ["Ny farge","Alarmen har fire farger, alltid de samme.",`<img src="${ALARM}" alt="" style="height:110px;filter:hue-rotate(150deg)">`],
+ ["Glød og skygge","Ingen glød, ingen skygge, ingen farget ramme. Tegnet står flatt, som trykk.",`<img src="${ORD("brun")}" alt="" style="width:170px;filter:drop-shadow(0 0 6px #ff7a2a) drop-shadow(3px 3px 0 #e0661c)">`],
+ ["Skrevet på nytt","Ordmerket er tegnet. Det settes aldri med en skrift, og AI-tekst byttes alltid ut.",`<span style="font:600 30px Recoleta,Georgia,serif;color:#5a3a1c">Nottanrop</span>`],
+ ["Urolig bakgrunn","På en scene uten rolig flate drukner merket. Bruk en kremflate.",`<div style="width:100%;height:120px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="img/sym-etikett-mandelykke-400.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 80%;transform:scale(2.2)"><img src="${ALARM}" alt="" style="height:72px;position:relative"></div>`],
+ ["Ny pynt","Ingen stjerner, sirkler, merker eller rammer rundt. Alarmen er allerede en ramme.",`<div style="border:3px solid #e0661c;border-radius:50%;padding:14px 26px;position:relative"><img src="${ALARM}" alt="" style="height:80px;display:block"><span style="position:absolute;top:-6px;right:-4px;color:#e0661c;font-size:22px">✦</span><span style="position:absolute;bottom:2px;left:-6px;color:#e0661c;font-size:16px">✦</span></div>`],
+ ["For tett","Tekst og bilder holder x avstand. Her er luften borte.",`<div style="display:flex;align-items:center;gap:2px"><img src="${ALARM}" alt="" style="height:70px"><span style="font:700 15px 'DM Sans',sans-serif;color:#5a3a1c;line-height:1.1">100% mandler<br>0% tull</span></div>`]
+];
+g("s4-feil-g").innerHTML=F.map(f=>`<figure><div class="v">${f[2]}<i aria-hidden="true">✕</i></div><figcaption><b>${f[0]}</b>${f[1]}</figcaption></figure>`).join("");
 }
 </script>
 <script>
@@ -1268,7 +1540,7 @@ const KAP=[
  [1,"Hvorfor og for hvem","kapittel-1","skrevet","Historien, posisjonen, kunden, egenskapene."],
  [2,"Ideen","","kommer","Én regel hele merket følger. Forslaget: «Ren først. Så et glimt.» Med nei/ja/nei-eksempler."],
  [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
- [4,"Logo","","kommer","Former, minstestørrelser i mm og px, luft, feilbruk, på farge og foto."],
+ [4,"Logo","kapittel-4","ny","Tre former, filene som finnes, proporsjoner, luft, minstestørrelser i mm og px, bakgrunner, feilbruk."],
  [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
  [6,"Typografi","","kommer","Recoleta, DM Sans, DM Mono: prøver, skala, etikett-typografi i mm, reserver."],
  [7,"Grafisk system","","kommer","Trykkstabelen, lyset fra øvre venstre, mønstre, ikoner, 1965-atlaset."],
@@ -1286,6 +1558,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 4 · Logo. Filene kartlagt: ordmerket finnes som vektor, alarmen bare som bilde, og alarmen finnes i to tegninger. Forslag til proporsjoner, luft og minstestørrelser, med testark for utskrift. Funnet: fanen på nottanrop.no viser malens rosa smultring, ikke merket."],
  ["17.12.2026","Kiosken på Nesset tatt ut av fortellingen i kapittel 0: «Laget for hånd ved Oslofjorden.» Stedet står bare som et faktum i 3.9, merket midlertidig."],
  ["17.12.2026","Poststempelet bestemt av Lego: det sier fortsatt Vinterbro, fordi Kiosken på Nesset er et midlertidig sted. Teksten er tilpasset ringen, så «FOR HÅND» ikke lenger faller av. Etiketter, lokk og gaveesker er tegnet på nytt."],
  ["17.12.2026","Telefonen avklart: Lego svarer på 929 70 305 mandag til fredag kl. 9–17. Nytt forslag: telefonsvarer i merkets stemme utenom."],
