@@ -219,3 +219,21 @@
 .sjekk-ut{margin-top:12px}.sjekk-tekst{padding:10px 12px;border-left:3px solid var(--line);white-space:pre-wrap}
 .sjekk-ut mark{background:light-dark(#ffd9c2,#6a3010);color:inherit;border-radius:3px;padding:0 2px}
 .sjekk-ut ul{margin:10px 0 0;padding-left:20px}.sjekk-ut .ok{color:var(--soft);margin:10px 0 0}
+/* Kapittel 2 · Ideen */
+.id-regel{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(24px,4vw,44px) clamp(22px,4vw,48px);margin-top:16px}
+.id-regel .mono{font-size:12px;opacity:.8}
+.id-regel .id-ord{font:600 clamp(36px,6.4vw,72px)/1.02 "Recoleta",Georgia,serif;letter-spacing:-.02em;margin:10px 0 18px;max-width:none}
+.id-regel .id-ord span{color:var(--or)}
+.id-regel p{margin:0;max-width:62ch;font-size:clamp(16px,1.6vw,19px)}
+.id-alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
+.id-alt>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.id-alt>div.valgt{border:2px solid var(--or)}
+.id-alt b{display:block;font:600 22px/1.15 "Recoleta",Georgia,serif;margin:6px 0}.id-alt p{margin:0;font-size:15px;color:var(--soft)}
+.id-alt .mono{font-size:12px;color:var(--soft)}
+.id-prove{margin-top:22px}.id-prove h3{margin:4px 0 10px}.id-prove>.mono{font-size:12px;color:var(--soft)}
+.id-rad{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px}
+.id-rad>div{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}
+.id-rad p{margin:6px 0 0;font-size:16.5px}.id-rad small{display:block;margin-top:6px;color:var(--soft);font-size:14px}
+.id-rad .mono{font-size:12px;color:var(--soft)}
+.id-rad .nei{background:light-dark(#fbeeea,#2a1612)}.id-rad .ja{background:light-dark(#eef4ea,#16201a);border:2px solid light-dark(#7fa233,#8fb84a)}
+@media (max-width:760px){.id-rad{grid-template-columns:1fr}}

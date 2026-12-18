@@ -3,7 +3,7 @@
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
  [1,"Hvorfor og for hvem","kapittel-1","skrevet","Historien, posisjonen, kunden, egenskapene."],
- [2,"Ideen","","kommer","Én regel hele merket følger. Forslaget: «Ren først. Så et glimt.» Med nei/ja/nei-eksempler."],
+ [2,"Ideen","kapittel-2","ny","Én regel hele merket følger: «Sant på glasset. Et smil på kjøpet.» Arbeidsmåten, fire prøver, grensen og tre spørsmål før noe nytt går ut."],
  [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
  [4,"Logo","kapittel-4","ny","Tre former, filene som finnes, proporsjoner, luft, minstestørrelser i mm og px, bakgrunner, feilbruk."],
  [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 2 · Ideen. Lego heller mot «Sant på glasset. Et smil på kjøpet.» som regelen. «Ren først. Så et glimt.» står under som arbeidsmåten. Fire prøver med nei, ja, nei, og grensen der smilet er null."],
  ["18.12.2026","Kapittel 10 · Stemme. Alle ti betegnelsene delt i hva det er og glimtet, telefonspråket samlet fra glass, lokk, forsegling og nettside, og en stemmesjekk som finner ordene vi ikke bruker."],
  ["18.12.2026","Kapittel 12 · Emballasje. Alle sju glass med etikettmål regnet fra glassets mål, status per smak for næring, opprinnelse og GTIN, lokk og forsegling med det som må måles. Etikettmotoren stopper nå også når et poststempel ligger over tekst: 13 treff rettet."],
  ["18.12.2026","Brødteksten på 400, 350 og 230 g løftet fra 2,45 til 2,5 mm (Legos ja). Infokortet 2 mm bredere. Marginen over EU-kravet til x-høyde er doblet til 0,06 mm. 30 etiketter tegnet på nytt."],

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -393,6 +393,24 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .sjekk-ut{margin-top:12px}.sjekk-tekst{padding:10px 12px;border-left:3px solid var(--line);white-space:pre-wrap}
 .sjekk-ut mark{background:light-dark(#ffd9c2,#6a3010);color:inherit;border-radius:3px;padding:0 2px}
 .sjekk-ut ul{margin:10px 0 0;padding-left:20px}.sjekk-ut .ok{color:var(--soft);margin:10px 0 0}
+/* Kapittel 2 · Ideen */
+.id-regel{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(24px,4vw,44px) clamp(22px,4vw,48px);margin-top:16px}
+.id-regel .mono{font-size:12px;opacity:.8}
+.id-regel .id-ord{font:600 clamp(36px,6.4vw,72px)/1.02 "Recoleta",Georgia,serif;letter-spacing:-.02em;margin:10px 0 18px;max-width:none}
+.id-regel .id-ord span{color:var(--or)}
+.id-regel p{margin:0;max-width:62ch;font-size:clamp(16px,1.6vw,19px)}
+.id-alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
+.id-alt>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.id-alt>div.valgt{border:2px solid var(--or)}
+.id-alt b{display:block;font:600 22px/1.15 "Recoleta",Georgia,serif;margin:6px 0}.id-alt p{margin:0;font-size:15px;color:var(--soft)}
+.id-alt .mono{font-size:12px;color:var(--soft)}
+.id-prove{margin-top:22px}.id-prove h3{margin:4px 0 10px}.id-prove>.mono{font-size:12px;color:var(--soft)}
+.id-rad{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px}
+.id-rad>div{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}
+.id-rad p{margin:6px 0 0;font-size:16.5px}.id-rad small{display:block;margin-top:6px;color:var(--soft);font-size:14px}
+.id-rad .mono{font-size:12px;color:var(--soft)}
+.id-rad .nei{background:light-dark(#fbeeea,#2a1612)}.id-rad .ja{background:light-dark(#eef4ea,#16201a);border:2px solid light-dark(#7fa233,#8fb84a)}
+@media (max-width:760px){.id-rad{grid-template-columns:1fr}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -578,6 +596,83 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <p style="margin-top:18px;font-size:15.5px;color:var(--soft)">«organic» i svaret over er en følelse, ikke en påstand. Følelsen bæres av ord som «ren» og «ekte» og av korte ingredienslister. Ordet «økologisk» brukes ikke før en eventuell sertifisering.</p>
 </div></section>
 
+
+<section class="kap" id="kapittel-2"><div class="w">
+ <div class="nr">2</div>
+ <h2>Ideen</h2>
+ <p>Ett merke med ti smaker, sju glass, en nettside, et lokk og en telefon trenger én regel som holder alt sammen. Den regelen skal kunne sies høyt ved kjøkkenbordet og brukes når noen lager noe nytt uten å ha lest resten av manualen.</p>
+ <p class="ing">1 regel · 1 arbeidsmåte · 4 prøver med nei, ja, nei · 1 grense uten unntak · 3 spørsmål for nye flater</p>
+</div></section>
+
+<section id="s2-regel"><div class="w">
+ <span class="sec-nr">2.1</span>
+ <h2>Regelen</h2>
+ <div class="id-regel">
+  <span class="mono">Én regel hele merket følger</span>
+  <p class="id-ord">Sant på glasset. <span>Et smil på kjøpet.</span></p>
+  <p>Først det som er sant: hva som er i glasset, hvem som laget det, hva det koster. Så, ved siden av og aldri i stedet, et smil. «På kjøpet» betyr at smilet kommer i tillegg. Det er hele rekkefølgen i én setning.</p>
+ </div>
+ <p style="margin-top:14px"><span class="st f">forslag</span> Lego heller mot denne ordlyden, 18.12.2026. Ikke endelig bestemt.</p>
+ <dl class="fakta" style="margin-top:14px">
+  <div><dt>Arbeidsmåten</dt><dd><b>Ren først. Så et glimt.</b> Slik brukes regelen i praksis, på hver tekst og hver flate. Regelen er det vi sier. Arbeidsmåten er det vi gjør.</dd></div>
+  <div><dt>Hvorfor</dt><dd>Kunden i kapittel 1 leser glasset på halvannen meter og skal stole på det hun ser. Glimtet gjør at hun husker det. I den rekkefølgen, aldri omvendt.</dd></div>
+  <div><dt>Henger sammen med</dt><dd><a href="#kapittel-3">3 · «Ett tegn roper. Resten hvisker.»</a> · <a href="#s10-bet">10.2 · betegnelsesformelen</a> · <a href="#s10-register">10.5 · hvor mye glimt, hvor</a></dd></div>
+ </dl>
+</div></section>
+
+<section id="s2-valg"><div class="w">
+ <span class="sec-nr">2.2</span>
+ <h2>Ordlydene som ble vurdert</h2>
+ <p class="ingress">Tre forslag ble lagt fram 18.12.2026. Alle tre er skrevet av oss, ikke hentet fra eksisterende tekster.</p>
+ <div class="id-alt" id="s2-alt"></div>
+</div></section>
+
+<section id="s2-prover"><div class="w">
+ <span class="sec-nr">2.3</span>
+ <h2>Fire prøver</h2>
+ <p class="ingress">Hver prøve har to måter å bomme på: bare sant, uten smil, eller smilet uten det sanne. Hvert «ja» finnes i dag. «Nei»-eksemplene er laget for å vise bruddet.</p>
+ <div id="s2-prove"></div>
+</div></section>
+
+<section id="s2-grense"><div class="w">
+ <span class="sec-nr">2.4</span>
+ <h2>Grensen</h2>
+ <div class="dd">
+  <div><h3>Her er smilet null</h3><ul>
+   <li>ingredienser og allergener</li>
+   <li>næringsinnhold</li>
+   <li>priser, frakt og vilkår</li>
+   <li>batch og best før</li>
+  </ul></div>
+  <div class="nei"><h3>Her finnes ingen smil</h3><ul>
+   <li>helseløfter og «øko», heller ikke som spøk</li>
+   <li>andre merker, heller ikke som hint</li>
+   <li>spøk på bekostning av noen</li>
+  </ul></div>
+ </div>
+ <p style="margin-top:14px"><span class="st f">forslag</span> Første liste følger styrken i 10.5. <span class="st b">bestemt</span> Andre liste er regler dere har satt.</p>
+</div></section>
+
+<section id="s2-ny"><div class="w">
+ <span class="sec-nr">2.5</span>
+ <h2>Tre spørsmål før noe nytt går ut</h2>
+ <p class="ingress">For en ny smak, et nytt kort, en ny side eller et innlegg. Svarer du nei på ett, er det ikke ferdig.</p>
+ <ol class="apne">
+  <li><div>Er det sant og klart hvis vi stryker smilet?<small>Hun skal vite hva det er uten å forstå spøken.</small></div></li>
+  <li><div>Er det ett smil, ikke tre?<small>Ett glimt per tekst. Ett tegn roper.</small></div></li>
+  <li><div>Står smilet utenfor det som skal stoles på?<small>Se grensen i 2.4.</small></div></li>
+ </ol>
+</div></section>
+
+<section id="s2-apne"><div class="w">
+ <span class="sec-nr">2.6</span>
+ <h2>Åpne spørsmål om ideen</h2>
+ <ol class="apne">
+  <li><div>Er «Sant på glasset. Et smil på kjøpet.» regelen, eller skal «Ren først. Så et glimt.» stå alene?<small>Forslaget nå: B er regelen, A er arbeidsmåten.</small></div></li>
+  <li><div>Holder «på glasset» for telefonen og nettsiden, der det ikke finnes noe glass?<small>Vår lesning: glasset står for alt merket lover. Det er en tolkning, ikke noe dere har sagt.</small></div></li>
+  <li><div>Skal regelen stå synlig for kunden, for eksempel på nettsiden, eller bare være intern?</div></li>
+ </ol>
+</div></section>
 
 <section class="kap" id="kapittel-3"><div class="w">
  <div class="nr">3</div>
@@ -1790,6 +1885,26 @@ document.getElementById("jobs").innerHTML=jobs.map(j=>`<div><b>${j[0]}</b><small
 </script>
 <script>
 {
+/* Kapittel 2 · Ideen. Ordlydene er våre forslag fra 18.12.2026. Hvert «ja» i prøvene finnes i dag (etiketter v8, produkter.js, nettsiden). */
+const g=id=>document.getElementById(id);
+/* [bokstav, ordlyd, merknad, valgt] */
+const ALT=[["A","Ren først. Så et glimt.","Kort og presis om rekkefølgen. Brukes nå som arbeidsmåten under regelen.",0],
+ ["B","Sant på glasset. Et smil på kjøpet.","Varmere og lengre. Rekkefølgen ligger i «på kjøpet». Lego heller mot denne.",1],
+ ["C","Redder dagen, uten tull.","Bygger på historien og Mandelykke-taglinen. Sterk, men sier mindre om rekkefølgen.",0]];
+g("s2-alt").innerHTML=ALT.map(a=>`<div${a[3]?' class="valgt"':""}><span class="mono">${a[0]}${a[3]?" · Lego heller hit":""}</span><b>${a[1]}</b><p>${a[2]}</p></div>`).join("");
+/* [hva, hvor, [nei-etikett, tekst, hvorfor], [ja-tekst, kilde], [nei-etikett, tekst, hvorfor]], q = sitat */
+const P=[["Betegnelsen","kapittel 10.2",["bare sant","«Mandelsmør.»","Sant, men ingen grunn til å huske det."],["«100% mandelsmør, 0% tull.»","Står på Mandelykke i dag."],["smilet alene","«0% tull!»","Sier ikke hva som er i glasset."]],
+ ["Fronten på glasset","kapittel 12",["bare sant","Navn og vekt på hvit flate.","Ryddig, men kunne vært hvem som helst."],["Navn, betegnelse og vekt leder. Oslofjorden bærer bildet. Ett poststempel i hjørnet.","Slik v8-etikettene er bygd."],["smilet først","Helt Nøtta, klistremerker og stempler foran navnet.","Hun ser ikke hva det er på halvannen meter."]],
+ ["Telefonen","kapittel 10.4",["bare sant","«Kundeservice: 929 70 305»","Nyttig, men ingen husker det."],["«Ved nøtt-nød – ring oss: 929 70 305»","Står på hvert glass. Lego svarer."],["smilet alene","«Ved nøtt-nød – du vet hva du skal gjøre.»","Spøken uten det den lover."]],
+ ["Skriften","kapittel 6",["bare sant","Alt i DM Sans.","Lesbart, men uten stemme."],["Navnet i Recoleta, teksten i DM Sans, beskjeden i DM Mono.","Slik etikettene og nettsiden står."],["smil der det skal stoles på","Ingredienslisten i Recoleta.","Pyntet der hun skal lese nøye."]]];
+g("s2-prove").innerHTML=P.map((p,i)=>`<div class="id-prove"><span class="mono">Prøve ${i+1} · ${p[1]}</span><h3>${p[0]}</h3><div class="id-rad">
+ <div class="nei"><span class="mono">nei · ${p[2][0]}</span><p>${p[2][1]}</p><small>${p[2][2]}</small></div>
+ <div class="ja"><span class="mono">ja</span><p>${p[3][0]}</p><small>${p[3][1]}</small></div>
+ <div class="nei"><span class="mono">nei · ${p[4][0]}</span><p>${p[4][1]}</p><small>${p[4][2]}</small></div></div></div>`).join("");
+}
+</script>
+<script>
+{
 /* 14 tegn: [navn, familie, en linje, anker, bilde] */
 const T=[
  ["Mandelalarmen","alarmen","Kilden og ropet i én form. Signerer alt.","s3-mandelalarmen","img/logo-mark-hi.webp"],
@@ -2103,7 +2218,7 @@ g("s12-smak").innerHTML=SM.map(([n,na,o,gt])=>`<tr><td>${n}</td><td>${chip(na,na
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
  [1,"Hvorfor og for hvem","kapittel-1","skrevet","Historien, posisjonen, kunden, egenskapene."],
- [2,"Ideen","","kommer","Én regel hele merket følger. Forslaget: «Ren først. Så et glimt.» Med nei/ja/nei-eksempler."],
+ [2,"Ideen","kapittel-2","ny","Én regel hele merket følger: «Sant på glasset. Et smil på kjøpet.» Arbeidsmåten, fire prøver, grensen og tre spørsmål før noe nytt går ut."],
  [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
  [4,"Logo","kapittel-4","ny","Tre former, filene som finnes, proporsjoner, luft, minstestørrelser i mm og px, bakgrunner, feilbruk."],
  [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
@@ -2123,6 +2238,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 2 · Ideen. Lego heller mot «Sant på glasset. Et smil på kjøpet.» som regelen. «Ren først. Så et glimt.» står under som arbeidsmåten. Fire prøver med nei, ja, nei, og grensen der smilet er null."],
  ["18.12.2026","Kapittel 10 · Stemme. Alle ti betegnelsene delt i hva det er og glimtet, telefonspråket samlet fra glass, lokk, forsegling og nettside, og en stemmesjekk som finner ordene vi ikke bruker."],
  ["18.12.2026","Kapittel 12 · Emballasje. Alle sju glass med etikettmål regnet fra glassets mål, status per smak for næring, opprinnelse og GTIN, lokk og forsegling med det som må måles. Etikettmotoren stopper nå også når et poststempel ligger over tekst: 13 treff rettet."],
  ["18.12.2026","Brødteksten på 400, 350 og 230 g løftet fra 2,45 til 2,5 mm (Legos ja). Infokortet 2 mm bredere. Marginen over EU-kravet til x-høyde er doblet til 0,06 mm. 30 etiketter tegnet på nytt."],
