@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -481,6 +481,19 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .g13-rygg li span{display:block;grid-column:2;color:var(--soft);font-size:14.5px}
 #s13-endre code,.g13-varsel code{overflow-wrap:anywhere;word-break:break-word}
 .g13-rygg li .st{grid-column:2;justify-self:start;margin-top:4px}
+/* kapittel 14 */
+.g14-foto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g14-foto img{width:100%;height:auto;display:block}
+.g14-tre{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g14-tre .ty-kort p{margin:6px 0;font-size:14px}
+.g14-skisse svg{width:100%;height:auto;display:block}
+.g14-stempler{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:12px;align-items:center}
+.g14-stempler svg{width:100%;height:auto;display:block}
+.g14-stempler .plate{padding:14px 12px 40px;min-height:170px}
+.g14-stempler .plate svg{flex:1 1 100%;min-width:0}
+.g14-stempler figure:first-child{padding-bottom:58px}
+.g14-stempler figure:first-child svg{max-width:120px;margin:0 auto}
+@media (max-width:760px){.g14-foto,.g14-tre{grid-template-columns:1fr}.g14-stempler{grid-template-columns:repeat(2,1fr)}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -2433,6 +2446,136 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <ol class="apne" id="s13-sporsmal"></ol>
 </div></section>
 
+<section class="kap" id="kapittel-14"><div class="w">
+ <div class="nr">14</div>
+ <h2>Fysisk</h2>
+ <p>Alt som kan holdes i hånda: boden på markedet, gaveesken, kortet i pakken, klistremerket på posen, forkleet. Glasset selv står i kapittel 12. Her er resten. Lite av dette finnes ferdig i dag, så kapitlet skiller skarpt mellom det vi har sett på bildene, det som er bestemt, og det som bare er forslag.</p>
+ <p class="ing">1 bod · 2 gaveesker · 1 skilt · 3 kortformater · 5 stempler · 3 ting å bære · 1 trykkark · 8 funn</p>
+</div></section>
+
+<section id="s14-finnes"><div class="w">
+ <span class="sec-nr">14.1</span>
+ <h2>Det som finnes i dag</h2>
+ <p class="ingress">Lest av fotoene fra kakepiknikken og julemarkedet (<a href="#s9-finnes">9.4</a>) og av etikettmotoren (<a href="#s12-gave">12</a>). Det som ikke står her, har vi ikke sett.</p>
+ <div class="g14-foto">
+  <figure class="plate"><img src="img/ft-gjengen.webp" width="720" height="480" alt="Lego og Barbora holder et hvitt skilt med mandelalarmen og ordmerket Nøttanrop. Bak dem står boden med glass i en trekasse, blomster og en rød og hvit rutete duk." loading="lazy"><figcaption>Skiltet, boden ute</figcaption></figure>
+  <figure class="plate"><img src="img/ft-bod-jul.webp" width="720" height="480" alt="Lego i hvit overall ved disken på julemarkedet. Glass på rad på et lyst bord, en tørkerull og en kurv. Et rosa kort med QR-kode henger på stolpen bak." loading="lazy"><figcaption>Disken, julemarkedet</figcaption></figure>
+  <figure class="plate"><img src="img/ft-marked-glass.webp" width="720" height="480" alt="Sorte lokk med de gamle lokketikettene og en mandel på hvert, på en rød og hvit rutete duk ved siden av en bukett." loading="lazy"><figcaption>Gamle lokketiketter på rutete duk</figcaption></figure>
+ </div>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Ting</th><th>Hva vi ser</th><th>Status</th></tr></thead>
+  <tbody id="s14-finnes-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s14-tegn"><div class="w">
+ <span class="sec-nr">14.2</span>
+ <h2>Hvilke tegn som får være med</h2>
+ <p class="ingress">Kapittel 3 har allerede bestemt hvilke tegn som hører til på markedet, på merch og på brev. Her er de tre kolonnene trukket ut av matrisen (<a href="#s3-matrise">3</a>).</p>
+ <div class="g14-tre" id="s14-tegn-tre"></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:10px">Kopiert fra matrisen i kapittel 3, 18.12.2026. Endres den, endres dette.</p>
+</div></section>
+
+<section id="s14-bod"><div class="w">
+ <span class="sec-nr">14.3</span>
+ <h2>Boden</h2>
+ <p class="ingress">Boden er der folk møter oss først, ofte før nettsiden. Den skal se ut som en etikett man kan gå inn i: krem, brunt og én smaksfarge om gangen, ikke alle ti samtidig.</p>
+ <figure class="plate g14-skisse" id="s14-bod-skisse"></figure>
+ <div class="ty-tre" style="margin-top:18px" id="s14-bod-soner"></div>
+ <h3 style="margin-top:24px">Kassa med det som alltid skal med</h3>
+ <ul class="g7-liste" id="s14-kit"></ul>
+ <h3 style="margin-top:24px">Regler for boden</h3>
+ <ol class="apne" id="s14-bod-regler"></ol>
+</div></section>
+
+<section id="s14-gave"><div class="w">
+ <span class="sec-nr">14.4</span>
+ <h2>Gaveesken og tre-pakken</h2>
+ <p class="ingress">Tre glass i én eske. Den finnes allerede i to utgaver, tegnet av motoren (<a href="#s12-gave">12</a>). Det som mangler, er det rundt esken: hva som ligger i den, og hva som skjer når den åpnes.</p>
+ <figure class="plate emb-bred"><img src="img/emb-gave.webp" width="1400" height="700" alt="Baketiketten på gaveesken Klassikere, tre glass med Helt Nøtta." loading="lazy"><figcaption>Klassikere, 3 × 400 g. Baketikett 200 × 100 mm.</figcaption></figure>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Lag</th><th>Hva</th><th>Status</th></tr></thead>
+  <tbody id="s14-gave-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s14-fly"><div class="w">
+ <span class="sec-nr">14.5</span>
+ <h2>Flyplasspakken</h2>
+ <p class="ingress">En gave til noen som skal langt, eller en hilsen fra Oslofjorden som skal hjem i kofferten. Ideen passer «dreams of far far lands». Men den har en praktisk hake.</p>
+ <div class="g13-varsel"><b>Haken: håndbagasjen</b>Smørbart regnes som væske i sikkerhetskontrollen, og grensen gjelder beholderen, ikke innholdet. Det minste glasset vårt, 85 g, er av modellen «Kaviár 0.125». Navnet tyder på 125 ml, altså over 100 ml. <span class="st a">antakelse</span> Begge deler må sjekkes mot Avinors regler og glassleverandørens tall før vi lover noe.</div>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Vei</th><th>Hva det betyr</th><th>Status</th></tr></thead>
+  <tbody id="s14-fly-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s14-stempel"><div class="w">
+ <span class="sec-nr">14.6</span>
+ <h2>Klistremerker og stempler</h2>
+ <p class="ingress">Det billigste trykket vi har, og det mest risograf-aktige: blekk på papir, litt skjevt, aldri helt likt. Et stempel på en brun pose gjør den til vår.</p>
+ <div class="g14-stempler" id="s14-stempler"></div>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Hva</th><th>Størrelse</th><th>Hvor</th><th>Status</th></tr></thead>
+  <tbody id="s14-merke-tab"></tbody>
+ </table></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Ingen ting her er bestilt. Størrelsene følger minimumsgrensene i <a href="#s4-minst">4.6</a>: alarmen minst 5 mm høy, ordmerket minst 12 mm bredt.</p>
+</div></section>
+
+<section id="s14-kort"><div class="w">
+ <span class="sec-nr">14.7</span>
+ <h2>Kort og trykksaker</h2>
+ <p class="ingress">Tre formater holder lenge. Hvert kort har én jobb og ett tegn som bærer det.</p>
+ <figure class="plate g14-skisse" id="s14-kort-skisse"></figure>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Kort</th><th>Format</th><th>Forside</th><th>Bakside</th><th>Status</th></tr></thead>
+  <tbody id="s14-kort-tab"></tbody>
+ </table></div>
+ <h3 style="margin-top:24px">Det som alltid står riktig</h3>
+ <dl class="fakta" id="s14-avs"></dl>
+ <p style="margin-top:10px"><span class="st b">bestemt</span> Produksjonsstedet nevnes aldri på trykk. Vinterbro holder.</p>
+</div></section>
+
+<section id="s14-merch"><div class="w">
+ <span class="sec-nr">14.8</span>
+ <h2>Merch: tre ting å bære</h2>
+ <p class="ingress">Merch er bare verdt det hvis det blir brukt en onsdag morgen. Tre ting, alle til kjøkkenet eller markedet, før noe annet.</p>
+ <div class="ty-tre" id="s14-merch-tre"></div>
+ <h3 style="margin-top:24px">Aldri på merch</h3>
+ <ul class="g7-liste" id="s14-merch-nei"></ul>
+</div></section>
+
+<section id="s14-trykk"><div class="w">
+ <span class="sec-nr">14.9</span>
+ <h2>Trykkarket: slik sendes en fil</h2>
+ <p class="ingress">Én side som følger hver fil til trykkeriet. Etikettene har sine egne tall fra motoren. Alt annet følger denne.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Hva</th><th>Regel</th><th>Status</th></tr></thead>
+  <tbody id="s14-trykk-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s14-sjekk"><div class="w">
+ <span class="sec-nr">14.10</span>
+ <h2>Før noe trykkes</h2>
+ <ul class="g7-liste" id="s14-sjekkliste"></ul>
+</div></section>
+
+<section id="s14-funn"><div class="w">
+ <span class="sec-nr">14.11</span>
+ <h2>Funn</h2>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Funn</th><th>Hva det betyr</th></tr></thead>
+  <tbody id="s14-funn-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s14-apne"><div class="w">
+ <span class="sec-nr">14.12</span>
+ <h2>Åpne spørsmål om det fysiske</h2>
+ <ol class="apne" id="s14-sp"></ol>
+</div></section>
+
 <section id="veikart"><div class="w">
  <h2>Veikart: alle 20 kapitler</h2>
  <p class="ingress">Manualen bygges kapittel for kapittel. Hvert nytt kapittel følger samme mønster: mening, regler med status, eksempler med ja og nei, og åpne spørsmål til slutt.</p>
@@ -3308,6 +3451,169 @@ g("s13-sporsmal").innerHTML=[
 </script>
 <script>
 {
+/* Kapittel 14 · Fysisk. Kilder: fotoene ft-gjengen, ft-bod-jul, ft-marked-glass (sett 18.12.2026), matrisen i k03.js,
+   gaveeskene og lokk/forsegling i k12, minimumsstørrelser i k04, Helt Nøttas dose i k08. Alt annet er merket forslag eller åpent. */
+const g=id=>document.getElementById(id);
+const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+const F='<span class="st f">forslag</span>',B='<span class="st b">bestemt</span>',A='<span class="st a">åpent</span>';
+const S='<span class="st a">sett på bilde</span>';
+const dl=r=>r.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
+
+/* 14.1 */
+g("s14-finnes-tab").innerHTML=tr([
+ ["<b>Glass, lokk, forsegling</b>","7 glass, 10 smaker, lokketiketter Ø50 og Ø64, forseglingen 12 × 60 mm. Alt tegnet av motoren.",B+" <a href=\"#kapittel-12\">12</a>"],
+ ["<b>Gaveeskene</b>","Klassikere og Cashew &amp; Kokos, tre glass hver, baketikett 200 × 100 mm.",B+" <a href=\"#s12-gave\">12</a>"],
+ ["<b>Skiltet</b>","Et hvitt bord med mandelalarmen og ordmerket i brunt. Holdes opp foran boden.",S],
+ ["<b>Dukene</b>","En rød og hvit rutete duk og en lys lin- eller bomullsduk, brukt sammen.",S],
+ ["<b>Kassa</b>","Glassene står i en lys trekasse på bordet.",S],
+ ["<b>Arbeidstøyet</b>","Lego i overall eller forkle, lyst eller lyseblått, og rød caps. Hansker og forkle i produksjonen.",S],
+ ["<b>QR-kortet</b>","Et rosa kort med QR-kode på stolpen bak disken på julemarkedet. Vi kan ikke lese hvor den peker.",S+" "+A],
+ ["<b>Blomster</b>","En bukett i vase eller glass på bordet, både ute og inne.",S],
+ ["<b>De gamle lokketikettene</b>","Hvit rund etikett med oransje kant og ordmerket, på sorte lokk. Byttes ut av v8.",S],
+ ["<b>Kort, klistremerker, merch</b>","Ingenting sett. Hvis noe finnes, mangler det i manualen.",A]]);
+
+/* 14.2 · kolonnene Marked, Merch, Brev og faktura fra matrisen i k03 */
+const M=[["Mandelalarmen","f f f"],["Ordmerket","f f f"],["Ved nøtt-nød","f k k"],["Telefonbeskjeden","k x k"],["Seglet","x x x"],
+ ["Lokkets fargering","k k x"],["Metallrammen","x x x"],["Poststempelet","f k f"],["Fjorden og lyset","k k x"],["Helt Nøtta","f k k"],
+ ["Kappen","k k x"],["Nøtteknekkeren","f k x"],["Nøttedommene","f k x"],["Skjeen","k k x"]];
+const KOL=["Marked","Merch","Brev og faktura"];
+g("s14-tegn-tre").innerHTML=KOL.map((k,i)=>{
+ const hent=v=>M.filter(r=>r[1].split(" ")[i]===v).map(r=>r[0]).join(", ")||"–";
+ return `<article class="ty-kort"><h3>${k}</h3><p><b>Alltid:</b> ${hent("f")}</p><p><b>Kan:</b> ${hent("k")}</p><p style="color:var(--soft)"><b>Aldri:</b> ${hent("x")}</p></article>`}).join("");
+
+/* 14.3 · boden */
+const OR="#e0661c",BR="#5a3a1c",KR="#F5E0C6",BG="#FBF7F3",GR="#BEE6DB";
+const glass=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-13" y="-6" width="26" height="8" rx="2" fill="#3a2a1c"/><rect x="-14" y="2" width="28" height="30" rx="4" fill="${KR}" stroke="${BR}" stroke-width="1.5"/><rect x="-14" y="10" width="28" height="12" fill="${c}"/></g>`;
+const alarm=(x,y,s)=>`<image href="img/logo-mark-hi.webp" x="${x-14*s}" y="${y-23*s}" width="${28*s}" height="${45.4*s}"/>`;
+g("s14-bod-skisse").innerHTML=`<svg viewBox="0 0 720 380" role="img" aria-label="Skisse av boden forfra. Øverst et banner med poststempelet. På bordet står glass i tre trinn sortert etter smak, smaksprøver i skåler, gaveesker og den oransje nøtteknekkeren. Foran bordet henger skiltet med mandelalarmen og ordmerket, og et kort med telefonnummeret.">
+ <rect width="720" height="380" fill="${BG}"/>
+ <rect x="70" y="24" width="580" height="62" rx="6" fill="${KR}" stroke="${BR}" stroke-width="2"/>
+ <g transform="translate(560 55) rotate(-14)" opacity=".78"><circle r="40" fill="none" stroke="#7a4a26" stroke-width="2.4"/><circle r="25" fill="none" stroke="#7a4a26" stroke-width="1.5"/><path d="M-16 6 q4 -3 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#7a4a26" stroke-width="1.6"/></g>
+ <text x="110" y="62" font-family="DM Mono,monospace" font-size="15" fill="${BR}">BANNER · ØYEHØYDE · POSTSTEMPELET</text>
+ <rect x="60" y="200" width="600" height="14" fill="${BR}"/>
+ <path d="M60 214 L660 214 L672 356 L48 356Z" fill="${BG}" stroke="${BR}" stroke-width="2"/>
+ <rect x="110" y="168" width="150" height="32" fill="#d9c3a5" stroke="${BR}" stroke-width="1.5"/>
+ ${glass(130,128,1,"#e0661c")}${glass(165,128,1,"#d23a2c")}${glass(200,128,1,"#4f8f80")}${glass(235,128,1,"#c8385a")}
+ ${glass(300,158,.8,"#5f8a1f")}${glass(328,158,.8,"#7f8f2c")}${glass(356,158,.8,"#d9841a")}${glass(384,158,.8,"#7a2e68")}
+ <ellipse cx="455" cy="194" rx="26" ry="7" fill="${KR}" stroke="${BR}" stroke-width="1.5"/><ellipse cx="510" cy="194" rx="26" ry="7" fill="${KR}" stroke="${BR}" stroke-width="1.5"/>
+ <rect x="560" y="150" width="70" height="50" rx="3" fill="${GR}" stroke="${BR}" stroke-width="1.5"/>
+ <g transform="translate(420 182) rotate(-18)"><rect x="-4" y="-22" width="8" height="30" rx="3" fill="${OR}" stroke="${BR}" stroke-width="1.2"/><rect x="6" y="-22" width="8" height="30" rx="3" fill="${OR}" stroke="${BR}" stroke-width="1.2"/></g>
+ <rect x="230" y="240" width="260" height="76" rx="6" fill="#fff" stroke="${BR}" stroke-width="2"/>
+ ${alarm(268,278,.9)}<text x="300" y="288" font-family="Recoleta,Georgia,serif" font-weight="700" font-size="30" fill="${BR}">Nøttanrop</text>
+ <rect x="530" y="250" width="90" height="56" rx="4" fill="${KR}" stroke="${BR}" stroke-width="1.5"/><text x="575" y="273" text-anchor="middle" font-family="DM Mono,monospace" font-size="10" fill="${BR}">VED NØTT-NØD</text><text x="575" y="291" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" fill="${BR}">929 70 305</text>
+ <g font-family="DM Mono,monospace" font-size="12" fill="${OR}">
+  <text x="110" y="108">1 · glass i trinn, én smak per rad</text><text x="482" y="226" text-anchor="middle">2 · smak</text><text x="560" y="140">3 · gaveesker</text>
+  <text x="410" y="150">4 · knekkeren</text><text x="230" y="334">5 · skiltet, foran duken</text><text x="530" y="324">6 · telefonkortet</text></g>
+</svg><figcaption>Skisse, ikke tegning av en ekte bod. Tallene viser rekkefølgen øyet bør gå i. ${F}</figcaption>`;
+g("s14-bod-soner").innerHTML=[
+ ["Øyehøyde","Det man ser over hodene i en kø.","Banner eller stoffstykke i krem med poststempelet og ordmerket. Ingen tekst om hva vi selger: glassene sier det. "+F],
+ ["Bordet","Det man ser når man står foran.","Glass i trinn, én smak per rad, frontene mot kunden. Smaksprøver i skåler med skje, aldri glasset man kjøper. Gaveeskene til høyre, ferdig lukket. "+F],
+ ["Foran","Det man ser fra andre siden av plassen.","Skiltet med mandelalarmen og ordmerket foran duken, ikke over den. Telefonkortet «Ved nøtt-nød» ved siden av. "+F]
+].map(x=>`<article class="ty-kort"><h3>${x[0]}</h3><p style="color:var(--soft)">${x[1]}</p><p>${x[2]}</p></article>`).join("");
+g("s14-kit").innerHTML=["Skiltet, og to klemmer til å feste det","Én krem duk i bunnen. Den rutete oppå, hvis den er med","Trekassa og et trinnbrett for glassene","Den oransje nøtteknekkeren og en kurv med hele nøtter","Skåler, skjeer til smaksprøver og en lapp med ingredienser og allergener for hver smak","Telefonkortet og en bunke visittkort","Klistremerker og poststempelet til posene","Brune papirposer","QR-kortet til nettsiden, med kjent mål for lenken","Blomster fra årstiden"].map(x=>`<li>${x}</li>`).join("");
+g("s14-bod-regler").innerHTML=[
+ "Én duk som grunn, krem eller lin. Den rutete er et tillegg, ikke grunnen, så etikettene ikke drukner i rødt og hvitt. "+F,
+ "Smaksfargene får bare glassene. Bordet, skiltet og banneret er krem og brunt, så ti farger får plass uten å slåss. "+F,
+ "Nøtteknekkeren står synlig. Den er det eneste tegnet fra helten som finnes i virkeligheten (<a href=\"#s3-kappe\">3</a>). "+F,
+ "Helt Nøtta kan være på boden: på banneret eller et kort, aldri som drakt (<a href=\"#s8-dose\">8</a>). "+B,
+ "Ingredienser og allergener står skriftlig ved hver smaksprøve. Nøttesmør på et marked er en allergenrisiko for andre. "+F,
+ "Prislapper i DM Mono, brunt på krem. Ingen håndskrevne tilbudslapper i rødt. "+F].map(x=>`<li>${x}</li>`).join("");
+
+/* 14.4 · gaveesken */
+g("s14-gave-tab").innerHTML=tr([
+ ["<b>Esken</b>","Klassikere og Cashew &amp; Kokos. Én tegning per utgave, bare vektpillen endres. Ingen 700 g-eske.",B+" <a href=\"#s12-gave\">12</a>"],
+ ["<b>Helt Nøtta</b>","På gaveesken er han navnet: «Helt Nøtta er gaven».",B+" <a href=\"#s8-dose\">8</a>"],
+ ["<b>Lukking</b>","Ett runt klistremerke med poststempelet over kanten, så esken er forseglet som et brev.",F],
+ ["<b>Inni, øverst</b>","Takkekortet A6 (14.7), med plass til en håndskrevet hilsen fra giveren.",F],
+ ["<b>Inni, rundt glassene</b>","Brunt silkepapir eller papirstrimler. Ingen plast.",F],
+ ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 × 85 eller 3 × 120 g kan være en papirmansjett rundt tre glass i stedet for en eske.",F+" "+A],
+ ["<b>Strekkode</b>","Gaveesken har ingen strekkode i dag.",A+" <a href=\"#s12-apne\">12</a>"]]);
+
+/* 14.5 · flyplass */
+g("s14-fly-tab").innerHTML=tr([
+ ["<b>For kofferten</b>","En flat eske som tåler bagasjebåndet: glass i papp med rom for hvert, og et kort på engelsk. Selges på marked og nett.",F],
+ ["<b>Kjøpt etter sikkerhetskontrollen</b>","Bare mulig gjennom en butikk på flyplassen. Krever en forhandler der.",A],
+ ["<b>Et glass under 100 ml</b>","Krever et nytt, mindre glass. Ny modell, ny etikettstørrelse i motoren.",A],
+ ["<b>Tekst på esken</b>","Engelsk og norsk. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>).",F]]);
+
+/* 14.6 · stempler */
+const ST=[["Ekte nøtt","#7a4a26"],["Ikke nøtt","#d23a2c"],["Omstridt","#7a4a26"],["Ingrediens","#7a4a26"]];
+const stempel=(t,c,r)=>`<svg viewBox="-76 -34 152 68" role="img" aria-label="Stempel: ${t}"><g transform="rotate(${r})" opacity=".82"><rect x="-70" y="-24" width="140" height="48" rx="6" fill="none" stroke="${c}" stroke-width="3"/><rect x="-64" y="-18" width="128" height="36" rx="3" fill="none" stroke="${c}" stroke-width="1.2"/><text y="7" text-anchor="middle" font-family="DM Mono,monospace" font-weight="500" font-size="17" letter-spacing="1" fill="${c}">${t.toUpperCase()}</text></g></svg>`;
+const post=`<svg viewBox="0 0 160 160" role="img" aria-label="Poststempelet: Ved Oslofjorden, Vinterbro, laget for hånd, rundt bølger, et fjell og en sol."><defs><path id="g14-ring" d="M80 80 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs><g transform="rotate(-14 80 80)" opacity=".78" fill="none" stroke="#7a4a26"><circle cx="80" cy="80" r="66" stroke-width="2.6"/><circle cx="80" cy="80" r="40" stroke-width="1.6"/><circle cx="92" cy="70" r="7" stroke-width="1.6"/><path d="M52 88 L70 66 L84 84" stroke-width="1.6"/><path d="M50 96 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke-width="1.6"/><text font-family="DM Mono,monospace" font-size="9.4" fill="#7a4a26" stroke="none"><textPath href="#g14-ring" textLength="318">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text></g></svg>`;
+g("s14-stempler").innerHTML=`<figure class="plate">${post}<figcaption>Poststempelet ${B}</figcaption></figure>`+ST.map((s,i)=>`<figure class="plate">${stempel(s[0],s[1],[-6,4,-3,7][i])}<figcaption>${s[0]}${i===1?" · rødt":""}</figcaption></figure>`).join("");
+g("s14-merke-tab").innerHTML=tr([
+ ["<b>Poststempelet, gummi</b>","Ø 40 mm","Brune poser, konvolutter, pakkesedler. Brunt blekk, alltid litt skjevt.",F],
+ ["<b>Nøttedommene, gummi</b>","50 × 18 mm","Smaksark på boden, nøttekort, Instagram-bilder av ekte stempler.",F],
+ ["<b>Rundt klistremerke, poststempelet</b>","Ø 40 mm","Lukker gaveesken og posen.",F],
+ ["<b>Rundt klistremerke, mandelalarmen</b>","Ø 50 mm","Gis bort på boden og i pakker. Samme mål som den lille lokketiketten, så det kan trykkes sammen med den.",F+" "+A],
+ ["<b>Klistremerke med drypp</b>","Fri form, ca. 70 mm høyt","Det samme klistremerket som er første bilde på produktsiden (<a href=\"#s9-trykk\">9.3</a>), trykt på ordentlig. Ett per smak.",F]]);
+
+/* 14.7 · kort */
+const kort=(x,y,w,h,t1,t2,fill,ink)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${BR}" stroke-width="1.5"/><text x="10" y="22" font-family="DM Mono,monospace" font-size="11" fill="${ink}">${t1}</text><text x="10" y="${h-12}" font-family="DM Mono,monospace" font-size="10" fill="${ink}" opacity=".8">${t2}</text></g>`;
+const k=2.2;
+g("s14-kort-skisse").innerHTML=`<svg viewBox="0 0 720 250" role="img" aria-label="Tre kortformater i samme målestokk: visittkort 85 × 55 mm, bordkort 105 × 74 mm og takkekort 148 × 105 mm.">
+ <rect width="720" height="250" fill="${BG}"/>
+ ${kort(20,20,85*k,55*k,"VISITTKORT","85 × 55 mm",KR,BR)}${alarm(170,72,1.1)}
+ ${kort(230,20,105*k,74*k,"BORDKORT","105 × 74 mm · A7",BG,BR)}
+ ${kort(482,20,148*k*0.66,105*k*0.66,"TAKKEKORT","148 × 105 mm · A6 · vist 66 %",BR,KR)}
+ <text x="20" y="236" font-family="DM Mono,monospace" font-size="11" fill="${OR}">Visittkort og bordkort i samme målestokk, takkekortet forminsket.</text>
+</svg><figcaption>Skisse av mål og farger, ikke ferdige kort. ${F}</figcaption>`;
+g("s14-kort-tab").innerHTML=tr([
+ ["<b>Visittkort</b>","85 × 55 mm","Krem. Mandelalarmen og ordmerket.","Telefonbeskjeden: «Ved nøtt-nød», 929 70 305, hverdager 9–17, nettsiden. Poststempelet halvt utenfor kanten.",F],
+ ["<b>Bordkort</b>","105 × 74 mm (A7), brettet til å stå","Smakens navn, betegnelse og pris. Én smaksfarge.","Ingredienser og allergener. Ingen påstander om helse eller næring.",F],
+ ["<b>Takkekort</b>","148 × 105 mm (A6)","Brunt med krem tekst. Helt Nøtta med pakken over fjorden.","Plass til håndskrift. Én linje fra oss, poststempelet, nettsiden.",F],
+ ["<b>Brev og faktura</b>","A4","Ordmerket øverst til venstre, poststempelet nederst.","Firmanavn, adresse og org.nr. i bunnen, DM Mono.",F]]);
+g("s14-avs").innerHTML=dl([
+ ["Firma","Ramen &amp; Pho AS"],["Adresse","Nessetveien 75, 1407 Vinterbro"],["Org.nr.","827 387 932"],
+ ["Telefon","929 70 305, mandag til fredag 9–17"],["Nett","nottanrop.no"],
+ ["Skrift","Recoleta til navn og overskrifter, DM Sans til tekst, DM Mono til tall og stempler (<a href=\"#kapittel-6\">6</a>). Recoleta er lisensiert og sendes aldri med i en åpen fil."]]);
+
+/* 14.8 · merch */
+g("s14-merch-tre").innerHTML=[
+ ["Forkleet","Det som allerede bæres i boden og i produksjonen. Brunt eller lin, mandelalarmen på brystet, liten.","Bæres av oss først. Selges senere, hvis folk spør. "+F],
+ ["Handlenettet","Lin eller bomull i krem. Ordmerket og poststempelet på én side.","Bærer glassene hjem fra markedet, og markedet videre. "+F],
+ ["Skjeen","Tre, med ordmerket brent inn. Skjeen er et tegn som venter på en jobb (<a href=\"#s3-skje\">3</a>).","Følger med gaveesken eller selges ved boden. "+F]
+].map(x=>`<article class="ty-kort"><h3>${x[0]}</h3><p>${x[1]}</p><p style="color:var(--soft)">${x[2]}</p></article>`).join("");
+g("s14-merch-nei").innerHTML=["Barneting, leker, maskot-drakt (<a href=\"#s8-dose\">8</a>)","Seglet, metallrammen eller telefonbeskjeden (14.2)","Påstander om helse, protein eller næring","Ordene «økologisk», «øko» eller «bio»","Alle ti smaksfarger på én ting","Tekst på engelsk alene"].map(x=>`<li>${x}</li>`).join("");
+
+/* 14.9 · trykk */
+g("s14-trykk-tab").innerHTML=tr([
+ ["<b>Fil</b>","PDF med tekst gjort om til kurver, så Recoleta aldri følger med fila.",F],
+ ["<b>Utfallende</b>","3 mm på kort og trykksaker. Etikettene har 2 mm, satt av motoren.",F+" · "+B+" for etiketter"],
+ ["<b>Luft til kant</b>","Minst 4 mm fra tekst til snittet.",F],
+ ["<b>Farger</b>","CMYK-verdiene i kapittel 5 er regnet om, ikke prøvetrykt. Første opplag av alt nytt: be om prøvetrykk.",B+" <a href=\"#kapittel-5\">5</a>"],
+ ["<b>Bilder</b>","300 ppi i trykt størrelse.",F],
+ ["<b>Papir</b>","Matt og ubestrøket, gjerne med farge i massen: krem eller brunt. Aldri blankt. Det er papiret som gjør risograf-følelsen.",F],
+ ["<b>Minste merke</b>","Alarmen 5 mm høy, ordmerket 12 mm bredt.",A+" <a href=\"#s4-minst\">4.6</a>"],
+ ["<b>Skrift</b>","Ingen tekst som skal leses, mindre enn brødteksten på de middels etikettene, 2,5 mm.",F+" <a href=\"#s6-mm\">6.4</a>"]]);
+
+/* 14.10 */
+g("s14-sjekkliste").innerHTML=["Står det Vinterbro, ikke produksjonsstedet?","Er telefonnummeret 929 70 305 og tidene hverdager 9–17?","Er ingen helse-, protein- eller næringspåstand med?","Er ingen av ordene økologisk, øko eller bio med?","Er tegnene lov på denne flaten (14.2)?","Er alarmen minst 5 mm og ordmerket minst 12 mm bredt?","Er Recoleta gjort om til kurver?","Har fila 3 mm utfallende og 4 mm luft til kant?","Er poststempelet skjevt, brunt og ikke sentrert?","Er det bestilt prøvetrykk hvis dette er første opplag?"].map(x=>`<li>${x}</li>`).join("");
+
+/* 14.11 */
+g("s14-funn-tab").innerHTML=tr([
+ ["Skiltet bruker mandelalarmen og ordmerket, men på hvit bunn.","Etikettene, lokkene og nettsiden står på krem. Forslag: neste skilt i krem, så boden og glasset ser ut som samme familie."],
+ ["To duker konkurrerer med etikettene.","Den rutete er varm, men rødt og hvitt slåss med ti smaksfarger. Se regelen i 14.3."],
+ ["De gamle lokketikettene står på bildene.","Bodbildene må tas på nytt når v8 er trykt (<a href=\"#s9-onske\">9.9</a>)."],
+ ["QR-kortet er rosa og vi vet ikke hvor det peker.","Ett QR-kort, i krem, med lenke vi har bestemt."],
+ ["Ingen kort, klistremerker eller stempler finnes, så vidt vi vet.","Det billigste stedet å begynne: poststempelet i gummi."],
+ ["85 g-glasset er trolig 125 ml.","Ingen av glassene våre er trolig lov i håndbagasjen. Flyplasspakken må gå i kofferten. (Antakelse fra modellnavnet.)"],
+ ["Nøtteknekkeren er et tegn som finnes i virkeligheten.","Den er det sterkeste rekvisittet boden har. Den bør alltid være med."],
+ ["Ingen allergenlapp sett ved smaksprøvene.","Kan finnes uten å synes på bildene. Bør være skriftlig og synlig."]]);
+
+/* 14.12 */
+g("s14-sp").innerHTML=[
+ "Hva er flyplasspakken ment å være: en gave i kofferten, noe som selges på flyplassen, eller et nytt lite glass?",
+ "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?",
+ "Er den røde capsen og overallen et kostyme for boden, eller bare deg?",
+ "Hvilke tre ting vil du ha først: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?",
+ "Finnes det kort, klistremerker eller merch vi ikke har sett?",
+ "Hvor peker QR-kortet i dag, og hvor skal det peke?",
+ "Hvor mange glass er det i en bod, og hvor stort er bordet? Skissen i 14.3 er ikke målt."].map(x=>`<li><div>${x}</div></li>`).join("");
+}
+</script>
+<script>
+{
 /* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
@@ -3324,7 +3630,7 @@ const KAP=[
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
  [13,"Digitalt","kapittel-13","ny","Nettstedet slik det er bygget, variablene i Webflow, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram, nyhetsbrevet, sjekkliste og funn."],
- [14,"Fysisk","","kommer","Markedsstand, hyllekit, flyplasspakke, tre-pakk, klistremerker, kort, merch, trykksaker."],
+ [14,"Fysisk","kapittel-14","ny","Det som finnes i dag, tegnene som får være med, boden, gaveesken og tre-pakken, flyplasspakken, klistremerker og stempler, kort, merch, trykkarket, sjekkliste og funn."],
  [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
  [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
  [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
@@ -3332,6 +3638,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Åtte funn, sju spørsmål."],
  ["18.12.2026","Kapittel 13 · Digitalt. Lest direkte fra Webflow: 63 sider, sju variabelsamlinger, 25 komponenter og filene fra GitHub. Ni funn, blant dem 23 utkast fra malen, to produktmaler som svarer, og at Kastanjetta og Hjernetrim mangler i verdener. Ingenting på nettsiden er endret."],
  ["18.12.2026","9.3 Trykkplaten: produktbildene. Risoen bygges i settet, ikke i filteret. Sju regler, lysskisse, ti sett med vegg, bord og papirsol per smak, handleliste for kartong og fem bilder per smak. Klistremerket med drypp er fortsatt første bilde på produktsiden (Legos ord). Fotobriefen til Barbora har fått side to."],
  ["18.12.2026","9.2 Fotoretning: Onsdag morgen. Seks regler for fotografering, én redigering for alle bilder, hvitsjekken, før og etter på våre egne bilder, og en fotobrief på engelsk for Barbora (PDF). Avsnittene i kapittel 9 er flyttet ett nummer ned."],

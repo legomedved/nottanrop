@@ -307,3 +307,16 @@
 .g13-rygg li span{display:block;grid-column:2;color:var(--soft);font-size:14.5px}
 #s13-endre code,.g13-varsel code{overflow-wrap:anywhere;word-break:break-word}
 .g13-rygg li .st{grid-column:2;justify-self:start;margin-top:4px}
+/* kapittel 14 */
+.g14-foto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g14-foto img{width:100%;height:auto;display:block}
+.g14-tre{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g14-tre .ty-kort p{margin:6px 0;font-size:14px}
+.g14-skisse svg{width:100%;height:auto;display:block}
+.g14-stempler{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:12px;align-items:center}
+.g14-stempler svg{width:100%;height:auto;display:block}
+.g14-stempler .plate{padding:14px 12px 40px;min-height:170px}
+.g14-stempler .plate svg{flex:1 1 100%;min-width:0}
+.g14-stempler figure:first-child{padding-bottom:58px}
+.g14-stempler figure:first-child svg{max-width:120px;margin:0 auto}
+@media (max-width:760px){.g14-foto,.g14-tre{grid-template-columns:1fr}.g14-stempler{grid-template-columns:repeat(2,1fr)}}
