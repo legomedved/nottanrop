@@ -184,8 +184,8 @@ b{font-weight:700}
 .opp img{width:${T.body * 1.6}mm;height:${T.body * 1.6}mm;object-fit:contain}
 .utkast{font:500 ${T.mono}mm/1.2 "DM Mono";color:#fff;background:#c8385a;padding:.3mm 1mm;letter-spacing:.06em}
 .tlfhead span:first-child{margin-left:${k === "hoy" || k === "mid" ? (k === "hoy" ? 6 : 4.2) : 0}mm}
-.stempel.s2{right:auto;bottom:auto;left:-${k === "hoy" ? 7 : 5.5}mm;top:-${k === "hoy" ? 6 : 4.5}mm;width:${k === "hoy" ? 15 : 10.5}mm;transform:rotate(12deg);z-index:3;opacity:.7}
-.stempel{position:absolute;width:${k === "hoy" ? 17 : 12}mm;right:-${k === "hoy" ? 7 : 5}mm;bottom:-${k === "hoy" ? 8 : 5}mm;color:#7a4a26;opacity:.78;transform:rotate(-14deg);mix-blend-mode:multiply}
+.stempel.s2{right:auto;bottom:auto;left:-${k === "hoy" ? 9.5 : 5.5}mm;top:-${k === "hoy" ? 7.5 : 4.5}mm;width:${k === "hoy" ? 15 : 10.5}mm;transform:rotate(12deg);z-index:3;opacity:.7}
+.stempel{position:absolute;width:${k === "hoy" ? 17 : 12}mm;right:-${k === "hoy" ? 4 : k === "mid" ? 7 : 5}mm;bottom:-${k === "hoy" ? 15 : k === "mid" ? 7 : 5}mm;color:#7a4a26;opacity:.78;transform:rotate(-14deg);mix-blend-mode:multiply}
 .flat{position:absolute;left:3mm;top:2.2mm;font-size:var(--b);line-height:1.28}
 .mitte{position:absolute;left:50%;transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
 .logo{display:flex;flex-direction:column;align-items:center}
@@ -309,6 +309,19 @@ ${(k === "stripe" && !S250) || FB ? "" : `<div class="pill">${p.tid.join(" · ")
         for (const q of [".info", ".kh", ".tlf", ".mitte", ".ean", ".vekt", ".sticker"]) {
           const r = box(q); if (!r || !r.width) continue;
           if (r.left < -0.5 || r.top < -0.5 || r.right > W + 0.5 || r.bottom > H + 0.5) out.push(`${q} utenfor`);
+        }
+        // no text under a postmark: the stamp's ring (inner 80 %) must not cover a line of text
+        for (const st of document.querySelectorAll(".stempel")) {
+          const a = st.getBoundingClientRect(), cx = (a.left + a.right) / 2, cy = (a.top + a.bottom) / 2, rr = parseFloat(getComputedStyle(st).width) * 0.4;
+          const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n; (n = w.nextNode()); ) {
+            if (!n.textContent.trim() || n.parentElement.closest(".stempel, .tlfhead")) continue;
+            const rg = document.createRange(); rg.selectNodeContents(n);
+            for (const r of rg.getClientRects()) {
+              const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
+              if (dx * dx + dy * dy < rr * rr) { out.push("stempel×tekst «" + n.textContent.trim().slice(0, 18) + "»"); break; }
+            }
+          }
         }
         // nothing may spill out of a fixed-height card
         for (const q of [".info", ".tlfbody"]) {
