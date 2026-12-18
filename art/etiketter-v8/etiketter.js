@@ -11,6 +11,8 @@ const P = require("./produkter");
 const DIR = __dirname, ROOT = path.join(DIR, "..", "..");
 // UTKAST=1: the front-budget draft for the shelf sizes (Lego 16 Dec: 250/400 g lead with clean, reliable, really good product)
 const UTKAST = process.env.UTKAST === "1";
+// B25=1: test of 2.5 mm body text on the medium labels (400/350/230 g), card 2 mm wider so matcha 400 g fits. 18.12.2026, awaits Lego's yes
+const B25 = process.env.B25 === "1";
 const OUT = path.join(DIR, UTKAST ? "out/utkast" : "out");
 fs.mkdirSync(OUT, { recursive: true });
 const url = (f) => "file://" + f;
@@ -83,7 +85,7 @@ function etikett(id, p, gram, HC) {
   const sticker = path.join(ROOT, "carousel/art/notter", `nan-ill-${p.sticker}-512.webp`);
   const gtin = p.gtin && p.gtin[gram];
   // type sizes in mm (EU 1169/2011: x-height ≥ 1.2 mm on labels ≥ 80 cm², ≥ 0.9 mm below; DM Sans x-height ≈ 0.5 em)
-  const T = { hoy: { body: 2.75, navn: 18, smak: 10, mono: 2.0 }, mid: { body: 2.45, navn: 12.5, smak: 7, mono: 1.8 },
+  const T = { hoy: { body: 2.75, navn: 18, smak: 10, mono: 2.0 }, mid: { body: B25 ? 2.5 : 2.45, navn: 12.5, smak: 7, mono: 1.8 },
               lav: { body: 2.3, navn: 7.6, smak: 4.8, mono: 1.6 }, stripe: { body: 1.95, navn: 5.6, smak: 3.6, mono: 1.4 } }[k];
   const S250 = k === "stripe" && gram === 250; // Lego 16 Dec: 250 g should read like the 400 g – big name, pill, sticker, weight to the side
   if (S250) Object.assign(T, { navn: 10.5, smak: 5.4 });
@@ -117,7 +119,7 @@ function etikett(id, p, gram, HC) {
   const RB = { hoy: 2.4, mid: 2, lav: 1.6, stripe: 1.3 }[k]; // metallic frame in the flavour colour (own spot plate)
   const Mt = k === "stripe" ? RB + .9 : M;
   // column width, the same on both sides of the seam (Lego 16 Dec: give the room back to the picture and the name)
-  const Wc = k === "hoy" ? 66 : k === "mid" ? Math.max(s.b * .25, 58) : s.h < 30 ? 76 : gram === 250 ? 70 : 62;
+  const Wc = k === "hoy" ? 66 : k === "mid" ? Math.max(s.b * .25, 58) + (B25 ? 2 : 0) : s.h < 30 ? 76 : gram === 250 ? 70 : 62;
   // 120 g is the one label too short for a turned barcode: its right column is wider, and the front centres between the columns
   const Wr = s.h < 30 ? 80 : Wc;
   const band = k === "stripe" ? s.h - 2 * Mt : 0; // only the strips fill the height; on taller labels cards keep their natural height
