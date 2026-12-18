@@ -320,3 +320,16 @@
 .g14-stempler figure:first-child{padding-bottom:58px}
 .g14-stempler figure:first-child svg{max-width:120px;margin:0 auto}
 @media (max-width:760px){.g14-foto,.g14-tre{grid-template-columns:1fr}.g14-stempler{grid-template-columns:repeat(2,1fr)}}
+/* kapittel 15 */
+.g15-behov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g15-behov div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--cream)}
+.g15-behov p{margin:8px 0 0;font-size:14px}
+.g15-b{display:inline-block;font:500 11px/1 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--b);border-radius:20px;padding:4px 8px;white-space:nowrap}
+.g15-bane{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:0;padding:0}
+.g15-bane li{counter-increment:st;position:relative;padding:44px 8px 0;text-align:center}
+.g15-bane li::before{content:counter(st);position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font:600 15px/32px "DM Mono",monospace;z-index:1}
+.g15-bane li::after{content:"";position:absolute;top:15px;left:0;right:0;border-top:2px dashed var(--line)}
+.g15-bane li:first-child::after{left:50%}.g15-bane li:last-child::after{right:50%}
+.g15-bane b{display:block}.g15-bane small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+#s15-reise-tab td:last-child{white-space:normal}
+@media (max-width:760px){.g15-behov{grid-template-columns:1fr 1fr}.g15-bane{grid-template-columns:1fr;text-align:left}.g15-bane li{padding:6px 0 10px 44px;text-align:left}.g15-bane li::before{left:0;transform:none}.g15-bane li::after{display:none}}

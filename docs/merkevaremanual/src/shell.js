@@ -16,13 +16,14 @@ const KAP=[
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
  [13,"Digitalt","kapittel-13","ny","Nettstedet slik det er bygget, variablene i Webflow, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram, nyhetsbrevet, sjekkliste og funn."],
  [14,"Fysisk","kapittel-14","ny","Det som finnes i dag, tegnene som får være med, boden, gaveesken og tre-pakken, flyplasspakken, klistremerker og stempler, kort, merch, trykkarket, sjekkliste og funn."],
- [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
+ [15,"Kundereisen","kapittel-15","ny","Hvem som reiser, sju steg fra hun ser glasset til hun kommer tilbake, fire veier inn, telefonen, etter kjøpet, ni steder der glasset og nettsiden er uenige, regler, sjekkliste og funn."],
  [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
  [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
  [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 15 · Kundereisen. Sju steg, fire veier inn og telefonen som går gjennom alt. FAQ-en på nettstedet er lest: ni steder der den sier noe annet enn glasset eller manualen, blant dem Nesodden, 100 g mot 120 g, kjølig mot romtemperatur, et svar om trening og protein, et konkurrentnavn og ordet økologisk. Ingenting på nettsiden er endret. Ti funn, sju spørsmål."],
  ["18.12.2026","12.6 Strekkoden: alle 70 glass og 12 gaveesker får GTIN (Legos svar). Lista med alle 82 ligger i art/etiketter-v8/gtin.csv, og motoren leser numrene derfra. 3 finnes, 79 hentes hos GS1 Norge."],
  ["18.12.2026","14.5 Flyplasspakken: selges på flyplassen, etter sikkerhetskontrollen (Legos svar). Da holder glassene vi har. Det som haster nå er strekkoden på gaveesken."],
  ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Ni funn, sju spørsmål."],

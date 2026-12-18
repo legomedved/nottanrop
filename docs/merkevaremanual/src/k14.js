@@ -80,7 +80,7 @@ g("s14-gave-tab").innerHTML=tr([
 /* 14.5 · flyplass */
 g("s14-fly-tab").innerHTML=tr([
  ["<b>Hvor</b>","I en butikk etter sikkerhetskontrollen. Krever en forhandler på flyplassen. Hvem, er ikke bestemt.",B+" retningen · "+A+" hvem"],
- ["<b>Hva</b>","Gaveesken eller tre-pakken (14.4), med de glassene vi har. Ikke et nytt glass under 100 ml.",F],
+ ["<b>Hva</b>","Tre-pakken i 120 g, som kapittel 1 allerede sier: «120 g er gavestørrelsen: tre-pakninger og flyplasspakker» (<a href=\"#gaver\">1</a>). Ikke et nytt glass under 100 ml.",B+" i kapittel 1"],
  ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Alle glass og begge gaveeskene i alle størrelser får nummer, 82 i alt. Lego henter dem hos GS1 Norge (<a href=\"#s12-ean\">12.6</a>).",B+" at alle får · "+A+" numrene"],
  ["<b>Hyllen</b>","Esken må stå alene på en fremmed hylle: navnet og smakene synlige forfra, ikke bare på baksiden.",F],
  ["<b>Språk</b>","Norsk og engelsk på esken. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>), så en turist som skanner QR-koden møter norsk.",F],

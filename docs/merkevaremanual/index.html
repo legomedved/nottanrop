@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket, og kapittel 15 er kundereisen: sju steg, fire veier inn, telefonen og stedene der glasset og nettsiden sier forskjellige ting. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -494,6 +494,19 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .g14-stempler figure:first-child{padding-bottom:58px}
 .g14-stempler figure:first-child svg{max-width:120px;margin:0 auto}
 @media (max-width:760px){.g14-foto,.g14-tre{grid-template-columns:1fr}.g14-stempler{grid-template-columns:repeat(2,1fr)}}
+/* kapittel 15 */
+.g15-behov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g15-behov div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--cream)}
+.g15-behov p{margin:8px 0 0;font-size:14px}
+.g15-b{display:inline-block;font:500 11px/1 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--b);border-radius:20px;padding:4px 8px;white-space:nowrap}
+.g15-bane{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:0;padding:0}
+.g15-bane li{counter-increment:st;position:relative;padding:44px 8px 0;text-align:center}
+.g15-bane li::before{content:counter(st);position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;font:600 15px/32px "DM Mono",monospace;z-index:1}
+.g15-bane li::after{content:"";position:absolute;top:15px;left:0;right:0;border-top:2px dashed var(--line)}
+.g15-bane li:first-child::after{left:50%}.g15-bane li:last-child::after{right:50%}
+.g15-bane b{display:block}.g15-bane small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+#s15-reise-tab td:last-child{white-space:normal}
+@media (max-width:760px){.g15-behov{grid-template-columns:1fr 1fr}.g15-bane{grid-template-columns:1fr;text-align:left}.g15-bane li{padding:6px 0 10px 44px;text-align:left}.g15-bane li::before{left:0;transform:none}.g15-bane li::after{display:none}}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -2594,6 +2607,105 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <ol class="apne" id="s14-sp"></ol>
 </div></section>
 
+<section class="kap" id="kapittel-15"><div class="w">
+ <div class="nr">15</div>
+ <h2>Kundereisen</h2>
+ <p>Fra hun ser glasset første gang til hun kommer tilbake etter et nytt. Sju steg, fire veier inn, ett telefonnummer som går gjennom alt. Kapitlet bygger på kunden i kapittel 1, på glasset i kapittel 12, og på det nettsiden faktisk sier i dag. Svarene i FAQ-en på nettstedet er lest 18.12.2026. Der fant vi det meste av det som skurrer.</p>
+ <p class="ing">7 steg · 4 veier inn · 1 telefon · 26 svar i FAQ-en lest · 9 steder der reisen sier to ting · 10 funn</p>
+</div></section>
+
+<section id="s15-hvem"><div class="w">
+ <span class="sec-nr">15.1</span>
+ <h2>Hvem som reiser</h2>
+ <p class="ingress">Kunden er bestemt i kapittel 1 (<a href="#kunden">1</a>). Her står det kort, fordi hvert steg under skal måles mot det.</p>
+ <div class="id-regel"><span class="id-ord">«forelderen, kvinne/mor/ung kvinne mellom 25-45»</span></div>
+ <p style="margin-top:10px"><span class="st b">bestemt</span> Legos svar, ordrett. Delikatesseelskeren og veganeren følger etter henne.</p>
+ <h3 style="margin-top:24px">Det hun trenger, i hvert steg</h3>
+ <div class="g15-behov" id="s15-behov"></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:8px">De fire behovene er forslaget fra kapittel 1. Fargene brukes som merker i tabellen i 15.2.</p>
+</div></section>
+
+<section id="s15-reise"><div class="w">
+ <span class="sec-nr">15.2</span>
+ <h2>Sju steg</h2>
+ <p class="ingress">Planen var «hylle → glass → lokk → nettside → globus → tilbake igjen». Den holder, men to steg manglet: kjøpet og bruken. Det er der hun bestemmer seg for om hun kommer tilbake.</p>
+ <ol class="g15-bane" id="s15-bane"></ol>
+ <div class="mat" style="margin-top:20px"><table class="ty-venstre">
+  <thead><tr><th>Steg</th><th>Der det skjer</th><th>Hva hun gjør</th><th>Hva vi gir henne</th><th>Tegnet som bærer</th><th>Behov</th></tr></thead>
+  <tbody id="s15-reise-tab"></tbody>
+ </table></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Stegene og innholdet. Det som allerede finnes, er merket i kolonnen «Hva vi gir henne».</p>
+</div></section>
+
+<section id="s15-veier"><div class="w">
+ <span class="sec-nr">15.3</span>
+ <h2>Fire veier inn</h2>
+ <p class="ingress">FAQ-en svarer selv: «nettbutikk på nøttanrop.no», «utvalgte markeder», og «Du kan også ringe oss direkte på 929 70 305 — det er meningen». Den fjerde er butikkene.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Vei</th><th>Hva vi vet</th><th>Hva hun møter først</th><th>Status</th></tr></thead>
+  <tbody id="s15-veier-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s15-tlf"><div class="w">
+ <span class="sec-nr">15.4</span>
+ <h2>Telefonen gjennom hele reisen</h2>
+ <p class="ingress">Ingen andre steg i reisen er like våre. Nummeret står på glasset, lokket og nettsiden, og det er ekte. Det betyr at noen ringer. Hva som skjer da, er en del av merket.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Når</th><th>Hva skjer</th><th>Status</th></tr></thead>
+  <tbody id="s15-tlf-tab"></tbody>
+ </table></div>
+ <h3 style="margin-top:24px">Telefonsvareren, et utkast</h3>
+ <p class="g8-prompt" id="s15-svarer"></p>
+ <p style="margin-top:8px"><span class="st f">forslag</span> Klikk for å kopiere. Stemmen følger telefonspråket i <a href="#s10-tlf">10.4</a>: lek i formen, ingen løfter i innholdet.</p>
+</div></section>
+
+<section id="s15-etter"><div class="w">
+ <span class="sec-nr">15.5</span>
+ <h2>Etter kjøpet</h2>
+ <p class="ingress">Det første glasset er et forsøk. Det andre er et valg. Det som skjer mellom dem, er stedene under.</p>
+ <div class="ty-tre" id="s15-etter-tre"></div>
+</div></section>
+
+<section id="s15-sprik"><div class="w">
+ <span class="sec-nr">15.6</span>
+ <h2>Der reisen sier to ting</h2>
+ <p class="ingress">Hun leser glasset og nettsiden. Når de sier forskjellige ting, mister hun det første behovet: å stole på det med ett blikk. Alt i tabellen er lest, ikke antatt. Ingenting på nettsiden er endret.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Tema</th><th>Hun møter</th><th>Og et annet sted</th><th>Forslag</th></tr></thead>
+  <tbody id="s15-sprik-tab"></tbody>
+ </table></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:8px">Kilde: FAQ-samlingen i Webflow, 26 publiserte svar, lest 18.12.2026. Etiketten: art/etiketter-v8/produkter.js.</p>
+</div></section>
+
+<section id="s15-regler"><div class="w">
+ <span class="sec-nr">15.7</span>
+ <h2>Regler for reisen</h2>
+ <ol class="apne" id="s15-regler-liste"></ol>
+</div></section>
+
+<section id="s15-sjekk"><div class="w">
+ <span class="sec-nr">15.8</span>
+ <h2>Gå reisen selv</h2>
+ <p class="ingress">Én gang i måneden, med en telefon i hånda, som om du var henne.</p>
+ <ul class="g7-liste" id="s15-sjekkliste"></ul>
+</div></section>
+
+<section id="s15-funn"><div class="w">
+ <span class="sec-nr">15.9</span>
+ <h2>Funn</h2>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Funn</th><th>Hva det betyr</th></tr></thead>
+  <tbody id="s15-funn-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s15-apne"><div class="w">
+ <span class="sec-nr">15.10</span>
+ <h2>Åpne spørsmål om reisen</h2>
+ <ol class="apne" id="s15-sp"></ol>
+</div></section>
+
 <section id="veikart"><div class="w">
  <h2>Veikart: alle 20 kapitler</h2>
  <p class="ingress">Manualen bygges kapittel for kapittel. Hvert nytt kapittel følger samme mønster: mening, regler med status, eksempler med ja og nei, og åpne spørsmål til slutt.</p>
@@ -3550,7 +3662,7 @@ g("s14-gave-tab").innerHTML=tr([
 /* 14.5 · flyplass */
 g("s14-fly-tab").innerHTML=tr([
  ["<b>Hvor</b>","I en butikk etter sikkerhetskontrollen. Krever en forhandler på flyplassen. Hvem, er ikke bestemt.",B+" retningen · "+A+" hvem"],
- ["<b>Hva</b>","Gaveesken eller tre-pakken (14.4), med de glassene vi har. Ikke et nytt glass under 100 ml.",F],
+ ["<b>Hva</b>","Tre-pakken i 120 g, som kapittel 1 allerede sier: «120 g er gavestørrelsen: tre-pakninger og flyplasspakker» (<a href=\"#gaver\">1</a>). Ikke et nytt glass under 100 ml.",B+" i kapittel 1"],
  ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Alle glass og begge gaveeskene i alle størrelser får nummer, 82 i alt. Lego henter dem hos GS1 Norge (<a href=\"#s12-ean\">12.6</a>).",B+" at alle får · "+A+" numrene"],
  ["<b>Hyllen</b>","Esken må stå alene på en fremmed hylle: navnet og smakene synlige forfra, ikke bare på baksiden.",F],
  ["<b>Språk</b>","Norsk og engelsk på esken. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>), så en turist som skanner QR-koden møter norsk.",F],
@@ -3635,6 +3747,108 @@ g("s14-sp").innerHTML=[
 </script>
 <script>
 {
+/* Kapittel 15 · Kundereisen. Kilder: kapittel 1 (kunden, størrelser, gaver), 3, 8, 9, 10.4, 12, 13, 14;
+   FAQ-samlingen i Webflow (26 publiserte svar, lest 18.12.2026); anmeldelser i Webflow (11, lest 18.12.2026);
+   src/butikker.json (forhandlere, 3.12.2026); data/spleis.json (sist oppdatert 13.12.2026); art/etiketter-v8/produkter.js. */
+const g=id=>document.getElementById(id);
+const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+const F='<span class="st f">forslag</span>',B='<span class="st b">bestemt</span>',A='<span class="st a">åpent</span>';
+const FI='<span class="st b">finnes</span>';
+
+/* 15.1 · behov */
+const BEH={s:["Stole","Å stole på det med ett blikk.","#4f8f80"],f:["Alle vil ha","At hele familien vil ha det.","#e0661c"],v:["Verdt det","At det er verdt prisen.","#7a2e68"],e:["Enkelt","At det ikke blir et prosjekt.","#5f8a1f"]};
+const merke=k=>`<span class="g15-b" style="--b:${BEH[k][2]}">${BEH[k][0]}</span>`;
+g("s15-behov").innerHTML=Object.entries(BEH).map(([k,b])=>`<div>${merke(k)}<p>${b[1]}</p></div>`).join("");
+
+/* 15.2 · sju steg: [navn, sted, gjør, gir, tegn, behov] */
+const STEG=[
+ ["Ser","Boden, hylla i en butikk, Instagram, et glass hun får i gave","Legger merke til noe hun ikke kjenner","Glasset på halvannen meter: navn, betegnelse, vekt, bilde (<a href=\"#kapittel-12\">12</a>). Boden (<a href=\"#s14-bod\">14.3</a>). "+FI,"Mandelalarmen, metallrammen","s"],
+ ["Velger","Foran hylla, ved bordet, på produktsiden","Leser fronten, så baksiden","Betegnelsen («100% mandelsmør, 0% tull.»), kort ingrediensliste, smaksprøve på markedet. 120 g som første glass. "+FI,"Ordmerket og navnet","se"],
+ ["Kjøper","Boden, nettbutikken, butikken, telefonen","Betaler, eller kjøper tre som gave","Gledespakken, tre glass med volumrabatt (FAQ). "+FI,"«Ved nøtt-nød – ring oss»","v"],
+ ["Åpner","Kjøkkenbenken","Bryter seglet, skrur av lokket","«FORSEGLET» på seglet, batch og best før på lokket, telefonkortet med Helt Nøtta (<a href=\"#s8-dose\">8</a>). "+FI,"Seglet, lokket, Helt Nøtta","s"],
+ ["Bruker","Frokostbordet en onsdag morgen","Smører, deler, gjemmer glasset","At oljen på toppen er et godt tegn, og at man rører fra bunnen. Står i FAQ-en, ikke på glasset. "+F,"Skjeen","f"],
+ ["Utforsker","Nettsiden: Nøtteverden, globusen, Nøttekjøkkenet, butikkartet","Leter etter mer, eller etter hvor hun får tak i det","Globusen der hver nøtt kommer fra, oppskrifter, kartet over butikkene. "+FI,"Fjorden og lyset, Helt Nøtta","f"],
+ ["Kommer tilbake","Tomt glass i skapet","Kjøper samme smak, prøver en ny, gir bort tre","En grunn til å ringe, skrive eller handle igjen: nyhetsbrevet (<a href=\"#s13-brev\">13.8</a>), neste smak i samme familie. "+F,"Telefonbeskjeden, poststempelet","ve"]];
+g("s15-bane").innerHTML=STEG.map((s,i)=>`<li><b>${s[0]}</b><small>${s[1].split(",")[0]}</small></li>`).join("");
+g("s15-reise-tab").innerHTML=tr(STEG.map((s,i)=>[`<b>${i+1} · ${s[0]}</b>`,s[1],s[2],s[3],s[4],[...s[5]].map(merke).join(" ")]));
+
+/* 15.3 · veier inn */
+g("s15-veier-tab").innerHTML=tr([
+ ["<b>Markedet</b>","«Utvalgte markeder rundt Nesodden og Drøbak» (FAQ). Kakepiknikken og julemarkedet er fotografert (<a href=\"#s9-finnes\">9.4</a>).","Lego bak disken, smaksprøver, skiltet (<a href=\"#s14-bod\">14.3</a>).",FI],
+ ["<b>Nettbutikken</b>","Webflow med kasse på nottanrop.no (<a href=\"#s13-sted\">13.1</a>). FAQ-en svarer ikke på frakt, levering eller retur.","Toppbildet med Helt Nøtta over fjorden, så produktsiden med klistremerket først (<a href=\"#s9-trykk\">9.3</a>).",FI+" · "+A+" frakt"],
+ ["<b>Butikkene</b>","13 forhandlere i lista fra 3.12.2026: 10 aktive, 3 nye. FAQ-en: helsekost, delikatesse, kaffebarer og lokale matmarkeder. Prøveordre 12–24 glass per produkt.","Glasset alene på en fremmed hylle, uten oss ved siden av. Ingen hyllemateriell i dag (<a href=\"#kapittel-14\">14</a>).",FI],
+ ["<b>Telefonen</b>","929 70 305. Lego svarer mandag til fredag 9–17 (<a href=\"#s10-tlf\">10.4</a>).","En person. Det er hele poenget.",B]]);
+
+/* 15.4 · telefonen */
+g("s15-tlf-tab").innerHTML=tr([
+ ["<b>Hverdager 9–17</b>","Lego svarer.",B],
+ ["<b>Utenom</b>","Telefonsvarer i merkets stemme. Utkast under.",A],
+ ["<b>Allergi</b>","Alltid et alvorlig svar, aldri en spøk. Telefonspråket stopper der (<a href=\"#s10-tlf\">10.4</a>).",F],
+ ["<b>Etter samtalen</b>","En linje i en enkel liste: dato, hvorfor hun ringte, hva som ble gjort. Etter et år vet vi hva reisen mangler. Spleisen gjorde allerede hvert bidrag til et «anrop».",F],
+ ["<b>Når nummeret står</b>","På glasset, lokket, gaveesken, visittkortet, nettsidens bunn og i FAQ-en. Ett nummer, alltid skrevet 929 70 305.",B]]);
+const svarer="Hei, du har ringt Nøttanrop. Vi står ved kverna, eller så er det etter fem. Legg igjen navn og nummer, så ringer vi deg tilbake på en hverdag mellom ni og fem. Gjelder det allergi, si det først. Og er det en ekte nødsituasjon: ring 113.";
+g("s15-svarer").textContent=svarer;g("s15-svarer").dataset.copy=svarer;
+
+/* 15.5 · etter kjøpet */
+g("s15-etter-tre").innerHTML=[
+ ["Oljen på toppen","FAQ-en sier at et lag olje er «et godt tegn» og at man rører fra bunnen. Glasset sier det ikke. Det er det første som kan se ut som en feil.","Én linje på telefonkortet eller lokket. "+F],
+ ["Glasset etterpå","Glasset kan brukes igjen, og metallokket kildesorteres (FAQ).","Et glass som står fremme og blir et krydderglass, er reklame i et år. "+F],
+ ["Anmeldelser","11 i Webflow. De tre nyeste vi leste ligger som utkast, ikke publisert.","Publiser de ekte, med fornavn, nær produktet de handler om. "+A],
+ ["Nyhetsbrevet","Fem deler, beskrevet i <a href=\"#s13-brev\">13.8</a>.","Grunnen til å komme tilbake mellom markedene. "+F],
+ ["Spleisen","«Nødanrop for Nøttanrop»: 5 050 kr fra 15 givere, sluttet 14.12.2026. Hvert bidrag ble logget som et anrop.","De som ga, er de første som skal høre nytt. "+F],
+ ["Gaven videre","Gledespakken, tre glass. FAQ-en kaller den «vår innebygde volumrabatt».","Den tredje veien tilbake: hun kjøper til noen andre. "+FI]
+].map(x=>`<article class="ty-kort"><h3>${x[0]}</h3><p>${x[1]}</p><p style="color:var(--soft)">${x[2]}</p></article>`).join("");
+
+/* 15.6 · sprik */
+g("s15-sprik-tab").innerHTML=tr([
+ ["<b>Hvor det lages</b>","FAQ: «På Nesodden», i tre svar.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","«Ved Oslofjorden» i alle tre svarene."],
+ ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego bekrefter vekten. Så rettes den andre."],
+ ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
+ ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
+ ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten."],
+ ["<b>Helse og protein</b>","FAQ: et eget svar om trening og muskler, protein per 100 g, og vitaminer og mineraler i næringssvaret.","Manualen: ingen løfter om helse eller protein. Tabellen snakker (<a href=\"#kunden\">1</a>, <a href=\"#s10-aldri\">10</a>).","Svaret om trening tas ned. Næringssvaret viser tabellen, uten ord rundt."],
+ ["<b>Konkurrenter</b>","FAQ: et annet merke nevnes ved navn i to svar om Sunntella.","Manualen: vi nevner aldri andre merker.","Svarene skrives om uten navnet."],
+ ["<b>Ordet økologisk</b>","FAQ: i spørsmålet «Er produktene økologiske?» og i veikartet for 2027.","Manualen: ordet brukes ikke, heller ikke kortformene.","Lego avgjør om spørsmålet skal besvares på nettsiden i det hele tatt."],
+ ["<b>Navnet på gaven</b>","FAQ og kapittel 1: Gledespakken.","Kapittel 12 og 14: gaveesken. Esken selv: Helt Nøtta.","Ett navn til kunden. Gledespakken, hvis det låses (<a href=\"#gaver\">1</a>)."]]);
+
+/* 15.7 · regler */
+g("s15-regler-liste").innerHTML=[
+ "Hvert steg svarer på minst ett av de fire behovene. Et steg som ikke gjør det, tas bort. "+F,
+ "Nummeret står i hvert steg, og det er alltid det samme: 929 70 305. "+B,
+ "Glasset og nettsiden sier det samme. Når de er uenige, vinner etiketten, og nettsiden rettes. "+F,
+ "Ingen blindvei: utsolgt, tom handlekurv og feilsiden får en vei videre og gjerne Helt Nøtta (<a href=\"#s8-dose\">8</a>). "+F,
+ "Allergi og ingredienser er alltid alvorlige, på alle steg, også i boden. "+F,
+ "Én ting har ett navn hele veien, fra boden til kassen til esken. "+F].map(x=>`<li>${x}</li>`).join("");
+
+/* 15.8 · sjekkliste */
+g("s15-sjekkliste").innerHTML=["Finn oss på Instagram og klikk deg til nettsiden","Les forsiden på mobil: vet du hva vi selger på fem sekunder?","Finn den billigste veien til ett glass, og til tre","Legg et glass i kurven og gå til kassen: står frakten før siste steg?","Les FAQ-en: sier den det samme som glasset?","Finn nærmeste butikk på kartet","Ring 929 70 305 utenom åpningstiden: hva hører du?","Åpne et glass: er seglet, lokket og datoen der?","Se etter anmeldelser på produktsiden","Meld deg på nyhetsbrevet: hva kommer, og når?"].map(x=>`<li>${x}</li>`).join("");
+
+/* 15.9 · funn */
+g("s15-funn-tab").innerHTML=tr([
+ ["FAQ-en sier Nesodden.","Kunden får to steder. Manualen sier Vinterbro og ved Oslofjorden."],
+ ["FAQ-en har et svar om trening og protein.","Det bryter regelen om ingen helseløfter. Bør tas ned først."],
+ ["FAQ-en nevner et annet merke ved navn.","Bryter regelen om aldri å nevne konkurrenter."],
+ ["FAQ-en bruker ordet økologisk.","Bryter ordregelen, selv om svaret er ærlig om at vi ikke er det."],
+ ["FAQ-en sier 100 g, etiketten 120 g.","Det minste glasset har to vekter. Priser står på 100 g."],
+ ["Åpnet glass: kjølig eller romtemperatur?","Glasset og nettsiden gir motsatte råd."],
+ ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte."],
+ ["Ingen svar om frakt, levering eller retur.","Det første spørsmålet før et kjøp på nett har ikke noe svar i FAQ-en."],
+ ["Anmeldelsene ligger som utkast.","Ekte ord fra kunder brukes ikke, så vidt vi så."],
+ ["Gaven har tre navn.","Gledespakke, gaveeske og Helt Nøtta. Kunden trenger ett."]]);
+
+/* 15.10 · spørsmål */
+g("s15-sp").innerHTML=[
+ "Er det minste nye glasset 100 g eller 120 g?",
+ "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
+ "Skal et åpnet glass stå kjølig eller i romtemperatur?",
+ "Får jeg lov å skrive om de fire FAQ-svarene som bryter reglene (Nesodden, trening, konkurrent, økologisk), som utkast du godkjenner?",
+ "Hva koster frakten, og hva sier vi om retur?",
+ "Skal anmeldelsene publiseres?",
+ "Skal telefonsvareren lages, og hvem leser den inn?"].map(x=>`<li><div>${x}</div></li>`).join("");
+}
+</script>
+<script>
+{
 /* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
@@ -3652,13 +3866,14 @@ const KAP=[
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
  [13,"Digitalt","kapittel-13","ny","Nettstedet slik det er bygget, variablene i Webflow, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram, nyhetsbrevet, sjekkliste og funn."],
  [14,"Fysisk","kapittel-14","ny","Det som finnes i dag, tegnene som får være med, boden, gaveesken og tre-pakken, flyplasspakken, klistremerker og stempler, kort, merch, trykkarket, sjekkliste og funn."],
- [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
+ [15,"Kundereisen","kapittel-15","ny","Hvem som reiser, sju steg fra hun ser glasset til hun kommer tilbake, fire veier inn, telefonen, etter kjøpet, ni steder der glasset og nettsiden er uenige, regler, sjekkliste og funn."],
  [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
  [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
  [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 15 · Kundereisen. Sju steg, fire veier inn og telefonen som går gjennom alt. FAQ-en på nettstedet er lest: ni steder der den sier noe annet enn glasset eller manualen, blant dem Nesodden, 100 g mot 120 g, kjølig mot romtemperatur, et svar om trening og protein, et konkurrentnavn og ordet økologisk. Ingenting på nettsiden er endret. Ti funn, sju spørsmål."],
  ["18.12.2026","12.6 Strekkoden: alle 70 glass og 12 gaveesker får GTIN (Legos svar). Lista med alle 82 ligger i art/etiketter-v8/gtin.csv, og motoren leser numrene derfra. 3 finnes, 79 hentes hos GS1 Norge."],
  ["18.12.2026","14.5 Flyplasspakken: selges på flyplassen, etter sikkerhetskontrollen (Legos svar). Da holder glassene vi har. Det som haster nå er strekkoden på gaveesken."],
  ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Ni funn, sju spørsmål."],
