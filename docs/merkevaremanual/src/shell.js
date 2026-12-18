@@ -13,7 +13,7 @@ const KAP=[
  [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
  [10,"Stemme","","kommer","Betegnelsesformelen, navneregelen, ordliste, registre, det vi aldri sier."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
- [12,"Emballasje","","kommer","Alle etikettstørrelser i mm, lokk, segl, lovpålagt tekst, EAN, trykkmaster, gaveeske."],
+ [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
  [13,"Digitalt","","kommer","Tokens fra Webflow, komponenter, produktsidemal, Instagram, nyhetsbrev."],
  [14,"Fysisk","","kommer","Markedsstand, hyllekit, flyplasspakke, tre-pakk, klistremerker, kort, merch, trykksaker."],
  [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 12 · Emballasje. Alle sju glass med etikettmål regnet fra glassets mål, status per smak for næring, opprinnelse og GTIN, lokk og forsegling med det som må måles. Etikettmotoren stopper nå også når et poststempel ligger over tekst: 13 treff rettet."],
  ["18.12.2026","Brødteksten på 400, 350 og 230 g løftet fra 2,45 til 2,5 mm (Legos ja). Infokortet 2 mm bredere. Marginen over EU-kravet til x-høyde er doblet til 0,06 mm. 30 etiketter tegnet på nytt."],
  ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g lå bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
  ["18.12.2026","Kapittel 4 · Logo. Filene kartlagt: ordmerket finnes som vektor, alarmen bare som bilde, og alarmen finnes i to tegninger. Forslag til proporsjoner, luft og minstestørrelser, med testark for utskrift. Funnet: fanen på nottanrop.no viser malens rosa smultring, ikke merket."],

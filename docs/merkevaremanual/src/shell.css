@@ -201,3 +201,6 @@
 .ty-kalk label{font-size:12px;color:var(--soft)}.ty-kalk input,.ty-kalk select{font:15px "DM Mono",monospace;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
 .ty-kalk output{flex-basis:100%;font-size:15px;padding-top:4px}
 .mat .ty-venstre td,.mat .ty-venstre th{text-align:left;vertical-align:top}
+/* kapittel 12 · emballasje */
+.emb-bred{margin:18px 0}.emb-bred img{width:100%;height:auto;display:block}
+.emb-rull{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.emb-rull img{height:220px;width:auto;max-width:none;display:block}
