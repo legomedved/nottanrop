@@ -79,10 +79,12 @@ g("s14-gave-tab").innerHTML=tr([
 
 /* 14.5 · flyplass */
 g("s14-fly-tab").innerHTML=tr([
- ["<b>For kofferten</b>","En flat eske som tåler bagasjebåndet: glass i papp med rom for hvert, og et kort på engelsk. Selges på marked og nett.",F],
- ["<b>Kjøpt etter sikkerhetskontrollen</b>","Bare mulig gjennom en butikk på flyplassen. Krever en forhandler der.",A],
- ["<b>Et glass under 100 ml</b>","Krever et nytt, mindre glass. Ny modell, ny etikettstørrelse i motoren.",A],
- ["<b>Tekst på esken</b>","Engelsk og norsk. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>).",F]]);
+ ["<b>Hvor</b>","I en butikk etter sikkerhetskontrollen. Krever en forhandler på flyplassen. Hvem, er ikke bestemt.",B+" retningen · "+A+" hvem"],
+ ["<b>Hva</b>","Gaveesken eller tre-pakken (14.4), med de glassene vi har. Ikke et nytt glass under 100 ml.",F],
+ ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Gaveesken har ingen i dag, og bare Cashewdrøm jordbær har GTIN (<a href=\"#s12-apne\">12</a>). Dette må løses før flyplassen.",A],
+ ["<b>Hyllen</b>","Esken må stå alene på en fremmed hylle: navnet og smakene synlige forfra, ikke bare på baksiden.",F],
+ ["<b>Språk</b>","Norsk og engelsk på esken. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>), så en turist som skanner QR-koden møter norsk.",F],
+ ["<b>Bytte av fly</b>","En reisende som bytter fly kan måtte gjennom en ny kontroll. Forseglet pose fra butikken, og en linje om det på esken.",A]]);
 
 /* 14.6 · stempler */
 const ST=[["Ekte nøtt","#7a4a26"],["Ikke nøtt","#d23a2c"],["Omstridt","#7a4a26"],["Ingrediens","#7a4a26"]];
@@ -145,13 +147,14 @@ g("s14-funn-tab").innerHTML=tr([
  ["De gamle lokketikettene står på bildene.","Bodbildene må tas på nytt når v8 er trykt (<a href=\"#s9-onske\">9.9</a>)."],
  ["QR-kortet er rosa og vi vet ikke hvor det peker.","Ett QR-kort, i krem, med lenke vi har bestemt."],
  ["Ingen kort, klistremerker eller stempler finnes, så vidt vi vet.","Det billigste stedet å begynne: poststempelet i gummi."],
- ["85 g-glasset er trolig 125 ml.","Ingen av glassene våre er trolig lov i håndbagasjen. Flyplasspakken må gå i kofferten. (Antakelse fra modellnavnet.)"],
+ ["85 g-glasset er trolig 125 ml.","Ingen av glassene våre er trolig lov gjennom kontrollen. Derfor selges flyplasspakken etter den (Lego, 18.12.2026). Antakelse fra modellnavnet."],
+ ["Flyplassen krever strekkode.","Gaveesken har ingen. Valget av flyplassen gjør strekkodespørsmålet i 12 til det som haster mest."],
  ["Nøtteknekkeren er et tegn som finnes i virkeligheten.","Den er det sterkeste rekvisittet boden har. Den bør alltid være med."],
  ["Ingen allergenlapp sett ved smaksprøvene.","Kan finnes uten å synes på bildene. Bør være skriftlig og synlig."]]);
 
 /* 14.12 */
 g("s14-sp").innerHTML=[
- "Hva er flyplasspakken ment å være: en gave i kofferten, noe som selges på flyplassen, eller et nytt lite glass?",
+ "Hvilken flyplass og hvilken butikk tenker du på for flyplasspakken, og har du kontakt der?",
  "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?",
  "Er den røde capsen og overallen et kostyme for boden, eller bare deg?",
  "Hvilke tre ting vil du ha først: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?",

@@ -23,7 +23,8 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
- ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Åtte funn, sju spørsmål."],
+ ["18.12.2026","14.5 Flyplasspakken: selges på flyplassen, etter sikkerhetskontrollen (Legos svar). Da holder glassene vi har. Det som haster nå er strekkoden på gaveesken."],
+ ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Ni funn, sju spørsmål."],
  ["18.12.2026","Kapittel 13 · Digitalt. Lest direkte fra Webflow: 63 sider, sju variabelsamlinger, 25 komponenter og filene fra GitHub. Ni funn, blant dem 23 utkast fra malen, to produktmaler som svarer, og at Kastanjetta og Hjernetrim mangler i verdener. Ingenting på nettsiden er endret."],
  ["18.12.2026","9.3 Trykkplaten: produktbildene. Risoen bygges i settet, ikke i filteret. Sju regler, lysskisse, ti sett med vegg, bord og papirsol per smak, handleliste for kartong og fem bilder per smak. Klistremerket med drypp er fortsatt første bilde på produktsiden (Legos ord). Fotobriefen til Barbora har fått side to."],
  ["18.12.2026","9.2 Fotoretning: Onsdag morgen. Seks regler for fotografering, én redigering for alle bilder, hvitsjekken, før og etter på våre egne bilder, og en fotobrief på engelsk for Barbora (PDF). Avsnittene i kapittel 9 er flyttet ett nummer ned."],
