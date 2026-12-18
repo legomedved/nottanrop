@@ -18,11 +18,12 @@ const KAPITLER = [
   src("k04.html"),            // 4
   src("k05.html"),            // 5
   src("k06.html"),            // 6
+  src("k07.html"),            // 7
   src("k10.html"),            // 10
   gamle.slice(delpunkt),      // 11
   src("k12.html"),            // 12
 ];
-const SKRIPT = [src("k00-02.js"), src("k02.js"), src("k03.js"), src("k04.js"), src("k05.js").replace("{", "{const TOK=" + JSON.stringify(JSON.parse(src("tokens.json"))) + ";"), src("k06.js"), src("k10.js"), src("k12.js"), src("shell.js")];
+const SKRIPT = [src("k00-02.js"), src("k02.js"), src("k03.js"), src("k04.js"), src("k05.js").replace("{", "{const TOK=" + JSON.stringify(JSON.parse(src("tokens.json"))) + ";"), src("k06.js"), src("k07.js"), src("k10.js"), src("k12.js"), src("shell.js")];
 
 const html = `<!DOCTYPE html>
 <html lang="nb">
@@ -30,7 +31,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>

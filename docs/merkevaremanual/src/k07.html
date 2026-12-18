@@ -1,0 +1,178 @@
+<section class="kap" id="kapittel-7"><div class="w">
+ <div class="nr">7</div>
+ <h2>Grafisk system</h2>
+ <p>Etikettene, globusen, produktsidene, lokket og poststempelet er laget hver for seg, men de følger samme fysikk: papir, lys, flate farger, blekk og trykkfeil, med lyset fra øvre venstre. Dette kapitlet skriver fysikken ned, slik at hver ny del kan sjekkes mot den, ikke mot hukommelsen.</p>
+ <p class="ing">5 lag · 1 lysretning · 4 blekk + papir · 12 ingredienser tegnet · 2 nivåer ikoner · 1 sjekkliste</p>
+</div></section>
+
+<section id="s7-retning"><div class="w">
+ <span class="sec-nr">7.1</span>
+ <h2>Retningen</h2>
+ <div class="id-regel">
+  <span class="mono">Nordstjernen · bestemt 24.11.2026</span>
+  <p class="id-ord" style="font-size:clamp(28px,4.4vw,50px)">Et norsk trykt hefte fra rundt 1965, <span>som beskriver Oslofjorden i dag.</span></p>
+  <p>Én prøve for alt som tegnes: ser det trykt ut, eller rendret? Det skal se trykt ut.</p>
+ </div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Legos ord</dt><dd><ul class="g7-sitater">
+   <li><q>it is the shout out to family</q></li>
+   <li><q>thats almost like a main freaking word of the whole brand</q></li>
+   <li><q>archetype, essence, something very very personal under any graphics</q></li>
+   <li><q>family daily life as the whole theme</q></li>
+   <li><q>with dreams of far far lands, everydetail closeups to how it is to have wednesday morning with all it takes to continue</q></li>
+  </ul><small class="mono" style="color:var(--soft)">Lego, 18.12.2026, om det som ligger under systemet. Sitert ordrett.</small> <span class="st f">forslag</span></dd></div>
+  <div><dt>Vår lesning</dt><dd>Familien er grunnen, grafikken er det den har på seg. Kjøkkenet fra 1955–1975, skoleatlaset, feltguiden og tre skjeer i ett glass er ikke stilvalg hver for seg. De er en arv: det man fikk med hjemmefra og gir videre. Og temaet er hverdagen, ikke festen: tirsdag i skumringen, søndag morgen, kjøkkenbordet. Glassene eier allerede hver sin time på døgnet. Skalaen går begge veier: de fjerne landene på globusen, der nøttene kommer fra, og nærbildet av en onsdag morgen med alt som skal til for å holde det gående. <span class="st f">forslag</span> Dette er vår tolkning, ikke Legos formulering.</dd></div>
+  <div><dt>Én verden</dt><dd>Trykket fra 1965 på etikettene, atlaset på globusen, feltguide-platene på produktsidene, telefonen og poststempelet er deler av samme verden. <span class="st f">forslag</span></dd></div>
+  <div><dt>Alltid</dt><dd>Jordnært, aldri romalder: ingen raketter eller hjelmer. Brunt og grønt. Voksent, aldri barnslig. Vittigheten kommer fra bildet, ikke fra ordspill limt oppå. <span class="st b">bestemt</span></dd></div>
+ </dl>
+</div></section>
+
+<section id="s7-stabel"><div class="w">
+ <span class="sec-nr">7.2</span>
+ <h2>Trykkstabelen</h2>
+ <p class="ingress">Hvert bilde er fem fysiske lag, nederst til øverst. Skru av og på for å se hva hvert lag gjør.</p>
+ <div class="g7-demo">
+  <svg id="s7-svg" viewBox="0 0 600 340" role="img" aria-label="Oslofjorden i skumring, bygd av fem trykklag"></svg>
+  <div class="g7-knapper" id="s7-knapper" role="group" aria-label="Trykklag"></div>
+ </div>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>#</th><th>Lag</th><th>Regel</th><th>Status</th></tr></thead>
+  <tbody id="s7-lag-tab"></tbody>
+ </table></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:10px">Demoen er tegnet for manualen med merkets farger. Den er en skisse av prinsippet, ikke en ferdig illustrasjon.</p>
+</div></section>
+
+<section id="s7-lys"><div class="w">
+ <span class="sec-nr">7.3</span>
+ <h2>Lyset og forskyvningen</h2>
+ <p class="ingress">Lyset kommer lavt fra øvre venstre, som skumringssol over fjorden. Derfor faller hver skygge, hver raster og hver forskjøvet plate ned mot høyre. Det står allerede slik i koden, overalt vi har sett.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Hvor</th><th>Hva</th><th>Forskyvning</th><th>Kilde</th></tr></thead>
+  <tbody id="s7-fors-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px"><span class="st b">bestemt</span> Lys fra øvre venstre. <span class="st f">forslag</span> Regelen «alt forskyves ned mot høyre, aldri opp mot venstre» er lest av koden. Ett tilsynelatende unntak: knappene på globusen løfter seg 1 px opp mot venstre ved hover, mens skyggen blir liggende ned mot høyre. Knappen går mot lyset, skyggen følger regelen.</p>
+</div></section>
+
+<section id="s7-farger"><div class="w">
+ <span class="sec-nr">7.4</span>
+ <h2>Fargene som blekk</h2>
+ <p class="ingress">Fargene i <a href="#kapittel-5">kapittel 5</a> brukes her som trykkfarger. Høyst fire blekk pluss papir i ett bilde. Færre er bedre.</p>
+ <div class="g7-blekk" id="s7-blekk"></div>
+ <ul style="margin-top:14px">
+  <li>Blekket er mørkeste brun, aldri <code>#000</code>. Papiret er krem eller mandel, aldri rent hvitt. <span class="st f">forslag, fra kodeksen</span></li>
+  <li>Et produkts aksentfarge kommer bare inn i bildet når produktet er der: et glass, en skje, en drypp. <span class="st f">forslag</span></li>
+  <li>Ingen nye hex-verdier. Mangler en tone, brukes rampene i kapittel 5.</li>
+ </ul>
+</div></section>
+
+<section id="s7-param"><div class="w">
+ <span class="sec-nr">7.5</span>
+ <h2>Parametrene</h2>
+ <p class="ingress">Kodeksen foreslår verdier. Etikettmotoren og globusen har allerede valgt sine. De er ikke helt like.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Parameter</th><th>Kodeksen foreslår</th><th>Etikettene (v8)</th><th>Globusen</th></tr></thead>
+  <tbody id="s7-param-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px"><span class="st a">åpent</span> Hvilke verdier som låses. Kodeksen sier: still inn én gang, så lås, etter at første nøttesett er laget.</p>
+</div></section>
+
+<section id="s7-motiv"><div class="w">
+ <span class="sec-nr">7.6</span>
+ <h2>Motiver og grep</h2>
+ <div class="dd">
+  <div><h3>Grep som går igjen</h3><ul>
+   <li><b>Kappen uten helten</b>: som ramme, som bånd mellom seksjoner, eller et hjørne som stikker inn. Sparsomt. <span class="st b">bestemt som retning</span></li>
+   <li><b>Fart</b>: blekkstreker og en dobbelttrykket, forskjøvet plate. Aldri digital uskarphet.</li>
+   <li><b>Stiplet rute</b> betyr «dette kommer til oss». <b>Prikket linje</b> betyr «bare avstand». Vi later ikke som.</li>
+   <li><b>Stempler</b>: poststempelet (<a href="#kapittel-3">kapittel 3</a>) og dommene på globusen: Ekte nøtt, Ikke nøtt, Omstridt, Ingrediens.</li>
+   <li><b>Trykket registrerer seg selv</b>: fargeplatene glir på plass når noe velges.</li>
+   <li><b>Skumringsglød</b> bare på kanten som får sol, øverst til venstre.</li>
+  </ul></div>
+  <div><h3>Steder og ting</h3><ul>
+   <li>Oslofjorden: øyer, svaberg, seilbåter, furu og gran, røde og hvite naust.</li>
+   <li>Kjøkken fra 1955–1975: emaljegryter, telefon med nummerskive, radio, vaffeljern. <span class="st b">bestemt</span></li>
+   <li>Nøtteknekkeren i oransje, fra bruktbutikken. <span class="st b">bestemt</span></li>
+   <li>Sirenen og alarmen fra logoen.</li>
+   <li>Høyt skrått fugleperspektiv, 30–45° over horisonten, så himmelen gir plass til tekst. <span class="st f">forslag</span></li>
+  </ul></div>
+  <div class="nei"><h3>Aldri</h3><ul>
+   <li>Romalder, raketter, hjelmer.</li>
+   <li>Airbrush, glans, 3D-render.</li>
+   <li>Tegneserie-skrift. Bildet er retro, skriften er nå (<a href="#kapittel-6">kapittel 6</a>).</li>
+   <li>Brødtekst inni illustrasjonen.</li>
+   <li>AI-tegnede bokstaver. Bytt alltid til ekte logo.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="s7-ingred"><div class="w">
+ <span class="sec-nr">7.7</span>
+ <h2>Ingrediensene</h2>
+ <p class="ingress">Hver ingrediens har en tegning som en plate fra feltguiden: botanisk, tre kvart forfra, lys fra øvre venstre. Her er de tolv som er i glassene i dag. I alt ligger 60 slike tegninger i prosjektet, de fleste til globusen.</p>
+ <p><span class="st a">åpent</span> Tegningene har myk skygge, ikke flate farger, blekkontur og raster. De følger altså lyset, men ikke trykkstabelen i 7.2. Se spørsmål 6.</p>
+ <div class="g7-ing" id="s7-ing"></div>
+ <ul style="margin-top:16px">
+  <li><b>Botanisk ærlig.</b> Mandel med groper i skallet, hasselnøtt med hylster, cashew nyreformet, pistasj med delt skall. <span class="st f">forslag</span></li>
+  <li><b>Samme vinkel for alle:</b> tre kvart forfra, lys fra øvre venstre.</li>
+  <li><b>Samme kvadrat</b>, så de kan stå på rad.</li>
+  <li>Aksentfargen kommer bare som en drypp eller en bakgrunnsskive, aldri malt på nøtta.</li>
+ </ul>
+</div></section>
+
+<section id="s7-ikon"><div class="w">
+ <span class="sec-nr">7.8</span>
+ <h2>Ikoner</h2>
+ <p class="ingress">To nivåer, fordi korn og raster blir grøt i små størrelser.</p>
+ <div class="ty-tre">
+  <article class="ty-kort"><div class="ty-aa rec">1</div><h3>Ikon · under 96 px</h3><p>Ren SVG på et 48 × 48-rutenett med 4 px luft. Strek 2,5 px, runde ender, i brunt. Én flat fyllfarge forskjøvet 1,5 px ned mot høyre: den eneste trykkfeilen. Ingen raster, intet korn. Blekket er <code>currentColor</code>, så nettsiden kan farge det.</p><span class="st f">forslag</span></article>
+  <article class="ty-kort"><div class="ty-aa rec">2</div><h3>Illustrasjon · 96 px og opp</h3><p>Full trykkstabel fra 7.2: Helt Nøtta, landskapene, globusen.</p><span class="st f">forslag</span></article>
+ </div>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Verdi</th><th>Idé til ikon</th></tr></thead>
+  <tbody id="s7-ikon-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px"><span class="st a">åpent</span> Ingen ikoner er tegnet ennå. Alle skal tegnes som ett sett, aldri ett om gangen.</p>
+</div></section>
+
+<section id="s7-atlas"><div class="w">
+ <span class="sec-nr">7.9</span>
+ <h2>Atlaset og feltguiden</h2>
+ <p class="ingress">To bøker fra samme hylle. Globusen er et skoleatlas fra 1965. Alt levende som ikke er Helt Nøtta, tegnes som plater fra en feltguide fra samme år.</p>
+ <dl class="fakta">
+  <div><dt>Atlaset</dt><dd>Tittelkartusj øverst til venstre: «Skoleatlas for nøtt-nød · Målestokk 1 : ∞». Et innfelt kart av Oslofjorden med ekte kystlinje og sirenen på Vinterbro. Landplaten forskjøvet, stempler per oppslag.</dd></div>
+  <div><dt>Feltguiden</dt><dd>Bier, ekorn, fugler og andre skapninger: ærlige, voksne, uten ansikt eller personlighet. Helt Nøtta er den eneste figuren som handler. <span class="st f">forslag, ikke motsagt</span></dd></div>
+  <div><dt>Hvorfor</dt><dd>Begge er bøker man lærte av hjemme og på skolen. <span class="st f">forslag</span> Det er vår lesning av «shout out to family».</dd></div>
+ </dl>
+</div></section>
+
+<section id="s7-eksport"><div class="w">
+ <span class="sec-nr">7.10</span>
+ <h2>Filer og navn</h2>
+ <p class="ingress">Ett navnemønster for alt som tegnes: <code>nan-&lt;type&gt;-&lt;emne&gt;-&lt;variant&gt;-&lt;størrelse&gt;.&lt;ending&gt;</code>. Type er <code>ill</code>, <code>ico</code>, <code>stk</code>, <code>hero</code> eller <code>bg</code>.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Bruk</th><th>Format</th><th>Krav</th></tr></thead>
+  <tbody id="s7-eks-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px"><span class="st f">forslag</span> Fra kodeksen. Ingrediensene følger allerede mønsteret: <code>nan-ill-mandel-160.webp</code>.</p>
+</div></section>
+
+<section id="s7-sjekk"><div class="w">
+ <span class="sec-nr">7.11</span>
+ <h2>Før noe sendes</h2>
+ <p class="ingress">Kryss av. Sjekklisten husker ingenting. Den er for deg, her og nå.</p>
+ <ul class="g7-liste" id="s7-liste"></ul>
+ <p class="mono" id="s7-teller" aria-live="polite" style="font-size:13px;color:var(--soft)"></p>
+</div></section>
+
+<section id="s7-apne"><div class="w">
+ <span class="sec-nr">7.12</span>
+ <h2>Åpne spørsmål om det grafiske</h2>
+ <ol class="apne">
+  <li><div>Hva betyr «family» her: deres familie, kundens, eller begge?<small>Svaret bestemmer om arven i 7.1 handler om dere, eller om det kunden kjenner igjen fra sitt eget kjøkken.</small></div></li>
+  <li><div>Hvilke verdier for korn, raster og forskyvning låses (7.5)?</div></li>
+  <li><div>Nesodden: kodeksen har halvøyas silhuett og Nesoddbåten som bestemte motiver, men firmaet er på Vinterbro og merket sier «ved Oslofjorden». Beholde Nesodden, bytte til Nesset og Vinterbro, eller bare Oslofjorden?<small>Kodeksen er eldre enn avklaringen om stedene 17.12.</small></div></li>
+  <li><div>Godtar dere to nivåer ikoner (7.8), og hvem tegner settet?</div></li>
+  <li><div>Er ikonideene i 7.8 de riktige verdiene å vise?</div></li>
+  <li><div>Ingrediensene: skal de forbli feltguide-plater med myk skygge, eller trykkes om med flate farger, blekk og raster som resten?<small>Feltguiden i 7.9 kan være grunnen til at de ser annerledes ut. Det er vår lesning, ikke en beslutning.</small></div></li>
+ </ol>
+</div></section>

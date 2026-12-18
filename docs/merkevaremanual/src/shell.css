@@ -237,3 +237,23 @@
 .id-rad .mono{font-size:12px;color:var(--soft)}
 .id-rad .nei{background:light-dark(#fbeeea,#2a1612)}.id-rad .ja{background:light-dark(#eef4ea,#16201a);border:2px solid light-dark(#7fa233,#8fb84a)}
 @media (max-width:760px){.id-rad{grid-template-columns:1fr}}
+/* Kapittel 7 · Grafisk system */
+.g7-sitater{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px}
+.g7-sitater q{font:600 clamp(17px,1.7vw,20px)/1.3 "Recoleta",Georgia,serif}
+.g7-demo{margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#FBF7F3}
+.g7-demo svg{display:block;width:100%;height:auto}
+.g7-knapper{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--bg);border-top:1px solid var(--line)}
+.g7-knapper button{font:500 13px "DM Mono",monospace;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:line-through;opacity:.6}
+.g7-knapper button[aria-pressed="true"]{background:var(--ink);color:var(--bg);text-decoration:none;opacity:1;box-shadow:2px 2px 0 var(--or)}
+.g7-knapper button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.g7-blekk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.g7-farge{display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;text-align:left;padding:8px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;font:inherit}
+.g7-farge i{grid-row:span 3;width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(27,17,8,.25)}
+.g7-farge b{font-size:14.5px}.g7-farge small{font-size:12.5px;color:var(--soft)}.g7-farge code{font:500 11.5px "DM Mono",monospace;color:var(--soft)}
+.g7-ing{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-top:16px}
+.g7-ing figure{margin:0;background:#FBF7F3;border:1px solid var(--line);border-radius:12px;padding:10px 8px 8px;text-align:center}
+.g7-ing img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.g7-ing figcaption{font:500 12px "DM Mono",monospace;color:#5A3A1C;margin-top:4px}
+.g7-liste{list-style:none;padding:0;margin:14px 0 8px}
+.g7-liste li{border-top:1px solid var(--line);padding:10px 0;font-size:16px}
+.g7-liste input{width:18px;height:18px;margin-right:8px;accent-color:var(--or);vertical-align:-3px}
