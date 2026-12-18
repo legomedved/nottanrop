@@ -1,7 +1,7 @@
 /* N\u00f8ttanrop \u00b7 Merkevaremanual (staging). Generert av build.mjs \u2014 ikke rediger for h\u00e5nd. */
 (function () {
   var me = document.currentScript;
-  var base = me && me.src ? me.src.replace(/webflow\/merkevaremanual\/manual\.js.*$/, "docs/merkevaremanual/") : "";
+  var base = window.__nanMMBase || (me && me.src ? me.src.replace(/webflow\/merkevaremanual\/manual\.js.*$/, "docs/merkevaremanual/") : "");
   if (!document.querySelector('link[data-nan-mm-fonts]')) {
     var l = document.createElement("link");
     l.rel = "stylesheet"; l.setAttribute("data-nan-mm-fonts", "");

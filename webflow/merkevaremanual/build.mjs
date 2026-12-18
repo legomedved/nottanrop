@@ -24,7 +24,7 @@ const css = styles
 const out = `/* Nøttanrop · Merkevaremanual (staging). Generert av build.mjs — ikke rediger for hånd. */
 (function () {
   var me = document.currentScript;
-  var base = me && me.src ? me.src.replace(/webflow\\/merkevaremanual\\/manual\\.js.*$/, "docs/merkevaremanual/") : "";
+  var base = window.__nanMMBase || (me && me.src ? me.src.replace(/webflow\\/merkevaremanual\\/manual\\.js.*$/, "docs/merkevaremanual/") : "");
   if (!document.querySelector('link[data-nan-mm-fonts]')) {
     var l = document.createElement("link");
     l.rel = "stylesheet"; l.setAttribute("data-nan-mm-fonts", "");
@@ -64,4 +64,6 @@ ${scripts.map(s => s.replace(/\.observe\(document,/g, ".observe(document.__root,
 // ASCII-trygg: tegnsettet til verten spiller ingen rolle.
 const ascii = out.replace(/[\u0080-\uffff]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
 fs.writeFileSync(path.join(here, "manual.js"), ascii);
+// Same bundle as text: jsDelivr refuses .js files from this repo (package over 50 MB) but serves text files. The page loader fetches this one.
+fs.writeFileSync(path.join(here, "manual.txt"), ascii);
 console.log("manual.js", out.length, "bytes");
