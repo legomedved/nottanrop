@@ -1,0 +1,234 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@id": "https://www.nottanrop.no/faq#webpage",
+   "@type": "FAQPage",
+   "breadcrumb": {
+    "@id": "https://www.nottanrop.no/faq#breadcrumb"
+   },
+   "description": "Svar om ingredienser, holdbarhet, allergener, forhandlere og bærekraft.",
+   "inLanguage": "nb-NO",
+   "isPartOf": {
+    "@id": "https://www.nottanrop.no/#website"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja — og vi er aktivt på jakt etter de rette stedene. Vi passer best i helsekostbutikker, delikatessehandler, kaffebarer og lokale matmarkeder der kundene er vant til å lese bakpå glasset. Ta kontakt på nøttanrop.no eller ring 929 70 305 . Vi svarer raskt."
+     },
+     "name": "Kan vi ta inn Nøttanrop i vår butikk?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Per 100g, omtrentlige verdier basert på råvaresammensetning: Mandelykke: Energi 596 kcal | Fett 52,3g (mettet 4,1g) | Karbo 20,9g | Sukker 4,9g | Fiber 10,9g | Protein 20,9g | Salt 0,34g. Høy vitamin E, kalsium og magnesium. Sunntella: Energi 643 kcal | Fett 56,8g (mettet 4,8g) | Karbo 12,7g | Sukker 10,3g | Fiber 9,7g | Protein 14,9g | Salt 0,22g. Vitamin E, mangan og flavonoider fra kakao. Cashewdrøm: Energi 613 kcal | Fett 50,7g (mettet 28,9g) | Karbo 22,9g | Sukker 11,2g | Fiber 8,8g | Protein 11,8g | Salt 0,19g. Kobber, sink, magnesium og MCT fra kokos. Nøyaktige verdier fastsettes ved laboratorieanalyse. Disse tallene er basert på råvareprofiler og vil oppdateres ved sertifisert analyse."
+     },
+     "name": "Hva er næringsinnholdet per 100g for hvert produkt?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ingenting mystisk. Slik ser en batch ut: Råvarer velges — vi jobber med leverandører vi stoler på. Mandler fra California, hasselnøtter fra Tyrkia, cashew fra Vietnam, kokos fra Sri Lanka. Ristet for hånd — nøttene ristes sakte i ovn. Tid og temperatur er alt. For mye varme ødelegger oljen. For lite gir flat smak. Kjølt ned — varme nøtter inn i en blender gir separasjon. Vi venter. Malt til smør — i batcher, ikke industri. Konsistensen justeres manuelt. Ingen stabilisatorer trenger å holde alt sammen. Smakt, justert, godkjent — Barbora er kvalitetssjef. Det er ikke en tittel. Det er en funksjon. Fylt på glass, forseglet, merket — batchnummer, dato, produkt. Klar for levering."
+     },
+     "name": "Hvordan lages Nøttanrop — steg for steg?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi bytter til nye, bedre glass, og de kommer i nye størrelser: 100 g, 250 g, 400 g og 700 g. Til de gamle glassene (85, 230 og 350 g) er tomme, selger vi begge deler. Derfor ser du så mange størrelser akkurat nå. Det er en overgang, ikke et system. Mandelykke: 100 g — 89 kr | 250 g — 129 kr | 400 g — 199 kr | 700 g — 329 kr. Sunntella: 100 g — 109 kr | 250 g — 159 kr | 400 g — 249 kr | 700 g — 409 kr. Cashewdrøm: 100 g — 99 kr | 250 g — 149 kr | 400 g — 229 kr. Cashewdrøm med jordbær / med matcha: 100 g — 119 kr | 250 g — 179 kr. Pistasjel: 100 g — 189 kr | 250 g — 309 kr. Gamle glass, så lenge de varer: Mandelykke 85 g — 79 kr, 350 g — 179 kr. Sunntella 85 g — 89 kr, 230 g — 149 kr, 350 g — 219 kr. Cashewdrøm 85 g — 84 kr, 230 g — 139 kr, 350 g — 209 kr. Cashewdrøm med jordbær 85 g — 99 kr. 100 g er for å smake seg fram. 700 g er for dem som allerede vet."
+     },
+     "name": "Hva koster produktene, og hvilke størrelser finnes?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Du finner oss på vår nettbutikk på nøttanrop.no , og på utvalgte markeder rundt Nesodden og Drøbak. Vi jobber med å komme inn i helsekostbutikker — følg oss på Instagram for oppdateringer. Du kan også ringe oss direkte på 929 70 305 — det er meningen."
+     },
+     "name": "Hvor kan jeg kjøpe Nøttanrop?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nøttanrop er laget av Lego og Barbora , på Nesodden. Det startet med Barbaras mandelsmør — laget hjemme, delt som gaver. Folk begynte å si «dette redder dagen». Vi tok dem på ordet. Nøttanrop ble til. Vi lager fremdeles alt for hånd, i små batcher, med full kontroll på hvert eneste steg."
+     },
+     "name": "Hvem lager Nøttanrop — og hvor?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Alle tre produktene er 100% plantebaserte og veganske . De inneholder verken melk, egg, gluten eller soya. Mandelykke, Sunntella og Cashewdrøm er laget i et lokale som håndterer nøtter — og derfor er de ikke egnet for personer med alvorlig treallergi . Nøtteallergi er en nøtt-nød vi tar på alvor."
+     },
+     "name": "Er produktene veganske og allergivennlige?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ikke ennå, og vi sier det rett ut. Vi bruker 100% plantebaserte ingredienser uten tilsetningsstoffer, og Debio-sertifisering er målet for 2027. Sertifisering koster, og vi er en liten håndverksprodusent i vekst. Det vi kan garantere allerede nå: ingen palmeolje, ingen E-stoffer, ingen lureri."
+     },
+     "name": "Er produktene økologiske?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mandelykke inneholder kun to ingredienser: ristede mandler og havsalt . Ingenting annet. Ingen palmeolje, ingen tilsatte sukker, ingen emulgatorer. Du kan lese hele etiketten på tre sekunder — og forstå den."
+     },
+     "name": "Hva er Mandelykke laget av?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi er ærlige om at vi er i starten. Slik ser veikartet ut: Nå: Ingen palmeolje, ingen E-stoffer, plantebasert, glass som kan brukes igjen. 2025: Glassbeholder som standard, lokale leveranser til fots/sykkel der mulig. 2027: Debio-sertifisering. Økologisk, med merket på glasset. Senere: Klimakalkulasjon per batch, kompensasjonstiltak, lokale nøttleverandører utforskes."
+     },
+     "name": "Hva er Nøttanrops plan for bærekraft fremover?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mandler er blant nøttene med høyest proteininnhold — 21g per 100g — og et gunstig fettmønster for vedvarende energi. Mandelykke er ikke et proteinpulver, og vi markedsfører den ikke som et. Men to skjeer på havregrøten om morgenen er et ærlig bidrag til en god dag — trening eller ikke."
+     },
+     "name": "Er Mandelykke bra for trening og muskler?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "På Nesodden , utenfor Oslo. Det er ikke et stort produksjonslokale. Det er et kjøkken med intensjon, nøye utstyr og to mennesker som vet hva de vil ha ut av en nøtt. Vi skalerer gradvis — men vi skalerer ikke bort det som gjør produktet godt."
+     },
+     "name": "Hvor produseres Nøttanrop?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fordi nøtter koster det de koster — og vi ikke fortynner dem med billig fyll. Et 250 g-glass Mandelykke inneholder 250 g rene mandler. Ingenting er strukket ut, ingen palmeolje, ingen vann. Du betaler for nøtten, ikke for pakningsprosessen. Mandelkurs på verdensmarkedet svinger. Vi er ærlige om det."
+     },
+     "name": "Hvorfor er nøttepålegg dyrere enn vanlig pålegg?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Vår Gledespakke (3 glass) er laget nettopp for dette. Vi tilbyr også bedriftsbestillinger og tilpassede gaveesker — kontakt oss på nøttanrop.no eller ring 929 70 305 . En nøtt-nød trenger ikke vente på pakkeleveringen."
+     },
+     "name": "Tilbyr dere bedriftsbestillinger eller gaver?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nøtt = nøtt. Anrop = et rop, et kall — eller en telefon man ringer. Som i: ved nøtt-nød, ring oss. Det er en leken referanse til nødnummer-estetikken vi elsker — og en måte å si at vi er her, for den alvorlige hverdagssulten. Et pålegg trenger ikke å ta seg selv høytidelig. Men det bør smake godt."
+     },
+     "name": "Hva betyr «Nøttanrop»?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nei — men vi forstår spørsmålet. Sunntella er et håndlaget hasselnøtt- og kakao-pålegg. Den inneholder hasselnøtter, kakao, rørsukker og salt . Ingen palmeolje, ingen kunstige smaker, ingen melk. Nutella er industrimat. Sunntella er mat."
+     },
+     "name": "Er Sunntella det samme som Nutella?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi vil gjøre håndlaget nøttepålegg til en naturlig del av norske frokostbord. Ikke som en nisjekuriositert, men som et ærlig, tilgjengelig alternativ til det kunstige. Vi begynner lokalt — Nesodden, Drøbak, Oslo — og vi vokser i det tempoet som lar oss beholde det som gjør produktet verdt å kjøpe: håndverk, humor og fullstendig ærlighet om hva som er i glasset."
+     },
+     "name": "Hva er Nøttanrops visjon fremover?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Glasset er laget for å brukes igjen — til krydder, syltetøy, blyanter, eller et nytt glass Nøttanrop du fyller selv om vi en dag tilbyr det. Lokket er metall og kildesorteres. Vi valgte glass over plast av én grunn: vi ville ikke pakke ekte mat i noe midlertidig."
+     },
+     "name": "Emballasjen — er glasset gjenbrukbart?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I avgrensede geografiske områder — ja, det er noe vi kan diskutere for de rette partnerne. Vi er på Nesodden. En Drøbak-butikk og en Ski-butikk er ulike markeder. Ta samtalen med oss — vi finner en modell som fungerer."
+     },
+     "name": "Tilbyr dere eksklusivitetsavtaler?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sunntella inneholder rørsukker — omtrent 10g per 100g. Det er langt under Nutella (57g/100g), men det er ikke null. Vi bruker den mengden kakao krever for å ikke smake medisin. Vi skjuler det ikke. En porsjon på 20g gir ca. 2g sukker — om det er dramatisk avgjør du selv."
+     },
+     "name": "Inneholder Sunntella mye sukker?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fordi vi ikke tilsetter stabilisatorer. Et lag olje på toppen er et godt tegn — det betyr at glasset inneholder det det skal, og ingenting annet. Rør forsiktig fra bunnen opp. Oppbevar gjerne opp-ned de første gangene. Du lærer det fort."
+     },
+     "name": "Hvorfor skiller oljen seg i glasset?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja — Gledespakken er vår innebygde volumrabatt. Tre glass for prisen av litt under tre. For større ordrer (bedrift, gaveinnkjøp, arrangementer) er det bare å ta kontakt — vi finner noe som fungerer for begge parter."
+     },
+     "name": "Tilbyr dere rabatt ved kjøp av flere glass?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cashewdrøm inneholder cashewnøtter, kokosmasse, rørsukker og salt . Kokosen er ikke et tilsetningsstoff — den er en av de fire ingrediensene, og gir pålegget sin cremete, litt tropiske karakter. Et stille pålegg. For de rolige øyeblikkene."
+     },
+     "name": "Hva er i Cashewdrøm — og er kokosen naturlig?"
+    },
+    {
+     "@type": "Question",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vi kan ikke dyrke mandler på Nesodden. Det vet vi. Men vi kan velge råvarer vi kjenner opprinnelsen til, og styre unna de billigste kanalene der sporbarheten er uklar. Mandler — California Hasselnøtter — Tyrkia Cashew — Vietnam Pistasj — Iran Kokos — Sri Lanka Kakaopulver — Brasil Jordbær — Slovakia Matcha — Japan Havsalt — Italia Kokossukker og rørsukker — Brasil Vi jobber mot å kunne dokumentere hele kjeden — og vi oppdaterer dette svaret når vi er kommet lenger."
+     },
+     "name": "Hvor kommer nøttene fra — og velger dere leverandører bevisst?"
+    }
+   ],
+   "name": "Spørsmål og svar",
+   "publisher": {
+    "@id": "https://www.nottanrop.no/#organization"
+   },
+   "url": "https://www.nottanrop.no/faq"
+  },
+  {
+   "@id": "https://www.nottanrop.no/faq#breadcrumb",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "item": "https://www.nottanrop.no/",
+     "name": "Hjem",
+     "position": 1
+    },
+    {
+     "@type": "ListItem",
+     "item": "https://www.nottanrop.no/faq",
+     "name": "Spørsmål og svar",
+     "position": 2
+    }
+   ]
+  }
+ ]
+}

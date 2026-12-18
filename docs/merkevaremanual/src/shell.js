@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","15.7 Godkjent av Lego, alle fire gruppene. Ti FAQ-svar er lagt inn i Webflow, svaret om trening er arkivert, og de strukturerte dataene på FAQ-siden er skrevet om til de nye tekstene. Alt ligger på staging. nottanrop.no er ikke publisert. Gamle tekster er lagret i webflow/faq/."],
  ["18.12.2026","15.7 Utkast til ti FAQ-svar i fire grupper: stedet, helse og protein, andre merker, og ordet. Dagens tekst er beholdt der den ikke bryter en regel. Ett svar foreslås tatt ned. Ingenting er lagt inn i Webflow før Lego sier ja."],
  ["18.12.2026","Kapittel 15 · Kundereisen. Sju steg, fire veier inn og telefonen som går gjennom alt. FAQ-en på nettstedet er lest: ni steder der den sier noe annet enn glasset eller manualen, blant dem Nesodden, 100 g mot 120 g, kjølig mot romtemperatur, et svar om trening og protein, et konkurrentnavn og ordet økologisk. Ingenting på nettsiden er endret. Ti funn, sju spørsmål."],
  ["18.12.2026","12.6 Strekkoden: alle 70 glass og 12 gaveesker får GTIN (Legos svar). Lista med alle 82 ligger i art/etiketter-v8/gtin.csv, og motoren leser numrene derfra. 3 finnes, 79 hentes hos GS1 Norge."],

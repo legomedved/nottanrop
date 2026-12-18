@@ -53,14 +53,14 @@ g("s15-etter-tre").innerHTML=[
 
 /* 15.6 · sprik */
 g("s15-sprik-tab").innerHTML=tr([
- ["<b>Hvor det lages</b>","FAQ: produsert «På Nesodden» (to svar), og «Vi er på Nesodden» (to til). At merket startet der, står fast.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","«Ved Oslofjorden» i alle tre svarene."],
+ ["<b>Hvor det lages</b>","FAQ: produsert «På Nesodden» (to svar), og «Vi er på Nesodden» (to til). At merket startet der, står fast.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","Lagt inn: «ved Oslofjorden» i alle fire svarene. "+B],
  ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego bekrefter vekten. Så rettes den andre."],
  ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
  ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
  ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten."],
- ["<b>Helse og protein</b>","FAQ: et eget svar om trening og muskler, protein per 100 g, og vitaminer og mineraler i næringssvaret.","Manualen: ingen løfter om helse eller protein. Tabellen snakker (<a href=\"#kunden\">1</a>, <a href=\"#s10-aldri\">10</a>).","Svaret om trening tas ned. Næringssvaret viser tabellen, uten ord rundt."],
- ["<b>Konkurrenter</b>","FAQ: et annet merke nevnes ved navn i to svar om Sunntella.","Manualen: vi nevner aldri andre merker.","Svarene skrives om uten navnet."],
- ["<b>Ordet økologisk</b>","FAQ: i spørsmålet «Er produktene økologiske?» og i veikartet for 2027.","Manualen: ordet brukes ikke, heller ikke kortformene.","Lego avgjør om spørsmålet skal besvares på nettsiden i det hele tatt."],
+ ["<b>Helse og protein</b>","FAQ: et eget svar om trening og muskler, protein per 100 g, og vitaminer og mineraler i næringssvaret.","Manualen: ingen løfter om helse eller protein. Tabellen snakker (<a href=\"#kunden\">1</a>, <a href=\"#s10-aldri\">10</a>).","Lagt inn: svaret om trening er arkivert, næringssvaret viser bare tabellen. "+B],
+ ["<b>Konkurrenter</b>","FAQ: et annet merke nevnes ved navn i to svar om Sunntella.","Manualen: vi nevner aldri andre merker.","Lagt inn: begge svarene uten navnet. "+B],
+ ["<b>Ordet økologisk</b>","FAQ: i spørsmålet «Er produktene økologiske?» og i veikartet for 2027.","Manualen: ordet brukes ikke, heller ikke kortformene.","Lagt inn: «Er produktene sertifisert?», og ordet er ute av veikartet. "+B],
  ["<b>Navnet på gaven</b>","FAQ og kapittel 1: Gledespakken.","Kapittel 12 og 14: gaveesken. Esken selv: Helt Nøtta.","Ett navn til kunden. Gledespakken, hvis det låses (<a href=\"#gaver\">1</a>)."]]);
 
 
@@ -110,7 +110,7 @@ const UT=[
    ny:"… 2027: Debio-sertifisering, med merket på glasset …",
    sam:"",hva:"Ett ord tas ut. (Linja «2025: Glassbeholder som standard …» står i fortid og bør også ses på.)"}]]];
 const kopi=t=>t.replace(/"/g,"&quot;");
-g("s15-utkast-liste").innerHTML=UT.map((gr,i)=>`<article class="g15-gruppe"><h3><span class="mono" style="color:var(--or)">${"ABCD"[i]}</span> ${gr[0]}</h3><p style="color:var(--soft)">${gr[1]}</p>${gr[2].map(u=>`<div class="g15-svar"><h4>${u.q} <span class="st ${u.gjor==="ta ned"?"a":"f"}">${u.gjor==="ta ned"?"ta ned":"utkast"}</span></h4>
+g("s15-utkast-liste").innerHTML=UT.map((gr,i)=>`<article class="g15-gruppe"><h3><span class="mono" style="color:var(--or)">${"ABCD"[i]}</span> ${gr[0]}</h3><p style="color:var(--soft)">${gr[1]}</p>${gr[2].map(u=>`<div class="g15-svar"><h4>${u.q} <span class="st b">${u.gjor==="ta ned"?"arkivert":"godkjent"}</span></h4>
 <div class="g15-par"><div><small class="mono">I dag</small><p class="g15-idag">${u.idag}</p></div><div><small class="mono">Utkast</small>${u.ny?`<p class="g8-prompt" data-copy="${kopi(u.ny)}">${u.ny.replace(/\n/g,"<br>")}</p>`:`<p class="g15-idag">Avpubliseres. Ingen ny tekst.</p>`}${u.sam?`<p class="mono" style="font-size:12px;margin-top:6px">Sammendrag: ${u.sam}</p>`:""}</div></div>
 <p style="font-size:14px;margin-top:6px"><b>Hva endres:</b> ${u.hva}</p><p class="mono" style="font-size:11px;color:var(--soft)">Webflow-id ${u.id}</p></div>`).join("")}</article>`).join("");
 
@@ -128,10 +128,10 @@ g("s15-sjekkliste").innerHTML=["Finn oss på Instagram og klikk deg til nettside
 
 /* 15.9 · funn */
 g("s15-funn-tab").innerHTML=tr([
- ["FAQ-en sier Nesodden.","Kunden får to steder. Manualen sier Vinterbro og ved Oslofjorden."],
- ["FAQ-en har et svar om trening og protein.","Det bryter regelen om ingen helseløfter. Bør tas ned først."],
- ["FAQ-en nevner et annet merke ved navn.","Bryter regelen om aldri å nevne konkurrenter."],
- ["FAQ-en bruker ordet økologisk.","Bryter ordregelen, selv om svaret er ærlig om at vi ikke er det."],
+ ["FAQ-en sa Nesodden.","Rettet til ved Oslofjorden 18.12.2026. Ligger på staging, ikke live ennå."],
+ ["FAQ-en hadde et svar om trening og protein.","Arkivert 18.12.2026. Borte fra staging, fortsatt live til neste publisering."],
+ ["FAQ-en nevnte et annet merke ved navn.","Rettet 18.12.2026, også i de strukturerte dataene for søkemotorer. Ikke live ennå."],
+ ["FAQ-en brukte ordet økologisk.","Rettet 18.12.2026. Ikke live ennå."],
  ["FAQ-en sier 100 g, etiketten 120 g.","Det minste glasset har to vekter. Priser står på 100 g."],
  ["Åpnet glass: kjølig eller romtemperatur?","Glasset og nettsiden gir motsatte råd."],
  ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte."],
@@ -144,7 +144,7 @@ g("s15-sp").innerHTML=[
  "Er det minste nye glasset 100 g eller 120 g?",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?",
- "Godkjenner du utkastene i 15.7, gruppe for gruppe? Da legger jeg dem inn i Webflow, og du publiserer når du vil.",
+ "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.",
  "Hva koster frakten, og hva sier vi om retur?",
  "Skal anmeldelsene publiseres?",
  "Skal telefonsvareren lages, og hvem leser den inn?"].map(x=>`<li><div>${x}</div></li>`).join("");
