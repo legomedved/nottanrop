@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
 const P = require("./produkter");
+const GTIN = require("./gtin"); // gtin.csv er kilden for alle strekkoder
 
 const DIR = __dirname, ROOT = path.join(DIR, "..", "..");
 // UTKAST=1: the front-budget draft for the shelf sizes (Lego 16 Dec: 250/400 g lead with clean, reliable, really good product)
@@ -81,7 +82,7 @@ function etikett(id, p, gram, HC) {
   const s = STR[gram], k = klasse(s.h);
   const scene = path.join(DIR, "scener", `${id}.webp`);
   const sticker = path.join(ROOT, "carousel/art/notter", `nan-ill-${p.sticker}-512.webp`);
-  const gtin = p.gtin && p.gtin[gram];
+  const gtin = GTIN.hent(`${id}:${gram}`);
   // type sizes in mm (EU 1169/2011: x-height ≥ 1.2 mm on labels ≥ 80 cm², ≥ 0.9 mm below; DM Sans x-height ≈ 0.5 em)
   const T = { hoy: { body: 2.75, navn: 18, smak: 10, mono: 2.0 }, mid: { body: 2.5, navn: 12.5, smak: 7, mono: 1.8 },
               lav: { body: 2.3, navn: 7.6, smak: 4.8, mono: 1.6 }, stripe: { body: 1.95, navn: 5.6, smak: 3.6, mono: 1.4 } }[k];

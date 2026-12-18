@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","12.6 Strekkoden: alle 70 glass og 12 gaveesker får GTIN (Legos svar). Lista med alle 82 ligger i art/etiketter-v8/gtin.csv, og motoren leser numrene derfra. 3 finnes, 79 hentes hos GS1 Norge."],
  ["18.12.2026","14.5 Flyplasspakken: selges på flyplassen, etter sikkerhetskontrollen (Legos svar). Da holder glassene vi har. Det som haster nå er strekkoden på gaveesken."],
  ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Ni funn, sju spørsmål."],
  ["18.12.2026","Kapittel 13 · Digitalt. Lest direkte fra Webflow: 63 sider, sju variabelsamlinger, 25 komponenter og filene fra GitHub. Ni funn, blant dem 23 utkast fra malen, to produktmaler som svarer, og at Kastanjetta og Hjernetrim mangler i verdener. Ingenting på nettsiden er endret."],

@@ -46,7 +46,7 @@ module.exports = {
     opprinnelse: "Cashewnøtter fra Vietnam, jordbær fra EU",
     oppbevaring: "Oppbevares i romtemperatur, helst 18–22 °C, unna direkte sol. Vil du ha den fastere, sett den kaldt før servering.",
     sticker: "jordbaer",
-    gtin: { 120: "7090071940414", 250: "7090071940421", 400: "7090071940438" }, // from v8
+    // GTIN: se gtin.csv
   },
   matcha: {
     navn: "Cashewdrøm", smak: "matcha", betegnelse: "Cashew-kokoskrem med matcha for stille morgener.",

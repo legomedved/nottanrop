@@ -16,6 +16,7 @@ const font = (pkg, f) => url(path.join(ROOT, "node_modules/@fontsource", pkg, "f
 const recoletaFile = path.join(ROOT, "fonts-local", "Recoleta-SemiBold.otf"); // licensed, git-ignored
 const ill = (s) => url(path.join(ROOT, "carousel/art/notter", `nan-ill-${s}-512.webp`));
 
+const GTIN = require("./gtin"); // gtin.csv er kilden for alle strekkoder
 const B = 200, H = 100, RAMME = 3;
 const UTGAVER = {
   klassikere: { ramme: "#e0661c", key: "#8a3c12", plate: "#ffb07a", aks: "#e0661c", utgave: "",
@@ -118,7 +119,7 @@ b{font-weight:700}
 <div class="panel glass"><div class="head"><span>TRE GLASS I PAKKEN</span><span>3 × ${g} G</span></div><div class="body">${rader}
 <div class="adr">nottanrop.no · Nessetveien 75, 1407 Vinterbro<br>Ramen &amp; Pho AS · org.nr. 827 387 932</div></div></div>
 <img class="ekorn" src="${url(path.join(ROOT, "carousel/art/nan-ill-heltnotta-telefon-800.webp"))}">
-<div class="ean"><div class="dummy">${ean13("7090071000000")}</div><span class="mangler">GTIN mangler</span></div>
+<div class="ean">${GTIN.hent(`gave-${id}:${g}`) ? ean13(GTIN.hent(`gave-${id}:${g}`)) : `<div class="dummy">${ean13("7090071000000")}</div><span class="mangler">GTIN mangler</span>`}</div>
 <div class="vekt">3 × ${g} g</div>
 ${stempel}
 <div class="grain"></div>

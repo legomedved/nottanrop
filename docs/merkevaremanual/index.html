@@ -2282,8 +2282,25 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <h2>Strekkoden</h2>
  <div class="dd">
   <div><h3>Slik står den</h3><ul><li>EAN-13 i 80 % størrelse, 90 % på 700 g.</li><li>Dreid 90°, med strekene liggende, der etiketten er minst 30 mm høy. Motoren begrunner det med GS1s råd for buede pakninger. Det er ikke sjekket mot GS1 her.</li><li>På 120 g er etiketten for lav til en dreid kode. Høyre kolonne er bredere der.</li></ul></div>
-  <div><h3>Status</h3><ul><li>Bare Cashewdrøm jordbær har GTIN, for 120, 250 og 400 g.</li><li>Alle andre viser en blek plassholder med stempelet «GTIN mangler», så oppsettet ser ut som det blir.</li><li>Gaveesken har ingen strekkode.</li></ul></div>
+  <div><h3>Status</h3><ul><li>Bare Cashewdrøm jordbær har GTIN, for 120, 250 og 400 g. Alle tre har riktig kontrollsiffer.</li><li>Alle andre viser en blek plassholder med stempelet «GTIN mangler», så oppsettet ser ut som det blir.</li><li>Gaveesken har plassholderen også, ingen nummer.</li></ul></div>
  </div>
+ <h3 style="margin-top:24px">Bestemt 18.12.2026 <span class="st b">bestemt</span></h3>
+ <ul>
+  <li>Alle sju størrelser får nummer, i alle ti smaker: 70 glass.</li>
+  <li>Begge gaveeskene får nummer i alle seks størrelser: 12 esker. Hver utgave og størrelse er sin egen vare.</li>
+  <li>Til sammen 82 nummer. 3 finnes, 79 mangler.</li>
+  <li>Lego sjekker hos GS1 Norge hvor mange nummer serien gir, og tildeler dem der.</li>
+ </ul>
+ <h3 style="margin-top:24px">Én liste, to bruk</h3>
+ <p>Alle 82 varene står i <code>art/etiketter-v8/gtin.csv</code>: nøkkel, type, varenavn, nettoinnhold, innhold og en tom kolonne for nummeret. Den åpnes i Excel eller Numbers (semikolon). Den brukes til å registrere varene hos GS1, og motoren leser nummeret derfra rett inn på etiketten og gaveesken. Nummeret skrives bare én gang.</p>
+ <ol class="apne">
+  <li><div>Logg inn hos GS1 Norge. Se hvor mange nummer serien gir.<small>De tre som finnes har samme begynnelse, 709007194, og følger hverandre: …041, …042, …043. Det tyder på at de neste kommer i samme rekke. <span class="st a">antakelse</span></small></div></li>
+  <li><div>Registrer hver rad i lista hos GS1 og skriv nummeret inn i kolonnen «gtin».</div></li>
+  <li><div>Kjør <code>node art/etiketter-v8/gtin.js</code>. Den sjekker 13 siffer, kontrollsifferet og at ingen nummer brukes to ganger, og sier hvor mange som mangler.</div></li>
+  <li><div>Lag etikettene og gaveeskene på nytt. Plassholderen forsvinner der nummeret finnes.</div></li>
+  <li><div>Skann en utskrift med en mobil før noe trykkes i opplag.</div></li>
+ </ol>
+ <p style="margin-top:10px"><span class="st f">forslag</span> 120 g beholder EAN-13. Den får plass i dag (jordbær 120 g har ekte kode), så EAN-8 trengs ikke.</p>
 </div></section>
 
 <section id="s12-gave"><div class="w">
@@ -2309,12 +2326,12 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <span class="sec-nr">12.9</span>
  <h2>Åpne spørsmål om emballasjen</h2>
  <ol class="apne">
-  <li><div>GTIN for alle smaker og størrelser.<small>Bare jordbær 120, 250 og 400 g har nummer i dag.</small></div></li>
+  <li><div>GTIN for 79 varer: 67 glass og 12 gaveesker.<small>Bestemt at alle får nummer. Lego henter dem hos GS1 Norge (12.6).</small></div></li>
   <li><div>Næringsanalyse for Kastanjetta, Hjernetrim, Chillimangaro og Solbær.</div></li>
   <li><div>Godkjent opprinnelse for Kastanjetta, Chillimangaro og Solbær.</div></li>
   <li><div>Mål med linjal: det rette feltet på 400, 350 og 85 g, den flate toppen på begge lokkene, og skjørtet til forseglingen.</div></li>
   <li><div>Hvilket filformat vil trykkeriet ha, og hvordan trykkes metallrammen: egen spotfarge, folie eller noe annet?</div></li>
-  <li><div>Skal gaveesken ha strekkode, og skal 120 g bruke EAN-8?</div></li>
+  <li><div>Skal 120 g bruke EAN-8, eller holder EAN-13?<small>Forslaget er EAN-13 (12.6).</small></div></li>
  </ol>
 </div></section>
 
@@ -3528,13 +3545,13 @@ g("s14-gave-tab").innerHTML=tr([
  ["<b>Inni, øverst</b>","Takkekortet A6 (14.7), med plass til en håndskrevet hilsen fra giveren.",F],
  ["<b>Inni, rundt glassene</b>","Brunt silkepapir eller papirstrimler. Ingen plast.",F],
  ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 × 85 eller 3 × 120 g kan være en papirmansjett rundt tre glass i stedet for en eske.",F+" "+A],
- ["<b>Strekkode</b>","Gaveesken har ingen strekkode i dag.",A+" <a href=\"#s12-apne\">12</a>"]]);
+ ["<b>Strekkode</b>","Begge utgavene i alle seks størrelser får nummer. Ikke tildelt ennå.",B+" <a href=\"#s12-ean\">12.6</a>"]]);
 
 /* 14.5 · flyplass */
 g("s14-fly-tab").innerHTML=tr([
  ["<b>Hvor</b>","I en butikk etter sikkerhetskontrollen. Krever en forhandler på flyplassen. Hvem, er ikke bestemt.",B+" retningen · "+A+" hvem"],
  ["<b>Hva</b>","Gaveesken eller tre-pakken (14.4), med de glassene vi har. Ikke et nytt glass under 100 ml.",F],
- ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Gaveesken har ingen i dag, og bare Cashewdrøm jordbær har GTIN (<a href=\"#s12-apne\">12</a>). Dette må løses før flyplassen.",A],
+ ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Alle glass og begge gaveeskene i alle størrelser får nummer, 82 i alt. Lego henter dem hos GS1 Norge (<a href=\"#s12-ean\">12.6</a>).",B+" at alle får · "+A+" numrene"],
  ["<b>Hyllen</b>","Esken må stå alene på en fremmed hylle: navnet og smakene synlige forfra, ikke bare på baksiden.",F],
  ["<b>Språk</b>","Norsk og engelsk på esken. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>), så en turist som skanner QR-koden møter norsk.",F],
  ["<b>Bytte av fly</b>","En reisende som bytter fly kan måtte gjennom en ny kontroll. Forseglet pose fra butikken, og en linje om det på esken.",A]]);
@@ -3601,7 +3618,7 @@ g("s14-funn-tab").innerHTML=tr([
  ["QR-kortet er rosa og vi vet ikke hvor det peker.","Ett QR-kort, i krem, med lenke vi har bestemt."],
  ["Ingen kort, klistremerker eller stempler finnes, så vidt vi vet.","Det billigste stedet å begynne: poststempelet i gummi."],
  ["85 g-glasset er trolig 125 ml.","Ingen av glassene våre er trolig lov gjennom kontrollen. Derfor selges flyplasspakken etter den (Lego, 18.12.2026). Antakelse fra modellnavnet."],
- ["Flyplassen krever strekkode.","Gaveesken har ingen. Valget av flyplassen gjør strekkodespørsmålet i 12 til det som haster mest."],
+ ["Flyplassen krever strekkode.","Bestemt 18.12.2026: alle 82 varer får nummer. Lista ligger klar (12.6). Til numrene er inne, kan ingen butikk selge oss."],
  ["Nøtteknekkeren er et tegn som finnes i virkeligheten.","Den er det sterkeste rekvisittet boden har. Den bør alltid være med."],
  ["Ingen allergenlapp sett ved smaksprøvene.","Kan finnes uten å synes på bildene. Bør være skriftlig og synlig."]]);
 
@@ -3642,6 +3659,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","12.6 Strekkoden: alle 70 glass og 12 gaveesker får GTIN (Legos svar). Lista med alle 82 ligger i art/etiketter-v8/gtin.csv, og motoren leser numrene derfra. 3 finnes, 79 hentes hos GS1 Norge."],
  ["18.12.2026","14.5 Flyplasspakken: selges på flyplassen, etter sikkerhetskontrollen (Legos svar). Da holder glassene vi har. Det som haster nå er strekkoden på gaveesken."],
  ["18.12.2026","Kapittel 14 · Fysisk. Det vi har sett på bodbildene, tegnene kapittel 3 tillater på marked, merch og brev, en skisse av boden, gaveesken og tre-pakken, flyplasspakken med haken i håndbagasjen, fem stempler, tre kortformater, tre ting å bære og et trykkark. Nesten alt nytt er forslag. Ni funn, sju spørsmål."],
  ["18.12.2026","Kapittel 13 · Digitalt. Lest direkte fra Webflow: 63 sider, sju variabelsamlinger, 25 komponenter og filene fra GitHub. Ni funn, blant dem 23 utkast fra malen, to produktmaler som svarer, og at Kastanjetta og Hjernetrim mangler i verdener. Ingenting på nettsiden er endret."],

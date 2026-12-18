@@ -93,8 +93,25 @@
  <h2>Strekkoden</h2>
  <div class="dd">
   <div><h3>Slik står den</h3><ul><li>EAN-13 i 80 % størrelse, 90 % på 700 g.</li><li>Dreid 90°, med strekene liggende, der etiketten er minst 30 mm høy. Motoren begrunner det med GS1s råd for buede pakninger. Det er ikke sjekket mot GS1 her.</li><li>På 120 g er etiketten for lav til en dreid kode. Høyre kolonne er bredere der.</li></ul></div>
-  <div><h3>Status</h3><ul><li>Bare Cashewdrøm jordbær har GTIN, for 120, 250 og 400 g.</li><li>Alle andre viser en blek plassholder med stempelet «GTIN mangler», så oppsettet ser ut som det blir.</li><li>Gaveesken har ingen strekkode.</li></ul></div>
+  <div><h3>Status</h3><ul><li>Bare Cashewdrøm jordbær har GTIN, for 120, 250 og 400 g. Alle tre har riktig kontrollsiffer.</li><li>Alle andre viser en blek plassholder med stempelet «GTIN mangler», så oppsettet ser ut som det blir.</li><li>Gaveesken har plassholderen også, ingen nummer.</li></ul></div>
  </div>
+ <h3 style="margin-top:24px">Bestemt 18.12.2026 <span class="st b">bestemt</span></h3>
+ <ul>
+  <li>Alle sju størrelser får nummer, i alle ti smaker: 70 glass.</li>
+  <li>Begge gaveeskene får nummer i alle seks størrelser: 12 esker. Hver utgave og størrelse er sin egen vare.</li>
+  <li>Til sammen 82 nummer. 3 finnes, 79 mangler.</li>
+  <li>Lego sjekker hos GS1 Norge hvor mange nummer serien gir, og tildeler dem der.</li>
+ </ul>
+ <h3 style="margin-top:24px">Én liste, to bruk</h3>
+ <p>Alle 82 varene står i <code>art/etiketter-v8/gtin.csv</code>: nøkkel, type, varenavn, nettoinnhold, innhold og en tom kolonne for nummeret. Den åpnes i Excel eller Numbers (semikolon). Den brukes til å registrere varene hos GS1, og motoren leser nummeret derfra rett inn på etiketten og gaveesken. Nummeret skrives bare én gang.</p>
+ <ol class="apne">
+  <li><div>Logg inn hos GS1 Norge. Se hvor mange nummer serien gir.<small>De tre som finnes har samme begynnelse, 709007194, og følger hverandre: …041, …042, …043. Det tyder på at de neste kommer i samme rekke. <span class="st a">antakelse</span></small></div></li>
+  <li><div>Registrer hver rad i lista hos GS1 og skriv nummeret inn i kolonnen «gtin».</div></li>
+  <li><div>Kjør <code>node art/etiketter-v8/gtin.js</code>. Den sjekker 13 siffer, kontrollsifferet og at ingen nummer brukes to ganger, og sier hvor mange som mangler.</div></li>
+  <li><div>Lag etikettene og gaveeskene på nytt. Plassholderen forsvinner der nummeret finnes.</div></li>
+  <li><div>Skann en utskrift med en mobil før noe trykkes i opplag.</div></li>
+ </ol>
+ <p style="margin-top:10px"><span class="st f">forslag</span> 120 g beholder EAN-13. Den får plass i dag (jordbær 120 g har ekte kode), så EAN-8 trengs ikke.</p>
 </div></section>
 
 <section id="s12-gave"><div class="w">
@@ -120,11 +137,11 @@
  <span class="sec-nr">12.9</span>
  <h2>Åpne spørsmål om emballasjen</h2>
  <ol class="apne">
-  <li><div>GTIN for alle smaker og størrelser.<small>Bare jordbær 120, 250 og 400 g har nummer i dag.</small></div></li>
+  <li><div>GTIN for 79 varer: 67 glass og 12 gaveesker.<small>Bestemt at alle får nummer. Lego henter dem hos GS1 Norge (12.6).</small></div></li>
   <li><div>Næringsanalyse for Kastanjetta, Hjernetrim, Chillimangaro og Solbær.</div></li>
   <li><div>Godkjent opprinnelse for Kastanjetta, Chillimangaro og Solbær.</div></li>
   <li><div>Mål med linjal: det rette feltet på 400, 350 og 85 g, den flate toppen på begge lokkene, og skjørtet til forseglingen.</div></li>
   <li><div>Hvilket filformat vil trykkeriet ha, og hvordan trykkes metallrammen: egen spotfarge, folie eller noe annet?</div></li>
-  <li><div>Skal gaveesken ha strekkode, og skal 120 g bruke EAN-8?</div></li>
+  <li><div>Skal 120 g bruke EAN-8, eller holder EAN-13?<small>Forslaget er EAN-13 (12.6).</small></div></li>
  </ol>
 </div></section>

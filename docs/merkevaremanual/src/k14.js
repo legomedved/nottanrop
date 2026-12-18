@@ -75,13 +75,13 @@ g("s14-gave-tab").innerHTML=tr([
  ["<b>Inni, øverst</b>","Takkekortet A6 (14.7), med plass til en håndskrevet hilsen fra giveren.",F],
  ["<b>Inni, rundt glassene</b>","Brunt silkepapir eller papirstrimler. Ingen plast.",F],
  ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 × 85 eller 3 × 120 g kan være en papirmansjett rundt tre glass i stedet for en eske.",F+" "+A],
- ["<b>Strekkode</b>","Gaveesken har ingen strekkode i dag.",A+" <a href=\"#s12-apne\">12</a>"]]);
+ ["<b>Strekkode</b>","Begge utgavene i alle seks størrelser får nummer. Ikke tildelt ennå.",B+" <a href=\"#s12-ean\">12.6</a>"]]);
 
 /* 14.5 · flyplass */
 g("s14-fly-tab").innerHTML=tr([
  ["<b>Hvor</b>","I en butikk etter sikkerhetskontrollen. Krever en forhandler på flyplassen. Hvem, er ikke bestemt.",B+" retningen · "+A+" hvem"],
  ["<b>Hva</b>","Gaveesken eller tre-pakken (14.4), med de glassene vi har. Ikke et nytt glass under 100 ml.",F],
- ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Gaveesken har ingen i dag, og bare Cashewdrøm jordbær har GTIN (<a href=\"#s12-apne\">12</a>). Dette må løses før flyplassen.",A],
+ ["<b>Strekkode</b>","En butikk trenger strekkode på alt den selger. Alle glass og begge gaveeskene i alle størrelser får nummer, 82 i alt. Lego henter dem hos GS1 Norge (<a href=\"#s12-ean\">12.6</a>).",B+" at alle får · "+A+" numrene"],
  ["<b>Hyllen</b>","Esken må stå alene på en fremmed hylle: navnet og smakene synlige forfra, ikke bare på baksiden.",F],
  ["<b>Språk</b>","Norsk og engelsk på esken. «From the Oslo fjord», aldri bare engelsk. Den engelske nettsiden er slått av i dag (<a href=\"#s13-sted\">13</a>), så en turist som skanner QR-koden møter norsk.",F],
  ["<b>Bytte av fly</b>","En reisende som bytter fly kan måtte gjennom en ny kontroll. Forseglet pose fra butikken, og en linje om det på esken.",A]]);
@@ -148,7 +148,7 @@ g("s14-funn-tab").innerHTML=tr([
  ["QR-kortet er rosa og vi vet ikke hvor det peker.","Ett QR-kort, i krem, med lenke vi har bestemt."],
  ["Ingen kort, klistremerker eller stempler finnes, så vidt vi vet.","Det billigste stedet å begynne: poststempelet i gummi."],
  ["85 g-glasset er trolig 125 ml.","Ingen av glassene våre er trolig lov gjennom kontrollen. Derfor selges flyplasspakken etter den (Lego, 18.12.2026). Antakelse fra modellnavnet."],
- ["Flyplassen krever strekkode.","Gaveesken har ingen. Valget av flyplassen gjør strekkodespørsmålet i 12 til det som haster mest."],
+ ["Flyplassen krever strekkode.","Bestemt 18.12.2026: alle 82 varer får nummer. Lista ligger klar (12.6). Til numrene er inne, kan ingen butikk selge oss."],
  ["Nøtteknekkeren er et tegn som finnes i virkeligheten.","Den er det sterkeste rekvisittet boden har. Den bør alltid være med."],
  ["Ingen allergenlapp sett ved smaksprøvene.","Kan finnes uten å synes på bildene. Bør være skriftlig og synlig."]]);
 
