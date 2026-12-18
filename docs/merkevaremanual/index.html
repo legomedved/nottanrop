@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -378,6 +378,21 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 /* kapittel 12 · emballasje */
 .emb-bred{margin:18px 0}.emb-bred img{width:100%;height:auto;display:block}
 .emb-rull{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.emb-rull img{height:220px;width:auto;max-width:none;display:block}
+/* kapittel 10 · stemme */
+.ord-sky{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ord-sky .ord{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.ord-sky .ord b{font:600 18px/1.2 "Recoleta",Georgia,serif}.ord-sky .ord small{font:12px "DM Mono",monospace;color:var(--soft)}
+.glimt{display:inline-flex;gap:4px}.glimt i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--or)}.glimt i.p{background:var(--or)}
+.nj{display:grid;gap:12px;margin-top:16px}
+.nj-rad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nj-rad>div{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}.nj-rad p{margin:4px 0 0;font-size:17px}
+.nj-rad .nei{background:light-dark(#fbeeea,#2a1612)}.nj-rad .nei p{text-decoration:line-through;text-decoration-color:var(--or)}
+.nj-rad .ja{background:light-dark(#eef4ea,#16201a)}.nj-rad .mono{font-size:12px;color:var(--soft)}
+@media (max-width:700px){.nj-rad{grid-template-columns:1fr}}
+#s10-inn{width:100%;box-sizing:border-box;font:16px/1.5 "DM Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;margin-top:12px}
+.sjekk-ut{margin-top:12px}.sjekk-tekst{padding:10px 12px;border-left:3px solid var(--line);white-space:pre-wrap}
+.sjekk-ut mark{background:light-dark(#ffd9c2,#6a3010);color:inherit;border-radius:3px;padding:0 2px}
+.sjekk-ut ul{margin:10px 0 0;padding-left:20px}.sjekk-ut .ok{color:var(--soft);margin:10px 0 0}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -1315,6 +1330,126 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  </ol>
 </div></section>
 
+<section class="kap" id="kapittel-10"><div class="w">
+ <div class="nr">10</div>
+ <h2>Stemme</h2>
+ <p>Nøttanrop snakker som en venn som kan mat: rett fram om hva som er i glasset, varm i bildet, og med et glimt i detaljene. Dette kapitlet samler reglene som allerede er brukt på etikettene, nettsiden og lokket, slik at neste tekst låter som de forrige. Alle eksemplene er hentet fra tekster som finnes, ikke skrevet for anledningen.</p>
+ <p class="ing">3 lag · 10 betegnelser analysert · 1 telefonspråk · ordliste · stemmesjekk du kan lime tekst inn i</p>
+</div></section>
+
+<section id="s10-lag"><div class="w">
+ <span class="sec-nr">10.1</span>
+ <h2>Tre lag, i fast rekkefølge</h2>
+ <p class="ingress">Rekkefølgen kommer fra posisjonen i kapittel 1. Det rene snakker først. Det varme bærer. Det vittige gjemmer seg der man ser etter.</p>
+ <div class="ty-tre">
+  <article class="ty-kort"><div class="ty-aa rec">1</div><h3>Ren</h3><p>Hva det er, uten pynt. Navn, produktsannhet, vekt, korte ingredienslister.</p><p class="mono" style="font-size:13px;color:var(--soft)">«Ristede mandler, havsalt.»</p></article>
+  <article class="ty-kort"><div class="ty-aa rec">2</div><h3>Varm</h3><p>Steder, tider og mennesker. Oslofjorden, kjøkkenbordet, en tirsdag i skumringen.</p><p class="mono" style="font-size:13px;color:var(--soft)">«Håndlaget ved Oslofjorden»</p></article>
+  <article class="ty-kort"><div class="ty-aa rec">3</div><h3>Vittig</h3><p>Ett glimt per tekst, aldri på bekostning av noen. Navnene, taglinene, telefonlappen.</p><p class="mono" style="font-size:13px;color:var(--soft)">«100% mandelsmør, 0% tull.»</p></article>
+ </div>
+ <p style="margin-top:14px"><span class="st f">forslag</span> Rekkefølgen er foreslått i kapittel 1, ikke formelt bestemt.</p>
+</div></section>
+
+<section id="s10-bet"><div class="w">
+ <span class="sec-nr">10.2</span>
+ <h2>Betegnelsesformelen</h2>
+ <p class="ingress">Alle ti betegnelsene på etikettene er bygd likt: først hva det er, så et glimt. Den første halvdelen kan stå alene. Den andre gjør den til vår.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Glass</th><th>Hva det er</th><th>Glimtet</th><th>Tid på lokket</th></tr></thead>
+  <tbody id="s10-bet-tab"></tbody>
+ </table></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Formelen</dt><dd>[Hva det er] + [glimt]. Glimtet er en tid («smaker juli»), en følelse («for stille morgener») eller en handling («redder dagen», «biter tilbake»). <span class="st f">forslag</span></dd></div>
+  <div><dt>Mandelykke</dt><dd>«100% mandelsmør, 0% tull.» er bestemt (kapittel 11).</dd></div>
+  <div><dt>Lengde</dt><dd id="s10-lengde"></dd></div>
+ </dl>
+</div></section>
+
+<section id="s10-navn"><div class="w">
+ <span class="sec-nr">10.3</span>
+ <h2>Navnene</h2>
+ <p class="ingress">Navneregelen står i kapittel 11: ett ord, smaken pluss et glimt, mulig å si høyt i butikken uten å stave det. Her er bare skrivemåten.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Skriv</th><th>Ikke</th><th>Hvorfor</th></tr></thead>
+  <tbody>
+   <tr><td>Nøttanrop</td><td>NøttAnrop, Nøtt-anrop, Nottanrop</td><td>Ett ord, med ø, stor N bare først.</td></tr>
+   <tr><td>Cashewdrøm jordbær</td><td>Cashewdrøm Jordbær, Jordbærdrøm</td><td>Basen og smaken, smaken med liten bokstav. <span class="st b">bestemt</span></td></tr>
+   <tr><td>Helt Nøtta</td><td>helt nøtta, Helt nøtta</td><td>Navnet på ekornet. Som uttrykk («helt nøtta») skrives det med liten bokstav.</td></tr>
+   <tr><td>nøtt-nød</td><td>nøttenød, Nøtt-Nød</td><td>Med bindestrek og liten bokstav, også midt i en setning.</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section id="s10-tlf"><div class="w">
+ <span class="sec-nr">10.4</span>
+ <h2>Telefonspråket</h2>
+ <p class="ingress">Merket ble født av én setning: glasset reddet dagen. Derfor snakker det som en redningstjeneste. Ordene under er i bruk i dag, på glasset, lokket, forseglingen eller nettsiden.</p>
+ <div class="ord-sky" id="s10-tlf-ord"></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Hovedlinjen</dt><dd>«Ved nøtt-nød – ring oss.» Står på hvert glass med nummeret 929 70 305. <span class="st b">bestemt</span></dd></div>
+  <div><dt>Grensen</dt><dd>Telefonspråket hører hjemme i overskrifter, lapper, knapper med personlighet og små overraskelser. Aldri i ingredienser, næring, priser, vilkår eller noe som skal tas bokstavelig. <span class="st f">forslag</span></dd></div>
+  <div><dt>Telefonen</dt><dd>Nummeret er ekte. Lego svarer mandag til fredag kl. 9–17. Utenom de tidene er en telefonsvarer i merkets stemme foreslått. <span class="st a">åpent</span></dd></div>
+ </dl>
+</div></section>
+
+<section id="s10-register"><div class="w">
+ <span class="sec-nr">10.5</span>
+ <h2>Hvor mye glimt, hvor</h2>
+ <p class="ingress">Samme stemme, ulik styrke. Jo mer en tekst skal stoles på, jo mindre glimt.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Sted</th><th>Glimt</th><th>Eksempel som finnes</th></tr></thead>
+  <tbody id="s10-reg-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px"><span class="st f">forslag</span> Styrken er lest av tekstene som finnes. Den er ikke bestemt.</p>
+</div></section>
+
+<section id="s10-ord"><div class="w">
+ <span class="sec-nr">10.6</span>
+ <h2>Ordliste</h2>
+ <div class="dd">
+  <div><h3>Ord vi bruker</h3><ul>
+   <li><b>ren, ekte</b>: følelsen av god mat, uten å love noe.</li>
+   <li><b>laget for hånd, håndlaget</b>: det som skjer.</li>
+   <li><b>ved Oslofjorden</b>: stedet. Produksjonsstedet nevnes ikke, fordi det er midlertidig.</li>
+   <li><b>glass</b>, ikke «krukke» eller «boks». <span class="st f">forslag</span></li>
+   <li><b>smør</b> for rene nøtter (mandelsmør), <b>krem</b> når noe er blandet inn (cashew-kokoskrem), <b>pålegg</b> for Sunntella. <span class="st f">forslag, lest av betegnelsene</span></li>
+  </ul></div>
+  <div><h3>Ord vi ikke bruker</h3><ul>
+   <li><b>økologisk, øko, bio, organic</b>: ikke før en eventuell sertifisering. <span class="st b">bestemt</span></li>
+   <li><b>superfood, sunn, proteinrik, kilde til protein</b> og andre helseløfter: tabellen snakker, ikke vi. <span class="st b">bestemt</span></li>
+   <li><b>billigst</b> og prissammenligning.</li>
+   <li><b>andre merkers navn</b>, heller ikke som hint. <span class="st b">bestemt</span></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="s10-aldri"><div class="w">
+ <span class="sec-nr">10.7</span>
+ <h2>Nei og ja</h2>
+ <p class="ingress">Hvert «ja» er en tekst som står på et glass eller i et utkast i dag. Hvert «nei» bryter en regel over.</p>
+ <div class="nj" id="s10-nj"></div>
+</div></section>
+
+<section id="s10-sjekk"><div class="w">
+ <span class="sec-nr">10.8</span>
+ <h2>Stemmesjekk</h2>
+ <p class="ingress">Lim inn en tekst. Sjekken finner ordene vi ikke bruker og skrivemåter som avviker. Den kan ikke vurdere tone. Det må et menneske gjøre.</p>
+ <textarea id="s10-inn" rows="5" placeholder="Lim inn en tekst her …">Vår økologiske cashewkrem er en proteinrik superfood fra NøttAnrop. Ring oss ved Nøtt-Nød!</textarea>
+ <div id="s10-ut" class="sjekk-ut" aria-live="polite"></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:10px">Ordet «protein» er riktig i næringstabellen. Sjekken flagger det likevel, så du ser etter.</p>
+</div></section>
+
+<section id="s10-apne"><div class="w">
+ <span class="sec-nr">10.9</span>
+ <h2>Åpne spørsmål om stemmen</h2>
+ <ol class="apne">
+  <li><div>Er rekkefølgen ren, varm, vittig bestemt?</div></li>
+  <li><div>Er betegnelsesformelen (hva det er + glimt) regelen for nye smaker, og skal den ha en øvre lengde?</div></li>
+  <li><div>Prosent: taglinen skriver «100%», ingredienslistene skriver «(2 %)». Hvilken skal gjelde overalt?<small>Norsk skrivenorm er etter det jeg vet mellomrom før prosenttegnet, men det er ikke sjekket mot Språkrådet her. «100%» i taglinen kan være et bevisst valg.</small></div></li>
+  <li><div>Skal telefonen ha en telefonsvarer i merkets stemme utenom kl. 9–17?</div></li>
+  <li><div>Hvor mye glimt i nyhetsbrev og Instagram? Det finnes for få tekster der til å lese det av.</div></li>
+ </ol>
+</div></section>
+
 <section class="kap" id="kapittel-11"><div class="w">
  <div class="nr">11</div>
  <h2>Merkearkitektur</h2>
@@ -1901,6 +2036,49 @@ g("s6-k-mm").addEventListener("input",kalk);g("s6-k-f").addEventListener("change
 </script>
 <script>
 {
+/* Kapittel 10 · Stemme. Betegnelsene og tidene er kopiert fra art/etiketter-v8/produkter.js 18.12.2026. Eksemplene er tekster som finnes. */
+const g=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+/* [glass, hva det er, glimtet, tid] */
+const BET=[["Mandelykke","100% mandelsmør,","0% tull.","Skumring · Tirsdag"],["Sunntella","Hasselnøttpålegg","uten drama.","Morgen · Søndag"],
+ ["Cashewdrøm","Cashew-kokoskrem","som redder dagen.","Natt · Klokka to"],["Cashewdrøm jordbær","Cashew-kokoskrem med jordbær","som smaker juli.","Sommer · Oslofjorden"],
+ ["Cashewdrøm matcha","Cashew-kokoskrem med matcha","for stille morgener.","Morgen · Morgentåke"],["Pistasjel","Pistasjkrem","som stjeler showet.","Kveld · Gyllen time"],
+ ["Kastanjetta","Kastanjekrem","som holder takten.","Kveld · Vinter"],["Hjernetrim","Valnøttsmør","for lange tanker.","Kveld · Hele året"],
+ ["Chillimangaro","Mandelkrem med mango og chili","som biter tilbake.","Dag · Sommer · Litt sterk"],["Solbær","Mandelkrem med solbær","som smaker august.","Kveld · Sensommer"]];
+g("s10-bet-tab").innerHTML=BET.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td><em>${b[2]}</em></td><td class="mono" style="font-size:13px">${b[3]}</td></tr>`).join("");
+const ord=BET.map(b=>[b[0],(b[1]+" "+b[2]).split(/\s+/).length]),mn=Math.min(...ord.map(o=>o[1])),mx=Math.max(...ord.map(o=>o[1]));
+g("s10-lengde").innerHTML=`Fra ${mn} til ${mx} ord i dag. Lengst er ${ord.filter(o=>o[1]===mx).map(o=>o[0]).join(" og ")}.`;
+
+/* 10.4 telefonspråket: [ord, hvor] */
+const TLF=[["Ved nøtt-nød – ring oss","hvert glass"],["Telefonbeskjed · Haster","telefonkortet"],["929 70 305","glass, lokk, forsegling"],["Åpnes ved nøtt-nød.","forseglingen"],["Brutt? Ring 929 70 305","forseglingen"],["FORSEGLET","forseglingen"],["Rrring!","nettsiden"],["Anropsloggen","spleisen"],["Hvert bidrag er et anrop","spleisen"],["De som redder dagen","spleisen"],["som redder dagen","Cashewdrøm"],["Én for hver krise.","gaveesken"]];
+g("s10-tlf-ord").innerHTML=TLF.map(t=>`<span class="ord"><b>${t[0]}</b><small>${t[1]}</small></span>`).join("");
+
+/* 10.5 register: [sted, glimt 0–3, eksempel] */
+const REG=[["Infokortet: ingredienser, næring",0,"Ristede mandler, havsalt."],["Lokket: batch og best før",0,"BATCH ____ · BEST FØR ____"],["Vilkår, priser, frakt",0,"Fri frakt over 1 000 kr til jul"],["Knapper på nettsiden",1,"Legg i kurven · Se produktene"],["Fronten på glasset",1,"Mandelykke · 100% mandelsmør, 0% tull."],["Forseglingen",2,"Åpnes ved nøtt-nød."],["Gaveesken",2,"Én for hver krise."],["Overskrifter på nettsiden",2,"Null stress. Bare nøtter."],["Telefonkortet og lappene",3,"Ved nøtt-nød ring oss: 929 70 305"]];
+const prikk=n=>`<span class="glimt" aria-label="${n} av 3">${[1,2,3].map(i=>`<i class="${i<=n?"p":""}"></i>`).join("")}</span>`;
+g("s10-reg-tab").innerHTML=REG.map(r=>`<tr><td>${r[0]}</td><td>${prikk(r[1])}</td><td>«${r[2]}»</td></tr>`).join("");
+
+/* 10.7 nei og ja */
+const NJ=[["Proteinrik mandelkrem for aktive dager.","helseløfte","Mandler og en klype salt. Mer trengs ikke.","utkast til produktsiden"],
+ ["Økologisk cashewkrem.","ikke sertifisert","Cashew-kokoskrem som redder dagen.","etiketten"],
+ ["Det billigste mandelsmøret i Norge.","prissammenligning","100% mandelsmør, 0% tull.","etiketten"],
+ ["Laget på Kiosken på Nesset.","midlertidig sted","Laget for hånd ved Oslofjorden.","kapittel 1"],
+ ["Ingredienser: mandler og masse kjærlighet.","glimt i lovpålagt tekst","Ristede mandler, havsalt.","etiketten"]];
+g("s10-nj").innerHTML=NJ.map(n=>`<div class="nj-rad"><div class="nei"><span class="mono">nei · ${n[1]}</span><p>«${n[0]}»</p></div><div class="ja"><span class="mono">ja · ${n[3]}</span><p>«${n[2]}»</p></div></div>`).join("");
+
+/* 10.8 stemmesjekk */
+const W=(alt,fl="giu")=>new RegExp(`(?<![\\p{L}\\-])(?:${alt})(?![\\p{L}])`,fl);
+const R=[[W("økologisk\\p{L}*|øko\\p{L}*|organic|bio"),"Ikke før sertifisering."],[W("superfood\\p{L}*|sunn\\p{L}*|proteinrik\\p{L}*|protein\\p{L}*|helse\\p{L}*|slank\\p{L}*"),"Helseløfte? Tabellen snakker, ikke vi."],
+ [W("billigst\\p{L}*|billigere"),"Ingen prissammenligning."],[W("NøttAnrop|Nøtt-anrop|Nottanrop|Nøtt anrop","gu"),"Skriv Nøttanrop."],
+ [W("Nøtt-Nød|nøttenød|nøtte-nød|Nøtt-nød","gu"),"Skriv nøtt-nød, med liten n midt i setningen."],[/Kiosken på Nesset/giu,"Midlertidig sted, nevnes ikke."],[W("Jordbærdrøm"),"Skriv Cashewdrøm jordbær."]];
+const sjekk=()=>{const t=g("s10-inn").value,funn=[];let h=esc(t);
+ for(const [re,msg] of R){const m=t.match(re);if(m){funn.push([...new Set(m)].map(x=>`«${esc(x)}»`).join(", ")+" · "+msg);h=h.replace(new RegExp(re.source,re.flags),x=>`<mark>${x}</mark>`);}}
+ g("s10-ut").innerHTML=`<div class="sjekk-tekst">${h||"&nbsp;"}</div>`+(funn.length?`<ul>${funn.map(f=>`<li>${f}</li>`).join("")}</ul>`:`<p class="ok">Ingen funn. Les den høyt likevel.</p>`);};
+g("s10-inn").addEventListener("input",sjekk);sjekk();
+}
+</script>
+<script>
+{
 /* Kapittel 12 · Emballasje. Tallene er kopiert fra art/etiketter-v8/etiketter.js (STR, klasse), oversikt.py (lokk) og produkter.js, 18.12.2026. */
 const g=id=>document.getElementById(id);
 const fx=(n,d=1)=>(+n).toFixed(d).replace(".",",").replace(/,0$/,"");
@@ -1933,7 +2111,7 @@ const KAP=[
  [7,"Grafisk system","","kommer","Trykkstabelen, lyset fra øvre venstre, mønstre, ikoner, 1965-atlaset."],
  [8,"Illustrasjon og Helt Nøtta","","kommer","Figurark, poser, nøttebiblioteket, AI-merking, QA-sjekkliste."],
  [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
- [10,"Stemme","","kommer","Betegnelsesformelen, navneregelen, ordliste, registre, det vi aldri sier."],
+ [10,"Stemme","kapittel-10","ny","Tre lag i fast rekkefølge, betegnelsesformelen, skrivemåten, telefonspråket, hvor mye glimt hvor, ordliste, nei og ja, stemmesjekk."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
  [13,"Digitalt","","kommer","Tokens fra Webflow, komponenter, produktsidemal, Instagram, nyhetsbrev."],
@@ -1945,6 +2123,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 10 · Stemme. Alle ti betegnelsene delt i hva det er og glimtet, telefonspråket samlet fra glass, lokk, forsegling og nettside, og en stemmesjekk som finner ordene vi ikke bruker."],
  ["18.12.2026","Kapittel 12 · Emballasje. Alle sju glass med etikettmål regnet fra glassets mål, status per smak for næring, opprinnelse og GTIN, lokk og forsegling med det som må måles. Etikettmotoren stopper nå også når et poststempel ligger over tekst: 13 treff rettet."],
  ["18.12.2026","Brødteksten på 400, 350 og 230 g løftet fra 2,45 til 2,5 mm (Legos ja). Infokortet 2 mm bredere. Marginen over EU-kravet til x-høyde er doblet til 0,06 mm. 30 etiketter tegnet på nytt."],
  ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g lå bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],

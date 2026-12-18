@@ -204,3 +204,18 @@
 /* kapittel 12 · emballasje */
 .emb-bred{margin:18px 0}.emb-bred img{width:100%;height:auto;display:block}
 .emb-rull{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.emb-rull img{height:220px;width:auto;max-width:none;display:block}
+/* kapittel 10 · stemme */
+.ord-sky{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ord-sky .ord{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.ord-sky .ord b{font:600 18px/1.2 "Recoleta",Georgia,serif}.ord-sky .ord small{font:12px "DM Mono",monospace;color:var(--soft)}
+.glimt{display:inline-flex;gap:4px}.glimt i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--or)}.glimt i.p{background:var(--or)}
+.nj{display:grid;gap:12px;margin-top:16px}
+.nj-rad{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nj-rad>div{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}.nj-rad p{margin:4px 0 0;font-size:17px}
+.nj-rad .nei{background:light-dark(#fbeeea,#2a1612)}.nj-rad .nei p{text-decoration:line-through;text-decoration-color:var(--or)}
+.nj-rad .ja{background:light-dark(#eef4ea,#16201a)}.nj-rad .mono{font-size:12px;color:var(--soft)}
+@media (max-width:700px){.nj-rad{grid-template-columns:1fr}}
+#s10-inn{width:100%;box-sizing:border-box;font:16px/1.5 "DM Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;margin-top:12px}
+.sjekk-ut{margin-top:12px}.sjekk-tekst{padding:10px 12px;border-left:3px solid var(--line);white-space:pre-wrap}
+.sjekk-ut mark{background:light-dark(#ffd9c2,#6a3010);color:inherit;border-radius:3px;padding:0 2px}
+.sjekk-ut ul{margin:10px 0 0;padding-left:20px}.sjekk-ut .ok{color:var(--soft);margin:10px 0 0}
