@@ -333,3 +333,12 @@
 .g15-bane b{display:block}.g15-bane small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
 #s15-reise-tab td:last-child{white-space:normal}
 @media (max-width:760px){.g15-behov{grid-template-columns:1fr 1fr}.g15-bane{grid-template-columns:1fr;text-align:left}.g15-bane li{padding:6px 0 10px 44px;text-align:left}.g15-bane li::before{left:0;transform:none}.g15-bane li::after{display:none}}
+.g15-utkast{display:grid;gap:18px}
+.g15-gruppe{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--cream)}
+.g15-gruppe h3{margin:0 0 4px}
+.g15-svar{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.g15-svar h4{margin:0 0 8px;font-size:16px}
+.g15-par{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g15-idag{color:var(--soft);font-size:14px;margin:4px 0 0}
+.g15-par .g8-prompt{margin-top:4px}
+@media (max-width:760px){.g15-par{grid-template-columns:1fr}}

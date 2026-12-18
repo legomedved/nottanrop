@@ -53,7 +53,7 @@ g("s15-etter-tre").innerHTML=[
 
 /* 15.6 · sprik */
 g("s15-sprik-tab").innerHTML=tr([
- ["<b>Hvor det lages</b>","FAQ: «På Nesodden», i tre svar.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","«Ved Oslofjorden» i alle tre svarene."],
+ ["<b>Hvor det lages</b>","FAQ: produsert «På Nesodden» (to svar), og «Vi er på Nesodden» (to til). At merket startet der, står fast.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","«Ved Oslofjorden» i alle tre svarene."],
  ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego bekrefter vekten. Så rettes den andre."],
  ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
  ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
@@ -63,7 +63,58 @@ g("s15-sprik-tab").innerHTML=tr([
  ["<b>Ordet økologisk</b>","FAQ: i spørsmålet «Er produktene økologiske?» og i veikartet for 2027.","Manualen: ordet brukes ikke, heller ikke kortformene.","Lego avgjør om spørsmålet skal besvares på nettsiden i det hele tatt."],
  ["<b>Navnet på gaven</b>","FAQ og kapittel 1: Gledespakken.","Kapittel 12 og 14: gaveesken. Esken selv: Helt Nøtta.","Ett navn til kunden. Gledespakken, hvis det låses (<a href=\"#gaver\">1</a>)."]]);
 
-/* 15.7 · regler */
+
+/* 15.7 · utkast til FAQ-svar. Dagens tekst er lest fra Webflow 18.12.2026; konkurrentnavnet er erstattet med [annet merke]. */
+const UT=[
+ ["Stedet","Produksjonen står som Nesodden. Manualen: ved Oslofjorden, Vinterbro (3.9). At merket startet på Nesodden, står fast (kapittel 1).",[
+  {q:"Hvor produseres Nøttanrop?",id:"69cbfacabcc7ea6393b92be3",gjor:"endre",
+   idag:"På Nesodden, utenfor Oslo. Det er ikke et stort produksjonslokale. Det er et kjøkken med intensjon, nøye utstyr og to mennesker som vet hva de vil ha ut av en nøtt. Vi skalerer gradvis — men vi skalerer ikke bort det som gjør produktet godt.",
+   ny:"Ved Oslofjorden, i Vinterbro. Det er ikke et stort produksjonslokale. Det er et kjøkken med intensjon, nøye utstyr og to mennesker som vet hva de vil ha ut av en nøtt. Vi skalerer gradvis — men vi skalerer ikke bort det som gjør produktet godt.",
+   sam:"Laget for hånd ved Oslofjorden — små batcher, full håndverkskontroll.",hva:"Første setning. Resten er uendret."},
+  {q:"Hvem lager Nøttanrop — og hvor?",id:"69cbfa8e971ae0886f98f17b",gjor:"endre",
+   idag:"Nøttanrop er laget av Lego og Barbora, på Nesodden. Det startet med Barbaras mandelsmør — laget hjemme, delt som gaver. Folk begynte å si «dette redder dagen». Vi tok dem på ordet. Nøttanrop ble til. Vi lager fremdeles alt for hånd, i små batcher, med full kontroll på hvert eneste steg.",
+   ny:"Nøttanrop er laget av Lego og Barbora, ved Oslofjorden. Det startet på Nesodden, med Barboras mandelsmør — laget hjemme, delt som gaver. Folk begynte å si «dette redder dagen». Vi tok dem på ordet. Nøttanrop ble til. Vi lager fremdeles alt for hånd, i små batcher, med full kontroll på hvert eneste steg.",
+   sam:"Nøttanrop er laget av Lego og Barbora ved Oslofjorden — startet på Nesodden med hjemmelaget mandelsmør delt som gaver.",hva:"«På Nesodden» blir «ved Oslofjorden», og Nesodden flyttes til der det startet. «Barbaras» rettet til «Barboras»."},
+  {q:"Hvor kommer nøttene fra — og velger dere leverandører bevisst?",id:"69cbfb1d7611149a499b1ff1",gjor:"endre",
+   idag:"Vi kan ikke dyrke mandler på Nesodden. Det vet vi. …",
+   ny:"Vi kan ikke dyrke mandler ved Oslofjorden. Det vet vi. …",
+   sam:"",hva:"Bare første setning. Lista og resten er uendret. (Jordbær fra Slovakia mot «EU» på etiketten er et eget spørsmål, 15.6.)"},
+  {q:"Tilbyr dere eksklusivitetsavtaler?",id:"69cbfb1d7611149a499b1fe8",gjor:"endre",
+   idag:"… Vi er på Nesodden. En Drøbak-butikk og en Ski-butikk er ulike markeder. …",
+   ny:"… Vi er ved Oslofjorden. En Drøbak-butikk og en Ski-butikk er ulike markeder. …",
+   sam:"",hva:"Én setning. Resten er uendret."}]],
+ ["Helse og protein","Manualen: ingen løfter om helse, protein eller næring. Tabellen snakker (kapittel 1, 10.7).",[
+  {q:"Er Mandelykke bra for trening og muskler?",id:"69cbfae72e34689add0019b8",gjor:"ta ned",
+   idag:"Mandler er blant nøttene med høyest proteininnhold — 21g per 100g — og et gunstig fettmønster for vedvarende energi. …",
+   ny:"",sam:"",hva:"Hele svaret handler om protein og trening. Det kan ikke skrives om uten å bli et nytt helseløfte. Avpubliseres. Spørsmålet om hva Mandelykke er laget av, finnes allerede."},
+  {q:"Hva er næringsinnholdet per 100g for hvert produkt?",id:"69cbfae72e34689add0019b5",gjor:"endre",
+   idag:"… Høy vitamin E, kalsium og magnesium. … Vitamin E, mangan og flavonoider fra kakao. … Kobber, sink, magnesium og MCT fra kokos.",
+   ny:"Samme tabell for alle tre, uten setningen om vitaminer og mineraler etter hver av dem. Linja om at tallene er beregnet og at analysen kommer, står.",
+   sam:"",hva:"Tre setninger tas ut. Tallene er de samme som på etikettene."}]],
+ ["Andre merker","Manualen: vi nevner aldri andre merker, heller ikke i sammenligninger.",[
+  {q:"Inneholder Sunntella mye sukker?",id:"69cbfae72e34689add0019bb",gjor:"endre",
+   idag:"Sunntella inneholder rørsukker — omtrent 10g per 100g. Det er langt under [annet merke] (57g/100g), men det er ikke null. Vi bruker den mengden kakao krever for å ikke smake medisin. Vi skjuler det ikke. En porsjon på 20g gir ca. 2g sukker — om det er dramatisk avgjør du selv.",
+   ny:"Sunntella inneholder rørsukker — omtrent 10 g per 100 g. Det er ikke null. Vi bruker den mengden kakao krever for å ikke smake medisin. Vi skjuler det ikke. En porsjon på 20 g gir ca. 2 g sukker — om det er dramatisk avgjør du selv.",
+   sam:"Sunntella har omtrent 10 g sukker per 100 g — ærlig oppgitt og begrunnet.",hva:"Sammenligningen tas ut, også i sammendraget."},
+  {q:"Er Sunntella det samme som [annet merke]?",id:"69cbfa68995343de6522c66e",gjor:"endre",
+   idag:"Nei — men vi forstår spørsmålet. Sunntella er et håndlaget hasselnøtt- og kakao-pålegg. … [annet merke] er industrimat. Sunntella er mat.",
+   ny:"Hva er Sunntella laget av?\nSunntella er et håndlaget pålegg av hasselnøtter og kakao. Den inneholder hasselnøtter, kakao, rørsukker og havsalt. Ingen palmeolje, ingen kunstige smaker, ingen melk. Sunntella er mat.",
+   sam:"Sunntella er hasselnøtter, kakao, rørsukker og havsalt — ingen palmeolje, ingen melk.",hva:"Nytt spørsmål, samme form som «Hva er Mandelykke laget av?». Ingredienser som på etiketten (havsalt, ikke salt). Adressen har også merkenavnet: ny adresse hva-er-sunntella-laget-av, med omdirigering fra den gamle."}]],
+ ["Ordet","Manualen: ordet og kortformene brukes ikke. Svarene er ærlige om at vi ikke er sertifisert, men ordet står der likevel.",[
+  {q:"Er produktene økologiske?",id:"69cbfa68995343de6522c674",gjor:"endre",
+   idag:"Ikke ennå, og vi sier det rett ut. … Debio-sertifisering er målet for 2027. …",
+   ny:"Er produktene sertifisert?\nIkke ennå, og vi sier det rett ut. Vi bruker 100% plantebaserte ingredienser uten tilsetningsstoffer, og Debio-sertifisering er målet for 2027. Sertifisering koster, og vi er en liten håndverksprodusent i vekst. Det vi kan garantere allerede nå: ingen palmeolje, ingen E-stoffer, ingen lureri.",
+   sam:"Plantebasert uten tilsetninger. Ikke sertifisert ennå, Debio er målet for 2027.",hva:"Bare spørsmålet og sammendraget. Svaret var allerede uten ordet. Ny adresse er-produktene-sertifisert. Alternativ: ta svaret ned, hvis 2027 ikke skal stå som et løfte."},
+  {q:"Hva er Nøttanrops plan for bærekraft fremover?",id:"69cbfb1d7611149a499b1feb",gjor:"endre",
+   idag:"… 2027: Debio-sertifisering. Økologisk, med merket på glasset …",
+   ny:"… 2027: Debio-sertifisering, med merket på glasset …",
+   sam:"",hva:"Ett ord tas ut. (Linja «2025: Glassbeholder som standard …» står i fortid og bør også ses på.)"}]]];
+const kopi=t=>t.replace(/"/g,"&quot;");
+g("s15-utkast-liste").innerHTML=UT.map((gr,i)=>`<article class="g15-gruppe"><h3><span class="mono" style="color:var(--or)">${"ABCD"[i]}</span> ${gr[0]}</h3><p style="color:var(--soft)">${gr[1]}</p>${gr[2].map(u=>`<div class="g15-svar"><h4>${u.q} <span class="st ${u.gjor==="ta ned"?"a":"f"}">${u.gjor==="ta ned"?"ta ned":"utkast"}</span></h4>
+<div class="g15-par"><div><small class="mono">I dag</small><p class="g15-idag">${u.idag}</p></div><div><small class="mono">Utkast</small>${u.ny?`<p class="g8-prompt" data-copy="${kopi(u.ny)}">${u.ny.replace(/\n/g,"<br>")}</p>`:`<p class="g15-idag">Avpubliseres. Ingen ny tekst.</p>`}${u.sam?`<p class="mono" style="font-size:12px;margin-top:6px">Sammendrag: ${u.sam}</p>`:""}</div></div>
+<p style="font-size:14px;margin-top:6px"><b>Hva endres:</b> ${u.hva}</p><p class="mono" style="font-size:11px;color:var(--soft)">Webflow-id ${u.id}</p></div>`).join("")}</article>`).join("");
+
+/* 15.8 · regler */
 g("s15-regler-liste").innerHTML=[
  "Hvert steg svarer på minst ett av de fire behovene. Et steg som ikke gjør det, tas bort. "+F,
  "Nummeret står i hvert steg, og det er alltid det samme: 929 70 305. "+B,
@@ -93,7 +144,7 @@ g("s15-sp").innerHTML=[
  "Er det minste nye glasset 100 g eller 120 g?",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?",
- "Får jeg lov å skrive om de fire FAQ-svarene som bryter reglene (Nesodden, trening, konkurrent, økologisk), som utkast du godkjenner?",
+ "Godkjenner du utkastene i 15.7, gruppe for gruppe? Da legger jeg dem inn i Webflow, og du publiserer når du vil.",
  "Hva koster frakten, og hva sier vi om retur?",
  "Skal anmeldelsene publiseres?",
  "Skal telefonsvareren lages, og hvem leser den inn?"].map(x=>`<li><div>${x}</div></li>`).join("");
