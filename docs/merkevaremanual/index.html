@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, og kapittel 11 er merkearkitekturen. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -352,6 +352,29 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .lg-feil figcaption{font-size:14.5px;margin-top:8px}
 .lg-feil figcaption b{display:block;font-size:16px}
 .mat .st{width:auto;height:auto;background:none;border-radius:20px;margin-left:0;vertical-align:0;white-space:nowrap}
+/* kapittel 6 · typografi */
+.ty-tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.ty-kort{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px}
+.ty-kort h3{margin:4px 0 0}.ty-kort .fakta{margin:8px 0 10px}.ty-kort .st{align-self:flex-start}
+.ty-aa{font:400 72px/1 "DM Sans",sans-serif;letter-spacing:-.03em}.ty-aa.rec{font:600 76px/1 "Recoleta",Georgia,serif}.ty-aa.mono{font:500 64px/1 "DM Mono",monospace}
+.ty-prove{font:400 17px/1.4 "DM Sans",sans-serif;margin:0}.ty-prove.rec{font:600 30px/1.1 "Recoleta",Georgia,serif}.ty-prove.mono{font:500 15px/1.4 "DM Mono",monospace;letter-spacing:.08em}
+.ty-rad{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.ty-rad p{margin:0;overflow-wrap:anywhere}.ty-rad>.mono{color:var(--soft);font-size:12px}
+.ty-tegn .ty-rad p{font-size:22px;line-height:1.35}
+.ty-h3{margin:28px 0 10px}
+.ty-prov{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:center}
+.ty-prov label{font-size:12px;color:var(--soft)}.ty-prov input[type=text]{font:16px "DM Sans",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.ty-prov #s6-prov-ut{grid-column:1/-1}
+.ty-stige{margin:18px 0;border-top:1px solid var(--line);overflow:hidden}
+.ty-trinn{display:grid;grid-template-columns:60px 1fr;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ty-trinn b{font:600 var(--d) "Recoleta",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.ty-trinn .mono{font-size:12px;color:var(--soft);letter-spacing:0}
+@media (max-width:1100px){.ty-trinn b{font-size:calc(var(--d)*.72)}}
+@media (max-width:700px){.ty-trinn b{font-size:calc(var(--d)*.71)}.ty-rad,.ty-prov{grid-template-columns:1fr;gap:4px}}
+.ty-kalk{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ty-kalk label{font-size:12px;color:var(--soft)}.ty-kalk input,.ty-kalk select{font:15px "DM Mono",monospace;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.ty-kalk output{flex-basis:100%;font-size:15px;padding-top:4px}
+.mat .ty-venstre td,.mat .ty-venstre th{text-align:left;vertical-align:top}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -1126,6 +1149,169 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  </ol>
 </div></section>
 
+<section class="kap" id="kapittel-6"><div class="w">
+ <div class="nr">6</div>
+ <h2>Typografi</h2>
+ <p>Tre skrifter bærer merket: Recoleta for navnene, DM Sans for alt som skal leses, DM Mono for alt som er en beskjed. Dette kapitlet viser dem, sier hvem som gjør hva, og legger fram tallene slik de står i dag: på nettsiden, målt i nettleseren, og på etiketten, i millimeter mot kravet i EU-forordningen.</p>
+ <p class="ing">3 skrifter · 6 overskriftsnivåer målt på nett · 7 glasstørrelser mot EU-kravet · 1 skrift tatt ut for godt</p>
+ <p style="margin-top:14px">«take out space mono of the website - we will stick to dm mono for good» · Lego, 14.12.2026.</p>
+</div></section>
+
+<section id="s6-tre"><div class="w">
+ <span class="sec-nr">6.1</span>
+ <h2>Tre skrifter, tre jobber</h2>
+ <p class="ingress">Hver skrift har én jobb. Når en tekst ikke vet hvilken skrift den skal ha, spør: er det et navn, noe som skal leses, eller en beskjed?</p>
+ <div class="ty-tre">
+  <article class="ty-kort">
+   <div class="ty-aa rec">Aa</div>
+   <h3>Recoleta SemiBold</h3>
+   <p class="ty-prove rec">Mandelykke</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Produktnavn, smak, overskrifter, «Ved nøtt-nød ring oss».</dd></div>
+    <div><dt>Aldri</dt><dd>Løpende tekst, ingredienser, tall i tabeller.</dd></div>
+    <div><dt>Vekt</dt><dd>Bare 600. Det er den eneste fila som finnes, både i prosjektet og i Webflow. Ingen kursiv.</dd></div>
+   </dl>
+   <span class="st f">i bruk overalt, ikke formelt bestemt</span>
+  </article>
+  <article class="ty-kort">
+   <div class="ty-aa">Aa</div>
+   <h3>DM Sans</h3>
+   <p class="ty-prove">Mandelsmør av ristede mandler, laget for hånd ved Oslofjorden.</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>All løpende tekst. Betegnelse, ingredienser, næringsinnhold, adresse, ingresser.</dd></div>
+    <div><dt>Vekt</dt><dd>Nett: 325 (variabel fil), fet 600. Etikett: 400, fet 700.</dd></div>
+   </dl>
+   <span class="st f">i bruk overalt, ikke formelt bestemt</span>
+  </article>
+  <article class="ty-kort">
+   <div class="ty-aa mono">Aa</div>
+   <h3>DM Mono</h3>
+   <p class="ty-prove mono">929 70 305 · BATCH · 400 G</p>
+   <dl class="fakta">
+    <div><dt>Jobb</dt><dd>Telefonnummer, vekt, strekkodesifre, poststempel, små merkelapper i versaler, knapper og menyord på nett.</dd></div>
+    <div><dt>Vekt</dt><dd>300 til 500. Aldri 700: Webflow har ikke den fila, og nettleseren ville tegnet en falsk fet.</dd></div>
+   </dl>
+   <span class="st b">bestemt 14.12.2026</span>
+  </article>
+ </div>
+</div></section>
+
+<section id="s6-tegn"><div class="w">
+ <span class="sec-nr">6.2</span>
+ <h2>Tegnsettet</h2>
+ <p class="ingress">Alle tre har æ, ø og å, norske anførselstegn, tankestrek og prikk på midten. Kontrollert i selve fontfilene 18.12.2026.</p>
+ <div class="ty-tegn" id="s6-tegn-grid"></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Mangler</dt><dd>Ingen av de tre har nummertegnet №. Skriv «Nº» (N og º, som alle tre har) eller «nr.».</dd></div>
+  <div><dt>Tall</dt><dd>I DM Mono er alle tegn like brede. Derfor står tall som skal sammenlignes eller leses opp der: telefon, vekt, batch, priser i lister.</dd></div>
+ </dl>
+ <h3 class="ty-h3">Prøv selv</h3>
+ <div class="ty-prov">
+  <label class="mono" for="s6-tekst">Tekst</label>
+  <input id="s6-tekst" type="text" value="Ved nøtt-nød, ring oss: 929 70 305">
+  <label class="mono" for="s6-str">Størrelse <span id="s6-str-v">32</span> px</label>
+  <input id="s6-str" type="range" min="10" max="96" value="32">
+  <div id="s6-prov-ut"></div>
+ </div>
+</div></section>
+
+<section id="s6-nett"><div class="w">
+ <span class="sec-nr">6.3</span>
+ <h2>Skalaen på nett <span class="st b">målt 18.12.2026</span></h2>
+ <p class="ingress">Tallene er lest av i nettleseren på staging-siden, ved 1440 og 390 px bredde. Størrelsene er satt i vw i Webflow og følger skjermen.</p>
+ <div class="ty-stige" id="s6-stige"></div>
+ <div class="mat"><table>
+  <thead><tr><th>Nivå</th><th>Skrift</th><th>1440 px</th><th>390 px</th><th>Linjehøyde</th><th>Sperring</th></tr></thead>
+  <tbody id="s6-tabell"></tbody>
+ </table></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Forholdet</dt><dd>H1 til H2 og H2 til H3 er begge 1,62, det gylne snitt. Videre ned er trinnene mindre: 1,43, 1,28 og 1,09.</dd></div>
+  <div><dt>Brødtekst</dt><dd>De synlige tekstavsnittene på forsiden står mellom 15 og 20 px på mobil og mellom 13 og 23 px på desktop. Grunnstørrelsen for et avsnitt uten egen klasse er 14,4 px på desktop og 10,2 px på mobil. Den skal aldri brukes som den er.</dd></div>
+ </dl>
+</div></section>
+
+<section id="s6-mm"><div class="w">
+ <span class="sec-nr">6.4</span>
+ <h2>Skalaen på etiketten, i mm <span class="st b">fra etikettmotoren v8</span></h2>
+ <p class="ingress">EU-forordning 1169/2011 krever at x-høyden på den lovpålagte teksten er minst 1,2 mm. På glass der den største flaten er under 80 cm², er kravet 0,9 mm. For et sylinderglass regnes den største flaten som 40 % av høyden ganger omkretsen.</p>
+ <div class="mat"><table>
+  <thead><tr><th>Klasse</th><th>Etikett­høyde</th><th>Brødtekst</th><th>x-høyde</th><th>Navn</th><th>Smak</th><th>Mono</th></tr></thead>
+  <tbody id="s6-klasser"></tbody>
+ </table></div>
+ <h3 class="ty-h3">Hvert glass mot kravet</h3>
+ <div class="mat"><table>
+  <thead><tr><th>Glass</th><th>Største flate</th><th>Krav</th><th>Klasse</th><th>x-høyde</th><th>Margin</th><th></th></tr></thead>
+  <tbody id="s6-glass"></tbody>
+ </table></div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Tett</dt><dd>400, 350 og 230 g ligger bare 0,03 mm over kravet. Skrives etiketten ut mindre enn <span id="s6-skala"></span> av full størrelse, faller teksten under.</dd></div>
+  <div><dt>Lav</dt><dd>Klassen «lav» (etiketter 40 til 60 mm høye) brukes ikke av noen glass i dag. Den står klar.</dd></div>
+  <div><dt>Recoleta</dt><dd>Recoletas x-høyde er 0,48 av størrelsen, ikke 0,504 som etikettmotoren regner med. Det gjelder bare «Ved nøtt-nød»-linja, som er langt over kravet uansett.</dd></div>
+ </dl>
+ <h3 class="ty-h3">I ekte størrelse</h3>
+ <p>Skriv ut på 100 %. Linjene under står i de samme millimeterne som på etiketten.</p>
+ <div class="ty-ekte" id="s6-ekte"></div>
+ <h3 class="ty-h3">Regn ut x-høyden</h3>
+ <div class="ty-kalk">
+  <label class="mono" for="s6-k-mm">Størrelse i mm</label><input id="s6-k-mm" type="number" step="0.05" min="0.5" max="20" value="2.45">
+  <label class="mono" for="s6-k-f">Skrift</label><select id="s6-k-f"><option value="0.504">DM Sans</option><option value="0.496">DM Mono</option><option value="0.48">Recoleta</option></select>
+  <output id="s6-k-ut" class="mono"></output>
+ </div>
+</div></section>
+
+<section id="s6-regler"><div class="w">
+ <span class="sec-nr">6.5</span>
+ <h2>Regler for setting</h2>
+ <div class="dd">
+  <div><h3>Versaler</h3><ul><li>Bare i DM Mono, og alltid med sperring: 0,06 til 0,12 em, slik etikettene står i dag.</li><li>Aldri i Recoleta eller DM Sans.</li></ul><span class="st b">slik det står</span></div>
+  <div><h3>Overskrifter</h3><ul><li>Bare første ord og egennavn med stor bokstav: «De som redder dagen».</li><li>Overskrifter på nett: sperring −0,04 em, linjehøyde 1 på H1 og H2.</li></ul><span class="st f">fra første håndbok</span></div>
+  <div><h3>Tegn</h3><ul><li>Norske anførselstegn «», tankestrek – med mellomrom, prikk på midten · mellom ting i en rekke.</li><li>Telefonnummeret alltid som 929 70 305, i DM Mono.</li></ul><span class="st f">forslag</span></div>
+  <div><h3>Vekter</h3><ul><li>Recoleta: be alltid om 600.</li><li>DM Mono: høyst 500.</li><li>DM Sans fet: 600 på nett, 700 på trykk.</li></ul><span class="st b">teknisk regel</span></div>
+ </div>
+</div></section>
+
+<section id="s6-idag"><div class="w">
+ <span class="sec-nr">6.6</span>
+ <h2>Der skriftene står i dag <span class="st b">gått gjennom 18.12.2026</span></h2>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Hvor</th><th>Hva som er der</th><th>Status</th></tr></thead>
+  <tbody>
+   <tr><td>Nettsiden</td><td>Recoleta 600, DM Sans (variabel) og DM Mono 300 til 500, alle fra Webflow.</td><td><span class="st b">riktig</span></td></tr>
+   <tr><td>Nettsiden, skriftnavn</td><td>Over ti steder på forsiden ber fortsatt om «Space Mono»: blant dem toppetiketten i heroen, telefonlappene, spleisen og knappen «Se produktene». Nettleseren viser dem i DM Mono Medium, fordi navnet er satt til å peke dit. Det ser riktig ut, men navnet lyver.</td><td><span class="st f">rydde navnene</span></td></tr>
+   <tr><td>Nettsiden, innlasting</td><td>Webflow laster Anton og Plus Jakarta Sans fra Google Fonts på hver side. På forsiden bruker ingen synlig tekst Anton. Spleis-meldingene ber om Plus Jakarta Sans, men vises i DM Sans. Bare forsiden er sjekket.</td><td><span class="st a">kan fjernes?</span></td></tr>
+   <tr><td>Nettsiden, Recoleta 700</td><td>Flere steder ber om vekt 700. Siden bare 600 finnes, vises 600. Ingenting ser feil ut, men koden bør si 600.</td><td><span class="st f">rydde</span></td></tr>
+   <tr><td>Etikettene v8</td><td>DM Sans og DM Mono følger med motoren som åpne filer. Recoleta hentes fra den lisensierte mappa og legges aldri i prosjektet.</td><td><span class="st b">riktig</span></td></tr>
+   <tr><td>Instagram-karusellen</td><td>Samme tre skrifter. Mangler Recoleta, bruker den Fraunces som nødløsning.</td><td><span class="st b">riktig</span></td></tr>
+   <tr><td>Den første håndboka</td><td>Sier Space Mono for tekniske merkelapper og Recoleta Bold for ordmerket. Begge deler er utdatert: DM Mono har tatt over, og ordmerket er tegnet for hånd.</td><td><span class="st a">må rettes</span></td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section id="s6-lisens"><div class="w">
+ <span class="sec-nr">6.7</span>
+ <h2>Filer, lisens og reserver</h2>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Skrift</th><th>Fil</th><th>Lisens</th><th>Reserve</th></tr></thead>
+  <tbody>
+   <tr><td>Recoleta</td><td>Recoleta-SemiBold.otf, «Copyright © 2020 by Jorge Cisterna». Ligger i Webflow og i den git-ignorerte mappa fonts-local/, aldri i prosjektets offentlige filer.</td><td>Kommersiell. <span class="st a">åpent</span> Hvilke bruk dekker lisensen: skrivebord, nett, app?</td><td>Georgia, serif</td></tr>
+   <tr><td>DM Sans</td><td>Variabel fil i Webflow. På etiketten de åpne filene fra Fontsource, versjon 5.1.0.</td><td>SIL Open Font License 1.1</td><td>system-ui, sans-serif</td></tr>
+   <tr><td>DM Mono</td><td>Light, Regular og Medium med kursiv i Webflow. På etiketten Fontsource, versjon 5.3.1.</td><td>SIL Open Font License 1.1</td><td>ui-monospace, monospace</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section id="s6-apne"><div class="w">
+ <span class="sec-nr">6.8</span>
+ <h2>Åpne spørsmål om typografi</h2>
+ <ol class="apne">
+  <li><div>Er de tre skriftene bestemt: Recoleta SemiBold, DM Sans og DM Mono, og ingen fjerde?</div></li>
+  <li><div>Hvilken Recoleta-lisens har dere, og dekker den nett og app i tillegg til trykk?<small>Webflow serverer fila til alle som besøker siden, så nettlisens trengs.</small></div></li>
+  <li><div>Skal Anton og Plus Jakarta Sans fjernes fra Webflow, så siden laster raskere?<small>Endringen er på nottanrop.no og gjøres bare på Legos ja. Først sjekker vi alle sidene, ikke bare forsiden.</small></div></li>
+  <li><div>Skal «Space Mono»-navnene og Recoleta 700 ryddes, i Webflow og i koden?<small>Ingenting endrer seg synlig. Det er rydding, så neste person ikke blir lurt.</small></div></li>
+  <li><div>Skal brødteksten på 400, 350 og 230 g opp fra 2,45 til 2,5 mm, så marginen over EU-kravet blir 0,06 mm?<small>Det må prøves i etikettmotoren først. Plassen på disse etikettene er trang.</small></div></li>
+ </ol>
+</div></section>
+
 <section class="kap" id="kapittel-11"><div class="w">
  <div class="nr">11</div>
  <h2>Merkearkitektur</h2>
@@ -1534,6 +1720,53 @@ $("s5-kontrasten").innerHTML=`<thead><tr><th>Par</th><th>Prøve</th><th>Forhold<
 </script>
 <script>
 {
+/* Kapittel 6 · Typografi. Tallene er målt: nettskalaen i nettleseren på staging 18.12.2026, etikettallene fra art/etiketter-v8/etiketter.js. */
+const g=id=>document.getElementById(id);
+const fx=(n,d=2)=>n.toFixed(d).replace(".",",");
+const F={rec:"'Recoleta',Georgia,serif",sans:"'DM Sans',system-ui,sans-serif",mono:"'DM Mono',ui-monospace,monospace"};
+
+/* 6.2 tegnsett */
+const TEGN="ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ abcdefghijklmnopqrstuvwxyzæøå 0123456789 «» – · % & @ Nº";
+g("s6-tegn-grid").innerHTML=[["Recoleta SemiBold",F.rec,600],["DM Sans",F.sans,400],["DM Mono",F.mono,500]]
+ .map(([n,f,w])=>`<div class="ty-rad"><span class="mono">${n}</span><p style="font-family:${f};font-weight:${w}">${TEGN}</p></div>`).join("");
+
+/* prøv selv */
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const prov=()=>{const t=esc(g("s6-tekst").value||" "),s=g("s6-str").value;g("s6-str-v").textContent=s;
+ g("s6-prov-ut").innerHTML=[["Recoleta",F.rec,600],["DM Sans",F.sans,400],["DM Mono",F.mono,500]]
+  .map(([n,f,w])=>`<div class="ty-rad"><span class="mono">${n}</span><p style="font:${w} ${s}px/1.15 ${f}">${t}</p></div>`).join("");};
+g("s6-tekst").addEventListener("input",prov);g("s6-str").addEventListener("input",prov);prov();
+
+/* 6.3 nettskalaen: [nivå, skrift, px ved 1440, px ved 390, linjehøyde/str, sperring em] */
+const NETT=[["H1","Recoleta",98.78,70.10,1,-.04],["H2","Recoleta",61.06,43.32,1,-.04],["H3","Recoleta",37.73,26.77,1.13,-.04],
+ ["H4","Recoleta",26.35,null,1.13,-.04],["H5","Recoleta",20.59,null,1.24,-.04],["H6","Recoleta",18.86,null,1.24,-.04],["Avsnitt","DM Sans 325",14.4,10.22,1.43,0]];
+g("s6-tabell").innerHTML=NETT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${fx(r[2],1)} px</td><td>${r[3]?fx(r[3],1)+" px":"ikke målt"}</td><td>${fx(r[4])}</td><td>${r[5]?fx(r[5])+" em":"0"}</td></tr>`).join("");
+g("s6-stige").innerHTML=NETT.slice(0,6).map(r=>`<div class="ty-trinn" style="--d:${r[2]}px;letter-spacing:${r[5]}em;line-height:${r[4]}"><span class="mono">${r[0]}</span><b>Nøtta</b></div>`).join("");
+
+/* 6.4 etiketten: T fra etiketter.js, x-høyde = størrelse × 0,504 (DM Sans) */
+const T={hoy:{body:2.75,navn:18,smak:10,mono:2.0,h:"≥ 100 mm"},mid:{body:2.45,navn:12.5,smak:7,mono:1.8,h:"60–100 mm"},
+ lav:{body:2.3,navn:7.6,smak:4.8,mono:1.6,h:"40–60 mm"},stripe:{body:1.95,navn:5.6,smak:3.6,mono:1.4,h:"< 40 mm"}};
+const NAVN={hoy:"høy",mid:"middels",lav:"lav",stripe:"stripe"};
+g("s6-klasser").innerHTML=Object.entries(T).map(([k,t])=>`<tr><td>${NAVN[k]}</td><td>${t.h}</td><td>${fx(t.body)} mm</td><td>${fx(t.body*.504)} mm</td><td>${fx(t.navn,1)} mm</td><td>${fx(t.smak,1)} mm</td><td>${fx(t.mono,1)} mm</td></tr>`).join("");
+const STR={700:[85.4,154.8,126.5],400:[85.4,94.5,66],350:[77.3,114.5,93],230:[63.2,113,87.4],250:[85.4,68.9,42.9],120:[69.3,53.2,28.8],85:[59.8,60,40.6]};
+const klasse=h=>h>=100?"hoy":h>=60?"mid":h>=40?"lav":"stripe";
+let minSkala=0;
+g("s6-glass").innerHTML=Object.entries(STR).map(([gram,[d,H,panel]])=>{
+ const flate=.4*H*Math.PI*d,krav=flate>=8000?1.2:.9,h=Math.floor((panel-3)*2)/2,k=klasse(h),x=T[k].body*.504,m=x-krav;
+ if(m<.05)minSkala=Math.max(minSkala,krav/x);
+ return `<tr><td>${gram} g</td><td>${fx(flate/100,0)} cm²</td><td>${fx(krav,1)} mm</td><td>${NAVN[k]}</td><td>${fx(x)} mm</td><td>+${fx(m)} mm</td><td><span class="st ${m<.05?"f":"b"}">${m<.05?"tett":"ok"}</span></td></tr>`;}).join("");
+g("s6-skala").textContent=fx(minSkala*100,1)+" %";
+g("s6-ekte").innerHTML=Object.entries(T).filter(([k])=>k!=="lav").map(([k,t])=>
+ `<div class="ty-rad"><span class="mono">${NAVN[k]} · ${fx(t.body)} mm</span><p style="font:400 ${t.body}mm/1.32 ${F.sans}">Ingredienser: <b>mandler</b>. Batch og best før: se lokket.</p></div>`).join("");
+
+/* x-høydekalkulator */
+const kalk=()=>{const mm=+g("s6-k-mm").value||0,r=+g("s6-k-f").value,x=mm*r;
+ g("s6-k-ut").innerHTML=`x-høyde ${fx(x)} mm · ${x>=1.2?"holder for alle glass":x>=.9?"holder bare under 80 cm²":"for lite for all lovpålagt tekst"}`;};
+g("s6-k-mm").addEventListener("input",kalk);g("s6-k-f").addEventListener("change",kalk);kalk();
+}
+</script>
+<script>
+{
 /* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
@@ -1542,7 +1775,7 @@ const KAP=[
  [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
  [4,"Logo","kapittel-4","ny","Tre former, filene som finnes, proporsjoner, luft, minstestørrelser i mm og px, bakgrunner, feilbruk."],
  [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
- [6,"Typografi","","kommer","Recoleta, DM Sans, DM Mono: prøver, skala, etikett-typografi i mm, reserver."],
+ [6,"Typografi","kapittel-6","ny","Recoleta, DM Sans, DM Mono: jobbene, tegnsettet, skalaen på nett og i mm mot EU-kravet, hvor skriftene står i dag, lisens."],
  [7,"Grafisk system","","kommer","Trykkstabelen, lyset fra øvre venstre, mønstre, ikoner, 1965-atlaset."],
  [8,"Illustrasjon og Helt Nøtta","","kommer","Figurark, poser, nøttebiblioteket, AI-merking, QA-sjekkliste."],
  [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
@@ -1558,6 +1791,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g ligger bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
  ["18.12.2026","Kapittel 4 · Logo. Filene kartlagt: ordmerket finnes som vektor, alarmen bare som bilde, og alarmen finnes i to tegninger. Forslag til proporsjoner, luft og minstestørrelser, med testark for utskrift. Funnet: fanen på nottanrop.no viser malens rosa smultring, ikke merket."],
  ["17.12.2026","Kiosken på Nesset tatt ut av fortellingen i kapittel 0: «Laget for hånd ved Oslofjorden.» Stedet står bare som et faktum i 3.9, merket midlertidig."],
  ["17.12.2026","Poststempelet bestemt av Lego: det sier fortsatt Vinterbro, fordi Kiosken på Nesset er et midlertidig sted. Teksten er tilpasset ringen, så «FOR HÅND» ikke lenger faller av. Etiketter, lokk og gaveesker er tegnet på nytt."],

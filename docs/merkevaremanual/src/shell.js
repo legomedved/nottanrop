@@ -7,7 +7,7 @@ const KAP=[
  [3,"Symboler og mening","kapittel-3","ny","Hvert tegn i merket: anatomi, mening, jobb, hvor det hører hjemme og hvor aldri."],
  [4,"Logo","kapittel-4","ny","Tre former, filene som finnes, proporsjoner, luft, minstestørrelser i mm og px, bakgrunner, feilbruk."],
  [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
- [6,"Typografi","","kommer","Recoleta, DM Sans, DM Mono: prøver, skala, etikett-typografi i mm, reserver."],
+ [6,"Typografi","kapittel-6","ny","Recoleta, DM Sans, DM Mono: jobbene, tegnsettet, skalaen på nett og i mm mot EU-kravet, hvor skriftene står i dag, lisens."],
  [7,"Grafisk system","","kommer","Trykkstabelen, lyset fra øvre venstre, mønstre, ikoner, 1965-atlaset."],
  [8,"Illustrasjon og Helt Nøtta","","kommer","Figurark, poser, nøttebiblioteket, AI-merking, QA-sjekkliste."],
  [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g ligger bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
  ["18.12.2026","Kapittel 4 · Logo. Filene kartlagt: ordmerket finnes som vektor, alarmen bare som bilde, og alarmen finnes i to tegninger. Forslag til proporsjoner, luft og minstestørrelser, med testark for utskrift. Funnet: fanen på nottanrop.no viser malens rosa smultring, ikke merket."],
  ["17.12.2026","Kiosken på Nesset tatt ut av fortellingen i kapittel 0: «Laget for hånd ved Oslofjorden.» Stedet står bare som et faktum i 3.9, merket midlertidig."],
  ["17.12.2026","Poststempelet bestemt av Lego: det sier fortsatt Vinterbro, fordi Kiosken på Nesset er et midlertidig sted. Teksten er tilpasset ringen, så «FOR HÅND» ikke lenger faller av. Etiketter, lokk og gaveesker er tegnet på nytt."],

@@ -178,3 +178,26 @@
 .lg-feil figcaption{font-size:14.5px;margin-top:8px}
 .lg-feil figcaption b{display:block;font-size:16px}
 .mat .st{width:auto;height:auto;background:none;border-radius:20px;margin-left:0;vertical-align:0;white-space:nowrap}
+/* kapittel 6 · typografi */
+.ty-tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.ty-kort{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px}
+.ty-kort h3{margin:4px 0 0}.ty-kort .fakta{margin:8px 0 10px}.ty-kort .st{align-self:flex-start}
+.ty-aa{font:400 72px/1 "DM Sans",sans-serif;letter-spacing:-.03em}.ty-aa.rec{font:600 76px/1 "Recoleta",Georgia,serif}.ty-aa.mono{font:500 64px/1 "DM Mono",monospace}
+.ty-prove{font:400 17px/1.4 "DM Sans",sans-serif;margin:0}.ty-prove.rec{font:600 30px/1.1 "Recoleta",Georgia,serif}.ty-prove.mono{font:500 15px/1.4 "DM Mono",monospace;letter-spacing:.08em}
+.ty-rad{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.ty-rad p{margin:0;overflow-wrap:anywhere}.ty-rad>.mono{color:var(--soft);font-size:12px}
+.ty-tegn .ty-rad p{font-size:22px;line-height:1.35}
+.ty-h3{margin:28px 0 10px}
+.ty-prov{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:center}
+.ty-prov label{font-size:12px;color:var(--soft)}.ty-prov input[type=text]{font:16px "DM Sans",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.ty-prov #s6-prov-ut{grid-column:1/-1}
+.ty-stige{margin:18px 0;border-top:1px solid var(--line);overflow:hidden}
+.ty-trinn{display:grid;grid-template-columns:60px 1fr;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ty-trinn b{font:600 var(--d) "Recoleta",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.ty-trinn .mono{font-size:12px;color:var(--soft);letter-spacing:0}
+@media (max-width:1100px){.ty-trinn b{font-size:calc(var(--d)*.72)}}
+@media (max-width:700px){.ty-trinn b{font-size:calc(var(--d)*.71)}.ty-rad,.ty-prov{grid-template-columns:1fr;gap:4px}}
+.ty-kalk{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ty-kalk label{font-size:12px;color:var(--soft)}.ty-kalk input,.ty-kalk select{font:15px "DM Mono",monospace;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.ty-kalk output{flex-basis:100%;font-size:15px;padding-top:4px}
+.mat .ty-venstre td,.mat .ty-venstre th{text-align:left;vertical-align:top}
