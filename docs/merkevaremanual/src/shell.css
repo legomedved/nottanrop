@@ -279,3 +279,14 @@
 .g9-funn figcaption{font:500 12px "DM Mono",monospace;color:var(--soft);margin-top:5px}
 .g9-funn .apne{margin-top:0}
 @media (max-width:700px){.g9-funn{grid-template-columns:1fr}}
+.g9-sitat{margin:10px 0 14px;padding:14px 18px;border-left:3px solid var(--or)}
+.g9-sitat q{font:600 clamp(17px,1.7vw,20px)/1.35 "Recoleta",Georgia,serif}
+.g9-sitat cite{display:block;margin-top:6px;font:500 12px "DM Mono",monospace;font-style:normal;color:var(--soft)}
+.g9-ba{display:grid;gap:22px;margin-top:14px}
+.g9-ba figure{margin:0}
+.g9-par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g9-par img{width:100%;height:auto;border-radius:10px;display:block}
+.g9-ba figcaption{font:500 12px "DM Mono",monospace;color:var(--soft);margin-top:6px}
+.g9-ba figure:first-child .g9-par{max-width:560px}
+.g9-brief{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}
+.g9-brief:hover,.g9-brief:focus-visible{background:var(--ink);color:var(--bg)}

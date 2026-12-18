@@ -453,6 +453,17 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .g9-funn figcaption{font:500 12px "DM Mono",monospace;color:var(--soft);margin-top:5px}
 .g9-funn .apne{margin-top:0}
 @media (max-width:700px){.g9-funn{grid-template-columns:1fr}}
+.g9-sitat{margin:10px 0 14px;padding:14px 18px;border-left:3px solid var(--or)}
+.g9-sitat q{font:600 clamp(17px,1.7vw,20px)/1.35 "Recoleta",Georgia,serif}
+.g9-sitat cite{display:block;margin-top:6px;font:500 12px "DM Mono",monospace;font-style:normal;color:var(--soft)}
+.g9-ba{display:grid;gap:22px;margin-top:14px}
+.g9-ba figure{margin:0}
+.g9-par{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g9-par img{width:100%;height:auto;border-radius:10px;display:block}
+.g9-ba figcaption{font:500 12px "DM Mono",monospace;color:var(--soft);margin-top:6px}
+.g9-ba figure:first-child .g9-par{max-width:560px}
+.g9-brief{display:inline-block;padding:10px 16px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}
+.g9-brief:hover,.g9-brief:focus-visible{background:var(--ink);color:var(--bg)}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -1778,7 +1789,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <div class="nr">9</div>
  <h2>Foto</h2>
  <p>Tegningene viser drømmen: fjorden i skumring, de fjerne landene, helten i lufta. Fotoene viser at det er sant: kverna som går, hendene, glasset på bordet, folk ved boden. Dette kapitlet samler hva som finnes, hva vi ser etter, hva vi unngår, og hva som mangler.</p>
- <p class="ing">61 egne fotoer · 3 serier · 4 typer bilder · 6 funn · 1 ønskeliste</p>
+ <p class="ing">61 egne fotoer · 1 retning · 1 redigering · 4 typer bilder · 6 funn · 1 ønskeliste</p>
 </div></section>
 
 <section id="s9-jobb"><div class="w">
@@ -1791,8 +1802,46 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <p style="margin-top:14px"><span class="st f">forslag</span> Delingen er vår lesning av regelen i <a href="#s2-regel">2.1</a> og Legos ord om «family daily life» i <a href="#s7-retning">7.1</a>. Fotoet er hverdagen, tegningen er det den drømmer om.</p>
 </div></section>
 
-<section id="s9-finnes"><div class="w">
+<section id="s9-retning"><div class="w">
  <span class="sec-nr">9.2</span>
+ <h2>Fotoretning: Onsdag morgen</h2>
+ <p class="ingress">Én retning for alle som fotograferer og redigerer for Nøttanrop. Navnet er Legos eget:</p>
+ <blockquote class="g9-sitat"><q>with dreams of far far lands, everydetail closeups to how it is to have wednesday morning with all it takes to continue</q><cite>Lego, 18.12.2026 (fra <a href="#s7-retning">7.1</a>)</cite></blockquote>
+ <p><span class="st f">forslag</span> Fotoet viser onsdag morgen. Tegningen tar seg av de fjerne landene.</p>
+
+ <h3 style="margin-top:26px">Hvorfor nå</h3>
+ <p>Vi målte de 61 fotoene 18.12.2026 (lyshet og metning på en skala 0–255, varme som rødt minus blått). Hver serie er redigert på sin egen måte, så de ser ut som fire merker:</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Serie</th><th>Lyshet</th><th>Varme</th><th>Metning</th><th>Lesning</th></tr></thead>
+  <tbody id="s9-maal-tab"></tbody>
+ </table></div>
+
+ <h3 style="margin-top:26px">Seks regler når du fotograferer</h3>
+ <ol class="apne" id="s9-regler"></ol>
+
+ <h3 style="margin-top:26px">Én redigering for alt</h3>
+ <p>Samme oppskrift på hvert bilde, i Lightroom eller Camera Raw. Navnene på glidebryterne står på engelsk, slik de heter i programmet.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Innstilling</th><th>Verdi</th><th>Hvorfor</th></tr></thead>
+  <tbody id="s9-red-tab"></tbody>
+ </table></div>
+ <div class="g8-prompt"><span class="mono">Oppskriften på én linje · klikk for å kopiere</span><p id="s9-oppskrift" data-copy=""></p></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Verdiene er et utgangspunkt. Test dem på tre bilder (ett inne, ett ute, ett tett på glasset) før de låses og lagres som forhåndsinnstilling.</p>
+
+ <div class="dd" style="margin-top:22px">
+  <div><h3>Hvitsjekken</h3><p>Første bilde i hver økt har den hvite etiketten eller et hvitt ark med. Sett hvitbalansen på det. Ser det hvite hvitt ut etter redigering, er hele serien sann.</p></div>
+  <div class="nei"><h3>Aldri</h3><ul id="s9-aldri"></ul></div>
+ </div>
+
+ <h3 style="margin-top:26px">Før og etter, på våre egne bilder</h3>
+ <div class="g9-ba" id="s9-ba"></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:8px">«Etter» er laget med kode som etterligner oppskriften over, ikke i Lightroom. Den viser retningen, ikke det ferdige bildet. Etikettene er de gamle.</p>
+
+ <p style="margin-top:18px"><a class="g9-brief" href="img/onsdag-morgen-photo-brief.pdf" download>Fotobrief for Barbora (PDF, én side, engelsk)</a></p>
+</div></section>
+
+<section id="s9-finnes"><div class="w">
+ <span class="sec-nr">9.3</span>
  <h2>Det som finnes</h2>
  <p class="ingress">Tre serier ligger i nettsidens bildebibliotek. Alle er egne bilder fra merkets eget liv.</p>
  <div class="mat"><table class="ty-venstre">
@@ -1804,7 +1853,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-se"><div class="w">
- <span class="sec-nr">9.3</span>
+ <span class="sec-nr">9.4</span>
  <h2>Se etter, unngå</h2>
  <div class="dd">
   <div><h3>Se etter</h3><ul>
@@ -1827,7 +1876,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-typer"><div class="w">
- <span class="sec-nr">9.4</span>
+ <span class="sec-nr">9.5</span>
  <h2>Fire typer bilder</h2>
  <div class="mat"><table class="ty-venstre">
   <thead><tr><th>Type</th><th>Hva</th><th>Regel</th><th>Brukes</th></tr></thead>
@@ -1836,7 +1885,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-sammen"><div class="w">
- <span class="sec-nr">9.5</span>
+ <span class="sec-nr">9.6</span>
  <h2>Foto og tegning sammen</h2>
  <ul>
   <li><b>Risograf-behandling</b> passer bilder fra marked og arrangement. Den passer ikke produktbilder. <span class="st b">bestemt</span></li>
@@ -1847,7 +1896,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-funn"><div class="w">
- <span class="sec-nr">9.6</span>
+ <span class="sec-nr">9.7</span>
  <h2>Funn</h2>
  <p class="ingress">Lest av bildebiblioteket 18.12.2026.</p>
  <div class="g9-funn">
@@ -1857,7 +1906,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-onske"><div class="w">
- <span class="sec-nr">9.7</span>
+ <span class="sec-nr">9.8</span>
  <h2>Ønskeliste for fotografering</h2>
  <p class="ingress">Det som mangler, i rekkefølge etter hva nettsiden og de nye etikettene trenger først. Kryss av når det er tatt.</p>
  <ul class="g7-liste" id="s9-liste"></ul>
@@ -1866,7 +1915,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-fil"><div class="w">
- <span class="sec-nr">9.8</span>
+ <span class="sec-nr">9.9</span>
  <h2>Filer og navn</h2>
  <ul>
   <li>Navn: <code>nan-foto-&lt;emne&gt;-&lt;variant&gt;-&lt;størrelse&gt;.webp</code>, som <code>nan-foto-kontakt-mandelykke-250-2x.webp</code> som allerede finnes. Ikke <code>IMG_1234</code> eller <code>nottanrop-1-8</code>.</li>
@@ -1878,7 +1927,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 </div></section>
 
 <section id="s9-apne"><div class="w">
- <span class="sec-nr">9.9</span>
+ <span class="sec-nr">9.10</span>
  <h2>Åpne spørsmål om foto</h2>
  <ol class="apne">
   <li><div>Hvem tok bildene fra kakepiknikken og julemarkedet, og skal de krediteres?</div></li>
@@ -2753,6 +2802,39 @@ g("s8-liste").addEventListener("change",tell);tell();
 /* Kapittel 9 · Foto. Kilder: nettsidens bildebibliotek (Webflow, lest 18.12.2026), merkevareboka for Nøttanrop (fotostil), kunstretningen punkt 8. */
 const g=id=>document.getElementById(id);
 const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+/* 9.2 Fotoretning. Målt 18.12.2026 av de 61 fotoene (snitt per bilde, skala 0–255). */
+g("s9-maal-tab").innerHTML=tr([
+ ["<b>Kakepiknikk</b>","91–207","−1 til +39","34–98","Mykt dagslys og ærlig, men ofte for lyst og utvasket."],
+ ["<b>Julemarked</b>","93–185","+20 til +52","40–140","God stemning, for oransje og for mettet."],
+ ["<b>Om oss</b>","54–198","−28 til +53","11–121","Mobilbilder, ofte mørke, kalde eller rotete."],
+ ["<b>Harpreet Bansal Trio</b>","134–135","ca. +50","ca. 90","Hard redigering: mye klarhet, oransje og sprø tekstur."]]);
+const REG=[["Ett lys, fra siden.","Dagslys fra et vindu eller ute. Ingen blits, ingen blanding av lampefarger. En grå dag er en gave."],
+ ["Livet rundt glasset.","Hender, smuler, en kniv i bruk, glasset åpent. Aldri en hvit fotoboks."],
+ ["Hånd- eller bordhøyde.","Der livet skjer. Ikke ovenfra som i en katalog."],
+ ["Etiketten skal kunne leses.","Rett vei, skarp. Glasset trenger ikke stå i midten. Det skal være sant."],
+ ["Rent, ikke ryddig.","Smuler ja, laptop og ledninger nei. Ta bort det som ikke hører til morgenen."],
+ ["Folk gjør noe.","Ansikter er velkomne. Barn bare med foreldrenes ja (spørsmål 3 i 9.10)."]];
+g("s9-regler").innerHTML=REG.map(r=>`<li><div>${r[0]}<small>${r[1]}</small></div></li>`).join("");
+const RED=[["White Balance","Pipette på den hvite etiketten","Hvitt skal være hvitt. Det holder hele serien sann."],
+ ["Exposure","Etiketten lys, men med tegning","Papiret skal ikke brenne ut."],
+ ["Contrast","+5 til +10","Litt kropp, ikke hardt."],
+ ["Highlights","−30","Henter tilbake vindu og papir."],
+ ["Shadows","+20","Ansikter og hender synes, skyggene blir ikke svarte."],
+ ["Whites / Blacks","+5 / −5","En ren topp og bunn."],
+ ["Texture","0 til +5","Smuler og nøtter får litt tekstur."],
+ ["Clarity","0","Klarhet gjør mat sprø og hard."],
+ ["Dehaze","0","Gjør himmel og hud skitten."],
+ ["Vibrance","+5","Litt liv i de dempede fargene."],
+ ["Saturation","0","Fargene skal være som de var."],
+ ["Orange: Saturation / Luminance","−10 / +5","Nøttesmør og hud blir ikke oransje."],
+ ["Grain","Amount 10–15, Size 25","Et lite korn, som trykket i tegningene (vår lesning)."],
+ ["Vignette","0","Ingen mørke hjørner."]];
+g("s9-red-tab").innerHTML=tr(RED.map(r=>[`<b>${r[0]}</b>`,r[1],r[2]]));
+const ONE="WB: eyedropper on white label · Exposure: label bright, not clipped · Contrast +5..+10 · Highlights -30 · Shadows +20 · Whites +5 · Blacks -5 · Texture 0..+5 · Clarity 0 · Dehaze 0 · Vibrance +5 · Saturation 0 · Orange Sat -10 / Lum +5 · Grain 10-15, size 25 · Vignette 0";
+g("s9-oppskrift").textContent=ONE;g("s9-oppskrift").setAttribute("data-copy",ONE);
+g("s9-aldri").innerHTML=["HDR","Mørke hjørner (vignett)","Sterk oransje","Svarte, knuste skygger","Glatting av hud","Filtre fra apper","Hvit fotoboks"].map(x=>`<li>${x}</li>`).join("");
+const BA=[["jul","Julemarkedet","Mindre oransje og metning, samme varme stemning.",480,720],["jonas","Boden ute","Lysere skygger: ansikter og glass synes.",720,481],["piknik","Kakepiknikken","Litt mindre lys, papiret får tilbake tegningen.",720,480]];
+g("s9-ba").innerHTML=BA.map(b=>`<figure><div class="g9-par"><img src="img/fb-${b[0]}-for.webp" width="${b[3]}" height="${b[4]}" alt="${b[1]} før redigering." loading="lazy"><img src="img/fb-${b[0]}-etter.webp" width="${b[3]}" height="${b[4]}" alt="${b[1]} etter redigering etter oppskriften." loading="lazy"></div><figcaption><b>${b[1]}</b> · før, etter · ${b[2]}</figcaption></figure>`).join("");
 g("s9-serie-tab").innerHTML=tr([
  ["<b>Kakepiknikk</b>","29.3.2026","21","Marked i vårsol: glass på kraftpapir med kaker og tulipaner, boden, Lego og Barbora med skiltet."],
  ["<b>Julemarked</b> (nottanrop-1 og -2)","16.3.2026","13","Innendørs marked med varmt lys: gaveesker, glass på rad, Lego bak disken."],
@@ -2773,7 +2855,7 @@ const FUNN=[
  ["To bilder står i hvit fotoboks.","omoss-02-gaven-2 og omoss-03-knekken-2. Det bryter regelen om aldri sterilt hvitt."],
  ["Alle bildene viser de gamle etikettene.","Når v8-etikettene trykkes, må glassene fotograferes på nytt."],
  ["En alt-tekst på nettsiden nevner produksjonsstedet ved navn.","Toppbildet på produktsiden (nan-hero-produkter-kiosken-2x). Bør rettes ved neste publisering."],
- ["Filnavnene sier ikke hva bildet viser.","nottanrop-1-8, kakepiknikk-13. Se 9.8."],
+ ["Filnavnene sier ikke hva bildet viser.","nottanrop-1-8, kakepiknikk-13. Se 9.9."],
  ["Ingen av de 61 fotoene har alt-tekst i biblioteket.","Den kan være satt der bildet brukes på siden. Det har vi ikke sjekket."],
  ["Mange bilder fra nettsidemalen ligger fortsatt i biblioteket.","Smultringer og modeller som ikke er våre. Se spørsmål 6."]];
 g("s9-funn-liste").innerHTML=FUNN.map(f=>`<li><div>${f[0]}<small>${f[1]}</small></div></li>`).join("");
@@ -2860,7 +2942,7 @@ const KAP=[
  [6,"Typografi","kapittel-6","ny","Recoleta, DM Sans, DM Mono: jobbene, tegnsettet, skalaen på nett og i mm mot EU-kravet, hvor skriftene står i dag, lisens."],
  [7,"Grafisk system","kapittel-7","ny","Familien under alt, trykkstabelen i fem lag, lyset fra øvre venstre, blekket, ingrediensene, ikonene, atlaset og feltguiden, filnavn og sjekkliste."],
  [8,"Illustrasjon og Helt Nøtta","kapittel-8","ny","Hvem han er, med Legos ord. Figuren, karakteren, hvor han dukker opp, feltguiden, oppskriften for nye bilder, biblioteket og sjekklisten."],
- [9,"Foto","kapittel-9","ny","Fotoet er beviset, tegningen er drømmen. De 61 egne bildene, se etter og unngå, fire typer bilder, funn og ønskeliste for fotografering."],
+ [9,"Foto","kapittel-9","ny","Fotoet er beviset, tegningen er drømmen. Fotoretningen Onsdag morgen med én redigering for alt, de 61 egne bildene, se etter og unngå, fire typer bilder, funn og ønskeliste for fotografering."],
  [10,"Stemme","kapittel-10","ny","Tre lag i fast rekkefølge, betegnelsesformelen, skrivemåten, telefonspråket, hvor mye glimt hvor, ordliste, nei og ja, stemmesjekk."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
@@ -2873,6 +2955,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","9.2 Fotoretning: Onsdag morgen. Seks regler for fotografering, én redigering for alle bilder, hvitsjekken, før og etter på våre egne bilder, og en fotobrief på engelsk for Barbora (PDF). Avsnittene i kapittel 9 er flyttet ett nummer ned."],
  ["18.12.2026","Kapittel 9 · Foto. Alle 61 egne bilder i nettsidens bibliotek er gått gjennom. Funn: alle viser de gamle etikettene, to står i hvit fotoboks, og en alt-tekst på nettsiden nevner produksjonsstedet. Kapittel 8 har fått Legos ord om nøtteknekkeren: han knekker problemet og gjør det til et frø."],
  ["18.12.2026","Kapittel 8 · Helt Nøtta. Han er Lego, og Legos ord om nøden og det som bærer videre åpner kapitlet. Dosen per flate er oppdatert: Lego har sagt ja til at han kan være på produktsidene, sparsomt, og kapittel 3 er rettet etter det."],
  ["18.12.2026","Kapittel 7 · Grafisk system. Legos ord om familie og hverdag står øverst, ordrett. Trykkstabelen kan skrus av og på lag for lag. Funnet: hver forskyvning i koden går ned mot høyre, i tråd med lyset, men etikettene og globusen bruker ulike verdier for korn og raster. Kapittel 2 har fått et spørsmål om hvor familien står."],

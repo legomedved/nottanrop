@@ -10,7 +10,7 @@ const KAP=[
  [6,"Typografi","kapittel-6","ny","Recoleta, DM Sans, DM Mono: jobbene, tegnsettet, skalaen på nett og i mm mot EU-kravet, hvor skriftene står i dag, lisens."],
  [7,"Grafisk system","kapittel-7","ny","Familien under alt, trykkstabelen i fem lag, lyset fra øvre venstre, blekket, ingrediensene, ikonene, atlaset og feltguiden, filnavn og sjekkliste."],
  [8,"Illustrasjon og Helt Nøtta","kapittel-8","ny","Hvem han er, med Legos ord. Figuren, karakteren, hvor han dukker opp, feltguiden, oppskriften for nye bilder, biblioteket og sjekklisten."],
- [9,"Foto","kapittel-9","ny","Fotoet er beviset, tegningen er drømmen. De 61 egne bildene, se etter og unngå, fire typer bilder, funn og ønskeliste for fotografering."],
+ [9,"Foto","kapittel-9","ny","Fotoet er beviset, tegningen er drømmen. Fotoretningen Onsdag morgen med én redigering for alt, de 61 egne bildene, se etter og unngå, fire typer bilder, funn og ønskeliste for fotografering."],
  [10,"Stemme","kapittel-10","ny","Tre lag i fast rekkefølge, betegnelsesformelen, skrivemåten, telefonspråket, hvor mye glimt hvor, ordliste, nei og ja, stemmesjekk."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","9.2 Fotoretning: Onsdag morgen. Seks regler for fotografering, én redigering for alle bilder, hvitsjekken, før og etter på våre egne bilder, og en fotobrief på engelsk for Barbora (PDF). Avsnittene i kapittel 9 er flyttet ett nummer ned."],
  ["18.12.2026","Kapittel 9 · Foto. Alle 61 egne bilder i nettsidens bibliotek er gått gjennom. Funn: alle viser de gamle etikettene, to står i hvit fotoboks, og en alt-tekst på nettsiden nevner produksjonsstedet. Kapittel 8 har fått Legos ord om nøtteknekkeren: han knekker problemet og gjør det til et frø."],
  ["18.12.2026","Kapittel 8 · Helt Nøtta. Han er Lego, og Legos ord om nøden og det som bærer videre åpner kapitlet. Dosen per flate er oppdatert: Lego har sagt ja til at han kan være på produktsidene, sparsomt, og kapittel 3 er rettet etter det."],
  ["18.12.2026","Kapittel 7 · Grafisk system. Legos ord om familie og hverdag står øverst, ordrett. Trykkstabelen kan skrus av og på lag for lag. Funnet: hver forskyvning i koden går ned mot høyre, i tråd med lyset, men etikettene og globusen bruker ulike verdier for korn og raster. Kapittel 2 har fått et spørsmål om hvor familien står."],

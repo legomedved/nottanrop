@@ -36,7 +36,7 @@ const out = `/* Nøttanrop · Merkevaremanual (staging). Generert av build.mjs �
   if (host.shadowRoot) return;
   var root = host.attachShadow({ mode: "open" });
   var CSS = ${JSON.stringify(css)};
-  var HTML = ${JSON.stringify(body)}.replace(/src="img\\//g, 'src="' + base + "img/");
+  var HTML = ${JSON.stringify(body)}.replace(/(src|href)="img\\//g, '$1="' + base + "img/");
   root.innerHTML = "<style>" + CSS + "</style><div class=\\"nan-mm\\" lang=\\"nb\\">" + HTML + "</div>";
   var shim = {
     getElementById: function (id) { return root.getElementById(id); },
