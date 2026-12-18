@@ -1,0 +1,127 @@
+<section class="kap" id="kapittel-13"><div class="w">
+ <div class="nr">13</div>
+ <h2>Digitalt</h2>
+ <p>Nettstedet er der alt møtes: etiketten, fotoet, tegningen, globusen og stemmen. Dette kapitlet beskriver hvordan det er bygget i dag, lest direkte fra Webflow 18.12.2026, og reglene som holder det samlet når det vokser. Til slutt: Instagram og nyhetsbrevet.</p>
+ <p class="ing">63 sider · 7 variabelsamlinger · 25 komponenter · 5 filer fra GitHub · 1 produktmal · 9 funn</p>
+</div></section>
+
+<section id="s13-sted"><div class="w">
+ <span class="sec-nr">13.1</span>
+ <h2>Nettstedet i dag</h2>
+ <p class="ingress">Ett Webflow-nettsted på fire adresser. Malen det ble bygget fra (Donutland) ligger fortsatt under.</p>
+ <dl class="fakta" id="s13-fakta"></dl>
+ <div class="mat" style="margin-top:20px"><table class="ty-venstre">
+  <thead><tr><th>Slags side</th><th>Antall</th><th>Hva</th></tr></thead>
+  <tbody id="s13-sider"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s13-tokens"><div class="w">
+ <span class="sec-nr">13.2</span>
+ <h2>Tokens: variablene i Webflow</h2>
+ <p class="ingress">Fargene, skriftstørrelsene og avstandene bor som variabler i Webflow, i sju samlinger. Det er kilden. Manualen leser den, etikettmotoren bør også gjøre det (<a href="#s5-verdener">5</a>).</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Samling</th><th>Moduser</th><th>Jobb</th></tr></thead>
+  <tbody id="s13-saml"></tbody>
+ </table></div>
+ <h3 style="margin-top:24px">Kjeden</h3>
+ <ol class="apne" id="s13-kjede"></ol>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Regelen om aldri å skrive en fargekode i egen kode følger av kjeden. Unntak finnes i dag (dryppene i sidens head-kode bruker variabler, globusen har egne farger).</p>
+</div></section>
+
+<section id="s13-komp"><div class="w">
+ <span class="sec-nr">13.3</span>
+ <h2>Komponenter</h2>
+ <p class="ingress">25 komponenter. Noen bærer hver side, noen er rester fra malen som ingen side bruker.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Komponent</th><th>Brukt</th><th>Status</th></tr></thead>
+  <tbody id="s13-komp-tab"></tbody>
+ </table></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:8px">«Brukt» er antall forekomster på sidene, slik Webflow teller dem 18.12.2026.</p>
+ <h3 style="margin-top:24px">Navn på nye komponenter</h3>
+ <ul>
+  <li>Norsk, med smågruppe foran: <code>produkt/kort</code>, <code>produkt/kjop</code>, <code>global/samtykke</code>. <span class="st f">forslag</span></li>
+  <li>Navnet sier jobben, ikke fargen. Ikke «Red FAQ», men <code>faq/liste</code> med fargeverden som variant. <span class="st f">forslag</span></li>
+  <li>Én komponent, varianter per verden. Ikke én kopi per farge. <span class="st f">forslag</span></li>
+ </ul>
+</div></section>
+
+<section id="s13-kode"><div class="w">
+ <span class="sec-nr">13.4</span>
+ <h2>Kode utenfor Webflow</h2>
+ <p class="ingress">Det Webflow ikke kan selv, ligger i GitHub og lastes inn via jsDelivr, låst til én bestemt versjon (en commit).</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Fil</th><th>Hvor</th><th>Låst til</th><th>Svarer 18.12.2026</th></tr></thead>
+  <tbody id="s13-filer"></tbody>
+ </table></div>
+ <h3 style="margin-top:24px">Slik endres en fil</h3>
+ <ol class="apne" id="s13-endre"></ol>
+ <div class="fakta-boks g13-varsel" style="margin-top:18px"><b>Grensen på 50 MB.</b> jsDelivr henter hele GitHub-lageret for noen filer. Lageret er nå over 50 MB, og 18.12.2026 nektet jsDelivr å levere <code>manual.js</code> og <code>k09.js</code> fra nye versjoner. Bilder, CSS, <code>.min.js</code> i <code>dist/</code> og tekstfiler leveres fortsatt. Nettsidens egne filer er ikke rammet. Manualen hentes nå som tekstfil. <span class="st a">åpent</span> Hvorfor bare noen filer rammes, vet vi ikke.</div>
+</div></section>
+
+<section id="s13-produkt"><div class="w">
+ <span class="sec-nr">13.5</span>
+ <h2>Produktsidemalen</h2>
+ <p class="ingress">Hver smak har sin side på <code>/produkt/&lt;navn&gt;</code>, fra samlingen Produkter. Ryggraden er ni plasser i fast rekkefølge. En plass vises bare når innholdet og kilden er fylt ut. Mandelykke er piloten.</p>
+ <ol class="g13-rygg" id="s13-rygg"></ol>
+ <p style="margin-top:10px">Under ryggraden står to faste deler for alle glass: <b>Kort sagt</b> (beskrivelse, smaksnotat, tre øyeblikk) og <b>Det som står på etiketten</b> (etikettbilde, næringstabell, ingrediensliste, allergener, holdbarhet).</p>
+ <p class="mono" style="font-size:12px;color:var(--soft)">Kilde: <code>webflow/produktunivers/mal-kart.md</code>, 3.12.2026. Ryggraden er bygget for Mandelykke på staging, ikke publisert.</p>
+ <h3 style="margin-top:24px">Regler for hver produktside</h3>
+ <ul id="s13-pregler"></ul>
+</div></section>
+
+<section id="s13-seo"><div class="w">
+ <span class="sec-nr">13.6</span>
+ <h2>Titler, beskrivelser og deling</h2>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Felt</th><th>Regel</th><th>Eksempel</th></tr></thead>
+  <tbody id="s13-seo-tab"></tbody>
+ </table></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Alle regler her. I dag står både «| Nøttanrop» og «– Nøttanrop» bak titlene.</p>
+</div></section>
+
+<section id="s13-insta"><div class="w">
+ <span class="sec-nr">13.7</span>
+ <h2>Instagram</h2>
+ <p class="ingress">Én kilde, to utganger: faktaene i <code>src/notter.json</code> lager både globusen på nettsiden og karusellene. Rettes en fakta der, er den rettet begge steder.</p>
+ <dl class="fakta" id="s13-insta-fakta"></dl>
+ <h3 style="margin-top:24px">Fire slags innlegg</h3>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Innlegg</th><th>Bilde</th><th>Helt Nøtta</th><th>Fra</th></tr></thead>
+  <tbody id="s13-insta-typer"></tbody>
+ </table></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Typene og blandingen er forslag. Rutenettet skal veksle mellom foto og tegning, så profilen viser både beviset og drømmen (<a href="#s9-jobb">9.1</a>).</p>
+</div></section>
+
+<section id="s13-brev"><div class="w">
+ <span class="sec-nr">13.8</span>
+ <h2>Nyhetsbrevet</h2>
+ <p class="ingress">Personvernerklæringen nevner påmelding til nyhetsbrev. Hvilket verktøy som sender det, har vi ikke sett.</p>
+ <h3>Ett brev, fem deler</h3>
+ <ol class="apne" id="s13-brev-deler"></ol>
+ <ul style="margin-top:14px">
+  <li><b>Emnefeltet</b> følger stemmen: ren først, så et glimt (<a href="#kapittel-10">10</a>). Ikke bare versaler, ingen utropstegn på rad. <span class="st f">forslag</span></li>
+  <li><b>Hver e-post</b> viser hvem som sender (Ramen &amp; Pho AS, adressen) og en lenke for å melde seg av. <span class="st f">forslag</span></li>
+  <li><b>Bilder</b> har alt-tekst, og brevet leses også uten bilder. <span class="st f">forslag</span></li>
+ </ul>
+</div></section>
+
+<section id="s13-sjekk"><div class="w">
+ <span class="sec-nr">13.9</span>
+ <h2>Før noe publiseres</h2>
+ <ul class="g7-liste" id="s13-liste"></ul>
+ <p class="mono" id="s13-teller" aria-live="polite" style="font-size:13px;color:var(--soft)"></p>
+</div></section>
+
+<section id="s13-funn"><div class="w">
+ <span class="sec-nr">13.10</span>
+ <h2>Funn</h2>
+ <p class="ingress">Lest fra Webflow og GitHub 18.12.2026. Ingenting er endret.</p>
+ <ol class="apne" id="s13-funn-liste"></ol>
+</div></section>
+
+<section id="s13-apne"><div class="w">
+ <span class="sec-nr">13.11</span>
+ <h2>Åpne spørsmål om det digitale</h2>
+ <ol class="apne" id="s13-sporsmal"></ol>
+</div></section>

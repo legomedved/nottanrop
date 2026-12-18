@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -473,6 +473,14 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .g9-tp-sett figcaption>b{display:block;font:700 14px "DM Sans",sans-serif;color:var(--ink)}
 .g9-tp-sett figcaption span{display:block}.g9-tp-sett figcaption span b{font-weight:500;color:var(--ink)}
 .g9-prove{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;box-shadow:inset 0 0 0 1px rgba(27,17,8,.25)}
+.g13-varsel{border:1.5px solid var(--or);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.g13-varsel b:first-child{display:block;margin-bottom:4px}
+.g13-rygg{counter-reset:r;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.g13-rygg li{counter-increment:r;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.g13-rygg li::before{content:counter(r);grid-row:1 / span 2;font:700 22px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.g13-rygg li span{display:block;grid-column:2;color:var(--soft);font-size:14.5px}
+#s13-endre code,.g13-varsel code{overflow-wrap:anywhere;word-break:break-word}
+.g13-rygg li .st{grid-column:2;justify-self:start;margin-top:4px}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -2297,6 +2305,134 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  </ol>
 </div></section>
 
+<section class="kap" id="kapittel-13"><div class="w">
+ <div class="nr">13</div>
+ <h2>Digitalt</h2>
+ <p>Nettstedet er der alt møtes: etiketten, fotoet, tegningen, globusen og stemmen. Dette kapitlet beskriver hvordan det er bygget i dag, lest direkte fra Webflow 18.12.2026, og reglene som holder det samlet når det vokser. Til slutt: Instagram og nyhetsbrevet.</p>
+ <p class="ing">63 sider · 7 variabelsamlinger · 25 komponenter · 5 filer fra GitHub · 1 produktmal · 9 funn</p>
+</div></section>
+
+<section id="s13-sted"><div class="w">
+ <span class="sec-nr">13.1</span>
+ <h2>Nettstedet i dag</h2>
+ <p class="ingress">Ett Webflow-nettsted på fire adresser. Malen det ble bygget fra (Donutland) ligger fortsatt under.</p>
+ <dl class="fakta" id="s13-fakta"></dl>
+ <div class="mat" style="margin-top:20px"><table class="ty-venstre">
+  <thead><tr><th>Slags side</th><th>Antall</th><th>Hva</th></tr></thead>
+  <tbody id="s13-sider"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s13-tokens"><div class="w">
+ <span class="sec-nr">13.2</span>
+ <h2>Tokens: variablene i Webflow</h2>
+ <p class="ingress">Fargene, skriftstørrelsene og avstandene bor som variabler i Webflow, i sju samlinger. Det er kilden. Manualen leser den, etikettmotoren bør også gjøre det (<a href="#s5-verdener">5</a>).</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Samling</th><th>Moduser</th><th>Jobb</th></tr></thead>
+  <tbody id="s13-saml"></tbody>
+ </table></div>
+ <h3 style="margin-top:24px">Kjeden</h3>
+ <ol class="apne" id="s13-kjede"></ol>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Regelen om aldri å skrive en fargekode i egen kode følger av kjeden. Unntak finnes i dag (dryppene i sidens head-kode bruker variabler, globusen har egne farger).</p>
+</div></section>
+
+<section id="s13-komp"><div class="w">
+ <span class="sec-nr">13.3</span>
+ <h2>Komponenter</h2>
+ <p class="ingress">25 komponenter. Noen bærer hver side, noen er rester fra malen som ingen side bruker.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Komponent</th><th>Brukt</th><th>Status</th></tr></thead>
+  <tbody id="s13-komp-tab"></tbody>
+ </table></div>
+ <p class="mono" style="font-size:12px;color:var(--soft);margin-top:8px">«Brukt» er antall forekomster på sidene, slik Webflow teller dem 18.12.2026.</p>
+ <h3 style="margin-top:24px">Navn på nye komponenter</h3>
+ <ul>
+  <li>Norsk, med smågruppe foran: <code>produkt/kort</code>, <code>produkt/kjop</code>, <code>global/samtykke</code>. <span class="st f">forslag</span></li>
+  <li>Navnet sier jobben, ikke fargen. Ikke «Red FAQ», men <code>faq/liste</code> med fargeverden som variant. <span class="st f">forslag</span></li>
+  <li>Én komponent, varianter per verden. Ikke én kopi per farge. <span class="st f">forslag</span></li>
+ </ul>
+</div></section>
+
+<section id="s13-kode"><div class="w">
+ <span class="sec-nr">13.4</span>
+ <h2>Kode utenfor Webflow</h2>
+ <p class="ingress">Det Webflow ikke kan selv, ligger i GitHub og lastes inn via jsDelivr, låst til én bestemt versjon (en commit).</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Fil</th><th>Hvor</th><th>Låst til</th><th>Svarer 18.12.2026</th></tr></thead>
+  <tbody id="s13-filer"></tbody>
+ </table></div>
+ <h3 style="margin-top:24px">Slik endres en fil</h3>
+ <ol class="apne" id="s13-endre"></ol>
+ <div class="fakta-boks g13-varsel" style="margin-top:18px"><b>Grensen på 50 MB.</b> jsDelivr henter hele GitHub-lageret for noen filer. Lageret er nå over 50 MB, og 18.12.2026 nektet jsDelivr å levere <code>manual.js</code> og <code>k09.js</code> fra nye versjoner. Bilder, CSS, <code>.min.js</code> i <code>dist/</code> og tekstfiler leveres fortsatt. Nettsidens egne filer er ikke rammet. Manualen hentes nå som tekstfil. <span class="st a">åpent</span> Hvorfor bare noen filer rammes, vet vi ikke.</div>
+</div></section>
+
+<section id="s13-produkt"><div class="w">
+ <span class="sec-nr">13.5</span>
+ <h2>Produktsidemalen</h2>
+ <p class="ingress">Hver smak har sin side på <code>/produkt/&lt;navn&gt;</code>, fra samlingen Produkter. Ryggraden er ni plasser i fast rekkefølge. En plass vises bare når innholdet og kilden er fylt ut. Mandelykke er piloten.</p>
+ <ol class="g13-rygg" id="s13-rygg"></ol>
+ <p style="margin-top:10px">Under ryggraden står to faste deler for alle glass: <b>Kort sagt</b> (beskrivelse, smaksnotat, tre øyeblikk) og <b>Det som står på etiketten</b> (etikettbilde, næringstabell, ingrediensliste, allergener, holdbarhet).</p>
+ <p class="mono" style="font-size:12px;color:var(--soft)">Kilde: <code>webflow/produktunivers/mal-kart.md</code>, 3.12.2026. Ryggraden er bygget for Mandelykke på staging, ikke publisert.</p>
+ <h3 style="margin-top:24px">Regler for hver produktside</h3>
+ <ul id="s13-pregler"></ul>
+</div></section>
+
+<section id="s13-seo"><div class="w">
+ <span class="sec-nr">13.6</span>
+ <h2>Titler, beskrivelser og deling</h2>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Felt</th><th>Regel</th><th>Eksempel</th></tr></thead>
+  <tbody id="s13-seo-tab"></tbody>
+ </table></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Alle regler her. I dag står både «| Nøttanrop» og «– Nøttanrop» bak titlene.</p>
+</div></section>
+
+<section id="s13-insta"><div class="w">
+ <span class="sec-nr">13.7</span>
+ <h2>Instagram</h2>
+ <p class="ingress">Én kilde, to utganger: faktaene i <code>src/notter.json</code> lager både globusen på nettsiden og karusellene. Rettes en fakta der, er den rettet begge steder.</p>
+ <dl class="fakta" id="s13-insta-fakta"></dl>
+ <h3 style="margin-top:24px">Fire slags innlegg</h3>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Innlegg</th><th>Bilde</th><th>Helt Nøtta</th><th>Fra</th></tr></thead>
+  <tbody id="s13-insta-typer"></tbody>
+ </table></div>
+ <p style="margin-top:10px"><span class="st f">forslag</span> Typene og blandingen er forslag. Rutenettet skal veksle mellom foto og tegning, så profilen viser både beviset og drømmen (<a href="#s9-jobb">9.1</a>).</p>
+</div></section>
+
+<section id="s13-brev"><div class="w">
+ <span class="sec-nr">13.8</span>
+ <h2>Nyhetsbrevet</h2>
+ <p class="ingress">Personvernerklæringen nevner påmelding til nyhetsbrev. Hvilket verktøy som sender det, har vi ikke sett.</p>
+ <h3>Ett brev, fem deler</h3>
+ <ol class="apne" id="s13-brev-deler"></ol>
+ <ul style="margin-top:14px">
+  <li><b>Emnefeltet</b> følger stemmen: ren først, så et glimt (<a href="#kapittel-10">10</a>). Ikke bare versaler, ingen utropstegn på rad. <span class="st f">forslag</span></li>
+  <li><b>Hver e-post</b> viser hvem som sender (Ramen &amp; Pho AS, adressen) og en lenke for å melde seg av. <span class="st f">forslag</span></li>
+  <li><b>Bilder</b> har alt-tekst, og brevet leses også uten bilder. <span class="st f">forslag</span></li>
+ </ul>
+</div></section>
+
+<section id="s13-sjekk"><div class="w">
+ <span class="sec-nr">13.9</span>
+ <h2>Før noe publiseres</h2>
+ <ul class="g7-liste" id="s13-liste"></ul>
+ <p class="mono" id="s13-teller" aria-live="polite" style="font-size:13px;color:var(--soft)"></p>
+</div></section>
+
+<section id="s13-funn"><div class="w">
+ <span class="sec-nr">13.10</span>
+ <h2>Funn</h2>
+ <p class="ingress">Lest fra Webflow og GitHub 18.12.2026. Ingenting er endret.</p>
+ <ol class="apne" id="s13-funn-liste"></ol>
+</div></section>
+
+<section id="s13-apne"><div class="w">
+ <span class="sec-nr">13.11</span>
+ <h2>Åpne spørsmål om det digitale</h2>
+ <ol class="apne" id="s13-sporsmal"></ol>
+</div></section>
+
 <section id="veikart"><div class="w">
  <h2>Veikart: alle 20 kapitler</h2>
  <p class="ingress">Manualen bygges kapittel for kapittel. Hvert nytt kapittel følger samme mønster: mening, regler med status, eksempler med ja og nei, og åpne spørsmål til slutt.</p>
@@ -3037,6 +3173,141 @@ g("s12-smak").innerHTML=SM.map(([n,na,o,gt])=>`<tr><td>${n}</td><td>${chip(na,na
 </script>
 <script>
 {
+/* Kapittel 13 · Digitalt. Kilder: Webflow (sider, nettsted, variabelsamlinger, komponenter, egen kode), lest 18.12.2026;
+   GitHub: webflow/site/RESPONSIV.md, webflow/produktunivers/mal-kart.md og README.md, README.md, carousel/render.js. */
+const g=id=>document.getElementById(id);
+const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+const F='<span class="st f">forslag</span>',B='<span class="st b">bestemt</span>',A='<span class="st a">åpent</span>';
+const dl=r=>r.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");
+
+g("s13-fakta").innerHTML=dl([
+ ["Adresser","nottanrop.no og www.nottanrop.no, pluss nøttanrop.no og www.nøttanrop.no"],
+ ["Plattform","Webflow, med nettbutikk. Sist publisert til domenet 16.12.2026."],
+ ["Språk","Norsk. En engelsk versjon (en-NO) er satt opp, men slått av."],
+ ["Tidssone","Europe/Oslo"],
+ ["Samtykke","Consent Pro, på alle sider gjennom footer_section"],
+ ["Staging","nottanrop-staging.webflow.io. Her testes alt før domenet."]]);
+g("s13-sider").innerHTML=tr([
+ ["<b>Faste sider</b>","24","Hjem, Produkter, Om oss, Nøtteverden, Nøttekjøkkenet, Fjordnotater, Forhandlere, FAQ, Kontakt oss, Presse, Samarbeid, Investor og B2B, Julemarked, de juridiske sidene, kassen og 404. Og denne manualen, skjult."],
+ ["<b>Maler for samlinger</b>","16","Produkter, Produktunivers, Forhandlere, FAQ, Nøttekjøkkenet, Nøtteverden, Fjordnotater, ingredienser, anmeldelser og flere. Pluss tre fra nettbutikken: Products, Categories, SKUs."],
+ ["<b>Utkast fra malen</b>","23","Home 01–05, About Us, Why Donutland, Subscribe &amp; Save, Contact Us, Old Home, Style Guide og flere. Ikke publisert, men de ligger der."]]);
+
+g("s13-saml").innerHTML=tr([
+ ["<b>Base</b>","1","Paletten: alle rampene, fra white til darkest (<a href=\"#kapittel-5\">5</a>)."],
+ ["<b>color modes</b>","11","Én modus per familie: neutral, red, green, brown, grey, matcha, jordbaer, pistasj, mango, solbaer."],
+ ["<b>color schemes</b>","7","Fargeoppsett for flater: orange-base, red-base, neutral-base, green-base, brown-base, grey-base."],
+ ["<b>verdener</b>","16","Sidenes verdener (butikk, om-notta, kjokken, fjord, samarbeid, noed, praktisk) og smakenes (mandelykke, sunntella, cashewdrom, matcha, jordbaer, pistasj, mango, solbaer)."],
+ ["<b>verdenstrinn</b>","4","Hvor sterkt en verden slår gjennom: trinn 1 til 3."],
+ ["<b>type</b>","7","Skriftstørrelsene per skjermbredde: tablet, landscape, portrait, 1280+, 1440+, 1920+."],
+ ["<b>ux</b>","7","Avstander og mål per skjermbredde, samme sju trinn."]]);
+g("s13-kjede").innerHTML=[
+ ["Base eier verdiene.","En farge finnes bare ett sted: i Base."],
+ ["Modusene peker på Base.","color modes, color schemes og verdener velger fra Base, de lager ikke egne verdier."],
+ ["Klassene bruker variablene.","En seksjon får en verden, og alt inni følger. Aldri en fargekode rett i en klasse."],
+ ["Egen kode leser variablene.","CSS fra GitHub bruker <code>var(--…)</code>, ikke hex."]].map(x=>`<li><div>${x[0]}<small>${x[1]}</small></div></li>`).join("");
+
+const K=[
+ ["footer_section",30,"bærer","Bunnen på hver side. Inneholder samtykket."],
+ ["Samtykke (Consent Pro)",30,"bærer","Ligger i footer_section."],
+ ["nav",24,"bærer",""],["fullscreen_menu",24,"bærer",""],
+ ["Header Navigation - Transparent",11,"bærer",""],
+ ["bullet-label",10,"i bruk",""],["section-heading_component",7,"i bruk",""],
+ ["Red FAQ",4,"i bruk","Navn fra malen"],["heading-component",3,"i bruk",""],["Blue FAQ",2,"i bruk","Navn fra malen"],
+ ["marquee_section",1,"i bruk",""],["insta-feed_section",1,"i bruk",""],["reviews_section",1,"i bruk",""],["product-proof_heading-component",1,"i bruk",""],
+ ["Pink FAQ",1,"rest?","Navn fra malen"],["Purple FAQ",1,"rest?","Navn fra malen"],
+ ["Red SVG Drip Footer",1,"rest?",""],["Purple Angled Wave Footer",1,"rest?",""],["Hot Pink Wave Footer",1,"rest?",""],["Blue Wave Footer",1,"rest?",""],
+ ["Produktkort",0,"ubrukt","Laget for Produkter, én variant per verden. Ikke satt inn noe sted."],
+ ["Header Navigation - Pink Background",0,"ubrukt",""],["Red Background No Drip Footer",0,"ubrukt",""],["shop-collections_section",0,"ubrukt",""],["proof-row_section",0,"ubrukt",""]];
+g("s13-komp-tab").innerHTML=tr(K.map(k=>[`<b>${k[0]}</b>${k[3]?`<br><small style="color:var(--soft)">${k[3]}</small>`:""}`,k[1],k[2]]));
+
+const FIL=[
+ ["<code>webflow/kort/kort.css</code>","Alle sider (head)","1a5a07e","200"],
+ ["<code>webflow/site/responsiv.css</code>","Alle sider (head)","37b6b06","200"],
+ ["<code>webflow/site/samtykke.css</code>","Alle sider (footer)","0c4481a","200"],
+ ["<code>dist/nottekart.min.js</code>","Nøtteverden","fc7c32e","200"],
+ ["<code>dist/notteverdenfilm.min.js</code>","Nøtteverden","fc7c32e","200"],
+ ["<code>webflow/merkevaremanual/manual.txt</code>","Denne manualen","nyeste","200"]];
+g("s13-filer").innerHTML=tr(FIL.map(f=>[f[0],f[1],`<code>${f[2]}</code>`,`<span class="ok">${f[3]}</span>`]));
+g("s13-endre").innerHTML=[
+ ["Endre filen i GitHub og push.","Aldri rett i Webflow."],
+ ["Sjekk at jsDelivr svarer 200 på den nye versjonen.","Adressen er <code>cdn.jsdelivr.net/gh/legomedved/nottanrop@&lt;commit&gt;/&lt;fil&gt;</code>."],
+ ["Bytt commit i lenken i Webflow.","Aldri en grein (branch) i lenken, alltid en commit. Da endrer ingenting seg uten at vi vil."],
+ ["Publiser til staging, se på siden.","nottanrop-staging.webflow.io."],
+ ["Publiser til domenet bare med Legos ja.","Publisering sender alle ventende endringer på hele nettstedet ut samtidig."],
+ ["Rull tilbake ved å sette forrige commit inn igjen.","Ingenting annet trenger å endres."]].map(x=>`<li><div>${x[0]}<small>${x[1]}</small></div></li>`).join("");
+
+const RYGG=[
+ ["Hero","Navn, kort beskrivelse, pris, «Velg størrelse», «Legg i kurven», «Finn en forhandler». Første bilde er klistremerket med drypp.",B],
+ ["Time","Smakens time på døgnet (<a href=\"#kapittel-1\">1</a>).",""],
+ ["Felt","Opphavet, med feltplaten. Tittel og tekst med kilde.",""],
+ ["Skapning","Tittel og tekst med kilde. Vises bare når kilden er fylt ut.",""],
+ ["Ingredienser","Kort per ingrediens, med tegningen og hvorfor den er der.",""],
+ ["Prosess","Kverna, med et foto fra «Onsdag morgen» (<a href=\"#s9-retning\">9.2</a>).",""],
+ ["Skygge","Tittel og tekst med kilde. Vises bare når kilden er fylt ut.",""],
+ ["Oppskrift","Fra Nøttekjøkkenet.",""],
+ ["Gave","Bare tekst.",""]];
+g("s13-rygg").innerHTML=RYGG.map(r=>`<li><b>${r[0]}</b>${r[1]?` <span>${r[1]}</span>`:""} ${r[2]}</li>`).join("");
+g("s13-pregler").innerHTML=[
+ `Første bilde er klistremerket med drypp. Trykkplaten-fotoet er bilde nummer to (<a href="#s9-trykk">9.3</a>). ${B}`,
+ `Helt Nøtta er en liten cameo, aldri hovedsaken (<a href="#s8-dose">8.4</a>). ${B}`,
+ `Ingen fakta uten en kilde vi har lest. En plass uten kilde skjuler seg selv. ${B}`,
+ `Ingen helse- eller næringspåstander, ingenting utover etiketten. ${B}`,
+ `Ingen «økologisk», «øko» eller «bio». Ingen konkurrenter. Leverandører bare med opphav, aldri navn. ${B}`,
+ `Produksjonsstedet nevnes ikke. Vinterbro holder. ${B}`,
+ `Betegnelsen følger formelen i <a href="#kapittel-10">10</a>. ${F}`].map(x=>`<li>${x}</li>`).join("");
+
+g("s13-seo-tab").innerHTML=tr([
+ ["<b>Tittel</b>","Hva siden er, så «| Nøttanrop». Under 60 tegn.","Om oss – historien bak glasset | Nøttanrop"],
+ ["<b>Produkttittel</b>","Navn, så betegnelsen (<a href=\"#kapittel-10\">10</a>), så «| Nøttanrop».","&lt;Navn&gt; – &lt;betegnelse&gt; | Nøttanrop"],
+ ["<b>Beskrivelse</b>","Én eller to setninger, 120–155 tegn. Ren først, så et glimt. Ingen helsepåstander.","«Ved nøtt-nød – ring oss.» står allerede i flere."],
+ ["<b>Delingsbilde</b>","1200 × 630. Tegning eller Trykkplaten-foto, logo lesbar. Eget bilde per hovedside.",""],
+ ["<b>Alt-tekst</b>","Norsk, én setning om hva som skjer i bildet. Aldri produksjonsstedet (<a href=\"#s9-fil\">9.10</a>).",""],
+ ["<b>Adresse</b>","Norsk, små bokstaver, bindestrek mellom ord, æøå skrevet uten: <code>/produkt/&lt;navn&gt;</code>.",""]]);
+
+g("s13-insta-fakta").innerHTML=dl([
+ ["Format","1080 × 1440 (3:4), slik karusellene lages i dag"],
+ ["Kilde","<code>src/notter.json</code>: 20 nøtter, frø og bedragere, med kilder"],
+ ["Utkast","Hvert bilde har et rødt «Utkast · ikke publiser» til faktaene er sjekket"],
+ ["På nettsiden","insta-feed_section, én gang"]]);
+g("s13-insta-typer").innerHTML=tr([
+ ["<b>Nøtteverden</b>","Tegning, karusell","Kan fly pakken","notter.json"],
+ ["<b>Onsdag morgen</b>","Foto, ett bilde","Nei","Fotoretningen 9.2"],
+ ["<b>Trykkplaten</b>","Foto, ett bilde","Nei","Produktsettene 9.3"],
+ ["<b>Fjordnotat</b>","Tegning eller foto","Sjelden","Fjordnotater på nettsiden"]]);
+
+g("s13-brev-deler").innerHTML=[
+ ["Toppen","Logoen, liten. Datoen."],["Én historie","Ett tema per brev: en smak, et marked, et fjordnotat."],
+ ["Ett glass","Bilde og én lenke til produktsiden."],["Neste gang vi står ute","Marked og datoer, hvis det finnes."],
+ ["Bunnen","Avsender, adresse, telefon (man–fre 9–17), meld deg av."]].map(x=>`<li><div>${x[0]}<small>${x[1]}</small></div></li>`).join("");
+
+const SJ=["Teksten er lest mot stemmesjekken (kapittel 10)","Ingen helsepåstand, ingen «øko», ingen konkurrent","Produksjonsstedet er ikke nevnt, heller ikke i alt-tekst eller filnavn","Hvert bilde har alt-tekst på norsk","Tittel og beskrivelse er fylt ut","Farger kommer fra variabler, ikke hex","Sett på staging i bredde 390, 1440 og 1920","Tastatur og skjermleser når alt (kapittel 16)","Lenker fra GitHub er låst til en commit som svarer 200","Lego har sagt ja før domenet publiseres"];
+g("s13-liste").innerHTML=SJ.map(s=>`<li><label><input type="checkbox"> ${s}</label></li>`).join("");
+const tell=()=>{const n=g("s13-liste").querySelectorAll("input:checked").length;g("s13-teller").textContent=n===SJ.length?`Alle ${n} sjekket.`:`${n} av ${SJ.length} sjekket`;};
+g("s13-liste").addEventListener("change",tell);tell();
+
+g("s13-funn-liste").innerHTML=[
+ ["23 sider fra malen ligger som utkast.","Home 01–05, About Us, Why Donutland og flere. De er ikke publisert, men gjør lista lang og kan publiseres ved et uhell."],
+ ["To produktmaler svarer.","<code>/produkt/</code> (samlingen Produkter, seks glass og to gaver) er den som brukes. <code>/product/</code> (den gamle nettbutikkmalen, tre glass) lenkes ikke lenger til, men svarer fortsatt."],
+ ["Produktkort har null forekomster.","Komponenten ble laget for Produkter med én variant per verden, men er ikke satt inn."],
+ ["Verdener mangler Kastanjetta og Hjernetrim.","Etikettene og produkthero-koden har fargene deres, Webflow har det ikke ennå (<a href=\"#kapittel-5\">5</a>)."],
+ ["Komponentnavn fra malen.","«Red FAQ», «Hot Pink Wave Footer». Fargen i navnet stemmer ikke med merkets farger."],
+ ["Titlene slutter på to måter.","Både «| Nøttanrop» og «– Nøttanrop»."],
+ ["Beskrivelsene nevner tre smaker.","Forsiden, Produkter og Forhandlere nevner Mandelykke, Sunntella og Cashewdrøm. Produkter-samlingen har seks glass."],
+ ["jsDelivr og 50 MB.","Se 13.4. Nettsidens filer svarer, men nye JS-filer fra lageret kan bli nektet."],
+ ["Den engelske versjonen er satt opp, men av.","Ingen vet om den skal brukes."]].map(f=>`<li><div>${f[0]}<small>${f[1]}</small></div></li>`).join("");
+
+g("s13-sporsmal").innerHTML=[
+ ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem."],
+ ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?",""],
+ ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?",""],
+ ["Hvem eier Instagram-kontoen, og hvem poster?",""],
+ ["Hvilket verktøy sender nyhetsbrevet, og hvor mange er påmeldt?","Vi har ikke sett det."],
+ ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge?"],
+ ["Skal store kunstfiler flyttes ut av GitHub-lageret, så jsDelivr kan levere alt igjen?","Det gjelder bevisene i <code>art/etiketter-v8/</code>."]].map(q=>`<li><div>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</div></li>`).join("");
+}
+</script>
+<script>
+{
 /* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
@@ -3052,7 +3323,7 @@ const KAP=[
  [10,"Stemme","kapittel-10","ny","Tre lag i fast rekkefølge, betegnelsesformelen, skrivemåten, telefonspråket, hvor mye glimt hvor, ordliste, nei og ja, stemmesjekk."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
- [13,"Digitalt","","kommer","Tokens fra Webflow, komponenter, produktsidemal, Instagram, nyhetsbrev."],
+ [13,"Digitalt","kapittel-13","ny","Nettstedet slik det er bygget, variablene i Webflow, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram, nyhetsbrevet, sjekkliste og funn."],
  [14,"Fysisk","","kommer","Markedsstand, hyllekit, flyplasspakke, tre-pakk, klistremerker, kort, merch, trykksaker."],
  [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
  [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
@@ -3061,6 +3332,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 13 · Digitalt. Lest direkte fra Webflow: 63 sider, sju variabelsamlinger, 25 komponenter og filene fra GitHub. Ni funn, blant dem 23 utkast fra malen, to produktmaler som svarer, og at Kastanjetta og Hjernetrim mangler i verdener. Ingenting på nettsiden er endret."],
  ["18.12.2026","9.3 Trykkplaten: produktbildene. Risoen bygges i settet, ikke i filteret. Sju regler, lysskisse, ti sett med vegg, bord og papirsol per smak, handleliste for kartong og fem bilder per smak. Klistremerket med drypp er fortsatt første bilde på produktsiden (Legos ord). Fotobriefen til Barbora har fått side to."],
  ["18.12.2026","9.2 Fotoretning: Onsdag morgen. Seks regler for fotografering, én redigering for alle bilder, hvitsjekken, før og etter på våre egne bilder, og en fotobrief på engelsk for Barbora (PDF). Avsnittene i kapittel 9 er flyttet ett nummer ned."],
  ["18.12.2026","Kapittel 9 · Foto. Alle 61 egne bilder i nettsidens bibliotek er gått gjennom. Funn: alle viser de gamle etikettene, to står i hvit fotoboks, og en alt-tekst på nettsiden nevner produksjonsstedet. Kapittel 8 har fått Legos ord om nøtteknekkeren: han knekker problemet og gjør det til et frø."],

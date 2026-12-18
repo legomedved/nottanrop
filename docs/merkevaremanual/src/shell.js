@@ -14,7 +14,7 @@ const KAP=[
  [10,"Stemme","kapittel-10","ny","Tre lag i fast rekkefølge, betegnelsesformelen, skrivemåten, telefonspråket, hvor mye glimt hvor, ordliste, nei og ja, stemmesjekk."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
  [12,"Emballasje","kapittel-12","ny","Glassene og etikettmålene, teksten som må stå der, lokk, forsegling, strekkode, gaveeske, trykkfiler og kontroller."],
- [13,"Digitalt","","kommer","Tokens fra Webflow, komponenter, produktsidemal, Instagram, nyhetsbrev."],
+ [13,"Digitalt","kapittel-13","ny","Nettstedet slik det er bygget, variablene i Webflow, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram, nyhetsbrevet, sjekkliste og funn."],
  [14,"Fysisk","","kommer","Markedsstand, hyllekit, flyplasspakke, tre-pakk, klistremerker, kort, merch, trykksaker."],
  [15,"Kundereisen","","kommer","Hylle → glass → lokk → nettside → globus → tilbake igjen."],
  [16,"Tilgjengelighet","","kommer","WCAG 2.2 AA, tilgjengelighetsdirektivet, kontrast på etiketten."],
@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 13 · Digitalt. Lest direkte fra Webflow: 63 sider, sju variabelsamlinger, 25 komponenter og filene fra GitHub. Ni funn, blant dem 23 utkast fra malen, to produktmaler som svarer, og at Kastanjetta og Hjernetrim mangler i verdener. Ingenting på nettsiden er endret."],
  ["18.12.2026","9.3 Trykkplaten: produktbildene. Risoen bygges i settet, ikke i filteret. Sju regler, lysskisse, ti sett med vegg, bord og papirsol per smak, handleliste for kartong og fem bilder per smak. Klistremerket med drypp er fortsatt første bilde på produktsiden (Legos ord). Fotobriefen til Barbora har fått side to."],
  ["18.12.2026","9.2 Fotoretning: Onsdag morgen. Seks regler for fotografering, én redigering for alle bilder, hvitsjekken, før og etter på våre egne bilder, og en fotobrief på engelsk for Barbora (PDF). Avsnittene i kapittel 9 er flyttet ett nummer ned."],
  ["18.12.2026","Kapittel 9 · Foto. Alle 61 egne bilder i nettsidens bibliotek er gått gjennom. Funn: alle viser de gamle etikettene, to står i hvit fotoboks, og en alt-tekst på nettsiden nevner produksjonsstedet. Kapittel 8 har fått Legos ord om nøtteknekkeren: han knekker problemet og gjør det til et frø."],
