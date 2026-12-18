@@ -23,7 +23,8 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
- ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g ligger bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
+ ["18.12.2026","Brødteksten på 400, 350 og 230 g løftet fra 2,45 til 2,5 mm (Legos ja). Infokortet 2 mm bredere. Marginen over EU-kravet til x-høyde er doblet til 0,06 mm. 30 etiketter tegnet på nytt."],
+ ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g lå bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
  ["18.12.2026","Kapittel 4 · Logo. Filene kartlagt: ordmerket finnes som vektor, alarmen bare som bilde, og alarmen finnes i to tegninger. Forslag til proporsjoner, luft og minstestørrelser, med testark for utskrift. Funnet: fanen på nottanrop.no viser malens rosa smultring, ikke merket."],
  ["17.12.2026","Kiosken på Nesset tatt ut av fortellingen i kapittel 0: «Laget for hånd ved Oslofjorden.» Stedet står bare som et faktum i 3.9, merket midlertidig."],
  ["17.12.2026","Poststempelet bestemt av Lego: det sier fortsatt Vinterbro, fordi Kiosken på Nesset er et midlertidig sted. Teksten er tilpasset ringen, så «FOR HÅND» ikke lenger faller av. Etiketter, lokk og gaveesker er tegnet på nytt."],

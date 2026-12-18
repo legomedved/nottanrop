@@ -23,7 +23,7 @@ g("s6-tabell").innerHTML=NETT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${
 g("s6-stige").innerHTML=NETT.slice(0,6).map(r=>`<div class="ty-trinn" style="--d:${r[2]}px;letter-spacing:${r[5]}em;line-height:${r[4]}"><span class="mono">${r[0]}</span><b>Nøtta</b></div>`).join("");
 
 /* 6.4 etiketten: T fra etiketter.js, x-høyde = størrelse × 0,504 (DM Sans) */
-const T={hoy:{body:2.75,navn:18,smak:10,mono:2.0,h:"≥ 100 mm"},mid:{body:2.45,navn:12.5,smak:7,mono:1.8,h:"60–100 mm"},
+const T={hoy:{body:2.75,navn:18,smak:10,mono:2.0,h:"≥ 100 mm"},mid:{body:2.5,navn:12.5,smak:7,mono:1.8,h:"60–100 mm"},
  lav:{body:2.3,navn:7.6,smak:4.8,mono:1.6,h:"40–60 mm"},stripe:{body:1.95,navn:5.6,smak:3.6,mono:1.4,h:"< 40 mm"}};
 const NAVN={hoy:"høy",mid:"middels",lav:"lav",stripe:"stripe"};
 g("s6-klasser").innerHTML=Object.entries(T).map(([k,t])=>`<tr><td>${NAVN[k]}</td><td>${t.h}</td><td>${fx(t.body)} mm</td><td>${fx(t.body*.504)} mm</td><td>${fx(t.navn,1)} mm</td><td>${fx(t.smak,1)} mm</td><td>${fx(t.mono,1)} mm</td></tr>`).join("");
@@ -32,7 +32,7 @@ const klasse=h=>h>=100?"hoy":h>=60?"mid":h>=40?"lav":"stripe";
 let minSkala=0;
 g("s6-glass").innerHTML=Object.entries(STR).map(([gram,[d,H,panel]])=>{
  const flate=.4*H*Math.PI*d,krav=flate>=8000?1.2:.9,h=Math.floor((panel-3)*2)/2,k=klasse(h),x=T[k].body*.504,m=x-krav;
- if(m<.05)minSkala=Math.max(minSkala,krav/x);
+ minSkala=Math.max(minSkala,krav/x);
  return `<tr><td>${gram} g</td><td>${fx(flate/100,0)} cm²</td><td>${fx(krav,1)} mm</td><td>${NAVN[k]}</td><td>${fx(x)} mm</td><td>+${fx(m)} mm</td><td><span class="st ${m<.05?"f":"b"}">${m<.05?"tett":"ok"}</span></td></tr>`;}).join("");
 g("s6-skala").textContent=fx(minSkala*100,1)+" %";
 g("s6-ekte").innerHTML=Object.entries(T).filter(([k])=>k!=="lav").map(([k,t])=>

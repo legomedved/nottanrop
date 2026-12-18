@@ -1244,7 +1244,8 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <tbody id="s6-glass"></tbody>
  </table></div>
  <dl class="fakta" style="margin-top:18px">
-  <div><dt>Tett</dt><dd>400, 350 og 230 g ligger bare 0,03 mm over kravet. Skrives etiketten ut mindre enn <span id="s6-skala"></span> av full størrelse, faller teksten under.</dd></div>
+  <div><dt>Løftet</dt><dd>Brødteksten på 400, 350 og 230 g var 2,45 mm, bare 0,03 mm over kravet. Lego sa ja til 2,5 mm 18.12.2026, og infokortet ble 2 mm bredere så den lengste ingredienslista (matcha 400 g) får plass. Alle 30 etikettene i de tre størrelsene er tegnet på nytt og består kontrollene. <span class="st b">bestemt 18.12.2026</span></dd></div>
+  <div><dt>Skalering</dt><dd>Den laveste marginen er nå på disse tre glassene. Skrives en etikett ut mindre enn <span id="s6-skala"></span> av full størrelse, faller teksten under kravet. Trykkfilene skal alltid skrives ut på 100 %.</dd></div>
   <div><dt>Lav</dt><dd>Klassen «lav» (etiketter 40 til 60 mm høye) brukes ikke av noen glass i dag. Den står klar.</dd></div>
   <div><dt>Recoleta</dt><dd>Recoletas x-høyde er 0,48 av størrelsen, ikke 0,504 som etikettmotoren regner med. Det gjelder bare «Ved nøtt-nød»-linja, som er langt over kravet uansett.</dd></div>
  </dl>
@@ -1308,7 +1309,6 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <li><div>Hvilken Recoleta-lisens har dere, og dekker den nett og app i tillegg til trykk?<small>Webflow serverer fila til alle som besøker siden, så nettlisens trengs.</small></div></li>
   <li><div>Skal Anton og Plus Jakarta Sans fjernes fra Webflow, så siden laster raskere?<small>Endringen er på nottanrop.no og gjøres bare på Legos ja. Først sjekker vi alle sidene, ikke bare forsiden.</small></div></li>
   <li><div>Skal «Space Mono»-navnene og Recoleta 700 ryddes, i Webflow og i koden?<small>Ingenting endrer seg synlig. Det er rydding, så neste person ikke blir lurt.</small></div></li>
-  <li><div>Skal brødteksten på 400, 350 og 230 g opp fra 2,45 til 2,5 mm, så marginen over EU-kravet blir 0,06 mm?<small>Det må prøves i etikettmotoren først. Plassen på disse etikettene er trang.</small></div></li>
  </ol>
 </div></section>
 
@@ -1744,7 +1744,7 @@ g("s6-tabell").innerHTML=NETT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${
 g("s6-stige").innerHTML=NETT.slice(0,6).map(r=>`<div class="ty-trinn" style="--d:${r[2]}px;letter-spacing:${r[5]}em;line-height:${r[4]}"><span class="mono">${r[0]}</span><b>Nøtta</b></div>`).join("");
 
 /* 6.4 etiketten: T fra etiketter.js, x-høyde = størrelse × 0,504 (DM Sans) */
-const T={hoy:{body:2.75,navn:18,smak:10,mono:2.0,h:"≥ 100 mm"},mid:{body:2.45,navn:12.5,smak:7,mono:1.8,h:"60–100 mm"},
+const T={hoy:{body:2.75,navn:18,smak:10,mono:2.0,h:"≥ 100 mm"},mid:{body:2.5,navn:12.5,smak:7,mono:1.8,h:"60–100 mm"},
  lav:{body:2.3,navn:7.6,smak:4.8,mono:1.6,h:"40–60 mm"},stripe:{body:1.95,navn:5.6,smak:3.6,mono:1.4,h:"< 40 mm"}};
 const NAVN={hoy:"høy",mid:"middels",lav:"lav",stripe:"stripe"};
 g("s6-klasser").innerHTML=Object.entries(T).map(([k,t])=>`<tr><td>${NAVN[k]}</td><td>${t.h}</td><td>${fx(t.body)} mm</td><td>${fx(t.body*.504)} mm</td><td>${fx(t.navn,1)} mm</td><td>${fx(t.smak,1)} mm</td><td>${fx(t.mono,1)} mm</td></tr>`).join("");
@@ -1753,7 +1753,7 @@ const klasse=h=>h>=100?"hoy":h>=60?"mid":h>=40?"lav":"stripe";
 let minSkala=0;
 g("s6-glass").innerHTML=Object.entries(STR).map(([gram,[d,H,panel]])=>{
  const flate=.4*H*Math.PI*d,krav=flate>=8000?1.2:.9,h=Math.floor((panel-3)*2)/2,k=klasse(h),x=T[k].body*.504,m=x-krav;
- if(m<.05)minSkala=Math.max(minSkala,krav/x);
+ minSkala=Math.max(minSkala,krav/x);
  return `<tr><td>${gram} g</td><td>${fx(flate/100,0)} cm²</td><td>${fx(krav,1)} mm</td><td>${NAVN[k]}</td><td>${fx(x)} mm</td><td>+${fx(m)} mm</td><td><span class="st ${m<.05?"f":"b"}">${m<.05?"tett":"ok"}</span></td></tr>`;}).join("");
 g("s6-skala").textContent=fx(minSkala*100,1)+" %";
 g("s6-ekte").innerHTML=Object.entries(T).filter(([k])=>k!=="lav").map(([k,t])=>
@@ -1791,7 +1791,8 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
- ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g ligger bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
+ ["18.12.2026","Brødteksten på 400, 350 og 230 g løftet fra 2,45 til 2,5 mm (Legos ja). Infokortet 2 mm bredere. Marginen over EU-kravet til x-høyde er doblet til 0,06 mm. 30 etiketter tegnet på nytt."],
+ ["18.12.2026","Kapittel 6 · Typografi. Nettskalaen målt i nettleseren, etikettstørrelsene regnet mot EU-kravet for hvert glass. Funnet: 400, 350 og 230 g lå bare 0,03 mm over kravet, og nettsiden laster to skrifter fra Google som forsiden ikke bruker."],
  ["18.12.2026","Kapittel 4 · Logo. Filene kartlagt: ordmerket finnes som vektor, alarmen bare som bilde, og alarmen finnes i to tegninger. Forslag til proporsjoner, luft og minstestørrelser, med testark for utskrift. Funnet: fanen på nottanrop.no viser malens rosa smultring, ikke merket."],
  ["17.12.2026","Kiosken på Nesset tatt ut av fortellingen i kapittel 0: «Laget for hånd ved Oslofjorden.» Stedet står bare som et faktum i 3.9, merket midlertidig."],
  ["17.12.2026","Poststempelet bestemt av Lego: det sier fortsatt Vinterbro, fordi Kiosken på Nesset er et midlertidig sted. Teksten er tilpasset ringen, så «FOR HÅND» ikke lenger faller av. Etiketter, lokk og gaveesker er tegnet på nytt."],
