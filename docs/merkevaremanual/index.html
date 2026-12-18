@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, og kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -431,6 +431,18 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .g7-liste{list-style:none;padding:0;margin:14px 0 8px}
 .g7-liste li{border-top:1px solid var(--line);padding:10px 0;font-size:16px}
 .g7-liste input{width:18px;height:18px;margin-right:8px;accent-color:var(--or);vertical-align:-3px}
+/* Kapittel 8 · Helt Nøtta */
+.g8-sitat{font:600 clamp(18px,2vw,24px)/1.4 "Recoleta",Georgia,serif;margin:12px 0 0!important;max-width:70ch!important}
+.g8-ark{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:14px;margin-top:16px;align-items:end}
+.g8-ark figure{margin:0;background:#FBF7F3;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.g8-ark img{width:100%;height:auto}
+.g8-ark figcaption{font:500 12px "DM Mono",monospace;color:#5A3A1C;margin-top:8px}
+@media (max-width:760px){.g8-ark{grid-template-columns:1fr}}
+.g8-steg{margin:14px 0 0;padding-left:22px;font-size:16px}.g8-steg li{margin-bottom:8px}
+.g8-prompt{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:light-dark(#f5efe8,#241a12)}
+.g8-prompt .mono{font-size:12px;color:var(--soft)}
+.g8-prompt p{font:400 14px/1.5 "DM Mono",monospace;margin:4px 0 14px;cursor:copy}
+.g8-prompt p:hover{color:var(--or)}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -899,7 +911,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <div><h3>Han er</h3><ul><li>Voksen i proporsjonene: lang snute, mandelformede øyne med tunge lokk, øredusker.</li><li>Sterk i posituren: én pote på greina, den andre holder glasset fast.</li><li>Av og til smilende, aldri flirende.</li></ul></div>
   <div class="nei"><h3>Han er aldri</h3><ul><li>Store blanke øyne, glis med tenner, babyproporsjoner, rosa kinn.</li><li>En kopi av noen annen tegneserie-ekorn.</li><li>Med AI-skrevet tekst på kroppen eller tingene.</li><li>I en kappe utenfor logoens farger.</li></ul></div>
  </div>
- <p style="margin-top:18px">Dose på nettsiden: bare i signaturøyeblikk (forside, 404, nyhetsbrev, tom handlekurv, bunnen av siden, kampanjer), ikke på produktsidene, der produktet er helten. <span class="st f">forslag</span></p>
+ <p style="margin-top:18px">Dose på nettsiden: i signaturøyeblikk, og på produktsidene bare som en liten opptreden, aldri som hovedmotivet. Lego sa ja til produktsidene 2.12.2026. Hele dosen står i <a href="#s8-dose">8.4</a>.</p>
 </div></section>
 
 <section id="s3-kappe"><div class="w">
@@ -1624,6 +1636,129 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <li><div>Godtar dere to nivåer ikoner (7.8), og hvem tegner settet?</div></li>
   <li><div>Er ikonideene i 7.8 de riktige verdiene å vise?</div></li>
   <li><div>Ingrediensene: skal de forbli feltguide-plater med myk skygge, eller trykkes om med flate farger, blekk og raster som resten?<small>Feltguiden i 7.9 kan være grunnen til at de ser annerledes ut. Det er vår lesning, ikke en beslutning.</small></div></li>
+ </ol>
+</div></section>
+
+<section class="kap" id="kapittel-8"><div class="w">
+ <div class="nr">8</div>
+ <h2>Illustrasjon og Helt Nøtta</h2>
+ <p>Helt Nøtta er den eneste figuren i Nøttanrop som handler. Han flyr, ringer, bærer og leverer. Alt annet levende tegnes som plater i en feltguide. Dette kapitlet samler hvem han er, hvordan han tegnes, hvor han dukker opp og hvordan nye bilder av ham lages, uten at han glir ut av modell.</p>
+ <p class="ing">1 figur · 4 positurer i bruk · 13 bilder i biblioteket · dose per flate · oppskrift for nye bilder · sjekkliste</p>
+</div></section>
+
+<section id="s8-hvem"><div class="w">
+ <span class="sec-nr">8.1</span>
+ <h2>Hvem han er</h2>
+ <div class="id-regel">
+  <span class="mono">Lego, 18.12.2026 · sitert ordrett</span>
+  <p class="g8-sitat">helt nøtta as a real emergency to uplift the daily life, like if you imagine all the voices of generations, so its not like an attempt to be such, but to really speak into life, become life, with brand just an anchor for aiming it visually towards meaning and direction, there is full life with ups and downs, here it comes with any emotions, but Helt nøtta and us graphically and visually always represent the upside which acknowledges the whole hell of life but carries further, just like nuts are carrying us as being the build up for our physical presence, like ideologicvally nuts as seeds, seeds for life, spark and ignition for what it takes to be human</p>
+  <p class="g8-sitat">hero that saves the family in need, like the one that secretly catches the fork falling on the ground withou anyone realizing that the world holds together around them and silently some issue was avoided</p>
+ </div>
+ <dl class="fakta" style="margin-top:18px">
+  <div><dt>Han er Lego</dt><dd>Helt Nøtta er Lego: utholdenheten bak bedriften. <span class="st b">bestemt 2.12.2026</span></dd></div>
+  <div><dt>Vår lesning</dt><dd>Nøden er ekte. Det er livet selv, med alt det tunge. Helt Nøtta later ikke som det tunge ikke finnes. Han står for siden som bærer videre, slik nøtter er frø: gnisten det tar å være menneske. Han er ikke et forsøk på å være en helt. Han er en stille helt: han fanger gaffelen før den treffer gulvet, og ingen merker at morgenen ble reddet. <span class="st f">forslag</span> Vår tolkning, ikke Legos formulering.</dd></div>
+  <div><dt>Navnet</dt><dd>Skrives alltid <b>Helt Nøtta</b>, med stor N. Betyr både «helt nøtta» og «helten Nøtta». <span class="st b">bestemt</span></dd></div>
+  <div><dt>Vern</dt><dd>«Nøtter bærer oss» er mening, ikke et løfte. I tekst til kunden blir det aldri et helseløfte (<a href="#s10-ord">10.6</a>). <span class="st b">bestemt</span></dd></div>
+ </dl>
+</div></section>
+
+<section id="s8-ark"><div class="w">
+ <span class="sec-nr">8.2</span>
+ <h2>Figuren</h2>
+ <p class="ingress">Slik han ser ut i bildene som er i bruk i dag.</p>
+ <div class="g8-ark">
+  <figure><img src="img/hn-telefon.webp" width="520" height="576" alt="Helt Nøtta står og holder et oransje telefonrør, ved siden av en oransje telefon med rød alarmknapp." loading="lazy"><figcaption>Telefonen · på glass, lokk og gaveeske</figcaption></figure>
+  <figure><img src="img/hn-flyr.webp" width="720" height="491" alt="Helt Nøtta flyr med kappen bak seg og strekker ut en tom pote." loading="lazy"><figcaption>Flyr · nøttekartet, karusellen</figcaption></figure>
+  <figure><img src="img/hn-pakke.webp" width="720" height="327" alt="Helt Nøtta flyr med en innpakket pakke i potene." loading="lazy"><figcaption>Flyr med pakke · filmen, Nøtteverden</figcaption></figure>
+ </div>
+ <div class="mat" style="margin-top:18px"><table class="ty-venstre">
+  <thead><tr><th>Del</th><th>Regel</th><th>Status</th></tr></thead>
+  <tbody id="s8-del-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s8-karakter"><div class="w">
+ <span class="sec-nr">8.3</span>
+ <h2>Karakter og ansikt</h2>
+ <div class="dd">
+  <div><h3>Han er</h3><ul>
+   <li>Rolig, våken og trygg. Stille stolt av å hjelpe.</li>
+   <li>Voksen: lang snute, mandelformede øyne med tunge lokk, øredusker.</li>
+   <li>Sterk i posituren: én pote holder, den andre griper fast.</li>
+   <li>Av og til smilende.</li>
+   <li>Alltid i bevegelse: flyr, henger eller i et heltehopp. Han ser alt ovenfra.</li>
+  </ul></div>
+  <div class="nei"><h3>Han er aldri</h3><ul>
+   <li>Flirende, med tenner.</li>
+   <li>Store blanke øyne, babyproporsjoner, rosa kinn.</li>
+   <li>Med maske.</li>
+   <li>En fortsettelse av noe annet tegneserie-ekorn.</li>
+   <li>Med AI-skrevne bokstaver på seg eller tingene sine.</li>
+  </ul></div>
+ </div>
+ <p style="margin-top:14px"><span class="st b">bestemt 25.11.2026</span> Barboras veto mot barnslige tegninger gjelder alltid. Han snakker til foreldre, mest mødre mellom 25 og 45 (<a href="#kapittel-1">kapittel 1</a>), ikke til barn.</p>
+</div></section>
+
+<section id="s8-dose"><div class="w">
+ <span class="sec-nr">8.4</span>
+ <h2>Hvor han dukker opp</h2>
+ <p class="ingress">Han redder i det stille, så han tar liten plass. Den lille opptredenen er ikke en grense vi setter, den er hvem han er: kappehjørnet i vinduet, prikken over fjorden. Han er der folk trenger noen, ikke overalt.</p>
+ <p><span class="st f">forslag</span> Lest av Legos ord i 8.1.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Flate</th><th>Rolle</th><th>Status</th></tr></thead>
+  <tbody id="s8-dose-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s8-feltguide"><div class="w">
+ <span class="sec-nr">8.5</span>
+ <h2>Alle andre: feltguiden</h2>
+ <p class="ingress">Bier, fugler, andre ekorn og alt som vokser tegnes som plater i en feltguide fra 1965: ærlige, voksne, uten ansikt eller personlighet. Bare én figur handler.</p>
+ <p><span class="st f">forslag, ikke motsagt</span> Fra produktuniverset 2.12.2026. Se også ingrediensene i <a href="#s7-ingred">7.7</a> og atlaset i <a href="#s7-atlas">7.9</a>.</p>
+</div></section>
+
+<section id="s8-lage"><div class="w">
+ <span class="sec-nr">8.6</span>
+ <h2>Nye bilder av ham</h2>
+ <p class="ingress">Alltid fra figurarket, aldri fra tekst alene. Ellers glir ansiktet.</p>
+ <ol class="g8-steg">
+  <li><b>Referanser</b>: figurarket <code>vQGX7Vca47</code> og ansiktet <code>s7myK7Ql8e</code> i Magnific, prosjektet «&amp; nan - Nøttanrop». Legg også ved én stilreferanse.</li>
+  <li><b>Tre blokker i bestillingen</b>: stil (alltid lik, under), motiv (positur, ting, lys fra øvre venstre, sted), og det som ikke skal med.</li>
+  <li><b>Etterpå</b>: forstørr, skjær ut, bytt alle bokstaver mot ekte logo, trekk avvikende farger tilbake til blekket i <a href="#s7-farger">7.4</a>.</li>
+  <li><b>Arkiver</b>: lagre i Magnific-prosjektet og skriv ID-en inn i biblioteket i 8.7.</li>
+ </ol>
+ <div class="g8-prompt"><span class="mono">Stilblokken · kopier ordrett</span><p id="s8-stil" data-copy="">1960s Scandinavian printed comic illustration, brush ink outlines in dark brown, halftone dot shading, risograph print grain, slight colour misregistration, limited palette of orange, brick red, seafoam aqua, olive green, camel and dark brown on warm cream paper, flat colour fills, mid-century magazine print, grown-up and elegant, not childish</p>
+ <span class="mono">Ikke med</span><p id="s8-neg" data-copy="">photorealistic, 3D render, glossy, airbrushed, kawaii, chibi, big eyes, mask, space, rocket, helmet, text, letters, watermark, pure black, pure white</p>
+ <small class="mono">Klikk en blokk for å kopiere. Fra kunstretningen, punkt 11.</small></div>
+</div></section>
+
+<section id="s8-bibliotek"><div class="w">
+ <span class="sec-nr">8.7</span>
+ <h2>Biblioteket</h2>
+ <p class="ingress">Bildene som finnes i Magnific. ID-ene er til oss, ikke til kunden.</p>
+ <div class="mat"><table class="ty-venstre">
+  <thead><tr><th>Positur</th><th>Original</th><th>Utskåret</th></tr></thead>
+  <tbody id="s8-bib-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px" class="mono"><small style="color:var(--soft)">Advarsel fra kunstretningen: opplastingen kalt «nottanrop-logo-mark» (huAUCsRvqL) er en Instagram-logo. Ikke bruk den.</small></p>
+</div></section>
+
+<section id="s8-sjekk"><div class="w">
+ <span class="sec-nr">8.8</span>
+ <h2>Før et nytt bilde av ham brukes</h2>
+ <ul class="g7-liste" id="s8-liste"></ul>
+ <p class="mono" id="s8-teller" aria-live="polite" style="font-size:13px;color:var(--soft)"></p>
+</div></section>
+
+<section id="s8-apne"><div class="w">
+ <span class="sec-nr">8.9</span>
+ <h2>Åpne spørsmål om Helt Nøtta</h2>
+ <ol class="apne">
+  <li><div>Hvor stor får han være på produktsidene?<small>Lego har sagt ja til at han kan være der, sparsomt. Forslaget i produktuniverset: høyst en liten opptreden, aldri hovedmotivet.</small></div></li>
+  <li><div>Hvilket utstyr skal han bære for verdiene, for eksempel et tegn for at alt er plantebasert?<small>Retningen er bestemt, tingene er ikke.</small></div></li>
+  <li><div>Skal bilder laget med AI merkes, hvor og hvordan?<small>Vi har ikke sjekket hva som kreves. Det bør gjøres før neste kampanje.</small></div></li>
+  <li><div>Snakker han? Får han egne replikker, for eksempel i nyhetsbrevet, eller er han alltid stum og lar bildet tale?</div></li>
+  <li><div>Alderen han snakker til: kunstretningen sier 30–50, kapittel 1 sier 25–45. Vi bruker 25–45 her. Stemmer det?</div></li>
  </ol>
 </div></section>
 
@@ -2449,6 +2584,44 @@ g("s7-liste").addEventListener("change",tell);tell();
 </script>
 <script>
 {
+/* Kapittel 8 · Illustrasjon og Helt Nøtta. Kilder: kunstretningen for Nøttanrop (punkt 5 og 11), produktuniverset 2.12.2026, filmen for Nøtteverden, etiketter-v8 (etiketter.js, lokk.js, gave.js). Lest 18.12.2026. */
+const g=id=>document.getElementById(id);
+const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+const B='<span class="st b">bestemt</span>',F='<span class="st f">forslag</span>',A='<span class="st a">åpent</span>';
+g("s8-del-tab").innerHTML=tr([
+ ["<b>Kroppen</b>","Oransje ekorn med nokså ekte anatomi. Ikke en tegneseriebaby.",B],
+ ["<b>Ansiktet</b>","Mandelformede øyne med tunge lokk, lang voksen snute, øredusker. Referanse: s7myK7Ql8e.",B],
+ ["<b>Kappen</b>","Bare logoens farger: rød, oransje, brun og krem. I bildene som striper i den rekkefølgen.",B],
+ ["<b>Brystmerket</b>","En nøtt med sirene, som mandelalarmen i logoen.",B],
+ ["<b>Nøtteknekkeren</b>","Oransje, fra bruktbutikken. Kjennetegnet hans.",B],
+ ["<b>Beltet</b>","Brunt, med merket foran. Står i alle tre bildene, men er ikke skrevet ned som regel.",F+" lest av bildene"],
+ ["<b>Masken</b>","Ingen.",B]]);
+g("s8-dose-tab").innerHTML=tr([
+ ["<b>Glasset</b>","På telefonkortet i skjøten, ikke på fronten. Fronten er for navn, betegnelse, vekt og bilde.",B+" «squirrel should be on all jars»"],
+ ["<b>Lokket og gaveesken</b>","Med telefonen. På gaveesken er han navnet: «Helt Nøtta er gaven».",B],
+ ["<b>Nøtteverden</b>","Bor i toppbildet for godt og flyr av og til langs en rute.",B+" «he serves the world»"],
+ ["<b>Produktsidene</b>","Sparsomt, som en liten opptreden: et kappehjørne i vinduet, eller ham med pakken langt ute over fjorden. Aldri hovedmotivet.",B+" at han kan være der · "+F+" hvor stor"],
+ ["<b>Forsiden</b>","Toppbildet: henger i en grein over Oslofjorden i skumring.",B+" retningen"],
+ ["<b>404, nyhetsbrev, tom handlekurv, bunnen av siden, kampanjer</b>","Signaturøyeblikk der noen trenger hjelp eller et svar.",F],
+ ["<b>Barneting, leker, maskot-drakt</b>","Nei. Han snakker ikke til barn.",B]]);
+g("s8-bib-tab").innerHTML=tr([
+ ["Figurark","vQGX7Vca47","–"],["Stilreferanser","oviT3IO829, gOhKvwtSXO","–"],
+ ["Henger med glass","LwIbTwqswO (forstørret CqY8fFiEEy)","YMg3Ye2WeC"],["Flyr","fHno4a1CDY (forstørret 8a3MoflIrU)","rgBFrO9xtc"],
+ ["Står","fHn8uvACDY","SyvrJ9rUb8"],["Telefonen","1lXqhKfr4r","fHntpOSCDY"],["Flyr med pakke","1lXqvjQr4r","UPaLbD3wny"],
+ ["Sitter og spiser en nøtt","SyvjH44Ub8","SyvjqpDUb8"],["Toppbilde v2 på nettsiden: ekte glass, merket i logoform (gjeldende)","MBytQSODCm","rgo7R33xtc"],
+ ["Toppbilde v1: ansiktsreferansen, henger, ser mot venstre","s7myK7Ql8e","N25zOUl6D9"],["Vinterlandskap, forsiden","rgBKalYxtc","VXO8zvuMMU"],
+ ["Julefergen","KLdS9Dhkqp","xS8JZZCjfW"],["Fjorden i skumring, bakgrunn","w4fxgZM7EI (forstørret 9ZqU4GLNYZ)","–"]].map(r=>[r[0],`<code>${r[1]}</code>`,`<code>${r[2]}</code>`]));
+for(const id of ["s8-stil","s8-neg"]){const e=g(id);e.dataset.copy=e.textContent;}
+const SJ=["Laget fra figurarket og ansiktsreferansen, ikke fra tekst alene","Voksent ansikt: tunge lokk, lang snute, øredusker","Ingen maske, ingen tenner i et flir, ingen store blanke øyne",
+ "Kappen bare i rød, oransje, brun og krem","Brystmerket ligner mandelalarmen","Han flyr, henger eller hopper, og ser ovenfra","Ingen AI-bokstaver igjen. Ekte logo der det trengs",
+ "Lys fra øvre venstre, skygger ned mot høyre (7.3)","På en produktside: liten, aldri hovedmotivet","Alt-tekst på norsk, én setning, som sier hva han gjør","ID-en skrevet inn i biblioteket"];
+g("s8-liste").innerHTML=SJ.map(s=>`<li><label><input type="checkbox"> ${s}</label></li>`).join("");
+const tell=()=>{const n=g("s8-liste").querySelectorAll("input:checked").length;g("s8-teller").textContent=n===SJ.length?`Alle ${n} krysset av. Klar.`:`${n} av ${SJ.length} krysset av`;};
+g("s8-liste").addEventListener("change",tell);tell();
+}
+</script>
+<script>
+{
 /* Kapittel 10 · Stemme. Betegnelsene og tidene er kopiert fra art/etiketter-v8/produkter.js 18.12.2026. Eksemplene er tekster som finnes. */
 const g=id=>document.getElementById(id);
 const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -2522,7 +2695,7 @@ const KAP=[
  [5,"Farge","kapittel-5","ny","Kjernen, smakene, alle rampene, verdener, proporsjoner, kontrast, trykk."],
  [6,"Typografi","kapittel-6","ny","Recoleta, DM Sans, DM Mono: jobbene, tegnsettet, skalaen på nett og i mm mot EU-kravet, hvor skriftene står i dag, lisens."],
  [7,"Grafisk system","kapittel-7","ny","Familien under alt, trykkstabelen i fem lag, lyset fra øvre venstre, blekket, ingrediensene, ikonene, atlaset og feltguiden, filnavn og sjekkliste."],
- [8,"Illustrasjon og Helt Nøtta","","kommer","Figurark, poser, nøttebiblioteket, AI-merking, QA-sjekkliste."],
+ [8,"Illustrasjon og Helt Nøtta","kapittel-8","ny","Hvem han er, med Legos ord. Figuren, karakteren, hvor han dukker opp, feltguiden, oppskriften for nye bilder, biblioteket og sjekklisten."],
  [9,"Foto","","kommer","Se etter, unngå, produkt, hender og glass, ønskeliste for fotografering."],
  [10,"Stemme","kapittel-10","ny","Tre lag i fast rekkefølge, betegnelsesformelen, skrivemåten, telefonspråket, hvor mye glimt hvor, ordliste, nei og ja, stemmesjekk."],
  [11,"Merkearkitektur","kapittel-11","skrevet","Hovedmerket, familiene, navnene, størrelsene, gavene, lokket."],
@@ -2536,6 +2709,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["18.12.2026","Kapittel 8 · Helt Nøtta. Han er Lego, og Legos ord om nøden og det som bærer videre åpner kapitlet. Dosen per flate er oppdatert: Lego har sagt ja til at han kan være på produktsidene, sparsomt, og kapittel 3 er rettet etter det."],
  ["18.12.2026","Kapittel 7 · Grafisk system. Legos ord om familie og hverdag står øverst, ordrett. Trykkstabelen kan skrus av og på lag for lag. Funnet: hver forskyvning i koden går ned mot høyre, i tråd med lyset, men etikettene og globusen bruker ulike verdier for korn og raster. Kapittel 2 har fått et spørsmål om hvor familien står."],
  ["18.12.2026","Kapittel 2 · Ideen. Lego heller mot «Sant på glasset. Et smil på kjøpet.» som regelen. «Ren først. Så et glimt.» står under som arbeidsmåten. Fire prøver med nei, ja, nei, og grensen der smilet er null."],
  ["18.12.2026","Kapittel 10 · Stemme. Alle ti betegnelsene delt i hva det er og glimtet, telefonspråket samlet fra glass, lokk, forsegling og nettside, og en stemmesjekk som finner ordene vi ikke bruker."],

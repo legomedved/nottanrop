@@ -257,3 +257,15 @@
 .g7-liste{list-style:none;padding:0;margin:14px 0 8px}
 .g7-liste li{border-top:1px solid var(--line);padding:10px 0;font-size:16px}
 .g7-liste input{width:18px;height:18px;margin-right:8px;accent-color:var(--or);vertical-align:-3px}
+/* Kapittel 8 · Helt Nøtta */
+.g8-sitat{font:600 clamp(18px,2vw,24px)/1.4 "Recoleta",Georgia,serif;margin:12px 0 0!important;max-width:70ch!important}
+.g8-ark{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:14px;margin-top:16px;align-items:end}
+.g8-ark figure{margin:0;background:#FBF7F3;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.g8-ark img{width:100%;height:auto}
+.g8-ark figcaption{font:500 12px "DM Mono",monospace;color:#5A3A1C;margin-top:8px}
+@media (max-width:760px){.g8-ark{grid-template-columns:1fr}}
+.g8-steg{margin:14px 0 0;padding-left:22px;font-size:16px}.g8-steg li{margin-bottom:8px}
+.g8-prompt{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:light-dark(#f5efe8,#241a12)}
+.g8-prompt .mono{font-size:12px;color:var(--soft)}
+.g8-prompt p{font:400 14px/1.5 "DM Mono",monospace;margin:4px 0 14px;cursor:copy}
+.g8-prompt p:hover{color:var(--or)}
