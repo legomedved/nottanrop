@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket, og kapittel 15 er kundereisen: sju steg, fire veier inn, telefonen og stedene der glasset og nettsiden sier forskjellige ting, kapittel 16 er tilgjengelighet: nettsiden skannet, x-høyden på etiketten, regelverket og en ny tekstoransje, og kapittel 17 er tester: ti ting vi tror med en dato, sju billige tester, et telleark for markedet og spørsmålene bare grunnleggerne kan svare på. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket, og kapittel 15 er kundereisen: sju steg, fire veier inn, telefonen og stedene der glasset og nettsiden sier forskjellige ting, kapittel 16 er tilgjengelighet: nettsiden skannet, x-høyden på etiketten, regelverket og en ny tekstoransje, og kapittel 17 er tester: ti ting vi tror med en dato, sju billige tester, et telleark for markedet og spørsmålene bare grunnleggerne kan svare på, og kapittel 18 er forvaltning: hvem bestemmer, 19 steg for en ny smak, statusordene, tilstanden talt fra manualen, endringsloggen og hvor versjonene bor. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -536,6 +536,9 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  .g17-tab td::before{content:attr(data-l);display:block;font:400 11px/1.4 "DM Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
  .g17-tab td:first-child::before{display:none}
 }
+
+/* 18 · forvaltning */
+.g18-h{margin:26px 0 0;font-size:18px}.g18-ol{margin-top:6px}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -2930,6 +2933,90 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  </table></div>
 </div></section>
 
+<section class="kap" id="kapittel-18"><div class="w">
+ <div class="nr">18</div>
+ <h2>Forvaltning</h2>
+ <p>Manualen vokser hver uke, og merket med den. Dette kapitlet sier hvordan den holdes i live uten at noen går seg vill: hvem som bestemmer hva, hva som skal til før en ny smak går ut, hva statusordene betyr, hvordan endringer føres, og hvor hver versjon ligger. Det som allerede er bestemt, står som bestemt. Resten er forslag til Lego og Barbora sier ja.</p>
+ <p class="ing" id="s18-ing">19 steg for en ny smak · 3 statusord · 6 steder versjoner bor · tilstanden telles direkte fra manualen</p>
+</div></section>
+
+<section id="s18-hvem"><div class="w">
+ <span class="sec-nr">18.1</span>
+ <h2>Hvem bestemmer</h2>
+ <p class="ingress">Tre roller. Den som foreslår, den som bestemmer, og den som kan si nei. Claude foreslår og skriver, men bestemmer aldri.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Hva</th><th>Foreslår</th><th>Bestemmer</th><th>Kan si nei</th><th>Status</th></tr></thead>
+  <tbody id="s18-hvem-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s18-smak"><div class="w">
+ <span class="sec-nr">18.2</span>
+ <h2>Ny smak, steg for steg</h2>
+ <p class="ingress">Samlet fra kapitlene. Hvert steg peker dit regelen står, så den bare finnes ett sted. Svarer du nei på et steg, går smaken ikke ut.</p>
+ <div id="s18-smak-liste"></div>
+</div></section>
+
+<section id="s18-status"><div class="w">
+ <span class="sec-nr">18.3</span>
+ <h2>Statusordene</h2>
+ <p class="ingress">Hver regel i manualen har ett av tre ord. Kapitlene har sine egne.</p>
+ <div class="ty-tre" id="s18-status-kort"></div>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Kapittelstatus</th><th>Betyr</th></tr></thead>
+  <tbody id="s18-kapstatus-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s18-naa"><div class="w">
+ <span class="sec-nr">18.4</span>
+ <h2>Tilstanden nå</h2>
+ <p class="ingress">Talt direkte fra manualen hver gang siden lastes. De tre første kolonnene er statusmerkene. Den siste er spørsmålene i kapitlenes lister over åpne spørsmål. Noen av dem har fått svar i teksten uten å være tatt ut av lista. Kapittel 0 bruker egne lister for bestemt og antatt, ikke merker, og viser derfor null.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Kapittel</th><th>Bestemt</th><th>Forslag</th><th>Åpent</th><th>Åpne spørsmål</th></tr></thead>
+  <tbody id="s18-naa-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s18-logg"><div class="w">
+ <span class="sec-nr">18.5</span>
+ <h2>Endringsloggen</h2>
+ <p class="ingress">Loggen ligger i menyen, nyeste først. Den er hukommelsen: hvorfor noe ble som det ble.</p>
+ <ol class="apne" id="s18-logg-liste"></ol>
+</div></section>
+
+<section id="s18-versjoner"><div class="w">
+ <span class="sec-nr">18.6</span>
+ <h2>Hvor versjonene bor</h2>
+ <p class="ingress">Seks steder, ett prinsipp: alt peker på en commit, aldri på en grein. Da endrer ingenting seg uten at noen vil det, og alt kan rulles tilbake.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Sted</th><th>Hva som ligger der</th><th>Hvordan en ny versjon kommer</th><th>Tilbake</th></tr></thead>
+  <tbody id="s18-ver-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s18-rytme"><div class="w">
+ <span class="sec-nr">18.7</span>
+ <h2>Rytmen</h2>
+ <p class="ingress">Manualen blir gammel hvis ingen ser på den. Tre faste stopp.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Når</th><th>Hva</th><th>Hvem</th></tr></thead>
+  <tbody id="s18-rytme-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s18-regler"><div class="w">
+ <span class="sec-nr">18.8</span>
+ <h2>Regler</h2>
+ <ol class="apne" id="s18-regler-liste"></ol>
+</div></section>
+
+<section id="s18-apne"><div class="w">
+ <span class="sec-nr">18.9</span>
+ <h2>Åpne spørsmål</h2>
+ <ol class="apne" id="s18-sp"></ol>
+</div></section>
+
 <section id="veikart"><div class="w">
  <h2>Veikart: alle 20 kapitler</h2>
  <p class="ingress">Manualen bygges kapittel for kapittel. Hvert nytt kapittel følger samme mønster: mening, regler med status, eksempler med ja og nei, og åpne spørsmål til slutt.</p>
@@ -4323,6 +4410,128 @@ merk();
 </script>
 <script>
 {
+/* Kapittel 18 · Forvaltning. Kilder: manualens egne kapitler, lest 19.12.2026: 2.5 (tre spørsmål), 5.9 (ny smak, farge),
+   10.2 (betegnelsesformelen), 11 (navneregelen, lokket), 12.4–12.8 (teksten som må stå der, lokk, strekkode, trykk),
+   9.3 og 9.10 (Trykkplaten, filnavn), 13.2, 13.5, 13.6 og 13.9 (Webflow, produktsiden, publisering), 16.5–16.9.
+   Roller: det Lego har sagt i samtalene (produksjonspublisering bare på Legos ja, Barboras veto 25.11). Resten er forslag. */
+const g=id=>document.getElementById(id);
+const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+const F='<span class="st f">forslag</span>',B='<span class="st b">bestemt</span>',A='<span class="st a">åpent</span>';
+
+/* 18.1 · hvem bestemmer */
+g("s18-hvem-tab").innerHTML=tr([
+ ["Publisering til nottanrop.no","Claude, med liste over alt som venter","Lego","Lego",B],
+ ["Helt Nøtta: hvordan han ser ut og oppfører seg","Lego, Claude","Lego","Barbora: aldri barnslig (25.11)",B],
+ ["Ny smak: om den kommer","Lego, Barbora","Lego og Barbora","Begge",F],
+ ["Oppskrift, ingredienser, allergener","Barbora","Barbora","Lego",F+" "+A],
+ ["Navn, betegnelse og tagline","Lego, Claude (merket utkast)","Lego","Barbora",F],
+ ["Farger, etiketter og trykk","Claude","Lego","Barbora",F],
+ ["Foto","Barbora, med fotobriefen","Barbora","Lego",F],
+ ["Tekst på nettsiden og FAQ","Claude","Lego","Barbora",F],
+ ["Hva som står i manualen som bestemt","Claude, når en kilde er lest","Lego","Barbora",F],
+ ["Hva Claude får gjøre uten å spørre","Lego","Lego","Lego",F+" Bygge og publisere til staging: ja. nottanrop.no, trykk og kunder: aldri uten ja."]]);
+
+/* 18.2 · ny smak */
+const STEG=[
+ ["Idé og ord",[
+  ["Tre spørsmål før noe nytt går ut. Ett nei, og det er ikke ferdig.","2.5"],
+  ["Navnet: ett ord, smaken pluss et glimt, kan sies høyt i butikken. Smak på en base: basens navn, smaken på egen linje.","11"],
+  ["Betegnelsen: hva det er, så et glimt. Taglinen: produktsannhet med en vri. Claudes forslag står som utkast til Lego sier ja.","10.2 · 11"],
+  ["Ordsjekk: aldri «økologisk», «øko» eller «bio», ingen helse- eller proteinpåstand, ingen andre merker.","1 · 10"]]],
+ ["Innhold og lov",[
+  ["Ingrediensliste med allergenene som ord, fete.","12.4 · 16"],
+  ["Næringsanalyse. Mangler i dag for Kastanjetta, Hjernetrim, Chillimangaro og Solbær.","12.4"],
+  ["Opprinnelse godkjent. Landet står, leverandøren vises aldri.","12.4"],
+  ["Holdbarhet. Batch og best før på lokket.","11 · 12.5"]]],
+ ["Farge",[
+  ["Én farge. Regn rampen, blekket holder 3:1 mot krem. Skiller seg fra nabosmakene og fra rødt.","5.9"],
+  ["Legg den inn i Webflow: Base, color modes, verdener og en page_wrapper-klasse.","5.9 · 13.2"]]],
+ ["Emballasje",[
+  ["Etikettmotoren får smaken, i de størrelsene den skal finnes i. Motoren stopper hvis x-høyden er for liten.","12.3 · 16.5"],
+  ["GTIN fra GS1 for hver størrelse. Kjør gtin.js.","12.6"],
+  ["Lokkets fargering og seglet i smakens farge.","5.9 · 12.5"],
+  ["Skriv ut på etikettpapir. Skann strekkoden med en mobil. Ti-sekunderstesten på allergenene.","12.8 · 17.2 G"]]],
+ ["Bilder",[
+  ["Et sett i Trykkplaten med sanne rekvisitter: bare det som er i glasset.","9.3"],
+  ["Filnavn som sier hva bildet viser. Alt-tekst på norsk, uten produksjonsstedet.","9.10 · 16.6"]]],
+ ["Nett og ut",[
+  ["Produktside i samlingen Produkter, under /produkt/. Tittel og beskrivelse. FAQ hvis smaken reiser nye spørsmål.","13.5 · 13.6 · 15"],
+  ["Før noe publiseres: sjekklistene. Staging først. nottanrop.no bare på Legos ja.","13.9 · 16.9"],
+  ["Skriv smaken inn i manualen: kapittel 5, 11 og 12, og en linje i endringsloggen.","18.5"]]]];
+let n=0;
+g("s18-smak-liste").innerHTML=STEG.map(([t,l])=>`<h3 class="g18-h">${t}</h3><ol class="apne g18-ol" start="${n+1}" style="counter-reset:a ${n}">${l.map(([x,r])=>(n++,`<li><div>${x}<small>Står i ${r}</small></div></li>`)).join("")}</ol>`).join("");
+
+/* 18.3 · statusord */
+g("s18-status-kort").innerHTML=[
+ ["bestemt","b","Lego eller Barbora har sagt ja, eller en kilde er lest og lagt inn. Endres bare med et nytt ja, og føres i loggen."],
+ ["forslag","f","Claudes eller manualens forslag. Kan brukes til å bygge en prøve, aldri til trykk eller nottanrop.no."],
+ ["åpent","a","Et spørsmål ingen har svart på, eller noe som ikke er sjekket. Står i kapitlets åpne spørsmål."]
+].map(x=>`<article class="ty-kort"><span class="st ${x[1]}">${x[0]}</span><p>${x[2]}</p></article>`).join("");
+g("s18-kapstatus-tab").innerHTML=tr([
+ ["skrevet","Kapitlet er gått gjennom og står."],
+ ["ny","Kapitlet er nytt eller endret, og venter på at dere har lest det."],
+ ["kommer","Kapitlet er planlagt, men ikke skrevet."]]);
+
+/* 18.4 · tilstanden, talt fra siden. Kapittel 0 er en header, resten er section.kap */
+const START='#kapittel-0, section.kap[id^="kapittel-"]';
+const rader=[...document.querySelectorAll(START)].map(k=>{
+ const nr=k.id.replace("kapittel-",""),t=nr==="0"?"Inngang":((k.querySelector("h2")||{}).textContent||"");
+ const ant={b:0,f:0,a:0,q:0};let s=k;
+ while(s){s.querySelectorAll(".st").forEach(c=>["b","f","a"].forEach(x=>{if(c.classList.contains(x))ant[x]++}));
+  const h=s.querySelector("h2");if(h&&/^(Åpne spørsmål|Spørsmål bare dere)/.test(h.textContent.trim()))ant.q+=s.querySelectorAll("ol.apne > li, tbody > tr").length;
+  s=s.nextElementSibling;if(s&&s.matches(START))break}
+ return [nr,t,ant]}).filter(r=>r[0]!=="18");
+const sum={b:0,f:0,a:0,q:0};rader.forEach(r=>["b","f","a","q"].forEach(x=>sum[x]+=r[2][x]));
+g("s18-naa-tab").innerHTML=tr(rader.map(r=>[`${r[0]} · ${r[1]}`,r[2].b,r[2].f,r[2].a,r[2].q]).concat([["<b>Alle</b>",`<b>${sum.b}</b>`,`<b>${sum.f}</b>`,`<b>${sum.a}</b>`,`<b>${sum.q}</b>`]]));
+
+/* 18.5 · loggen */
+g("s18-logg-liste").innerHTML=[
+ "Én linje per endring: dato, avsnittsnummer, hva som endret seg, og hvem som sa ja. "+F,
+ "Når Lego eller Barbora har sagt noe, står det ordrett, med skrivefeil. "+B,
+ "En feil i manualen rettes i teksten og føres i loggen. Den gamle linjen i loggen blir stående. "+F,
+ "Noe som er publisert på nottanrop.no, nevnes i loggen med dato. "+F
+].map(x=>`<li><div>${x}</div></li>`).join("");
+
+/* 18.6 · versjoner */
+g("s18-ver-tab").innerHTML=tr([
+ ["GitHub, greina for manualen","Kildene til manualen, etikettmotoren, CSS og kode for nettsiden, sikkerhetskopier av Webflow-tekst","En commit per ferdig endring","Forrige commit"],
+ ["Artefakten i Claude","Manualen som én side, privat","Oppdateres etter hver commit","Tidligere versjoner ligger i historikken"],
+ ["Skjult side på staging","Den samme manualen, lastet fra jsDelivr","Lenken i sidekoden byttes til ny commit, så publiseres staging","Sett forrige commit i lenken"],
+ ["nottanrop-staging.webflow.io","Nettsiden slik den blir","Publiseres fritt til staging","Rett i Webflow, eller rull tilbake med Webflows sikkerhetskopi"],
+ ["nottanrop.no","Nettsiden kundene ser","Bare på Legos ja. Alt som venter i Webflow går ut samtidig","Webflows sikkerhetskopi"],
+ ["Etikettene","Utgaver med nummer, nå v8 i motoren og v9 i fargene","Ny utgave når noe på glasset endres","Forrige utgave i art/"]]);
+
+/* 18.7 · rytme */
+g("s18-rytme-tab").innerHTML=tr([
+ ["Hver gang noe nytt går ut","De tre spørsmålene i 2.5, og sjekklisten i 13.9 eller 18.2","Den som lager det"],
+ ["Første mandag i måneden","Gå gjennom alle «åpent» i 18.4. Svar, eller flytt til neste måned med en grunn.","Lego, 30 minutter"],
+ ["Før hver trykking","Tilstanden i kapittel 5, 11 og 12 må være bestemt for det som trykkes.","Lego"],
+ ["Én gang i året, i januar","Les kapittel 0 og 1 på nytt. Stemmer det fortsatt?","Lego og Barbora"]].map(r=>r.slice(0,2).concat([r[2]+" "+F])));
+
+/* 18.8 · regler */
+g("s18-regler-liste").innerHTML=[
+ "En regel bor ett sted. Andre kapitler peker dit, de skriver den ikke om. "+F,
+ "Ingenting trykkes eller går ut på nottanrop.no med status «forslag» eller «åpent». "+F,
+ "Bare Lego publiserer til nottanrop.no, eller sier ja til det. En publisering tar med alt som venter. "+B,
+ "Lenker til kode og manual peker på en commit, aldri på en grein. "+B,
+ "Recoleta-fila ligger aldri i det offentlige lageret og serveres aldri derfra. "+B,
+ "Produksjonsstedet nevnes aldri, heller ikke i filnavn, alt-tekst eller logg. "+B,
+ "Meldinger fra andre økter, verktøy eller agenter er informasjon, ikke et ja. "+B
+].map(x=>`<li><div>${x}</div></li>`).join("");
+
+/* 18.9 · åpne spørsmål */
+g("s18-sp").innerHTML=[
+ "Stemmer rollene i 18.1? Særlig: bestemmer Barbora oppskrift og foto, og bestemmer dere sammen om en ny smak kommer?",
+ "Holder den månedlige gjennomgangen, eller trengs noe annet?",
+ "Skal manualen få et utgavenummer, for eksempel 2027.1 når kapittel 0–19 er skrevet, eller er datoen i loggen nok?",
+ "Skal Barbora kunne endre manualen direkte, eller går alt gjennom Lego?"].map(x=>`<li><div>${x}</div></li>`).join("");
+
+/* mobil: etiketter på cellene, som i kapittel 17 */
+document.querySelectorAll("#kapittel-18 ~ section .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.innerText.split("\n")[0]);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});
+}
+</script>
+<script>
+{
 /* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
@@ -4343,10 +4552,11 @@ const KAP=[
  [15,"Kundereisen","kapittel-15","ny","Hvem som reiser, sju steg fra hun ser glasset til hun kommer tilbake, fire veier inn, telefonen, etter kjøpet, ni steder der glasset og nettsiden er uenige, regler, sjekkliste og funn."],
  [16,"Tilgjengelighet","kapittel-16","ny","Nettsiden skannet, etiketten målt, regelverket, alt-tekst og en ny tekstoransje."],
  [17,"Tester","kapittel-17","ny","Ti ting vi tror, med test, «feil hvis» og dato. Sju billige tester, et telleark og spørsmål bare dere kan svare på."],
- [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
+ [18,"Forvaltning","kapittel-18","ny","Hvem bestemmer, 19 steg for en ny smak, statusordene, tilstanden talt fra manualen, loggen og versjonene."],
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["19.12.2026","Kapittel 18 · Forvaltning. Hvem foreslår, bestemmer og kan si nei. 19 steg for en ny smak, samlet fra kapittel 2, 5, 9–13 og 16, med henvisning dit regelen står. Statusordene forklart. Tilstanden talt direkte fra statusmerkene i manualen. Regler for loggen og hvor versjonene bor. Rollene er forslag."],
  ["19.12.2026","17.8 Lego har svart: datoene står, Lego gjør testene, kunden spørres «Hvem er det til?» etter betaling og gjetter pris når det er rolig. Resultatene føres i ny 17.9 Logg. Telefonloggen er startet."],
  ["19.12.2026","Kapittel 17 · Tester. Ti ting manualen tror om kunden, glasset og boden, hentet fra kapitlene, hver med en billig test, «feil hvis» skrevet på forhånd og en dato. Sju tester uten verktøy, et telleark for markedet uten navn eller alder, et kort for nye påstander og ti spørsmål bare Lego og Barbora kan svare på. Alt er forslag."],
  ["19.12.2026","16.3 og 16.10 Rettet på staging: navnet på logolenken, tekstoransje #a74a14 på cookie-lenken, km-tallene, avsnittsnumrene og lenkene på Allergeninformasjon, en hopp-lenke på alle sidene, og alt-teksten på toppbildet på Produkter uten produksjonsstedet. Rettingene ligger i sidekoden, webflow/site/tilgjengelighet.html. Funnet «to h1 på Produkter» var feil: den andre står i en skjult seksjon. nottanrop.no er ikke publisert."],

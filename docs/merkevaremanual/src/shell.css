@@ -362,3 +362,6 @@
  .g17-tab td::before{content:attr(data-l);display:block;font:400 11px/1.4 "DM Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
  .g17-tab td:first-child::before{display:none}
 }
+
+/* 18 · forvaltning */
+.g18-h{margin:26px 0 0;font-size:18px}.g18-ol{margin-top:6px}
