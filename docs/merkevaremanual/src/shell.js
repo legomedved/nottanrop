@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["19.12.2026","16.3 og 16.10 Rettet på staging: navnet på logolenken, tekstoransje #a74a14 på cookie-lenken, km-tallene, avsnittsnumrene og lenkene på Allergeninformasjon, en hopp-lenke på alle sidene, og alt-teksten på toppbildet på Produkter uten produksjonsstedet. Rettingene ligger i sidekoden, webflow/site/tilgjengelighet.html. Funnet «to h1 på Produkter» var feil: den andre står i en skjult seksjon. nottanrop.no er ikke publisert."],
  ["18.12.2026","Kapittel 16 · Tilgjengelighet. Nettsiden er skannet på staging, 10 sider på mobil og PC: oransje som liten tekst, en logolenke uten navn, ingen hopp-lenke og to h1 på Produkter. Etikettene klarer EU-kravet til x-høyde i alle sju størrelser, med 250 g nærmest grensen. Manualen er skannet også, og har samme oransjefeil. Forslag: tekstoransje #a74a14. Norsk lov er ikke lest og står som åpent."],
  ["18.12.2026","15.7 Godkjent av Lego, alle fire gruppene. Ti FAQ-svar er lagt inn i Webflow, svaret om trening er arkivert, og de strukturerte dataene på FAQ-siden er skrevet om til de nye tekstene. Alt ligger på staging. nottanrop.no er ikke publisert. Gamle tekster er lagret i webflow/faq/."],
  ["18.12.2026","15.7 Utkast til ti FAQ-svar i fire grupper: stedet, helse og protein, andre merker, og ordet. Dagens tekst er beholdt der den ikke bryter en regel. Ett svar foreslås tatt ned. Ingenting er lagt inn i Webflow før Lego sier ja."],

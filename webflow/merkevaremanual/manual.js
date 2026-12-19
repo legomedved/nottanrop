@@ -1248,15 +1248,15 @@ g("s16-lov-tab").innerHTML=tr([
 
 /* 16.3 \u00b7 nettsiden */
 g("s16-nett-tab").innerHTML=tr([
- ["Alle 10 sidene","Lenken til personvern i cookie-banneret: oransje <span class=\"mono\">#cc6121</span> p\u00e5 hvitt, 10 px, kontrast 3,96.","Banneret er det f\u00f8rste alle m\u00f8ter, og lenken er der man finner ut hva man sier ja til.","Brun tekst, eller tekstoransje fra 16.4, og minst 12 px."],
- ["Alle 10 sidene","Logolenken i bunnen har ikke noe navn. En skjermleser sier bare \u00ablenke\u00bb.","Hun vet ikke hvor lenken g\u00e5r.","aria-label \u00abN\u00f8ttanrop, til forsiden\u00bb."],
- ["Forsiden","Sm\u00e5 monotekster i brun lys <span class=\"mono\">#c49a6c</span> p\u00e5 krem, 13 px, kontrast 2,51.","Nesten usynlig i sol.","Brun base <span class=\"mono\">#5a3a1c</span>. Brun lys er aldri tekst."],
- ["Produkter","To h1 med samme ord, \u00abProdukter\u00bb. En lenke i produktkortene uten navn. En knapp der teksten ikke st\u00e5r i navnet. \u00c9n alt-tekst nevner produksjonsstedet.","Overskriftene er kartet en skjermleser bruker. Navnl\u00f8se lenker er blindveier. Alt-teksten bryter regelen fra kapittel 9.","\u00c9n h1. Navn p\u00e5 lenkene. Alt-teksten skrives om (16.6)."],
- ["Forhandlere","Avstanden i km er oransje p\u00e5 krem, kontrast 3,71. Kortknappene har navn som ikke stemmer med teksten.","Taleprogram styres med ordet man ser. St\u00e5r det et annet ord i navnet, virker det ikke.","Tekstoransje. Navnet begynner med det synlige ordet."],
- ["Allergeninformasjon","Avsnittsnumrene er oransje p\u00e5 krem, kontrast 3,88.","Det er siden der lesbarhet betyr mest.","Tekstoransje eller brun."],
+ ["Alle 10 sidene","Lenken til personvern i cookie-banneret: oransje <span class=\"mono\">#cc6121</span> p\u00e5 hvitt, 10 px, kontrast 3,96.","Banneret er det f\u00f8rste alle m\u00f8ter, og lenken er der man finner ut hva man sier ja til.","Brun tekst, eller tekstoransje fra 16.4, og minst 12 px."+'<br><span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span>'],
+ ["Alle 10 sidene","Logolenken i bunnen har ikke noe navn. En skjermleser sier bare \u00ablenke\u00bb.","Hun vet ikke hvor lenken g\u00e5r.","aria-label \u00abN\u00f8ttanrop, til forsiden\u00bb."+'<br><span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span>'],
+ ["Forsiden","Sm\u00e5 monotekster i brun lys <span class=\"mono\">#c49a6c</span> p\u00e5 krem, 13 px, kontrast 2,51.","Nesten usynlig i sol.","Brun base <span class=\"mono\">#5a3a1c</span>. Brun lys er aldri tekst."+'<br><span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span>'],
+ ["Produkter","En lenke i produktkortene uten navn. En knapp der teksten ikke st\u00e5r i navnet. \u00c9n alt-tekst nevner produksjonsstedet.","Navnl\u00f8se lenker er blindveier. Alt-teksten bryter regelen fra kapittel 9.","Den navnl\u00f8se lenken skjules for skjermleser, fordi kortet har en annen lenke til samme side. Alt-teksten er skrevet om (16.6).<br><span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span><br>Knappen \u00abSkru opp!\u00bb: navnet b\u00f8r begynne med det synlige ordet. Ikke rettet. "+A],
+ ["Forhandlere","Avstanden i km er oransje p\u00e5 krem, kontrast 3,71. Kortknappene har navn som ikke stemmer med teksten.","Taleprogram styres med ordet man ser. St\u00e5r det et annet ord i navnet, virker det ikke.","Tekstoransje: <span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span>. Navnet p\u00e5 kortknappene: ikke rettet, det ligger i koden til kartet. "+A],
+ ["Allergeninformasjon","Avsnittsnumrene og lenkene i teksten er oransje p\u00e5 krem, kontrast 3,88.","Det er siden der lesbarhet betyr mest.","Tekstoransje.<br><span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span>"],
  ["Om oss","Toppteksten m\u00e5les til 1,05.","Trolig falsk alarm: teksten st\u00e5r over et bilde, og skanneren ser feil bakgrunn. Ikke sjekket med \u00f8yet.","Se p\u00e5 siden og avgj\u00f8r. "+A],
- ["Alle sidene","Ingen hopp-lenke til innholdet.","Med tastatur m\u00e5 hun gjennom hele menyen p\u00e5 hver side.","En \u00abHopp til innhold\u00bb som vises ved fokus."]]);
-g("s16-bra").innerHTML=["Spr\u00e5ket er satt p\u00e5 alle sidene (no-NO)","Alle bilder har alt-attributt, ingen mangler helt","\u00c9n h1 p\u00e5 alle sidene unntatt Produkter","Ingen feil om skjemaer, knapper eller tabeller utover det som st\u00e5r over"].map(x=>`<li>${x}</li>`).join("");
+ ["Alle sidene","Ingen hopp-lenke til innholdet.","Med tastatur m\u00e5 hun gjennom hele menyen p\u00e5 hver side.","En \u00abHopp til innhold\u00bb som vises ved fokus. Enter flytter fokus til innholdet."+'<br><span class=\"st b\">rettet p\u00e5 staging 19.12.2026</span>']]);
+g("s16-bra").innerHTML=["Spr\u00e5ket er satt p\u00e5 alle sidene (no-NO)","Alle bilder har alt-attributt, ingen mangler helt","\u00c9n synlig h1 p\u00e5 alle sidene. Produkter har en gammel h1 i en skjult seksjon, den leses ikke opp","Ingen feil om skjemaer, knapper eller tabeller utover det som st\u00e5r over"].map(x=>`<li>${x}</li>`).join("");
 g("s16-ikke").innerHTML=["Tastatur og synlig fokus, side for side","Skjermleser (VoiceOver, TalkBack)","Handlekurv og kasse","Instagram-feeden og sider bak Cloudflare-sjekk: de lastet ikke i testen","Om alt-tekstene faktisk beskriver bildene (skanneren ser bare at de finnes)","Zoom til 200 % og 400 %"].map(x=>`<li>${x}</li>`).join("");
 
 /* 16.4 \u00b7 oransje som tekst */
@@ -1279,7 +1279,7 @@ g("s16-etikett-regler").innerHTML=[
 /* 16.6 \u00b7 alt-tekst */
 g("s16-alt-tab").innerHTML=tr([
  ["Produktfoto, ett glass","<p class=\"g8-prompt\" data-copy=\"Mandelykke 250 g, et glass med kremfarget etikett og kobberramme, p\u00e5 et kj\u00f8kkenbord.\">Mandelykke 250 g, et glass med kremfarget etikett og kobberramme, p\u00e5 et kj\u00f8kkenbord.</p>","Smak og st\u00f8rrelse f\u00f8rst. Det er det hun leter etter."],
- ["Toppbildet p\u00e5 Produkter","<p class=\"g8-prompt\" data-copy=\"Glass med n\u00f8ttep\u00e5legg i sn\u00f8 ved et piknikbord, sett gjennom et vindu en vinterdag.\">Glass med n\u00f8ttep\u00e5legg i sn\u00f8 ved et piknikbord, sett gjennom et vindu en vinterdag.</p>","Erstatter dagens tekst, som nevner produksjonsstedet ved navn. Antakelse om hva bildet viser, fra dagens alt-tekst. Se p\u00e5 bildet f\u00f8r du limer inn."],
+ ["Toppbildet p\u00e5 Produkter","<p class=\"g8-prompt\" data-copy=\"Utsikt gjennom et vindu over sn\u00f8, et piknikbord og fjorden i vintersol.\">Utsikt gjennom et vindu over sn\u00f8, et piknikbord og fjorden i vintersol.</p>","Lagt inn p\u00e5 staging 19.12.2026, i stedet for teksten som nevnte produksjonsstedet. Bygger bare p\u00e5 det den gamle teksten sa om bildet. Barbora eller Lego b\u00f8r se p\u00e5 bildet og si om noe mangler. "+A],
  ["Logoen i bunnen","<p class=\"g8-prompt\" data-copy=\"N\u00f8ttanrop, til forsiden\">N\u00f8ttanrop, til forsiden</p>","En lenke sier hvor den g\u00e5r, ikke hva den ser ut som."],
  ["Helt N\u00f8tta som pynt","<p class=\"g8-prompt\" data-copy=\"\">(tom: alt=\"\")</p>","Pynt som ikke sier noe nytt, hoppes over. St\u00e5r han i en historie, beskrives det han gj\u00f8r."],
  ["Ingrediensillustrasjon","<p class=\"g8-prompt\" data-copy=\"Mandler, tegnet i trykkstil\">Mandler, tegnet i trykkstil</p>","M\u00f8nsteret fra kapittel 7."]]);
@@ -1309,11 +1309,11 @@ g("s16-sjekkliste").innerHTML=["G\u00e5 gjennom siden med Tab: ser du alltid hvo
 
 /* 16.10 \u00b7 funn */
 g("s16-funn-tab").innerHTML=tr([
- ["Oransje er brukt som liten tekst p\u00e5 nettsiden.","Cookie-lenken, avstand i km, avsnittsnumre. Alle under 4,5."],
- ["Logolenken i bunnen har ikke noe navn.","P\u00e5 alle 10 sidene. Lett \u00e5 rette, \u00e9n gang i bunnteksten."],
- ["Ingen hopp-lenke.","Tastaturbrukere m\u00e5 gjennom menyen hver gang."],
- ["Produkter har to h1.","Begge sier \u00abProdukter\u00bb."],
- ["Alt-teksten som nevner produksjonsstedet, st\u00e5r fortsatt.","Funnet i kapittel 9, fortsatt der p\u00e5 staging 18.12.2026."],
+ ["Oransje er brukt som liten tekst p\u00e5 nettsiden.","Cookie-lenken, avstand i km, avsnittsnumre og lenker. Alle under 4,5. Rettet p\u00e5 staging 19.12.2026 med tekstoransje."],
+ ["Logolenken i bunnen har ikke noe navn.","P\u00e5 alle 10 sidene. Rettet p\u00e5 staging 19.12.2026."],
+ ["Ingen hopp-lenke.","Lagt inn p\u00e5 staging 19.12.2026, p\u00e5 alle sidene."],
+ ["Alt-teksten som nevner produksjonsstedet, st\u00e5r fortsatt.","Funnet i kapittel 9. Skrevet om p\u00e5 staging 19.12.2026. Filnavnet p\u00e5 bildet har fortsatt ordet, og det kan ikke endres uten \u00e5 laste opp bildet p\u00e5 nytt."],
+ ["Rettingene p\u00e5 nettsiden ligger i sidekoden i bunnteksten, i webflow/site/tilgjengelighet.html.","Det er en lapp. Den rene l\u00f8sningen er \u00e5 rette komponentene i Webflow Designer: navnet p\u00e5 logolenken, en ekte hopp-lenke, fargene i klassene. Gj\u00f8res n\u00e5r noen er inne i Designer uansett."],
  ["Etikettene klarer EU-kravet i alle sju st\u00f8rrelser.","Motoren m\u00e5ler det selv. 250 g ligger n\u00e6rmest grensen."],
  ["Allergenene er fete p\u00e5 alle ti smakene.","Det oppfyller kravet om at de skal skille seg ut."],
  ["Manualen selv har 556 kontrastfeil.","Nesten alle er den samme: oransje <span class=\"mono\">#d9601a</span> som liten tekst p\u00e5 krem, 3,49. Rettes med tekstoransje i \u00e9n linje i stilarket."],
@@ -1323,7 +1323,7 @@ g("s16-funn-tab").innerHTML=tr([
 /* 16.11 \u00b7 sp\u00f8rsm\u00e5l */
 g("s16-sp").innerHTML=[
  "Tar vi i bruk tekstoransje <span class=\"mono\">#a74a14</span> for liten oransje tekst, p\u00e5 nettsiden og i manualen?",
- "Skal jeg rette det enkle p\u00e5 staging n\u00e5: navnet p\u00e5 logolenken, fargen p\u00e5 cookie-lenken og km-tallene, den doble h1 og alt-teksten med produksjonsstedet?",
+ "Rettet p\u00e5 staging 19.12.2026: navnet p\u00e5 logolenken, tekstoransje p\u00e5 cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre st\u00e5r i en skjult seksjon. N\u00e5r skal dette ut p\u00e5 nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter. "+A,
  "Kan dere m\u00e5le den st\u00f8rste flaten p\u00e5 250 g-glasset? Under 80 cm\u00b2 holder 0,9 mm, ellers m\u00e5 br\u00f8dteksten opp.",
  "Skal noen sjekke hva norsk lov krever av en nettbutikk p\u00e5 v\u00e5r st\u00f8rrelse, for eksempel hos Uutilsynet?",
  "Har dere en tilgjengelighetserkl\u00e6ring p\u00e5 nettsiden, eller skal vi skrive en?"].map(x=>`<li><div>${x}</div></li>`).join("");
@@ -1356,6 +1356,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["19.12.2026","16.3 og 16.10 Rettet p\u00e5 staging: navnet p\u00e5 logolenken, tekstoransje #a74a14 p\u00e5 cookie-lenken, km-tallene, avsnittsnumrene og lenkene p\u00e5 Allergeninformasjon, en hopp-lenke p\u00e5 alle sidene, og alt-teksten p\u00e5 toppbildet p\u00e5 Produkter uten produksjonsstedet. Rettingene ligger i sidekoden, webflow/site/tilgjengelighet.html. Funnet \u00abto h1 p\u00e5 Produkter\u00bb var feil: den andre st\u00e5r i en skjult seksjon. nottanrop.no er ikke publisert."],
  ["18.12.2026","Kapittel 16 \u00b7 Tilgjengelighet. Nettsiden er skannet p\u00e5 staging, 10 sider p\u00e5 mobil og PC: oransje som liten tekst, en logolenke uten navn, ingen hopp-lenke og to h1 p\u00e5 Produkter. Etikettene klarer EU-kravet til x-h\u00f8yde i alle sju st\u00f8rrelser, med 250 g n\u00e6rmest grensen. Manualen er skannet ogs\u00e5, og har samme oransjefeil. Forslag: tekstoransje #a74a14. Norsk lov er ikke lest og st\u00e5r som \u00e5pent."],
  ["18.12.2026","15.7 Godkjent av Lego, alle fire gruppene. Ti FAQ-svar er lagt inn i Webflow, svaret om trening er arkivert, og de strukturerte dataene p\u00e5 FAQ-siden er skrevet om til de nye tekstene. Alt ligger p\u00e5 staging. nottanrop.no er ikke publisert. Gamle tekster er lagret i webflow/faq/."],
  ["18.12.2026","15.7 Utkast til ti FAQ-svar i fire grupper: stedet, helse og protein, andre merker, og ordet. Dagens tekst er beholdt der den ikke bryter en regel. Ett svar foresl\u00e5s tatt ned. Ingenting er lagt inn i Webflow f\u00f8r Lego sier ja."],
