@@ -18,11 +18,12 @@ const KAP=[
  [14,"Fysisk","kapittel-14","ny","Det som finnes i dag, tegnene som får være med, boden, gaveesken og tre-pakken, flyplasspakken, klistremerker og stempler, kort, merch, trykkarket, sjekkliste og funn."],
  [15,"Kundereisen","kapittel-15","ny","Hvem som reiser, sju steg fra hun ser glasset til hun kommer tilbake, fire veier inn, telefonen, etter kjøpet, ni steder der glasset og nettsiden er uenige, regler, sjekkliste og funn."],
  [16,"Tilgjengelighet","kapittel-16","ny","Nettsiden skannet, etiketten målt, regelverket, alt-tekst og en ny tekstoransje."],
- [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
+ [17,"Tester","kapittel-17","ny","Ti ting vi tror, med test, «feil hvis» og dato. Sju billige tester, et telleark og spørsmål bare dere kan svare på."],
  [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["19.12.2026","Kapittel 17 · Tester. Ti ting manualen tror om kunden, glasset og boden, hentet fra kapitlene, hver med en billig test, «feil hvis» skrevet på forhånd og en dato. Sju tester uten verktøy, et telleark for markedet uten navn eller alder, et kort for nye påstander og ti spørsmål bare Lego og Barbora kan svare på. Alt er forslag."],
  ["19.12.2026","16.3 og 16.10 Rettet på staging: navnet på logolenken, tekstoransje #a74a14 på cookie-lenken, km-tallene, avsnittsnumrene og lenkene på Allergeninformasjon, en hopp-lenke på alle sidene, og alt-teksten på toppbildet på Produkter uten produksjonsstedet. Rettingene ligger i sidekoden, webflow/site/tilgjengelighet.html. Funnet «to h1 på Produkter» var feil: den andre står i en skjult seksjon. nottanrop.no er ikke publisert."],
  ["18.12.2026","Kapittel 16 · Tilgjengelighet. Nettsiden er skannet på staging, 10 sider på mobil og PC: oransje som liten tekst, en logolenke uten navn, ingen hopp-lenke og to h1 på Produkter. Etikettene klarer EU-kravet til x-høyde i alle sju størrelser, med 250 g nærmest grensen. Manualen er skannet også, og har samme oransjefeil. Forslag: tekstoransje #a74a14. Norsk lov er ikke lest og står som åpent."],
  ["18.12.2026","15.7 Godkjent av Lego, alle fire gruppene. Ti FAQ-svar er lagt inn i Webflow, svaret om trening er arkivert, og de strukturerte dataene på FAQ-siden er skrevet om til de nye tekstene. Alt ligger på staging. nottanrop.no er ikke publisert. Gamle tekster er lagret i webflow/faq/."],

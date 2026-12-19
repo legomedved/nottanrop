@@ -351,3 +351,14 @@
 .g16-kt .ok{color:#2f6b3a}.g16-kt .stor{color:#8a5a00}.g16-kt .nei{color:#a3271d;font-weight:500}
 @media (max-width:760px){.g16-farger{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.g16-farger{grid-template-columns:1fr}}
+
+/* 17 · tester */
+.g17-ark td{height:30px}.g17-ark th small{font-weight:400;color:var(--soft)}
+.mat .g17-tab td:first-child{white-space:normal;min-width:200px}
+@media (max-width:700px){
+ .mat table.g17-tab{min-width:0}.g17-tab thead{display:none}
+ .g17-tab tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .mat .g17-tab td{display:block;border:0;padding:3px 0;min-width:0}
+ .g17-tab td::before{content:attr(data-l);display:block;font:400 11px/1.4 "DM Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+ .g17-tab td:first-child::before{display:none}
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nøttanrop · Merkevaremanual</title>
-<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket, og kapittel 15 er kundereisen: sju steg, fire veier inn, telefonen og stedene der glasset og nettsiden sier forskjellige ting, og kapittel 16 er tilgjengelighet: nettsiden skannet, x-høyden på etiketten, regelverket og en ny tekstoransje. Status er merket som bestemt, forslag eller åpent.">
+<meta name="claude:search" content="Merkevaremanual og designsystem for et norsk nøttesmørmerke, bygget som et levende oppslagsverk med sidemeny, søk og kopierbare fargeverdier. Kapittel 0 speiler arbeidet så langt, kapittel 1 beskriver historien og kunden, kapittel 2 er den ene regelen merket følger med prøver på nei og ja, kapittel 3 er en ordbok over merkets symboler med mening og bruk, kapittel 4 er logoens former, filer, luft, minstestørrelser og feilbruk, kapittel 5 er fargesystemet med ramper og kontrast regnet live, kapittel 6 er typografien med skala på nett og i mm mot EU-kravet, kapittel 7 er det grafiske systemet med trykkstabelen, lysretningen, blekket, ingrediensene og ikonene, kapittel 8 er Helt Nøtta: hvem han er, figuren, dosen per flate og hvordan nye bilder lages, kapittel 9 er foto: det som finnes, se etter og unngå, typer bilder, funn og en ønskeliste for fotografering, kapittel 10 er stemmen med betegnelsesformelen, telefonspråket, ordlisten og en stemmesjekk, kapittel 11 er merkearkitekturen, kapittel 12 er emballasjen: glass, etikettmål, lovpålagt tekst, lokk, forsegling, strekkode og gaveeske, og kapittel 13 er det digitale: nettstedet slik det er bygget, variablene, komponentene, koden fra GitHub, produktsidemalen, titler og deling, Instagram og nyhetsbrevet, og kapittel 14 er det fysiske: boden, gaveesken, stempler, kort, merch og trykkarket, og kapittel 15 er kundereisen: sju steg, fire veier inn, telefonen og stedene der glasset og nettsiden sier forskjellige ting, kapittel 16 er tilgjengelighet: nettsiden skannet, x-høyden på etiketten, regelverket og en ny tekstoransje, og kapittel 17 er tester: ti ting vi tror med en dato, sju billige tester, et telleark for markedet og spørsmålene bare grunnleggerne kan svare på. Status er merket som bestemt, forslag eller åpent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <style>
@@ -525,6 +525,17 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 .g16-kt .ok{color:#2f6b3a}.g16-kt .stor{color:#8a5a00}.g16-kt .nei{color:#a3271d;font-weight:500}
 @media (max-width:760px){.g16-farger{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.g16-farger{grid-template-columns:1fr}}
+
+/* 17 · tester */
+.g17-ark td{height:30px}.g17-ark th small{font-weight:400;color:var(--soft)}
+.mat .g17-tab td:first-child{white-space:normal;min-width:200px}
+@media (max-width:700px){
+ .mat table.g17-tab{min-width:0}.g17-tab thead{display:none}
+ .g17-tab tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ .mat .g17-tab td{display:block;border:0;padding:3px 0;min-width:0}
+ .g17-tab td::before{content:attr(data-l);display:block;font:400 11px/1.4 "DM Mono",monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+ .g17-tab td:first-child::before{display:none}
+}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -2835,6 +2846,80 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <ol class="apne" id="s16-sp"></ol>
 </div></section>
 
+<section class="kap" id="kapittel-17"><div class="w">
+ <div class="nr">17</div>
+ <h2>Tester</h2>
+ <p>Manualen er full av forslag. Mange av dem står på noe vi tror om kunden, glasset og boden, men aldri har sjekket. Dette kapitlet gjør hver slik tro til en påstand som kan vise seg feil, med en billig test og en dato. Det er ikke markedsundersøkelse. Det er fem personer, et utskrevet glass og et ark på markedsbordet. Alt her er forslag til Lego sier ja.</p>
+ <p class="ing">10 ting vi tror · 7 billige tester · 1 telleark · 1 kort å fylle ut · 10 spørsmål bare dere kan svare på</p>
+</div></section>
+
+<section id="s17-tro"><div class="w">
+ <span class="sec-nr">17.1</span>
+ <h2>Det vi tror</h2>
+ <p class="ingress">Hentet fra kapitlene, ikke funnet på. «Feil hvis» er skrevet før testen, så svaret ikke kan tilpasses etterpå. Tallene i «feil hvis» og datoene er vårt skjønn, ikke en norm.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Vi tror</th><th>Står i</th><th>Test</th><th>Feil hvis</th><th>Svar senest</th></tr></thead>
+  <tbody id="s17-tro-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s17-tester"><div class="w">
+ <span class="sec-nr">17.2</span>
+ <h2>Sju billige tester</h2>
+ <p class="ingress">Ingen av dem krever et byrå eller et verktøy. Alle kan gjøres av én person på en kveld eller et marked.</p>
+ <div class="ty-tre" id="s17-test-kort"></div>
+</div></section>
+
+<section id="s17-forst"><div class="w">
+ <span class="sec-nr">17.3</span>
+ <h2>Først</h2>
+ <p class="ingress">Tre økter dekker sju av de ti. Rekkefølgen følger det som skal trykkes først.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Når</th><th>Hva</th><th>Svarer på</th></tr></thead>
+  <tbody id="s17-forst-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s17-ark"><div class="w">
+ <span class="sec-nr">17.4</span>
+ <h2>Tellearket for markedet</h2>
+ <p class="ingress">Én strek per kjøp. Ingen navn, ingen alder gjettet med øynene, ingen bilder av folk. Spørsmålet stilles etter at hun har betalt, og bare ett.</p>
+ <div class="mat"><table class="ty-venstre g17-ark">
+  <thead><tr><th>Kl.</th><th>Størrelse</th><th>Smak</th><th>Med barn?</th><th>«Hvem er det til?»<br><small>meg · familien · gave</small></th><th>Smakt før?</th><th>Gjettet pris</th></tr></thead>
+  <tbody id="s17-ark-tab"></tbody>
+ </table></div>
+ <p style="margin-top:12px"><span class="st f">forslag</span> Skriv ut med nettleserens utskrift. «Gjettet pris» fylles bare ut når prisen ble gjettet før hun så den (test E).</p>
+</div></section>
+
+<section id="s17-kort"><div class="w">
+ <span class="sec-nr">17.5</span>
+ <h2>Kortet for en ny tro</h2>
+ <p class="ingress">Når noen sier «kundene vil ha …», fylles dette ut før noe bygges. Trykk for å kopiere.</p>
+ <div id="s17-kortet"></div>
+</div></section>
+
+<section id="s17-regler"><div class="w">
+ <span class="sec-nr">17.6</span>
+ <h2>Regler</h2>
+ <ol class="apne" id="s17-regler-liste"></ol>
+</div></section>
+
+<section id="s17-bare"><div class="w">
+ <span class="sec-nr">17.7</span>
+ <h2>Spørsmål bare dere kan svare på</h2>
+ <p class="ingress">Ingen test kan svare på disse. De handler om hva dere vil, ikke hva kunden gjør. Samlet fra kapitlene, alle fortsatt åpne 19.12.2026.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Spørsmål</th><th>Står i</th><th>Hvorfor det haster</th></tr></thead>
+  <tbody id="s17-bare-tab"></tbody>
+ </table></div>
+</div></section>
+
+<section id="s17-apne"><div class="w">
+ <span class="sec-nr">17.8</span>
+ <h2>Åpne spørsmål</h2>
+ <ol class="apne" id="s17-sp"></ol>
+</div></section>
+
 <section id="veikart"><div class="w">
  <h2>Veikart: alle 20 kapitler</h2>
  <p class="ingress">Manualen bygges kapittel for kapittel. Hvert nytt kapittel følger samme mønster: mening, regler med status, eksempler med ja og nei, og åpne spørsmål til slutt.</p>
@@ -4139,6 +4224,89 @@ g("s16-sp").innerHTML=[
 </script>
 <script>
 {
+/* Kapittel 17 · Tester. Kilder: manualens egne kapitler, lest 19.12.2026: «Antatt» og «Aldri spurt» i kapittel 0,
+   kunden og rekkefølgen i kapittel 1, regelen i 2, Helt Nøtta i 8, foto i 9, stemmen i 10, størrelsene i 12,
+   kanalene i 13, boden i 14, kundereisen i 15, allergenene og x-høyden i 16. Ingen tall her er hentet utenfra. */
+const g=id=>document.getElementById(id);
+const tr=r=>r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+/* mobil: hver celle får overskriften sin som etikett, så radene kan stables */
+const merk=()=>document.querySelectorAll("#kapittel-17 ~ section .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.innerText.split("\n")[0]);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});
+const F='<span class="st f">forslag</span>',B='<span class="st b">bestemt</span>',A='<span class="st a">åpent</span>';
+
+/* 17.1 · det vi tror */
+g("s17-tro-tab").innerHTML=tr([
+ ["På halvannen meter ser hun hva glasset er, og hvilken smak.","1 · rekkefølgen «Ren» leder<br>0 · antatt: «leses på avstand», ikke testet","A · Fem sekunder","Færre enn 4 av 5 sier både nøttesmør og riktig smak.","Før v8 trykkes i opplag, senest 31.01.2027"],
+ ["Helt Nøtta gjør glasset til et familieglass, ikke et barneglass.","1 · behovene<br>8 · Barboras veto: aldri barnslig","A · Fem sekunder, ett spørsmål til: «Hvem er det laget for?»","Flere sier «barn» enn «familien» eller «alle».","31.01.2027"],
+ ["Allergenene finnes på ti sekunder, også på det minste glasset.","16 · allergener som ord, x-høyde","G · Ti sekunder","Én person bruker over ti sekunder, eller leser feil nøtt.","Før trykk, senest 31.01.2027"],
+ ["Et glimt i teksten koster ikke tillit.","2 · «Sant på glasset. Et smil på kjøpet.»<br>10 · tre lag","C · Lese høyt","To av fem stoler mindre på glasset etter samme tekst. Den teksten byttes.","31.01.2027"],
+ ["Glasset skiller seg ut på en ekte butikkhylle.","0 · antatt: emballasjen bygget fra v8-briefen, «ikke en vurdering av hylla»","B · Hylla","Under 2 av 5 husker vårt glass først.","28.02.2027"],
+ ["Den som tar glasset først, handler for familien.","1 · Legos svar: «forelderen, kvinne/mor/ung kvinne mellom 25-45»","D · Telleark, to markeder","Under halvparten av kjøpene er «familien» eller med barn. Alder gjetter vi ikke, se 17.4.","Etter to markeder, senest 31.03.2027"],
+ ["Prisen virker riktig når hun har holdt glasset.","1 · behovet «verdt prisen»","E · Prisgjetting","Flertallet gjetter mer enn 20 % under prisen.","31.03.2027"],
+ ["Folk ringer når de har nøtt-nød.","1 · «Ved nøtt-nød – ring oss»<br>15 · nummeret i hvert steg","F · Telefonloggen","Null henvendelser på tre måneder. Da er løftet pynt, eller nummeret synes ikke. Begge må undersøkes.","31.03.2027"],
+ ["Det minste glasset er smaksprøven som fører til et større.","0 · «smaksprøvene i 120 g»<br>12 · hver størrelse sin jobb","D · Telleark: «Smakt før?» ved kjøp av 250 og 400 g","Nesten ingen som kjøper stort, har smakt et lite glass først.","30.06.2027"],
+ ["Krem duk lar glassene synes bedre enn den rutete.","14 · én duk som grunn, krem eller lin","A · Fem sekunder, med to bilder av bordet","Den rutete vinner: flere ser riktig smak først på den.","Neste marked"]]);
+
+/* 17.2 · sju tester */
+g("s17-test-kort").innerHTML=[
+ ["A · Fem sekunder","Fronten skrevet ut i ekte størrelse. Hold den opp i halvannen meters avstand i fem sekunder, snu den. Spør: «Hva var det?» og «Hvilken smak?». Skriv svaret ordrett.","15 minutter · fem personer · én utskrift"],
+ ["B · Hylla","Med lov fra en forhandler: still glasset der det skal stå. Fotografer fra halvannen meter. Vis bildet i fem sekunder til fem som ikke kjenner oss: «Hvilket glass husker du?»","30 minutter · bildet deles ikke"],
+ ["C · Lese høyt","Les tre tekster høyt, én om gangen. Spør: «Stoler du mer, like mye eller mindre på glasset nå?» Ikke forklar spøken.","10 minutter · fem personer"],
+ ["D · Telleark","Én strek per kjøp på markedet (17.4). Ett spørsmål etter betaling: «Hvem er det til?»","Hele markedet · ett ark · en blyant"],
+ ["E · Prisgjetting","Før hun ser prisen: «Hva tror du et slikt glass koster?» Skriv tallet. Så pris og takk.","Et halvt minutt per kunde · bare når det er rolig"],
+ ["F · Telefonloggen","Ved hver samtale og sms: dato, ring eller sms, hva det gjaldt i tre ord. Ingen navn, ingen nummer.","Fra i dag · ett ark ved telefonen"],
+ ["G · Ti sekunder","Etiketten på 250 g og 120 g, skrevet ut på etikettpapir. «Er det hasselnøtter i denne?» Ta tiden.","10 minutter · fem personer · samme økt som A"]
+].map(x=>`<article class="ty-kort"><h3>${x[0]}</h3><p>${x[1]}</p><p style="color:var(--soft)">${x[2]}</p></article>`).join("");
+
+/* 17.3 · først */
+g("s17-forst-tab").innerHTML=tr([
+ ["Fra i dag","F · Telefonloggen. Koster ingenting og trenger tid.","Folk ringer"],
+ ["Én kveld i januar, før v8 trykkes","A, C og G med de samme fem personene, helst noen som ikke kjenner dere. Omtrent 40 minutter.","Halvannen meter, familieglass, allergener, glimt, duken"],
+ ["De to neste markedene","D og E på samme ark.","Hvem kjøper, prisen, smaksprøven"],
+ ["Når en forhandler sier ja","B · Hylla.","Hylla"]]);
+
+/* 17.4 · telleark */
+g("s17-ark-tab").innerHTML=Array.from({length:12},()=>`<tr>${"<td>&nbsp;</td>".repeat(7)}</tr>`).join("");
+
+/* 17.5 · kortet */
+const kort="Vi tror at …\nFordi … (kapittel og avsnitt i manualen)\nVi tester det ved å … (A–G, eller en ny)\nVi har tatt feil hvis … (skrevet før testen)\nSvar senest … (dato)\nHvem gjør det …\nResultat, med dato: …";
+g("s17-kortet").innerHTML=`<p class="g8-prompt" data-copy="${kort.replace(/"/g,"&quot;")}" style="white-space:pre-line">${kort}</p>`;
+
+/* 17.6 · regler */
+g("s17-regler-liste").innerHTML=[
+ "En tro uten dato er en mening, ikke en test. "+F,
+ "«Feil hvis» skrives før testen. Den endres ikke etterpå. "+F,
+ "Ingen navn, telefonnummer eller bilder av folk lagres. Barn spørres ikke. "+F,
+ "Andre merker nevnes ikke i notater, ark eller bilder. Skriv [annet merke]. Bildet fra hylla deles ikke. "+B,
+ "Ingen spørsmål om helse, protein eller næring. Vi lover ingenting der, og vi tester det ikke heller. "+B,
+ "Fem personer viser et mønster, ikke et bevis. Er svaret delt, testes det igjen før noe endres. "+F,
+ "Et resultat endrer manualen først når Lego sier ja. Det føres i endringsloggen med dato og hva som ble endret. "+F
+].map(x=>`<li><div>${x}</div></li>`).join("");
+
+/* 17.7 · bare dere */
+g("s17-bare-tab").innerHTML=tr([
+ ["Hva betyr «family»: deres familie, kundens, eller begge?","7.1","Det avgjør om arven i grafikken handler om dere eller om kundens kjøkken. Lego kaller det nesten merkets hovedord."],
+ ["Skal regelen «Sant på glasset» stå synlig for kunden, eller bare være intern?","2","Står den synlig, blir den et løfte som kan sjekkes."],
+ ["Snakker Helt Nøtta? Får han egne replikker, eller lar han bildet tale?","8","Nyhetsbrev og Instagram venter på svaret."],
+ ["Alderen han snakker til: 25–45 (kapittel 1) eller 30–50 (kunstretningen)?","8","To kilder sier forskjellig. Manualen bruker 25–45 til dere sier noe annet."],
+ ["Barn i bildene: ansikt, eller bare hender og rygg?","9","Ett bilde på nettsiden viser et barns ansikt i dag."],
+ ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
+ ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Firmaet er i Vinterbro. Nesodden står bare som der det startet."],
+ ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
+ ["Skal den engelske versjonen av nettsiden åpnes?","13","Den er satt opp, men av."],
+ ["Skal anmeldelsene publiseres?","15","De er et steg i kundereisen som står tomt."]]);
+
+/* 17.8 · åpne spørsmål */
+g("s17-sp").innerHTML=[
+ "Holder datoene, eller skal de knyttes til markedene? Hvilke markeder står i kalenderen våren 2027?",
+ "Hvem gjør testene: Barbora, Lego eller begge?",
+ "Er det greit å stille kunden ett spørsmål etter at hun har betalt?",
+ "Hvor føres resultatene: her i kapittel 17, som en logg, eller i et eget ark?",
+ "Kan telefonloggen begynne nå?"].map(x=>`<li><div>${x}</div></li>`).join("");
+merk();
+}
+</script>
+<script>
+{
 /* Kapittelkartet. status: skrevet | ny | kommer. Legg til et kapittel her når det skrives. */
 const KAP=[
  [0,"Inngang · hvor vi står","kapittel-0","skrevet","Et speil av de første ukene: hva som er bestemt, antatt og aldri spurt om."],
@@ -4158,11 +4326,12 @@ const KAP=[
  [14,"Fysisk","kapittel-14","ny","Det som finnes i dag, tegnene som får være med, boden, gaveesken og tre-pakken, flyplasspakken, klistremerker og stempler, kort, merch, trykkarket, sjekkliste og funn."],
  [15,"Kundereisen","kapittel-15","ny","Hvem som reiser, sju steg fra hun ser glasset til hun kommer tilbake, fire veier inn, telefonen, etter kjøpet, ni steder der glasset og nettsiden er uenige, regler, sjekkliste og funn."],
  [16,"Tilgjengelighet","kapittel-16","ny","Nettsiden skannet, etiketten målt, regelverket, alt-tekst og en ny tekstoransje."],
- [17,"Tester","","kommer","Det vi tror, med en dato det kan vise seg feil. Billige tester. Spørsmål bare dere kan svare på."],
+ [17,"Tester","kapittel-17","ny","Ti ting vi tror, med test, «feil hvis» og dato. Sju billige tester, et telleark og spørsmål bare dere kan svare på."],
  [18,"Forvaltning","","kommer","Ny smak-sjekklisten, hvem bestemmer, endringslogg, versjoner."],
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["19.12.2026","Kapittel 17 · Tester. Ti ting manualen tror om kunden, glasset og boden, hentet fra kapitlene, hver med en billig test, «feil hvis» skrevet på forhånd og en dato. Sju tester uten verktøy, et telleark for markedet uten navn eller alder, et kort for nye påstander og ti spørsmål bare Lego og Barbora kan svare på. Alt er forslag."],
  ["19.12.2026","16.3 og 16.10 Rettet på staging: navnet på logolenken, tekstoransje #a74a14 på cookie-lenken, km-tallene, avsnittsnumrene og lenkene på Allergeninformasjon, en hopp-lenke på alle sidene, og alt-teksten på toppbildet på Produkter uten produksjonsstedet. Rettingene ligger i sidekoden, webflow/site/tilgjengelighet.html. Funnet «to h1 på Produkter» var feil: den andre står i en skjult seksjon. nottanrop.no er ikke publisert."],
  ["18.12.2026","Kapittel 16 · Tilgjengelighet. Nettsiden er skannet på staging, 10 sider på mobil og PC: oransje som liten tekst, en logolenke uten navn, ingen hopp-lenke og to h1 på Produkter. Etikettene klarer EU-kravet til x-høyde i alle sju størrelser, med 250 g nærmest grensen. Manualen er skannet også, og har samme oransjefeil. Forslag: tekstoransje #a74a14. Norsk lov er ikke lest og står som åpent."],
  ["18.12.2026","15.7 Godkjent av Lego, alle fire gruppene. Ti FAQ-svar er lagt inn i Webflow, svaret om trening er arkivert, og de strukturerte dataene på FAQ-siden er skrevet om til de nye tekstene. Alt ligger på staging. nottanrop.no er ikke publisert. Gamle tekster er lagret i webflow/faq/."],
