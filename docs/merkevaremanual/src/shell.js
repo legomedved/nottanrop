@@ -20,9 +20,10 @@ const KAP=[
  [16,"Tilgjengelighet","kapittel-16","ny","Nettsiden skannet, etiketten målt, regelverket, alt-tekst og en ny tekstoransje."],
  [17,"Tester","kapittel-17","ny","Ti ting vi tror, med test, «feil hvis» og dato. Sju billige tester, et telleark og spørsmål bare dere kan svare på."],
  [18,"Forvaltning","kapittel-18","ny","Hvem bestemmer, 19 steg for en ny smak, statusordene, tilstanden talt fra manualen, loggen og versjonene."],
- [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
+ [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["19.12.2026","Kapittel 19 · Filer og kilder. Ordmerket i tre farger som SVG, alarmen og faneikonet som bilder, fotobriefen, fargene som JSON og tolv ingrediensikoner til nedlasting. Det som ikke deles, med grunn. Kildene i seks lag, fra det Lego og Barbora har sagt til regelverket, og det som ikke er lest. Lenken til fotobriefen i 9 peker nå på manualens egen fil, ikke på en grein. Recoleta: Lego mener lisensen gjelder 400, Medium og Bold; merket bruker SemiBold (600). Står som åpent i 19.2."],
  ["19.12.2026","Kapittel 18 · Forvaltning. Hvem foreslår, bestemmer og kan si nei. 19 steg for en ny smak, samlet fra kapittel 2, 5, 9–13 og 16, med henvisning dit regelen står. Statusordene forklart. Tilstanden talt direkte fra statusmerkene i manualen. Regler for loggen og hvor versjonene bor. Rollene er forslag."],
  ["19.12.2026","17.8 Lego har svart: datoene står, Lego gjør testene, kunden spørres «Hvem er det til?» etter betaling og gjetter pris når det er rolig. Resultatene føres i ny 17.9 Logg. Telefonloggen er startet."],
  ["19.12.2026","Kapittel 17 · Tester. Ti ting manualen tror om kunden, glasset og boden, hentet fra kapitlene, hver med en billig test, «feil hvis» skrevet på forhånd og en dato. Sju tester uten verktøy, et telleark for markedet uten navn eller alder, et kort for nye påstander og ti spørsmål bare Lego og Barbora kan svare på. Alt er forslag."],
