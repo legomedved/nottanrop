@@ -9,7 +9,7 @@ const m=x=>`<span class="mono">${x}</span>`;
 
 /* 19.2 · ikke delt */
 g("s19-ikke-tab").innerHTML=tr([
- ["Recoleta, fonten","Lisensiert. Ligger aldri i det offentlige lageret og legges aldri inn i en PDF som går ut av manualen. "+B,"Hos den som har lisensen. Lego, 19.12.2026: «license for medium bold and 400 i guess». Fila vi har, og som hele merket bruker, er SemiBold (600), målt i fila. Dekker lisensen 600? "+A],
+ ["Recoleta, fonten","Lisensiert. Ligger aldri i det offentlige lageret og legges aldri inn i en PDF som går ut av manualen. "+B,"Hos den som har lisensen. Lego, 19.12.2026: «license for medium bold and 400 i guess». Og etterpå: «or 500 is it? 400, 500 and 700». Det er Regular (400), Medium (500) og Bold (700). Fila vi har, og som hele merket bruker, er SemiBold (600), målt i fila. Dekker lisensen 600? "+A],
  ["Etiketter og trykkfiler","Lages i etikettmotoren og sendes til trykkeriet når fargene, teksten og strekkodene er bestemt. Ingen gamle trykkfiler skal ut ved et uhell.",m("art/etiketter-v8/")+" i lageret"],
  ["Fotoene fra markeder og piknik","Hvem som tok dem og om de skal krediteres, er åpent (9.11). Barn i bildene er deres valg.","Bildebiblioteket i Webflow"],
  ["Sikkerhetskopier av Webflow-tekst","For å kunne rulle tilbake, ikke for bruk.",m("webflow/faq/")+" og "+m("webflow/site/")]]);

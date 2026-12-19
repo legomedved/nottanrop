@@ -1555,7 +1555,7 @@ const m=x=>`<span class="mono">${x}</span>`;
 
 /* 19.2 \u00b7 ikke delt */
 g("s19-ikke-tab").innerHTML=tr([
- ["Recoleta, fonten","Lisensiert. Ligger aldri i det offentlige lageret og legges aldri inn i en PDF som g\u00e5r ut av manualen. "+B,"Hos den som har lisensen. Lego, 19.12.2026: \u00ablicense for medium bold and 400 i guess\u00bb. Fila vi har, og som hele merket bruker, er SemiBold (600), m\u00e5lt i fila. Dekker lisensen 600? "+A],
+ ["Recoleta, fonten","Lisensiert. Ligger aldri i det offentlige lageret og legges aldri inn i en PDF som g\u00e5r ut av manualen. "+B,"Hos den som har lisensen. Lego, 19.12.2026: \u00ablicense for medium bold and 400 i guess\u00bb. Og etterp\u00e5: \u00abor 500 is it? 400, 500 and 700\u00bb. Det er Regular (400), Medium (500) og Bold (700). Fila vi har, og som hele merket bruker, er SemiBold (600), m\u00e5lt i fila. Dekker lisensen 600? "+A],
  ["Etiketter og trykkfiler","Lages i etikettmotoren og sendes til trykkeriet n\u00e5r fargene, teksten og strekkodene er bestemt. Ingen gamle trykkfiler skal ut ved et uhell.",m("art/etiketter-v8/")+" i lageret"],
  ["Fotoene fra markeder og piknik","Hvem som tok dem og om de skal krediteres, er \u00e5pent (9.11). Barn i bildene er deres valg.","Bildebiblioteket i Webflow"],
  ["Sikkerhetskopier av Webflow-tekst","For \u00e5 kunne rulle tilbake, ikke for bruk.",m("webflow/faq/")+" og "+m("webflow/site/")]]);
