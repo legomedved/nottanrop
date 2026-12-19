@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","","kommer","Nedlastinger og kildeliste."]
 ];
 const LOGG=[
+ ["19.12.2026","17.8 Lego har svart: datoene står, Lego gjør testene, kunden spørres «Hvem er det til?» etter betaling og gjetter pris når det er rolig. Resultatene føres i ny 17.9 Logg. Telefonloggen er startet."],
  ["19.12.2026","Kapittel 17 · Tester. Ti ting manualen tror om kunden, glasset og boden, hentet fra kapitlene, hver med en billig test, «feil hvis» skrevet på forhånd og en dato. Sju tester uten verktøy, et telleark for markedet uten navn eller alder, et kort for nye påstander og ti spørsmål bare Lego og Barbora kan svare på. Alt er forslag."],
  ["19.12.2026","16.3 og 16.10 Rettet på staging: navnet på logolenken, tekstoransje #a74a14 på cookie-lenken, km-tallene, avsnittsnumrene og lenkene på Allergeninformasjon, en hopp-lenke på alle sidene, og alt-teksten på toppbildet på Produkter uten produksjonsstedet. Rettingene ligger i sidekoden, webflow/site/tilgjengelighet.html. Funnet «to h1 på Produkter» var feil: den andre står i en skjult seksjon. nottanrop.no er ikke publisert."],
  ["18.12.2026","Kapittel 16 · Tilgjengelighet. Nettsiden er skannet på staging, 10 sider på mobil og PC: oransje som liten tekst, en logolenke uten navn, ingen hopp-lenke og to h1 på Produkter. Etikettene klarer EU-kravet til x-høyde i alle sju størrelser, med 250 g nærmest grensen. Manualen er skannet også, og har samme oransjefeil. Forslag: tekstoransje #a74a14. Norsk lov er ikke lest og står som åpent."],

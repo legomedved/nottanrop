@@ -34,7 +34,7 @@ g("s17-test-kort").innerHTML=[
 
 /* 17.3 · først */
 g("s17-forst-tab").innerHTML=tr([
- ["Fra i dag","F · Telefonloggen. Koster ingenting og trenger tid.","Folk ringer"],
+ ["Fra 19.12.2026","F · Telefonloggen. Koster ingenting og trenger tid. "+B,"Folk ringer"],
  ["Én kveld i januar, før v8 trykkes","A, C og G med de samme fem personene, helst noen som ikke kjenner dere. Omtrent 40 minutter.","Halvannen meter, familieglass, allergener, glimt, duken"],
  ["De to neste markedene","D og E på samme ark.","Hvem kjøper, prisen, smaksprøven"],
  ["Når en forhandler sier ja","B · Hylla.","Hylla"]]);
@@ -72,10 +72,16 @@ g("s17-bare-tab").innerHTML=tr([
 
 /* 17.8 · åpne spørsmål */
 g("s17-sp").innerHTML=[
- "Holder datoene, eller skal de knyttes til markedene? Hvilke markeder står i kalenderen våren 2027?",
- "Hvem gjør testene: Barbora, Lego eller begge?",
- "Er det greit å stille kunden ett spørsmål etter at hun har betalt?",
- "Hvor føres resultatene: her i kapittel 17, som en logg, eller i et eget ark?",
- "Kan telefonloggen begynne nå?"].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Datoene i 17.1 står som de er. <small>Lego, 19.12.2026</small> "+B,
+ "Lego gjør testene. <small>Lego, 19.12.2026</small> "+B,
+ "På markedet stilles «Hvem er det til?» etter betaling, og prisgjetting når det er rolig. <small>Lego, 19.12.2026</small> "+B,
+ "Resultatene føres i 17.9. Telefonloggen begynner 19.12.2026. <small>Lego, 19.12.2026</small> "+B].map(x=>`<li><div>${x}</div></li>`).join("");
+
+/* 17.9 · logg */
+g("s17-logg-tab").innerHTML=tr([
+ ["19.12.2026","F · Telefonloggen","Startet. Ingen resultat ennå.","Lego"],
+ ["","A, C og G · kvelden i januar","Ikke gjort. Senest 31.01.2027.","Lego"],
+ ["","D og E · to markeder","Ikke gjort. Senest 31.03.2027.","Lego"],
+ ["","B · Hylla","Venter på en forhandler. Senest 28.02.2027.","Lego"]]);
 merk();
 }
