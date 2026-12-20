@@ -113,4 +113,20 @@ const toast=$("toast");let tt;
 app.addEventListener("click",e=>{const el=e.target.closest("[data-copy]");if(!el)return;
  const v=el.getAttribute("data-copy");
  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{toast.textContent=`Kopiert: ${v}`},()=>{toast.textContent=v}).finally(()=>{toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1600)})});
+
+/* nedlasting i Claude: der vanlige lenker ikke får laste ned, går filene gjennom downloads.save. På staging er window.claude borte, og lenkene virker som før. */
+const vis=(m,ms)=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),ms||2400)};
+if(window.claude&&typeof window.claude.use==="function"){
+ let dl=null;window.claude.use("downloads").then(n=>{dl=n},()=>{});
+ app.addEventListener("click",async e=>{
+  const a=e.target.closest('a[href^="img/"]');if(!a||!dl)return;
+  const href=a.getAttribute("href"),navn=href.split("/").pop();
+  if(!/\.(svg|webp|png|pdf|json)$/i.test(navn))return;
+  e.preventDefault();
+  try{const r=await fetch(href);if(!r.ok)throw{code:"unavailable"};
+   await dl.save({filename:navn,data:await r.blob()});vis(`Lagret: ${navn}`)}
+  catch(f){const c=f&&f.code;
+   if(c==="declined")return;
+   vis(c==="rate_limited"?"Vent litt, og prøv igjen.":c==="host_unavailable"?"Denne appen kan ikke lagre filer. Åpne manualen i en nettleser.":`Fikk ikke lagret ${navn}.`,3600)}});
+}
 }
