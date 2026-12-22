@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["22.12.2026","Runde 4: glatt bunn er alarmen (4.3). Faneikonet blir alarmen, nettsiden får ordmerket som SVG i #5A3A1C, og Anton og Plus Jakarta Sans fjernes. Alt dette går live med den store publiseringen. Tre skrifter, ingen fjerde (6)."],
  ["22.12.2026","FAQ-en sier 120 g, med prisene regnet om (15). Fire svar til: bare egne barn viser ansiktet (9), «100%» bare i taglinen, ellers «2 %» (10), et åpnet glass kan stå begge steder (15), og alle endringer i manualen går gjennom Lego (18)."],
  ["22.12.2026","Åtte svar fra Lego. Regelen er bestemt (2.1). Motivene er Vinterbro og Oslofjorden med en ferje (3, 7). Ordmerket får mandel som tredje farge (4.7). Knappene blir brune (5). Telefonsvareren leses inn av Lego, tre utkast i 10.4. Det minste glasset er 120 g (15). Manualen bruker tekstoransje for liten tekst (16). Alt går til nottanrop.no samlet med produktsidene."],
  ["19.12.2026","Kapittel 19 · Filer og kilder. Ordmerket i tre farger som SVG, alarmen og faneikonet som bilder, fotobriefen, fargene som JSON og tolv ingrediensikoner til nedlasting. Det som ikke deles, med grunn. Kildene i seks lag, fra det Lego og Barbora har sagt til regelverket, og det som ikke er lest. Lenken til fotobriefen i 9 peker nå på manualens egen fil, ikke på en grein. Recoleta: Lego mener lisensen gjelder 400, Medium og Bold; merket bruker SemiBold (600). Står som åpent i 19.2."],
