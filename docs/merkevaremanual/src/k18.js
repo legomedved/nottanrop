@@ -113,7 +113,7 @@ g("s18-sp").innerHTML=[
  "Stemmer rollene i 18.1? Særlig: bestemmer Barbora oppskrift og foto, og bestemmer dere sammen om en ny smak kommer?",
  "Holder den månedlige gjennomgangen, eller trengs noe annet?",
  "Skal manualen få et utgavenummer, for eksempel 2027.1 når kapittel 0–19 er skrevet, eller er datoen i loggen nok?",
- "Skal Barbora kunne endre manualen direkte, eller går alt gjennom Lego?"].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Skal Barbora kunne endre manualen direkte, eller går alt gjennom Lego?<small><b>Svar, Lego 22.12.2026:</b> «Everything goes via Lego» Barbora og andre foreslår, Lego godkjenner før noe endres. Én port, én logg. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 
 /* mobil: etiketter på cellene, som i kapittel 17 */
 document.querySelectorAll("#kapittel-18 ~ section .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.innerText.split("\n")[0]);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});
