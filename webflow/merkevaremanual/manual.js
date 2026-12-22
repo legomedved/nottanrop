@@ -1200,7 +1200,7 @@ g("s15-funn-tab").innerHTML=tr([
  ["FAQ-en hadde et svar om trening og protein.","Arkivert 18.12.2026. Borte fra staging, fortsatt live til neste publisering."],
  ["FAQ-en nevnte et annet merke ved navn.","Rettet 18.12.2026, ogs\u00e5 i de strukturerte dataene for s\u00f8kemotorer. Ikke live enn\u00e5."],
  ["FAQ-en brukte ordet \u00f8kologisk.","Rettet 18.12.2026. Ikke live enn\u00e5."],
- ["FAQ-en sier 100 g, etiketten 120 g.","Det minste glasset har to vekter. Priser st\u00e5r p\u00e5 100 g."],
+ ["FAQ-en sa 100 g, etiketten 120 g.","Rettet til 120 g p\u00e5 staging 22.12.2026, i svaret og i JSON-LD. Prisene st\u00e5r som f\u00f8r, n\u00e5 p\u00e5 120 g: Lego bekrefter dem."],
  ["\u00c5pnet glass: kj\u00f8lig eller romtemperatur?","Glasset og nettsiden gir motsatte r\u00e5d."],
  ["Jordb\u00e6r: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte."],
  ["Ingen svar om frakt, levering eller retur.","Det f\u00f8rste sp\u00f8rsm\u00e5let f\u00f8r et kj\u00f8p p\u00e5 nett har ikke noe svar i FAQ-en."],
@@ -1209,7 +1209,7 @@ g("s15-funn-tab").innerHTML=tr([
 
 /* 15.10 \u00b7 sp\u00f8rsm\u00e5l */
 g("s15-sp").innerHTML=[
- "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> \u00ab120 g\u00bb FAQ-en rettes fra 100 g til 120 g. <span class=\"st b\">bestemt</span></small>",
+ "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> \u00ab120 g\u00bb FAQ-en er rettet til 120 g p\u00e5 staging 22.12.2026. Prisene er ikke endret. <span class=\"st b\">bestemt</span></small>",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et \u00e5pnet glass st\u00e5 kj\u00f8lig eller i romtemperatur?",
  "N\u00e5r skal FAQ-endringene ut p\u00e5 nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> \u00abWith the big bump (Recommended)\u00bb Alt g\u00e5r ut samlet n\u00e5r produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",

@@ -132,7 +132,7 @@ g("s15-funn-tab").innerHTML=tr([
  ["FAQ-en hadde et svar om trening og protein.","Arkivert 18.12.2026. Borte fra staging, fortsatt live til neste publisering."],
  ["FAQ-en nevnte et annet merke ved navn.","Rettet 18.12.2026, også i de strukturerte dataene for søkemotorer. Ikke live ennå."],
  ["FAQ-en brukte ordet økologisk.","Rettet 18.12.2026. Ikke live ennå."],
- ["FAQ-en sier 100 g, etiketten 120 g.","Det minste glasset har to vekter. Priser står på 100 g."],
+ ["FAQ-en sa 100 g, etiketten 120 g.","Rettet til 120 g på staging 22.12.2026, i svaret og i JSON-LD. Prisene står som før, nå på 120 g: Lego bekrefter dem."],
  ["Åpnet glass: kjølig eller romtemperatur?","Glasset og nettsiden gir motsatte råd."],
  ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte."],
  ["Ingen svar om frakt, levering eller retur.","Det første spørsmålet før et kjøp på nett har ikke noe svar i FAQ-en."],
@@ -141,7 +141,7 @@ g("s15-funn-tab").innerHTML=tr([
 
 /* 15.10 · spørsmål */
 g("s15-sp").innerHTML=[
- "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en rettes fra 100 g til 120 g. <span class=\"st b\">bestemt</span></small>",
+ "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en er rettet til 120 g på staging 22.12.2026. Prisene er ikke endret. <span class=\"st b\">bestemt</span></small>",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?",
  "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
