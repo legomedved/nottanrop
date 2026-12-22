@@ -54,7 +54,7 @@ g("s15-etter-tre").innerHTML=[
 /* 15.6 · sprik */
 g("s15-sprik-tab").innerHTML=tr([
  ["<b>Hvor det lages</b>","FAQ: produsert «På Nesodden» (to svar), og «Vi er på Nesodden» (to til). At merket startet der, står fast.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","Lagt inn: «ved Oslofjorden» i alle fire svarene. "+B],
- ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego bekrefter vekten. Så rettes den andre."],
+ ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego, 22.12.2026: «120 g». FAQ-en rettes. <span class=\"st b\">bestemt</span>"],
  ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
  ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
  ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten."],
@@ -141,11 +141,11 @@ g("s15-funn-tab").innerHTML=tr([
 
 /* 15.10 · spørsmål */
 g("s15-sp").innerHTML=[
- "Er det minste nye glasset 100 g eller 120 g?",
+ "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en rettes fra 100 g til 120 g. <span class=\"st b\">bestemt</span></small>",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?",
- "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.",
+ "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Hva koster frakten, og hva sier vi om retur?",
  "Skal anmeldelsene publiseres?",
- "Skal telefonsvareren lages, og hvem leser den inn?"].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Skal telefonsvareren lages, og hvem leser den inn?<small><b>Svar, Lego 22.12.2026:</b> «Yes, Lego reads it» Tre utkast i 10.4. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }

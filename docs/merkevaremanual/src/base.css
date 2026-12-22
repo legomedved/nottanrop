@@ -1,6 +1,6 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#FBF7F3,#1b1108);--paper:light-dark(#F5E0C6,#24170b);--ink:light-dark(#5A3A1C,#F5E0C6);--soft:light-dark(#7a5a3a,#c9ae8c);
---or:light-dark(#d9601a,#ff7a2a);--line:light-dark(#e3d2bd,#3a2a1a);--deep:#5A3A1C;--cream:#FBF7F3}
+--or:light-dark(#a74a14,#ff7a2a);--or-stor:light-dark(#d9601a,#ff7a2a);--line:light-dark(#e3d2bd,#3a2a1a);--deep:#5A3A1C;--cream:#FBF7F3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -38,7 +38,7 @@ section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
 .tag.e{color:var(--or)}.tag.n{color:var(--soft)}
 .grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:30px}
 .big{font-family:"Recoleta",Georgia,serif;font-size:clamp(44px,6vw,64px);line-height:1}
-.big span{color:var(--or)}
+.big span{color:var(--or-stor)}
 .grow p{color:var(--soft);font-size:15px;margin-top:6px}
 
 /* versions */
@@ -87,7 +87,7 @@ td:first-child{font-weight:700}
 /* questions */
 .qs{counter-reset:q;display:grid;gap:0;margin-top:20px}
 .qq{counter-increment:q;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
-.qq::before{content:counter(q);font-family:"Recoleta",Georgia,serif;font-size:40px;line-height:1;color:var(--or)}
+.qq::before{content:counter(q);font-family:"Recoleta",Georgia,serif;font-size:40px;line-height:1;color:var(--or-stor)}
 .qq p{font-size:19px;margin-bottom:.4em}
 .qq .lines{height:58px;background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--line) 27px 28px)}
 .qq small{color:var(--soft);font-size:14.5px}
@@ -108,7 +108,7 @@ td:first-child{font-weight:700}
 .roles div{background:var(--bg);padding:16px 18px;font-size:15.5px}.roles b{display:block;font-family:"Recoleta",Georgia,serif;font-size:20px;font-weight:600}.roles small{display:block;color:var(--or);font:500 13px "DM Mono",monospace;margin-bottom:6px}
 .cons{counter-reset:k;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
 .cons li{counter-increment:k;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
-.cons li::before{content:counter(k);font:600 26px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.cons li::before{content:counter(k);font:600 26px/1 "Recoleta",Georgia,serif;color:var(--or-stor)}
 .cons li b{display:block}
 .flag{background:var(--paper);padding:16px 18px;border-left:3px solid var(--or);margin-top:22px;font-size:16px}
 
@@ -123,7 +123,7 @@ td:first-child{font-weight:700}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
 .order{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:18px}
 .order div{background:var(--bg);display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 18px;align-items:start}
-.order b{font:600 34px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.order b{font:600 34px/1 "Recoleta",Georgia,serif;color:var(--or-stor)}
 .order h3{font-size:21px}
 .needs{list-style:none;padding:0;margin:12px 0 0}
 .needs li{padding:12px 0 12px 28px;border-top:1px solid var(--line);position:relative;font-size:16px}

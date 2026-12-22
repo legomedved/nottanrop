@@ -11,7 +11,7 @@
 @font-face{font-family:"Recoleta";font-weight:600;src:url(fonts/recoleta.otf) format("opentype");font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#FBF7F3,#1b1108);--paper:light-dark(#F5E0C6,#24170b);--ink:light-dark(#5A3A1C,#F5E0C6);--soft:light-dark(#7a5a3a,#c9ae8c);
---or:light-dark(#d9601a,#ff7a2a);--line:light-dark(#e3d2bd,#3a2a1a);--deep:#5A3A1C;--cream:#FBF7F3}
+--or:light-dark(#a74a14,#ff7a2a);--or-stor:light-dark(#d9601a,#ff7a2a);--line:light-dark(#e3d2bd,#3a2a1a);--deep:#5A3A1C;--cream:#FBF7F3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -49,7 +49,7 @@ section{padding:clamp(48px,8vw,96px) 0;border-top:1px solid var(--line)}
 .tag.e{color:var(--or)}.tag.n{color:var(--soft)}
 .grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:30px}
 .big{font-family:"Recoleta",Georgia,serif;font-size:clamp(44px,6vw,64px);line-height:1}
-.big span{color:var(--or)}
+.big span{color:var(--or-stor)}
 .grow p{color:var(--soft);font-size:15px;margin-top:6px}
 
 /* versions */
@@ -98,7 +98,7 @@ td:first-child{font-weight:700}
 /* questions */
 .qs{counter-reset:q;display:grid;gap:0;margin-top:20px}
 .qq{counter-increment:q;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
-.qq::before{content:counter(q);font-family:"Recoleta",Georgia,serif;font-size:40px;line-height:1;color:var(--or)}
+.qq::before{content:counter(q);font-family:"Recoleta",Georgia,serif;font-size:40px;line-height:1;color:var(--or-stor)}
 .qq p{font-size:19px;margin-bottom:.4em}
 .qq .lines{height:58px;background:repeating-linear-gradient(to bottom,transparent 0 27px,var(--line) 27px 28px)}
 .qq small{color:var(--soft);font-size:14.5px}
@@ -119,7 +119,7 @@ td:first-child{font-weight:700}
 .roles div{background:var(--bg);padding:16px 18px;font-size:15.5px}.roles b{display:block;font-family:"Recoleta",Georgia,serif;font-size:20px;font-weight:600}.roles small{display:block;color:var(--or);font:500 13px "DM Mono",monospace;margin-bottom:6px}
 .cons{counter-reset:k;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
 .cons li{counter-increment:k;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
-.cons li::before{content:counter(k);font:600 26px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.cons li::before{content:counter(k);font:600 26px/1 "Recoleta",Georgia,serif;color:var(--or-stor)}
 .cons li b{display:block}
 .flag{background:var(--paper);padding:16px 18px;border-left:3px solid var(--or);margin-top:22px;font-size:16px}
 
@@ -134,7 +134,7 @@ td:first-child{font-weight:700}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
 .order{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);margin-top:18px}
 .order div{background:var(--bg);display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 18px;align-items:start}
-.order b{font:600 34px/1 "Recoleta",Georgia,serif;color:var(--or)}
+.order b{font:600 34px/1 "Recoleta",Georgia,serif;color:var(--or-stor)}
 .order h3{font-size:21px}
 .needs{list-style:none;padding:0;margin:12px 0 0}
 .needs li{padding:12px 0 12px 28px;border-top:1px solid var(--line);position:relative;font-size:16px}
@@ -740,7 +740,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <p class="id-ord">Sant på glasset. <span>Et smil på kjøpet.</span></p>
   <p>Først det som er sant: hva som er i glasset, hvem som laget det, hva det koster. Så, ved siden av og aldri i stedet, et smil. «På kjøpet» betyr at smilet kommer i tillegg. Det er hele rekkefølgen i én setning.</p>
  </div>
- <p style="margin-top:14px"><span class="st f">forslag</span> Lego heller mot denne ordlyden, 18.12.2026. Ikke endelig bestemt.</p>
+ <p style="margin-top:14px"><span class="st b">bestemt</span> Lego valgte 22.12.2026: «B rule, A method (Recommended)». «Sant på glasset. Et smil på kjøpet.» er regelen. «Ren først. Så et glimt.» er arbeidsmåten.</p>
  <dl class="fakta" style="margin-top:14px">
   <div><dt>Arbeidsmåten</dt><dd><b>Ren først. Så et glimt.</b> Slik brukes regelen i praksis, på hver tekst og hver flate. Regelen er det vi sier. Arbeidsmåten er det vi gjør.</dd></div>
   <div><dt>Hvorfor</dt><dd>Kunden i kapittel 1 leser glasset på halvannen meter og skal stole på det hun ser. Glimtet gjør at hun husker det. I den rekkefølgen, aldri omvendt.</dd></div>
@@ -796,7 +796,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <span class="sec-nr">2.6</span>
  <h2>Åpne spørsmål om ideen</h2>
  <ol class="apne">
-  <li><div>Er «Sant på glasset. Et smil på kjøpet.» regelen, eller skal «Ren først. Så et glimt.» stå alene?<small>Forslaget nå: B er regelen, A er arbeidsmåten.</small></div></li>
+  <li><div>Er «Sant på glasset. Et smil på kjøpet.» regelen, eller skal «Ren først. Så et glimt.» stå alene?<small><b>Svar, Lego 22.12.2026:</b> «B rule, A method (Recommended)» B er regelen, A er arbeidsmåten. <span class="st b">bestemt</span></small></div></li>
   <li><div>Holder «på glasset» for telefonen og nettsiden, der det ikke finnes noe glass?<small>Vår lesning: glasset står for alt merket lover. Det er en tolkning, ikke noe dere har sagt.</small></div></li>
   <li><div>Familien: Lego kaller «family» nesten merkets hovedord (<a href="#s7-retning">7.1</a>). Står familien under regelen, som grunnen til den, eller over den, som selve ideen?<small>Vår lesning: «Sant på glasset» er hvordan en familie snakker til hverandre ved bordet. Det er en tolkning.</small></div></li>
   <li><div>Skal regelen stå synlig for kunden, for eksempel på nettsiden, eller bare være intern?</div></li>
@@ -979,8 +979,9 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
    <p>Lyset kommer alltid fra øvre venstre, lavt, som kveldssol fra vest. Skyggene faller mot nedre høyre på alt, så bildene kan settes sammen.</p>
   </div>
   <dl class="fakta">
-   <div><dt>Motiver</dt><dd>Nesoddhalvøya («tanna»), holmer, svaberg, furu og gran, rødhvite naust, seilbåter, kjøkkenting fra 1960-tallet.</dd></div>
-   <div><dt>Fergen</dt><dd>Hvit med svart skrog. Den går bare mellom Nesoddtangen og Oslo, og tegnes aldri andre steder på fjorden.</dd></div>
+   <div><dt>Motiver</dt><dd>Vinterbro og Oslofjorden, holmer, svaberg, furu og gran, rødhvite naust, seilbåter, kjøkkenting fra 1960-tallet.</dd></div>
+   <div><dt>Fergen</dt><dd>En ferje på Oslofjorden, hvit med svart skrog. Den har ikke navn og ikke rute, og den er ikke Nesoddbåten. Lego, 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class="st b">bestemt</span></dd></div>
+   <div><dt>Nesodden</dt><dd>Bare som der merket startet, i historien. Ikke som motiv.</dd></div>
    <div><dt>Aldri</dt><dd>Verdensrom, raketter, hjelmer, sci-fi. Jordnært, aldri romalder.</dd></div>
   </dl>
  </div>
@@ -1079,7 +1080,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <span class="sec-nr">3.17</span>
  <h2>Åpne spørsmål om tegnene</h2>
  <ol class="apne">
-  <li><div>Hva sier telefonsvareren utenom kl. 9–17?<small>Lego svarer selv mandag til fredag kl. 9–17. Resten av døgnet er det første møtet med stemmen vår.</small></div></li>
+  <li><div>Hva sier telefonsvareren utenom kl. 9–17?<small>Lego svarer selv mandag til fredag kl. 9–17. Resten av døgnet er det første møtet med stemmen vår.</small><small><b>Svar, Lego 22.12.2026:</b> «Yes, Lego reads it» Tre utkast i 10.4. <span class="st b">bestemt</span></small></div></li>
   <li><div>Hvilket utstyr bærer Helt Nøtta for verdiene, for eksempel et tegn for at alt er plantebasert?<small>Åpent i kunstretningen.</small></div></li>
   <li><div>Skal nøtteknekkeren fotograferes og tegnes som eget ikon?</div></li>
   <li><div>Pensjonere lydbølgene for godt?</div></li>
@@ -1202,11 +1203,11 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
 <section id="s4-farge"><div class="w">
  <span class="sec-nr">4.7</span>
  <h2>Farge og bakgrunn <span class="st f">forslag</span></h2>
- <p class="ingress">Alarmen står alltid i sine egne fire farger. Ordmerket står i brunt, eller i krem når bakgrunnen er mørk.</p>
+ <p class="ingress">Alarmen står alltid i sine egne fire farger. Ordmerket står i brunt, eller i krem eller mandel når bakgrunnen er mørk.</p>
  <div class="lg-bg" id="s4-bg"></div>
  <dl class="fakta" style="margin-top:18px">
   <div><dt>Alarmen</dt><dd>Alltid i fullfarge: brun #5A3A1C, oransje #FF7A2A, rød #E23C2F, krem #FBF7F3. På brun og mørk bakgrunn får den en kremring, ellers forsvinner konturen. <span class="st f">forslag</span></dd></div>
-  <div><dt>Ordmerket</dt><dd>Brunt på krem, mandel og hvitt. Krem på brunt og på mørke smaksfarger. Aldri i en smaksfarge, aldri i oransje.</dd></div>
+  <div><dt>Ordmerket</dt><dd>Tre farger. Brunt på krem, mandel og hvitt. Krem på brunt og på mørke smaksfarger. Mandel #F5E0C6 er den tredje, valgt av Lego 22.12.2026: «Add as third colour». <span class="st b">bestemt</span> Den står der krem også kan stå, på brunt og mørke smaksfarger, som en mykere krem. Aldri på lyse flater. <span class="st f">forslag</span> Aldri i en smaksfarge, aldri i oransje.</dd></div>
   <div><dt>Foto og scener</dt><dd>Bare på rolig flate: himmel, vann, papir. Står det på noe urolig, settes merket på en kremflate i stedet.</dd></div>
   <div><dt>Én farge</dt><dd>Stempel, lasergravering, kvitteringer og svart-hvitt-trykk trenger en alarm i én farge. Den finnes ikke. <span class="st a">åpent</span></dd></div>
   <div><dt>Merk</dt><dd>Nettsidens ordmerke-fil (nan-label_mandelykke-logotype.png) er #663010, en mørkere og rødere brun enn merkets #5A3A1C. <span class="st a">åpent</span> Bytte til SVG-en i merkets brune?</dd></div>
@@ -1384,7 +1385,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <h2>Åpne spørsmål om farge</h2>
  <ol class="apne">
   <li><div>Godtar dere regelen «én rampe per smak, med blekk som niende trinn»?<small>Den fjerner avviket mellom glass og nettside for godt, og beholder v9-fargene.</small></div></li>
-  <li><div>Oransje er både Mandelykke og merkets handlingsfarge (knapper). Skal det være slik?<small>Alternativ: knapper i brunt, oransje bare for Mandelykke og alarm.</small></div></li>
+  <li><div>Oransje er både Mandelykke og merkets handlingsfarge (knapper). Skal det være slik?<small><b>Svar, Lego 22.12.2026:</b> «Brown buttons» Knappene blir brune. Oransje er Mandelykke og alarmen. Nettsiden endres med den store publiseringen. <span class="st b">bestemt</span></small></div></li>
   <li><div>Hvilken metode for metallrammen, og hvilket trykkeri?</div></li>
   <li><div>Godkjenner dere de foreslåtte rampene for Kastanjetta og Hjernetrim?</div></li>
   <li><div>Pantone TCX for mandel og kamel må bekreftes før merch.</div></li>
@@ -1647,7 +1648,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
    <li><b>Skumringsglød</b> bare på kanten som får sol, øverst til venstre.</li>
   </ul></div>
   <div><h3>Steder og ting</h3><ul>
-   <li>Oslofjorden: øyer, svaberg, seilbåter, furu og gran, røde og hvite naust.</li>
+   <li>Vinterbro og Oslofjorden: øyer, svaberg, seilbåter, furu og gran, røde og hvite naust, og en ferje. <span class="st b">bestemt 22.12.2026</span></li>
    <li>Kjøkken fra 1955–1975: emaljegryter, telefon med nummerskive, radio, vaffeljern. <span class="st b">bestemt</span></li>
    <li>Nøtteknekkeren i oransje, fra bruktbutikken. <span class="st b">bestemt</span></li>
    <li>Sirenen og alarmen fra logoen.</li>
@@ -1728,7 +1729,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <ol class="apne">
   <li><div>Hva betyr «family» her: deres familie, kundens, eller begge?<small>Svaret bestemmer om arven i 7.1 handler om dere, eller om det kunden kjenner igjen fra sitt eget kjøkken.</small></div></li>
   <li><div>Hvilke verdier for korn, raster og forskyvning låses (7.5)?</div></li>
-  <li><div>Nesodden: kodeksen har halvøyas silhuett og Nesoddbåten som bestemte motiver, men firmaet er på Vinterbro og merket sier «ved Oslofjorden». Beholde Nesodden, bytte til Nesset og Vinterbro, eller bare Oslofjorden?<small>Kodeksen er eldre enn avklaringen om stedene 17.12.</small></div></li>
+  <li><div>Nesodden: kodeksen har halvøyas silhuett og Nesoddbåten som bestemte motiver, men firmaet er på Vinterbro og merket sier «ved Oslofjorden». Beholde Nesodden, bytte til Nesset og Vinterbro, eller bare Oslofjorden?<small>Kodeksen er eldre enn avklaringen om stedene 17.12.</small><small><b>Svar, Lego 22.12.2026:</b> «both Vinterbro and Oslofjord with a ferry» Halvøya og Nesoddbåten går ut som motiver. <span class="st b">bestemt</span></small></div></li>
   <li><div>Godtar dere to nivåer ikoner (7.8), og hvem tegner settet?</div></li>
   <li><div>Er ikonideene i 7.8 de riktige verdiene å vise?</div></li>
   <li><div>Ingrediensene: skal de forbli feltguide-plater med myk skygge, eller trykkes om med flate farger, blekk og raster som resten?<small>Feltguiden i 7.9 kan være grunnen til at de ser annerledes ut. Det er vår lesning, ikke en beslutning.</small></div></li>
@@ -2112,8 +2113,18 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <dl class="fakta" style="margin-top:18px">
   <div><dt>Hovedlinjen</dt><dd>«Ved nøtt-nød – ring oss.» Står på hvert glass med nummeret 929 70 305. <span class="st b">bestemt</span></dd></div>
   <div><dt>Grensen</dt><dd>Telefonspråket hører hjemme i overskrifter, lapper, knapper med personlighet og små overraskelser. Aldri i ingredienser, næring, priser, vilkår eller noe som skal tas bokstavelig. <span class="st f">forslag</span></dd></div>
-  <div><dt>Telefonen</dt><dd>Nummeret er ekte. Lego svarer mandag til fredag kl. 9–17. Utenom de tidene er en telefonsvarer i merkets stemme foreslått. <span class="st a">åpent</span></dd></div>
+  <div><dt>Telefonen</dt><dd>Nummeret er ekte. Lego svarer mandag til fredag kl. 9–17. Utenom de tidene svarer en telefonsvarer i merkets stemme, lest inn av Lego. Lego, 22.12.2026: «Yes, Lego reads it». <span class="st b">bestemt</span> Tre utkast står under.</dd></div>
  </dl>
+ <div id="s10-svarer" style="margin-top:22px">
+  <h3>Telefonsvareren · tre utkast <span class="st f">forslag</span></h3>
+  <p style="color:var(--soft);margin:4px 0 12px">Lego leser inn ett av dem. Ren først, så et glimt: A er bare ren, B og C har ett glimt hver. Alle lover å ringe tilbake, så det må holdes.</p>
+  <ol class="apne">
+   <li><div><b>A · Ren.</b> «Hei, du har ringt Nøttanrop. Jeg svarer selv mandag til fredag, fra ni til fem. Legg igjen navn og nummer, så ringer jeg deg tilbake.»</div></li>
+   <li><div><b>B · Nøtt-nød.</b> «Hei, du har ringt Nøttanrop. Nøtt-nød utenom kontortid, altså. Jeg svarer mandag til fredag, fra ni til fem. Legg igjen navn og nummer, så ringer jeg deg tilbake.»<small>Glimtet låner hovedlinjen på glasset: «Ved nøtt-nød – ring oss.»</small></div></li>
+   <li><div><b>C · Kverna.</b> «Hei, du har ringt Nøttanrop. Akkurat nå står kverna stille, og det gjør jeg også. Jeg svarer mandag til fredag, fra ni til fem. Si navn, nummer og hva det gjelder, så ringer jeg deg tilbake.»</div></li>
+  </ol>
+  <p style="margin-top:10px">Aldri i telefonsvareren: priser, leveringstider, tilbud eller noe som går ut på dato. <span class="st f">forslag</span></p>
+ </div>
 </div></section>
 
 <section id="s10-register"><div class="w">
@@ -2170,7 +2181,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <li><div>Er rekkefølgen ren, varm, vittig bestemt?</div></li>
   <li><div>Er betegnelsesformelen (hva det er + glimt) regelen for nye smaker, og skal den ha en øvre lengde?</div></li>
   <li><div>Prosent: taglinen skriver «100%», ingredienslistene skriver «(2 %)». Hvilken skal gjelde overalt?<small>Norsk skrivenorm er etter det jeg vet mellomrom før prosenttegnet, men det er ikke sjekket mot Språkrådet her. «100%» i taglinen kan være et bevisst valg.</small></div></li>
-  <li><div>Skal telefonen ha en telefonsvarer i merkets stemme utenom kl. 9–17?</div></li>
+  <li><div>Skal telefonen ha en telefonsvarer i merkets stemme utenom kl. 9–17?<small><b>Svar, Lego 22.12.2026:</b> «Yes, Lego reads it» Utkastene står i 10.4. <span class="st b">bestemt</span></small></div></li>
   <li><div>Hvor mye glimt i nyhetsbrev og Instagram? Det finnes for få tekster der til å lese det av.</div></li>
  </ol>
 </div></section>
@@ -2376,7 +2387,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <li><div>Godkjent opprinnelse for Kastanjetta, Chillimangaro og Solbær.</div></li>
   <li><div>Mål med linjal: det rette feltet på 400, 350 og 85 g, den flate toppen på begge lokkene, og skjørtet til forseglingen.</div></li>
   <li><div>Hvilket filformat vil trykkeriet ha, og hvordan trykkes metallrammen: egen spotfarge, folie eller noe annet?</div></li>
-  <li><div>Skal 120 g bruke EAN-8, eller holder EAN-13?<small>Forslaget er EAN-13 (12.6).</small></div></li>
+  <li><div>Skal 120 g bruke EAN-8, eller holder EAN-13?<small>Forslaget er EAN-13 (12.6). Lego valgte 120 g 22.12.2026, og spørsmålet om EAN-8 ble lukket i samme valg. EAN-13 står. <span class="st f">forslag</span></small></div></li>
  </ol>
 </div></section>
 
@@ -3033,7 +3044,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <tbody>
    <tr><td><a href="img/ordmerke-brun.svg" download>ordmerke-brun.svg</a></td><td>Ordmerket i brun #5A3A1C</td><td>Vektor</td><td>På krem, mandel og hvitt (4.7)</td></tr>
    <tr><td><a href="img/ordmerke-krem.svg" download>ordmerke-krem.svg</a></td><td>Ordmerket i krem</td><td>Vektor</td><td>På brunt og mørke smaksfarger (4.7)</td></tr>
-   <tr><td><a href="img/ordmerke-mandel.svg" download>ordmerke-mandel.svg</a></td><td>Ordmerket i mandel</td><td>Vektor</td><td>Står ikke i reglene: 4.7 sier bare brunt eller krem. Ikke bruk før dere har sagt ja. <span class="st a">åpent</span></td></tr>
+   <tr><td><a href="img/ordmerke-mandel.svg" download>ordmerke-mandel.svg</a></td><td>Ordmerket i mandel</td><td>Vektor</td><td>Den tredje fargen, på brunt og mørke smaksfarger (4.7). Lego 22.12.2026. <span class="st b">bestemt</span></td></tr>
    <tr><td><a href="img/logo-mark-hi.webp" download>logo-mark-hi.webp</a></td><td>Mandelalarmen, glatt bunn</td><td>501 × 813 px</td><td>Skjerm. Ikke stort trykk før det finnes vektor</td></tr>
    <tr><td><a href="img/logo-mark-stripe.webp" download>logo-mark-stripe.webp</a></td><td>Mandelalarmen, stripebunn</td><td>309 × 500 px</td><td>Skjerm</td></tr>
    <tr><td><a href="img/logo-wordmark.png" download>logo-wordmark.png</a></td><td>Ordmerket som bilde</td><td>335 × 52 px</td><td>Der SVG ikke går, for eksempel e-post</td></tr>
@@ -3375,7 +3386,7 @@ const K=[
  ["Kamel","brown-light · nan-camel","#c49a6c","Skall, bark, berg.","Sekundære flater, illustrasjon. Aldri tekst på krem.","0,21,44,23"],
  ["Brun","brown · nan-brown","#5a3a1c","Blekket. Dybde, sjokolade, jord.","All tekst. Merkets eneste mørke.","0,35,68,64"],
  ["Nøkkelblekk","brown-darkest","#1b1108","Penselstreken i illustrasjonene.","Konturer og rasterpunkter. Mørkeste mørke, aldri #000.",""],
- ["Oransje","orange · nan-orange","#ff7a2a","Feltet i mandelalarmen. Energi, redning.","Mandelykke. Handling (knapper). Aldri liten tekst på krem.","0,52,83,0"],
+ ["Oransje","orange · nan-orange","#ff7a2a","Feltet i mandelalarmen. Energi, redning.","Mandelykke og alarmen. Ikke knapper: de er brune (Lego 22.12.2026). Aldri liten tekst på krem.","0,52,83,0"],
  ["Rød","red · nan-red","#e23c2e","Varsellyset. Det haster.","Sunntella. Alarm. Aldri pynt.","0,73,79,11"]
 ];
 $("s5-kjernen").innerHTML=K.map(k=>{const lys=lum(k[2])>.4,ink=lys?BRUN:KREM;
@@ -3564,7 +3575,7 @@ g("s7-ing").innerHTML=ING.map(i=>`<figure><img src="img/ing-${i[0]}.webp" alt="$
 
 /* 7.8 verdi-ikoner, forslag fra kodeksen */
 g("s7-ikon-tab").innerHTML=tr([
- ["Laget ved Oslofjorden","Kystlinjen med en sirene-prikk. Kodeksen sier Nesodden, se spørsmål 3."],
+ ["Laget ved Oslofjorden","Kystlinjen med en sirene-prikk og en ferje. Vinterbro og Oslofjorden, ikke Nesodden (Lego 22.12.2026)."],
  ["Plantebasert","En nøtt med ett blad som spirer"],["Bare det du trenger","En skje med én nøtt"],
  ["Familiedrevet","Tre skjeer i ett glass, to store og én liten"],["Håndlaget","En hånd som dreier steinkverna"],
  ["Kvernet på stein","To kvernsteiner med en drypp"],["Få ingredienser","Et glass med en kort lapp, 2–4 prikker"]]);
@@ -4171,7 +4182,7 @@ g("s15-etter-tre").innerHTML=[
 /* 15.6 · sprik */
 g("s15-sprik-tab").innerHTML=tr([
  ["<b>Hvor det lages</b>","FAQ: produsert «På Nesodden» (to svar), og «Vi er på Nesodden» (to til). At merket startet der, står fast.","Manualen: Vinterbro, ved Oslofjorden (<a href=\"#s3-stempel\">3.9</a>). Firmaadressen er Vinterbro.","Lagt inn: «ved Oslofjorden» i alle fire svarene. "+B],
- ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego bekrefter vekten. Så rettes den andre."],
+ ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego, 22.12.2026: «120 g». FAQ-en rettes. <span class=\"st b\">bestemt</span>"],
  ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
  ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
  ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten."],
@@ -4258,13 +4269,13 @@ g("s15-funn-tab").innerHTML=tr([
 
 /* 15.10 · spørsmål */
 g("s15-sp").innerHTML=[
- "Er det minste nye glasset 100 g eller 120 g?",
+ "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en rettes fra 100 g til 120 g. <span class=\"st b\">bestemt</span></small>",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?",
- "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.",
+ "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Hva koster frakten, og hva sier vi om retur?",
  "Skal anmeldelsene publiseres?",
- "Skal telefonsvareren lages, og hvem leser den inn?"].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Skal telefonsvareren lages, og hvem leser den inn?<small><b>Svar, Lego 22.12.2026:</b> «Yes, Lego reads it» Tre utkast i 10.4. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }
 </script>
 <script>
@@ -4364,14 +4375,14 @@ g("s16-funn-tab").innerHTML=tr([
  ["Rettingene på nettsiden ligger i sidekoden i bunnteksten, i webflow/site/tilgjengelighet.html.","Det er en lapp. Den rene løsningen er å rette komponentene i Webflow Designer: navnet på logolenken, en ekte hopp-lenke, fargene i klassene. Gjøres når noen er inne i Designer uansett."],
  ["Etikettene klarer EU-kravet i alle sju størrelser.","Motoren måler det selv. 250 g ligger nærmest grensen."],
  ["Allergenene er fete på alle ti smakene.","Det oppfyller kravet om at de skal skille seg ut."],
- ["Manualen selv har 556 kontrastfeil.","Nesten alle er den samme: oransje <span class=\"mono\">#d9601a</span> som liten tekst på krem, 3,49. Rettes med tekstoransje i én linje i stilarket."],
+ ["Manualen selv har 556 kontrastfeil.","Nesten alle er den samme: oransje <span class=\"mono\">#d9601a</span> som liten tekst på krem, 3,49. Rettet 22.12.2026: lenker og små tall i manualen bruker nå tekstoransje. Store tall beholder den lyse oransjen."],
  ["Manualen har 9 statusbrikker med ugyldig aria-label og 7 for små lenker i ett fagregister.","Små feil, men manualen bør følge sine egne regler."],
  ["Norsk lov for nettbutikker er ikke lest.","Kapitlet bygger på WCAG og EU-tekstene. Norsk status står som åpent."]]);
 
 /* 16.11 · spørsmål */
 g("s16-sp").innerHTML=[
- "Tar vi i bruk tekstoransje <span class=\"mono\">#a74a14</span> for liten oransje tekst, på nettsiden og i manualen?",
- "Rettet på staging 19.12.2026: navnet på logolenken, tekstoransje på cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre står i en skjult seksjon. Når skal dette ut på nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter. "+A,
+ "Tar vi i bruk tekstoransje <span class=\"mono\">#a74a14</span> for liten oransje tekst, på nettsiden og i manualen?<small><b>Svar, Lego 22.12.2026:</b> «Site and manual (Recommended)» Manualen er rettet samme dag. <span class=\"st b\">bestemt</span></small>",
+ "Rettet på staging 19.12.2026: navnet på logolenken, tekstoransje på cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre står i en skjult seksjon. Når skal dette ut på nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Kan dere måle den største flaten på 250 g-glasset? Under 80 cm² holder 0,9 mm, ellers må brødteksten opp.",
  "Skal noen sjekke hva norsk lov krever av en nettbutikk på vår størrelse, for eksempel hos Uutilsynet?",
  "Har dere en tilgjengelighetserklæring på nettsiden, eller skal vi skrive en?"].map(x=>`<li><div>${x}</div></li>`).join("");
@@ -4445,7 +4456,7 @@ g("s17-bare-tab").innerHTML=tr([
  ["Alderen han snakker til: 25–45 (kapittel 1) eller 30–50 (kunstretningen)?","8","To kilder sier forskjellig. Manualen bruker 25–45 til dere sier noe annet."],
  ["Barn i bildene: ansikt, eller bare hender og rygg?","9","Ett bilde på nettsiden viser et barns ansikt i dag."],
  ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
- ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Firmaet er i Vinterbro. Nesodden står bare som der det startet."],
+ ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Svart 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class=\"st b\">bestemt</span>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
  ["Skal den engelske versjonen av nettsiden åpnes?","13","Den er satt opp, men av."],
  ["Skal anmeldelsene publiseres?","15","De er et steg i kundereisen som står tomt."]]);
@@ -4654,7 +4665,7 @@ g("s19-ikke-lest-liste").innerHTML=[
 g("s19-sp").innerHTML=[
  "Finnes det filer vi ikke har sett: alarmen som vektor, de originale tegningene av Helt Nøtta, trykkfiler fra lanseringen?",
  "Recoleta: Lego husker en lisens for 400, Medium og Bold. Merket bruker SemiBold (600). Kan dere finne kvitteringen eller lisensen og se om 600 er med, og om den gjelder nett?",
- "Ordmerket i mandel finnes som fil, men 4.7 sier bare brunt eller krem. Skal den slettes, eller skal regelen få en tredje farge?",
+ "Ordmerket i mandel finnes som fil, men 4.7 sier bare brunt eller krem. Skal den slettes, eller skal regelen få en tredje farge?<small><b>Svar, Lego 22.12.2026:</b> «Add as third colour» <span class=\"st b\">bestemt</span></small>",
  "Skal Helt Nøtta-bildene kunne lastes ned her, eller bare brukes av dere?",
  "Skal manualen få en enkel side for forhandlere og presse, med bare logoen, et produktbilde og kontakt?"].map(x=>`<li><div>${x}</div></li>`).join("");
 
@@ -4688,6 +4699,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["22.12.2026","Åtte svar fra Lego. Regelen er bestemt (2.1). Motivene er Vinterbro og Oslofjorden med en ferje (3, 7). Ordmerket får mandel som tredje farge (4.7). Knappene blir brune (5). Telefonsvareren leses inn av Lego, tre utkast i 10.4. Det minste glasset er 120 g (15). Manualen bruker tekstoransje for liten tekst (16). Alt går til nottanrop.no samlet med produktsidene."],
  ["19.12.2026","Kapittel 19 · Filer og kilder. Ordmerket i tre farger som SVG, alarmen og faneikonet som bilder, fotobriefen, fargene som JSON og tolv ingrediensikoner til nedlasting. Det som ikke deles, med grunn. Kildene i seks lag, fra det Lego og Barbora har sagt til regelverket, og det som ikke er lest. Lenken til fotobriefen i 9 peker nå på manualens egen fil, ikke på en grein. Recoleta: Lego mener lisensen gjelder 400, Medium og Bold; merket bruker SemiBold (600). Står som åpent i 19.2."],
  ["19.12.2026","Kapittel 18 · Forvaltning. Hvem foreslår, bestemmer og kan si nei. 19 steg for en ny smak, samlet fra kapittel 2, 5, 9–13 og 16, med henvisning dit regelen står. Statusordene forklart. Tilstanden talt direkte fra statusmerkene i manualen. Regler for loggen og hvor versjonene bor. Rollene er forslag."],
  ["19.12.2026","17.8 Lego har svart: datoene står, Lego gjør testene, kunden spørres «Hvem er det til?» etter betaling og gjetter pris når det er rolig. Resultatene føres i ny 17.9 Logg. Telefonloggen er startet."],

@@ -65,7 +65,7 @@ g("s17-bare-tab").innerHTML=tr([
  ["Alderen han snakker til: 25–45 (kapittel 1) eller 30–50 (kunstretningen)?","8","To kilder sier forskjellig. Manualen bruker 25–45 til dere sier noe annet."],
  ["Barn i bildene: ansikt, eller bare hender og rygg?","9","Ett bilde på nettsiden viser et barns ansikt i dag."],
  ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
- ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Firmaet er i Vinterbro. Nesodden står bare som der det startet."],
+ ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Svart 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class=\"st b\">bestemt</span>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
  ["Skal den engelske versjonen av nettsiden åpnes?","13","Den er satt opp, men av."],
  ["Skal anmeldelsene publiseres?","15","De er et steg i kundereisen som står tomt."]]);

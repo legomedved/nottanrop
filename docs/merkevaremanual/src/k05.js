@@ -23,7 +23,7 @@ const K=[
  ["Kamel","brown-light · nan-camel","#c49a6c","Skall, bark, berg.","Sekundære flater, illustrasjon. Aldri tekst på krem.","0,21,44,23"],
  ["Brun","brown · nan-brown","#5a3a1c","Blekket. Dybde, sjokolade, jord.","All tekst. Merkets eneste mørke.","0,35,68,64"],
  ["Nøkkelblekk","brown-darkest","#1b1108","Penselstreken i illustrasjonene.","Konturer og rasterpunkter. Mørkeste mørke, aldri #000.",""],
- ["Oransje","orange · nan-orange","#ff7a2a","Feltet i mandelalarmen. Energi, redning.","Mandelykke. Handling (knapper). Aldri liten tekst på krem.","0,52,83,0"],
+ ["Oransje","orange · nan-orange","#ff7a2a","Feltet i mandelalarmen. Energi, redning.","Mandelykke og alarmen. Ikke knapper: de er brune (Lego 22.12.2026). Aldri liten tekst på krem.","0,52,83,0"],
  ["Rød","red · nan-red","#e23c2e","Varsellyset. Det haster.","Sunntella. Alarm. Aldri pynt.","0,73,79,11"]
 ];
 $("s5-kjernen").innerHTML=K.map(k=>{const lys=lum(k[2])>.4,ink=lys?BRUN:KREM;

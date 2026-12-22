@@ -70,7 +70,7 @@ g("s7-ing").innerHTML=ING.map(i=>`<figure><img src="img/ing-${i[0]}.webp" alt="$
 
 /* 7.8 verdi-ikoner, forslag fra kodeksen */
 g("s7-ikon-tab").innerHTML=tr([
- ["Laget ved Oslofjorden","Kystlinjen med en sirene-prikk. Kodeksen sier Nesodden, se spørsmål 3."],
+ ["Laget ved Oslofjorden","Kystlinjen med en sirene-prikk og en ferje. Vinterbro og Oslofjorden, ikke Nesodden (Lego 22.12.2026)."],
  ["Plantebasert","En nøtt med ett blad som spirer"],["Bare det du trenger","En skje med én nøtt"],
  ["Familiedrevet","Tre skjeer i ett glass, to store og én liten"],["Håndlaget","En hånd som dreier steinkverna"],
  ["Kvernet på stein","To kvernsteiner med en drypp"],["Få ingredienser","Et glass med en kort lapp, 2–4 prikker"]]);

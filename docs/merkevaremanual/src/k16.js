@@ -94,14 +94,14 @@ g("s16-funn-tab").innerHTML=tr([
  ["Rettingene på nettsiden ligger i sidekoden i bunnteksten, i webflow/site/tilgjengelighet.html.","Det er en lapp. Den rene løsningen er å rette komponentene i Webflow Designer: navnet på logolenken, en ekte hopp-lenke, fargene i klassene. Gjøres når noen er inne i Designer uansett."],
  ["Etikettene klarer EU-kravet i alle sju størrelser.","Motoren måler det selv. 250 g ligger nærmest grensen."],
  ["Allergenene er fete på alle ti smakene.","Det oppfyller kravet om at de skal skille seg ut."],
- ["Manualen selv har 556 kontrastfeil.","Nesten alle er den samme: oransje <span class=\"mono\">#d9601a</span> som liten tekst på krem, 3,49. Rettes med tekstoransje i én linje i stilarket."],
+ ["Manualen selv har 556 kontrastfeil.","Nesten alle er den samme: oransje <span class=\"mono\">#d9601a</span> som liten tekst på krem, 3,49. Rettet 22.12.2026: lenker og små tall i manualen bruker nå tekstoransje. Store tall beholder den lyse oransjen."],
  ["Manualen har 9 statusbrikker med ugyldig aria-label og 7 for små lenker i ett fagregister.","Små feil, men manualen bør følge sine egne regler."],
  ["Norsk lov for nettbutikker er ikke lest.","Kapitlet bygger på WCAG og EU-tekstene. Norsk status står som åpent."]]);
 
 /* 16.11 · spørsmål */
 g("s16-sp").innerHTML=[
- "Tar vi i bruk tekstoransje <span class=\"mono\">#a74a14</span> for liten oransje tekst, på nettsiden og i manualen?",
- "Rettet på staging 19.12.2026: navnet på logolenken, tekstoransje på cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre står i en skjult seksjon. Når skal dette ut på nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter. "+A,
+ "Tar vi i bruk tekstoransje <span class=\"mono\">#a74a14</span> for liten oransje tekst, på nettsiden og i manualen?<small><b>Svar, Lego 22.12.2026:</b> «Site and manual (Recommended)» Manualen er rettet samme dag. <span class=\"st b\">bestemt</span></small>",
+ "Rettet på staging 19.12.2026: navnet på logolenken, tekstoransje på cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre står i en skjult seksjon. Når skal dette ut på nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Kan dere måle den største flaten på 250 g-glasset? Under 80 cm² holder 0,9 mm, ellers må brødteksten opp.",
  "Skal noen sjekke hva norsk lov krever av en nettbutikk på vår størrelse, for eksempel hos Uutilsynet?",
  "Har dere en tilgjengelighetserklæring på nettsiden, eller skal vi skrive en?"].map(x=>`<li><div>${x}</div></li>`).join("");
