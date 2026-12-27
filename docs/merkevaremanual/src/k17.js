@@ -59,14 +59,14 @@ g("s17-regler-liste").innerHTML=[
 
 /* 17.7 · bare dere */
 g("s17-bare-tab").innerHTML=tr([
- ["Hva betyr «family»: deres familie, kundens, eller begge?","7.1","Det avgjør om arven i grafikken handler om dere eller om kundens kjøkken. Lego kaller det nesten merkets hovedord."],
- ["Skal regelen «Sant på glasset» stå synlig for kunden, eller bare være intern?","2","Står den synlig, blir den et løfte som kan sjekkes."],
- ["Snakker Helt Nøtta? Får han egne replikker, eller lar han bildet tale?","8","Nyhetsbrev og Instagram venter på svaret."],
+ ["Hva betyr «family»: deres familie, kundens, eller begge?","7.1","Svart 27.12.2026: «Both (Recommended)». <span class=\"st b\">bestemt</span>"],
+ ["Skal regelen «Sant på glasset» stå synlig for kunden, eller bare være intern?","2","Svart 27.12.2026: «Visible, one line (Recommended)». <span class=\"st b\">bestemt</span>"],
+ ["Snakker Helt Nøtta? Får han egne replikker, eller lar han bildet tale?","8","Svart 27.12.2026: «Silent (Recommended)». <span class=\"st b\">bestemt</span>"],
  ["Alderen han snakker til: 25–45 (kapittel 1) eller 30–50 (kunstretningen)?","8","Svart 27.12.2026: 25–50, se kapittel 1. <span class=\"st b\">bestemt</span>"],
  ["Barn i bildene: ansikt, eller bare hender og rygg?","9","Svart 22.12.2026: «Our own kids only». <span class=\"st b\">bestemt</span>"],
- ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
+ ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Svart 27.12.2026: «Hands and jars only (Recommended)». <span class=\"st b\">bestemt</span>"],
  ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Svart 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class=\"st b\">bestemt</span>"],
- ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
+ ["Hvem eier Instagram-kontoen, og hvem poster?","13","Svart 27.12.2026: «Lego owns, both post». <span class=\"st b\">bestemt</span>"],
  ["Skal den engelske versjonen av nettsiden åpnes?","13","Svart 27.12.2026: «Not now (Recommended)». <span class=\"st b\">bestemt</span>"],
  ["Skal anmeldelsene publiseres?","15","Svart 27.12.2026: «Yes, real ones only». <span class=\"st b\">bestemt</span>"]]);
 

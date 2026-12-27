@@ -145,7 +145,7 @@ g("s15-sp").innerHTML=[
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> «Either works» Romtemperatur til daglig bruk, kjølig hvis glasset varer mer enn noen uker. «Noen uker» er vår formulering i spørsmålet, ikke målt holdbarhet. <span class=\"st b\">bestemt</span></small>",
  "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
- "Hva koster frakten, og hva sier vi om retur?",
+ "Hva koster frakten, og hva sier vi om retur?<small><b>Svar, Lego 27.12.2026:</b> «I'll give the numbers» Lego gir fraktpris og returvilkår. Skrives inn ordrett når de kommer. <span class=\"st a\">åpent</span></small>",
  "Skal anmeldelsene publiseres?<small><b>Svar, Lego 27.12.2026:</b> «Yes, real ones only» Bare ekte kunder, med samtykke og fornavn, aldri redigert. Samlingen sjekkes først. <span class=\"st b\">bestemt</span></small>",
  "Skal telefonsvareren lages, og hvem leser den inn?<small><b>Svar, Lego 22.12.2026:</b> «Yes, Lego reads it» Tre utkast i 10.4. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }

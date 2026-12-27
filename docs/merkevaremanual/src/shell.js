@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 17: Instagram står på Lego, og begge poster. Nyhetsbrevet sendes med Brevo. Kunstbevisene flyttes fra GitHub til Google Drive (13). Fraktpris og retur kommer fra Lego (15). Spørsmålslisten i 17 er oppdatert med svarene fra runde 5–17."],
  ["27.12.2026","Runde 16: alarmen tegnes på nytt som vektor (4). Flyplasspakken er for Gardermoen, ingen kontakt ennå (14). Risoverdiene velges fra et ark med tre nivåer, og ikonlisten gås gjennom før noe tegnes (7)."],
  ["27.12.2026","Runde 15: metallrammen og filformatet avgjøres etter pris og prøve fra trykkeriet (5, 12). Gjennomgangen skjer per runde, ikke månedlig (18). Rettighetene til trio-bildene er i orden (9). Boden er et klappbord på 180 × 75 cm (14)."],
  ["27.12.2026","Rampene for Kastanjetta (#9A4A2C) og Hjernetrim (#2F4B6E) er godkjent etter prøvearket (5.4). De legges inn i Webflow når smakene kommer."],

@@ -891,10 +891,10 @@ g("s13-sporsmal").innerHTML=[
  ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem. <b>Svar, Lego 27.12.2026:</b> \u00abDelete after a link check (Recommended)\u00bb Slettes f\u00f8r den store publiseringen, etter lenkesjekk og en liste som sikkerhetskopi. Kontakt-2 og stilguiden sjekkes hver for seg. <span class=\"st b\">bestemt</span>"],
  ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?","<b>Svar, Lego 27.12.2026:</b> \u00abRedirect to /produkt/ (Recommended)\u00bb 301 per produkt, med den store publiseringen. <span class=\"st b\">bestemt</span>"],
  ["Hvilke smaker selges n\u00e5, og skal beskrivelsene nevne flere enn tre?",""],
- ["Hvem eier Instagram-kontoen, og hvem poster?",""],
- ["Hvilket verkt\u00f8y sender nyhetsbrevet, og hvor mange er p\u00e5meldt?","Vi har ikke sett det."],
+ ["Hvem eier Instagram-kontoen, og hvem poster?","<small><b>Svar, Lego 27.12.2026:</b> \u00abLego owns, both post\u00bb Kontoen st\u00e5r p\u00e5 Lego. Lego og Barbora poster begge, etter kapittel 10. <span class=\"st b\">bestemt</span></small>"],
+ ["Hvilket verkt\u00f8y sender nyhetsbrevet, og hvor mange er p\u00e5meldt?","Vi har ikke sett det. <small><b>Svar, Lego 27.12.2026:</b> \u00abBrevo\u00bb Antall p\u00e5meldte er ikke sjekket: Brevo-koblingen m\u00e5 logges inn p\u00e5 nytt f\u00f8r Claude kan lese listen. <span class=\"st b\">bestemt</span></small>"],
  ["Skal den engelske versjonen \u00e5pnes?","Turister p\u00e5 julemarked, forhandlere utenfor Norge? <b>Svar, Lego 27.12.2026:</b> \u00abNot now (Recommended)\u00bb Norsk f\u00f8rst. Engelsk n\u00e5r den norske teksten er ferdig. <span class=\"st b\">bestemt</span>"],
- ["Skal store kunstfiler flyttes ut av GitHub-lageret, s\u00e5 jsDelivr kan levere alt igjen?","Det gjelder bevisene i <code>art/etiketter-v8/</code>."]].map(q=>`<li><div>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</div></li>`).join("");
+ ["Skal store kunstfiler flyttes ut av GitHub-lageret, s\u00e5 jsDelivr kan levere alt igjen?","Det gjelder bevisene i <code>art/etiketter-v8/</code>. <small><b>Svar, Lego 27.12.2026:</b> \u00abMove to Drive (Recommended)\u00bb Bevisene flyttes til en mappe i Google Drive. Ikke gjort enn\u00e5: Claude viser listen over filer f\u00f8r noe flyttes. <span class=\"st b\">bestemt</span></small>"]].map(q=>`<li><div>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</div></li>`).join("");
 /* mobil: etiketter p\u00e5 cellene i 13.12 */
 document.querySelectorAll("#s13-bump .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});
 }
@@ -1215,7 +1215,7 @@ g("s15-sp").innerHTML=[
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
  "Skal et \u00e5pnet glass st\u00e5 kj\u00f8lig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> \u00abEither works\u00bb Romtemperatur til daglig bruk, kj\u00f8lig hvis glasset varer mer enn noen uker. \u00abNoen uker\u00bb er v\u00e5r formulering i sp\u00f8rsm\u00e5let, ikke m\u00e5lt holdbarhet. <span class=\"st b\">bestemt</span></small>",
  "N\u00e5r skal FAQ-endringene ut p\u00e5 nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> \u00abWith the big bump (Recommended)\u00bb Alt g\u00e5r ut samlet n\u00e5r produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
- "Hva koster frakten, og hva sier vi om retur?",
+ "Hva koster frakten, og hva sier vi om retur?<small><b>Svar, Lego 27.12.2026:</b> \u00abI'll give the numbers\u00bb Lego gir fraktpris og returvilk\u00e5r. Skrives inn ordrett n\u00e5r de kommer. <span class=\"st a\">\u00e5pent</span></small>",
  "Skal anmeldelsene publiseres?<small><b>Svar, Lego 27.12.2026:</b> \u00abYes, real ones only\u00bb Bare ekte kunder, med samtykke og fornavn, aldri redigert. Samlingen sjekkes f\u00f8rst. <span class=\"st b\">bestemt</span></small>",
  "Skal telefonsvareren lages, og hvem leser den inn?<small><b>Svar, Lego 22.12.2026:</b> \u00abYes, Lego reads it\u00bb Tre utkast i 10.4. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }
@@ -1394,14 +1394,14 @@ g("s17-regler-liste").innerHTML=[
 
 /* 17.7 \u00b7 bare dere */
 g("s17-bare-tab").innerHTML=tr([
- ["Hva betyr \u00abfamily\u00bb: deres familie, kundens, eller begge?","7.1","Det avgj\u00f8r om arven i grafikken handler om dere eller om kundens kj\u00f8kken. Lego kaller det nesten merkets hovedord."],
- ["Skal regelen \u00abSant p\u00e5 glasset\u00bb st\u00e5 synlig for kunden, eller bare v\u00e6re intern?","2","St\u00e5r den synlig, blir den et l\u00f8fte som kan sjekkes."],
- ["Snakker Helt N\u00f8tta? F\u00e5r han egne replikker, eller lar han bildet tale?","8","Nyhetsbrev og Instagram venter p\u00e5 svaret."],
+ ["Hva betyr \u00abfamily\u00bb: deres familie, kundens, eller begge?","7.1","Svart 27.12.2026: \u00abBoth (Recommended)\u00bb. <span class=\"st b\">bestemt</span>"],
+ ["Skal regelen \u00abSant p\u00e5 glasset\u00bb st\u00e5 synlig for kunden, eller bare v\u00e6re intern?","2","Svart 27.12.2026: \u00abVisible, one line (Recommended)\u00bb. <span class=\"st b\">bestemt</span>"],
+ ["Snakker Helt N\u00f8tta? F\u00e5r han egne replikker, eller lar han bildet tale?","8","Svart 27.12.2026: \u00abSilent (Recommended)\u00bb. <span class=\"st b\">bestemt</span>"],
  ["Alderen han snakker til: 25\u201345 (kapittel 1) eller 30\u201350 (kunstretningen)?","8","Svart 27.12.2026: 25\u201350, se kapittel 1. <span class=\"st b\">bestemt</span>"],
  ["Barn i bildene: ansikt, eller bare hender og rygg?","9","Svart 22.12.2026: \u00abOur own kids only\u00bb. <span class=\"st b\">bestemt</span>"],
- ["Skal produksjonen vises i bilder mens den skjer p\u00e5 et midlertidig sted, s\u00e5 lenge stedet ikke nevnes?","9","Det avgj\u00f8r hva Barbora kan fotografere n\u00e5."],
+ ["Skal produksjonen vises i bilder mens den skjer p\u00e5 et midlertidig sted, s\u00e5 lenge stedet ikke nevnes?","9","Svart 27.12.2026: \u00abHands and jars only (Recommended)\u00bb. <span class=\"st b\">bestemt</span>"],
  ["Nesodden som motiv: beholde halv\u00f8ya og b\u00e5ten, eller bare Oslofjorden?","7","Svart 22.12.2026: \u00abboth Vinterbro and Oslofjord with a ferry\u00bb. <span class=\"st b\">bestemt</span>"],
- ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
+ ["Hvem eier Instagram-kontoen, og hvem poster?","13","Svart 27.12.2026: \u00abLego owns, both post\u00bb. <span class=\"st b\">bestemt</span>"],
  ["Skal den engelske versjonen av nettsiden \u00e5pnes?","13","Svart 27.12.2026: \u00abNot now (Recommended)\u00bb. <span class=\"st b\">bestemt</span>"],
  ["Skal anmeldelsene publiseres?","15","Svart 27.12.2026: \u00abYes, real ones only\u00bb. <span class=\"st b\">bestemt</span>"]]);
 
@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 17: Instagram st\u00e5r p\u00e5 Lego, og begge poster. Nyhetsbrevet sendes med Brevo. Kunstbevisene flyttes fra GitHub til Google Drive (13). Fraktpris og retur kommer fra Lego (15). Sp\u00f8rsm\u00e5lslisten i 17 er oppdatert med svarene fra runde 5\u201317."],
  ["27.12.2026","Runde 16: alarmen tegnes p\u00e5 nytt som vektor (4). Flyplasspakken er for Gardermoen, ingen kontakt enn\u00e5 (14). Risoverdiene velges fra et ark med tre niv\u00e5er, og ikonlisten g\u00e5s gjennom f\u00f8r noe tegnes (7)."],
  ["27.12.2026","Runde 15: metallrammen og filformatet avgj\u00f8res etter pris og pr\u00f8ve fra trykkeriet (5, 12). Gjennomgangen skjer per runde, ikke m\u00e5nedlig (18). Rettighetene til trio-bildene er i orden (9). Boden er et klappbord p\u00e5 180 \u00d7 75 cm (14)."],
  ["27.12.2026","Rampene for Kastanjetta (#9A4A2C) og Hjernetrim (#2F4B6E) er godkjent etter pr\u00f8vearket (5.4). De legges inn i Webflow n\u00e5r smakene kommer."],
