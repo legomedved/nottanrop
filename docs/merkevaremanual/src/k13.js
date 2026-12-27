@@ -125,7 +125,7 @@ g("s13-funn-liste").innerHTML=[
 g("s13-sporsmal").innerHTML=[
  ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem. <b>Svar, Lego 27.12.2026:</b> «Delete after a link check (Recommended)» Slettes før den store publiseringen, etter lenkesjekk og en liste som sikkerhetskopi. Kontakt-2 og stilguiden sjekkes hver for seg. <span class=\"st b\">bestemt</span>"],
  ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?","<b>Svar, Lego 27.12.2026:</b> «Redirect to /produkt/ (Recommended)» 301 per produkt, med den store publiseringen. <span class=\"st b\">bestemt</span>"],
- ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?",""],
+ ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?","<small><b>Svar, Lego 27.12.2026:</b> «All on the site, by status» Alle smaker som selges nevnes. Nye merkes «kommer» til de er klare. Hvilke som selges i dag, er ikke sagt ennå. <span class=\"st b\">bestemt</span></small>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","<small><b>Svar, Lego 27.12.2026:</b> «Lego owns, both post» Kontoen står på Lego. Lego og Barbora poster begge, etter kapittel 10. <span class=\"st b\">bestemt</span></small>"],
  ["Hvilket verktøy sender nyhetsbrevet, og hvor mange er påmeldt?","Vi har ikke sett det. <small><b>Svar, Lego 27.12.2026:</b> «Brevo» Antall påmeldte er ikke sjekket: Brevo-koblingen må logges inn på nytt før Claude kan lese listen. <span class=\"st b\">bestemt</span></small>"],
  ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge? <b>Svar, Lego 27.12.2026:</b> «Not now (Recommended)» Norsk først. Engelsk når den norske teksten er ferdig. <span class=\"st b\">bestemt</span>"],

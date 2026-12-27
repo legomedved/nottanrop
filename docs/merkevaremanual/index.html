@@ -2343,7 +2343,9 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <div><h3>Slik står den</h3><ul><li>EAN-13 i 80 % størrelse, 90 % på 700 g.</li><li>Dreid 90°, med strekene liggende, der etiketten er minst 30 mm høy. Motoren begrunner det med GS1s råd for buede pakninger. Det er ikke sjekket mot GS1 her.</li><li>På 120 g er etiketten for lav til en dreid kode. Høyre kolonne er bredere der.</li></ul></div>
   <div><h3>Status</h3><ul><li>Bare Cashewdrøm jordbær har GTIN, for 120, 250 og 400 g. Alle tre har riktig kontrollsiffer.</li><li>Alle andre viser en blek plassholder med stempelet «GTIN mangler», så oppsettet ser ut som det blir.</li><li>Gaveesken har plassholderen også, ingen nummer.</li></ul></div>
  </div>
- <h3 style="margin-top:24px">Bestemt 18.12.2026 <span class="st b">bestemt</span></h3>
+ <h3 style="margin-top:24px">Endret 27.12.2026 <span class="st b">bestemt</span></h3>
+ <p>Lego: «Only the new four». Bare 120, 250, 400 og 700 g får nummer: 40 glass. Gaveeskene i 120, 250 og 400 g: 6 esker. Til sammen 46 nummer. 3 finnes, 43 mangler. De gamle glassene (85, 230, 350 g) selges i boden og på nett til de er tomme, uten strekkode. I spørsmålet sa Claude 12 færre nummer. Det riktige er 36 færre. Radene for de gamle størrelsene står fortsatt i <code>gtin.csv</code>, men skal ikke registreres.</p>
+ <h3 style="margin-top:24px">Bestemt 18.12.2026, erstattet 27.12.2026</h3>
  <ul>
   <li>Alle sju størrelser får nummer, i alle ti smaker: 70 glass.</li>
   <li>Begge gaveeskene får nummer i alle seks størrelser: 12 esker. Hver utgave og størrelse er sin egen vare.</li>
@@ -2385,7 +2387,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <span class="sec-nr">12.9</span>
  <h2>Åpne spørsmål om emballasjen</h2>
  <ol class="apne">
-  <li><div>GTIN for 79 varer: 67 glass og 12 gaveesker.<small>Bestemt at alle får nummer. Lego henter dem hos GS1 Norge (12.6).</small></div></li>
+  <li><div>GTIN for 43 varer: 37 glass og 6 gaveesker.<small>Endret 27.12.2026: bare de fire nye størrelsene får nummer. Lego henter dem hos GS1 Norge (12.6).</small></div></li>
   <li><div>Næringsanalyse for Kastanjetta, Hjernetrim, Chillimangaro og Solbær.</div></li>
   <li><div>Godkjent opprinnelse for Kastanjetta, Chillimangaro og Solbær.</div></li>
   <li><div>Mål med linjal: det rette feltet på 400, 350 og 85 g, den flate toppen på begge lokkene, og skjørtet til forseglingen.</div></li>
@@ -2544,6 +2546,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
    <tr><td>Bilder av de nye glassene, tatt av Barbora. Produktsidene venter på dem</td><td><a href="#kapittel-9">9</a></td><td>Ikke gjort</td></tr>
    <tr><td>Tilgjengelighetserklæring, kort og ærlig</td><td><a href="#kapittel-16">16</a></td><td>Ikke skrevet</td></tr>
    <tr><td>Én linje om «sant på glasset» på Om oss</td><td><a href="#kapittel-2">2</a></td><td>Ikke skrevet</td></tr>
+   <tr><td>Jordbær: «Slovakia» rettet til «EU» i FAQ-en og JSON-LD</td><td><a href="#kapittel-15">15</a></td><td>På staging</td></tr>
    <tr><td>Produktsidene</td><td><a href="#kapittel-13">13</a></td><td>Ikke gjort</td></tr>
   </tbody>
  </table></div>
@@ -3983,7 +3986,7 @@ g("s13-funn-liste").innerHTML=[
 g("s13-sporsmal").innerHTML=[
  ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem. <b>Svar, Lego 27.12.2026:</b> «Delete after a link check (Recommended)» Slettes før den store publiseringen, etter lenkesjekk og en liste som sikkerhetskopi. Kontakt-2 og stilguiden sjekkes hver for seg. <span class=\"st b\">bestemt</span>"],
  ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?","<b>Svar, Lego 27.12.2026:</b> «Redirect to /produkt/ (Recommended)» 301 per produkt, med den store publiseringen. <span class=\"st b\">bestemt</span>"],
- ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?",""],
+ ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?","<small><b>Svar, Lego 27.12.2026:</b> «All on the site, by status» Alle smaker som selges nevnes. Nye merkes «kommer» til de er klare. Hvilke som selges i dag, er ikke sagt ennå. <span class=\"st b\">bestemt</span></small>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","<small><b>Svar, Lego 27.12.2026:</b> «Lego owns, both post» Kontoen står på Lego. Lego og Barbora poster begge, etter kapittel 10. <span class=\"st b\">bestemt</span></small>"],
  ["Hvilket verktøy sender nyhetsbrevet, og hvor mange er påmeldt?","Vi har ikke sett det. <small><b>Svar, Lego 27.12.2026:</b> «Brevo» Antall påmeldte er ikke sjekket: Brevo-koblingen må logges inn på nytt før Claude kan lese listen. <span class=\"st b\">bestemt</span></small>"],
  ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge? <b>Svar, Lego 27.12.2026:</b> «Not now (Recommended)» Norsk først. Engelsk når den norske teksten er ferdig. <span class=\"st b\">bestemt</span>"],
@@ -4218,7 +4221,7 @@ g("s15-sprik-tab").innerHTML=tr([
  ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego, 22.12.2026: «120 g». FAQ-en rettes. <span class=\"st b\">bestemt</span>"],
  ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
  ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
- ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten."],
+ ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten. Lego 27.12.2026: «EU». <span class=\"st b\">bestemt</span>"],
  ["<b>Helse og protein</b>","FAQ: et eget svar om trening og muskler, protein per 100 g, og vitaminer og mineraler i næringssvaret.","Manualen: ingen løfter om helse eller protein. Tabellen snakker (<a href=\"#kunden\">1</a>, <a href=\"#s10-aldri\">10</a>).","Lagt inn: svaret om trening er arkivert, næringssvaret viser bare tabellen. "+B],
  ["<b>Konkurrenter</b>","FAQ: et annet merke nevnes ved navn i to svar om Sunntella.","Manualen: vi nevner aldri andre merker.","Lagt inn: begge svarene uten navnet. "+B],
  ["<b>Ordet økologisk</b>","FAQ: i spørsmålet «Er produktene økologiske?» og i veikartet for 2027.","Manualen: ordet brukes ikke, heller ikke kortformene.","Lagt inn: «Er produktene sertifisert?», og ordet er ute av veikartet. "+B],
@@ -4295,7 +4298,7 @@ g("s15-funn-tab").innerHTML=tr([
  ["FAQ-en brukte ordet økologisk.","Rettet 18.12.2026. Ikke live ennå."],
  ["FAQ-en sa 100 g, etiketten 120 g.","Rettet til 120 g på staging 22.12.2026, i svaret og i JSON-LD. Prisene regnet om samme dag på Legos ord «calculate prices accordingly»: prisen per gram fra 100 g × 1,2, rundet til nærmeste pris som ender på 9. Mandelykke 109, Sunntella 129, Cashewdrøm 119, jordbær/matcha 139, Pistasjel 229. <span class=\"st b\">bestemt</span>"],
  ["Åpnet glass: kjølig eller romtemperatur?","Glasset og nettsiden gir motsatte råd."],
- ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte."],
+ ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte. <small><b>Svar, Lego 27.12.2026:</b> «EU» Etikettene sier EU. Rettet til EU på staging 27.12.2026, i FAQ-en og JSON-LD. <span class=\"st b\">bestemt</span></small>"],
  ["Ingen svar om frakt, levering eller retur.","Det første spørsmålet før et kjøp på nett har ikke noe svar i FAQ-en."],
  ["Anmeldelsene ligger som utkast.","Ekte ord fra kunder brukes ikke, så vidt vi så."],
  ["Gaven har tre navn.","Gledespakke, gaveeske og Helt Nøtta. Kunden trenger ett."]]);
@@ -4303,7 +4306,7 @@ g("s15-funn-tab").innerHTML=tr([
 /* 15.10 · spørsmål */
 g("s15-sp").innerHTML=[
  "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en er rettet til 120 g på staging 22.12.2026, med prisene regnet om. <span class=\"st b\">bestemt</span></small>",
- "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
+ "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.<small><b>Svar, Lego 27.12.2026:</b> «Only the new four» De gamle selges til de er tomme, uten strekkode. 46 nummer i stedet for 82 (12.6). <span class=\"st b\">bestemt</span></small>",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> «Either works» Romtemperatur til daglig bruk, kjølig hvis glasset varer mer enn noen uker. «Noen uker» er vår formulering i spørsmålet, ikke målt holdbarhet. <span class=\"st b\">bestemt</span></small>",
  "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Hva koster frakten, og hva sier vi om retur?<small><b>Svar, Lego 27.12.2026:</b> «I'll give the numbers» Lego gir fraktpris og returvilkår. Skrives inn ordrett når de kommer. <span class=\"st a\">åpent</span></small>",
@@ -4696,7 +4699,7 @@ g("s19-ikke-lest-liste").innerHTML=[
 
 /* 19.5 · åpne spørsmål */
 g("s19-sp").innerHTML=[
- "Finnes det filer vi ikke har sett: alarmen som vektor, de originale tegningene av Helt Nøtta, trykkfiler fra lanseringen?",
+ "Finnes det filer vi ikke har sett: alarmen som vektor, de originale tegningene av Helt Nøtta, trykkfiler fra lanseringen?<small><b>Svar, Lego 27.12.2026:</b> «No, that's everything» Det som står i manualen, er alt. Alarmen tegnes derfor på nytt som vektor (4). <span class=\"st b\">bestemt</span></small>",
  "Recoleta: Lego husker en lisens for 400, Medium og Bold. Merket bruker SemiBold (600). Kan dere finne kvitteringen eller lisensen og se om 600 er med, og om den gjelder nett?",
  "Ordmerket i mandel finnes som fil, men 4.7 sier bare brunt eller krem. Skal den slettes, eller skal regelen få en tredje farge?<small><b>Svar, Lego 22.12.2026:</b> «Add as third colour» <span class=\"st b\">bestemt</span></small>",
  "Skal Helt Nøtta-bildene kunne lastes ned her, eller bare brukes av dere?<small><b>Svar, Lego 27.12.2026:</b> «Downloadable» Med reglene i kapittel 8. Filene er ikke lagt inn i 19.1 ennå. <span class=\"st b\">bestemt</span></small>",
@@ -4732,6 +4735,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 18: bare de fire nye størrelsene får strekkode, 46 nummer i stedet for 82 (12). Jordbær er fra EU, og nettsiden rettes (15). Alle smaker som selges vises, med status (13). Det finnes ingen filer utover det manualen har (19)."],
  ["27.12.2026","Runde 17: Instagram står på Lego, og begge poster. Nyhetsbrevet sendes med Brevo. Kunstbevisene flyttes fra GitHub til Google Drive (13). Fraktpris og retur kommer fra Lego (15). Spørsmålslisten i 17 er oppdatert med svarene fra runde 5–17."],
  ["27.12.2026","Runde 16: alarmen tegnes på nytt som vektor (4). Flyplasspakken er for Gardermoen, ingen kontakt ennå (14). Risoverdiene velges fra et ark med tre nivåer, og ikonlisten gås gjennom før noe tegnes (7)."],
  ["27.12.2026","Runde 15: metallrammen og filformatet avgjøres etter pris og prøve fra trykkeriet (5, 12). Gjennomgangen skjer per runde, ikke månedlig (18). Rettighetene til trio-bildene er i orden (9). Boden er et klappbord på 180 × 75 cm (14)."],

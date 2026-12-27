@@ -57,7 +57,7 @@ g("s15-sprik-tab").innerHTML=tr([
  ["<b>Den minste nye størrelsen</b>","FAQ: «100 g, 250 g, 400 g og 700 g», med priser for 100 g.","Etikettmotoren og kapittel 1: 120 g.","Lego, 22.12.2026: «120 g». FAQ-en rettes. <span class=\"st b\">bestemt</span>"],
  ["<b>De gamle størrelsene</b>","FAQ: 85, 230 og 350 g selges «til de gamle glassene er tomme».","Kapittel 1: de går ut av 2027-serien. Strekkodene 18.12.2026: nummer til alle sju.","Avklares: trenger 85, 230 og 350 g strekkode, hvis de ikke trykkes igjen?"],
  ["<b>Åpnet glass</b>","FAQ: «bruk innen 3 måneder og oppbevar kjølig».","Etiketten: romtemperatur, helst 18–22 °C. Kaldt bare hvis man vil ha den fastere.","Ett svar, det samme på glasset og nettsiden."],
- ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten."],
+ ["<b>Jordbær</b>","FAQ: jordbær fra Slovakia.","Etiketten: «jordbær fra EU», Legos valg.","FAQ-en følger etiketten. Lego 27.12.2026: «EU». <span class=\"st b\">bestemt</span>"],
  ["<b>Helse og protein</b>","FAQ: et eget svar om trening og muskler, protein per 100 g, og vitaminer og mineraler i næringssvaret.","Manualen: ingen løfter om helse eller protein. Tabellen snakker (<a href=\"#kunden\">1</a>, <a href=\"#s10-aldri\">10</a>).","Lagt inn: svaret om trening er arkivert, næringssvaret viser bare tabellen. "+B],
  ["<b>Konkurrenter</b>","FAQ: et annet merke nevnes ved navn i to svar om Sunntella.","Manualen: vi nevner aldri andre merker.","Lagt inn: begge svarene uten navnet. "+B],
  ["<b>Ordet økologisk</b>","FAQ: i spørsmålet «Er produktene økologiske?» og i veikartet for 2027.","Manualen: ordet brukes ikke, heller ikke kortformene.","Lagt inn: «Er produktene sertifisert?», og ordet er ute av veikartet. "+B],
@@ -134,7 +134,7 @@ g("s15-funn-tab").innerHTML=tr([
  ["FAQ-en brukte ordet økologisk.","Rettet 18.12.2026. Ikke live ennå."],
  ["FAQ-en sa 100 g, etiketten 120 g.","Rettet til 120 g på staging 22.12.2026, i svaret og i JSON-LD. Prisene regnet om samme dag på Legos ord «calculate prices accordingly»: prisen per gram fra 100 g × 1,2, rundet til nærmeste pris som ender på 9. Mandelykke 109, Sunntella 129, Cashewdrøm 119, jordbær/matcha 139, Pistasjel 229. <span class=\"st b\">bestemt</span>"],
  ["Åpnet glass: kjølig eller romtemperatur?","Glasset og nettsiden gir motsatte råd."],
- ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte."],
+ ["Jordbær: Slovakia eller EU?","Nettsiden er mer presis enn etiketten Lego valgte. <small><b>Svar, Lego 27.12.2026:</b> «EU» Etikettene sier EU. Rettet til EU på staging 27.12.2026, i FAQ-en og JSON-LD. <span class=\"st b\">bestemt</span></small>"],
  ["Ingen svar om frakt, levering eller retur.","Det første spørsmålet før et kjøp på nett har ikke noe svar i FAQ-en."],
  ["Anmeldelsene ligger som utkast.","Ekte ord fra kunder brukes ikke, så vidt vi så."],
  ["Gaven har tre navn.","Gledespakke, gaveeske og Helt Nøtta. Kunden trenger ett."]]);
@@ -142,7 +142,7 @@ g("s15-funn-tab").innerHTML=tr([
 /* 15.10 · spørsmål */
 g("s15-sp").innerHTML=[
  "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en er rettet til 120 g på staging 22.12.2026, med prisene regnet om. <span class=\"st b\">bestemt</span></small>",
- "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.",
+ "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.<small><b>Svar, Lego 27.12.2026:</b> «Only the new four» De gamle selges til de er tomme, uten strekkode. 46 nummer i stedet for 82 (12.6). <span class=\"st b\">bestemt</span></small>",
  "Skal et åpnet glass stå kjølig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> «Either works» Romtemperatur til daglig bruk, kjølig hvis glasset varer mer enn noen uker. «Noen uker» er vår formulering i spørsmålet, ikke målt holdbarhet. <span class=\"st b\">bestemt</span></small>",
  "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Hva koster frakten, og hva sier vi om retur?<small><b>Svar, Lego 27.12.2026:</b> «I'll give the numbers» Lego gir fraktpris og returvilkår. Skrives inn ordrett når de kommer. <span class=\"st a\">åpent</span></small>",

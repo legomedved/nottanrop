@@ -61,7 +61,7 @@ g("s19-ikke-lest-liste").innerHTML=[
 
 /* 19.5 · åpne spørsmål */
 g("s19-sp").innerHTML=[
- "Finnes det filer vi ikke har sett: alarmen som vektor, de originale tegningene av Helt Nøtta, trykkfiler fra lanseringen?",
+ "Finnes det filer vi ikke har sett: alarmen som vektor, de originale tegningene av Helt Nøtta, trykkfiler fra lanseringen?<small><b>Svar, Lego 27.12.2026:</b> «No, that's everything» Det som står i manualen, er alt. Alarmen tegnes derfor på nytt som vektor (4). <span class=\"st b\">bestemt</span></small>",
  "Recoleta: Lego husker en lisens for 400, Medium og Bold. Merket bruker SemiBold (600). Kan dere finne kvitteringen eller lisensen og se om 600 er med, og om den gjelder nett?",
  "Ordmerket i mandel finnes som fil, men 4.7 sier bare brunt eller krem. Skal den slettes, eller skal regelen få en tredje farge?<small><b>Svar, Lego 22.12.2026:</b> «Add as third colour» <span class=\"st b\">bestemt</span></small>",
  "Skal Helt Nøtta-bildene kunne lastes ned her, eller bare brukes av dere?<small><b>Svar, Lego 27.12.2026:</b> «Downloadable» Med reglene i kapittel 8. Filene er ikke lagt inn i 19.1 ennå. <span class=\"st b\">bestemt</span></small>",
