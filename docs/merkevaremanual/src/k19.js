@@ -64,8 +64,8 @@ g("s19-sp").innerHTML=[
  "Finnes det filer vi ikke har sett: alarmen som vektor, de originale tegningene av Helt Nøtta, trykkfiler fra lanseringen?",
  "Recoleta: Lego husker en lisens for 400, Medium og Bold. Merket bruker SemiBold (600). Kan dere finne kvitteringen eller lisensen og se om 600 er med, og om den gjelder nett?",
  "Ordmerket i mandel finnes som fil, men 4.7 sier bare brunt eller krem. Skal den slettes, eller skal regelen få en tredje farge?<small><b>Svar, Lego 22.12.2026:</b> «Add as third colour» <span class=\"st b\">bestemt</span></small>",
- "Skal Helt Nøtta-bildene kunne lastes ned her, eller bare brukes av dere?",
- "Skal manualen få en enkel side for forhandlere og presse, med bare logoen, et produktbilde og kontakt?"].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Skal Helt Nøtta-bildene kunne lastes ned her, eller bare brukes av dere?<small><b>Svar, Lego 27.12.2026:</b> «Downloadable» Med reglene i kapittel 8. Filene er ikke lagt inn i 19.1 ennå. <span class=\"st b\">bestemt</span></small>",
+ "Skal manualen få en enkel side for forhandlere og presse, med bare logoen, et produktbilde og kontakt?<small><b>Svar, Lego 27.12.2026:</b> «Yes, after the bump» En liten offentlig side når produktbildene finnes. Hele manualen forblir skjult. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 
 /* mobil: etiketter på cellene */
 document.querySelectorAll("#kapittel-19 ~ section .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.innerText.split("\n")[0]);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});

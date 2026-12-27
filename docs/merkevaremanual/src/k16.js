@@ -104,5 +104,5 @@ g("s16-sp").innerHTML=[
  "Rettet på staging 19.12.2026: navnet på logolenken, tekstoransje på cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre står i en skjult seksjon. Når skal dette ut på nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Kan dere måle den største flaten på 250 g-glasset? Under 80 cm² holder 0,9 mm, ellers må brødteksten opp.",
  "Skal noen sjekke hva norsk lov krever av en nettbutikk på vår størrelse, for eksempel hos Uutilsynet?",
- "Har dere en tilgjengelighetserklæring på nettsiden, eller skal vi skrive en?"].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Har dere en tilgjengelighetserklæring på nettsiden, eller skal vi skrive en?<small><b>Svar, Lego 27.12.2026:</b> «Yes, with the bump (Recommended)» Kort og ærlig: hva som virker, hva vi vet mangler, og hvordan man når dere. Går live med den store publiseringen. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }

@@ -11,11 +11,11 @@ const F='<span class="st f">forslag</span>',B='<span class="st b">bestemt</span>
 g("s18-hvem-tab").innerHTML=tr([
  ["Publisering til nottanrop.no","Claude, med liste over alt som venter","Lego","Lego",B],
  ["Helt Nøtta: hvordan han ser ut og oppfører seg","Lego, Claude","Lego","Barbora: aldri barnslig (25.11)",B],
- ["Ny smak: om den kommer","Lego, Barbora","Lego og Barbora","Begge",F],
- ["Oppskrift, ingredienser, allergener","Barbora","Barbora","Lego",F+" "+A],
+ ["Ny smak: om den kommer","Lego, Barbora","Lego og Barbora","Begge",B],
+ ["Oppskrift, ingredienser, allergener","Lego og Barbora, sammen","Lego og Barbora","Begge",B],
  ["Navn, betegnelse og tagline","Lego, Claude (merket utkast)","Lego","Barbora",F],
  ["Farger, etiketter og trykk","Claude","Lego","Barbora",F],
- ["Foto","Barbora, med fotobriefen","Barbora","Lego",F],
+ ["Foto","Barbora fotograferer, med fotobriefen","Lego og Barbora","Begge",B],
  ["Tekst på nettsiden og FAQ","Claude","Lego","Barbora",F],
  ["Hva som står i manualen som bestemt","Claude, når en kilde er lest","Lego","Barbora",F],
  ["Hva Claude får gjøre uten å spørre","Lego","Lego","Lego",F+" Bygge og publisere til staging: ja. nottanrop.no, trykk og kunder: aldri uten ja."]]);
@@ -110,7 +110,7 @@ g("s18-regler-liste").innerHTML=[
 
 /* 18.9 · åpne spørsmål */
 g("s18-sp").innerHTML=[
- "Stemmer rollene i 18.1? Særlig: bestemmer Barbora oppskrift og foto, og bestemmer dere sammen om en ny smak kommer?",
+ "Stemmer rollene i 18.1? Særlig: bestemmer Barbora oppskrift og foto, og bestemmer dere sammen om en ny smak kommer?<small><b>Svar, Lego 27.12.2026:</b> «both work on recipes and approved them, same with photos, just barbora shoots the photos» Oppskrift og foto: begge jobber og godkjenner sammen. Barbora tar bildene. 18.1 er rettet. <span class=\"st b\">bestemt</span></small>",
  "Holder den månedlige gjennomgangen, eller trengs noe annet?",
  "Skal manualen få et utgavenummer, for eksempel 2027.1 når kapittel 0–19 er skrevet, eller er datoen i loggen nok?<small><b>Svar, Lego 27.12.2026:</b> «2027.1 when complete» Utgave 2027.1 når kapittel 0–19 er skrevet, så .2 og .3 for større endringer. Loggen beholder datoene. <span class=\"st b\">bestemt</span></small>",
  "Skal Barbora kunne endre manualen direkte, eller går alt gjennom Lego?<small><b>Svar, Lego 22.12.2026:</b> «Everything goes via Lego» Barbora og andre foreslår, Lego godkjenner før noe endres. Én port, én logg. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");

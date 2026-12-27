@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 10: oppskrift og foto bestemmes av Lego og Barbora sammen, og Barbora tar bildene (18.1). Helt Nøtta kan lastes ned, etter reglene i 8. En presseside kommer etter den store publiseringen, og tilgjengelighetserklæringen går live med den (19, 16)."],
  ["27.12.2026","Runde 9: rød caps og overall er bodens kostyme, og den rutete duken hører til boden. De første trykksakene er visittkortet, takkekortet og QR-kortet, og QR-kortet peker til /produkter (14)."],
  ["27.12.2026","Runde 8: «Ett tegn roper. Resten hvisker.» er en regel. Lydbølgene er pensjonert, og nøtteknekkeren blir både foto og ikon (3). Én rampe per smak, med blekk som niende trinn (5)."],
  ["27.12.2026","Runde 7: «family» er begge, deres og kundens (7). Produksjonen vises bare i hender og glass. Barbora fotograferer de nye glassene før den store publiseringen, og malbildene slettes etter sjekk (9)."],
