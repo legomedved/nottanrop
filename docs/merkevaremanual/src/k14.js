@@ -154,7 +154,7 @@ g("s14-funn-tab").innerHTML=tr([
 
 /* 14.12 */
 g("s14-sp").innerHTML=[
- "Hvilken flyplass og hvilken butikk tenker du på for flyplasspakken, og har du kontakt der?",
+ "Hvilken flyplass og hvilken butikk tenker du på for flyplasspakken, og har du kontakt der?<small><b>Svar, Lego 27.12.2026:</b> «Gardermoen, no contact yet» Pakken designes først. Kontakten kommer senere. <span class=\"st b\">bestemt</span></small>",
  "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?<small><b>Svar, Lego 27.12.2026:</b> «Part of the stall» Duken er en del av boden, hver gang. Farge og mønster skal måles og skrives inn i 14.3. <span class=\"st b\">bestemt</span></small>",
  "Er den røde capsen og overallen et kostyme for boden, eller bare deg?<small><b>Svar, Lego 27.12.2026:</b> «Stall costume» Den som står i boden, bærer rød caps og overall. <span class=\"st b\">bestemt</span></small>",
  "Hvilke tre ting vil du ha først: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?<small><b>Svar, Lego 27.12.2026:</b> «Business card, Thank-you card, QR card at stall» Poststempelet kommer etter de tre. <span class=\"st b\">bestemt</span></small>",
