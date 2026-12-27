@@ -67,8 +67,8 @@ g("s17-bare-tab").innerHTML=tr([
  ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
  ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Svart 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class=\"st b\">bestemt</span>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
- ["Skal den engelske versjonen av nettsiden åpnes?","13","Den er satt opp, men av."],
- ["Skal anmeldelsene publiseres?","15","De er et steg i kundereisen som står tomt."]]);
+ ["Skal den engelske versjonen av nettsiden åpnes?","13","Svart 27.12.2026: «Not now (Recommended)». <span class=\"st b\">bestemt</span>"],
+ ["Skal anmeldelsene publiseres?","15","Svart 27.12.2026: «Yes, real ones only». <span class=\"st b\">bestemt</span>"]]);
 
 /* 17.8 · åpne spørsmål */
 g("s17-sp").innerHTML=[

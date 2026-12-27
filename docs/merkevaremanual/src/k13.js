@@ -123,11 +123,13 @@ g("s13-funn-liste").innerHTML=[
  ["Den engelske versjonen er satt opp, men av.","Ingen vet om den skal brukes."]].map(f=>`<li><div>${f[0]}<small>${f[1]}</small></div></li>`).join("");
 
 g("s13-sporsmal").innerHTML=[
- ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem."],
- ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?",""],
+ ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem. <b>Svar, Lego 27.12.2026:</b> «Delete after a link check (Recommended)» Slettes før den store publiseringen, etter lenkesjekk og en liste som sikkerhetskopi. Kontakt-2 og stilguiden sjekkes hver for seg. <span class=\"st b\">bestemt</span>"],
+ ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?","<b>Svar, Lego 27.12.2026:</b> «Redirect to /produkt/ (Recommended)» 301 per produkt, med den store publiseringen. <span class=\"st b\">bestemt</span>"],
  ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?",""],
  ["Hvem eier Instagram-kontoen, og hvem poster?",""],
  ["Hvilket verktøy sender nyhetsbrevet, og hvor mange er påmeldt?","Vi har ikke sett det."],
- ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge?"],
+ ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge? <b>Svar, Lego 27.12.2026:</b> «Not now (Recommended)» Norsk først. Engelsk når den norske teksten er ferdig. <span class=\"st b\">bestemt</span>"],
  ["Skal store kunstfiler flyttes ut av GitHub-lageret, så jsDelivr kan levere alt igjen?","Det gjelder bevisene i <code>art/etiketter-v8/</code>."]].map(q=>`<li><div>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</div></li>`).join("");
+/* mobil: etiketter på cellene i 13.12 */
+document.querySelectorAll("#s13-bump .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});
 }

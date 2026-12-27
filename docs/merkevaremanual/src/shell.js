@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 6: malutkastene slettes etter lenkesjekk, /product/ sender videre til /produkt/, anmeldelser bare fra ekte kunder, engelsk venter. Ny liste i 13.12 over alt som går ut med den store publiseringen."],
  ["27.12.2026","Runde 5: Helt Nøtta snakker aldri (8). Kunden er 25–50, med Legos ord i kapittel 1. Rekkefølgen ren, varm, vittig er bestemt (10). Manualen blir utgave 2027.1 når kapittel 0–19 er skrevet (18)."],
  ["22.12.2026","Runde 4: glatt bunn er alarmen (4.3). Faneikonet blir alarmen, nettsiden får ordmerket som SVG i #5A3A1C, og Anton og Plus Jakarta Sans fjernes. Alt dette går live med den store publiseringen. Tre skrifter, ingen fjerde (6)."],
  ["22.12.2026","FAQ-en sier 120 g, med prisene regnet om (15). Fire svar til: bare egne barn viser ansiktet (9), «100%» bare i taglinen, ellers «2 %» (10), et åpnet glass kan stå begge steder (15), og alle endringer i manualen går gjennom Lego (18)."],

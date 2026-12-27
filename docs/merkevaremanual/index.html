@@ -2522,6 +2522,29 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
  <ol class="apne" id="s13-sporsmal"></ol>
 </div></section>
 
+<section id="s13-bump"><div class="w">
+ <span class="sec-nr">13.12</span>
+ <h2>Før den store publiseringen</h2>
+ <p class="ingress">Alt som er bestemt for nottanrop.no, og går ut samlet med produktsidene. Lego sier ja til selve publiseringen. Listen vokser når nye svar kommer.</p>
+ <div class="mat"><table class="ty-venstre g17-tab">
+  <thead><tr><th>Endring</th><th>Fra</th><th>Står nå</th></tr></thead>
+  <tbody>
+   <tr><td>FAQ-omskrivingene og FAQ-ens JSON-LD</td><td><a href="#kapittel-15">15</a></td><td>På staging</td></tr>
+   <tr><td>Minste glass 120 g, med prisene regnet om</td><td><a href="#kapittel-15">15</a></td><td>På staging</td></tr>
+   <tr><td>Tilgjengelighet: tekstoransje, logolenken, hopp-lenken, alt-teksten</td><td><a href="#kapittel-16">16</a></td><td>På staging</td></tr>
+   <tr><td>Brune knapper, oransje bare for Mandelykke og alarmen</td><td><a href="#kapittel-5">5</a></td><td>Ikke gjort</td></tr>
+   <tr><td>Faneikonet blir alarmen</td><td><a href="#kapittel-4">4</a></td><td>Ikke gjort</td></tr>
+   <tr><td>Ordmerket som SVG i #5A3A1C</td><td><a href="#kapittel-4">4</a></td><td>Ikke gjort</td></tr>
+   <tr><td>Anton og Plus Jakarta Sans fjernes, etter sjekk av alle sidene</td><td><a href="#kapittel-6">6</a></td><td>Ikke gjort</td></tr>
+   <tr><td>De 23 malutkastene slettes, etter lenkesjekk</td><td>13.11</td><td>Ikke gjort</td></tr>
+   <tr><td><code>/product/</code> sender videre til <code>/produkt/</code> (301)</td><td>13.11</td><td>Ikke gjort</td></tr>
+   <tr><td>Anmeldelser: bare ekte, samlingen sjekkes først</td><td><a href="#kapittel-15">15</a></td><td>Ikke gjort</td></tr>
+   <tr><td>Videresending for de to FAQ-adressene som fikk nytt navn</td><td><a href="#kapittel-15">15</a></td><td><span class="st a">åpent</span></td></tr>
+   <tr><td>Produktsidene</td><td><a href="#kapittel-13">13</a></td><td>Ikke gjort</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
 <section class="kap" id="kapittel-14"><div class="w">
  <div class="nr">14</div>
  <h2>Fysisk</h2>
@@ -3954,13 +3977,15 @@ g("s13-funn-liste").innerHTML=[
  ["Den engelske versjonen er satt opp, men av.","Ingen vet om den skal brukes."]].map(f=>`<li><div>${f[0]}<small>${f[1]}</small></div></li>`).join("");
 
 g("s13-sporsmal").innerHTML=[
- ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem."],
- ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?",""],
+ ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem. <b>Svar, Lego 27.12.2026:</b> «Delete after a link check (Recommended)» Slettes før den store publiseringen, etter lenkesjekk og en liste som sikkerhetskopi. Kontakt-2 og stilguiden sjekkes hver for seg. <span class=\"st b\">bestemt</span>"],
+ ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?","<b>Svar, Lego 27.12.2026:</b> «Redirect to /produkt/ (Recommended)» 301 per produkt, med den store publiseringen. <span class=\"st b\">bestemt</span>"],
  ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?",""],
  ["Hvem eier Instagram-kontoen, og hvem poster?",""],
  ["Hvilket verktøy sender nyhetsbrevet, og hvor mange er påmeldt?","Vi har ikke sett det."],
- ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge?"],
+ ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge? <b>Svar, Lego 27.12.2026:</b> «Not now (Recommended)» Norsk først. Engelsk når den norske teksten er ferdig. <span class=\"st b\">bestemt</span>"],
  ["Skal store kunstfiler flyttes ut av GitHub-lageret, så jsDelivr kan levere alt igjen?","Det gjelder bevisene i <code>art/etiketter-v8/</code>."]].map(q=>`<li><div>${q[0]}${q[1]?`<small>${q[1]}</small>`:""}</div></li>`).join("");
+/* mobil: etiketter på cellene i 13.12 */
+document.querySelectorAll("#s13-bump .g17-tab").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((td,i)=>td.setAttribute("data-l",h[i]||"")))});
 }
 </script>
 <script>
@@ -4278,7 +4303,7 @@ g("s15-sp").innerHTML=[
  "Skal et åpnet glass stå kjølig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> «Either works» Romtemperatur til daglig bruk, kjølig hvis glasset varer mer enn noen uker. «Noen uker» er vår formulering i spørsmålet, ikke målt holdbarhet. <span class=\"st b\">bestemt</span></small>",
  "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Hva koster frakten, og hva sier vi om retur?",
- "Skal anmeldelsene publiseres?",
+ "Skal anmeldelsene publiseres?<small><b>Svar, Lego 27.12.2026:</b> «Yes, real ones only» Bare ekte kunder, med samtykke og fornavn, aldri redigert. Samlingen sjekkes først. <span class=\"st b\">bestemt</span></small>",
  "Skal telefonsvareren lages, og hvem leser den inn?<small><b>Svar, Lego 22.12.2026:</b> «Yes, Lego reads it» Tre utkast i 10.4. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }
 </script>
@@ -4462,8 +4487,8 @@ g("s17-bare-tab").innerHTML=tr([
  ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
  ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Svart 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class=\"st b\">bestemt</span>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","13","Uten en eier blir ingen av reglene for kanalen fulgt."],
- ["Skal den engelske versjonen av nettsiden åpnes?","13","Den er satt opp, men av."],
- ["Skal anmeldelsene publiseres?","15","De er et steg i kundereisen som står tomt."]]);
+ ["Skal den engelske versjonen av nettsiden åpnes?","13","Svart 27.12.2026: «Not now (Recommended)». <span class=\"st b\">bestemt</span>"],
+ ["Skal anmeldelsene publiseres?","15","Svart 27.12.2026: «Yes, real ones only». <span class=\"st b\">bestemt</span>"]]);
 
 /* 17.8 · åpne spørsmål */
 g("s17-sp").innerHTML=[
@@ -4703,6 +4728,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 6: malutkastene slettes etter lenkesjekk, /product/ sender videre til /produkt/, anmeldelser bare fra ekte kunder, engelsk venter. Ny liste i 13.12 over alt som går ut med den store publiseringen."],
  ["27.12.2026","Runde 5: Helt Nøtta snakker aldri (8). Kunden er 25–50, med Legos ord i kapittel 1. Rekkefølgen ren, varm, vittig er bestemt (10). Manualen blir utgave 2027.1 når kapittel 0–19 er skrevet (18)."],
  ["22.12.2026","Runde 4: glatt bunn er alarmen (4.3). Faneikonet blir alarmen, nettsiden får ordmerket som SVG i #5A3A1C, og Anton og Plus Jakarta Sans fjernes. Alt dette går live med den store publiseringen. Tre skrifter, ingen fjerde (6)."],
  ["22.12.2026","FAQ-en sier 120 g, med prisene regnet om (15). Fire svar til: bare egne barn viser ansiktet (9), «100%» bare i taglinen, ellers «2 %» (10), et åpnet glass kan stå begge steder (15), og alle endringer i manualen går gjennom Lego (18)."],
