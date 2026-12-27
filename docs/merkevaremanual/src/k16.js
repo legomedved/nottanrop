@@ -49,7 +49,7 @@ g("s16-x-tab").innerHTML=tr(XT.map(r=>{const x=r[3]*.504;const nar=r[4]>=70&&r[4
  return [`<b>${r[0]} g</b>`,r[1]+" mm",r[2],String(r[3]).replace(".",",")+" mm",n2(x)+" mm",r[4]+" cm²",String(r[5]).replace(".",",")+" mm",x>=r[5]?(nar?`<span class="st a">nær grensen</span>`:`<span class="st b">ok</span>`):`<span class="st a">for lite</span>`]}));
 g("s16-etikett-regler").innerHTML=[
  "Allergenene står i fet skrift i ingredienslista og i sporlinja, på alle ti smakene. Det er måten forordningen nevner. "+B,
- "250 g er anslått til 74 cm². Hvis den største flaten måles til 80 cm² eller mer, er kravet 1,2 mm, og brødteksten må opp fra 1,95 til minst 2,4 mm. "+A,
+ "250 g er anslått til 74 cm². Hvis den største flaten måles til 80 cm² eller mer, er kravet 1,2 mm, og brødteksten må opp fra 1,95 til minst 2,4 mm. <small><b>Svar, Lego 27.12.2026:</b> «Use bigger text instead» Vi måler ikke. 250 g bruker 1,2 mm x-høyde (brødtekst minst 2,4 mm), som om flaten var over 80 cm². <span class=\"st b\">bestemt</span></small>",
  "Kontrasten på etiketten følger tabellen i 5.7. Brun tekst på kremfarget papir, aldri tekst på scenen uten egen flate. "+B,
  "Ingen opplysning står bare som farge. «Ikke nøtt» og de andre stemplene har ordet på seg (<a href=\"#s14-stempel\">14.6</a>). "+B,
  "Telefonnummeret er det største tallet på baksiden, fordi det er det man skal kunne lese i en fart. "+B].map(x=>`<li>${x}</li>`).join("");
@@ -102,7 +102,7 @@ g("s16-funn-tab").innerHTML=tr([
 g("s16-sp").innerHTML=[
  "Tar vi i bruk tekstoransje <span class=\"mono\">#a74a14</span> for liten oransje tekst, på nettsiden og i manualen?<small><b>Svar, Lego 22.12.2026:</b> «Site and manual (Recommended)» Manualen er rettet samme dag. <span class=\"st b\">bestemt</span></small>",
  "Rettet på staging 19.12.2026: navnet på logolenken, tekstoransje på cookie-lenken, km-tallene, avsnittsnumrene og lenkene, hopp-lenken og alt-teksten med produksjonsstedet. Den doble h1 var feil i skanningen, den andre står i en skjult seksjon. Når skal dette ut på nottanrop.no? En full publisering tar med FAQ-en og alt annet som venter.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
- "Kan dere måle den største flaten på 250 g-glasset? Under 80 cm² holder 0,9 mm, ellers må brødteksten opp.",
+ "Kan dere måle den største flaten på 250 g-glasset? Under 80 cm² holder 0,9 mm, ellers må brødteksten opp.<small><b>Svar, Lego 27.12.2026:</b> «Use bigger text instead» Ingen måling. 250 g får 1,2 mm. <span class=\"st b\">bestemt</span></small>",
  "Skal noen sjekke hva norsk lov krever av en nettbutikk på vår størrelse, for eksempel hos Uutilsynet?<small><b>Svar, Lego 27.12.2026:</b> «Claude reads Uutilsynet» Claude leser Uutilsynets egne sider og skriver ned hva de sier, med lenker. Lego bekrefter. Ikke lest ennå: uutilsynet.no kunne ikke nås fra Claudes miljø 27.12.2026. Ingen påstand om loven før sidene er lest. <span class=\"st a\">åpent</span> <span class=\"st b\">bestemt</span></small>",
  "Har dere en tilgjengelighetserklæring på nettsiden, eller skal vi skrive en?<small><b>Svar, Lego 27.12.2026:</b> «Yes, with the bump (Recommended)» Kort og ærlig: hva som virker, hva vi vet mangler, og hvordan man når dere. Går live med den store publiseringen. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }

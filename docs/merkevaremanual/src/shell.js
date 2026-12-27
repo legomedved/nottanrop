@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 20. Solbær er et arbeidsnavn, seks utkast fra Claude ligger i kapittel 1. 250 g får 1,2 mm x-høyde i stedet for måling. Ordmerket er tegnet for hånd, ikke Recoleta. Kunstprøvene flyttes til Drive for å komme under grensen på 50 MB."],
  ["27.12.2026","Runde 19. Til salgs i dag: Mandelykke, Sunntella, Cashewdrøm, jordbær, matcha og Pistasjel. FAQ-en om åpnet glass følger svaret fra runde 3. «100 %» får mellomrom. Recoleta forblir SemiBold 600, lisensen er ikke bekreftet."],
  ["27.12.2026","Runde 18: bare de fire nye størrelsene får strekkode, 46 nummer i stedet for 82 (12). Jordbær er fra EU, og nettsiden rettes (15). Alle smaker som selges vises, med status (13). Det finnes ingen filer utover det manualen har (19)."],
  ["27.12.2026","Runde 17: Instagram står på Lego, og begge poster. Nyhetsbrevet sendes med Brevo. Kunstbevisene flyttes fra GitHub til Google Drive (13). Fraktpris og retur kommer fra Lego (15). Spørsmålslisten i 17 er oppdatert med svarene fra runde 5–17."],
