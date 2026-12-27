@@ -155,10 +155,10 @@ g("s14-funn-tab").innerHTML=tr([
 /* 14.12 */
 g("s14-sp").innerHTML=[
  "Hvilken flyplass og hvilken butikk tenker du på for flyplasspakken, og har du kontakt der?",
- "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?",
- "Er den røde capsen og overallen et kostyme for boden, eller bare deg?",
- "Hvilke tre ting vil du ha først: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?",
+ "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?<small><b>Svar, Lego 27.12.2026:</b> «Part of the stall» Duken er en del av boden, hver gang. Farge og mønster skal måles og skrives inn i 14.3. <span class=\"st b\">bestemt</span></small>",
+ "Er den røde capsen og overallen et kostyme for boden, eller bare deg?<small><b>Svar, Lego 27.12.2026:</b> «Stall costume» Den som står i boden, bærer rød caps og overall. <span class=\"st b\">bestemt</span></small>",
+ "Hvilke tre ting vil du ha først: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?<small><b>Svar, Lego 27.12.2026:</b> «Business card, Thank-you card, QR card at stall» Poststempelet kommer etter de tre. <span class=\"st b\">bestemt</span></small>",
  "Finnes det kort, klistremerker eller merch vi ikke har sett?",
- "Hvor peker QR-kortet i dag, og hvor skal det peke?",
+ "Hvor peker QR-kortet i dag, og hvor skal det peke?<small><b>Svar, Lego 27.12.2026:</b> «/produkter (Recommended)» Hvor det peker i dag, vet vi ikke ennå. <span class=\"st b\">bestemt</span></small>",
  "Hvor mange glass er det i en bod, og hvor stort er bordet? Skissen i 14.3 er ikke målt."].map(x=>`<li><div>${x}</div></li>`).join("");
 }

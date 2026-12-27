@@ -1058,11 +1058,11 @@ g("s14-funn-tab").innerHTML=tr([
 /* 14.12 */
 g("s14-sp").innerHTML=[
  "Hvilken flyplass og hvilken butikk tenker du p\u00e5 for flyplasspakken, og har du kontakt der?",
- "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?",
- "Er den r\u00f8de capsen og overallen et kostyme for boden, eller bare deg?",
- "Hvilke tre ting vil du ha f\u00f8rst: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?",
+ "Skal den rutete duken bli en del av boden, eller var den en tilfeldighet?<small><b>Svar, Lego 27.12.2026:</b> \u00abPart of the stall\u00bb Duken er en del av boden, hver gang. Farge og m\u00f8nster skal m\u00e5les og skrives inn i 14.3. <span class=\"st b\">bestemt</span></small>",
+ "Er den r\u00f8de capsen og overallen et kostyme for boden, eller bare deg?<small><b>Svar, Lego 27.12.2026:</b> \u00abStall costume\u00bb Den som st\u00e5r i boden, b\u00e6rer r\u00f8d caps og overall. <span class=\"st b\">bestemt</span></small>",
+ "Hvilke tre ting vil du ha f\u00f8rst: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?<small><b>Svar, Lego 27.12.2026:</b> \u00abBusiness card, Thank-you card, QR card at stall\u00bb Poststempelet kommer etter de tre. <span class=\"st b\">bestemt</span></small>",
  "Finnes det kort, klistremerker eller merch vi ikke har sett?",
- "Hvor peker QR-kortet i dag, og hvor skal det peke?",
+ "Hvor peker QR-kortet i dag, og hvor skal det peke?<small><b>Svar, Lego 27.12.2026:</b> \u00ab/produkter (Recommended)\u00bb Hvor det peker i dag, vet vi ikke enn\u00e5. <span class=\"st b\">bestemt</span></small>",
  "Hvor mange glass er det i en bod, og hvor stort er bordet? Skissen i 14.3 er ikke m\u00e5lt."].map(x=>`<li><div>${x}</div></li>`).join("");
 }
 
@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 9: r\u00f8d caps og overall er bodens kostyme, og den rutete duken h\u00f8rer til boden. De f\u00f8rste trykksakene er visittkortet, takkekortet og QR-kortet, og QR-kortet peker til /produkter (14)."],
  ["27.12.2026","Runde 8: \u00abEtt tegn roper. Resten hvisker.\u00bb er en regel. Lydb\u00f8lgene er pensjonert, og n\u00f8tteknekkeren blir b\u00e5de foto og ikon (3). \u00c9n rampe per smak, med blekk som niende trinn (5)."],
  ["27.12.2026","Runde 7: \u00abfamily\u00bb er begge, deres og kundens (7). Produksjonen vises bare i hender og glass. Barbora fotograferer de nye glassene f\u00f8r den store publiseringen, og malbildene slettes etter sjekk (9)."],
  ["27.12.2026","Runde 6: malutkastene slettes etter lenkesjekk, /product/ sender videre til /produkt/, anmeldelser bare fra ekte kunder, engelsk venter. Ny liste i 13.12 over alt som g\u00e5r ut med den store publiseringen."],
