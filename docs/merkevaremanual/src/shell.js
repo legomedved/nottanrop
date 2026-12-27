@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Rampene for Kastanjetta (#9A4A2C) og Hjernetrim (#2F4B6E) er godkjent etter prøvearket (5.4). De legges inn i Webflow når smakene kommer."],
  ["27.12.2026","Runde 14: «sant på glasset» gjelder alt merket lover, også telefonen og nettsiden (2). Alarmen i én farge tegnes nå, til stempelet (4). Helt Nøtta bærer bare nøtteknekkeren (3, 8). Rampene for Kastanjetta og Hjernetrim vises på et prøveark før Lego bestemmer (5)."],
  ["27.12.2026","Runde 13: to nivåer ikoner, Claude tegner utkast (7.8). Ingrediensplatene trykkes om i riso (7.9). Kakepiknik- og julemarkedsbildene er deres egne (9). AI-merking venter på en sjekk av hva som kreves (8)."],
  ["27.12.2026","Runde 12: familien står under regelen, som grunnen til den, og regelen blir én synlig linje på Om oss (2). «EST. 2025» kommer tilbake, lite, ved poststempelet (4). Helt Nøtta får høyst én liten opptreden per produktside (8)."],

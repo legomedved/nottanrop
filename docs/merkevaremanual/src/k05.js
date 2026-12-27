@@ -63,7 +63,7 @@ const NY={kastanje:ramp("#9a4a2c"),valnott:ramp("#2f4b6e")};
 const knapp=(h,steg,fam)=>{const ink=lum(h)>.35?"#1b1108":"#fbf7f3";return `<button type="button" data-copy="${h}" style="background:${h};color:${ink}" title="${fam}-${steg} ${h}" aria-label="${fam}-${steg} ${h}">${h.slice(1)}</button>`};
 $("s5-rampene").innerHTML=`<div class="rampe"><span></span><div class="trinn hode">${STEG.concat("blekk").map(s=>`<span>${s}</span>`).join("")}</div></div>`+R.map(r=>{
  const fam=r[0],t=P[fam]||NY[fam];
- return `<div class="rampe ${r[2]||""}"><b>${r[1]}<small>${fam}${r[2]?" · forslag":""}</small></b><div class="trinn">${STEG.map(s=>t[s]?knapp(t[s],s,fam):'<span class="tomt" title="finnes ikke"></span>').join("")}${BLEKK[fam]?knapp(BLEKK[fam],"blekk",fam):'<span class="tomt"></span>'}</div></div>`}).join("");
+ return `<div class="rampe ${r[2]||""}"><b>${r[1]}<small>${fam}${r[2]?" · bestemt 27.12.2026":""}</small></b><div class="trinn">${STEG.map(s=>t[s]?knapp(t[s],s,fam):'<span class="tomt" title="finnes ikke"></span>').join("")}${BLEKK[fam]?knapp(BLEKK[fam],"blekk",fam):'<span class="tomt"></span>'}</div></div>`}).join("");
 $("s5-kilde").textContent=`Kilde: ${TOK.kilde}. Kastanje og valnøtt er regnet her fra v9-fargene med samme regel, og kan avvike med 1 i siste siffer fra slik Webflow runder. Blekk er v9-etikettfargen.`;
 
 /* 5.5 verdener: [smak, familie, topp, midt, bunn, tekst] */
