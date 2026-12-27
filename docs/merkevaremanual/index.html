@@ -1513,7 +1513,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
   <div><h3>Versaler</h3><ul><li>Bare i DM Mono, og alltid med sperring: 0,06 til 0,12 em, slik etikettene står i dag.</li><li>Aldri i Recoleta eller DM Sans.</li></ul><span class="st b">slik det står</span></div>
   <div><h3>Overskrifter</h3><ul><li>Bare første ord og egennavn med stor bokstav: «De som redder dagen».</li><li>Overskrifter på nett: sperring −0,04 em, linjehøyde 1 på H1 og H2.</li></ul><span class="st f">fra første håndbok</span></div>
   <div><h3>Tegn</h3><ul><li>Norske anførselstegn «», tankestrek – med mellomrom, prikk på midten · mellom ting i en rekke.</li><li>Telefonnummeret alltid som 929 70 305, i DM Mono.</li></ul><span class="st f">forslag</span></div>
-  <div><h3>Vekter</h3><ul><li>Recoleta: be alltid om 600.</li><li>DM Mono: høyst 500.</li><li>DM Sans fet: 600 på nett, 700 på trykk.</li></ul><span class="st b">teknisk regel</span></div>
+  <div><h3>Vekter</h3><ul><li>Recoleta: be alltid om 600. Lego 27.12.2026: «semibold it is». Lisensen for 600 er ikke bekreftet ennå.</li><li>DM Mono: høyst 500.</li><li>DM Sans fet: 600 på nett, 700 på trykk.</li></ul><span class="st b">teknisk regel</span></div>
  </div>
 </div></section>
 
@@ -2546,6 +2546,7 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:14px;border-top:1px solid
    <tr><td>Bilder av de nye glassene, tatt av Barbora. Produktsidene venter på dem</td><td><a href="#kapittel-9">9</a></td><td>Ikke gjort</td></tr>
    <tr><td>Tilgjengelighetserklæring, kort og ærlig</td><td><a href="#kapittel-16">16</a></td><td>Ikke skrevet</td></tr>
    <tr><td>Én linje om «sant på glasset» på Om oss</td><td><a href="#kapittel-2">2</a></td><td>Ikke skrevet</td></tr>
+   <tr><td>FAQ: åpnet glass (romtemperatur, kjølig hvis det går sakte) og «100 %» med mellomrom, i tekst og JSON-LD</td><td><a href="#kapittel-15">15</a></td><td>På staging</td></tr>
    <tr><td>Jordbær: «Slovakia» rettet til «EU» i FAQ-en og JSON-LD</td><td><a href="#kapittel-15">15</a></td><td>På staging</td></tr>
    <tr><td>Produktsidene</td><td><a href="#kapittel-13">13</a></td><td>Ikke gjort</td></tr>
   </tbody>
@@ -3986,7 +3987,7 @@ g("s13-funn-liste").innerHTML=[
 g("s13-sporsmal").innerHTML=[
  ["Skal de 23 utkastene fra malen slettes?","Vi har ikke sjekket om noe lenker til dem. <b>Svar, Lego 27.12.2026:</b> «Delete after a link check (Recommended)» Slettes før den store publiseringen, etter lenkesjekk og en liste som sikkerhetskopi. Kontakt-2 og stilguiden sjekkes hver for seg. <span class=\"st b\">bestemt</span>"],
  ["Skal <code>/product/</code> sende videre til <code>/produkt/</code>, eller slettes?","<b>Svar, Lego 27.12.2026:</b> «Redirect to /produkt/ (Recommended)» 301 per produkt, med den store publiseringen. <span class=\"st b\">bestemt</span>"],
- ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?","<small><b>Svar, Lego 27.12.2026:</b> «All on the site, by status» Alle smaker som selges nevnes. Nye merkes «kommer» til de er klare. Hvilke som selges i dag, er ikke sagt ennå. <span class=\"st b\">bestemt</span></small>"],
+ ["Hvilke smaker selges nå, og skal beskrivelsene nevne flere enn tre?","<small><b>Svar, Lego 27.12.2026:</b> «All on the site, by status» Alle smaker som selges nevnes. Nye merkes «kommer» til de er klare. Hvilke som selges i dag, er ikke sagt ennå. <span class=\"st b\">bestemt</span></small><small><b>Svar, Lego 27.12.2026:</b> Til salgs i dag: «Mandelykke, Sunntella, Cashewdrøm», «Jordbær and Matcha», «Pistasjel». Kastanjetta, Hjernetrim, Chillimangaro og Solbær merkes «kommer». <span class=\"st b\">bestemt</span></small>"],
  ["Hvem eier Instagram-kontoen, og hvem poster?","<small><b>Svar, Lego 27.12.2026:</b> «Lego owns, both post» Kontoen står på Lego. Lego og Barbora poster begge, etter kapittel 10. <span class=\"st b\">bestemt</span></small>"],
  ["Hvilket verktøy sender nyhetsbrevet, og hvor mange er påmeldt?","Vi har ikke sett det. <small><b>Svar, Lego 27.12.2026:</b> «Brevo» Antall påmeldte er ikke sjekket: Brevo-koblingen må logges inn på nytt før Claude kan lese listen. <span class=\"st b\">bestemt</span></small>"],
  ["Skal den engelske versjonen åpnes?","Turister på julemarked, forhandlere utenfor Norge? <b>Svar, Lego 27.12.2026:</b> «Not now (Recommended)» Norsk først. Engelsk når den norske teksten er ferdig. <span class=\"st b\">bestemt</span>"],
@@ -4307,7 +4308,7 @@ g("s15-funn-tab").innerHTML=tr([
 g("s15-sp").innerHTML=[
  "Er det minste nye glasset 100 g eller 120 g?<small><b>Svar, Lego 22.12.2026:</b> «120 g» FAQ-en er rettet til 120 g på staging 22.12.2026, med prisene regnet om. <span class=\"st b\">bestemt</span></small>",
  "Selges 85, 230 og 350 g bare til lageret er tomt? Da trenger de kanskje ikke strekkode.<small><b>Svar, Lego 27.12.2026:</b> «Only the new four» De gamle selges til de er tomme, uten strekkode. 46 nummer i stedet for 82 (12.6). <span class=\"st b\">bestemt</span></small>",
- "Skal et åpnet glass stå kjølig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> «Either works» Romtemperatur til daglig bruk, kjølig hvis glasset varer mer enn noen uker. «Noen uker» er vår formulering i spørsmålet, ikke målt holdbarhet. <span class=\"st b\">bestemt</span></small>",
+ "Skal et åpnet glass stå kjølig eller i romtemperatur?<small><b>Svar, Lego 22.12.2026:</b> «Either works» Romtemperatur til daglig bruk, kjølig hvis glasset varer mer enn noen uker. «Noen uker» er vår formulering i spørsmålet, ikke målt holdbarhet. <span class=\"st b\">bestemt</span></small><small><b>Svar, Lego 27.12.2026:</b> «Yes, match the answer» FAQ-en sier nå: bruk innen 3 måneder, romtemperatur til daglig, kjølig hvis det går sakte. Endret på staging. <span class=\"st b\">bestemt</span></small>",
  "Når skal FAQ-endringene ut på nottanrop.no? En full publisering tar med alt som venter i Webflow, ikke bare FAQ-en.<small><b>Svar, Lego 22.12.2026:</b> «With the big bump (Recommended)» Alt går ut samlet når produktsidene er ferdige. <span class=\"st b\">bestemt</span></small>",
  "Hva koster frakten, og hva sier vi om retur?<small><b>Svar, Lego 27.12.2026:</b> «I'll give the numbers» Lego gir fraktpris og returvilkår. Skrives inn ordrett når de kommer. <span class=\"st a\">åpent</span></small>",
  "Skal anmeldelsene publiseres?<small><b>Svar, Lego 27.12.2026:</b> «Yes, real ones only» Bare ekte kunder, med samtykke og fornavn, aldri redigert. Samlingen sjekkes først. <span class=\"st b\">bestemt</span></small>",
@@ -4735,6 +4736,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 19. Til salgs i dag: Mandelykke, Sunntella, Cashewdrøm, jordbær, matcha og Pistasjel. FAQ-en om åpnet glass følger svaret fra runde 3. «100 %» får mellomrom. Recoleta forblir SemiBold 600, lisensen er ikke bekreftet."],
  ["27.12.2026","Runde 18: bare de fire nye størrelsene får strekkode, 46 nummer i stedet for 82 (12). Jordbær er fra EU, og nettsiden rettes (15). Alle smaker som selges vises, med status (13). Det finnes ingen filer utover det manualen har (19)."],
  ["27.12.2026","Runde 17: Instagram står på Lego, og begge poster. Nyhetsbrevet sendes med Brevo. Kunstbevisene flyttes fra GitHub til Google Drive (13). Fraktpris og retur kommer fra Lego (15). Spørsmålslisten i 17 er oppdatert med svarene fra runde 5–17."],
  ["27.12.2026","Runde 16: alarmen tegnes på nytt som vektor (4). Flyplasspakken er for Gardermoen, ingen kontakt ennå (14). Risoverdiene velges fra et ark med tre nivåer, og ikonlisten gås gjennom før noe tegnes (7)."],

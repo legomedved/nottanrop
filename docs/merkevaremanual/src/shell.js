@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 19. Til salgs i dag: Mandelykke, Sunntella, Cashewdrøm, jordbær, matcha og Pistasjel. FAQ-en om åpnet glass følger svaret fra runde 3. «100 %» får mellomrom. Recoleta forblir SemiBold 600, lisensen er ikke bekreftet."],
  ["27.12.2026","Runde 18: bare de fire nye størrelsene får strekkode, 46 nummer i stedet for 82 (12). Jordbær er fra EU, og nettsiden rettes (15). Alle smaker som selges vises, med status (13). Det finnes ingen filer utover det manualen har (19)."],
  ["27.12.2026","Runde 17: Instagram står på Lego, og begge poster. Nyhetsbrevet sendes med Brevo. Kunstbevisene flyttes fra GitHub til Google Drive (13). Fraktpris og retur kommer fra Lego (15). Spørsmålslisten i 17 er oppdatert med svarene fra runde 5–17."],
  ["27.12.2026","Runde 16: alarmen tegnes på nytt som vektor (4). Flyplasspakken er for Gardermoen, ingen kontakt ennå (14). Risoverdiene velges fra et ark med tre nivåer, og ikonlisten gås gjennom før noe tegnes (7)."],
