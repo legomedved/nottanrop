@@ -160,5 +160,5 @@ g("s14-sp").innerHTML=[
  "Hvilke tre ting vil du ha først: poststempelet i gummi, visittkortet, takkekortet, eller noe annet?<small><b>Svar, Lego 27.12.2026:</b> «Business card, Thank-you card, QR card at stall» Poststempelet kommer etter de tre. <span class=\"st b\">bestemt</span></small>",
  "Finnes det kort, klistremerker eller merch vi ikke har sett?",
  "Hvor peker QR-kortet i dag, og hvor skal det peke?<small><b>Svar, Lego 27.12.2026:</b> «/produkter (Recommended)» Hvor det peker i dag, vet vi ikke ennå. <span class=\"st b\">bestemt</span></small>",
- "Hvor mange glass er det i en bod, og hvor stort er bordet? Skissen i 14.3 er ikke målt."].map(x=>`<li><div>${x}</div></li>`).join("");
+ "Hvor mange glass er det i en bod, og hvor stort er bordet? Skissen i 14.3 er ikke målt.<small><b>Svar, Lego 27.12.2026:</b> «Standard 180 × 75 cm» Et vanlig klappbord. «Rundt 60 glass» var Claudes anslag i spørsmålet, ikke telt. Skissen tegnes om til målene. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 }

@@ -93,7 +93,7 @@ g("s18-ver-tab").innerHTML=tr([
 /* 18.7 · rytme */
 g("s18-rytme-tab").innerHTML=tr([
  ["Hver gang noe nytt går ut","De tre spørsmålene i 2.5, og sjekklisten i 13.9 eller 18.2","Den som lager det"],
- ["Første mandag i måneden","Gå gjennom alle «åpent» i 18.4. Svar, eller flytt til neste måned med en grunn.","Lego, 30 minutter"],
+ ["Per runde (Lego 27.12.2026)","Gå gjennom fire «åpent» om gangen, i en runde med spørsmål. Svar, eller la stå med en grunn.","Lego"],
  ["Før hver trykking","Tilstanden i kapittel 5, 11 og 12 må være bestemt for det som trykkes.","Lego"],
  ["Én gang i året, i januar","Les kapittel 0 og 1 på nytt. Stemmer det fortsatt?","Lego og Barbora"]].map(r=>r.slice(0,2).concat([r[2]+" "+F])));
 
@@ -111,7 +111,7 @@ g("s18-regler-liste").innerHTML=[
 /* 18.9 · åpne spørsmål */
 g("s18-sp").innerHTML=[
  "Stemmer rollene i 18.1? Særlig: bestemmer Barbora oppskrift og foto, og bestemmer dere sammen om en ny smak kommer?<small><b>Svar, Lego 27.12.2026:</b> «both work on recipes and approved them, same with photos, just barbora shoots the photos» Oppskrift og foto: begge jobber og godkjenner sammen. Barbora tar bildene. 18.1 er rettet. <span class=\"st b\">bestemt</span></small>",
- "Holder den månedlige gjennomgangen, eller trengs noe annet?",
+ "Holder den månedlige gjennomgangen, eller trengs noe annet?<small><b>Svar, Lego 27.12.2026:</b> «Per round instead» Ingen fast dato. Gjennomgangen skjer når en runde med svar kommer. Den årlige i januar står. <span class=\"st b\">bestemt</span></small>",
  "Skal manualen få et utgavenummer, for eksempel 2027.1 når kapittel 0–19 er skrevet, eller er datoen i loggen nok?<small><b>Svar, Lego 27.12.2026:</b> «2027.1 when complete» Utgave 2027.1 når kapittel 0–19 er skrevet, så .2 og .3 for større endringer. Loggen beholder datoene. <span class=\"st b\">bestemt</span></small>",
  "Skal Barbora kunne endre manualen direkte, eller går alt gjennom Lego?<small><b>Svar, Lego 22.12.2026:</b> «Everything goes via Lego» Barbora og andre foreslår, Lego godkjenner før noe endres. Én port, én logg. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 
