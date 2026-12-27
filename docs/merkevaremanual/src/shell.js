@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["27.12.2026","Runde 5: Helt Nøtta snakker aldri (8). Kunden er 25–50, med Legos ord i kapittel 1. Rekkefølgen ren, varm, vittig er bestemt (10). Manualen blir utgave 2027.1 når kapittel 0–19 er skrevet (18)."],
  ["22.12.2026","Runde 4: glatt bunn er alarmen (4.3). Faneikonet blir alarmen, nettsiden får ordmerket som SVG i #5A3A1C, og Anton og Plus Jakarta Sans fjernes. Alt dette går live med den store publiseringen. Tre skrifter, ingen fjerde (6)."],
  ["22.12.2026","FAQ-en sier 120 g, med prisene regnet om (15). Fire svar til: bare egne barn viser ansiktet (9), «100%» bare i taglinen, ellers «2 %» (10), et åpnet glass kan stå begge steder (15), og alle endringer i manualen går gjennom Lego (18)."],
  ["22.12.2026","Åtte svar fra Lego. Regelen er bestemt (2.1). Motivene er Vinterbro og Oslofjorden med en ferje (3, 7). Ordmerket får mandel som tredje farge (4.7). Knappene blir brune (5). Telefonsvareren leses inn av Lego, tre utkast i 10.4. Det minste glasset er 120 g (15). Manualen bruker tekstoransje for liten tekst (16). Alt går til nottanrop.no samlet med produktsidene."],

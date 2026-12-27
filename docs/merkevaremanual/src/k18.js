@@ -112,7 +112,7 @@ g("s18-regler-liste").innerHTML=[
 g("s18-sp").innerHTML=[
  "Stemmer rollene i 18.1? Særlig: bestemmer Barbora oppskrift og foto, og bestemmer dere sammen om en ny smak kommer?",
  "Holder den månedlige gjennomgangen, eller trengs noe annet?",
- "Skal manualen få et utgavenummer, for eksempel 2027.1 når kapittel 0–19 er skrevet, eller er datoen i loggen nok?",
+ "Skal manualen få et utgavenummer, for eksempel 2027.1 når kapittel 0–19 er skrevet, eller er datoen i loggen nok?<small><b>Svar, Lego 27.12.2026:</b> «2027.1 when complete» Utgave 2027.1 når kapittel 0–19 er skrevet, så .2 og .3 for større endringer. Loggen beholder datoene. <span class=\"st b\">bestemt</span></small>",
  "Skal Barbora kunne endre manualen direkte, eller går alt gjennom Lego?<small><b>Svar, Lego 22.12.2026:</b> «Everything goes via Lego» Barbora og andre foreslår, Lego godkjenner før noe endres. Én port, én logg. <span class=\"st b\">bestemt</span></small>"].map(x=>`<li><div>${x}</div></li>`).join("");
 
 /* mobil: etiketter på cellene, som i kapittel 17 */

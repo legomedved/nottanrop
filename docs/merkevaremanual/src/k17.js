@@ -62,7 +62,7 @@ g("s17-bare-tab").innerHTML=tr([
  ["Hva betyr «family»: deres familie, kundens, eller begge?","7.1","Det avgjør om arven i grafikken handler om dere eller om kundens kjøkken. Lego kaller det nesten merkets hovedord."],
  ["Skal regelen «Sant på glasset» stå synlig for kunden, eller bare være intern?","2","Står den synlig, blir den et løfte som kan sjekkes."],
  ["Snakker Helt Nøtta? Får han egne replikker, eller lar han bildet tale?","8","Nyhetsbrev og Instagram venter på svaret."],
- ["Alderen han snakker til: 25–45 (kapittel 1) eller 30–50 (kunstretningen)?","8","To kilder sier forskjellig. Manualen bruker 25–45 til dere sier noe annet."],
+ ["Alderen han snakker til: 25–45 (kapittel 1) eller 30–50 (kunstretningen)?","8","Svart 27.12.2026: 25–50, se kapittel 1. <span class=\"st b\">bestemt</span>"],
  ["Barn i bildene: ansikt, eller bare hender og rygg?","9","Svart 22.12.2026: «Our own kids only». <span class=\"st b\">bestemt</span>"],
  ["Skal produksjonen vises i bilder mens den skjer på et midlertidig sted, så lenge stedet ikke nevnes?","9","Det avgjør hva Barbora kan fotografere nå."],
  ["Nesodden som motiv: beholde halvøya og båten, eller bare Oslofjorden?","7","Svart 22.12.2026: «both Vinterbro and Oslofjord with a ferry». <span class=\"st b\">bestemt</span>"],

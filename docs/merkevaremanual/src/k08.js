@@ -18,7 +18,7 @@ g("s8-dose-tab").innerHTML=tr([
  ["<b>Produktsidene</b>","Sparsomt, som en liten opptreden: et kappehjørne i vinduet, eller ham med pakken langt ute over fjorden. Aldri hovedmotivet.",B+" at han kan være der · "+F+" hvor stor"],
  ["<b>Forsiden</b>","Toppbildet: henger i en grein over Oslofjorden i skumring.",B+" retningen"],
  ["<b>404, nyhetsbrev, tom handlekurv, bunnen av siden, kampanjer</b>","Signaturøyeblikk der noen trenger hjelp eller et svar.",F],
- ["<b>Barneting, leker, maskot-drakt</b>","Nei. Han snakker ikke til barn.",B]]);
+ ["<b>Barneting, leker, maskot-drakt</b>","Nei. Han er ikke for barn.",B]]);
 g("s8-bib-tab").innerHTML=tr([
  ["Figurark","vQGX7Vca47","–"],["Stilreferanser","oviT3IO829, gOhKvwtSXO","–"],
  ["Henger med glass","LwIbTwqswO (forstørret CqY8fFiEEy)","YMg3Ye2WeC"],["Flyr","fHno4a1CDY (forstørret 8a3MoflIrU)","rgBFrO9xtc"],
