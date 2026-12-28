@@ -23,7 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
- ["28.12.2026","EST. 2025: lite, ved poststempelet, på alle etiketter."],
+ ["28.12.2026","EST. 2025: lite, inne i poststempelet, på alle etiketter."],
  ["28.12.2026","Runde 25: navn alene uten kilde, FAQ-videresending trengs ikke, flyplassregler lest (Luftfartstilsynet og Avinor), EST. 2025: plassering åpen."],
  ["28.12.2026","Ukentlig Google-sjekk av anmeldelser satt på vent (trenger Places API-nøkkel)."],
  ["28.12.2026","Nytt CMS-felt «kilde» på anmeldelser. Hedda og Lukas: Google. Resten venter."],
