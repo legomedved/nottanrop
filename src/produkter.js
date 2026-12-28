@@ -222,7 +222,9 @@ export const PRODUKTER = {
     pynt: {
       // the bar under the dial: «Rundt to prosent av glasset» (approved copy, 28 Dec; art brief kunstbrief-jordbaer-matcha.md)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"],
-        andel: { prosent: 2, farge: "#4f5c1e", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } } },
+        andel: { prosent: 2, farge: "#4f5c1e", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } },
+        // four coffees and one green tea on a 1960s table (Lego picked C, 28 Dec; Magnific 4RlcbdM9Aa, cut out rgu4t9Sxtc)
+        gave: { type: "bilde", src: "assets/produktunivers/cashewdrom-med-matcha/nan-ill-tekopp-480.webp", src2x: "assets/produktunivers/cashewdrom-med-matcha/nan-ill-tekopp-780.webp", bredde: 480, hoyde: 476, krever: ["drikker te når alle andre drikker kaffe"] } },
       strø: { src: "assets/nan-ill-matcha-160.webp", i: { oppskrift: 3 } },
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
@@ -262,7 +264,9 @@ export const PRODUKTER = {
     pynt: {
       // the stamp where the 14 hours end: «Jordbærene kverner vi inn helt til slutt» (approved copy, 28 Dec)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#b54058", krever: ["rundt 14 timer"],
-        sist: { src: "assets/nan-ill-jordbaer-160.webp", navn: "jordbær", krever: ["helt til slutt"] } } },
+        sist: { src: "assets/nan-ill-jordbaer-160.webp", navn: "jordbær", krever: ["helt til slutt"] } },
+        // the cake with its strawberries picked off onto the rim (Lego picked B, 28 Dec; Magnific YM6IUaLWeC, cut out UPk2u2Rwny)
+        gave: { type: "bilde", src: "assets/produktunivers/cashewdrom-med-jordbaer/nan-ill-kakejordbaer-480.webp", src2x: "assets/produktunivers/cashewdrom-med-jordbaer/nan-ill-kakejordbaer-780.webp", bredde: 480, hoyde: 466, krever: ["plukker jordbærene av kaka"] } },
       strø: { src: "assets/nan-ill-jordbaer-160.webp", i: { oppskrift: 3 } },
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
