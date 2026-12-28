@@ -64,10 +64,12 @@ function ean13(code) {
   return `<svg viewBox="0 0 95 100" preserveAspectRatio="none">${rects}</svg><div class="sifre"><span>${code[0]}</span><span>${code.slice(1, 7)}</span><span>${code.slice(7)}</span></div>`;
 }
 
-// postmark: ring text + fjord waves, printed in brown, skewed over the panel corner
-const stempel = (id) => `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="r${id}" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+// postmark: place over the top, «LAGET FOR HÅND · EST. 2025» upright along the bottom (Lego 28.12.2026: «C year below»), fjord waves, printed in brown
+const stempel = (id) => `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="t${id}" d="M12 50 a38 38 0 0 1 76 0"/><path id="b${id}" d="M7.6 50 a42.4 42.4 0 0 0 84.8 0"/></defs>
 <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text font-family="DM Mono" font-size="8.4" fill="currentColor"><textPath href="#r${id}" textLength="236" lengthAdjust="spacing">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text>
+<text font-family="DM Mono" font-size="6.3" letter-spacing="-0.07" text-anchor="middle" fill="currentColor"><textPath href="#t${id}" startOffset="50%">VED OSLOFJORDEN · VINTERBRO</textPath></text>
+<text font-family="DM Mono" font-size="6.3" letter-spacing="0.53" text-anchor="middle" fill="currentColor"><textPath href="#b${id}" startOffset="50%">LAGET FOR HÅND · EST. 2025</textPath></text>
+<path d="M8 49 l3.4 2 l3.4-2 M85.2 49 l3.4 2 l3.4-2" fill="none" stroke="currentColor" stroke-width="1.2"/>
 <path d="M30 58 q5 -4 10 0 t10 0 t10 0 t10 0 M28 64 q5 -4 10 0 t10 0 t10 0 t10 0 M33 70 q5 -3 9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M36 52 l8 -14 l5 7 l4 -5 l9 12 z" fill="currentColor"/><circle cx="62" cy="37" r="3.4" fill="currentColor"/></svg>`;
 
