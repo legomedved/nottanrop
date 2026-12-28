@@ -231,7 +231,7 @@ export function pynt(root, cfg, base) {
       if (f && filer.indexOf(f[1]) < 0) filer.push(f[1]);
     });
     const r = frø((cfg.slug || "") + ":" + navn);
-    const hjorner = [{ navn: "nh", antall: 5, x: [-96, 56], y: [-44, 52] }, { navn: "ov", antall: 3, x: [-56, 36], y: [-52, 16] }];
+    const hjorner = [{ navn: "nh", antall: 5, x: [-96, 56], y: [-44, 52] }, { navn: "ov", antall: 3, x: [-84, -8], y: [-70, -18] }];
     let k = 0;
     hjorner.forEach((h) => {
       const satt = [];
