@@ -218,8 +218,11 @@ export const PRODUKTER = {
     // the full spine since 28 Dec: the sourced copy is in the Produktunivers CMS (approved by Lego 28 Dec, «Approve both»).
     // skapning has no copy yet: its empty source hides it
     // same ornaments as Cashewdrøm (28 Dec): the base's 14 hours on stone, the plate in the jar's dark step so it reads on the
-    // world band, and loose matcha on the recipe sheet. Section figures wait for new art
+    // world band, and loose matcha on the recipe sheet. Section figures and ornament from the art brief (kunstbrief-jordbaer-matcha.md)
     pynt: {
+      // a tea twig ending in the young pluck (Lego picked B, 28 Dec; Magnific XmWH8UPBfo, cut out 8aTKlmCIrU)
+      gren: "assets/produktunivers/cashewdrom-med-matcha/nan-pynt-tekvist.webp", grenMaal: [1400, 500],
+      grener: [{ fra: "felt", til: "ingredienser", side: "h" }, { fra: "skygge", til: "oppskrift", side: "v" }],
       // the bar under the dial: «Rundt to prosent av glasset» (approved copy, 28 Dec; art brief kunstbrief-jordbaer-matcha.md)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"],
         andel: { prosent: 2, farge: "#4f5c1e", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } },
@@ -262,8 +265,11 @@ export const PRODUKTER = {
     aksent: "#E2506E",
     // the full spine since 28 Dec, as matcha (copy approved by Lego 28 Dec); skapning hides on its empty source
     // same ornaments as Cashewdrøm (28 Dec): the base's 14 hours on stone, the plate in the jar's dark step so it reads on the
-    // world band, and loose jordbær on the recipe sheet. Section figures wait for new art
+    // world band, and loose jordbær on the recipe sheet. Section figures and ornament from the art brief (kunstbrief-jordbaer-matcha.md)
     pynt: {
+      // a strawberry runner creeping to a new rosette (Lego picked B, 28 Dec; Magnific s7q3ST1l8e, cut out LwH3YlSswO)
+      gren: "assets/produktunivers/cashewdrom-med-jordbaer/nan-pynt-jordbaerutloeper.webp", grenMaal: [1400, 500],
+      grener: [{ fra: "felt", til: "ingredienser", side: "h" }, { fra: "skygge", til: "oppskrift", side: "v" }],
       // the stamp where the 14 hours end: «Jordbærene kverner vi inn helt til slutt» (approved copy, 28 Dec)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#b54058", krever: ["rundt 14 timer"],
         sist: { src: "assets/nan-ill-jordbaer-160.webp", navn: "jordbær", krever: ["helt til slutt"] } },

@@ -173,7 +173,7 @@ export function pynt(root, cfg, base) {
     if (!synlig(a) || !synlig(b)) return;
     const gren = el("img", "nan-pu-gren nan-pu-gren--" + (g.side === "v" ? "v" : "h"));
     gren.alt = ""; gren.setAttribute("aria-hidden", "true"); gren.decoding = "async";
-    gren.src = url(P.gren); gren.width = 1400; gren.height = 404;
+    gren.src = url(P.gren); gren.width = (P.grenMaal || [1400, 404])[0]; gren.height = (P.grenMaal || [1400, 404])[1];
     grener.push({ gren, a, b }); laget.push(gren);
   });
   if (grener.length) {
