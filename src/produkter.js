@@ -211,7 +211,7 @@ export const PRODUKTER = {
   },
   "cashewdrom-med-matcha": {
     slug: "cashewdrom-med-matcha",
-    navn: "Cashewdrøm med matcha",
+    navn: "Cashewdrøm Matcha",
     time: "morgentaake",
     lys: "morgentåke",
     aksent: "#7FA233",
@@ -220,7 +220,7 @@ export const PRODUKTER = {
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
     himmel: "linear-gradient(180deg, #dce3d2 0%, #e9ecdf 55%, #f2f1e6 100%)",
-    alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder et glass Cashewdrøm med matcha. Langt borte ligger tåka over en fjord med en liten holme.",
+    alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder et glass Cashewdrøm Matcha. Langt borte ligger tåka over en fjord med en liten holme.",
     // Lego 28 Dec: «jordbær 15.12., matcha b i dag» (sketch B: the shade cloth over the tea field, Magnific tCM5MYimZJ;
     // jar redrawn as the approved wide copper-lid Bricol jar and the face set to the canonical s7myK7Ql8e: SyKRj2GUb8).
     // Replaces 15 Dec's stone mill. Lego 28 Dec: «we should fix it all to morning thing»: the sketch's afternoon is graded to
@@ -244,7 +244,7 @@ export const PRODUKTER = {
   },
   "cashewdrom-med-jordbaer": {
     slug: "cashewdrom-med-jordbaer",
-    navn: "Cashewdrøm med jordbær",
+    navn: "Cashewdrøm Jordbær",
     time: "midtsommer-middag",
     lys: "midt på dagen",
     aksent: "#E2506E",
@@ -252,7 +252,7 @@ export const PRODUKTER = {
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
     himmel: "linear-gradient(180deg, #8ccde6 0%, #bfe2ef 55%, #eaf6fa 100%)",
-    alt: "Midtsommer, midt på dagen, på Nesoddferja inn mot Oslo: Helt Nøtta står ved rekka i baugen og holder opp et glass Cashewdrøm med jordbær. Bak ham ligger en vaffel med rosa krem på benken, og over fjorden ser vi Rådhuset.",
+    alt: "Midtsommer, midt på dagen, på Nesoddferja inn mot Oslo: Helt Nøtta står ved rekka i baugen og holder opp et glass Cashewdrøm Jordbær. Bak ham ligger en vaffel med rosa krem på benken, og over fjorden ser vi Rådhuset.",
     // sketch B (midsummer noon on the Nesodden ferry, which only sails Nesoddtangen–Oslo), Lego 15 Dec: «jordbær b»; the
     // lid widened to the jar's diameter («better now»). Built like matcha: desktop outpainted to about 1.3:1 (sky and sea
     // to the left), mobile outpainted upward to open sky; the source's thin print border is cropped off before each

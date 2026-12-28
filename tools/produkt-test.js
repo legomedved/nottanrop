@@ -702,7 +702,7 @@ function check(name, ok, detail) {
       const parkert = await blokken(p);
       check("nøtteklokka block: settTime(12) mid-drag leaves the block as it was; slipp() parks it at «Klokka 12 ved Oslofjorden.» and MIDT PÅ DAGEN",
         !!for0 && JSON.stringify(midtI) === JSON.stringify(for0) && !!parkert && parkert.linje.startsWith("Klokka 12 ved Oslofjorden. ") && parkert.etikett === "MIDT PÅ DAGEN · 10.30–14.30"
-        && parkert.navn === "Cashewdrøm med jordbær", [for0, midtI, parkert]);
+        && parkert.navn === "Cashewdrøm Jordbær", [for0, midtI, parkert]);
       // the note card (Lego, 15 Dec: «mock looks great, keep it such»): taped, tilted, the zone's accent as its ink;
       // a new park swaps the card in
       const kort = await p.evaluate(() => { const b = document.querySelector(".nan-nkl_blokk"), c = getComputedStyle(b), g = getComputedStyle(b.querySelector(".nan-nkl_glassnavn"));

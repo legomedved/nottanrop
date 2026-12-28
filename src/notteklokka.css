@@ -81,7 +81,7 @@
 @keyframes nan-nkl-kort { from { transform: translate(14px, -12px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .nan-nkl_etikett { margin: 0 0 6px; font: 500 11px/1.4 Dmmono, "DM Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
 /* the jar name in the page headings' colour (the jar's Webflow colour mode; brown where there is none), without their print
-   shadow; never broken mid-word («Cashewdrøm med jordbær» wraps between words) */
+   shadow; never broken mid-word («Cashewdrøm Jordbær» wraps between words) */
 .nan-nkl_glassnavn { margin: 0 0 14px; font: 700 clamp(28px, 2.4vw, 36px)/1.02 Recoleta, Fraunces, Georgia, serif; color: var(--_color-schemes---heading, #5a3a1c);
   text-shadow: none; overflow-wrap: normal; word-break: normal; }
 .nan-nkl_linje { margin: 0; font-size: 1.15rem; line-height: 24px; }

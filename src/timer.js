@@ -17,8 +17,8 @@
 */
 export const TIMER = [
   { slug: "sunntella", navn: "Sunntella", time: "sondag-morgen", etikett: "Søndag morgen", himmel: ["#ffe2a3", "#fbf7f3"], dial: 8.5, lys: "morgen", aksent: "#E23C2E", nott: "hasselnott" },
-  { slug: "cashewdrom-med-matcha", navn: "Cashewdrøm med matcha", time: "morgentaake", etikett: "Morgentåke", himmel: ["#c4d1c0", "#eef0e8"], dial: 5.5, lys: "morgentåke", aksent: "#7FA233", nott: "matcha" },
-  { slug: "cashewdrom-med-jordbaer", navn: "Cashewdrøm med jordbær", time: "midtsommer-middag", etikett: "Midtsommer, middag", himmel: ["#8ccde6", "#eaf6fa"], dial: 12.5, lys: "midt på dagen", aksent: "#E2506E", nott: "jordbaer" },
+  { slug: "cashewdrom-med-matcha", navn: "Cashewdrøm Matcha", time: "morgentaake", etikett: "Morgentåke", himmel: ["#c4d1c0", "#eef0e8"], dial: 5.5, lys: "morgentåke", aksent: "#7FA233", nott: "matcha" },
+  { slug: "cashewdrom-med-jordbaer", navn: "Cashewdrøm Jordbær", time: "midtsommer-middag", etikett: "Midtsommer, middag", himmel: ["#8ccde6", "#eaf6fa"], dial: 12.5, lys: "midt på dagen", aksent: "#E2506E", nott: "jordbaer" },
   { slug: "pistasjel", navn: "Pistasjel", time: "gyllen-time", etikett: "Gyllen time", himmel: ["#f7a742", "#ffdca3"], dial: 16.5, lys: "gyllen time", aksent: "#B8BE6E", nott: "pistasj" },
   { slug: "mandelykke", navn: "Mandelykke", time: "tirsdag-skumring", etikett: "Tirsdag i skumringen", himmel: ["#f6c3ad", "#ffb48a"], dial: 19.5, lys: "skumring", aksent: "#FF7A2A", nott: "mandel" },
   { slug: "cashewdrom", navn: "Cashewdrøm", time: "klokka-to", etikett: "Klokka to om natta", himmel: ["#1f2a44", "#44557a"], dial: 1.5, lys: "natt", aksent: "#98B8AF", nott: "cashew" },
