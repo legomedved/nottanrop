@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Runde 23. FAQ-en dekker nå alle seks smaker som selges: vegan- og allergisvaret er skrevet om, og jordbær, matcha og Pistasjel har egne ingredienssvar fra etikettene. Nesodden står bare i grunnhistorien, ellers «rundt Oslofjorden». Veikartet har ikke lenger 2025. Sammendraget sa «glutenfrie», det er fjernet. Ingen merch finnes ennå. Alt på staging."],
  ["28.12.2026","Runde 22. Lego leser inn telefonsvareren, strammet til rundt 14 sekunder. Små tre-pakker blir et mycelrør med mansjett i kraftpapir. Lokketiketter og klistremerket får én felles størrelse, Ø55 hvis lokket tåler det. Næringsverdiene for de fire nye smakene regnes ut fra oppskriften."],
  ["28.12.2026","Solbærskyss betyr skyss: en tur, et løft gjennom dagen. Arbeidsnavnet står."],
  ["28.12.2026","Runde 21. Solbærskyss er nytt arbeidsnavn, sammenlignet med Bærglimt på 250 g-etiketten. Frakt: fri over 1200 kr til nyttår, så fast pris, fri frakt igjen før påske. Alarm og ordmerke heves til minstemålene på 85 g og 120 g. Fargene sjekkes først med utskrift hjemme."],

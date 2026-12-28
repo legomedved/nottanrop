@@ -18,7 +18,7 @@ g("s14-finnes-tab").innerHTML=tr([
  ["<b>QR-kortet</b>","Et rosa kort med QR-kode på stolpen bak disken på julemarkedet. Vi kan ikke lese hvor den peker.",S+" "+A],
  ["<b>Blomster</b>","En bukett i vase eller glass på bordet, både ute og inne.",S],
  ["<b>De gamle lokketikettene</b>","Hvit rund etikett med oransje kant og ordmerket, på sorte lokk. Byttes ut av v8.",S],
- ["<b>Kort, klistremerker, merch</b>","Ingenting sett. Hvis noe finnes, mangler det i manualen.",A]]);
+ ["<b>Kort, klistremerker, merch</b>","Ingenting sett. Hvis noe finnes, mangler det i manualen. <small><b>Svar, Lego 28.12.2026:</b> «Nothing yet» Det finnes ingen merch. De tre kortene fra runde 9 kommer først.</small>",B]]);
 
 /* 14.2 · kolonnene Marked, Merch, Brev og faktura fra matrisen i k03 */
 const M=[["Mandelalarmen","f f f"],["Ordmerket","f f f"],["Ved nøtt-nød","f k k"],["Telefonbeskjeden","k x k"],["Seglet","x x x"],
