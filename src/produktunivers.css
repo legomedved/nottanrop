@@ -180,3 +180,59 @@
 }
 /* the spill may reach past the card's edge: on a narrow screen, never past the page's */
 .nan-pu-seksjon[data-nan-slot="oppskrift"] { overflow-x: clip; }
+
+/* Kort sagt, loose (29 Dec, Lego: two cards and the emblem were «too stuffed … as organic as it gets»).
+   No boxes: the taste is a line set large on the paper, the vegan seal pressed beside it, and the three moments are three
+   paper slips laid down one after another, like a day: morning, middle, a pause. */
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt-smak_grid {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 6vw, 112px); align-items: start;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:is(#nan-ingen, .section-produkt_card) {
+  background: transparent !important; background-image: none !important; border: 0 !important; overflow: visible !important; box-shadow: none !important; transform: none !important;
+  padding: 0 !important; border-radius: 0 !important;
+}
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card::before { display: none !important; }
+/* the taste: a quote on the paper, its opening mark hung in the margin in the jar's colour */
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child { padding: 0 0 0 clamp(0px, 2.4vw, 36px) !important; }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child .section-produkt_text {
+  position: relative; font-size: clamp(28px, 3.1vw, 46px); line-height: 1.14; letter-spacing: -.01em; max-width: 15em;
+}
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child .section-produkt_text::before {
+  content: "«"; position: absolute; left: -.62em; top: -.08em; color: var(--nan-knapp, var(--w-mid, #ff7a2a)); font-size: 1.15em;
+}
+/* the seal: pressed onto the paper at the quote's top corner, over the label line, the way a stamp lands */
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child { position: relative; }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child .section-produkt_text { max-width: min(15em, calc(100% - 96px)); }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child::after {
+  top: -34px !important; right: -8px !important; bottom: auto !important; width: 124px !important; height: 124px !important; transform: rotate(-11deg) !important;
+}
+/* the moments: three slips on a path, each its own tilt, the number hanging off the slip's edge */
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:last-child { margin-top: clamp(0px, 4vw, 64px); }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moments { display: block; position: relative; margin-top: 18px; padding: 0; }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moments::before {
+  content: ""; position: absolute; left: 18px; top: 28px; bottom: 28px; width: 0; border-left: 2px dotted rgba(27, 17, 8, .35);
+}
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment {
+  position: relative; align-items: center; gap: 0; margin: 0 0 22px; padding: 16px 22px 16px 56px;
+  background: #fbf7f3; border: 2px solid #1b1108; border-radius: 10px 6px 12px 7px / 7px 11px 6px 10px;
+  box-shadow: 5px 6px 0 var(--w-mid, #ff7a2a), 5px 6px 0 2px #1b1108; width: max-content; max-width: 100%; box-sizing: border-box; font-size: 17px; line-height: 1.35;
+}
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment:nth-child(1) { transform: rotate(-2.2deg); margin-left: 0; }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment:nth-child(2) { transform: rotate(1.6deg); margin-left: clamp(24px, 4vw, 64px); }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment:nth-child(3) { transform: rotate(-1deg); margin-left: clamp(8px, 1.6vw, 24px); }
+html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment_n {
+  position: absolute; left: -10px; top: 50%; transform: translateY(-52%); width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--nan-knapp, var(--w-mid, #ff7a2a)); color: #fffcfb;
+  font-size: 22px; line-height: 1; border: 2px solid #1b1108;
+}
+@media (max-width: 767px) {
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt-smak_grid { grid-template-columns: 1fr; row-gap: 40px; }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child { padding-left: 22px !important; }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child::after { width: 92px !important; height: 92px !important; top: -40px !important; right: -6px !important; }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:first-child .section-produkt_text { max-width: calc(100% - 78px); }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment { margin-right: 8px; }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .section-produkt_card:last-child { margin-top: 0; }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment { width: auto; margin-left: 10px !important; }
+  html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment:nth-child(2) { margin-left: 28px !important; }
+}
