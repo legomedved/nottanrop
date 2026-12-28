@@ -158,6 +158,9 @@
   .nan-pu-seksjon.nan-pu-har-grafikk .section-produkt_container { position: relative; }
   .nan-pu-grafikk { position: absolute; margin: 0; right: 2%; top: 50%; transform: translateY(-50%); width: min(30vw, 420px); max-width: none; }
   .nan-pu-grafikk--bilde { width: min(28vw, 380px); }
+  /* the gift section's text is centred: with a figure, it centres in the room left of the figure, so a longer line
+     (28 Dec: «Til den som drikker te når alle andre drikker kaffe») never runs under it */
+  .nan-pu-seksjon[data-nan-slot="gave"].nan-pu-har-grafikk .section-produkt_container { padding-right: calc(min(28vw, 380px) + 4%); }
 }
 @media (max-width: 1099px) { .nan-pu-strø--ekstra { display: none; } }
 @media (max-width: 767px) {
