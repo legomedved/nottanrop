@@ -151,7 +151,7 @@ const cons=[
 ];
 document.getElementById("cons").innerHTML=cons.map(c=>`<li><div><b>${c[0]}</b>${c[1]}</div></li>`).join("");
 const fam=[
- ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsm\u00f8r, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasseln\u00f8ttp\u00e5legg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem som stjeler showet.","#7f8f2c","utkast, ikke godkjent 28.12"]]],
+ ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsm\u00f8r, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasseln\u00f8ttp\u00e5legg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem, gr\u00f8nn av glede.","#7f8f2c","Lego 28.12: \u00abi klove 7\u00bb"]]],
  ["Cashew-kokos","Gledespakke Cashew & Kokos",[["Cashewdr\u00f8m","","Cashew-kokoskrem som redder dagen.","#4f8f80","Lego"],["Cashewdr\u00f8m","matcha","Cashew-kokoskrem med matcha for stille morgener.","#5f8a1f","Lego 28.12"],["Cashewdr\u00f8m","jordb\u00e6r","Cashew-kokoskrem med jordb\u00e6r som smaker juli.","#c8385a","Lego 28.12"]]],
  ["Nye smaker 2026","familienavn \u00e5pent",[["Hjernetrim","","Valn\u00f8ttsm\u00f8r for lange tanker.","#2f4b6e","Lego 28.12: \u00abKeep it, it's a joke\u00bb, ordlek, ikke helsep\u00e5stand"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","Lego 28.12"],["Solb\u00e6rskyss","","Mandelkrem med solb\u00e6r, hele veien hjem.","#7a2e68","Lego 28.12: \u00ab\u2026 hele veien hjem\u00bb"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
 ];
@@ -705,9 +705,9 @@ const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 /* [glass, hva det er, glimtet, tid] */
 const BET=[["Mandelykke","100% mandelsm\u00f8r,","0% tull.","Skumring \u00b7 Tirsdag"],["Sunntella","Hasseln\u00f8ttp\u00e5legg","uten drama.","Morgen \u00b7 S\u00f8ndag"],
  ["Cashewdr\u00f8m","Cashew-kokoskrem","som redder dagen.","Natt \u00b7 Klokka to"],["Cashewdr\u00f8m jordb\u00e6r","Cashew-kokoskrem med jordb\u00e6r","som smaker juli.","Sommer \u00b7 Oslofjorden"],
- ["Cashewdr\u00f8m matcha","Cashew-kokoskrem med matcha","for stille morgener.","Morgen \u00b7 Morgent\u00e5ke"],["Pistasjel","Pistasjkrem","som stjeler showet.","Kveld \u00b7 Gyllen time"],
+ ["Cashewdr\u00f8m matcha","Cashew-kokoskrem med matcha","for stille morgener.","Morgen \u00b7 Morgent\u00e5ke"],["Pistasjel","Pistasjkrem,","gr\u00f8nn av glede.","Kveld \u00b7 Gyllen time"],
  ["Kastanjetta","Kastanjekrem","som holder takten.","Kveld \u00b7 Vinter"],["Hjernetrim","Valn\u00f8ttsm\u00f8r","for lange tanker.","Kveld \u00b7 Hele \u00e5ret"],
- ["Chillimangaro","Mandelkrem med mango og chili","som biter tilbake.","Dag \u00b7 Sommer \u00b7 Litt sterk"],["Solb\u00e6r","Mandelkrem med solb\u00e6r","som smaker august.","Kveld \u00b7 Sensommer"]];
+ ["Chillimangaro","Mandelkrem med mango og chili","som biter tilbake.","Dag \u00b7 Sommer \u00b7 Litt sterk"],["Solb\u00e6rskyss","Mandelkrem med solb\u00e6r,","hele veien hjem.","Kveld \u00b7 Sensommer"]];
 g("s10-bet-tab").innerHTML=BET.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td><em>${b[2]}</em></td><td class="mono" style="font-size:13px">${b[3]}</td></tr>`).join("");
 const ord=BET.map(b=>[b[0],(b[1]+" "+b[2]).split(/\s+/).length]),mn=Math.min(...ord.map(o=>o[1])),mx=Math.max(...ord.map(o=>o[1]));
 g("s10-lengde").innerHTML=`Fra ${mn} til ${mx} ord i dag. Lengst er ${ord.filter(o=>o[1]===mx).map(o=>o[0]).join(" og ")}.`;
@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Pistasjel: \u00abPistasjkrem, gr\u00f8nn av glede.\u00bb (Lego: \u00abi klove 7\u00bb)."],
  ["28.12.2026","Solb\u00e6rskyss: \u00abMandelkrem med solb\u00e6r, hele veien hjem.\u00bb (Lego). Pistasjel: flere utkast \u00f8nsket."],
  ["28.12.2026","Runde 27: Lego endrer frakten 1. januar. Hjernetrim beholdes som ordlek. Teksten p\u00e5 forseglingen er godkjent. Taglinene for jordb\u00e6r, matcha og Chillimangaro er godkjent. Pistasjel og Solb\u00e6rskyss trenger nye."],
  ["28.12.2026","v9 rendret: 70 glassetiketter, 12 gavepakker, lokketikett \u00d855 for alle lokk, poststempel C, Solb\u00e6rskyss p\u00e5 etiketten. Emballasjesystem-lerretet er oppdatert. Strekkoder mangler."],

@@ -60,7 +60,7 @@ module.exports = {
     sticker: "matcha",
   },
   pistasjel: {
-    navn: "Pistasjel", betegnelse: "Pistasjkrem som stjeler showet.",
+    navn: "Pistasjel", betegnelse: "Pistasjkrem, grønn av glede.",
     key: "#45501c", plate: "#cdd59a", aksent: "#7f8f2c",
     tid: ["Kveld", "Gyllen time"],
     ingredienser: "Ristede <b>pistasjnøtter</b> (85 %), kakaosmør, rørsukker, jaggery, olivenolje, havsalt.",

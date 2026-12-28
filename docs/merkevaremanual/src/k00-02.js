@@ -122,7 +122,7 @@ const cons=[
 ];
 document.getElementById("cons").innerHTML=cons.map(c=>`<li><div><b>${c[0]}</b>${c[1]}</div></li>`).join("");
 const fam=[
- ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsmør, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasselnøttpålegg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem som stjeler showet.","#7f8f2c","utkast, ikke godkjent 28.12"]]],
+ ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsmør, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasselnøttpålegg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem, grønn av glede.","#7f8f2c","Lego 28.12: «i klove 7»"]]],
  ["Cashew-kokos","Gledespakke Cashew & Kokos",[["Cashewdrøm","","Cashew-kokoskrem som redder dagen.","#4f8f80","Lego"],["Cashewdrøm","matcha","Cashew-kokoskrem med matcha for stille morgener.","#5f8a1f","Lego 28.12"],["Cashewdrøm","jordbær","Cashew-kokoskrem med jordbær som smaker juli.","#c8385a","Lego 28.12"]]],
  ["Nye smaker 2026","familienavn åpent",[["Hjernetrim","","Valnøttsmør for lange tanker.","#2f4b6e","Lego 28.12: «Keep it, it's a joke», ordlek, ikke helsepåstand"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","Lego 28.12"],["Solbærskyss","","Mandelkrem med solbær, hele veien hjem.","#7a2e68","Lego 28.12: «… hele veien hjem»"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
 ];

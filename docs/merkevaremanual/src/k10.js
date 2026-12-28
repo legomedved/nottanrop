@@ -5,9 +5,9 @@ const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 /* [glass, hva det er, glimtet, tid] */
 const BET=[["Mandelykke","100% mandelsmør,","0% tull.","Skumring · Tirsdag"],["Sunntella","Hasselnøttpålegg","uten drama.","Morgen · Søndag"],
  ["Cashewdrøm","Cashew-kokoskrem","som redder dagen.","Natt · Klokka to"],["Cashewdrøm jordbær","Cashew-kokoskrem med jordbær","som smaker juli.","Sommer · Oslofjorden"],
- ["Cashewdrøm matcha","Cashew-kokoskrem med matcha","for stille morgener.","Morgen · Morgentåke"],["Pistasjel","Pistasjkrem","som stjeler showet.","Kveld · Gyllen time"],
+ ["Cashewdrøm matcha","Cashew-kokoskrem med matcha","for stille morgener.","Morgen · Morgentåke"],["Pistasjel","Pistasjkrem,","grønn av glede.","Kveld · Gyllen time"],
  ["Kastanjetta","Kastanjekrem","som holder takten.","Kveld · Vinter"],["Hjernetrim","Valnøttsmør","for lange tanker.","Kveld · Hele året"],
- ["Chillimangaro","Mandelkrem med mango og chili","som biter tilbake.","Dag · Sommer · Litt sterk"],["Solbær","Mandelkrem med solbær","som smaker august.","Kveld · Sensommer"]];
+ ["Chillimangaro","Mandelkrem med mango og chili","som biter tilbake.","Dag · Sommer · Litt sterk"],["Solbærskyss","Mandelkrem med solbær,","hele veien hjem.","Kveld · Sensommer"]];
 g("s10-bet-tab").innerHTML=BET.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td><em>${b[2]}</em></td><td class="mono" style="font-size:13px">${b[3]}</td></tr>`).join("");
 const ord=BET.map(b=>[b[0],(b[1]+" "+b[2]).split(/\s+/).length]),mn=Math.min(...ord.map(o=>o[1])),mx=Math.max(...ord.map(o=>o[1]));
 g("s10-lengde").innerHTML=`Fra ${mn} til ${mx} ord i dag. Lengst er ${ord.filter(o=>o[1]===mx).map(o=>o[0]).join(" og ")}.`;
