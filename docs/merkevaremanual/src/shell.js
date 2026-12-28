@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","De seks anmeldelseskortene på /produkter er skrevet om med de nyeste ekte anmeldelsene, ordrett, hvert på kortet med riktig glass."],
  ["28.12.2026","Anmeldelsene er nummerert på nytt, nyeste først."],
  ["28.12.2026","Alle fem ekte anmeldelser er fremhevet på staging: Linnea, Elena, Christoffer, Torunn og Elin Maria."],
  ["28.12.2026","Runde 24. Debio i 2027 står som mål. Det rosa QR-kortet var en Spleis-innsamling som er over. Tre ekte anmeldelser er klare på staging, to venter på Legos ja. Spørsmålet om flyplasslinjen står åpent."],
