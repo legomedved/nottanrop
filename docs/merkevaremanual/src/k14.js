@@ -15,7 +15,7 @@ g("s14-finnes-tab").innerHTML=tr([
  ["<b>Dukene</b>","En rød og hvit rutete duk og en lys lin- eller bomullsduk, brukt sammen.",S],
  ["<b>Kassa</b>","Glassene står i en lys trekasse på bordet.",S],
  ["<b>Arbeidstøyet</b>","Lego i overall eller forkle, lyst eller lyseblått, og rød caps. Hansker og forkle i produksjonen.",S],
- ["<b>QR-kortet</b>","Et rosa kort med QR-kode på stolpen bak disken på julemarkedet. Vi kan ikke lese hvor den peker.",S+" "+A],
+ ["<b>QR-kortet</b>","Et rosa kort med QR-kode på stolpen bak disken på julemarkedet. Vi kan ikke lese hvor den peker. <small><b>Lego 28.12.2026:</b> «oh, it was spleis campaign, which is over now» Kortet pekte til en Spleis-innsamling som er avsluttet. Det tas ned. Det nye QR-kortet peker til /produkter.</small>",S+" "+B],
  ["<b>Blomster</b>","En bukett i vase eller glass på bordet, både ute og inne.",S],
  ["<b>De gamle lokketikettene</b>","Hvit rund etikett med oransje kant og ordmerket, på sorte lokk. Byttes ut av v8.",S],
  ["<b>Kort, klistremerker, merch</b>","Ingenting sett. Hvis noe finnes, mangler det i manualen. <small><b>Svar, Lego 28.12.2026:</b> «Nothing yet» Det finnes ingen merch. De tre kortene fra runde 9 kommer først.</small>",B]]);

@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Runde 24. Debio i 2027 står som mål. Det rosa QR-kortet var en Spleis-innsamling som er over. Tre ekte anmeldelser er klare på staging, to venter på Legos ja. Spørsmålet om flyplasslinjen står åpent."],
  ["28.12.2026","Runde 23. FAQ-en dekker nå alle seks smaker som selges: vegan- og allergisvaret er skrevet om, og jordbær, matcha og Pistasjel har egne ingredienssvar fra etikettene. Nesodden står bare i grunnhistorien, ellers «rundt Oslofjorden». Veikartet har ikke lenger 2025. Sammendraget sa «glutenfrie», det er fjernet. Ingen merch finnes ennå. Alt på staging."],
  ["28.12.2026","Runde 22. Lego leser inn telefonsvareren, strammet til rundt 14 sekunder. Små tre-pakker blir et mycelrør med mansjett i kraftpapir. Lokketiketter og klistremerket får én felles størrelse, Ø55 hvis lokket tåler det. Næringsverdiene for de fire nye smakene regnes ut fra oppskriften."],
  ["28.12.2026","Solbærskyss betyr skyss: en tur, et løft gjennom dagen. Arbeidsnavnet står."],
