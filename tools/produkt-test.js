@@ -333,7 +333,7 @@ function check(name, ok, detail) {
       const TIMER_VENT = { mandelykke: "11|TIMER|PÅ STEIN · OM NATTEN", sunntella: "24|TIMER|PÅ STEIN", cashewdrom: "14|TIMER|PÅ STEIN" };
       const NOTT_VENT = { mandelykke: "nan-ill-mandel-160.webp", sunntella: "nan-ill-hasselnott-160.webp", cashewdrom: "nan-ill-cashew-160.webp" };
       if (TIMER_VENT[SLUG]) check("ornaments: the hours on stone are the copy's own (" + TIMER_VENT[SLUG] + ")", r.timer === TIMER_VENT[SLUG], r.timer);
-      if (NOTT_VENT[SLUG]) check("ornaments: three of the jar's own nuts on the recipe sheet", r.stro && r.stro.length === 3 && r.stro.every((f) => f === NOTT_VENT[SLUG]), r.stro);
+      if (NOTT_VENT[SLUG]) check("ornaments: a spill of eight at the recipe card's corners, the jar's own piece first", r.stro && r.stro.length === 8 && r.stro[0] === NOTT_VENT[SLUG], r.stro);
       if (SLUG === "mandelykke") check("gift: the guest slippers by the door, no loose almonds", JSON.stringify(r.gaveBilde) === '["nan-ill-gjestetofler-480.webp"]' && r.gaveStro === 0, [r.gaveBilde, r.gaveStro]);
       // the source gate is live: give skapning a source and run the gate again
       const r2 = await p.evaluate(() => {

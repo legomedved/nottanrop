@@ -136,6 +136,31 @@ function settInn(n, node) {
   if (kilde) b.insertBefore(node, kilde); else b.appendChild(node);
 }
 
+// The gift picture turns a little as it crosses the screen (29 Dec, Lego: «the image can turn a little on scroll»):
+// +4° as it comes in at the bottom, upright mid-screen, -4° as it leaves at the top. Nothing for reduced motion.
+let dreieLytter = false;
+function dreie(root) {
+  if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const oppdater = () => root.querySelectorAll(".nan-pu-dreie").forEach((f) => {
+    const r = f.getBoundingClientRect(), vh = innerHeight || 1;
+    if (r.bottom < 0 || r.top > vh) return;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    f.style.setProperty("--nan-dreie", ((0.5 - p) * 8).toFixed(2) + "deg");
+  });
+  oppdater();
+  if (dreieLytter) return; dreieLytter = true;
+  let venter = false;
+  addEventListener("scroll", () => { if (venter) return; venter = true; requestAnimationFrame(() => { venter = false; oppdater(); }); }, { passive: true });
+}
+
+// ingredient card title -> its small printed drawing (assets/nan-ill-*-160.webp)
+const INGREDIENSBILDE = [
+  [/cashew/i, "assets/nan-ill-cashew-160.webp"], [/kokos/i, "assets/nan-ill-kokos-160.webp"],
+  [/mandel/i, "assets/nan-ill-mandel-160.webp"], [/hassel/i, "assets/nan-ill-hasselnott-160.webp"],
+  [/pistasj/i, "assets/nan-ill-pistasj-160.webp"], [/matcha/i, "assets/nan-ill-matcha-160.webp"],
+  [/jordbær/i, "assets/nan-ill-jordbaer-160.webp"], [/kakao/i, "assets/nan-ill-kakao-160.webp"],
+];
+
 export function pynt(root, cfg, base) {
   const P = cfg && cfg.pynt; if (!P) return [];
   const url = (s) => (/^https?:|^@/.test(s) ? s : base + s), laget = [];
@@ -150,6 +175,7 @@ export function pynt(root, cfg, base) {
       const img = el("img", "", f); img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.src = url(g.src); if (g.src2x) img.srcset = url(g.src) + " 1x, " + url(g.src2x) + " 2x";
       img.width = g.bredde || 480; img.height = g.hoyde || 460;
+      if (navn === "gave") f.classList.add("nan-pu-dreie");   // the gift turns a little as it passes (dreie(), below)
     } else if (FIGURER[g.type]) {
       // a figure's optional parts carry their own krever: each is drawn only while the copy still says it
       const o = Object.assign({}, g), t = n.textContent;
@@ -190,21 +216,61 @@ export function pynt(root, cfg, base) {
     [300, 1200, 3000].forEach((t) => setTimeout(plasser, t));   // drips.js sets its margins after load (+150 ms)
   }
 
+  // The recipe card's spill (29 Dec, Lego: the lone nuts «look kind of abandoned»): instead of three pieces floating in
+  // the margins, the jar's own ingredients lie spilled at two corners of the card, as if just used. Which ingredients:
+  // read off the page's «Hva er inni glasset?» cards, so it shows only what the copy says is in the jar; the jar's own
+  // piece (S.src) first. Placed by a seed from slug + slot, so it is the same on every visit.
   const S = P.strø;
   if (S) Object.keys(S.i || {}).forEach((navn) => {
     const n = slot(root, navn); if (!synlig(n)) return;
-    const r = frø((cfg.slug || "") + ":" + navn), antall = S.i[navn];
-    let venstre = r() < 0.5;
-    for (let k = 0; k < antall; k++) {
-      const m = el("img", "nan-pu-strø" + (k ? " nan-pu-strø--ekstra" : ""));
-      m.alt = ""; m.setAttribute("aria-hidden", "true"); m.loading = "lazy"; m.decoding = "async"; m.src = url(S.src);
-      // alternate sides; on each side keep to the outer margin, clear of the text column and the centred card, and well
-      // inside the section, below the drip strip the section above lays over its top: a nut hanging out of its bottom would cost the seam its torn edge (drips.js)
-      if (k) venstre = !venstre;
-      const x = 2 + r() * 9, y = 4 + r() * 48, str = 52 + Math.round(r() * 26), rot = Math.round(r() * 300 - 150);
-      m.style.cssText = `${venstre ? "left" : "right"}:${x.toFixed(1)}%;top:calc(var(--nan-drip-h, 0px) + ${y.toFixed(1)}%);width:${str}px;--nan-rot:${rot}deg`;
-      n.appendChild(m); laget.push(m);
-    }
+    const kort = n.querySelector(".section-produkt_container") || n;
+    const filer = [S.src];
+    const ingr = slot(root, "ingredienser");
+    if (ingr) ingr.querySelectorAll(".section-produkt_card-title").forEach((t) => {
+      const f = INGREDIENSBILDE.find(([re]) => re.test(t.textContent || ""));
+      if (f && filer.indexOf(f[1]) < 0) filer.push(f[1]);
+    });
+    const r = frø((cfg.slug || "") + ":" + navn);
+    const hjorner = [{ navn: "nh", antall: 5, x: [-96, 56], y: [-44, 52] }, { navn: "ov", antall: 3, x: [-56, 36], y: [-52, 16] }];
+    let k = 0;
+    hjorner.forEach((h) => {
+      const satt = [];
+      for (let a = 0; a < h.antall; a++) {
+        let x = 0, y = 0;
+        for (let forsok = 0; forsok < 30; forsok++) {   // keep the pieces from piling on top of each other
+          x = h.x[0] + r() * (h.x[1] - h.x[0]); y = h.y[0] + r() * (h.y[1] - h.y[0]);
+          if (satt.every((q) => Math.hypot(q[0] - x, q[1] - y) > 50)) break;
+        }
+        satt.push([x, y]);
+        const m = el("img", "nan-pu-strø nan-pu-strø--" + h.navn + (a > 2 ? " nan-pu-strø--ekstra" : ""));
+        m.alt = ""; m.setAttribute("aria-hidden", "true"); m.loading = "lazy"; m.decoding = "async";
+        m.src = url(filer[k++ % filer.length]);
+        const str = 58 + Math.round(r() * 22), rot = Math.round(r() * 300 - 150);
+        const vx = h.navn === "nh" ? "right" : "left", vy = h.navn === "nh" ? "bottom" : "top";
+        // x, y: the piece's centre, from the corner, outward positive
+        m.style.cssText = `${vx}:${(-x - str / 2).toFixed(0)}px;${vy}:${(-y - str / 2).toFixed(0)}px;width:${str}px;--nan-rot:${rot}deg`;
+        kort.appendChild(m); laget.push(m);
+      }
+    });
   });
+
+  dreie(root);
+
+  // The «Laget ved Oslofjorden» stamp hangs from the top of Hva er inni glasset with its drip; the cards below must start
+  // clear of the drip, with air, at every width (29 Dec: it ran into card 04 on all six pages)
+  const ingr = slot(root, "ingredienser");
+  const stempel = ingr && ingr.querySelector(".produkt-hjerte"), rutenett = ingr && ingr.querySelector(".section-produkt-glass_grid");
+  if (stempel && rutenett) {
+    const luft = () => {
+      rutenett.style.marginTop = "";
+      if (getComputedStyle(stempel).display === "none") return;
+      const s = stempel.getBoundingClientRect(), g = rutenett.getBoundingClientRect();
+      const trengs = s.bottom + 28 - g.top;
+      if (trengs > 0 && s.right > g.left && s.left < g.right) rutenett.style.marginTop = Math.ceil(trengs) + "px";
+    };
+    luft();
+    if (typeof ResizeObserver === "function") new ResizeObserver(luft).observe(stempel);
+    addEventListener("resize", luft); addEventListener("load", luft);
+  }
   return laget;
 }

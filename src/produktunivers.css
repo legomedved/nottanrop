@@ -132,8 +132,10 @@
   box-shadow: 7px 8px 0 var(--w-mid, #ff7a2a), 7px 8px 0 2px #1b1108;
 }
 .nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_heading { margin-bottom: 1.2rem; }
-.nan-pu-seksjon[data-nan-slot="gave"] .section-produkt_container { text-align: center; }
-.nan-pu-seksjon[data-nan-slot="gave"] .section-produkt_big-text { margin-left: auto; margin-right: auto; }
+/* gave (29 Dec, Lego: it «doesn't play well with aligning and lacks a little breathing room»): the text keeps the page's
+   left edge like every other section and Kort sagt below it, with more air above and below */
+.nan-pu-seksjon[data-nan-slot="gave"] { padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(72px, 9vw, 144px); }
+.nan-pu-dreie img { transform: rotate(var(--nan-dreie, 0deg)); transition: transform .25s ease-out; }
 @media (max-width: 767px) {
   .nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container { margin: 0; width: auto; box-shadow: 5px 6px 0 var(--w-mid, #ff7a2a), 5px 6px 0 2px #1b1108; }
 }
@@ -152,14 +154,17 @@
 .nan-pu-gren--v { left: 0; width: min(40vw, 660px); }
 .nan-pu-grafikk { display: block; margin: 36px 0 0; max-width: 360px; }
 .nan-pu-grafikk svg, .nan-pu-grafikk img { display: block; width: 100%; height: auto; }
-.nan-pu-strø { position: absolute; z-index: 2; height: auto; transform: rotate(var(--nan-rot, 0deg)); }
+.nan-pu-strø { position: absolute; z-index: 2; height: auto; transform: rotate(var(--nan-rot, 0deg)); filter: drop-shadow(2px 3px 0 rgba(27, 17, 8, .16)); }
+/* the spill lies at the recipe card's corners (pynt.js), so the card is its frame */
+.nan-pu-seksjon[data-nan-slot="oppskrift"] .section-produkt_container { position: relative; }
+/* the stamp's section gets a little more air at the top, under the torn edge */
+.nan-pu-seksjon[data-nan-slot="ingredienser"], .section-produkt-hero.nan-pu ~ [data-nan-slot="ingredienser"] { padding-top: calc(54.4px + 24px); }
 @media (min-width: 1100px) {
   /* the text keeps its left column; the figure sits in the empty right half, centred on the section */
   .nan-pu-seksjon.nan-pu-har-grafikk .section-produkt_container { position: relative; }
   .nan-pu-grafikk { position: absolute; margin: 0; right: 2%; top: 50%; transform: translateY(-50%); width: min(30vw, 420px); max-width: none; }
   .nan-pu-grafikk--bilde { width: min(28vw, 380px); }
-  /* the gift section's text is centred: with a figure, it centres in the room left of the figure, so a longer line
-     (28 Dec: «Til den som drikker te når alle andre drikker kaffe») never runs under it */
+  /* a longer gift line (28 Dec: «Til den som drikker te når alle andre drikker kaffe») never runs under the figure */
   .nan-pu-seksjon[data-nan-slot="gave"].nan-pu-har-grafikk .section-produkt_container { padding-right: calc(min(28vw, 380px) + 4%); }
 }
 @media (max-width: 1099px) { .nan-pu-strø--ekstra { display: none; } }
@@ -169,5 +174,9 @@
   .nan-pu-grafikk { max-width: 340px; margin-left: auto; margin-right: auto; }
   /* one nut a section on a phone, in the top padding at the right (under the drip strip of the section above), clear of
      the text and of a left-hand branch */
-  .nan-pu-strø { top: calc(var(--nan-drip-h, 0px) + 10px) !important; right: 6% !important; left: auto !important; width: 40px !important; }
+  /* a phone keeps the bottom corner's first three pieces, smaller */
+  .nan-pu-strø--ov { display: none; }
+  .nan-pu-strø { width: 46px !important; }
 }
+/* the spill may reach past the card's edge: on a narrow screen, never past the page's */
+.nan-pu-seksjon[data-nan-slot="oppskrift"] { overflow-x: clip; }
