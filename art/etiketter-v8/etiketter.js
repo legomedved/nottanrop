@@ -111,7 +111,7 @@ function etikett(id, p, gram, HC) {
     ? `<div class="panel info"><div class="pill">Ingredienser</div><p>${p.ingredienser} ${p.allergener}</p>${naering}
        <p class="oppb">${oppb}</p>${p.opprinnelse ? `<p class="opp"><img src="${url(sticker)}">${p.opprinnelse}</p>` : ""}${FB ? "" : stempel(id + gram)}</div>`
     : `<div class="panel info liten"><p><b>Ingredienser:</b> ${p.ingredienser} ${p.allergener}</p>${naering}
-       ${s.h >= 30 ? `<p class="oppb">${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""}</p>` : ""}</div>`;
+       ${s.h >= 30 ? `<p class="oppb">${oppb}${p.opprinnelse ? " " + p.opprinnelse + "." : ""}</p>` : ""}${stempel(id + gram + "l").replace('class="stempel"', 'class="stempel s4"')}</div>`;
   const M = { hoy: 4, mid: 3.5, lav: 3, stripe: 2.5 }[k]; // one margin for every edge
   /* «Rundt glasset» grid: the jar is read from four sides. Front = the label's centre, opposite the seam.
      Two columns mirror each other round the seam: same width, same distance from the strip, same top line,
@@ -205,6 +205,7 @@ b{font-weight:700}
 .kh .eanr .ean{position:absolute;left:50%;top:50%;width:${EW}mm;height:${EH}mm;transform:translate(-50%,-50%) rotate(-90deg)}
 .kh .tlf{position:relative;flex:1 1 auto;display:flex;flex-direction:column;overflow:visible}
 .tlfbody{flex:1;display:flex;flex-direction:column}.tlf ul,.tlf .batch{margin-top:auto}
+.stempel.s4{width:${s.h < 30 ? 8.5 : 11}mm;right:-${s.h < 30 ? 9.5 : 12.5}mm;bottom:${s.h < 30 ? .4 : 1}mm;transform:rotate(-12deg);opacity:.8;z-index:3}
 .stempel.s3{right:9.5mm;left:auto;top:.8mm;bottom:auto;width:11mm;transform:rotate(10deg);z-index:4;opacity:.72}
 .kh > .ean{position:relative;flex:none;width:${EW}mm;align-self:stretch}
 .mitte{left:${c}mm}
