@@ -79,7 +79,7 @@ Weight: script about 43 KB compressed (map included), plus 27 KB for Helt nøtta
 ```
 npm install
 npm run build       # the globe
-npm run carousel    # the Insta slides (put Recoleta-Bold.woff2/.otf in fonts-local/ – never committed, it's licensed)
+npm run carousel    # the Insta slides (needs fonts-local/Recoleta-SemiBold.otf – see CLAUDE.md; never committed, it's licensed)
 ```
 
 ## Nye glass (Nov 2026): Kastanjetta and Hjernetrim, product hero, missing art
