@@ -24,6 +24,8 @@
 .section-produkt-hero.nan-pu[data-nan-blekk="lys"] .section-produkt-hero_text,
 .section-produkt-hero.nan-pu[data-nan-blekk="lys"] .section-produkt-hero_text *:not(.nan-kjop_add) { color: #fbf7f3; }
 .section-produkt-hero.nan-pu[data-nan-blekk="lys"] .section-produkt-hero_text a:focus-visible { outline-color: #fbf7f3; }
+/* a light sky behind a dark world's cream ink (desktop): the world ink prints brown-darkest, the jar's own shadow stays */
+.section-produkt-hero.nan-pu[data-nan-blekk="mork"] { --_verdener---verden-tekst: #1b1108; --w-ink: #1b1108; }
 @media (max-width: 767px) {
   /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
      It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */

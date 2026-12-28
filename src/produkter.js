@@ -217,6 +217,12 @@ export const PRODUKTER = {
     aksent: "#7FA233",
     // the full spine since 28 Dec: the sourced copy is in the Produktunivers CMS (approved by Lego 28 Dec, «Approve both»).
     // skapning has no copy yet: its empty source hides it
+    // same ornaments as Cashewdrøm (28 Dec): the base's 14 hours on stone, the plate in the jar's dark step so it reads on the
+    // world band, and loose matcha on the recipe sheet. Section figures wait for new art
+    pynt: {
+      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"] } },
+      strø: { src: "assets/nan-ill-matcha-160.webp", i: { oppskrift: 3 } },
+    },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
     himmel: "linear-gradient(180deg, #dce3d2 0%, #e9ecdf 55%, #f2f1e6 100%)",
@@ -249,6 +255,12 @@ export const PRODUKTER = {
     lys: "midt på dagen",
     aksent: "#E2506E",
     // the full spine since 28 Dec, as matcha (copy approved by Lego 28 Dec); skapning hides on its empty source
+    // same ornaments as Cashewdrøm (28 Dec): the base's 14 hours on stone, the plate in the jar's dark step so it reads on the
+    // world band, and loose jordbær on the recipe sheet. Section figures wait for new art
+    pynt: {
+      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#b54058", krever: ["rundt 14 timer"] } },
+      strø: { src: "assets/nan-ill-jordbaer-160.webp", i: { oppskrift: 3 } },
+    },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
     himmel: "linear-gradient(180deg, #8ccde6 0%, #bfe2ef 55%, #eaf6fa 100%)",

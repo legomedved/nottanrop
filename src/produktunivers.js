@@ -189,8 +189,26 @@ export function heroBlekk(section, cfg) {
   const hex = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/gi) || [];
   const ls = hex.map((h) => lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
   const l = ls.length ? ls.reduce((x, y) => x + y, 0) / ls.length : null;
-  if (l !== null && l < 0.185 && himmelBak(section, cfg)) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
+  if (l !== null && l < 0.185 && himmelBak(section, cfg)) { section.setAttribute("data-nan-blekk", "lys"); return l; }
+  section.removeAttribute("data-nan-blekk");
+  // the other way round (28 Dec, Cashewdrøm Jordbær): a dark world (pink) gives the template a cream ink, which reads
+  // on the phone's pink band but not on a light sky. Where the stage covers the text and the sky is light, and the
+  // template's ink measures light, the hero prints brown. Jars whose template ink is already dark are left alone.
+  const label = section.querySelector(".nan-kjop_label");
+  // the buy block can arrive after the hero (webflow/butikk): measure again once it is there
+  if (!label && !section.__nanVent && typeof MutationObserver !== "undefined") {
+    section.__nanVent = new MutationObserver(() => { if (section.querySelector(".nan-kjop_label")) { section.__nanVent.disconnect(); heroBlekk(section, cfg); } });
+    section.__nanVent.observe(section, { childList: true, subtree: true });
+  }
+  const blekkL = label ? lysstyrke(getComputedStyle(label).color) : null;
+  if (l !== null && l >= 0.185 && blekkL !== null && blekkL > 0.5 && dekker(section)) section.setAttribute("data-nan-blekk", "mork");
   return l;
+}
+function dekker(section) {
+  const stage = section.querySelector(".nan-pu-stage"), text = section.querySelector(".section-produkt-hero_text");
+  if (!stage || !text || !section.isConnected) return false;
+  const s = stage.getBoundingClientRect(), t = text.getBoundingClientRect();
+  return s.top <= t.top + 1 && s.bottom >= t.bottom - 1 && s.left <= t.left + 1 && s.right >= t.right - 1;
 }
 
 // Dagklokka: the clock (the "time" slot) leaves the top of the spine and sits directly above the related products, so the
