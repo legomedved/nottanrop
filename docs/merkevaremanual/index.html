@@ -3264,7 +3264,7 @@ document.getElementById("cons").innerHTML=cons.map(c=>`<li><div><b>${c[0]}</b>${
 const fam=[
  ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsmør, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasselnøttpålegg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem som stjeler showet.","#7f8f2c","utkast, ikke godkjent 28.12"]]],
  ["Cashew-kokos","Gledespakke Cashew & Kokos",[["Cashewdrøm","","Cashew-kokoskrem som redder dagen.","#4f8f80","Lego"],["Cashewdrøm","matcha","Cashew-kokoskrem med matcha for stille morgener.","#5f8a1f","Lego 28.12"],["Cashewdrøm","jordbær","Cashew-kokoskrem med jordbær som smaker juli.","#c8385a","Lego 28.12"]]],
- ["Nye smaker 2026","familienavn åpent",[["Hjernetrim","","Valnøttsmør for lange tanker.","#2f4b6e","Lego 28.12: «Keep it, it's a joke», ordlek, ikke helsepåstand"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","Lego 28.12"],["Solbærskyss","","Mandelkrem med solbær som smaker august.","#7a2e68","utkast, ikke godkjent 28.12"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
+ ["Nye smaker 2026","familienavn åpent",[["Hjernetrim","","Valnøttsmør for lange tanker.","#2f4b6e","Lego 28.12: «Keep it, it's a joke», ordlek, ikke helsepåstand"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","Lego 28.12"],["Solbærskyss","","Mandelkrem med solbær, hele veien hjem.","#7a2e68","Lego 28.12: «… hele veien hjem»"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
 ];
 document.getElementById("fam").innerHTML=fam.map(f=>`<div><h3>${f[0]} <small>${f[1]}</small></h3><div class="flav">${f[2].map(x=>`<div class="fl" style="background:${x[3]}"><b>${x[0]}</b>${x[1]?`<i>${x[1]}</i>`:""}<p>${x[2]}</p><small>tagline: ${x[4]}</small></div>`).join("")}</div></div>`).join("");
 const jars=[["120 g",25.5,69,0],["250 g",39.5,85.5,1],["400 g",63,85.5,1],["700 g",123.5,85.5,0]];
@@ -4739,6 +4739,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Solbærskyss: «Mandelkrem med solbær, hele veien hjem.» (Lego). Pistasjel: flere utkast ønsket."],
  ["28.12.2026","Runde 27: Lego endrer frakten 1. januar. Hjernetrim beholdes som ordlek. Teksten på forseglingen er godkjent. Taglinene for jordbær, matcha og Chillimangaro er godkjent. Pistasjel og Solbærskyss trenger nye."],
  ["28.12.2026","v9 rendret: 70 glassetiketter, 12 gavepakker, lokketikett Ø55 for alle lokk, poststempel C, Solbærskyss på etiketten. Emballasjesystem-lerretet er oppdatert. Strekkoder mangler."],
  ["28.12.2026","Frakt: 99 kr fast per ordre fra januar (Lego)."],

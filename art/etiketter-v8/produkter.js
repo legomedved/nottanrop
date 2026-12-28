@@ -100,7 +100,7 @@ module.exports = {
     sticker: "mango",
   },
   solbaer: {
-    navn: "Solbærskyss", betegnelse: "Mandelkrem med solbær som smaker august.",
+    navn: "Solbærskyss", betegnelse: "Mandelkrem med solbær, hele veien hjem.",
     key: "#4e1a41", plate: "#d9a9cc", aksent: "#7a2e68",
     tid: ["Kveld", "Sensommer"],
     ingredienser: "Hvite <b>mandler</b> (45 %), kakaosmør, rørsukker, frysetørket solbær (12 %), bourbonvanilje, havsalt.",

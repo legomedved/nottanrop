@@ -153,7 +153,7 @@ document.getElementById("cons").innerHTML=cons.map(c=>`<li><div><b>${c[0]}</b>${
 const fam=[
  ["Klassikerne","Gledespakke Klassikere",[["Mandelykke","","100% mandelsm\u00f8r, 0% tull.","#e0661c","Lego"],["Sunntella","","Hasseln\u00f8ttp\u00e5legg uten drama.","#d23a2c","Lego"],["Pistasjel","","Pistasjkrem som stjeler showet.","#7f8f2c","utkast, ikke godkjent 28.12"]]],
  ["Cashew-kokos","Gledespakke Cashew & Kokos",[["Cashewdr\u00f8m","","Cashew-kokoskrem som redder dagen.","#4f8f80","Lego"],["Cashewdr\u00f8m","matcha","Cashew-kokoskrem med matcha for stille morgener.","#5f8a1f","Lego 28.12"],["Cashewdr\u00f8m","jordb\u00e6r","Cashew-kokoskrem med jordb\u00e6r som smaker juli.","#c8385a","Lego 28.12"]]],
- ["Nye smaker 2026","familienavn \u00e5pent",[["Hjernetrim","","Valn\u00f8ttsm\u00f8r for lange tanker.","#2f4b6e","Lego 28.12: \u00abKeep it, it's a joke\u00bb, ordlek, ikke helsep\u00e5stand"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","Lego 28.12"],["Solb\u00e6rskyss","","Mandelkrem med solb\u00e6r som smaker august.","#7a2e68","utkast, ikke godkjent 28.12"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
+ ["Nye smaker 2026","familienavn \u00e5pent",[["Hjernetrim","","Valn\u00f8ttsm\u00f8r for lange tanker.","#2f4b6e","Lego 28.12: \u00abKeep it, it's a joke\u00bb, ordlek, ikke helsep\u00e5stand"],["Chillimangaro","","Mandelkrem med mango og chili som biter tilbake.","#d9841a","Lego 28.12"],["Solb\u00e6rskyss","","Mandelkrem med solb\u00e6r, hele veien hjem.","#7a2e68","Lego 28.12: \u00ab\u2026 hele veien hjem\u00bb"],["Kastanjetta","","Kastanjekrem som holder takten.","#9a4a2c","fra etiketten"]]]
 ];
 document.getElementById("fam").innerHTML=fam.map(f=>`<div><h3>${f[0]} <small>${f[1]}</small></h3><div class="flav">${f[2].map(x=>`<div class="fl" style="background:${x[3]}"><b>${x[0]}</b>${x[1]?`<i>${x[1]}</i>`:""}<p>${x[2]}</p><small>tagline: ${x[4]}</small></div>`).join("")}</div></div>`).join("");
 const jars=[["120 g",25.5,69,0],["250 g",39.5,85.5,1],["400 g",63,85.5,1],["700 g",123.5,85.5,0]];
@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Solb\u00e6rskyss: \u00abMandelkrem med solb\u00e6r, hele veien hjem.\u00bb (Lego). Pistasjel: flere utkast \u00f8nsket."],
  ["28.12.2026","Runde 27: Lego endrer frakten 1. januar. Hjernetrim beholdes som ordlek. Teksten p\u00e5 forseglingen er godkjent. Taglinene for jordb\u00e6r, matcha og Chillimangaro er godkjent. Pistasjel og Solb\u00e6rskyss trenger nye."],
  ["28.12.2026","v9 rendret: 70 glassetiketter, 12 gavepakker, lokketikett \u00d855 for alle lokk, poststempel C, Solb\u00e6rskyss p\u00e5 etiketten. Emballasjesystem-lerretet er oppdatert. Strekkoder mangler."],
  ["28.12.2026","Frakt: 99 kr fast per ordre fra januar (Lego)."],
