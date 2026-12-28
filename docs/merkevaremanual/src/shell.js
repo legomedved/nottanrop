@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Frakt: forslag 99 kr fast, ut fra Postens priser for 2027 (Norgespakke liten 78 kr). Lego bestemmer."],
  ["28.12.2026","Runde 26: v9 rendres nå med tomt strekkodefelt, flyplasspakken er 3 × 120 g, Claude regner ut fast frakt, big bump når produktsidene er godkjent."],
  ["28.12.2026","Poststempel C: stedet over, «LAGET FOR HÅND · EST. 2025» under, midtstilt. Ligger i etikettmotoren."],
  ["28.12.2026","EST. 2025: lite, inne i poststempelet, på alle etiketter."],
