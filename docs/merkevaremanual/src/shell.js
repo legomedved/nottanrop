@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Nytt CMS-felt «kilde» på anmeldelser. Hedda og Lukas: Google. Resten venter."],
  ["28.12.2026","«Google» tilbake på Heddas anmeldelseskort (bekreftet av Lego)."],
  ["28.12.2026","Anmeldelseskortene på nettbrett: én forskjøvet kolonne, ingen overlapp."],
  ["28.12.2026","Anmeldelseskortene har ikke lenger kursiv: rett DM Sans med brun strek over. Det lange kortet har fått plass."],
