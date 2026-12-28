@@ -217,5 +217,5 @@
   // and the site footer block is full. Home and /produkter load it as a page script.
   if(/^\/produ[ck]t\//.test(location.pathname) && !D.getElementById('nan-hk')){ var hk=D.createElement('script'); hk.id='nan-hk'; hk.defer=true; hk.crossOrigin='anonymous';
     hk.src='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@b29a832c4a3a6cc505331b1a4576d884d7928fc5/webflow/site/hyllekort.js';
-    hk.integrity='sha384-NWvuaIQr9SY98mRw9A70Uq723mHlW6QBirtThYzarGJYyvaOZxFEUTy+U41gps/c'; (D.head||D.documentElement).appendChild(hk); }
+    hk.integrity='sha384-NZmmECkCM4UGornblL/tt3p6eH3nGHgoeIF30uWMCAiPHlM5SQNo8XyBBDNnCovG'; (D.head||D.documentElement).appendChild(hk); }
 })();
