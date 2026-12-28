@@ -222,7 +222,7 @@ export const PRODUKTER = {
     pynt: {
       // the bar under the dial: «Rundt to prosent av glasset» (approved copy, 28 Dec; art brief kunstbrief-jordbaer-matcha.md)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"],
-        andel: { prosent: 2, farge: "#7fa233", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } } },
+        andel: { prosent: 2, farge: "#4f5c1e", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } } },
       strø: { src: "assets/nan-ill-matcha-160.webp", i: { oppskrift: 3 } },
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
