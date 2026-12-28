@@ -184,3 +184,5 @@ Until then `/product/sunntella` and `/product/mandelykke` still show the old cop
 All sources were read in full on 3 Dec 2026 (curl; the key quotes checked a second time). The environment's network
 was widened for this (Lovdata, EUR-Lex, Mattilsynet, Debio, PubMed, UC ANR, USDA and a few more). Still unreadable from
 here: the Almond Board (almonds.org), ScienceDirect, water.ca.gov and USGS. Nothing from them is used.
+
+> 29 Dec 2026: Lego chose «Keep the iskiosk» — «gammel iskiosk» in Text 2 and in the nut-clock line stays, as an approved exception to the no-kiosk rule.
