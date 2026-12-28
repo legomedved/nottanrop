@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Produktsider på staging: jordbær og matcha har heroscene og hele ryggraden (tekst fra CMS). Matcha: tefelt under skyggeduk i morgentåke. Etikettmotorens panoramaer flyttet til Drive; repoet er under 50 MB."],
  ["28.12.2026","Lego godkjente teksten for jordbær og matcha. Neste: heroscene for hver av dem."],
  ["28.12.2026","Produktunivers: utkast til tekst for Cashewdrøm med jordbær og med matcha, som kladd i Webflow. Kilder: SNL (jordbær), Wikipedia (matcha), USAs arbeidsdepartement (cashew). Venter på Lego."],
  ["28.12.2026","Pristabellen godkjent. 120 g lagt inn i Shopify for seks smaker, skjult til de har lager. 100 g blir gammel størrelse. Kjøpeboksen 1.7.0 på staging."],

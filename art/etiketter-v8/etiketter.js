@@ -270,7 +270,7 @@ ${(k === "stripe" && !S250) || FB ? "" : `<div class="pill">${p.tid.join(" · ")
   const HC = {}; // no card band any more: taller labels let the cards keep their natural height
   for (const [id, p] of Object.entries(P)) {
     if (only.length && !only.includes(id)) continue;
-    if (!fs.existsSync(path.join(DIR, "scener", `${id}.webp`))) { made.push(`${id}: scene mangler (scener/${id}.webp)`); continue; }
+    if (!fs.existsSync(path.join(DIR, "scener", `${id}.webp`))) { made.push(`${id}: scene mangler (scener/${id}.webp; hent fra Drive, se scener.json)`); continue; }
     for (const gram of sizes) {
       const s = STR[gram];
       const pg = await b.newPage({ viewport: { width: Math.round(s.b * PX), height: Math.round(s.h * PX) }, deviceScaleFactor: 300 / 96 });

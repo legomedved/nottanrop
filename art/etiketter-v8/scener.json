@@ -1,0 +1,18 @@
+{
+  "merknad": "The label engine's scene panoramas moved to Google Drive on 28.12.2026 (Lego: «Move them to Drive»), to keep the repo under jsDelivr's 50 MB limit. Folder: «& nan - Nøttanrop / Kunstprøver fra repoet (flyttet 28.12.2026) / etiketter-v8-scener (flyttet 28.12.2026)», id 17ODNb0FQYbuokn2qfstvgjaS2vRVIe7X. Before rendering, download them into art/etiketter-v8/scener/ (git-ignored). Git history up to commit 513b7e9 also holds them.",
+  "mappe": "17ODNb0FQYbuokn2qfstvgjaS2vRVIe7X",
+  "filer": {
+    "cashewdrom.webp": { "drive": "1fWzHRskWWFXfjFYXSFn1xCYjwrW4F2Kp", "bytes": 1790970, "sha256": "4a2aa2d950acfd5d00e3c5e2ec6fb2c80e3b2c6868bec36c514f0152db87dde3" },
+    "chillimangaro.webp": { "drive": "1WzDDw_SceZjfKJ5UNuAMLghgb-9sSp11", "bytes": 1663796, "sha256": "5bb291974e86fb4881009f40ce9dc543199e376c427c9f03847058ad1f287594" },
+    "gave-cashew.webp": { "drive": "1IVdIqSUNgLMA_ipXtxVaUtV7_N_dvyOI", "bytes": 1835864, "sha256": "c438ff453faf9ab010b63dd786ca91f9afc923e8b2d67dbb74a2316026b83014" },
+    "gave-klassikere.webp": { "drive": "1ECn4Z21AhVns_JAU7qONuZEfayupNuJR", "bytes": 1792810, "sha256": "071322dc3729b60ef3aa38b91a2846ee5f6baa9cb08715ef9e776bc8f3c40a48" },
+    "hjernetrim.webp": { "drive": "1-NxJlUkcV2IHPcASceqYTxNeQzkpUoP7", "bytes": 1806900, "sha256": "9aa152e7b385402e4d946b11adf9a690def8fe7903f910497f5e4c38cf2ee2e5" },
+    "jordbaer.webp": { "drive": "1EE8qZMs48cWE3jor7MVMsVrfpnuBGqlM", "bytes": 1625362, "sha256": "0e71aed93d052ff870b1403d127cf27e21e2f8e4a62def54e402cd45a34facb5" },
+    "kastanjetta.webp": { "drive": "1rw83Mar2ZjMNJ2EEQ9m7GUwyzlgSPwuK", "bytes": 1839434, "sha256": "ce4c5785722dc003696bc3d411854d1b284c5b403d30ef59f3e0fcd4d6254ae5" },
+    "mandelykke.webp": { "drive": "1lToS8n69J8eIxcSFxEOiibdWkNB-CNpn", "bytes": 1624410, "sha256": "1d3b6cdd77454fa0d2634800de33ef0ca02e74e190527a4128d55b3e06d4b6d1" },
+    "matcha.webp": { "drive": "1O19b2mLps8mGjHIjTnOV86YBSVm2KkRN", "bytes": 1510170, "sha256": "bbb48043685ee214557480becdbb787a2b5da89a4af938d2ed3266b8d3dfe1b8" },
+    "pistasjel.webp": { "drive": "1u5SRfEhx-T5N-kSDXzJ7fKjeVJ0SPA5t", "bytes": 1436088, "sha256": "f07993fa2423af1670c85190cf4b5a6103615df126f60134af0bbcff6a0da68e" },
+    "solbaer.webp": { "drive": "1152QD3POZLT0Zmc6znqIQwZUxVbOJP4A", "bytes": 1681848, "sha256": "9cc9fbcda4be763a24c42f33868d750ccbf828c95570655b765554fd39da7394" },
+    "sunntella.webp": { "drive": "1H-OXnTSQy6RHQbJ52ePkf5VFwOOClzl5", "bytes": 1655714, "sha256": "21d80512d9322a25b2f5c9203b371f7386a29b96c8844c80dc770ecc6fb7ecba" }
+  }
+}

@@ -17,14 +17,15 @@ export function finalFrame(layers, cfg) {
 }
 
 export function ryddLost(stage) {
-  stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel").forEach((n) => n.remove());
+  stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp").forEach((n) => n.remove());
 }
 
 function el(cls, parent) { const n = document.createElement("div"); n.className = cls; parent.appendChild(n); return n; }
 
 /* «agner» (Mandelykke): roasted almonds tumble in from above, on the upper-left (light) side, and land by the jar; their skins and
    chaff lift away to the upper right; the almonds go into the jar; the Nesodden plate slides into register
-   over California; Helt Nøtta flies in with his parcel. Returns a paused timeline: call .play(). */
+   over California; Helt Nøtta leaps in from the right (the way he faces) and lands on his branch, which dips and springs back.
+   Returns a paused timeline: call .play(). */
 function agner(stage, layers, cfg, opts) {
   const gsap = window.gsap;
   const W = stage.clientWidth, H = stage.clientHeight;
@@ -36,7 +37,8 @@ function agner(stage, layers, cfg, opts) {
 
   // start state: plates apart, hero outside the window, jar settling
   gsap.set(layers.fjordplate, { x: rest[0] + 14, y: rest[1] - 10 });
-  gsap.set(layers.heltnotta, { x: -W * 0.3, y: H * 0.04, opacity: 0 });
+  gsap.set(layers.heltnotta, { opacity: 0 });
+  const hopp = cfg.hopp && layers.heltnotta && layers.grein ? hoppInn(stage, layers, cfg, opts, W) : null;
   gsap.set(layers.glass, { y: 8, scale: 0.97, transformOrigin: "50% 100%" });
   tl.to(layers.glass, { y: 0, scale: 1, duration: 0.6, ease: "back.out(2)" }, 0.1);
 
@@ -66,9 +68,38 @@ function agner(stage, layers, cfg, opts) {
   }
 
   // the two places register into one picture
-  tl.to(layers.fjordplate, { x: rest[0], y: rest[1], duration: 0.7, ease: "back.out(2.4)" }, 1.55)
-    .to(layers.heltnotta, { x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power2.out" }, 1.75);
+  tl.to(layers.fjordplate, { x: rest[0], y: rest[1], duration: 0.7, ease: "back.out(2.4)" }, 1.55);
+  if (hopp) hopp(tl, 1.75);
+  else tl.to(layers.heltnotta, { opacity: 1, duration: 0.4 }, 1.75);
   return tl;
+}
+
+/* The leap: the jump picture sits in the plate beside the layers (z 3: behind the room, so the window frames him), starts
+   past the right edge of the window, arcs over and lands just above the branch; then the standing figure takes over with a
+   small squash, and the branch dips from its thick right end and springs back. All in px of the figure's box. */
+function hoppInn(stage, layers, cfg, opts, W) {
+  const gsap = window.gsap, fig = layers.heltnotta, plate = fig.parentNode;
+  const bw = fig.offsetWidth, bh = fig.offsetHeight, bx = fig.offsetLeft, by = fig.offsetTop;
+  const w = bw * cfg.hopp.w / 640, h = w * cfg.hopp.h / cfg.hopp.w;
+  const n = document.createElement("div");
+  n.className = "nan-pu-hopp";
+  n.style.cssText = `position:absolute;left:${bx + bw * 0.11}px;top:${by + bh * 0.09}px;width:${w}px;height:${h}px;z-index:3;` +
+    `background:url(${opts.base}${cfg.hopp.src}) center / contain no-repeat;opacity:0;will-change:transform`;
+  plate.appendChild(n);
+  const fra = Math.max(W * 0.35, bw * 1.6);
+  gsap.set(n, { x: fra, y: -bh * 0.15 });
+  return (tl, at) => {
+    const fly = 0.75;
+    tl.set(n, { opacity: 1 }, at)
+      .to(n, { x: 0, duration: fly, ease: "power1.out" }, at)
+      .to(n, { keyframes: [{ y: -bh * 0.4, duration: fly * 0.45, ease: "power2.out" }, { y: 0, duration: fly * 0.55, ease: "power2.in" }] }, at)
+      .set(n, { opacity: 0 }, at + fly)
+      .set(fig, { opacity: 1, scaleY: 0.9, scaleX: 1.04, y: bh * 0.02, transformOrigin: "50% 92%" }, at + fly)
+      .to(fig, { scaleY: 1, scaleX: 1, y: 0, duration: 0.45, ease: "back.out(3)" }, at + fly)
+      .fromTo(layers.grein, { rotation: 0, transformOrigin: "100% 80%" }, { keyframes: [{ rotation: -2.2, duration: 0.12, ease: "power2.out" },
+        { rotation: 0, duration: 0.7, ease: "elastic.out(1.1, 0.35)" }] }, at + fly)
+      .add(() => n.remove(), at + fly + 0.05);
+  };
 }
 
 export const AAPNINGER = { agner };

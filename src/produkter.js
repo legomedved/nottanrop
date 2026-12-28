@@ -5,10 +5,16 @@
 
   format: the art's width/height per crop. The art sits on a plate of that format that covers the hero
   (like object-fit: cover), anchored at fokus [x%, y%].
+  himmel (optional): the hero's CSS background, so the text has its world's colour before (or without) the art.
   Layer: { id, src (relative to the repo root), z, box: [x, y, w, h] in % of the plate, fit: "contain" | "cover", blend?: CSS mix-blend-mode for an overprinted ink plate }
   id "glass" is the jar. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
 */
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
+const S = "assets/produktunivers/sunntella/nan-hero-sunntella-";
+const C = "assets/produktunivers/cashewdrom/nan-hero-cashewdrom-";
+const P = "assets/produktunivers/pistasjel/nan-hero-pistasjel-";
+const M = "assets/produktunivers/cashewdrom-med-matcha/nan-hero-matcha-";
+const J = "assets/produktunivers/cashewdrom-med-jordbaer/nan-hero-jordbaer-";
 
 export const PRODUKTER = {
   mandelykke: {
@@ -19,29 +25,248 @@ export const PRODUKTER = {
     aksent: "#FF7A2A",
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: "agner",
+    // Helt Nøtta mid-leap (Lego picked a separate jump pose, 15 Dec; Magnific LwEJwYtswO, cut out N2LGnh36D9): the opening
+    // loads it and jumps him in from the right, the way he faces, onto the branch. w/h: the picture's pixels, drawn at
+    // the same scale as the standing figure (640 px canvas)
+    hopp: { src: H + "hopp.webp", w: 615, h: 347 },
     // plates that stay a little out of register at rest (px), like every printed asset
     hvile: { fjordplate: [2, 1.5] },
-    alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet.",
+    alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet, der Helt Nøtta holder utkikk fra en mandelgrein.",
     // the room with an empty window; behind it California, the Nesodden line plate overprinted in one aqua ink (multiply),
     // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is the new 400 g jar (Bricol Organic 0.41, 85.4 x 94.5 mm,
     // T.O. 82 Deep lid) redrawn in print style with the newest label and the real logo laid in; sized against the bread slice (85 mm vs ~110 mm).
-    // Weight: the mobile crop's layers total about 290 KB (budget 350).
+    // Weight: the mobile crop's layers total about 349 KB (budget 350; 5 Dec, with the tree, alpha planes at quality 50).
     format: { desktop: 1344 / 752, mobil: 752 / 1546 },
     fokus: { desktop: [20, 50], mobil: [50, 100] },
+    // the spine's ornaments (src/pynt.js; Lego 5 Dec). Every figure's numbers are the copy's own (docs/produktunivers/
+    // mandelykke-tekst.md, sourced there); krever: the phrases the figure is drawn from, so it hides if the copy changes
+    pynt: {
+      gren: "assets/produktunivers/mandelykke/nan-pynt-mandelgren.webp",
+      grener: [{ fra: "felt", til: "skapning", side: "h" }, { fra: "skygge", til: "oppskrift", side: "v" }],
+      grafikk: {
+        felt: { type: "halvparten", krever: ["over halvparten av verdens mandler"] },
+        skapning: { type: "bilde", src: "assets/produktunivers/mandelykke/nan-ill-honningbie-480.webp", src2x: "assets/produktunivers/mandelykke/nan-ill-honningbie-780.webp", bredde: 480, hoyde: 460, krever: ["bier"] },
+        prosess: { type: "timer", timer: 11, krever: ["elleve timer", "om natten"] },
+        skygge: { type: "vann", meter: [1.4, 1.5], vekst: 79, aar: [2010, 2019], krever: ["1,4 til 1,5 meter vann i året", "fra 2010 til 2019", "79 prosent"] },
+        // guest slippers waiting on a rag rug by the door (Lego and Jakob picked B2, 6 Dec; Magnific DoNM79epcl, cut out
+        // JNq6WtaOq4): the visit you bring the jar to, so it rides on Lego's heading «Ta med et glass»
+        gave: { type: "bilde", src: "assets/produktunivers/mandelykke/nan-ill-gjestetofler-480.webp", src2x: "assets/produktunivers/mandelykke/nan-ill-gjestetofler-780.webp", bredde: 480, hoyde: 481, krever: ["ta med et glass"] },
+      },
+      // Lego, 5 Dec: "less repetition in almonds, bring something new instead of the bottom almonds" → none in Gave now
+      strø: { src: "assets/nan-ill-mandel-160.webp", i: { oppskrift: 3 } },
+    },
     lag: {
       desktop: [
         { id: "california", src: H + "california-desktop.webp", z: 1, box: [53.5, -1, 42.8, 57.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [53.5, -3, 42.8, 30.5], fit: "cover", blend: "multiply" },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [82, 9, 7, 8.83] },
+        // the near almond tree (Lego, 5 Dec: "he flies on a branch to the middle of the window"): its bough runs in behind the
+        // centre post at the branch's height, so Helt Nøtta's branch has a tree to grow from; warmed to the dusk light
+        { id: "tre", src: H + "tre.webp", z: 3, box: [74.78, 27.2, 18.29, 49.0] },
+        // the lookout (Lego, 4 Dec): his almond branch tucks in behind the centre post, below the nav. Branch and figure are
+        // two layers on one canvas (Lego, 15 Dec: "separate him from the branch"), so the opening can land him on it
+        { id: "grein", src: H + "grein.webp", z: 3, box: [61, 30.4, 14, 16.81] },
+        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] },
         { id: "rom", src: H + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [67.65, 52.5, 11.7, 28.5] },
       ],
       mobil: [
         { id: "california", src: H + "california-mobil.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [16, 42.4, 68.6, 13.3], fit: "cover", blend: "multiply" },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [62, 45, 14, 4.8] },
+        { id: "tre", src: H + "tre.webp", z: 3, box: [50, 43.79, 35.37, 25.87] }, // trunk runs down through both right panes
+        { id: "grein", src: H + "grein.webp", z: 3, box: [24, 45.6, 26, 8.5] },
+        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass.webp", z: 5, box: [44.75, 72.4, 20.5, 13.6] },
+      ],
+    },
+  },
+  sunntella: {
+    slug: "sunntella",
+    navn: "Sunntella",
+    time: "sondag-morgen",
+    lys: "morgen",
+    aksent: "#E23C2E",
+    // the world band (prosess) in red-dark: on the brand red neither ink reaches 4.5:1 (brown 4.4, cream 3.9)
+    verdenMoerk: "#b43024",
+    // ornaments from the copy (docs/produktunivers/sunntella-tekst.md): the 24 hours on stone, and loose hazelnuts on the
+    // recipe sheet. No branch and no section figures yet: those need new art (a hazel branch, the nøttekråke)
+    pynt: {
+      grafikk: { prosess: { type: "timer", timer: 24, natt: false, plate: "#e23c2e", krever: ["rundt 24 timer"] } },
+      strø: { src: "assets/nan-ill-hasselnott-160.webp", i: { oppskrift: 3 } },
+    },
+    // the spec's slots (5.4). Until the jar has its Produktunivers CMS item (copy approved by Lego), the page keeps the
+    // template's own sections instead (UTEN_UNIVERS in produktunivers.js)
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    // the opening (the jar printing itself plate by plate, by recipe share) is not built yet: final frame until then
+    aapning: null,
+    hvile: { fjordplate: [2, 1.5] },
+    himmel: "linear-gradient(180deg, #f58a6b 0%, #f47052 55%, #e25a3c 100%)",
+    alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. Helt Nøtta knekker en hasselnøtt i vinduskarmen. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
+    // sketch R2, approved by Lego 3 Dec. The room (wall coral, table brick) with the window keyed out; behind it the Black Sea
+    // hazel slopes, and over them the same Nesodden line plate as Mandelykke, in one aqua ink (multiply): home over the origin.
+    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is the Mandelykke 400 g jar redrawn as Sunntella; its label
+    // is inferred from the Mandelykke label (the new Sunntella label has not been seen): swap when it has.
+    // Weight: the mobile crop's layers total about 340 KB (budget 350).
+    // desktop: the room was widened (3 Dec) so the text column sits on bare wall at every width, as on Mandelykke: the
+    // window and table take the right ~55 %, anchored right (fokus x 100) and to the top (y 0, Helt Nøtta clear of the nav)
+    format: { desktop: 1600 / 1049, mobil: 752 / 1546 },
+    fokus: { desktop: [100, 0], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "svartehavet", src: S + "svartehavet-desktop.webp", z: 1, box: [66, -1, 31.6, 52.5], fit: "cover" },
+        { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [66, -1, 31.6, 33], fit: "cover", blend: "multiply" },
+        { id: "rom", src: S + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        // Sunday morning (Lego, 4 Dec: each jar's hour gets its action): he sits on the sill, cracking a hazelnut
+        { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [60.6, 42.2, 6.5, 9.8] },
+        { id: "glass", src: S + "glass.webp", z: 5, box: [74.1, 48.7, 9.9, 15.6] },
+      ],
+      mobil: [
+        { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
+        { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
+        { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
+        { id: "glass", src: S + "glass.webp", z: 5, box: [47, 63.5, 23, 16.6] },
+      ],
+    },
+  },
+  cashewdrom: {
+    slug: "cashewdrom",
+    navn: "Cashewdrøm",
+    time: "klokka-to",
+    lys: "natt",
+    aksent: "#98B8AF",
+    // ornaments from the copy (docs/produktunivers/cashewdrom-tekst.md): the 14 hours on stone in the jar's aqua, and
+    // loose cashews on the recipe sheet. Section figures wait for new art
+    pynt: {
+      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#98b8af", krever: ["rundt 14 timer"] } },
+      strø: { src: "assets/nan-ill-cashew-160.webp", i: { oppskrift: 3 } },
+    },
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    aapning: null,
+    hvile: { fjordplate: [2, 1.5] },
+    // the room's wall after its recolour (5 Dec, Lego: the navy was too dark and off-brand; of teal and aqua he chose
+    // "cashewdrøm aqua, like coconut"): Cashewdrøm's own aqua ramp (#394541, #4c5c57), kept dark enough that the
+    // cream text holds 4.5:1 on it
+    himmel: "linear-gradient(180deg, #2b3634 0%, #394541 60%, #4c5c57 100%)",
+    alt: "Et kjøkken klokka to om natta: skapdøra står på gløtt, et halvtomt glass Cashewdrøm med skjeen i. I vinduet er det allerede morgen i cashewlundene i Vietnam, med Oslofjorden over. Helt Nøtta sover på øverste hylle med en cashew i potene.",
+    // direction A "Natt", chosen by Lego 5 Dec. The room (night-blue wall, pantry ajar) with its window keyed out; behind
+    // it a Vietnamese cashew orchard at eight in the morning (grown in Vietnam, Lego 5 Dec; region not named), and over
+    // it the shared Nesodden line plate reprinted in night ink (multiply): home at two at night over the origin at eight.
+    // Helt Nøtta asleep on the top shelf with a cashew (his day: resting with a nut). The jar is drawn from the real
+    // 230 g label. Weight: the mobile crop's layers total about 334 KB (budget 350).
+    // desktop is about 1.3:1, built in three outpaints of the same room: more bare wall on the left, then a plate rail
+    // and wall above, then the counter's front and its drawers below.
+    // Why: the live shop block (sold-out size plus the preorder box) makes this hero about 1200 px tall at 1280-1440, and
+    // a 2:1 plate cover-fitted to that height pushed the pantry under the text. In the taller plate every scene layer
+    // sits within 0.5 plate-heights of the right edge, clear of the 38 % text column down to 1280. The drawers are for
+    // the hero's bottom drip: it covers them, not the jar. Anchored bottom-right; wide screens crop the plate rail.
+    format: { desktop: 1920 / 1475, mobil: 752 / 1546 },
+    fokus: { desktop: [100, 100], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "vietnam", src: C + "vietnam-desktop.webp", z: 1, box: [80.1, 21.8, 19.9, 46.2], fit: "cover" },
+        { id: "fjordplate", src: C + "fjordplate-natt-desktop.webp", z: 2, box: [80.1, 39.7, 19.9, 10.3], fit: "cover", blend: "multiply" },
+        { id: "rom", src: C + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [65.1, 30.8, 12, 10.46] },
+        { id: "glass", src: C + "glass.webp", z: 5, box: [62.1, 63.7, 8.63, 17.01] },
+      ],
+      mobil: [
+        { id: "vietnam", src: C + "vietnam-mobil.webp", z: 1, box: [59, 40, 41, 40], fit: "cover" },
+        { id: "fjordplate", src: C + "fjordplate-natt-mobil.webp", z: 2, box: [59, 50, 41, 8], fit: "cover", blend: "multiply" },
+        { id: "rom", src: C + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [15, 44.2, 34, 11.07] },
+        { id: "glass", src: C + "glass.webp", z: 5, box: [36, 78.5, 26, 19.16] },
+      ],
+    },
+  },
+  pistasjel: {
+    slug: "pistasjel",
+    navn: "Pistasjel",
+    time: "gyllen-time",
+    lys: "gyllen time",
+    aksent: "#B8BE6E",
+    // ornaments from the copy (docs/produktunivers/pistasjel-tekst.md): loose pistachios on the recipe sheet. No hours on
+    // stone: the copy names none
+    pynt: { strø: { src: "assets/nan-ill-pistasj-160.webp", i: { oppskrift: 3 } } },
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    aapning: null,
+    hvile: { fjordplate: [2, 1.5] },
+    himmel: "linear-gradient(180deg, #674349 0%, #c9603f 22%, #f57d35 45%, #fc9e46 100%)",
+    alt: "Gyllen time på svaberget ved Oslofjorden: Helt Nøtta holder et glass Pistasjel opp mot den lave sola, så det grønne lyser. Ved siden av står en croissant på et emaljefat, med smørkniv og åpne pistasjnøtter. På andre siden av vannet går fjorden over i rader av pistasjtrær i Iran.",
+    // sketch B (Svaberg), final 15 Dec, Lego: «b is better glass». One scene per crop (the sky outpainted for each
+    // shape) with the real lettering printed into the jar's label; the jar is cut from the same art onto its own layer,
+    // pixel on pixel, so the label can be swapped without touching the scene. Mobile layers total about 270 KB.
+    format: { desktop: 1600 / 1232, mobil: 752 / 1544 },
+    fokus: { desktop: [100, 0], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "rom", src: P + "svaberg-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: P + "glass-desktop.webp", z: 5, box: [51.73, 34.15, 11.6, 14.2] },
+      ],
+      mobil: [
+        { id: "rom", src: P + "svaberg-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: P + "glass-mobil.webp", z: 5, box: [15.36, 56.14, 20.71, 9.04] },
+      ],
+    },
+  },
+  "cashewdrom-med-matcha": {
+    slug: "cashewdrom-med-matcha",
+    navn: "Cashewdrøm med matcha",
+    time: "morgentaake",
+    lys: "morgentåke",
+    aksent: "#7FA233",
+    // the full spine since 28 Dec: the sourced copy is in the Produktunivers CMS (approved by Lego 28 Dec, «Approve both»).
+    // skapning has no copy yet: its empty source hides it
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    aapning: null,
+    himmel: "linear-gradient(180deg, #dce3d2 0%, #e9ecdf 55%, #f2f1e6 100%)",
+    alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder et glass Cashewdrøm med matcha. Langt borte ligger tåka over en fjord med en liten holme.",
+    // Lego 28 Dec: «jordbær 15.12., matcha b i dag» (sketch B: the shade cloth over the tea field, Magnific tCM5MYimZJ;
+    // jar redrawn as the approved wide copper-lid Bricol jar and the face set to the canonical s7myK7Ql8e: SyKRj2GUb8).
+    // Replaces 15 Dec's stone mill. Lego 28 Dec: «we should fix it all to morning thing»: the sketch's afternoon is graded to
+    // dawn offline (sage-cream sky, a printed mist band at the horizon; the warm inks of squirrel, cape, jar and bamboo are
+    // masked out, so the jar layer still matches), and the hour stays «morgentåke». Desktop outpainted up and left to open sky for the text (jUF9k2vLD0); mobile is a
+    // portrait crop round Helt Nøtta, outpainted upward, then the cloth above his ears cleared to calm sky (SyKRsKKUb8).
+    // The jar is cut from the same art onto its own layer, pixel on pixel, with the paw left in the room layer: its label
+    // is blank until the final labels land, then only the two glass files change. Mobile layers about 229 KB.
+    format: { desktop: 1600 / 1228, mobil: 752 / 1545 },
+    fokus: { desktop: [100, 100], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "rom", src: M + "morgentaake-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: M + "glass-desktop.webp", z: 5, box: [74.38, 50.41, 7.62, 11.89] },
+      ],
+      mobil: [
+        { id: "rom", src: M + "morgentaake-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: M + "glass-mobil.webp", z: 5, box: [49.6, 63.43, 15.16, 8.87] },
+      ],
+    },
+  },
+  "cashewdrom-med-jordbaer": {
+    slug: "cashewdrom-med-jordbaer",
+    navn: "Cashewdrøm med jordbær",
+    time: "midtsommer-middag",
+    lys: "midt på dagen",
+    aksent: "#E2506E",
+    // the full spine since 28 Dec, as matcha (copy approved by Lego 28 Dec); skapning hides on its empty source
+    slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
+    aapning: null,
+    himmel: "linear-gradient(180deg, #8ccde6 0%, #bfe2ef 55%, #eaf6fa 100%)",
+    alt: "Midtsommer, midt på dagen, på Nesoddferja inn mot Oslo: Helt Nøtta står ved rekka i baugen og holder opp et glass Cashewdrøm med jordbær. Bak ham ligger en vaffel med rosa krem på benken, og over fjorden ser vi Rådhuset.",
+    // sketch B (midsummer noon on the Nesodden ferry, which only sails Nesoddtangen–Oslo), Lego 15 Dec: «jordbær b»; the
+    // lid widened to the jar's diameter («better now»). Built like matcha: desktop outpainted to about 1.3:1 (sky and sea
+    // to the left), mobile outpainted upward to open sky; the source's thin print border is cropped off before each
+    // outpaint, or it shows as a seam. Blank label until the final labels land. Mobile layers about 317 KB.
+    format: { desktop: 1600 / 1229, mobil: 752 / 1555 },
+    fokus: { desktop: [100, 100], mobil: [50, 100] },
+    lag: {
+      desktop: [
+        { id: "rom", src: J + "ferje-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: J + "glass-desktop.webp", z: 5, box: [63.69, 47.27, 8.19, 12.45] },
+      ],
+      mobil: [
+        { id: "rom", src: J + "ferje-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: J + "glass-mobil.webp", z: 5, box: [23.27, 64.76, 17.29, 9.77] },
       ],
     },
   },

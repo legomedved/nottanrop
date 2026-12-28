@@ -7,7 +7,8 @@
       .section-produkt-hero_media img                (the drip sticker: the fallback when there is no config)
     [data-nan-slot="<name>"]                          (the spine's sections; a name outside cfg.slots is hidden)
       [data-nan-kilde="<url>"]                        (on a slot whose fact needs a source: empty = hidden)
-    [data-nan-timer]                                  (an empty element, inside the "time" slot: the day strip is drawn here)
+    [data-nan-timer]                                  (an empty element, inside the "time" slot: the clock, Dagklokka, is drawn here;
+                                                       Nøtteklokka, the living one, behind ?klokke=levende)
     [data-nan-univers="<slug>"]                       (one per item of the "Produktunivers" CMS collection, rendered in a list
                                                        on every product page; holds that jar's spine sections. Only the
                                                        page's own item is kept, its slots are moved into spine order)
@@ -22,6 +23,12 @@ import { PRODUKTER } from "./produkter.js";
 import { TIMER } from "./timer.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
+import { pynt } from "./pynt.js";
+import { monterKlokke } from "./dagklokka.js";
+import { monterNotteklokka } from "./notteklokka.js";
+import { levendeKlokke } from "./notteklokka-tid.js";
+import { aktiv } from "./aktiv.js";
+export { aktiv };
 
 const scriptSrc = document.currentScript && document.currentScript.src;
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
@@ -46,10 +53,12 @@ function bygg(stage, cfg, hvilken) {
 export function mountHero(section, cfg, opts) {
   stil();
   section.classList.add("nan-pu");
+  if (cfg.himmel) section.style.background = cfg.himmel;
   const stage = el("div", "nan-pu-stage");
   stage.setAttribute("role", "img");
   stage.setAttribute("aria-label", cfg.alt);
   section.insertBefore(stage, section.firstChild);
+  heroBlekk(section, cfg);
   let naa = crop();
   const first = bygg(stage, cfg, naa);
   const api = { stage, plate: first.plate, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
@@ -70,12 +79,13 @@ export function mountHero(section, cfg, opts) {
   }
   // a resize stops the opening and shows the final frame for the new size
   window.addEventListener("resize", () => {
-    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel")); ryddLost(stage); }
+    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp")); ryddLost(stage); }
     const ny = crop();
     if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; }
     else legg(stage, api.plate, cfg, ny);
     if (window.gsap) window.gsap.set(Object.values(api.layers), { clearProps: "transform,opacity" });
     finalFrame(api.layers, cfg);
+    heroBlekk(section, cfg);
   });
   return api;
 }
@@ -98,39 +108,8 @@ export function applySlots(root, cfg) {
   return res;
 }
 
-// The day strip: the six hours in order; this jar is marked, the others link to their pages.
-export function renderTimer(mount, currentSlug) {
-  stil();
-  mount.textContent = "";
-  mount.classList.add("nan-pu-timer");
-  const ol = el("ol", "nan-pu-timer_liste", mount);
-  ol.setAttribute("aria-label", "Dagen i seks glass");
-  TIMER.forEach((t) => {
-    const li = el("li", "nan-pu-timer_time", ol);
-    const a = el("a", "nan-pu-timer_lenke", li);
-    a.href = "/produkt/" + t.slug;
-    if (t.slug === currentSlug) { a.setAttribute("aria-current", "page"); li.classList.add("is-naa"); }
-    const himmel = el("span", "nan-pu-timer_himmel", a);
-    himmel.setAttribute("aria-hidden", "true");
-    // the hour's printed sky (one fjord view in six lights); the gradient shows while it loads, or if it can't
-    const fallback = "linear-gradient(180deg," + t.himmel[0] + "," + t.himmel[1] + ")";
-    himmel.style.background = "center / cover no-repeat url(\"" + BASE() + "assets/produktunivers/timer/nan-ill-time-" + t.time + "-480.webp\"), " + fallback;
-    el("span", "nan-pu-timer_etikett", a).textContent = t.etikett;
-    el("span", "nan-pu-timer_navn", a).textContent = t.navn;
-  });
-  // on a narrow screen, start the strip at this jar's hour (scrolls the strip only, never the page)
-  const naa = ol.querySelector(".is-naa");
-  if (naa) requestAnimationFrame(() => { if (ol.scrollWidth > ol.clientWidth) ol.scrollLeft = Math.max(0, naa.offsetLeft - ol.offsetLeft - 4); });
-}
-
-// Where the universe runs. Until Lego says yes it runs only on the Webflow staging domain and on local test pages, so a
-// site-wide publish (by anyone) cannot put it on the live domains. Go-live: window.NAN_PU_PAA = true, or widen this test.
-export function aktiv(loc, w) {
-  if (w && w.NAN_PU_PAA === true) return true;
-  if (w && w.NAN_PU_PAA === false) return false;
-  const h = (loc && loc.hostname) || "";
-  return (loc && loc.protocol === "file:") || h === "localhost" || h === "127.0.0.1" || /\.webflow\.io$/.test(h);
-}
+// The template's own sections, kept for a jar whose Produktunivers CMS item is not there yet.
+export const UTEN_UNIVERS = ["hero", "ingredienser", "historie"];
 
 // The jar's copy comes from the "Produktunivers" CMS collection, listed on every product page.
 // Keep this page's item, drop the others (so their sections can never show here).
@@ -175,12 +154,94 @@ export function lysstyrke(farge) {
   const lin = v.map((x) => (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)));
   return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
 }
-export function blekk(root) {
+// WCAG contrast of an ink (relative luminance) on a band
+const kontrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const BRUN = 0.0065, KREM = 0.9350; // #1b1108, #fbf7f3
+export function blekk(root, cfg) {
   root.querySelectorAll('.nan-pu-seksjon[data-nan-slot="prosess"]').forEach((n) => {
-    const l = lysstyrke(getComputedStyle(n).backgroundColor);
+    let l = lysstyrke(getComputedStyle(n).backgroundColor);
+    // a world neither ink reads on at 4.5:1 (Sunntella red) prints the band in the jar's darker step
+    if (l !== null && cfg && cfg.verdenMoerk && Math.max(kontrast(l, BRUN), kontrast(l, KREM)) < 4.5) {
+      n.style.backgroundColor = cfg.verdenMoerk; l = lysstyrke(getComputedStyle(n).backgroundColor);
+    }
     // whichever ink gives more contrast: brown-darkest and cream cross at a band luminance of about .185
     if (l !== null && l < 0.185) n.setAttribute("data-nan-blekk", "lys"); else n.removeAttribute("data-nan-blekk");
   });
+}
+
+// The hero's text on its sky: the same measure and the same crossing as the band. A night sky (Cashewdrøm's two
+// o'clock) turns the hero's ink cream, but only where the scene sits behind the text. On desktop the stage covers the
+// whole hero and the text reads on the art; on a phone the text sits below the scene band, on the section's own
+// colour (the jar's Webflow world, which wins over our sky on the live site: light aqua for Cashewdrøm, where cream
+// read 1.2:1), and the template's own ink stays. Measured, not assumed: called again on every resize.
+// is the sky behind the hero's text? Yes where the scene stage covers the text (desktop), or where our sky gradient is
+// what paints the section (the prototype; on the live site the jar's Webflow world paints it). True with nothing to
+// measure yet.
+export function himmelBak(section, cfg) {
+  const stage = section.querySelector(".nan-pu-stage"), text = section.querySelector(".section-produkt-hero_text");
+  if (!stage || !text || !section.isConnected) return true;
+  const s = stage.getBoundingClientRect(), t = text.getBoundingClientRect();
+  if (s.top <= t.top + 1 && s.bottom >= t.bottom - 1 && s.left <= t.left + 1 && s.right >= t.right - 1) return true;
+  const h = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/i);
+  return !!h && getComputedStyle(section).backgroundImage.indexOf("rgb(" + [1, 3, 5].map((i) => parseInt(h[0].substr(i, 2), 16)).join(", ") + ")") > -1;
+}
+export function heroBlekk(section, cfg) {
+  const hex = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/gi) || [];
+  const ls = hex.map((h) => lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
+  const l = ls.length ? ls.reduce((x, y) => x + y, 0) / ls.length : null;
+  if (l !== null && l < 0.185 && himmelBak(section, cfg)) section.setAttribute("data-nan-blekk", "lys"); else section.removeAttribute("data-nan-blekk");
+  return l;
+}
+
+// Dagklokka: the clock (the "time" slot) leaves the top of the spine and sits directly above the related products, so the
+// clock and the cards make one invitation (spec 2026-12-05-dagklokka-design.md §3). It takes the paper that actually paints
+// the cards (the section is see-through on the template), so no seam falls between them. Without the cards section (a
+// template change), it closes the spine instead.
+// The cards arrive late on the live template: webflow/butikk/produktside.js builds section.nan-relatert only when the
+// reader nears the facts (an IntersectionObserver, 1200 px ahead), and never for a jar without related products. So the
+// clock waits where they will land and steps above them when they appear (off-screen, ahead of the reader). Never give
+// the clock a class containing "section-produkt": produktside.js would anchor the cards after it.
+export const RELATERT = "section.nan-relatert";
+function maling(n) {
+  for (let m = n; m; m = m.parentElement) { const c = getComputedStyle(m).backgroundColor; if (c && c !== "transparent" && c !== "rgba(0, 0, 0, 0)") return c; }
+  return null;
+}
+export function flyttKlokke(root) {
+  const t = root.querySelector('[data-nan-slot="time"]');
+  if (!t || t.hidden) return null;
+  if (root.__nanKlokkeVakt) { root.__nanKlokkeVakt.disconnect(); root.__nanKlokkeVakt = null; }
+  // move and paint in one go, so drips.js (which redraws its seams on this move) reads the right colour. The clock's own
+  // section moves only when it must: taking it out of the page, even to put it straight back, drops a held hand's pointer
+  // capture and the keyboard focus. Already right above the cards: stay. The cards landed above it (they come after the
+  // facts, where the clock waits), maybe with something that stepped in right behind them («Mens Hasselhoff venter»,
+  // venter.js, places itself once, behind the cards): the cards and what came with them step down below the clock, in
+  // their order. Anything else between them (a template or spine section) or cards below the clock: the clock goes to them.
+  const SEKSJON = '[data-nan-slot], section[class*="section-produkt"]';
+  const over = (rel) => {
+    if (t.nextElementSibling !== rel) {
+      const med = [];
+      for (let n = rel; n && n !== t; n = n.nextElementSibling) med.push(n);
+      const ned = med.length && med[med.length - 1].nextElementSibling === t && !med.slice(1).some((n) => n.matches(SEKSJON));
+      if (ned) t.after(...med); else rel.before(t);
+    }
+    const c = maling(rel); if (c) t.style.backgroundColor = c;
+  };
+  const rel = root.querySelector(RELATERT);
+  if (rel) { over(rel); return "relatert"; }
+  // wait where the cards will land (produktside.js puts them after the last .page_wrapper > section.section-produkt*),
+  // so the clock never jumps over the template's closing sections when they come; at least after the spine's last slot
+  const vist = [...root.querySelectorAll("[data-nan-slot]")].filter((n) => n !== t && !n.hidden);
+  const mal = [...root.querySelectorAll('.page_wrapper > section[class*="section-produkt"]')].filter((n) => n !== t);
+  const a = vist[vist.length - 1], b = mal[mal.length - 1];
+  const anker = !a ? b : !b ? a : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? b : a;
+  if (anker) anker.after(t);
+  const vakt = new MutationObserver(() => {
+    const r = root.querySelector(RELATERT);
+    if (r) { vakt.disconnect(); root.__nanKlokkeVakt = null; over(r); }
+  });
+  vakt.observe(root.querySelector(".page_wrapper") || root.body || root, { childList: true });
+  root.__nanKlokkeVakt = vakt;
+  return "slutt";
 }
 
 export function boot() {
@@ -189,12 +250,22 @@ export function boot() {
   const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
   const cfg = PRODUKTER[slug]; if (!cfg) return null;
   hero.__nanPu = true;
-  velgUnivers(document, slug);
-  applySlots(document, cfg);
-  ordne(hero, cfg, document);
+  // no CMS item for the jar yet (its copy not approved): the new hero, and the template's own sections as they were
+  const spine = velgUnivers(document, slug) ? cfg : Object.assign({}, cfg, { slots: UTEN_UNIVERS });
+  applySlots(document, spine);
+  ordne(hero, spine, document);
+  flyttKlokke(document);
   kildeLenker(document);
-  blekk(document);
-  document.querySelectorAll("[data-nan-timer]").forEach((m) => renderTimer(m, slug));
+  blekk(document, cfg);
+  stil();
+  // the living clock (Nøtteklokka) behind its own switch (?klokke=levende or NAN_KLOKKE_LEVENDE), else the static one
+  const monter = levendeKlokke(location, window) ? monterNotteklokka : monterKlokke;
+  // a living mount that fails must not take the hero down: that mount gets the static clock and boot goes on
+  document.querySelectorAll("[data-nan-timer]").forEach((m) => {
+    try { monter(m, slug, BASE()); } catch (e) { m.classList.remove("nan-nkl"); monterKlokke(m, slug, BASE()); }
+  });
+  // ornaments only on the universe's own spine (not on the template's sections, while a jar waits for its CMS item)
+  if (spine === cfg) pynt(document, cfg, BASE());
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
 
@@ -202,5 +273,5 @@ export function boot() {
 // aside for the jars that have a config here, through its own allow-list hook (NAN_PH_ONLY: indexOf < 0 = skip).
 if (aktiv(location, window) && !window.NAN_PH_ONLY) window.NAN_PH_ONLY = { indexOf: (s) => (PRODUKTER[s] ? -1 : 0) };
 
-window.NanProduktunivers = { boot, mountHero, applySlots, renderTimer, aktiv, velgUnivers, ordne, kildeLenker, blekk, lysstyrke, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
+window.NanProduktunivers = { boot, UTEN_UNIVERS, mountHero, applySlots, monterKlokke, monterNotteklokka, flyttKlokke, aktiv, velgUnivers, ordne, kildeLenker, blekk, heroBlekk, himmelBak, lysstyrke, pynt, timer: TIMER, produkter: PRODUKTER, get hvile() { const h = document.querySelector(".section-produkt-hero[data-nan-produkt]"); const c = h && PRODUKTER[h.getAttribute("data-nan-produkt")]; return c ? c.hvile : null; } };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
