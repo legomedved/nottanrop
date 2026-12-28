@@ -223,6 +223,8 @@ export const PRODUKTER = {
       // the bar under the dial: «Rundt to prosent av glasset» (approved copy, 28 Dec; art brief kunstbrief-jordbaer-matcha.md)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"],
         andel: { prosent: 2, farge: "#4f5c1e", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } },
+        // a sun leaf beside a shade leaf under the cloth (Lego picked B, 28 Dec; Magnific p8zEZraehw, cut out lJb3qEEgv9)
+        felt: { type: "bilde", src: "assets/produktunivers/cashewdrom-med-matcha/nan-ill-teblad-skygge-480.webp", src2x: "assets/produktunivers/cashewdrom-med-matcha/nan-ill-teblad-skygge-780.webp", bredde: 480, hoyde: 500, krever: ["skyggen som gir den klare grønne fargen"] },
         // four coffees and one green tea on a 1960s table (Lego picked C, 28 Dec; Magnific 4RlcbdM9Aa, cut out rgu4t9Sxtc)
         gave: { type: "bilde", src: "assets/produktunivers/cashewdrom-med-matcha/nan-ill-tekopp-480.webp", src2x: "assets/produktunivers/cashewdrom-med-matcha/nan-ill-tekopp-780.webp", bredde: 480, hoyde: 476, krever: ["drikker te når alle andre drikker kaffe"] } },
       strø: { src: "assets/nan-ill-matcha-160.webp", i: { oppskrift: 3 } },
@@ -265,6 +267,8 @@ export const PRODUKTER = {
       // the stamp where the 14 hours end: «Jordbærene kverner vi inn helt til slutt» (approved copy, 28 Dec)
       grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#b54058", krever: ["rundt 14 timer"],
         sist: { src: "assets/nan-ill-jordbaer-160.webp", navn: "jordbær", krever: ["helt til slutt"] } },
+        // a strawberry and one of its «bitte små nøtter» drawn large (Lego picked A, 28 Dec; Magnific TdZv6F2VNR, cut out 1lEPCtdr4r)
+        felt: { type: "bilde", src: "assets/produktunivers/cashewdrom-med-jordbaer/nan-ill-jordbaer-noetter-480.webp", src2x: "assets/produktunivers/cashewdrom-med-jordbaer/nan-ill-jordbaer-noetter-780.webp", bredde: 480, hoyde: 360, krever: ["bitte små nøtter"] },
         // the cake with its strawberries picked off onto the rim (Lego picked B, 28 Dec; Magnific YM6IUaLWeC, cut out UPk2u2Rwny)
         gave: { type: "bilde", src: "assets/produktunivers/cashewdrom-med-jordbaer/nan-ill-kakejordbaer-480.webp", src2x: "assets/produktunivers/cashewdrom-med-jordbaer/nan-ill-kakejordbaer-780.webp", bredde: 480, hoyde: 466, krever: ["plukker jordbærene av kaka"] } },
       strø: { src: "assets/nan-ill-jordbaer-160.webp", i: { oppskrift: 3 } },
