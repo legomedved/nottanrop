@@ -15,9 +15,9 @@ source lines are themselves still drafts unless marked approved, so approving a 
 | Light (hour on the dial) | Proposal | Alternative | Drawn from |
 |---|---|---|---|
 | natt (01:30) | Natt, de små timer. Du trenger ikke noe, du har bare lyst: **Cashewdrøm**. | Lyst på natta? Ta skjeen: **Cashewdrøm**. | `cashewdrom-tekst.md` §1 Line «Cashew-kokos krem for de små timer.» [Lego, 5 Dec, live] · §2 Heading «Lyst på natta» [Lego, approved 5 Dec] · §2 Text «Du trenger ikke noe, du har bare lyst. Ta skjeen.» (draft) |
-| morgentåke (05:30) | Morgentåke. Fjorden er ikke våken ennå, og det er ikke du heller: **Cashewdrøm med matcha**. | Morgentåke. Grønt og stille, før noen andre er oppe: **Cashewdrøm med matcha**. | new writing, no facts (no approved copy yet, spec §2.7) |
+| morgentåke (05:30) | Morgentåke. Fjorden er ikke våken ennå, og det er ikke du heller: **Cashewdrøm Matcha**. | Morgentåke. Grønt og stille, før noen andre er oppe: **Cashewdrøm Matcha**. | new writing, no facts (no approved copy yet, spec §2.7) |
 | morgen (08:30) | Morgen. Vafler før turen, og glasset er vårt eget: **Sunntella**. | (none: the memory is Lego's, not the reader's) | `sunntella-tekst.md` §2 Text «Nå steker vi vafler på søndag, før turen, og glasset er vårt eget.» [Lego's memory, 4 Dec] (draft words) |
-| midt på dagen (12:30) | Midt på dagen. Sola står høyest, fjorden blinker, og skjeen er allerede i glasset: **Cashewdrøm med jordbær**. | Midt på dagen. Lyset rett ovenfra, og fjorden blinker: **Cashewdrøm med jordbær**. | new writing, no facts. «fjorden blinker» echoes the glitter road the clock draws below the horizon |
+| midt på dagen (12:30) | Midt på dagen. Sola står høyest, fjorden blinker, og skjeen er allerede i glasset: **Cashewdrøm Jordbær**. | Midt på dagen. Lyset rett ovenfra, og fjorden blinker: **Cashewdrøm Jordbær**. | new writing, no facts. «fjorden blinker» echoes the glitter road the clock draws below the horizon |
 | gyllen time (16:30) | Gyllen time. Ta glasset bort til vinduet og se på fargen: **Pistasjel**. | Gyllen time. Alt blir litt gylnere, unntatt det grønne i glasset: **Pistasjel**. | `pistasjel-tekst.md` §2 Text «Den siste timen før sola går ned, blir alt litt gylnere. Ta glasset bort til vinduet og se på fargen.» (draft) |
 | skumring (19:30) | Skumring. Om natten går mandlene på stein i elleve timer, i en gammel iskiosk ved fjorden: **Mandelykke**. | Skumring ved fjorden. Elleve timer på stein, om natten: **Mandelykke**. | `mandelykke-tekst.md` §6 Text 2 «Så går de på stein i elleve timer, om natten, i en gammel iskiosk ved Oslofjorden.» [Lego, 11 hours confirmed 2 Dec] |
 
@@ -49,7 +49,7 @@ Now = the hand at rest, the real time. Peek = the hand held or swinging home (wh
 | When | Page | Voice | The line |
 |---|---|---|---|
 | 23:45 | /produkt/mandelykke | now | Klokka er 23:45 ved Oslofjorden. Natt, de små timer. Du trenger ikke noe, du har bare lyst: **Cashewdrøm**. |
-| hand held at 06 | /produkt/mandelykke | peek | Klokka 06 ved Oslofjorden. Morgentåke. Fjorden er ikke våken ennå, og det er ikke du heller: **Cashewdrøm med matcha**. |
+| hand held at 06 | /produkt/mandelykke | peek | Klokka 06 ved Oslofjorden. Morgentåke. Fjorden er ikke våken ennå, og det er ikke du heller: **Cashewdrøm Matcha**. |
 | 18:00 | /produkt/mandelykke | now | Klokka er 18:00 ved Oslofjorden. Gyllen time. Ta glasset bort til vinduet og se på fargen: **Pistasjel**. |
 | 20:12 | /produkt/mandelykke (own light) | now | Klokka er 20:12 ved Oslofjorden. Skumring, Mandelykkes time. Neste: natt, **Cashewdrøm**. |
 
