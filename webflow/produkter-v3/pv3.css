@@ -62,7 +62,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .sym{width:84%;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--k);transition:transform .4s}
 .pv3 .sym img{width:100%;height:auto;border-radius:50%}
 .pv3 .kort:hover .sym{transform:rotate(-4deg) scale(1.02)}
-.pv3 .glass{position:absolute;right:6%;bottom:6%;width:31%;transform:rotate(7deg);filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pv3 .glass{position:absolute;right:4%;bottom:5%;width:46%;transform:rotate(5deg);filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .pv3 .kort:hover .glass{transform:rotate(2deg) translateY(-8px)}
 .pv3 .time{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
   font:500 .7rem/1 var(--mono);letter-spacing:.04em;padding:.4rem .6rem;display:flex;gap:.35rem;align-items:center}
@@ -77,9 +77,9 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
   font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .6rem;transform:rotate(6deg)}
 .pv3 .snart .knapp{background:var(--paper);color:var(--ink)}
 .pv3 .pakke .trio{position:absolute;inset:12% 6% 12%;display:flex;justify-content:center;align-items:flex-end}
-.pv3 .pakke .trio img{width:38%;margin:0 -5%;filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35))}
+.pv3 .pakke .trio img{width:44%;margin:0 -7%;filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35))}
 .pv3 .pakke .trio img:nth-child(1){transform:rotate(-10deg)}
-.pv3 .pakke .trio img:nth-child(2){transform:translateY(-14%) ;z-index:1;width:42%}
+.pv3 .pakke .trio img:nth-child(2){transform:translateY(-14%) ;z-index:1;width:48%}
 .pv3 .pakke .trio img:nth-child(3){transform:rotate(10deg)}
 .pv3 .side{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;text-decoration:none;background:var(--ink);color:var(--paper);
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--orange);transition:transform .25s}

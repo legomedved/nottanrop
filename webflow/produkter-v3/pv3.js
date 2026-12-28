@@ -5,6 +5,7 @@
 if(document.querySelector('.pv3-hero')) return;
 const me=document.currentScript||[].slice.call(document.scripts).filter(s=>/produkter-v3\/pv3\.js/.test(s.src))[0];
 // Pictures stay at the commit that holds them (62239f7, branch claude/zealous-cannon-tk7d26); only the code moved to this branch (29 Dec 2026).
+const G=(me&&me.src?me.src.replace(/[^/]*$/,''):'');
 const B='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/';
 const old=document.querySelector('.products-hero_section');
 const hero=document.createElement('section'); hero.className='pv3 pv3-hero'; hero.setAttribute('aria-labelledby','pv3-h');
@@ -120,8 +121,8 @@ function drip(seedStr){
 function card(p){
   const snart=p.kat==='snart', pakke=!!p.pakke, t=p.lys?'#FBF7F3':p.k;
   const top = pakke
-    ? `<div class="trio">${p.pakke.map(s=>`<img src="${B}glass/glass-${s}.webp" alt="" loading="lazy">`).join('')}</div>`
-    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic(B+'glass/glass-'+p.s,'')}</div>`;
+    ? `<div class="trio">${p.pakke.map(s=>`<img src="${G}glass-v9/glass-${s}.webp" alt="" loading="lazy">`).join('')}</div>`
+    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic('${G}glass-v9/glass-'+p.s,'')}</div>`;
   return `<a class="kort${snart?' snart':''}${pakke?' pakke':''}" href="${snart?'#Footer-Contact-Form':esc(p.href||'/produkt/'+p.s)}"${snart?' data-pv3-ifra':''} data-kat="${p.kat}" data-tid="${p.tid}"
     style="--c:${p.c};--k:${p.k};--t:${p.lys?p.k:p.k};--t2:${p.lys?'#FBF7F3':'#1B1108'}">
     <div class="verden"><span class="time"><span aria-hidden="true">${ICON[p.tid]}</span>${esc(p.t)}</span>${snart?'<span class="stempel">Kommer snart</span>':''}${top}${drip(p.s)}</div>
@@ -190,7 +191,7 @@ function lagSider(){
     </div>
     <div><small>Nøttekjøkkenet</small><h3>Hva gjør jeg med glasset?</h3>
       <p class="kj-tekst">Velg et glass og skru opp lokket. Det ligger en oppskrift i hvert av dem.</p>
-      <div class="kj-glass" role="group" aria-label="Velg et glass">${jar.map(s=>`<button type="button" data-s="${s}" aria-pressed="false" title="${esc(P.find(p=>p.s===s).n)}"><img src="${B}glass/glass-${s}.webp" alt="${esc(P.find(p=>p.s===s).n)}" loading="lazy"></button>`).join('')}</div>
+      <div class="kj-glass" role="group" aria-label="Velg et glass">${jar.map(s=>`<button type="button" data-s="${s}" aria-pressed="false" title="${esc(P.find(p=>p.s===s).n)}"><img src="${G}glass-v9/glass-${s}.webp" alt="${esc(P.find(p=>p.s===s).n)}" loading="lazy"></button>`).join('')}</div>
       <div class="kj-svar" aria-live="polite"><a class="kj-navn" href="#"></a><button type="button" class="kj-lukk">Skru igjen</button></div>
       <a class="knapp" href="/nottekjokkenet">Alle oppskrifter</a></div>`;
   const st={s:'sunntella',i:0}, box=kj.querySelector('.krukke');

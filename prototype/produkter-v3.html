@@ -77,7 +77,7 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .sym{width:84%;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--k);transition:transform .4s}
 .sym img{width:100%;height:auto;border-radius:50%}
 .kort:hover .sym{transform:rotate(-4deg) scale(1.02)}
-.glass{position:absolute;right:6%;bottom:6%;width:31%;transform:rotate(7deg);filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.glass{position:absolute;right:4%;bottom:5%;width:46%;transform:rotate(5deg);filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .kort:hover .glass{transform:rotate(2deg) translateY(-8px)}
 .time{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
   font:500 .7rem/1 var(--mono);letter-spacing:.04em;padding:.4rem .6rem;display:flex;gap:.35rem;align-items:center}
@@ -92,9 +92,9 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .6rem;transform:rotate(6deg)}
 .snart .knapp{background:var(--paper);color:var(--ink)}
 .pakke .trio{position:absolute;inset:12% 6% 12%;display:flex;justify-content:center;align-items:flex-end}
-.pakke .trio img{width:38%;margin:0 -5%;filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35))}
+.pakke .trio img{width:44%;margin:0 -7%;filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35))}
 .pakke .trio img:nth-child(1){transform:rotate(-10deg)}
-.pakke .trio img:nth-child(2){transform:translateY(-14%) ;z-index:1;width:42%}
+.pakke .trio img:nth-child(2){transform:translateY(-14%) ;z-index:1;width:48%}
 .pakke .trio img:nth-child(3){transform:rotate(10deg)}
 /* side cards: other rooms of the product world */
 .side{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;text-decoration:none;background:var(--ink);color:var(--paper);
@@ -295,8 +295,8 @@ function drip(seedStr){
 function card(p){
   const snart=p.kat==='snart', pakke=!!p.pakke, t=p.lys?'#FBF7F3':p.k;
   const top = pakke
-    ? `<div class="trio">${p.pakke.map(s=>`<img src="produkter-v3/glass/glass-${s}.webp" alt="" loading="lazy">`).join('')}</div>`
-    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic('produkter-v3/glass/glass-'+p.s,'')}</div>`;
+    ? `<div class="trio">${p.pakke.map(s=>`<img src="produkter-v3/glass-v9/glass-${s}.webp" alt="" loading="lazy">`).join('')}</div>`
+    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic('produkter-v3/glass-v9/glass-'+p.s,'')}</div>`;
   return `<a class="kort${snart?' snart':''}${pakke?' pakke':''}" href="/produkt/${p.s}" data-kat="${p.kat}" data-tid="${p.tid}"
     style="--c:${p.c};--k:${p.k};--t:${p.lys?p.k:p.k};--t2:${p.lys?'#FBF7F3':'#1B1108'}">
     <div class="verden"><span class="time"><span aria-hidden="true">${ICON[p.tid]}</span>${esc(p.t)}</span>${snart?'<span class="stempel">Kommer snart</span>':''}${top}${drip(p.s)}</div>
@@ -365,7 +365,7 @@ function lagSider(){
     </div>
     <div><small>Nøttekjøkkenet</small><h3>Hva gjør jeg med glasset?</h3>
       <p class="kj-tekst">Velg et glass og skru opp lokket. Det ligger en oppskrift i hvert av dem.</p>
-      <div class="kj-glass" role="group" aria-label="Velg et glass">${jar.map(s=>`<button type="button" data-s="${s}" aria-pressed="false" title="${esc(P.find(p=>p.s===s).n)}"><img src="produkter-v3/glass/glass-${s}.webp" alt="${esc(P.find(p=>p.s===s).n)}" loading="lazy"></button>`).join('')}</div>
+      <div class="kj-glass" role="group" aria-label="Velg et glass">${jar.map(s=>`<button type="button" data-s="${s}" aria-pressed="false" title="${esc(P.find(p=>p.s===s).n)}"><img src="produkter-v3/glass-v9/glass-${s}.webp" alt="${esc(P.find(p=>p.s===s).n)}" loading="lazy"></button>`).join('')}</div>
       <div class="kj-svar" aria-live="polite"><a class="kj-navn" href="#"></a><button type="button" class="kj-lukk">Skru igjen</button></div>
       <a class="knapp" href="/nottekjokkenet">Alle oppskrifter</a></div>`;
   const st={s:'sunntella',i:0}, box=kj.querySelector('.krukke');

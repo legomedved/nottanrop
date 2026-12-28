@@ -22,7 +22,7 @@ INNHOLD = {"mandelykke": (184, 104, 46), "sunntella": (64, 34, 22), "cashewdrom"
            "chillimangaro": (224, 160, 80), "solbaer": (107, 48, 80)}
 # Lego 29 Dec 2026: «pistasjel has slightly darker green color, sunntella is little darker in glass, cashewdrøm is almost like pastel
 # dark red/pink, mandelykke you know, this vibrant brown/orange with tiny perks of the ground skin / matcha is quite vibrant green,
-# almost matches the brand color, all of the creams have texture». Cashewdrøm's colour is still to be confirmed (proof shows both).
+# almost matches the brand color, all of the creams have texture». Lego 29 Dec: «Cashewdrøm cream».
 # flecks in the cream: (colour, how many per cm², size in mm)
 FLEKKER = {"mandelykke": ((92, 46, 20), 26, .22), "pistasjel": ((70, 66, 34), 6, .18), "matcha": ((70, 98, 30), 8, .14),
            "solbaer": ((54, 20, 40), 10, .2), "jordbaer": ((178, 90, 96), 8, .16)}
