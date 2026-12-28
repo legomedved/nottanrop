@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Produktunivers: utkast til tekst for Cashewdrøm med jordbær og med matcha, som kladd i Webflow. Kilder: SNL (jordbær), Wikipedia (matcha), USAs arbeidsdepartement (cashew). Venter på Lego."],
  ["28.12.2026","Pristabellen godkjent. 120 g lagt inn i Shopify for seks smaker, skjult til de har lager. 100 g blir gammel størrelse. Kjøpeboksen 1.7.0 på staging."],
  ["28.12.2026","Produktsider: gamle og nye størrelser så lenge lageret varer, Claude foreslår priser, nye størrelser skjult i Shopify til big bump, alle seks sider samtidig."],
  ["28.12.2026","Varemerkesøk for Solbærskyss forsøkt hos Patentstyret. Søketjenesten lot seg ikke kjøre fra Claudes miljø. Ikke sjekket."],

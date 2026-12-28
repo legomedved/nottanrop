@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Produktunivers: utkast til tekst for Cashewdr\u00f8m med jordb\u00e6r og med matcha, som kladd i Webflow. Kilder: SNL (jordb\u00e6r), Wikipedia (matcha), USAs arbeidsdepartement (cashew). Venter p\u00e5 Lego."],
  ["28.12.2026","Pristabellen godkjent. 120 g lagt inn i Shopify for seks smaker, skjult til de har lager. 100 g blir gammel st\u00f8rrelse. Kj\u00f8peboksen 1.7.0 p\u00e5 staging."],
  ["28.12.2026","Produktsider: gamle og nye st\u00f8rrelser s\u00e5 lenge lageret varer, Claude foresl\u00e5r priser, nye st\u00f8rrelser skjult i Shopify til big bump, alle seks sider samtidig."],
  ["28.12.2026","Varemerkes\u00f8k for Solb\u00e6rskyss fors\u00f8kt hos Patentstyret. S\u00f8ketjenesten lot seg ikke kj\u00f8re fra Claudes milj\u00f8. Ikke sjekket."],
