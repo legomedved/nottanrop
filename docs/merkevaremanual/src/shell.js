@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Anmeldelseskortene på nettbrett: én forskjøvet kolonne, ingen overlapp."],
  ["28.12.2026","Anmeldelseskortene har ikke lenger kursiv: rett DM Sans med brun strek over. Det lange kortet har fått plass."],
  ["28.12.2026","De seks anmeldelseskortene på /produkter er skrevet om med de nyeste ekte anmeldelsene, ordrett, hvert på kortet med riktig glass."],
  ["28.12.2026","Anmeldelsene er nummerert på nytt, nyeste først."],
