@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Runde 28: seks smaker ved lansering, én produktside per smak med størrelsesvelger, etikettbilder til fotoene kommer, Claude sjekker Solbærskyss hos Patentstyret."],
  ["28.12.2026","Pistasjel: «Pistasjkrem, grønn av glede.» (Lego: «i klove 7»)."],
  ["28.12.2026","Solbærskyss: «Mandelkrem med solbær, hele veien hjem.» (Lego). Pistasjel: flere utkast ønsket."],
  ["28.12.2026","Runde 27: Lego endrer frakten 1. januar. Hjernetrim beholdes som ordlek. Teksten på forseglingen er godkjent. Taglinene for jordbær, matcha og Chillimangaro er godkjent. Pistasjel og Solbærskyss trenger nye."],
