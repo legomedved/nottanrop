@@ -33,3 +33,4 @@ art/etiketter-v8/out/
 art/etiketter-v8/print/
 art/etiketter-v8/proof-*.jpg
 art/etiketter-v8/scener/
+__pycache__/
