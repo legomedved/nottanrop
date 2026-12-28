@@ -74,7 +74,7 @@ g("s14-gave-tab").innerHTML=tr([
  ["<b>Lukking</b>","Ett runt klistremerke med poststempelet over kanten, så esken er forseglet som et brev.",F],
  ["<b>Inni, øverst</b>","Takkekortet A6 (14.7), med plass til en håndskrevet hilsen fra giveren.",F],
  ["<b>Inni, rundt glassene</b>","Brunt silkepapir eller papirstrimler. Ingen plast.",F],
- ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 × 85 eller 3 × 120 g kan være en papirmansjett rundt tre glass i stedet for en eske.",F+" "+A],
+ ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 × 85 eller 3 × 120 g kan være en papirmansjett rundt tre glass i stedet for en eske. <small><b>Svar, Lego 28.12.2026:</b> «it will be made as a mysellium tube with sleeve around in beautiful craft paper» Små tre-pakker: et rør av mycel med en mansjett i kraftpapir rundt. Røret og mansjetten er ikke tegnet ennå, og mansjetten trenger egen strekkode.</small>",B],
  ["<b>Strekkode</b>","Begge utgavene i alle seks størrelser får nummer. Ikke tildelt ennå.",B+" <a href=\"#s12-ean\">12.6</a>"]]);
 
 /* 14.5 · flyplass */
@@ -95,7 +95,7 @@ g("s14-merke-tab").innerHTML=tr([
  ["<b>Poststempelet, gummi</b>","Ø 40 mm","Brune poser, konvolutter, pakkesedler. Brunt blekk, alltid litt skjevt.",F],
  ["<b>Nøttedommene, gummi</b>","50 × 18 mm","Smaksark på boden, nøttekort, Instagram-bilder av ekte stempler.",F],
  ["<b>Rundt klistremerke, poststempelet</b>","Ø 40 mm","Lukker gaveesken og posen.",F],
- ["<b>Rundt klistremerke, mandelalarmen</b>","Ø 50 mm","Gis bort på boden og i pakker. Samme mål som den lille lokketiketten, så det kan trykkes sammen med den.",F+" "+A],
+ ["<b>Rundt klistremerke, mandelalarmen</b>","Ø 50 mm","Gis bort på boden og i pakker. Samme mål som den lille lokketiketten, så det kan trykkes sammen med den. <small><b>Svar, Lego 28.12.2026:</b> «not sure, i think lid labels were up to 60mm, or 55, but we should make them unified size for all, rework into 55mm if possible then» Lokketikettene er i dag Ø50 og Ø64. Målet er én størrelse, Ø55, for alle lokk og klistremerket. Claudes anslag: den flate toppen på de minste lokkene (T.O. 66) er rundt 55 mm, så Ø55 kan treffe kanten. Mål toppen med linjal. Er den under 57 mm, blir det Ø52 i stedet.</small>",B+" én størrelse · "+A+" Ø55 eller Ø52"],
  ["<b>Klistremerke med drypp</b>","Fri form, ca. 70 mm høyt","Det samme klistremerket som er første bilde på produktsiden (<a href=\"#s9-trykk\">9.3</a>), trykt på ordentlig. Ett per smak.",F]]);
 
 /* 14.7 · kort */

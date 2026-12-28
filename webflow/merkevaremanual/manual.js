@@ -977,7 +977,7 @@ g("s14-gave-tab").innerHTML=tr([
  ["<b>Lukking</b>","Ett runt klistremerke med poststempelet over kanten, s\u00e5 esken er forseglet som et brev.",F],
  ["<b>Inni, \u00f8verst</b>","Takkekortet A6 (14.7), med plass til en h\u00e5ndskrevet hilsen fra giveren.",F],
  ["<b>Inni, rundt glassene</b>","Brunt silkepapir eller papirstrimler. Ingen plast.",F],
- ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 \u00d7 85 eller 3 \u00d7 120 g kan v\u00e6re en papirmansjett rundt tre glass i stedet for en eske.",F+" "+A],
+ ["<b>Tre-pakken</b>","Gaveesken <i>er</i> tre-pakken. En enklere variant for 3 \u00d7 85 eller 3 \u00d7 120 g kan v\u00e6re en papirmansjett rundt tre glass i stedet for en eske. <small><b>Svar, Lego 28.12.2026:</b> \u00abit will be made as a mysellium tube with sleeve around in beautiful craft paper\u00bb Sm\u00e5 tre-pakker: et r\u00f8r av mycel med en mansjett i kraftpapir rundt. R\u00f8ret og mansjetten er ikke tegnet enn\u00e5, og mansjetten trenger egen strekkode.</small>",B],
  ["<b>Strekkode</b>","Begge utgavene i alle seks st\u00f8rrelser f\u00e5r nummer. Ikke tildelt enn\u00e5.",B+" <a href=\"#s12-ean\">12.6</a>"]]);
 
 /* 14.5 \u00b7 flyplass */
@@ -998,7 +998,7 @@ g("s14-merke-tab").innerHTML=tr([
  ["<b>Poststempelet, gummi</b>","\u00d8 40 mm","Brune poser, konvolutter, pakkesedler. Brunt blekk, alltid litt skjevt.",F],
  ["<b>N\u00f8ttedommene, gummi</b>","50 \u00d7 18 mm","Smaksark p\u00e5 boden, n\u00f8ttekort, Instagram-bilder av ekte stempler.",F],
  ["<b>Rundt klistremerke, poststempelet</b>","\u00d8 40 mm","Lukker gaveesken og posen.",F],
- ["<b>Rundt klistremerke, mandelalarmen</b>","\u00d8 50 mm","Gis bort p\u00e5 boden og i pakker. Samme m\u00e5l som den lille lokketiketten, s\u00e5 det kan trykkes sammen med den.",F+" "+A],
+ ["<b>Rundt klistremerke, mandelalarmen</b>","\u00d8 50 mm","Gis bort p\u00e5 boden og i pakker. Samme m\u00e5l som den lille lokketiketten, s\u00e5 det kan trykkes sammen med den. <small><b>Svar, Lego 28.12.2026:</b> \u00abnot sure, i think lid labels were up to 60mm, or 55, but we should make them unified size for all, rework into 55mm if possible then\u00bb Lokketikettene er i dag \u00d850 og \u00d864. M\u00e5let er \u00e9n st\u00f8rrelse, \u00d855, for alle lokk og klistremerket. Claudes anslag: den flate toppen p\u00e5 de minste lokkene (T.O. 66) er rundt 55 mm, s\u00e5 \u00d855 kan treffe kanten. M\u00e5l toppen med linjal. Er den under 57 mm, blir det \u00d852 i stedet.</small>",B+" \u00e9n st\u00f8rrelse \u00b7 "+A+" \u00d855 eller \u00d852"],
  ["<b>Klistremerke med drypp</b>","Fri form, ca. 70 mm h\u00f8yt","Det samme klistremerket som er f\u00f8rste bilde p\u00e5 produktsiden (<a href=\"#s9-trykk\">9.3</a>), trykt p\u00e5 ordentlig. Ett per smak.",F]]);
 
 /* 14.7 \u00b7 kort */
@@ -1603,7 +1603,7 @@ g("s19-ikke-lest-liste").innerHTML=[
  "Ordlyden i EU-tekstene i sin helhet. Noe er lest som sammendrag. "+A,
  "GS1 Norge: hvor mange nummer serien gir. Lego logger inn (12.6). "+A,
  "Hva som kreves for \u00e5 merke bilder laget med KI (8). "+A,
- "N\u00e6ringsanalysene for Kastanjetta, Hjernetrim, Chillimangaro og Solb\u00e6r, og opprinnelsen for tre av dem (12). "+A,
+ "N\u00e6ringsanalysene for Kastanjetta, Hjernetrim, Chillimangaro og Solb\u00e6r, og opprinnelsen for tre av dem (12). "+A+" <small><b>Svar, Lego 28.12.2026:</b> \u00abCalculate from the recipe\u00bb Verdiene regnes ut fra oppskriften og kjente gjennomsnittsverdier for r\u00e5varene. Lego sender oppskriftene i gram per batch.</small>",
  "Instagram-feeden og sider bak Cloudflare-sjekken. De lastet ikke i testen (16.3). "+A
 ].map(x=>`<li><div>${x}</div></li>`).join("");
 
@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Runde 22. Lego leser inn telefonsvareren, strammet til rundt 14 sekunder. Sm\u00e5 tre-pakker blir et mycelr\u00f8r med mansjett i kraftpapir. Lokketiketter og klistremerket f\u00e5r \u00e9n felles st\u00f8rrelse, \u00d855 hvis lokket t\u00e5ler det. N\u00e6ringsverdiene for de fire nye smakene regnes ut fra oppskriften."],
  ["28.12.2026","Solb\u00e6rskyss betyr skyss: en tur, et l\u00f8ft gjennom dagen. Arbeidsnavnet st\u00e5r."],
  ["28.12.2026","Runde 21. Solb\u00e6rskyss er nytt arbeidsnavn, sammenlignet med B\u00e6rglimt p\u00e5 250 g-etiketten. Frakt: fri over 1200 kr til nytt\u00e5r, s\u00e5 fast pris, fri frakt igjen f\u00f8r p\u00e5ske. Alarm og ordmerke heves til minstem\u00e5lene p\u00e5 85 g og 120 g. Fargene sjekkes f\u00f8rst med utskrift hjemme."],
  ["28.12.2026","Kunstpr\u00f8vene er flyttet til Drive: 14 pr\u00f8vebilder, hylletest-PDF og 45 etikett-renders, i 8 zip-filer. Lageret gikk fra 88 til 48,8 MB, under grensen p\u00e5 50 MB hos jsDelivr. Pr\u00f8ven med poststempelet med det gamle stedsnavnet heter n\u00e5 \u00abforkastet\u00bb i Drive og er slettet her."],

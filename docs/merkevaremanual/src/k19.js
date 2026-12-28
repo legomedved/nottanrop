@@ -55,7 +55,7 @@ g("s19-ikke-lest-liste").innerHTML=[
  "Ordlyden i EU-tekstene i sin helhet. Noe er lest som sammendrag. "+A,
  "GS1 Norge: hvor mange nummer serien gir. Lego logger inn (12.6). "+A,
  "Hva som kreves for å merke bilder laget med KI (8). "+A,
- "Næringsanalysene for Kastanjetta, Hjernetrim, Chillimangaro og Solbær, og opprinnelsen for tre av dem (12). "+A,
+ "Næringsanalysene for Kastanjetta, Hjernetrim, Chillimangaro og Solbær, og opprinnelsen for tre av dem (12). "+A+" <small><b>Svar, Lego 28.12.2026:</b> «Calculate from the recipe» Verdiene regnes ut fra oppskriften og kjente gjennomsnittsverdier for råvarene. Lego sender oppskriftene i gram per batch.</small>",
  "Instagram-feeden og sider bak Cloudflare-sjekken. De lastet ikke i testen (16.3). "+A
 ].map(x=>`<li><div>${x}</div></li>`).join("");
 

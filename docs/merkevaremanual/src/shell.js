@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Runde 22. Lego leser inn telefonsvareren, strammet til rundt 14 sekunder. Små tre-pakker blir et mycelrør med mansjett i kraftpapir. Lokketiketter og klistremerket får én felles størrelse, Ø55 hvis lokket tåler det. Næringsverdiene for de fire nye smakene regnes ut fra oppskriften."],
  ["28.12.2026","Solbærskyss betyr skyss: en tur, et løft gjennom dagen. Arbeidsnavnet står."],
  ["28.12.2026","Runde 21. Solbærskyss er nytt arbeidsnavn, sammenlignet med Bærglimt på 250 g-etiketten. Frakt: fri over 1200 kr til nyttår, så fast pris, fri frakt igjen før påske. Alarm og ordmerke heves til minstemålene på 85 g og 120 g. Fargene sjekkes først med utskrift hjemme."],
  ["28.12.2026","Kunstprøvene er flyttet til Drive: 14 prøvebilder, hylletest-PDF og 45 etikett-renders, i 8 zip-filer. Lageret gikk fra 88 til 48,8 MB, under grensen på 50 MB hos jsDelivr. Prøven med poststempelet med det gamle stedsnavnet heter nå «forkastet» i Drive og er slettet her."],
