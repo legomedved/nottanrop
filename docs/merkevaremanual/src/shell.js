@@ -23,6 +23,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","Runde 27: Lego endrer frakten 1. januar. Hjernetrim beholdes som ordlek. Teksten på forseglingen er godkjent. Taglinene for jordbær, matcha og Chillimangaro er godkjent. Pistasjel og Solbærskyss trenger nye."],
  ["28.12.2026","v9 rendret: 70 glassetiketter, 12 gavepakker, lokketikett Ø55 for alle lokk, poststempel C, Solbærskyss på etiketten. Emballasjesystem-lerretet er oppdatert. Strekkoder mangler."],
  ["28.12.2026","Frakt: 99 kr fast per ordre fra januar (Lego)."],
  ["28.12.2026","Frakt: forslag 99 kr fast, ut fra Postens priser for 2027 (Norgespakke liten 78 kr). Lego bestemmer."],
