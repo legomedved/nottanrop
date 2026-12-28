@@ -191,8 +191,8 @@ for r_ in rader:
 lagre(gl, "glass.webp", bg=PAPIR)
 
 # 2 · lids from above (T.O. 66 black, T.O. 66 Deep copper, T.O. 82 black, T.O. 82 Deep copper) + flat art, 8 px/mm
-lids = [topp(68, "sort", 50, S), topp(69, "kobber", 50, S), topp(85, "sort", 64, S), topp(85, "kobber", 64, S)]
-flat = [Image.open(os.path.join(OUT, f"nan-lokk-v8-ø{x}.png")).convert("RGBA") for x in (50, 64)]
+lids = [topp(68, "sort", 55, S), topp(69, "kobber", 55, S), topp(85, "sort", 55, S), topp(85, "kobber", 55, S)]
+flat = [Image.open(os.path.join(OUT, f"nan-lokk-v8-ø{x}.png")).convert("RGBA") for x in (55,)]
 flat = [im.resize((round(im.width / PXMM * S), round(im.height / PXMM * S)), Image.LANCZOS) for im in flat]
 for im in flat:  # print file is square with 2 mm bleed: show it as the round bleed edge with a dashed die line
     m = Image.new("L", im.size, 0)

@@ -1646,6 +1646,7 @@ const KAP=[
  [19,"Filer og kilder","kapittel-19","ny","Filene til nedlasting, det som ikke deles, og alle kildene, fra det dere har sagt til regelverket."]
 ];
 const LOGG=[
+ ["28.12.2026","v9 rendret: 70 glassetiketter, 12 gavepakker, lokketikett \u00d855 for alle lokk, poststempel C, Solb\u00e6rskyss p\u00e5 etiketten. Emballasjesystem-lerretet er oppdatert. Strekkoder mangler."],
  ["28.12.2026","Frakt: 99 kr fast per ordre fra januar (Lego)."],
  ["28.12.2026","Frakt: forslag 99 kr fast, ut fra Postens priser for 2027 (Norgespakke liten 78 kr). Lego bestemmer."],
  ["28.12.2026","Runde 26: v9 rendres n\u00e5 med tomt strekkodefelt, flyplasspakken er 3 \u00d7 120 g, Claude regner ut fast frakt, big bump n\u00e5r produktsidene er godkjent."],

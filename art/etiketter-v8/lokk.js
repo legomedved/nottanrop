@@ -2,7 +2,7 @@
    The v8 concept from the Emballasjesystem canvas (board «Lokk-Rund», Ø50): the lid carries what the jar
    label points to («Batch og best før: se lokket») plus Helt Nøtta on the phone. The ring of ten flavour
    colours works as a seal on black and copper lids alike.
-   Run:  node art/etiketter-v8/lokk.js   → art/etiketter-v8/out/nan-lokk-v8-ø50.png, -ø64.png (+ .webp)
+   Run:  node art/etiketter-v8/lokk.js   → art/etiketter-v8/out/nan-lokk-v8-ø55.png (+ .webp)
    Die sizes (inference, to confirm on a lid with a ruler): Bricol's lids are Ø68/69 (T.O. 66) and Ø85
    (T.O. 82); the flat top inside the pressed ring is ≈ 83 % of that, so Ø50 and Ø64 leave a few mm of air.
    The PNG has 2 mm bleed round the die line; the ring runs into the bleed so a loose die still hits colour. */
@@ -18,17 +18,22 @@ const url = (f) => "file://" + f;
 const font = (pkg, f) => url(path.join(ROOT, "node_modules/@fontsource", pkg, "files", f));
 const recoletaFile = path.join(ROOT, "fonts-local", "Recoleta-SemiBold.otf"); // licensed, git-ignored
 
+// one size for every lid (Lego 22.12.2026: «make them unified size for all, rework into 55mm if possible»).
+// Ø55 on the T.O. 66 lid leaves ≈ 1 mm to the pressed ring (flat top ≈ 83 % of Ø68 ≈ 56 mm, inference, measure with a ruler).
 const LOKK = {
-  50: { lokk: "T.O. 66 (Ø68–69) · 85 g, 120 g, 230 g" },
-  64: { lokk: "T.O. 82 (Ø85) · 250 g, 350 g, 400 g, 700 g" },
+  55: { lokk: "alle lokk · T.O. 66 (Ø68–69) og T.O. 82 (Ø85)" },
 };
 const BLEED = 2;
 
-const stempel = `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="r" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
+// postmark C, same as the jar labels (Lego 28.12.2026: «C year below»)
+const stempelC = (id) => `<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="t${id}" d="M12 50 a38 38 0 0 1 76 0"/><path id="b${id}" d="M7.6 50 a42.4 42.4 0 0 0 84.8 0"/></defs>
 <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="29" fill="none" stroke="currentColor" stroke-width="1.4"/>
-<text font-family="DM Mono" font-size="8.4" fill="currentColor"><textPath href="#r" textLength="236" lengthAdjust="spacing">VED OSLOFJORDEN · VINTERBRO · LAGET FOR HÅND ·</textPath></text>
+<text font-family="DM Mono" font-size="6.3" letter-spacing="-0.07" text-anchor="middle" fill="currentColor"><textPath href="#t${id}" startOffset="50%">VED OSLOFJORDEN · VINTERBRO</textPath></text>
+<text font-family="DM Mono" font-size="6.3" letter-spacing="0.53" text-anchor="middle" fill="currentColor"><textPath href="#b${id}" startOffset="50%">LAGET FOR HÅND · EST. 2025</textPath></text>
+<path d="M8 49 l3.4 2 l3.4-2 M85.2 49 l3.4 2 l3.4-2" fill="none" stroke="currentColor" stroke-width="1.2"/>
 <path d="M30 58 q5 -4 10 0 t10 0 t10 0 t10 0 M28 64 q5 -4 10 0 t10 0 t10 0 t10 0 M33 70 q5 -3 9 0 t9 0 t9 0" fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M36 52 l8 -14 l5 7 l4 -5 l9 12 z" fill="currentColor"/><circle cx="62" cy="37" r="3.4" fill="currentColor"/></svg>`;
+const stempel = stempelC("lk");
 
 // the seal ring: one segment per flavour, in the flavour's accent colour, repeated twice round the lid
 function ring(D) {
@@ -74,7 +79,7 @@ body{position:relative;color:var(--ink);font:500 ${2.2 * k}mm/1.2 "DM Sans",sans
 .linje i{flex:1;border-bottom:${0.3 * k}mm dashed var(--ink);height:${2 * k}mm}
 .nod{position:absolute;left:50%;top:${32.6 * k}mm;transform:translateX(-50%);white-space:nowrap;font:600 ${1.9 * k}mm/1 "Recoleta",serif;color:#8a3c12}
 .nr{font:500 ${1.9 * k}mm/1 "DM Mono";color:var(--ink);letter-spacing:.04em}
-.stempel{position:absolute;width:${10.5 * k}mm;left:${2.6 * k}mm;top:${11.6 * k}mm;color:#7a4a26;opacity:.72;transform:rotate(12deg);mix-blend-mode:multiply;z-index:3}
+.stempel{position:absolute;width:${10.5 * k}mm;left:${3.4 * k}mm;top:${8.6 * k}mm;color:#7a4a26;opacity:.72;transform:rotate(12deg);mix-blend-mode:multiply;z-index:3}
 </style></head><body>
 ${ring(D)}
 <div class="flate">
