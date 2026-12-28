@@ -111,7 +111,7 @@ ut_inner = between('<div class="ut-scene">', '\n</section>').replace('produkter-
 
 js = SRC[SRC.index('<script>\n{\n') + 10:SRC.index('\n// out of the jar')]
 scroll = between('// out of the jar', '\n\n\ndocument.querySelector(\'#tabell')
-js = js.replace('produkter-v3/glass-v9/', '${G}glass-v9/')  # the v9 jar pictures live on this branch, next to the script
+js = js.replace("'produkter-v3/glass-v9/", "G+'glass-v9/").replace('produkter-v3/glass-v9/', '${G}glass-v9/')  # the v9 jar pictures live on this branch, next to the script
 js = js.replace("'produkter-v3/", "B+'").replace('produkter-v3/', '${B}')
 js = js.replace("document.getElementById('grid')", "hero.querySelector('#glassene')") \
        .replace("document.getElementById('antall')", "hero.querySelector('[data-pv3=antall]')") \

@@ -122,7 +122,7 @@ function card(p){
   const snart=p.kat==='snart', pakke=!!p.pakke, t=p.lys?'#FBF7F3':p.k;
   const top = pakke
     ? `<div class="trio">${p.pakke.map(s=>`<img src="${G}glass-v9/glass-${s}.webp" alt="" loading="lazy">`).join('')}</div>`
-    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic('${G}glass-v9/glass-'+p.s,'')}</div>`;
+    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic(G+'glass-v9/glass-'+p.s,'')}</div>`;
   return `<a class="kort${snart?' snart':''}${pakke?' pakke':''}" href="${snart?'#Footer-Contact-Form':esc(p.href||'/produkt/'+p.s)}"${snart?' data-pv3-ifra':''} data-kat="${p.kat}" data-tid="${p.tid}"
     style="--c:${p.c};--k:${p.k};--t:${p.lys?p.k:p.k};--t2:${p.lys?'#FBF7F3':'#1B1108'}">
     <div class="verden"><span class="time"><span aria-hidden="true">${ICON[p.tid]}</span>${esc(p.t)}</span>${snart?'<span class="stempel">Kommer snart</span>':''}${top}${drip(p.s)}</div>
