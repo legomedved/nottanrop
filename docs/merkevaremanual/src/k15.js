@@ -34,7 +34,7 @@ g("s15-veier-tab").innerHTML=tr([
 /* 15.4 · telefonen */
 g("s15-tlf-tab").innerHTML=tr([
  ["<b>Hverdager 9–17</b>","Lego svarer.",B],
- ["<b>Utenom</b>","Telefonsvarer i merkets stemme. Utkast under.",A],
+ ["<b>Utenom</b>","Telefonsvarer i merkets stemme. Utkast under. <small><b>Svar, Lego 28.12.2026:</b> «Lego records it» Strammet versjon til innlesing, rundt 14 sekunder: «Hei, du har ringt Nøttanrop. Vi står ved kverna, eller så er det etter fem. Legg igjen navn og nummer, så ringer vi tilbake neste hverdag. Gjelder det allergi, si det først. Ekte nødsituasjon? Ring 113.»</small>",B],
  ["<b>Allergi</b>","Alltid et alvorlig svar, aldri en spøk. Telefonspråket stopper der (<a href=\"#s10-tlf\">10.4</a>).",F],
  ["<b>Etter samtalen</b>","En linje i en enkel liste: dato, hvorfor hun ringte, hva som ble gjort. Etter et år vet vi hva reisen mangler. Spleisen gjorde allerede hvert bidrag til et «anrop».",F],
  ["<b>Når nummeret står</b>","På glasset, lokket, gaveesken, visittkortet, nettsidens bunn og i FAQ-en. Ett nummer, alltid skrevet 929 70 305.",B]]);

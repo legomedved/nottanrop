@@ -1104,7 +1104,7 @@ g("s15-veier-tab").innerHTML=tr([
 /* 15.4 \u00b7 telefonen */
 g("s15-tlf-tab").innerHTML=tr([
  ["<b>Hverdager 9\u201317</b>","Lego svarer.",B],
- ["<b>Utenom</b>","Telefonsvarer i merkets stemme. Utkast under.",A],
+ ["<b>Utenom</b>","Telefonsvarer i merkets stemme. Utkast under. <small><b>Svar, Lego 28.12.2026:</b> \u00abLego records it\u00bb Strammet versjon til innlesing, rundt 14 sekunder: \u00abHei, du har ringt N\u00f8ttanrop. Vi st\u00e5r ved kverna, eller s\u00e5 er det etter fem. Legg igjen navn og nummer, s\u00e5 ringer vi tilbake neste hverdag. Gjelder det allergi, si det f\u00f8rst. Ekte n\u00f8dsituasjon? Ring 113.\u00bb</small>",B],
  ["<b>Allergi</b>","Alltid et alvorlig svar, aldri en sp\u00f8k. Telefonspr\u00e5ket stopper der (<a href=\"#s10-tlf\">10.4</a>).",F],
  ["<b>Etter samtalen</b>","En linje i en enkel liste: dato, hvorfor hun ringte, hva som ble gjort. Etter et \u00e5r vet vi hva reisen mangler. Spleisen gjorde allerede hvert bidrag til et \u00abanrop\u00bb.",F],
  ["<b>N\u00e5r nummeret st\u00e5r</b>","P\u00e5 glasset, lokket, gaveesken, visittkortet, nettsidens bunn og i FAQ-en. Ett nummer, alltid skrevet 929 70 305.",B]]);
