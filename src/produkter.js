@@ -220,7 +220,9 @@ export const PRODUKTER = {
     // same ornaments as Cashewdrøm (28 Dec): the base's 14 hours on stone, the plate in the jar's dark step so it reads on the
     // world band, and loose matcha on the recipe sheet. Section figures wait for new art
     pynt: {
-      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"] } },
+      // the bar under the dial: «Rundt to prosent av glasset» (approved copy, 28 Dec; art brief kunstbrief-jordbaer-matcha.md)
+      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#668229", krever: ["rundt 14 timer"],
+        andel: { prosent: 2, farge: "#7fa233", tekst: "≈ 2 %", etikett: "MATCHA I GLASSET", krever: ["to prosent"] } } },
       strø: { src: "assets/nan-ill-matcha-160.webp", i: { oppskrift: 3 } },
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
@@ -258,7 +260,9 @@ export const PRODUKTER = {
     // same ornaments as Cashewdrøm (28 Dec): the base's 14 hours on stone, the plate in the jar's dark step so it reads on the
     // world band, and loose jordbær on the recipe sheet. Section figures wait for new art
     pynt: {
-      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#b54058", krever: ["rundt 14 timer"] } },
+      // the stamp where the 14 hours end: «Jordbærene kverner vi inn helt til slutt» (approved copy, 28 Dec)
+      grafikk: { prosess: { type: "timer", timer: 14, natt: false, plate: "#b54058", krever: ["rundt 14 timer"],
+        sist: { src: "assets/nan-ill-jordbaer-160.webp", navn: "jordbær", krever: ["helt til slutt"] } } },
       strø: { src: "assets/nan-ill-jordbaer-160.webp", i: { oppskrift: 3 } },
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],

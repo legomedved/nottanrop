@@ -69,10 +69,29 @@ export function timer(o) {
   }
   // a crescent: one circle less another
   const mane = `<path d="M${cx - 12} ${cy - 66}a22 22 0 1 0 26 30a17 17 0 1 1 -26 -30z" fill="${KREM}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
-  return svg(360, 370, plate(o.plate || "#e23c2e", under) + fylt + tom + (natt ? mane : "") +
+  // sist (Cashewdrøm Jordbær, 28 Dec: «Jordbærene kverner vi inn helt til slutt»): the ingredient printed as a stamp
+  // where the last hour ends, and named under the dial
+  let stempel = "", under2 = "";
+  if (o.sist && o.sist.src) {
+    const [sx, sy] = p(cx, cy, (R + r) / 2, 90 - steg * n), s = 58;
+    stempel = `<image href="${o.sist.src}" x="${sx - s / 2}" y="${sy - s / 2}" width="${s}" height="${s}"/>`;
+    under2 = " · " + String(o.sist.navn || "").toUpperCase() + " TIL SLUTT";
+  }
+  // andel (Cashewdrøm Matcha, 28 Dec: «Rundt to prosent av glasset»): a bar for the jar under the dial, the share filled
+  let andel = "", H = 370;
+  if (o.andel && o.andel.prosent) {
+    const bx = 40, bw = 280, by = 380, bh = 26, fx = Math.max(4, +(bw * o.andel.prosent / 100).toFixed(1));
+    andel = `<g transform="translate(3 2.5)"><rect x="${bx}" y="${by}" width="${fx}" height="${bh}" rx="4" fill="${o.andel.farge}"/></g>` +
+      `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="${KREM}" stroke="${INK}" stroke-width="2.5"/>` +
+      `<rect x="${bx}" y="${by}" width="${fx}" height="${bh}" fill="${o.andel.farge}" stroke="${INK}" stroke-width="2"/>` +
+      `<text x="${bx + fx + 10}" y="${by + bh / 2 + 7}" font-family="${SERIF}" font-weight="700" font-size="20" fill="${INK}">${o.andel.tekst}</text>` +
+      `<text x="${cx}" y="${by + bh + 30}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">${o.andel.etikett}</text>`;
+    H = 450;
+  }
+  return svg(360, H, plate(o.plate || "#e23c2e", under) + fylt + tom + (natt ? mane : "") + stempel + andel +
     `<text x="${cx}" y="${cy + 30}" text-anchor="middle" font-family="${SERIF}" font-weight="700" font-size="62" fill="${INK}">${n}</text>` +
     `<text x="${cx}" y="${cy + 56}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">TIMER</text>` +
-    `<text x="${cx}" y="${cy + R + 42}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">PÅ STEIN${natt ? " · OM NATTEN" : ""}</text>`);
+    `<text x="${cx}" y="${cy + R + 42}" text-anchor="middle" font-family="${MONO}" font-size="15" letter-spacing="1.2" fill="${INK}">PÅ STEIN${natt ? " · OM NATTEN" : ""}${under2}</text>`);
 }
 
 // "1,4 til 1,5 meter vann i året" and "vokste mandelarealet … med 79 prosent": a gauge rod and two bars
@@ -131,7 +150,15 @@ export function pynt(root, cfg, base) {
       const img = el("img", "", f); img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.src = url(g.src); if (g.src2x) img.srcset = url(g.src) + " 1x, " + url(g.src2x) + " 2x";
       img.width = g.bredde || 480; img.height = g.hoyde || 460;
-    } else if (FIGURER[g.type]) f.innerHTML = FIGURER[g.type](g);
+    } else if (FIGURER[g.type]) {
+      // a figure's optional parts carry their own krever: each is drawn only while the copy still says it
+      const o = Object.assign({}, g), t = n.textContent;
+      ["sist", "andel"].forEach((k) => {
+        if (!o[k]) return;
+        if (!sier(t, o[k].krever)) delete o[k]; else if (o[k].src) o[k] = Object.assign({}, o[k], { src: url(o[k].src) });
+      });
+      f.innerHTML = FIGURER[g.type](o);
+    }
     else return;
     n.classList.add("nan-pu-har-grafikk"); settInn(n, f); laget.push(f);
   });
