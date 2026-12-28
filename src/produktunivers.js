@@ -28,6 +28,7 @@ import { monterKlokke } from "./dagklokka.js";
 import { monterNotteklokka } from "./notteklokka.js";
 import { levendeKlokke } from "./notteklokka-tid.js";
 import { aktiv } from "./aktiv.js";
+import { heroFarger, luminans } from "./herofarge.js";
 export { aktiv };
 
 const scriptSrc = document.currentScript && document.currentScript.src;
@@ -189,7 +190,7 @@ export function heroBlekk(section, cfg) {
   const hex = String((cfg && cfg.himmel) || "").match(/#[0-9a-f]{6}\b/gi) || [];
   const ls = hex.map((h) => lysstyrke("rgb(" + [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)).join(",") + ")"));
   const l = ls.length ? ls.reduce((x, y) => x + y, 0) / ls.length : null;
-  if (l !== null && l < 0.185 && himmelBak(section, cfg)) { section.setAttribute("data-nan-blekk", "lys"); return l; }
+  if (l !== null && l < 0.185 && himmelBak(section, cfg)) { section.setAttribute("data-nan-blekk", "lys"); heroFarge(section, cfg, ls); return l; }
   section.removeAttribute("data-nan-blekk");
   // the other way round (28 Dec, Cashewdrøm Jordbær): a dark world (pink) gives the template a cream ink, which reads
   // on the phone's pink band but not on a light sky. Where the stage covers the text and the sky is light, and the
@@ -202,7 +203,30 @@ export function heroBlekk(section, cfg) {
   }
   const blekkL = label ? lysstyrke(getComputedStyle(label).color) : null;
   if (l !== null && l >= 0.185 && blekkL !== null && blekkL > 0.5 && dekker(section)) section.setAttribute("data-nan-blekk", "mork");
+  heroFarge(section, cfg, ls);
   return l;
+}
+// The title and the buy button in the jar's own colour (herofarge.js), measured against what is behind the text: the
+// sky's stops where the scene covers it (desktop), else the world band's colours (a phone, or a jar without a sky).
+function bandLys(section) {
+  const cs = getComputedStyle(section), ut = [];
+  ["--w-top", "--w-mid", "--_verdener---verden-topp", "--_verdener---verden-midt"].forEach((k) => {
+    const v = cs.getPropertyValue(k).trim();
+    if (/^#[0-9a-f]{6}$/i.test(v)) ut.push(luminans(v)); else if (v) { const x = lysstyrke(v); if (x !== null) ut.push(x); }
+  });
+  if (ut.length) return ut.slice(0, 2);
+  const m = maling(section), x = m ? lysstyrke(m) : null;
+  return x === null ? [] : [x];
+}
+export function heroFarge(section, cfg, ls) {
+  const bak = ls && ls.length && himmelBak(section, cfg) ? ls : bandLys(section);
+  const f = heroFarger(cfg && cfg.aksent, bak);
+  const sett = (k, v) => (v ? section.style.setProperty(k, v) : section.style.removeProperty(k));
+  sett("--nan-tittel", f && f.tittel); sett("--nan-tittel-skygge", f && f.skygge);
+  sett("--nan-knapp", f && f.knapp); sett("--nan-knapp-skygge", f && f.knappSkygge);
+  section.toggleAttribute("data-nan-tittel", !!(f && f.tittel));
+  section.toggleAttribute("data-nan-knapp", !!(f && f.knapp));
+  return f;
 }
 function dekker(section) {
   const stage = section.querySelector(".nan-pu-stage"), text = section.querySelector(".section-produkt-hero_text");
