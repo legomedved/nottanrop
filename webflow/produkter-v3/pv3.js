@@ -93,11 +93,11 @@ function cms(){
 
 const P=[
  {s:'mandelykke',n:'Mandelykke',l:'100% mandelsmør, 0% tull.',p:79,c:'#ff7a2a',k:'#4c240c',kat:'klassiker',tid:'kveld',t:'Tirsdag i skumringen',sted:'Kjøkkenvinduet mot fjorden, oktober',sym:'Én ristet mandel med lapp, til å gi bort'},
- {s:'sunntella',n:'Sunntella',l:'Hasselnøtt pålegg uten drama.',p:89,c:'#e23c2e',k:'#43120d',kat:'klassiker',tid:'morgen',t:'Søndag morgen',sted:'Rimfrost på ruta, vafler og kaffe',sym:'Hasselnøtter i hams på en hjertevaffel'},
- {s:'cashewdrom',n:'Cashewdrøm',l:'Cashew-kokos krem for de små timer.',p:84,c:'#bee6db',k:'#394541',kat:'cashew',tid:'natt',t:'Klokka to om natta',sted:'Fullmåne over fjorden',sym:'Cashew som en månesigd i et kokosskall'},
- {s:'cashewdrom-med-jordbaer',n:'Cashewdrøm Jordbær',l:'Cashewdrøm, med sommer i.',p:99,c:'#e2506e',k:'#441821',kat:'cashew',tid:'dag',t:'Midtsommer, midt på dagen',sted:'St. Hans på svaberget',sym:'Jordbær og cashew på piknikfat'},
- {s:'cashewdrom-med-matcha',n:'Cashewdrøm Matcha',l:'Grønn te møter kokos.',p:119,c:'#7fa233',k:'#26310f',kat:'cashew',tid:'morgen',t:'Morgentåke',sted:'Tåke over holmene, vår',sym:'Cashew, teblader og tevisp'},
- {s:'pistasjel',n:'Pistasjel',l:'Pistasjkrem med sjel.',p:189,c:'#b8be6e',k:'#373921',kat:'klassiker',tid:'dag',t:'Gyllen time',sted:'Lav sol over sensommerenga',sym:'En pistasj som ler, og en olivengren'},
+ {s:'sunntella',n:'Sunntella',l:'Hasselnøttpålegg uten drama.',p:89,c:'#e23c2e',k:'#43120d',kat:'klassiker',tid:'morgen',t:'Søndag morgen',sted:'Rimfrost på ruta, vafler og kaffe',sym:'Hasselnøtter i hams på en hjertevaffel'},
+ {s:'cashewdrom',n:'Cashewdrøm',l:'Cashew-kokoskrem som redder dagen.',p:84,c:'#bee6db',k:'#394541',kat:'cashew',tid:'natt',t:'Klokka to om natta',sted:'Fullmåne over fjorden',sym:'Cashew som en månesigd i et kokosskall'},
+ {s:'cashewdrom-med-jordbaer',n:'Cashewdrøm Jordbær',l:'Cashew-kokoskrem med jordbær som smaker juli.',p:99,c:'#e2506e',k:'#441821',kat:'cashew',tid:'dag',t:'Midtsommer, midt på dagen',sted:'St. Hans på svaberget',sym:'Jordbær og cashew på piknikfat'},
+ {s:'cashewdrom-med-matcha',n:'Cashewdrøm Matcha',l:'Cashew-kokoskrem med matcha for stille morgener.',p:119,c:'#7fa233',k:'#26310f',kat:'cashew',tid:'morgen',t:'Morgentåke',sted:'Tåke over holmene, vår',sym:'Cashew, teblader og tevisp'},
+ {s:'pistasjel',n:'Pistasjel',l:'Pistasjkrem, grønn av glede.',p:189,c:'#b8be6e',k:'#373921',kat:'klassiker',tid:'dag',t:'Gyllen time',sted:'Lav sol over sensommerenga',sym:'En pistasj som ler, og en olivengren'},
  {s:'gledespakke',n:'Gledespakke Klassisk',l:'Tre glass, én gave. Klassikerne fra kiosken.',p:479,c:'#ff7a2a',k:'#4c240c',kat:'gave',tid:'',t:'Til noen du er glad i',pakke:['mandelykke','sunntella','cashewdrom']},
  {s:'gledespakke-cashew',n:'Gledespakke Cashew',l:'Tre cashewdrømmer i én pakke.',p:529,c:'#bee6db',k:'#394541',kat:'gave',tid:'',t:'Til noen du er glad i',pakke:['cashewdrom-med-jordbaer','cashewdrom','cashewdrom-med-matcha']},
  {s:'chillimangaro',n:'Chillimangaro',l:'Mandelkrem med mango og chili som biter tilbake.',p:99,c:'#ffb02e',k:'#4c350e',kat:'snart',tid:'morgen',t:'Sommermorgen',sted:'Kaffe på terrassen, sola står opp',sym:'Mango, en liten chili som en flamme, ananas'},
