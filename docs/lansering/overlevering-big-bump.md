@@ -13,6 +13,7 @@ Lego (29.12): «test being run in the next session, so align with this one to pl
 - Heroes show today's jars with the drip version of today's label: 230 g, Sunntella 350 g, Pistasjel 100 g. Footer of page 6afa8f2411b585310e04fef9 loads `dist/produktunivers.4337df7.min.js` at commit 41ae818, with SRI.
 - The Matcha paw covers «230g» on its label: leave it.
 - Om oss says Vinterbro («gammel iskiosk i Vinterbro»). Never name Kiosken på Nesset in brand text, alt text or file names.
+- Gledespakker stay visible at the bump (Lego 29.12: «Keep them visible»).
 - Lego does the Shopify clicks: 99 kr flat shipping and removing the free-shipping rule (1 Jan), and unhiding the new sizes at the bump.
 - Barbora's photos come after 6 Jan. The bump does not wait for them.
 - Shipping copy switches by itself at 00:00 Oslo time on 1 Jan (nanhandlekurv 1.8.0).
