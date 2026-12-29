@@ -3,7 +3,8 @@ Same cylinder projection as oversikt.py, but dressed for the shop window (Lego 2
 the lid has no stripes, it is clean copper lid … more glass texture and textured paste inside, more realism to the fact that it
 is artificial»): a smooth copper lid, a glass wall and thick glass base you can see, the spread inside with its own swirl and
 a few air bubbles, highlights from the upper left, a contact shadow to the lower right, and print grain over all of it.
-Run from this folder (after etiketter.js):  python3 glassbilde.py [produkt …] [--g 250] [--bredde 640] [--ut <mappe>] [--uten-skygge]"""
+Run from this folder (after etiketter.js):  python3 glassbilde.py [produkt …] [--g 250] [--bredde 640] [--ut <mappe>] [--uten-skygge]
+  [--stil ellco|drypp] [--lokk svart]: the labels from gamle-etiketter.js (today's jars) on a black lid"""
 import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -39,11 +40,11 @@ def stoy(h, w, rng, skalaer=((3, .5), (9, .3), (28, .2)), strekk=(1, 1)):
     return np.clip(acc, -1, 1)
 
 
-def glass(i, g=250, S=12, frø=7, skygge=True):
+def glass(i, g=250, S=12, frø=7, skygge=True, stil="v8", lokk="kobber"):
     d, H, panel, LD, LH = STR[g]
     r = d / 2
     rng = np.random.default_rng(frø + IDS.index(i))
-    lab_im = Image.open(os.path.join(OUT, f"nan-etikett-v8-{i}-{g}g.png")).convert("RGB")
+    lab_im = Image.open(os.path.join(OUT, f"nan-etikett-{stil}-{i}-{g}g.png")).convert("RGB")
     b, h = lab_im.width / PXMM, lab_im.height / PXMM
     W, Ht = max(d, LD) + 14, H + 3 + 9  # room for the shadow to the lower right
     w_, h_ = round(W * S), round(Ht * S)
@@ -163,7 +164,9 @@ def glass(i, g=250, S=12, frø=7, skygge=True):
     lw, lh = round(LD * S), round(LH * S)
     u = np.linspace(-1, 1, lw)
     tv = np.linspace(0, 1, lh)[:, None]
-    k_m, k_d, k_l, k_h = map(lambda v: np.array(v, np.float32), ([178, 100, 58], [92, 44, 22], [236, 170, 122], [255, 228, 196]))
+    # lokk="svart": the black screw lid the jars have today (gamle-etiketter.js), lit the same way
+    k_m, k_d, k_l, k_h = map(lambda v: np.array(v, np.float32), ([178, 100, 58], [92, 44, 22], [236, 170, 122], [255, 228, 196]) if lokk != "svart"
+                             else ([46, 42, 38], [20, 18, 16], [92, 86, 80], [205, 200, 192]))
     t = .5 + .5 * np.cos(np.clip(u, -1, 1) * math.pi * .5)[None, :] ** 2 - .15
     met = k_d + (k_m - k_d) * np.clip(t * 1.4, 0, 1)[..., None]
     met = met + (k_l - k_m) * np.exp(-((u + .38) / .16) ** 2)[None, :, None] + (k_h - k_l) * np.exp(-((u + .36) / .04) ** 2)[None, :, None] * .9
@@ -210,7 +213,9 @@ if __name__ == "__main__":
     ids = [x for x in a if x in IDS] or IDS
     os.makedirs(ut, exist_ok=True)
     for i in ids:
-        im = glass(i, g, skygge="--uten-skygge" not in a)
+        stil = a[a.index("--stil") + 1] if "--stil" in a else "v8"
+        lokk = a[a.index("--lokk") + 1] if "--lokk" in a else "kobber"
+        im = glass(i, g, skygge="--uten-skygge" not in a, stil=stil, lokk=lokk)
         im = im.resize((bredde, round(im.height * bredde / im.width)), Image.LANCZOS)
-        im.save(os.path.join(ut, f"nan-glass-{i}-{g}g.webp"), quality=86, method=6)
+        im.save(os.path.join(ut, f"nan-glass-{i}-{g}g" + ("" if stil == "v8" else "-" + stil) + ".webp"), quality=86, method=6)
         print(i, im.size)
