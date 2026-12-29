@@ -2,7 +2,7 @@
 
 **Why:** build up accuracy in his depiction. A shadow has no emblem, face or colour to hide behind: he must read as a squirrel first, and only the cape makes him a hero.
 
-**What:** 6 s, 1080 x 1920, 12 drawings a second, silent. Branch shadow; he hops in along the branch from outside the frame (it is too thin to hide him); on jointed legs; ear twitch; leap, the cape unfolding; empty wall; he leans back in from the right edge for a last look, then is gone. It ends on the empty wall it began with, so it can loop.
+**What:** 6 s, 1080 x 1920, 12 drawings a second, silent. Branch shadow; he hops in along the branch from outside the frame (it is too thin to hide him); on jointed legs; the second hop is an arrival (brake, land on the hind feet, squat, rise, tail last); ear twitch; leap, the cape unfolding; empty wall; he leans back in from the right edge for a last look, then is gone. It ends on the empty wall it began with, so it can loop.
 
 **Approaches:** (A) paper theatre: approved poses cut out and moved by hand, no credits, he stays himself. (B) AI video: freer movement, costs credits, may redraw him. (C) a mix by scene. Picked: A for Skyggen.
 

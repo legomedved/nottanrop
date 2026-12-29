@@ -102,14 +102,14 @@ def limb(pts):                                                  # a tapering lim
 def turn(o,deg,sx=1,sy=1,after=None):
     a=np.deg2rad(deg);c,s=np.cos(a),np.sin(a);A=np.float64([[c*sx,-s*sy,0],[s*sx,c*sy,0],[0,0,1]]);A[:2,2]=np.array(o)-A[:2,:2]@np.array(o)
     return A if after is None else after@A
-def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),ph=0):
-    """angles in degrees, clockwise; hip, knee and arm take (near, far); cape is (angle, length, width)"""
+def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),fat=1,reach=1):
+    """angles in degrees, clockwise; hip, knee and arm take (near, far); cape is (angle, length, width); fat fills the body out, reach shortens the arms"""
     s=load('flyr.png').astype(np.float32);q={k:whole(s*poly(v)) for k,v in PART.items()}
     body=s.copy()
     for k in('tail','arm','head','cape'): body*=1-poly(PART[k])
     body*=1-poly([(0,0),(318,0),(318,540),(400,578),(480,592),(500,699),(0,699)])
     body=whole(body*(1-poly([(796,270),(1024,270),(1024,352),(796,358)])))
-    body=np.maximum(body,limb([(402,484,92),(520,468,102),(660,418,98),(735,335,66)]))
+    body=np.maximum(body,limb([(402,484-30*(fat-1),92*fat),(520,468-30*(fat-1),102*fat),(660,418,98*(1+(fat-1)*.5)),(735,335,66)]))
     out=np.zeros((1300,1600),np.float32);O=np.float64([[1,0,OX],[0,1,OY],[0,0,1]])
     def on(m,A): np.maximum(out,cv2.warpAffine(m,(O@A)[:2],(1600,1300),flags=cv2.INTER_LINEAR),out=out)
     on(q['cape'],turn(CAPE,cape[0],cape[1],cape[2]));on(q['tail'],turn(TAIL,tail));on(body,np.eye(3));on(q['head'],turn(NECK,head));on(limb([(738,318,70),(778,300,52)]),turn(NECK,head))
@@ -117,7 +117,7 @@ def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),ph=0):
     for n,leg in enumerate(('near','far')):
         A=turn(HIP,hip[n]);on(th,A);S=turn(KNEE,knee[n],after=A)
         if n: S=S@np.float64([[1,0,-28],[0,1,-46],[0,0,1]])      # the far shin is drawn a little lower in the original
-        on(q[leg],S);on(q['arm'],turn(SHO,arm[n]))
+        on(q[leg],S);on(q['arm'],turn(SHO,arm[n],reach,1))
     on(limb([SHO+(48,),(745,380,60)]),np.eye(3))
     return out
 def arch(k): return lambda u,v:(0*u,-k*(((u-OX-540)/300)**2).clip(0,2.2))      # k > 0 rounds the back
@@ -127,12 +127,16 @@ FRONT=dict(tail=-10,hip=(-52,-34),knee=(-14,-22),arm=(84,66),head=-14,cape=(-4,.
 UNDER=dict(tail=26,hip=(-104,-88),knee=(28,22),arm=(96,76),head=-12,cape=(12,.7,.55))
 PUSH=dict(tail=0,hip=(-46,-34),knee=(12,8),arm=(66,48),head=14,cape=(4,.72,.58))
 RUN={9:(20,60,-4,10,REACH),10:(125,None,18,32,{**FRONT,'hip':(-14,2),'head':-20}),11:(205,None,4,60,UNDER),12:(285,None,-16,16,PUSH),
-    13:(375,66,-5,10,REACH),14:(430,None,20,30,{**FRONT,'hip':(-14,2),'knee':(-10,-16),'head':-22}),15:(455,None,-8,56,UNDER),
+    # the second hop is an arrival, not a stride: brake in the air, land on the hind feet, let the body rise into the seat
+    13:(355,96,-16,12,dict(tail=16,hip=(-38,-22),knee=(-6,-10),arm=(40,54),head=12,cape=(2,.76,.6),fat=1.05,reach=.92)),
+    14:(405,None,-28,14,dict(tail=44,hip=(-80,-68),knee=(26,22),arm=(88,72),head=22,cape=(-14,.7,.55),fat=1.16,reach=.78)),
+    15:(425,None,-46,8,dict(tail=76,hip=(-90,-82),knee=(30,26),arm=(118,104),head=42,cape=(-24,.6,.5),fat=1.36,reach=.62)),
+    16:(425,None,-54,4,dict(tail=84,hip=(-94,-88),knee=(24,20),arm=(128,116),head=48,cape=(-30,.6,.6),fat=1.62,reach=.56)),
     26:(400,None,-50,0,dict(tail=22,hip=(-26,-12),knee=(-4,-4),arm=(24,40),head=26,cape=(-14,.62,.5))),
     27:(445,None,-40,0,dict(tail=10,hip=(-6,0),knee=(0,0),arm=(8,14),head=14,cape=(-6,.8,.75)))}
 # sitting: stretch x, stretch y, tail, ears
-SIT={16:(1.07,.86,24,-14),17:(1.02,.95,16,4),18:(.98,1.03,6,0),20:(1,1,-3,24),21:(1,1,-3,0),22:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
-DIP={6:.9,7:-.3,8:.2,9:-.2,10:1.4,11:2.9,12:2.2,13:.3,14:2.2,15:4.2,16:4.4,17:2.6,18:2.8,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
+SIT={17:(.95,.92,-20,-14),18:(.98,.98,-6,-4),19:(1,1.02,8,4),20:(1,1,4,0),21:(1,1,0,24),22:(1,1,0,0),23:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
+DIP={6:.9,7:-.3,8:.2,9:-.2,10:1.4,11:2.9,12:2.2,13:.3,14:2.6,15:3.7,16:4.3,17:3.6,18:2.6,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
 # the farewell: he has landed just outside the frame and leans back in for a last look: x of his seat, tilt, ears
 LOOK={56:(1330,4,0),57:(1225,-6,-20),58:(1150,-15,-26),59:(1128,-18,8),60:(1134,-17,0),62:(1134,-17,26),63:(1134,-17,-6),65:(1130,-19,0),66:(1210,-6,24)}
 def branch_y(x,dip): return 1322+(x+70)*np.tan(np.deg2rad(dip))
@@ -150,7 +154,7 @@ def shadow(i):
         else: y=1090-lift
         hero=put(rig(**j),at=(x,y),**z)
         if i>=26: lines=(x,y,tilt,.9)
-    elif 16<=i<26:
+    elif 17<=i<26:
         sx,sy,tail,ear=SIT.get(i,(1,1,0,0));z=dict(sc=.86,rot=0,at=(440,branch_y(440,dip*.8)+20),anchor=(500,940),flip=True,sx=sx,sy=sy)
         hero=np.maximum(put(load('sitter-kropp.png'),warp=ear_warp(ear),**z),put(load('sitter-hale.png'),warp=tail_warp(tail),**z))
     elif 28<=i and t<4.2:
