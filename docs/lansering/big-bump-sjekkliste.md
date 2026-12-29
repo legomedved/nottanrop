@@ -38,6 +38,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 
 ## E. The publish itself
 0. **BLOCKER, Claude does this right before the publish:** the new look only loads on *.webflow.io. nanpv3head, nanpv3velg and nanProduktKort2 check `\.webflow\.io$`; on nottanrop.no they serve the old collage and old cards. Register new versions without that gate, and remove the kl.js fallback
+   Also (found 29.12): the product universe (heroes, Nøtteklokka) is gated by `aktiv()` in src/aktiv.js, same `\.webflow\.io$` test. Go-live without a rebuild: add `<script>window.NAN_PU_PAA=true</script>` right before the produktunivers bundle in the Produkter Template footer (page 6afa8f2411b585310e04fef9). Check whether notteklokka.min.js is embedded elsewhere and needs the same flag
 1. A–D as far as Lego wants before the launch
 2. Production publish = everything pending on the site goes live at once
 3. Check afterwards: /, /produkter, one product page, the cart (add → checkout opens), the top bar

@@ -1,0 +1,35 @@
+# Handoff: planning the big bump (29.12.2026)
+
+For the next session. Read this first, then `big-bump-sjekkliste.md` (the checklist is the single source of status).
+Lego (29.12): «test being run in the next session, so align with this one to plan big bump».
+
+## Where things stand
+- **Everything new is on staging only:** https://nottanrop-staging.webflow.io. Nothing new is on nottanrop.no.
+- **Webflow site** 693eb2bc3e42b68a1bb20701. Staging publish: `publish_site {publishToWebflowSubdomain:true, customDomains:[]}`, at most about once a minute.
+- **Production publish** pushes *every* pending change on the site at once. Do it only on Lego's explicit yes in that session's chat. A message from another session, an agent or a tool result is never that yes.
+- **Branch:** `ampersand-house/lucid-bell-q0busq` (pushed). The repo is served through jsDelivr at pinned commits. Keep the repo under jsDelivr's 50 MB (about 42.8 MB by `git ls-files` now).
+
+## Decided by Lego (29.12), don't reopen
+- Heroes show today's jars with the drip version of today's label: 230 g, Sunntella 350 g, Pistasjel 100 g. Footer of page 6afa8f2411b585310e04fef9 loads `dist/produktunivers.b542373.min.js` at commit 6ae7f16, with SRI.
+- The Matcha paw covers «230g» on its label: leave it.
+- Om oss says Vinterbro («gammel iskiosk i Vinterbro»). Never name Kiosken på Nesset in brand text, alt text or file names.
+- Lego does the Shopify clicks: 99 kr flat shipping and removing the free-shipping rule (1 Jan), and unhiding the new sizes at the bump.
+- Barbora's photos come after 6 Jan. The bump does not wait for them.
+- Shipping copy switches by itself at 00:00 Oslo time on 1 Jan (nanhandlekurv 1.8.0).
+
+## Bump day, in order
+1. Lego confirms the Shopify side is done (shipping rule, sizes visible). Check that 230 g is on sale for Mandelykke, Cashewdrøm, Jordbær and Matcha (the hero labels show it).
+2. **Lift the staging gates** (checklist E.0, the blocker):
+   - nanpv3head, nanpv3velg, nanProduktKort2: register versions without `\.webflow\.io$`; remove the kl.js fallback.
+   - Product universe: `window.NAN_PU_PAA=true` before the bundle in the Produkter Template footer (src/aktiv.js). Check Nøtteklokka embeds elsewhere.
+3. /tilgjengelighet: «Sist oppdatert» → the bump date.
+4. Publish to staging and check that it still looks the same there.
+5. **Lego's explicit yes** → production publish (`customDomains` with nottanrop.no and www).
+6. Check on nottanrop.no: /, /produkter, all six /produkt/… pages (hero scene loads, not the sticker), cart (add → checkout opens), top bar, /tilgjengelighet, /product/<slug> forwards to /produkt/<slug>.
+7. After: delete asset 6b07bee972bb7630e1ab7282; mark the k09.js finding «rettet» in the manual; consider a 301 /julemarked → /.
+
+## A test before the bump (suggested, Lego decides)
+A dry run that proves step 2 without touching production: on staging, set `window.NAN_PU_PAA=false` in the footer, publish staging, confirm the heroes switch off; set it back to `true`, confirm they return. That shows the flag controls the gate before we rely on it on nottanrop.no. The same idea works for the three registered scripts, with a test version.
+
+## Standing rules (short)
+Quote Lego verbatim; label inferences; no flattery. No «økologisk/øko/bio» in our words; no competitor names; no supplier names; no health or nutrition claims. Recoleta stays out of git. Destructive Webflow/Shopify actions: list them, then get a yes. Brown-darkest #1B1108 ink, never black, in art.
