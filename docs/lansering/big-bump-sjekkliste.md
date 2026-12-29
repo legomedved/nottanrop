@@ -26,7 +26,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] **Nav wordmark:** cream SVG (nan-ordmerke-krem.svg, alt «Nøttanrop») in the nav component, all 26 pages (Lego 29.12: «Cream on dark nav»). Brown stays for light backgrounds
 - [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
 
-- [x] **Julemarked links gone** (Lego 29.12): nav, footer, fullscreen menu and the temporary menu embed (all marked data-midlertidig). The /julemarked page itself still exists, with nothing linking to it
+- [x] **Julemarked links gone** (Lego 29.12): nav, footer, fullscreen menu and the temporary menu embed (all marked data-midlertidig). The /julemarked page is a draft (Lego 29.12: «Move it to drafts»). On production it disappears at the bump; consider a 301 /julemarked → / in Site settings
 
 ## D. Waiting on content
 - [ ] Barbora's photos of the new jars
