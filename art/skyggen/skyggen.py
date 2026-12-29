@@ -1,9 +1,11 @@
-"""Skyggen: Helt Nøtta as a shadow on a red boathouse. Paper theatre, 12 drawings a second, 6 seconds, 1080 x 1920.
+"""Skyggen: Helt Nøtta as a shadow on a red boathouse. Paper theatre, 12 drawings a second, 6.5 seconds, 1080 x 1920.
 Run:  python3 skyggen.py OUTDIR [drawing ...]      (needs numpy, opencv-python, pillow)"""
 import sys,os,numpy as np,cv2
 from concurrent.futures import ProcessPoolExecutor
 K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'kilder','')
-W,H,N=1080,1920,72
+W,H=1080,1920
+# the drawings in order; the half steps are extra in-betweens that slow the landing down
+ORDER=[*range(15),14.5,15,15.5,16,16.3,16.5,16.8,17,17.5,*range(18,72)];N=len(ORDER)
 hx=lambda s:np.float32([int(s[i:i+2],16) for i in(5,3,1)])      # BGR
 INK,RED,RDARK,DEEP,ORA,ORL,CREAM,ALM,CAM,OLI,OLD=map(hx,('#1b1108','#e23c2e','#b43024','#43120d','#ff7a2a','#ffa169','#fbf7f3','#f5e0c6','#c49a6c','#7fa233','#334114'))
 Y,X=np.mgrid[:H,:W].astype(np.float32)
@@ -134,9 +136,15 @@ RUN={9:(20,60,-4,10,REACH),10:(125,None,18,32,{**FRONT,'hip':(-14,2),'head':-20}
     16:(425,None,-54,4,dict(tail=84,hip=(-94,-88),knee=(24,20),arm=(128,116),head=48,cape=(-30,.6,.6),fat=1.62,reach=.56)),
     26:(400,None,-50,0,dict(tail=22,hip=(-26,-12),knee=(-4,-4),arm=(24,40),head=26,cape=(-14,.62,.5))),
     27:(445,None,-40,0,dict(tail=10,hip=(-6,0),knee=(0,0),arm=(8,14),head=14,cape=(-6,.8,.75)))}
+def mix(a,b,k):                                                 # a drawing between two others
+    if a is None: return None
+    if isinstance(a,dict): return {q:mix(a[q],b[q],k) for q in a}
+    return tuple(mix(x,y,k) for x,y in zip(a,b)) if isinstance(a,tuple) else a+(b-a)*k
+RUN[14.5]=mix(RUN[14],RUN[15],.55);RUN[15.5]=mix(RUN[15],RUN[16],.6)
+RUN[16.3]=(424,None,-55,4,{**RUN[16][4],'fat':1.68,'tail':90,'head':52,'reach':.54})
 # sitting: stretch x, stretch y, tail, ears
-SIT={17:(.95,.92,-20,-14),18:(.98,.98,-6,-4),19:(1,1.02,8,4),20:(1,1,4,0),21:(1,1,0,24),22:(1,1,0,0),23:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
-DIP={6:.9,7:-.3,8:.2,9:-.2,10:1.4,11:2.9,12:2.2,13:.3,14:2.6,15:3.7,16:4.3,17:3.6,18:2.6,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
+SIT={16.5:(.9,.84,-46,-18),16.8:(.92,.87,-34,-20),17:(.95,.92,-20,-14),17.5:(.97,.96,-11,-8),18:(.98,.98,-6,-4),19:(1,1.02,8,4),20:(1,1,4,0),21:(1,1,0,24),22:(1,1,0,0),23:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
+DIP={6:.9,7:-.3,8:.2,9:-.2,10:1.4,11:2.9,12:2.2,13:.3,14:2.6,15:3.7,14.5:3.2,15.5:4.1,16:4.5,16.3:4.7,16.5:4.4,16.8:4,17:3.6,17.5:3,18:2.6,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
 # the farewell: he has landed just outside the frame and leans back in for a last look: x of his seat, tilt, ears
 LOOK={56:(1330,4,0),57:(1225,-6,-20),58:(1150,-15,-26),59:(1128,-18,8),60:(1134,-17,0),62:(1134,-17,26),63:(1134,-17,-6),65:(1130,-19,0),66:(1210,-6,24)}
 def branch_y(x,dip): return 1322+(x+70)*np.tan(np.deg2rad(dip))
@@ -154,7 +162,7 @@ def shadow(i):
         else: y=1090-lift
         hero=put(rig(**j),at=(x,y),**z)
         if i>=26: lines=(x,y,tilt,.9)
-    elif 17<=i<26:
+    elif 16.5<=i<26:
         sx,sy,tail,ear=SIT.get(i,(1,1,0,0));z=dict(sc=.86,rot=0,at=(440,branch_y(440,dip*.8)+20),anchor=(500,940),flip=True,sx=sx,sy=sy)
         hero=np.maximum(put(load('sitter-kropp.png'),warp=ear_warp(ear),**z),put(load('sitter-hale.png'),warp=tail_warp(tail),**z))
     elif 28<=i and t<4.2:
@@ -183,17 +191,17 @@ def drop(im,m,dx=0,dy=0,d=1):                                   # the shadow fal
     im=lay(im,DEEP,soft(edge)*.9*d);return lay(im,DEEP*.86,np.clip((mm-.35)/.3,0,1)*.93*d)
 BASE=None
 def frame(a):
-    i,out=a;global BASE
+    n,out=a;i=ORDER[n];global BASE
     if BASE is None: BASE=np.load(out+'/wall.npy')
     im=BASE.copy();m,hero,l=shadow(i)
     if l: im=lay(im,INK,speed(i,l)*.95)
     im=drop(im,m)
-    r=np.random.default_rng(i%6);g=cv2.GaussianBlur(r.normal(0,1,(H,W)).astype(np.float32),(0,0),.8);g/=g.std()      # print grain, same strength throughout
+    r=np.random.default_rng(n%6);g=cv2.GaussianBlur(r.normal(0,1,(H,W)).astype(np.float32),(0,0),.8);g/=g.std()      # print grain, same strength throughout
     im=im*(1+.055*g[...,None])+2.2*g[...,None];r2=r.uniform(-1,1,2)
     im=cv2.warpAffine(np.clip(im,0,255).astype(np.uint8),np.float32([[1,0,r2[0]*.7],[0,1,r2[1]*.9]]),(W,H),borderMode=cv2.BORDER_REPLICATE)   # the paper is never quite still
-    cv2.imwrite(f'{out}/{i:03d}.png',im)
-    if hero is not None: cv2.imwrite(f'{out}/sil-{i:03d}.png',255-(np.clip(hero,0,1)*255).astype(np.uint8))
-    return i
+    cv2.imwrite(f'{out}/{n:03d}.png',im)
+    if hero is not None: cv2.imwrite(f'{out}/sil-{n:03d}.png',255-(np.clip(hero,0,1)*255).astype(np.uint8))
+    return n
 if __name__=='__main__':
     out=sys.argv[1];os.makedirs(out,exist_ok=True);cv2.setNumThreads(1)
     if not os.path.exists(out+'/wall.npy') or '--wall' in sys.argv: np.save(out+'/wall.npy',wall().astype(np.float32))
