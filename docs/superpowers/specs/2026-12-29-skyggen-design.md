@@ -18,3 +18,5 @@
 **Dropped:** the corner of real cape at the end. He had already gone, so it belonged to no one.
 
 **Learned:** his height may go down once and up once when he arrives. A second hop made him go four, two, stand, sit, and read as wanting to run on.
+
+**Status:** approved 29 December 2026 (version 6, 6.9 s, silent). Not published anywhere.
