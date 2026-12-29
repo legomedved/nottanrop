@@ -30,8 +30,8 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 
 ## D. Waiting on content
 - [ ] Barbora's photos of the new jars
-- [ ] Accessibility statement (Claude drafts, Lego approves)
-- [ ] One line on «sant på glasset» on Om oss (Claude drafts, Lego approves)
+- [x] Accessibility statement: /tilgjengelighet on staging, footer link (Lego 29.12). Update «Sist oppdatert» to the bump date
+- [x] «Sant på glasset» line on Om oss (B, Lego 29.12): on staging
 
 ## E. The publish itself
 0. **BLOCKER, Claude does this right before the publish:** the new look only loads on *.webflow.io. nanpv3head, nanpv3velg and nanProduktKort2 check `\.webflow\.io$`; on nottanrop.no they serve the old collage and old cards. Register new versions without that gate, and remove the kl.js fallback

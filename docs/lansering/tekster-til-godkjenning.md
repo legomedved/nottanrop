@@ -1,5 +1,7 @@
 # Two texts for Lego's approval (29.12.2026)
 
+**Status 29.12:** Lego chose B and approved the statement. Both are on staging: the line under «Tre på etiketten» on /om-oss, and the statement at /tilgjengelighet with a footer link. The phone number was corrected from a typo of mine (929 70 30 95) to the site number 929 70 305.
+
 ## 1. Om oss: one line on «sant på glasset»
 
 Source: manual 2.1 (the rule, Lego 22.12), 2.6 (the jar is everything; the family is the reason, Lego 27.12), 17 («Visible, one line», Lego 27.12).
@@ -41,6 +43,6 @@ Assumption to confirm: «WCAG 2.2 nivå AA» is marked *forslag* (proposal) in 1
 > - Handlekurven er ikke testet ennå. Selve betalingen skjer hos Shopify.
 >
 > **Si fra**
-> Stopper noe deg, vil vi gjerne vite det. Ring oss på 929 70 30 95, hverdager 9–17, eller skriv via kontaktskjemaet. Vi svarer, og vi retter det vi kan.
+> Stopper noe deg, vil vi gjerne vite det. Ring oss på 929 70 305, hverdager 9–17, eller skriv via kontaktskjemaet. Vi svarer, og vi retter det vi kan.
 >
 > *Sist oppdatert: [dato for publisering]*
