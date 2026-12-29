@@ -143,3 +143,21 @@ test("buy box: nothing in stock, nothing to preorder → empty", () => {
 test("buy box: gift packs sort by total weight", () => {
   assert.deepEqual(titler(L.visStorrelser([sv("3 × 400 g", true), sv("3 × 250 g", true)])), ["3 × 250 g", "3 × 400 g"]);
 });
+
+/* 1 Jan 2027 (Lego 28.12.2026): 99 kr flat per order, no free-shipping threshold for now. */
+const NYTT = new Date("2026-12-31T23:00:00Z"), NYTTAR_FOR = new Date("2026-12-31T22:59:00Z");
+test("shipping: 1 200 kr threshold and 75 kr until New Year's Eve ends", () => {
+  assert.equal(L.fraktfriBelop(NYTTAR_FOR), 1200); assert.equal(L.fraktKr(NYTTAR_FOR), 75);
+});
+test("shipping: from 1 Jan no threshold and 99 kr", () => {
+  assert.equal(L.fraktfriBelop(NYTT), 0); assert.equal(L.fraktKr(NYTT), 99);
+});
+test("top bar: «Frakt 99 kr per ordre» from 1 Jan", () => { assert.equal(ns(L.toppTekst(NYTT)), "Frakt 99 kr per ordre"); });
+test("buy box line: no threshold says the flat fee, whatever is in the cart", () => {
+  assert.equal(ns(L.kjopTekst(0, 0, 99)), "Frakt 99 kr per ordre (Norge)."); assert.equal(ns(L.kjopTekst(500, 0, 99)), "Frakt 99 kr per ordre (Norge).");
+});
+test("shipping: a fixed fee in config wins", () => { assert.equal(L.fraktKr(NYTT, 89), 89); });
+test("suggestions: no threshold means nothing is marked «til fri frakt»", () => {
+  const kand = { a: { handle: "a", tittel: "A", varianter: [{ pris: 2000, tilgjengelig: true }] } };
+  assert.equal(L.velgForslag({ cartSlugs: ["x"], par: { x: ["a"] }, kandidater: kand, subtotal: 100, terskel: 0 })[0].tilFriFrakt, false);
+});

@@ -67,7 +67,14 @@
   // Free Standard shipping in Norway from this subtotal. Shopify must match: an automatic free-shipping discount
   // (≥ 1 000 kr) ends 25 Dec 00:00; the 1 200 kr rate stays. Override with NAN_SHOP.fraktfri (number or schedule).
   // merke: words after the amount in the top bar while that entry runs («Fri frakt over 1 000 kr til jul»)
-  var FRAKTFRI = [{ til: '2026-12-25T00:00:00+01:00', belop: 1000, merke: 'til jul' }, { belop: 1200 }];
+  // From 1 Jan 2027 (Lego 28.12.2026): 99 kr flat per order, no free-shipping threshold (belop 0) until it returns before Easter.
+  var FRAKTFRI = [{ til: '2026-12-25T00:00:00+01:00', belop: 1000, merke: 'til jul' }, { til: '2027-01-01T00:00:00+01:00', belop: 1200 }, { belop: 0 }];
+  var FRAKTPRIS = [{ til: '2027-01-01T00:00:00+01:00', kr: 75 }, { kr: 99 }];
+  function fraktKr(now, fast) {
+    if (typeof fast === 'number' && isFinite(fast) && fast >= 0) return fast;
+    for (var i = 0; i < FRAKTPRIS.length; i++) if (!FRAKTPRIS[i].til || now < new Date(FRAKTPRIS[i].til)) return FRAKTPRIS[i].kr;
+    return FRAKTPRIS[FRAKTPRIS.length - 1].kr;
+  }
   function aktivPost(now, plan) {
     if (!gyldigPlan(plan)) plan = FRAKTFRI;
     if (typeof plan === 'number') return { belop: plan };
@@ -76,21 +83,23 @@
   }
   function fraktfriBelop(now, plan) { return aktivPost(now, plan).belop; }
   function tall(n) { return Math.round(n).toLocaleString('nb-NO'); }
-  function toppTekst(now, plan) {
+  function toppTekst(now, plan, frakt) {
     var p = aktivPost(now, plan);
+    if (!(p.belop > 0)) return 'Frakt ' + tall(frakt != null ? frakt : fraktKr(now)) + ' kr per ordre';
     return 'Fri frakt over ' + tall(p.belop) + ' kr' + (typeof p.merke === 'string' && p.merke ? ' ' + p.merke : '');
   }
   // the line under «Legg i kurven»
   function kjopTekst(subtotal, terskel, frakt) {
+    if (!(terskel > 0)) return 'Frakt ' + tall(frakt) + ' kr per ordre (Norge).';
     if (!(subtotal > 0)) return 'Fri frakt over ' + tall(terskel) + ' kr (Norge), ellers ' + tall(frakt) + ' kr.';
     var gap = terskel - subtotal;
     return gap > 0 ? 'Du er ' + tall(gap) + ' kr unna fri frakt.' : 'Du har fri frakt.';
   }
   function gyldigPlan(p) {
-    if (typeof p === 'number') return isFinite(p) && p > 0;
+    if (typeof p === 'number') return isFinite(p) && p >= 0;
     if (!Array.isArray(p) || !p.length) return false;
     return p.every(function (e) {
-      return e && typeof e.belop === 'number' && isFinite(e.belop) && e.belop > 0 && (e.til == null || !isNaN(new Date(e.til).getTime()));
+      return e && typeof e.belop === 'number' && isFinite(e.belop) && e.belop >= 0 && (e.til == null || !isNaN(new Date(e.til).getTime()));
     });
   }
   function slugFraHandle(handle, produkter) {
@@ -134,7 +143,7 @@
     var pre = varianter.filter(function (v) { return v.forhand; }).sort(etter);
     return pre.length ? { modus: 'forhand', varianter: pre } : { modus: 'tom', varianter: [] };
   }
-  window.NanKurvLogikk = { PAR: PAR, visStorrelser: visStorrelser, fraktfriBelop: fraktfriBelop, toppTekst: toppTekst, kjopTekst: kjopTekst, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
+  window.NanKurvLogikk = { PAR: PAR, visStorrelser: visStorrelser, fraktfriBelop: fraktfriBelop, toppTekst: toppTekst, kjopTekst: kjopTekst, fraktKr: fraktKr, slugFraHandle: slugFraHandle, velgForslag: velgForslag };
 
   // no token yet = shop not connected: change nothing on the page
   if (!TOKEN) { if (DEBUG) console.warn('[kurv] window.NAN_SHOP.token mangler'); return; }
@@ -459,15 +468,16 @@
     try { visForslag(c); } catch (e) { drawer.querySelector('.nan-kurv_forslag').hidden = true; if (DEBUG) console.warn('[kurv] forslag', e); }
   }
   // free-shipping bar and the honest fee line (threshold from NanKurvLogikk.fraktfriBelop)
-  var FRAKT = CFG.frakt != null ? CFG.frakt : 75;
+  function frakt() { return fraktKr(new Date(), CFG.frakt); }
   function fraktlinje(subtotal, vis) {
     var terskel = fraktfriBelop(new Date(), CFG.fraktfri);
     kjopFrakt(subtotal, terskel);
-    drawer.querySelector('.nan-kurv_note').textContent =
-      'Frakt ' + tall(FRAKT) + ' kr · fri over ' + tall(terskel) + ' kr (Norge). Grensen regnes etter rabattkode. Du betaler trygt hos Shopify.';
+    drawer.querySelector('.nan-kurv_note').textContent = terskel > 0 ?
+      'Frakt ' + tall(frakt()) + ' kr · fri over ' + tall(terskel) + ' kr (Norge). Grensen regnes etter rabattkode. Du betaler trygt hos Shopify.' :
+      'Frakt ' + tall(frakt()) + ' kr per ordre (Norge). Du betaler trygt hos Shopify.';
     var box = drawer.querySelector('.nan-kurv_frakt'), bar = box.querySelector('.nan-kurv_bar');
-    box.hidden = !vis;
-    if (!vis) return;
+    box.hidden = !vis || !(terskel > 0);
+    if (box.hidden) return;
     var gap = terskel - subtotal;
     box.classList.toggle('is-fri', gap <= 0);
     box.querySelector('.nan-kurv_frakttekst').textContent = gap > 0 ? tall(gap) + ' kr unna fri frakt' : 'Fri frakt. Helt Nøtta bærer pakka.';
@@ -477,7 +487,7 @@
   }
   // the line under «Legg i kurven» (every buy box on the page); subtotal 0 = empty cart
   function kjopFrakt(subtotal, terskel) {
-    var t = kjopTekst(subtotal, terskel, FRAKT);
+    var t = kjopTekst(subtotal, terskel, frakt());
     d.querySelectorAll('.nan-kjop_frakt').forEach(function (e) { e.textContent = t; });
   }
   function kjopFraktNa() {
@@ -490,7 +500,7 @@
     if (!t || d.querySelector('.nan-topbar-frakt')) return;
     var l = t.parentNode.querySelector('.nav-topbar-link'), etter = l || t;
     var x = el('p', 'nav-topbar-text nan-topbar-frakt');
-    x.textContent = toppTekst(new Date(), CFG.fraktfri);
+    x.textContent = toppTekst(new Date(), CFG.fraktfri, frakt());
     if (t.getAttribute('style')) x.setAttribute('style', t.getAttribute('style'));
     etter.parentNode.insertBefore(x, etter.nextSibling);
   }
@@ -648,7 +658,7 @@
         addBtn.disabled = true; msg.textContent = '';
         add(v.id, qty).then(function (c) {
           render(c); bump(); meld('produktside', conf.handle, v.id, qty);
-          var fr = kjopTekst(parseFloat(c.cost.subtotalAmount.amount), fraktfriBelop(new Date(), CFG.fraktfri), FRAKT);
+          var fr = kjopTekst(parseFloat(c.cost.subtotalAmount.amount), fraktfriBelop(new Date(), CFG.fraktfri), frakt());
           msg.innerHTML = qty + ' × ' + esc(p.title) + ' ' + esc(gram(v.title)) + (forhand(v) ? ' er forhåndsbestilt i kurven.' : ' ligger i kurven.') +
             '<span class="nan-sr"> ' + esc(fr) + '</span> <a href="#kurv">Se kurven</a>';
         }).catch(function (e) {
