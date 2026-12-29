@@ -22,7 +22,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 
 ## C. Needs Lego's yes before I act
 - [x] **Kjøpsvilkår:** «Kort fortalt» now reads «Frakt 99 kr per ordre.» and the «Fra 1 200 kr → Gratis» card is gone (Lego 29.12)
-- [ ] **Delete template images** (doughnuts, models): I'll list them before deleting → list ready: docs/lansering/malbilder-til-sletting.md (291 Donutland assets, 115 MB, unused on staging and production). Waiting for Lego's yes
+- [x] Template images deleted (Lego 29.12: «delete what you can yeah»): 291 Donutland assets, 115 MB. Webflow now holds 421. None were used on staging, production, CMS or repo; 0 broken images afterwards. Own 2026 files (214) kept, list in malbilder-til-sletting.md
 - [x] **Nav wordmark:** cream SVG (nan-ordmerke-krem.svg, alt «Nøttanrop») in the nav component, all 26 pages (Lego 29.12: «Cream on dark nav»). Brown stays for light backgrounds
 - [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
 

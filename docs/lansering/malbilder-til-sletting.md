@@ -1,6 +1,6 @@
 # Template images: deletion list (29.12.2026)
 
-Nothing is deleted until Lego says yes. Deleting assets can't be undone through the API.
+**29.12.2026: group A deleted** on Lego's yes («delete what you can yeah»). All 291 deletions succeeded; Webflow went from 712 to 421 assets. Group B is untouched.
 
 ## How the list was made
 
