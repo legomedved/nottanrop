@@ -7,7 +7,7 @@
  *
  * «Passer godt med» (.nan-relatert) is built after load by the product work, so we wait
  * for it and settle right after it. If it never shows, we close the page wrapper instead.
- * The images live in the repo (assets/nan-ill-venter-*.webp) at the same commit as this file.
+ * The images live in the repo's history (assets/nan-ill-venter-*.webp at 6b93eaf).
  */
 (function () {
   "use strict";
@@ -16,7 +16,8 @@
   if (!/^\/produkt\//.test(location.pathname)) return;
 
   var me = document.currentScript && document.currentScript.src;
-  var assets = me ? me.replace(/webflow\/site\/[^/]*$/, "assets/") : "/assets/";
+  // the pictures stay pinned to the commit they came with (the repo must stay under jsDelivr's 50 MB)
+  var assets = me ? "https://cdn.jsdelivr.net/gh/legomedved/nottanrop@6b93eafbbbdca734ce3abddc7323034d64633cf6/assets/" : "/assets/";
 
   var ALT = "Illustrasjon: nøttemakeren står med ryggen til ved benken på verkstedet og veier opp malte pistasjer, " +
     "med steinkverna ved siden av. Til høyre løser veggen seg opp i Nøtteverden i skumringen, " +
