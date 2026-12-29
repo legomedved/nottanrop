@@ -3,7 +3,7 @@
 **Why:** *Skyggen* tested his outline. *Stormen* tests the two things that go wrong most often: the emblem and the face.
 
 **What:** 8.3 s, 1080 x 1920, 12 drawings a second, silent, no credits. Night, storm, a small house with one lit window.
-A red glow far off; he comes from tree to tree, each pulse nearer; one full pulse close up (the approved still, drawing 62),
+A red glow far off; he comes from tree to tree, each pulse nearer; one full pulse close up (drawing 62),
 one slow blink; he leaps on, shrinking down to the house; the door opens, he stands against the light with the jar, goes in,
 the door closes. It ends on the night it began with and the snow travels whole turns, so it loops.
 
@@ -18,4 +18,10 @@ purpose, because it is night. No flakes over his eyes, the emblem or the jar lab
 
 **Rebuild the still:** `python3 art/stormen/stormen.py OUT 62`; the clip: same without the number, then ffmpeg as for *Skyggen*
 
-**Status:** still approved 29 December 2026; version 1 of the clip waiting for review. Not published anywhere.
+**Version 2, after review:** the emblem is worn, not pasted (`merke.py`: bent around his chest, turned with it, set in
+stitched leather on the straps, fur over the rim, the red glass is the lamp). The night is classic dark blue, not plum:
+`#0b1830`, `#17305a`, `#4f7893`, `#bfdbe2` are new night inks outside the brand palette, asked for by Lego. Behind him is the
+Oslofjord from our homepage (`kilder/oslofjord.webp`, window lights in `kilder/lys.png`). He hangs further back (scale .60, was .88).
+**Keep:** the rhythm of the cut, the slow blink close up, the house and the open door.
+
+**Status:** version 2 waiting for review. Not published anywhere.
