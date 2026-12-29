@@ -12,11 +12,11 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] FAQ rewrites + JSON-LD, 120 g prices, accessibility fixes, opened-jar line, jordbær EU, 5 real reviews
 
 ## B. Lego clicks (cannot be done via the API)
-- [ ] **Shopify 1 Jan:** shipping 99 kr flat, remove the free-shipping rule
+- [ ] **Shopify 1 Jan (Lego does this):** shipping 99 kr flat, remove the free-shipping rule
 - [x] (checked 29.12 on staging: no Anton/Jakarta in HTML) **Site settings → Fonts:** remove Anton and Plus Jakarta Sans (Google fonts; no page uses them, checked across 85 pages)
 - [x] (checked 29.12: 32/48/180/192/512 links point to nan-favicon) **Site settings → Favicon:** brand/logo/nan-favicon-32.png and -256.png (the alarm)
 - [x] **Site settings → 301:** /product/(.*) → /produkt/%1. Lego saved it, but Webflow doesn't redirect paths where the old Ecommerce product pages still exist (already noindex, not in sitemap). Fixed 29.12 with a forwarding script at the top of the Products Template (element c794d400-87e3-09b9-5d72-71eecfb84aa5): known slugs → /produkt/<slug>, others → /produkter, query string kept. Tested on staging: mandelykke and sunntella forward. /julemarked → / works.
-- [ ] **Shopify:** unhide the new sizes at the moment of the bump
+- [ ] **Shopify (Lego does this):** unhide the new sizes at the moment of the bump
 - [ ] **Hero jars show today's jars (Lego, 29 Dec):** «two three months with the old glass», so the heroes show today's label in its drip version at 230 g (Sunntella 350 g, which is sold in 350/700 only; Pistasjel 100 g). Check that 230 g is still on sale for Mandelykke, Cashewdrøm, Jordbær and Matcha at the bump; when the new glass arrives, re-render the jars (tools/hero-glass/README.md)
 - [x] (checked 29.12: 44 pages left, none of the 21; «Om oss (gammel)» is also gone, Style Guide stays) **Pages panel:** delete 21 template drafts (Lego 29.12: «Keep those two», so Style Guide and Om oss (gammel) stay). The API cannot delete pages. No live page links to them (checked across 85 pages). Drafts are never published, so this doesn't block the bump.
   Home 01, Home 02, Home 03, Home 05, Old Home · About Us 02, 03, 04, 05 · Why Donutland 02, 03, 04, 05 · Subscribe & Save 01, 04, 05 · Contact Us 02, 03, 04 · Kontakt-2 · Instructions
@@ -31,7 +31,8 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] **Julemarked links gone** (Lego 29.12): nav, footer, fullscreen menu and the temporary menu embed (all marked data-midlertidig). The /julemarked page is a draft (Lego 29.12: «Move it to drafts»). On production it disappears at the bump; consider a 301 /julemarked → / in Site settings
 
 ## D. Waiting on content
-- [ ] Barbora's photos of the new jars
+- [ ] Barbora's photos of the new jars: after 6 Jan, when she is back in Norway (Lego 29.12). They come after the bump; the bump doesn't wait for them
+- [x] **Om oss panel:** «Kiosken på Nesset» → Vinterbro (Lego 29.12: «change to vinterbro yes»): place line «Vinterbro, ved Oslofjorden», text «… i en gammel iskiosk i Vinterbro …», picture slot «Bilde kommer: iskiosken i Vinterbro». On staging
 - [x] Accessibility statement: /tilgjengelighet on staging, footer link (Lego 29.12). Update «Sist oppdatert» to the bump date
 - [x] «Sant på glasset» line on Om oss (B, Lego 29.12): on staging
 
