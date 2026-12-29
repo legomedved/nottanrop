@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'kilder','')
 W,H=1080,1920
 # the drawings in order; the part steps are extra in-betweens: a slower landing, and a rest before the leap
-ORDER=[*range(15),14.5,16.2,16.4,16.6,16.8,17,17.5,18,19,20,20.2,20.4,21,21.2,21.4,21.6,22,22.2,22.4,*range(23,72)];N=len(ORDER)
+ORDER=[*range(15),15,16.2,16.4,16.6,16.8,17,17.5,18,19,20,20.2,20.4,21,21.2,21.4,21.6,22,22.2,22.4,*range(23,72)];N=len(ORDER)
 hx=lambda s:np.float32([int(s[i:i+2],16) for i in(5,3,1)])      # BGR
 INK,RED,RDARK,DEEP,ORA,ORL,CREAM,ALM,CAM,OLI,OLD=map(hx,('#1b1108','#e23c2e','#b43024','#43120d','#ff7a2a','#ffa169','#fbf7f3','#f5e0c6','#c49a6c','#7fa233','#334114'))
 Y,X=np.mgrid[:H,:W].astype(np.float32)
@@ -104,8 +104,8 @@ def limb(pts):                                                  # a tapering lim
 def turn(o,deg,sx=1,sy=1,after=None):
     a=np.deg2rad(deg);c,s=np.cos(a),np.sin(a);A=np.float64([[c*sx,-s*sy,0],[s*sx,c*sy,0],[0,0,1]]);A[:2,2]=np.array(o)-A[:2,:2]@np.array(o)
     return A if after is None else after@A
-def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),fat=1,reach=1):
-    """angles in degrees, clockwise; hip, knee and arm take (near, far); cape is (angle, length, width); fat fills the body out, reach shortens the arms"""
+def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),fat=1,reach=1,shin=1):
+    """angles in degrees, clockwise; hip, knee and arm take (near, far); cape is (angle, length, width); fat fills the body out, reach and shin shorten the arms and shins"""
     s=load('flyr.png').astype(np.float32);q={k:whole(s*poly(v)) for k,v in PART.items()}
     body=s.copy()
     for k in('tail','arm','head','cape'): body*=1-poly(PART[k])
@@ -117,7 +117,7 @@ def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),fat=1,reach=1)
     on(q['cape'],turn(CAPE,cape[0],cape[1],cape[2]));on(q['tail'],turn(TAIL,tail));on(body,np.eye(3));on(q['head'],turn(NECK,head));on(limb([(738,318,70),(778,300,52)]),turn(NECK,head))
     th=limb([HIP+(84,),(350,540,60),KNEE+(33,)])
     for n,leg in enumerate(('near','far')):
-        A=turn(HIP,hip[n]);on(th,A);S=turn(KNEE,knee[n],after=A)
+        A=turn(HIP,hip[n]);on(th,A);S=turn(KNEE,knee[n],shin,shin,after=A)
         if n: S=S@np.float64([[1,0,-28],[0,1,-46],[0,0,1]])      # the far shin is drawn a little lower in the original
         on(q[leg],S);on(q['arm'],turn(SHO,arm[n],reach,1))
     on(limb([SHO+(48,),(745,380,60)]),np.eye(3))
@@ -128,22 +128,17 @@ REACH=dict(tail=6,hip=(6,-8),knee=(0,-6),arm=(28,44),head=8,cape=(8,.8,.62))
 FRONT=dict(tail=-10,hip=(-52,-34),knee=(-14,-22),arm=(84,66),head=-14,cape=(-4,.76,.62))
 UNDER=dict(tail=26,hip=(-104,-88),knee=(28,22),arm=(96,76),head=-12,cape=(12,.7,.55))
 PUSH=dict(tail=0,hip=(-46,-34),knee=(12,8),arm=(66,48),head=14,cape=(4,.72,.58))
-RUN={9:(20,60,-4,10,REACH),10:(125,None,18,32,{**FRONT,'hip':(-14,2),'head':-20}),11:(205,None,4,60,UNDER),12:(285,None,-16,16,PUSH),
-    # the second hop is an arrival, not a stride: brake in the air, land on the hind feet, let the body rise into the seat
-    # feet under him, weight back, paws to the chest: nothing in the outline may point onward
-    13:(335,74,-24,12,dict(tail=18,hip=(-44,-30),knee=(8,2),arm=(78,62),head=20,cape=(-4,.74,.58),fat=1.08,reach=.8)),
-    14:(382,None,-40,12,dict(tail=40,hip=(-70,-60),knee=(34,30),arm=(128,112),head=34,cape=(-20,.66,.52),fat=1.2,reach=.64)),
-    15:(408,None,-58,6,dict(tail=68,hip=(-84,-76),knee=(56,52),arm=(158,146),head=50,cape=(-30,.6,.5),fat=1.4,reach=.54)),
+# one bound, one landing: front paws, hind feet under, rump down while the paws still hold the branch; only then the chest lifts
+RUN={9:(-70,120,-8,10,REACH),10:(125,128,0,14,REACH),11:(300,66,10,20,{**REACH,'arm':(48,62),'hip':(-4,8),'head':-6}),
+    12:(392,None,20,30,{**FRONT,'hip':(-14,2),'knee':(-10,-16),'head':-22}),
+    13:(392,None,13,34,dict(tail=8,hip=(-112,-98),knee=(20,16),arm=(86,74),head=-16,cape=(2,.7,.55),fat=1.12,shin=.62)),
+    14:(396,None,4,20,dict(tail=34,hip=(-142,-132),knee=(62,58),arm=(92,82),head=-8,cape=(-4,.66,.5),fat=1.26,shin=.56)),
+    15:(402,None,-7,10,dict(tail=62,hip=(-150,-142),knee=(70,66),arm=(98,90),head=0,cape=(-10,.62,.46),fat=1.4,shin=.5,reach=1.12)),
     26:(400,None,-50,0,dict(tail=22,hip=(-26,-12),knee=(-4,-4),arm=(24,40),head=26,cape=(-14,.62,.5))),
     27:(445,None,-40,0,dict(tail=10,hip=(-6,0),knee=(0,0),arm=(8,14),head=14,cape=(-6,.8,.75)))}
-def mix(a,b,k):                                                 # a drawing between two others
-    if a is None: return None
-    if isinstance(a,dict): return {q:mix(a[q],b[q],k) for q in a}
-    return tuple(mix(x,y,k) for x,y in zip(a,b)) if isinstance(a,tuple) else a+(b-a)*k
-RUN[14.5]=mix(RUN[14],RUN[15],.5)
-# sitting: stretch x, stretch y, tail, ears, lean back
-SIT={16.2:(.88,.86,-38,-10,.13),16.4:(.9,.8,-36,-20,.16),16.6:(.91,.81,-32,-18,.14),16.8:(.92,.86,-26,-12,.1),17:(.95,.92,-20,-6,.06),17.5:(.97,.97,-10,0,.03),18:(.98,1,-3,4,0),19:(1,1.02,8,4),20:(1,1,4,0),21:(1,1,0,24),22:(1,1,0,0),23:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
-DIP={6:.9,7:-.3,8:.2,9:-.2,10:1.4,11:2.9,12:2.2,13:.3,14:2.6,15:3.7,14.5:3.4,16.2:4.4,16.4:4.8,16.6:4.4,16.8:4,17:3.5,17.5:3,18:2.6,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
+# sitting: stretch x, stretch y, tail, ears, lean (minus is forward)
+SIT={16.2:(1.02,.8,-38,-16,-.16),16.4:(1,.84,-33,-16,-.13),16.6:(.99,.88,-26,-12,-.1),16.8:(.98,.92,-19,-8,-.06),17:(.98,.96,-12,-4,-.03),17.5:(.99,.99,-5,0,0),18:(1,1.01,3,4,0),19:(1,1.02,8,4),20:(1,1,4,0),21:(1,1,0,24),22:(1,1,0,0),23:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
+DIP={6:.9,7:-.3,8:.2,9:-.2,10:.1,11:0,12:1.9,13:3.6,14:4.7,15:4.8,16.2:4.5,16.4:4,16.6:3.4,16.8:2.9,17:2.6,17.5:2.5,18:2.7,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
 # the farewell: he has landed just outside the frame and leans back in for a last look: x of his seat, tilt, ears
 LOOK={56:(1330,4,0),57:(1225,-6,-20),58:(1150,-15,-26),59:(1128,-18,8),60:(1134,-17,0),62:(1134,-17,26),63:(1134,-17,-6),65:(1130,-19,0),66:(1210,-6,24)}
 def branch_y(x,dip): return 1322+(x+70)*np.tan(np.deg2rad(dip))
