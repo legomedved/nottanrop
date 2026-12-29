@@ -16,10 +16,11 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [ ] **Site settings → Favicon:** brand/logo/nan-favicon-32.png and -256.png (the alarm)
 - [ ] **Site settings → 301:** /product/(.*) → /produkt/%1
 - [ ] **Shopify:** unhide the new sizes at the moment of the bump
+- [ ] **Pages panel:** delete 21 template drafts (Lego 29.12: «Keep those two», so Style Guide and Om oss (gammel) stay). The API cannot delete pages. No live page links to them (checked across 85 pages). Drafts are never published, so this doesn't block the bump.
+  Home 01, Home 02, Home 03, Home 05, Old Home · About Us 02, 03, 04, 05 · Why Donutland 02, 03, 04, 05 · Subscribe & Save 01, 04, 05 · Contact Us 02, 03, 04 · Kontakt-2 · Instructions
 
 ## C. Needs Lego's yes before I act
 - [ ] **Kjøpsvilkår «Kort fortalt»:** now says «Frakt 99 kr. Gratis frakt når du handler for 1 200 kr eller mer.» Proposed from 1 Jan: «Frakt 99 kr per ordre.» (Also check section 06.)
-- [ ] **Delete 23 template drafts:** Home 01/02/03/05, Old Home, About Us 02/03/04/05, Why Donutland 02/03/04/05, Subscribe & Save 01/04/05, Contact Us 02/03/04, Kontakt-2, Instructions, Style Guide, Om oss (gammel). Note: Style Guide and Om oss (gammel) are ours, not the template's; delete them anyway, or keep?
 - [ ] **Delete template images** (doughnuts, models): I'll list them before deleting
 - [ ] **Nav wordmark:** the manual says brown #5A3A1C, but the nav is dark, so brown would be unreadable. Proposal: cream (ordmerke-krem.svg) on dark, brown on light
 - [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
