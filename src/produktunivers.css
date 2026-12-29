@@ -15,6 +15,18 @@
 .nan-pu .nan-pu-lag img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .nan-pu .nan-pu-lag--cover img { object-fit: cover; }
 .nan-pu .nan-pu-lag img.nan-pu-feil { visibility: hidden; }
+.nan-pu .nan-pu-dis { position: absolute; inset: 0; z-index: 8; }
+.nan-pu .nan-pu-dis--meny { bottom: auto; height: 150px; }
+/* the menu over the scene, in the ink the jar's config names; the wordmark follows (the file is cream, the filter prints it brown) */
+html[data-nan-meny="mork"] .nav-main_link, html[data-nan-meny="mork"] .nav-link_dropdown-text { color: #1b1108 !important; }
+html[data-nan-meny="mork"] .nav-main_brand-link img { filter: brightness(0) invert(11%) sepia(38%) saturate(1900%) hue-rotate(352deg) !important; }
+html[data-nan-meny="lys"] .nav-main_link, html[data-nan-meny="lys"] .nav-link_dropdown-text { color: #fbf7f3 !important; }
+html[data-nan-meny="lys"] .nav-main_brand-link img { filter: none !important; }
+html[data-nan-meny="lys"]:not(.nan-scrolled) .nav-main_hamburger-line { background-color: #fbf7f3 !important; }
+/* the breadcrumbs take the hero's ink, and the quantity box prints brown on every light ground (cream on Mandelykke orange read 2.8:1) */
+.section-produkt-hero.nan-pu:not([data-nan-blekk="lys"]) .nan-antall { color: #1b1108; }
+.section-produkt-hero.nan-pu:not([data-nan-blekk="lys"]) nav[aria-label="Brødsmuler"], .section-produkt-hero.nan-pu:not([data-nan-blekk="lys"]) nav[aria-label="Brødsmuler"] * { color: #1b1108 !important; }
+.section-produkt-hero.nan-pu[data-nan-blekk="lys"] nav[aria-label="Brødsmuler"], .section-produkt-hero.nan-pu[data-nan-blekk="lys"] nav[aria-label="Brødsmuler"] * { color: #fbf7f3 !important; }
 .nan-pu .section-produkt-hero_container { position: relative; z-index: 2; display: block; min-height: 0; }
 .nan-pu .section-produkt-hero_media { display: none; }
 .nan-pu .section-produkt-hero_text { max-width: 38%; }
@@ -37,7 +49,7 @@
   /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
      It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */
   .section-produkt-hero.nan-pu { min-height: 0; }
-  .nan-pu .nan-pu-stage { position: relative; inset: auto; height: min(56svh, 500px); }
+  .nan-pu .nan-pu-stage { position: relative; inset: auto; height: min(56svh, 500px); margin: 0 calc(50% - 50vw); }
   .nan-pu .section-produkt-hero_container { padding-top: 32px; }
   .nan-pu .section-produkt-hero_text { max-width: none; }
 }

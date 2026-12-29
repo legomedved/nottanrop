@@ -190,7 +190,7 @@
     if (k.oppdatert) meta.push("Sist oppdatert " + when(k.oppdatert));
     if (meta.length) txt.appendChild(el("div", "nan-sp__mono", meta.join(" · ")));
     if (d.takk) txt.appendChild(el("p", "nan-sp__takk", String(d.takk)));
-    var cta = el("a", "nan-sp__cta", "Bli med på spleisen");
+    var cta = el("a", "nan-sp__cta", slutt && !isNaN(slutt) && slutt < Date.now() ? "Se spleisen" : "Bli med på spleisen");
     cta.href = safeUrl(k.url); cta.target = "_blank"; cta.rel = "noopener";
     cta.appendChild(el("span", "nan-sp__sr", " (åpner spleis.no i ny fane)"));
     txt.appendChild(cta);

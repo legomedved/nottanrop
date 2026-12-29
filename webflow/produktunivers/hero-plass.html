@@ -1,0 +1,25 @@
+<script>
+/* Hero plass: runs in the product template's head, before first paint. Holds the room the scene will take (no page jump)
+   and starts the phone's picture early. Same gate as src/aktiv.js. Lets go if the scene never comes. */
+(function(){var h=document.documentElement,l=location,s=l.pathname.split('/')[2],w=window,
+A='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@__SHA__/assets/produktunivers/',
+M={'mandelykke':'mandelykke/nan-hero-mandelykke-rom','sunntella':'sunntella/nan-hero-sunntella-rom','cashewdrom':'cashewdrom/nan-hero-cashewdrom-rom','pistasjel':'pistasjel/nan-hero-pistasjel-svaberg','cashewdrom-med-matcha':'cashewdrom-med-matcha/nan-hero-matcha-morgentaake','cashewdrom-med-jordbaer':'cashewdrom-med-jordbaer/nan-hero-jordbaer-ferje'};
+if(!M[s]||w.NAN_PU_PAA===false||!(w.NAN_PU_PAA===true||/\.webflow\.io$/.test(l.hostname)))return;
+h.classList.add('nan-pu-plass');
+var p=document.createElement('link');p.rel='preload';p.as='image';p.setAttribute('fetchpriority','high');
+if(matchMedia('(max-width: 767px)').matches){p.type='image/avif';p.href=A+M[s]+'-mobil.avif'}
+else{p.setAttribute('imagesrcset',A+M[s]+'-desktop.webp 1x, '+A+M[s]+'-desktop-2x.webp 2x');p.href=A+M[s]+'-desktop.webp'}
+document.head.appendChild(p);
+addEventListener('load',function(){setTimeout(function(){if(!document.querySelector('.nan-pu'))h.classList.remove('nan-pu-plass')},4000)})})();
+</script>
+<style>
+.nan-pu-plass .section-produkt-hero_media{display:none}
+.nan-pu-plass .section-produkt-hero:not(.nan-pu){min-height:min(100svh,980px)}
+.nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_container{display:block}
+.nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_text{max-width:38%}
+@media (max-width:767px){
+.nan-pu-plass .section-produkt-hero:not(.nan-pu){min-height:0}
+.nan-pu-plass .section-produkt-hero:not(.nan-pu)::before{content:"";display:block;position:static;height:min(56svh,500px);background:none}
+.nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_container{padding-top:32px}
+.nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_text{max-width:none}}
+</style>

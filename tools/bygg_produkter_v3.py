@@ -171,7 +171,7 @@ document.documentElement.classList.add('pv3-on');
 KL = (ROOT / 'webflow/produkt-collage/kl.js').read_text()
 reviews = KL[KL.index('/* ===== Anmeldelser'):]
 reviews = reviews.replace("/produkt-collage\\/kl\\.js/", "/produkter-v3\\/pv3\\.js/") \
-                 .replace("me.src.replace(/[^/]*$/,''):'')+'img/'", "me.src.replace(/produkter-v3\\/[^/]*$/,''):'')+'produkt-collage/img/'")
+                 .replace("me.src.replace(/[^/]*$/,''):'')+'img/'", "'https://cdn.jsdelivr.net/gh/legomedved/nottanrop@dbedf94017901c2db3401fb36e274ba1db6542b8/webflow/':'')+'produkt-collage/img/'")
 assert 'produkt-collage/img/' in reviews
 
 out = PRE.replace('__HERO__', hero_inner.replace('`', '\\`')).replace('__UT__', ut_inner) + CMS + js + '\n' + scroll + POST + '\n' + reviews

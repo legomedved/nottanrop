@@ -43,11 +43,21 @@ function crop() { return window.matchMedia(MOBIL).matches ? "mobil" : "desktop";
 // size the plate like object-fit: cover, anchored at the jar's focus point
 function legg(stage, plate, cfg, hvilken) { leggPlate(stage, plate, cfg.format[hvilken], cfg.fokus[hvilken]); }
 
+// hazes over the art: behind the menu, and (cfg.dis) behind text that would stand on busy ink
+function dis(stage, cfg) {
+  if (cfg.dis) el("div", "nan-pu-dis", stage).style.background = cfg.dis;
+  if (!cfg.meny) return;
+  const i = cfg.meny.dis.lastIndexOf(","), rgb = cfg.meny.dis.slice(0, i), a = cfg.meny.dis.slice(i + 1);
+  el("div", "nan-pu-dis nan-pu-dis--meny", stage).style.background = `linear-gradient(180deg, rgba(${rgb},${a}) 0%, rgba(${rgb},${a}) 86%, rgba(${rgb},0) 100%)`;
+}
+
 function bygg(stage, cfg, hvilken) {
   stage.textContent = "";
   const plate = el("div", "nan-pu-plate", stage);
   legg(stage, plate, cfg, hvilken);
   const { layers, loaded } = byggLag(plate, cfg.lag[hvilken], BASE());
+  if (hvilken === "desktop") dis(stage, cfg);
+  document.documentElement.setAttribute("data-nan-meny", hvilken === "desktop" && cfg.meny ? cfg.meny.blekk : "mork");
   return { plate, layers, loaded };
 }
 

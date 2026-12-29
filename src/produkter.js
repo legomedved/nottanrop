@@ -10,6 +10,10 @@
   id "glass" is the jar: the jar sold today with today's label in its drip version (Lego, 29 Dec: «two three months with
   the old glass … 230g real versions»; «bottom row»): 230 g, Sunntella 350 g (sold in 350/700 only), Pistasjel 100 g.
   Drawn by art/etiketter-v8/gamle-etiketter.js + glassbilde.py --stil drypp --lokk svart, given the scenes' print (tools/hero-glass/). Where Helt Nøtta holds it, jar and paws are baked into the scene.
+  avif: the same picture lighter, for phones (offered first; src is the fallback). The template head preloads the room (webflow/produktunivers/hero-plass.html).
+  meny: the site menu on top of the desktop scene: blekk "mork" (brown) | "lys" (cream), dis "r,g,b,a": a haze behind it in the scene's
+  own light, so the links read across window frames and branches. On a phone the menu stands on the jar's own colour, in brown.
+  dis (optional): a haze over the art on desktop, in the scene's own light, so the text reads on it.
   x2: a 2× copy (plate.js), desktop only; the mobile plates are already about 2× on a phone. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
 */
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
@@ -22,6 +26,7 @@ const J = "assets/produktunivers/cashewdrom-med-jordbaer/nan-hero-jordbaer-";
 export const PRODUKTER = {
   mandelykke: {
     slug: "mandelykke",
+    meny: { blekk: "mork", dis: "255,190,120,0.88" },
     navn: "Mandelykke",
     time: "tirsdag-skumring",
     lys: "skumring",
@@ -78,13 +83,14 @@ export const PRODUKTER = {
         { id: "tre", src: H + "tre.webp", z: 3, box: [50, 43.79, 35.37, 25.87] }, // trunk runs down through both right panes
         { id: "grein", src: H + "grein.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
-        { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: H + "rom-mobil.webp", avif: H + "rom-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "glass", src: H + "glass-2x.webp", z: 5, box: [44.28, 69.1, 21.45, 16.9] },
       ],
     },
   },
   sunntella: {
     slug: "sunntella",
+    meny: { blekk: "mork", dis: "250,150,130,0.9" },
     navn: "Sunntella",
     time: "sondag-morgen",
     lys: "morgen",
@@ -125,7 +131,7 @@ export const PRODUKTER = {
       mobil: [
         { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
-        { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: S + "rom-mobil.webp", avif: S + "rom-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
         { id: "glass", src: S + "glass-2x.webp", z: 5, box: [44.81, 61.97, 27.38, 18.13] },
       ],
@@ -133,6 +139,7 @@ export const PRODUKTER = {
   },
   cashewdrom: {
     slug: "cashewdrom",
+    meny: { blekk: "lys", dis: "22,40,40,0.72" },
     navn: "Cashewdrøm",
     time: "klokka-to",
     lys: "natt",
@@ -173,9 +180,9 @@ export const PRODUKTER = {
         { id: "glass", src: C + "glass.webp", x2: C + "glass-2x.webp", z: 5, box: [61.66, 60.65, 9.51, 20.06] },
       ],
       mobil: [
-        { id: "vietnam", src: C + "vietnam-mobil.webp", z: 1, box: [59, 40, 41, 40], fit: "cover" },
+        { id: "vietnam", src: C + "vietnam-mobil.webp", avif: C + "vietnam-mobil.avif", z: 1, box: [59, 40, 41, 40], fit: "cover" },
         { id: "fjordplate", src: C + "fjordplate-natt-mobil.webp", z: 2, box: [59, 50, 41, 8], fit: "cover", blend: "multiply" },
-        { id: "rom", src: C + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: C + "rom-mobil.webp", avif: C + "rom-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [15, 44.2, 34, 11.07] },
         { id: "glass", src: C + "glass-2x.webp", z: 5, box: [34.66, 75.07, 28.67, 22.59] },
       ],
@@ -183,6 +190,7 @@ export const PRODUKTER = {
   },
   pistasjel: {
     slug: "pistasjel",
+    meny: { blekk: "lys", dis: "62,28,48,0.78" },
     navn: "Pistasjel",
     time: "gyllen-time",
     lys: "gyllen time",
@@ -194,6 +202,8 @@ export const PRODUKTER = {
     aapning: null,
     hvile: { fjordplate: [2, 1.5] },
     himmel: "linear-gradient(180deg, #674349 0%, #c9603f 22%, #f57d35 45%, #fc9e46 100%)",
+    // the low sun's glow, wider: breadcrumbs, title and tagline stand on light instead of the plum top of the sky
+    dis: "radial-gradient(ellipse 52% 62% at 10% 22%, rgba(255,190,122,.82) 0%, rgba(255,184,112,.74) 50%, rgba(252,158,70,0) 100%)",
     alt: "Gyllen time på svaberget ved Oslofjorden: Helt Nøtta holder et glass Pistasjel opp mot den lave sola, så det grønne lyser. Ved siden av står en croissant på et emaljefat, med smørkniv og åpne pistasjnøtter. På andre siden av vannet går fjorden over i rader av pistasjtrær i Iran.",
     // sketch B (Svaberg), final 15 Dec, Lego: «b is better glass». One scene per crop (the sky outpainted for each
     // shape) with the real lettering printed into the jar's label; the jar is cut from the same art onto its own layer,
@@ -205,12 +215,13 @@ export const PRODUKTER = {
         { id: "rom", src: P + "svaberg-desktop.webp", x2: P + "svaberg-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
       mobil: [
-        { id: "rom", src: P + "svaberg-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: P + "svaberg-mobil.webp", avif: P + "svaberg-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
     },
   },
   "cashewdrom-med-matcha": {
     slug: "cashewdrom-med-matcha",
+    meny: { blekk: "mork", dis: "242,241,230,0.92" },
     navn: "Cashewdrøm Matcha",
     time: "morgentaake",
     lys: "morgentåke",
@@ -234,7 +245,9 @@ export const PRODUKTER = {
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
-    himmel: "linear-gradient(180deg, #dce3d2 0%, #e9ecdf 55%, #f2f1e6 100%)",
+    himmel: "linear-gradient(180deg, #d0d8c2 0%, #e3e8d8 55%, #f2f1e6 100%)",
+    // the morning fog lies over the tea rows where the shipping line and the dealer link stand
+    dis: "radial-gradient(ellipse 46% 40% at 14% 82%, rgba(242,241,230,.94) 0%, rgba(242,241,230,.9) 52%, rgba(242,241,230,0) 100%)",
     alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder et glass Cashewdrøm Matcha. Langt borte ligger tåka over en fjord med en liten holme.",
     // Lego 28 Dec: «jordbær 15.12., matcha b i dag» (sketch B: the shade cloth over the tea field, Magnific tCM5MYimZJ;
     // jar redrawn as the approved wide copper-lid Bricol jar and the face set to the canonical s7myK7Ql8e: SyKRj2GUb8).
@@ -251,12 +264,13 @@ export const PRODUKTER = {
         { id: "rom", src: M + "morgentaake-desktop.webp", x2: M + "morgentaake-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
       mobil: [
-        { id: "rom", src: M + "morgentaake-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: M + "morgentaake-mobil.webp", avif: M + "morgentaake-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
     },
   },
   "cashewdrom-med-jordbaer": {
     slug: "cashewdrom-med-jordbaer",
+    meny: { blekk: "mork", dis: "190,214,200,0.8" },
     navn: "Cashewdrøm Jordbær",
     time: "midtsommer-middag",
     lys: "midt på dagen",
@@ -279,7 +293,8 @@ export const PRODUKTER = {
     },
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     aapning: null,
-    himmel: "linear-gradient(180deg, #8ccde6 0%, #bfe2ef 55%, #eaf6fa 100%)",
+    // the art's own sky behind the text, sampled (29 Dec): the title is coloured against this, and the old, lighter guess gave 2.4:1
+    himmel: "linear-gradient(180deg, #7b8a81 0%, #98b3a2 50%, #c1cdb1 100%)",
     alt: "Midtsommer, midt på dagen, på Nesoddferja inn mot Oslo: Helt Nøtta står ved rekka i baugen og holder opp et glass Cashewdrøm Jordbær. Bak ham ligger en vaffel med rosa krem på benken, og over fjorden ser vi Rådhuset.",
     // sketch B (midsummer noon on the Nesodden ferry, which only sails Nesoddtangen–Oslo), Lego 15 Dec: «jordbær b»; the
     // lid widened to the jar's diameter («better now»). Built like matcha: desktop outpainted to about 1.3:1 (sky and sea
@@ -292,7 +307,7 @@ export const PRODUKTER = {
         { id: "rom", src: J + "ferje-desktop.webp", x2: J + "ferje-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
       mobil: [
-        { id: "rom", src: J + "ferje-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: J + "ferje-mobil.webp", avif: J + "ferje-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
     },
   },

@@ -29,6 +29,7 @@ export function byggLag(plate, lag, base, opts = {}) {
     const kilde = pic ? el("source", "", pic) : null;
     if (kilde) kilde.type = "image/avif";
     const img = el("img", "", pic || box); img.alt = ""; img.decoding = "async";
+    if (l.id === "rom") img.setAttribute("fetchpriority", "high"); // the hero's room is the page's largest picture
     loads.push(new Promise((res) => {
       img.onload = res;
       img.onerror = () => { img.classList.add("nan-pu-feil"); res(); };
