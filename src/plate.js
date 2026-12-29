@@ -1,9 +1,10 @@
 /*
   The art plate, shared by the product heroes (src/produktunivers.js) and the Nøtteverden film (src/notteverdenfilm.js).
   Art sits on a plate of its own format that covers the stage like object-fit: cover, anchored at a focus point.
-  Layer: { id, src | farge, avif?, z, box: [x, y, w, h] in % of the plate, fit?: "contain" | "cover", blend?, dybde? }
+  Layer: { id, src | farge, avif?, x2?, z, box: [x, y, w, h] in % of the plate, fit?: "contain" | "cover", blend?, dybde? }
   (farge: a flat placeholder colour instead of a picture; avif: the same picture as AVIF, offered first in a <picture>,
-  src is then the fallback; dybde: parallax factor, used by the film)
+  src is then the fallback; x2: a sharper copy for screens of 2× density and up, offered as srcset 2x;
+  dybde: parallax factor, used by the film)
 */
 function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
 
@@ -34,7 +35,11 @@ export function byggLag(plate, lag, base, opts = {}) {
     }));
     const src = l.src.startsWith("@") || /^https?:/.test(l.src) ? l.src : base + l.src;
     const url = (s) => (s.startsWith("@") || /^https?:/.test(s) ? s : base + s);
-    venter.push(() => { if (kilde) kilde.srcset = url(l.avif); img.src = src; });
+    venter.push(() => {
+      if (kilde) kilde.srcset = url(l.avif);
+      if (l.x2) img.srcset = `${src} 1x, ${url(l.x2)} 2x`;
+      img.src = src;
+    });
   });
   let sendt = false;
   const last = () => { if (sendt) return; sendt = true; venter.forEach((f) => f()); };

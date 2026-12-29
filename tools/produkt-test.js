@@ -136,7 +136,8 @@ function check(name, ok, detail) {
     check(crop + ": text ink clear of window and jar", r.hit.length === 0, r.hit);
     check(crop + ": heroBlekk turns a night sky cream and leaves dusk alone", r.blekkTo[0] === "lys" && r.blekkTo[1] === null, r.blekkTo);
     if (r.natt) check(crop + ": on a night sky every line of hero text holds 4.5:1", r.natt.length > 0 && r.natt.every(([, k]) => k >= 4.5), r.natt.filter(([, k]) => k < 4.5));
-    if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false, r);
+    // a jar baked into the scene (held by Helt Nøtta) has no layer of its own: then the text must clear the whole stage
+    if (crop === "mobil") check("mobil: text does not sit on the jar", r.overlap === false || (r.overlap === null && r.band && r.band[2] >= r.band[1]), r);
     await p.screenshot({ path: path.join(out, "pu-" + crop + ".png") });
     await ctx.close();
   }

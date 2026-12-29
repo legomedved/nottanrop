@@ -7,7 +7,9 @@
   (like object-fit: cover), anchored at fokus [x%, y%].
   himmel (optional): the hero's CSS background, so the text has its world's colour before (or without) the art.
   Layer: { id, src (relative to the repo root), z, box: [x, y, w, h] in % of the plate, fit: "contain" | "cover", blend?: CSS mix-blend-mode for an overprinted ink plate }
-  id "glass" is the jar. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
+  id "glass" is the jar: always the 250 g jar (Lego, 29 Dec), drawn by art/etiketter-v8/glassbilde.py from the real
+  label and given the scenes' print (tools/hero-glass/). Where Helt Nøtta holds it, jar and paws are baked into the scene.
+  x2: a 2× copy (plate.js), desktop only; the mobile plates are already about 2× on a phone. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
 */
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
 const S = "assets/produktunivers/sunntella/nan-hero-sunntella-";
@@ -33,8 +35,8 @@ export const PRODUKTER = {
     hvile: { fjordplate: [2, 1.5] },
     alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet, der Helt Nøtta holder utkikk fra en mandelgrein.",
     // the room with an empty window; behind it California, the Nesodden line plate overprinted in one aqua ink (multiply),
-    // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is the new 400 g jar (Bricol Organic 0.41, 85.4 x 94.5 mm,
-    // T.O. 82 Deep lid) redrawn in print style with the newest label and the real logo laid in; sized against the bread slice (85 mm vs ~110 mm).
+    // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is the 250 g jar with the real label (29 Dec),
+    // 1.3x the area of the old painted 400 g jar, standing on the same line (Lego: «free standing products can be bigger»).
     // Weight: the mobile crop's layers total about 349 KB (budget 350; 5 Dec, with the tree, alpha planes at quality 50).
     format: { desktop: 1344 / 752, mobil: 752 / 1546 },
     fokus: { desktop: [20, 50], mobil: [50, 100] },
@@ -57,7 +59,7 @@ export const PRODUKTER = {
     },
     lag: {
       desktop: [
-        { id: "california", src: H + "california-desktop.webp", z: 1, box: [53.5, -1, 42.8, 57.5], fit: "cover" },
+        { id: "california", src: H + "california-desktop.webp", x2: H + "california-desktop-2x.webp", z: 1, box: [53.5, -1, 42.8, 57.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [53.5, -3, 42.8, 30.5], fit: "cover", blend: "multiply" },
         // the near almond tree (Lego, 5 Dec: "he flies on a branch to the middle of the window"): its bough runs in behind the
         // centre post at the branch's height, so Helt Nøtta's branch has a tree to grow from; warmed to the dusk light
@@ -66,8 +68,8 @@ export const PRODUKTER = {
         // two layers on one canvas (Lego, 15 Dec: "separate him from the branch"), so the opening can land him on it
         { id: "grein", src: H + "grein.webp", z: 3, box: [61, 30.4, 14, 16.81] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] },
-        { id: "rom", src: H + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: H + "glass.webp", z: 5, box: [67.65, 52.5, 11.7, 28.5] },
+        { id: "rom", src: H + "rom-desktop.webp", x2: H + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "glass", src: H + "glass.webp", x2: H + "glass-2x.webp", z: 5, box: [64.94, 55.68, 17.12, 25.32] },
       ],
       mobil: [
         { id: "california", src: H + "california-mobil.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
@@ -76,7 +78,7 @@ export const PRODUKTER = {
         { id: "grein", src: H + "grein.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: H + "glass.webp", z: 5, box: [44.75, 72.4, 20.5, 13.6] },
+        { id: "glass", src: H + "glass-2x.webp", z: 5, box: [40.0, 73.92, 30.01, 12.08] },
       ],
     },
   },
@@ -104,8 +106,7 @@ export const PRODUKTER = {
     alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. Helt Nøtta knekker en hasselnøtt i vinduskarmen. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
     // sketch R2, approved by Lego 3 Dec. The room (wall coral, table brick) with the window keyed out; behind it the Black Sea
     // hazel slopes, and over them the same Nesodden line plate as Mandelykke, in one aqua ink (multiply): home over the origin.
-    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is the Mandelykke 400 g jar redrawn as Sunntella; its label
-    // is inferred from the Mandelykke label (the new Sunntella label has not been seen): swap when it has.
+    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is the 250 g Sunntella jar with its real label (29 Dec).
     // Weight: the mobile crop's layers total about 340 KB (budget 350).
     // desktop: the room was widened (3 Dec) so the text column sits on bare wall at every width, as on Mandelykke: the
     // window and table take the right ~55 %, anchored right (fokus x 100) and to the top (y 0, Helt Nøtta clear of the nav)
@@ -113,19 +114,19 @@ export const PRODUKTER = {
     fokus: { desktop: [100, 0], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "svartehavet", src: S + "svartehavet-desktop.webp", z: 1, box: [66, -1, 31.6, 52.5], fit: "cover" },
+        { id: "svartehavet", src: S + "svartehavet-desktop.webp", x2: S + "svartehavet-desktop-2x.webp", z: 1, box: [66, -1, 31.6, 52.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [66, -1, 31.6, 33], fit: "cover", blend: "multiply" },
-        { id: "rom", src: S + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: S + "rom-desktop.webp", x2: S + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         // Sunday morning (Lego, 4 Dec: each jar's hour gets its action): he sits on the sill, cracking a hazelnut
         { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [60.6, 42.2, 6.5, 9.8] },
-        { id: "glass", src: S + "glass.webp", z: 5, box: [74.1, 48.7, 9.9, 15.6] },
+        { id: "glass", src: S + "glass.webp", x2: S + "glass-2x.webp", z: 5, box: [72.74, 48.38, 12.61, 15.92] },
       ],
       mobil: [
         { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
         { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
-        { id: "glass", src: S + "glass.webp", z: 5, box: [47, 63.5, 23, 16.6] },
+        { id: "glass", src: S + "glass-2x.webp", z: 5, box: [40.94, 65.97, 35.12, 14.13] },
       ],
     },
   },
@@ -148,7 +149,7 @@ export const PRODUKTER = {
     // "cashewdrøm aqua, like coconut"): Cashewdrøm's own aqua ramp (#394541, #4c5c57), kept dark enough that the
     // cream text holds 4.5:1 on it
     himmel: "linear-gradient(180deg, #2b3634 0%, #394541 60%, #4c5c57 100%)",
-    alt: "Et kjøkken klokka to om natta: skapdøra står på gløtt, et halvtomt glass Cashewdrøm med skjeen i. I vinduet er det allerede morgen i cashewlundene i Vietnam, med Oslofjorden over. Helt Nøtta sover på øverste hylle med en cashew i potene.",
+    alt: "Et kjøkken klokka to om natta: skapdøra står på gløtt, et glass Cashewdrøm på benken. I vinduet er det allerede morgen i cashewlundene i Vietnam, med Oslofjorden over. Helt Nøtta sover på øverste hylle med en cashew i potene.",
     // direction A "Natt", chosen by Lego 5 Dec. The room (night-blue wall, pantry ajar) with its window keyed out; behind
     // it a Vietnamese cashew orchard at eight in the morning (grown in Vietnam, Lego 5 Dec; region not named), and over
     // it the shared Nesodden line plate reprinted in night ink (multiply): home at two at night over the origin at eight.
@@ -164,18 +165,18 @@ export const PRODUKTER = {
     fokus: { desktop: [100, 100], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "vietnam", src: C + "vietnam-desktop.webp", z: 1, box: [80.1, 21.8, 19.9, 46.2], fit: "cover" },
+        { id: "vietnam", src: C + "vietnam-desktop.webp", x2: C + "vietnam-desktop-2x.webp", z: 1, box: [80.1, 21.8, 19.9, 46.2], fit: "cover" },
         { id: "fjordplate", src: C + "fjordplate-natt-desktop.webp", z: 2, box: [80.1, 39.7, 19.9, 10.3], fit: "cover", blend: "multiply" },
-        { id: "rom", src: C + "rom-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "rom", src: C + "rom-desktop.webp", x2: C + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [65.1, 30.8, 12, 10.46] },
-        { id: "glass", src: C + "glass.webp", z: 5, box: [62.1, 63.7, 8.63, 17.01] },
+        { id: "glass", src: C + "glass.webp", x2: C + "glass-2x.webp", z: 5, box: [59.76, 66.37, 13.31, 14.34] },
       ],
       mobil: [
         { id: "vietnam", src: C + "vietnam-mobil.webp", z: 1, box: [59, 40, 41, 40], fit: "cover" },
         { id: "fjordplate", src: C + "fjordplate-natt-mobil.webp", z: 2, box: [59, 50, 41, 8], fit: "cover", blend: "multiply" },
         { id: "rom", src: C + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [15, 44.2, 34, 11.07] },
-        { id: "glass", src: C + "glass.webp", z: 5, box: [36, 78.5, 26, 19.16] },
+        { id: "glass", src: C + "glass-2x.webp", z: 5, box: [28.94, 81.52, 40.11, 16.14] },
       ],
     },
   },
@@ -200,12 +201,10 @@ export const PRODUKTER = {
     fokus: { desktop: [100, 0], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "rom", src: P + "svaberg-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: P + "glass-desktop.webp", z: 5, box: [51.73, 34.15, 11.6, 14.2] },
+        { id: "rom", src: P + "svaberg-desktop.webp", x2: P + "svaberg-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
       mobil: [
         { id: "rom", src: P + "svaberg-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: P + "glass-mobil.webp", z: 5, box: [15.36, 56.14, 20.71, 9.04] },
       ],
     },
   },
@@ -242,18 +241,16 @@ export const PRODUKTER = {
     // dawn offline (sage-cream sky, a printed mist band at the horizon; the warm inks of squirrel, cape, jar and bamboo are
     // masked out, so the jar layer still matches), and the hour stays «morgentåke». Desktop outpainted up and left to open sky for the text (jUF9k2vLD0); mobile is a
     // portrait crop round Helt Nøtta, outpainted upward, then the cloth above his ears cleared to calm sky (SyKRsKKUb8).
-    // The jar is cut from the same art onto its own layer, pixel on pixel, with the paw left in the room layer: its label
-    // is blank until the final labels land, then only the two glass files change. Mobile layers about 229 KB.
+    // 29 Dec: the painted blank jar is replaced in the scene itself by the real 250 g jar, the paw traced back over it
+    // (tools/hero-glass/). Mobile layers about 216 KB.
     format: { desktop: 1600 / 1228, mobil: 752 / 1545 },
     fokus: { desktop: [100, 100], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "rom", src: M + "morgentaake-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: M + "glass-desktop.webp", z: 5, box: [74.38, 50.41, 7.62, 11.89] },
+        { id: "rom", src: M + "morgentaake-desktop.webp", x2: M + "morgentaake-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
       mobil: [
         { id: "rom", src: M + "morgentaake-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: M + "glass-mobil.webp", z: 5, box: [49.6, 63.43, 15.16, 8.87] },
       ],
     },
   },
@@ -291,12 +288,10 @@ export const PRODUKTER = {
     fokus: { desktop: [100, 100], mobil: [50, 100] },
     lag: {
       desktop: [
-        { id: "rom", src: J + "ferje-desktop.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: J + "glass-desktop.webp", z: 5, box: [63.69, 47.27, 8.19, 12.45] },
+        { id: "rom", src: J + "ferje-desktop.webp", x2: J + "ferje-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
       ],
       mobil: [
         { id: "rom", src: J + "ferje-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: J + "glass-mobil.webp", z: 5, box: [23.27, 64.76, 17.29, 9.77] },
       ],
     },
   },
