@@ -60,7 +60,7 @@ def wall():
         im=lay(im,col,B/255.);im=lay(im,INK,L/255.*.9)
     return im
 # ---------- puppets: masks in their own 1000-unit space ----------
-def load(f): return cv2.imread(K+f,0 if f!='kappe.webp' else -1)
+def load(f): return cv2.imread(K+f,0)
 def put(src,sc,rot,at,anchor,flip=False,sx=1,sy=1,skew=0,warp=None):
     """draw src so that its `anchor` lands on `at`; warp(u,v)->(du,dv) bends it in its own space"""
     c,s=np.cos(np.deg2rad(rot)),np.sin(np.deg2rad(rot));x,y=X-at[0],Y-at[1]
@@ -79,34 +79,91 @@ def fly_warp(ph,A):
     def f(u,v):
         w=np.clip((600-u)/600,0,1)**1.5*(.35+.65*ss(470,300,v-(300-u)*.25));return 0*u,A*w*np.sin(u/72+ph)
     return f
-def cape_warp(ph,A):
-    def f(u,v): w=np.clip(u/880,0,1.1)**1.2;return A*.35*w*np.cos(u/130+ph),A*w*np.sin(u/118+ph)
-    return f
 SEAT=(440,1322)
-# he comes in along the branch in two hops (the branch is too thin to hide him): x, lift, stretch x, stretch y, tilt, tail, ears
-IN={8:(-600,0,1,1,0,0,0),9:(-60,70,1.12,.84,-5,-24,34),10:(80,46,1.1,.84,7,-18,22),11:(150,0,1.09,.84,3,14,-16),12:(158,0,1.05,.92,0,18,-8),
-    13:(255,58,1.12,.86,-8,-24,30),14:(370,54,1.12,.83,6,-22,26),15:(436,0,1.1,.82,3,10,-18),16:(440,0,1.03,.93,0,22,-8),17:(440,0,.98,1.03,0,14,4),18:(440,0,1,1,0,4,0),
-    20:(440,0,1,1,0,-3,24),21:(440,0,1,1,0,-3,0),22:(440,0,1,1,0,0,-12),24:(440,0,1.07,.86,0,26,0),25:(440,0,1.1,.8,0,30,0),26:(440,0,.9,1.17,0,-30,0)}
-DIP={6:.9,7:-.3,8:.2,9:-.4,10:.1,11:2.6,12:1.9,13:.3,14:.2,15:4.6,16:3.6,17:2.2,18:2.8,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:3.6}
+# ---------- the jointed puppet, cut from the flying pose (its own 1024 x 699 space, drawn on a larger sheet) ----------
+OX,OY=330,420
+HIP,KNEE,SHO,NECK,TAIL,CAPE=(415,505),(285,570),(765,395),(735,310),(365,475),(690,300)
+PART=dict(tail=[(0,325),(210,332),(330,392),(402,424),(425,450),(400,500),(330,520),(290,532),(200,535),(0,575)],
+    near=[(60,700),(60,610),(200,535),(300,530),(318,560),(300,594),(225,598),(130,690)],
+    far=[(130,699),(150,650),(235,600),(300,596),(345,598),(345,632),(250,650),(200,699)],
+    arm=[(752,372),(800,356),(835,339),(905,308),(925,288),(1024,285),(1024,380),(880,445),(760,440)],
+    head=[(590,0),(985,0),(985,285),(884,290),(850,312),(822,330),(796,346),(750,350),(690,275),(600,170)],
+    cape=[(90,170),(600,160),(690,250),(740,330),(690,335),(640,335),(585,392),(480,428),(380,428),(330,372),(100,330)])
+def poly(P):
+    m=np.zeros((699,1024),np.uint8);cv2.fillPoly(m,[np.int32(P)],255,cv2.LINE_AA);return m/255.
+def whole(m):                                                   # keep one piece only, no paper scraps
+    n,l,st,_=cv2.connectedComponentsWithStats((m>60).astype(np.uint8))
+    return m*cv2.dilate((l==1+st[1:,4].argmax()).astype(np.uint8),np.ones((5,5))) if n>1 else m
+def limb(pts):                                                  # a tapering limb through (x, y, radius) points
+    m=np.zeros((699,1024),np.uint8)
+    for (x,y,r),(x2,y2,r2) in zip(pts,pts[1:]):
+        for k in np.linspace(0,1,40): cv2.circle(m,(int((x+(x2-x)*k)*8),int((y+(y2-y)*k)*8)),int((r+(r2-r)*k)*8),255,-1,cv2.LINE_AA,3)
+    return m.astype(np.float32)
+def turn(o,deg,sx=1,sy=1,after=None):
+    a=np.deg2rad(deg);c,s=np.cos(a),np.sin(a);A=np.float64([[c*sx,-s*sy,0],[s*sx,c*sy,0],[0,0,1]]);A[:2,2]=np.array(o)-A[:2,:2]@np.array(o)
+    return A if after is None else after@A
+def rig(tail=0,hip=(0,0),knee=(0,0),arm=(0,0),head=0,cape=(0,1,1),ph=0):
+    """angles in degrees, clockwise; hip, knee and arm take (near, far); cape is (angle, length, width)"""
+    s=load('flyr.png').astype(np.float32);q={k:whole(s*poly(v)) for k,v in PART.items()}
+    body=s.copy()
+    for k in('tail','arm','head','cape'): body*=1-poly(PART[k])
+    body*=1-poly([(0,0),(318,0),(318,540),(400,578),(480,592),(500,699),(0,699)])
+    body=whole(body*(1-poly([(796,270),(1024,270),(1024,352),(796,358)])))
+    body=np.maximum(body,limb([(402,484,92),(520,468,102),(660,418,98),(735,335,66)]))
+    out=np.zeros((1300,1600),np.float32);O=np.float64([[1,0,OX],[0,1,OY],[0,0,1]])
+    def on(m,A): np.maximum(out,cv2.warpAffine(m,(O@A)[:2],(1600,1300),flags=cv2.INTER_LINEAR),out=out)
+    on(q['cape'],turn(CAPE,cape[0],cape[1],cape[2]));on(q['tail'],turn(TAIL,tail));on(body,np.eye(3));on(q['head'],turn(NECK,head));on(limb([(738,318,70),(778,300,52)]),turn(NECK,head))
+    th=limb([HIP+(84,),(350,540,60),KNEE+(33,)])
+    for n,leg in enumerate(('near','far')):
+        A=turn(HIP,hip[n]);on(th,A);S=turn(KNEE,knee[n],after=A)
+        if n: S=S@np.float64([[1,0,-28],[0,1,-46],[0,0,1]])      # the far shin is drawn a little lower in the original
+        on(q[leg],S);on(q['arm'],turn(SHO,arm[n]))
+    on(limb([SHO+(48,),(745,380,60)]),np.eye(3))
+    return out
+def arch(k): return lambda u,v:(0*u,-k*(((u-OX-540)/300)**2).clip(0,2.2))      # k > 0 rounds the back
+# drawing: (x, lift or None when paws are on the branch, tilt, arch, limbs). One bound: reach, land on the front paws, swing the hind legs under, push off
+REACH=dict(tail=6,hip=(6,-8),knee=(0,-6),arm=(28,44),head=8,cape=(8,.8,.62))
+FRONT=dict(tail=-10,hip=(-52,-34),knee=(-14,-22),arm=(84,66),head=-14,cape=(-4,.76,.62))
+UNDER=dict(tail=26,hip=(-104,-88),knee=(28,22),arm=(96,76),head=-12,cape=(12,.7,.55))
+PUSH=dict(tail=0,hip=(-46,-34),knee=(12,8),arm=(66,48),head=14,cape=(4,.72,.58))
+RUN={9:(20,60,-4,10,REACH),10:(125,None,18,32,{**FRONT,'hip':(-14,2),'head':-20}),11:(205,None,4,60,UNDER),12:(285,None,-16,16,PUSH),
+    13:(375,66,-5,10,REACH),14:(430,None,20,30,{**FRONT,'hip':(-14,2),'knee':(-10,-16),'head':-22}),15:(455,None,-8,56,UNDER),
+    26:(400,None,-50,0,dict(tail=22,hip=(-26,-12),knee=(-4,-4),arm=(24,40),head=26,cape=(-14,.62,.5))),
+    27:(445,None,-40,0,dict(tail=10,hip=(-6,0),knee=(0,0),arm=(8,14),head=14,cape=(-6,.8,.75)))}
+# sitting: stretch x, stretch y, tail, ears
+SIT={16:(1.07,.86,24,-14),17:(1.02,.95,16,4),18:(.98,1.03,6,0),20:(1,1,-3,24),21:(1,1,-3,0),22:(1,1,0,-12),24:(1.07,.86,26,0),25:(1.1,.8,30,0)}
+DIP={6:.9,7:-.3,8:.2,9:-.2,10:1.4,11:2.9,12:2.2,13:.3,14:2.2,15:4.2,16:4.4,17:2.6,18:2.8,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:5.4,27:3.4}
+# the farewell: he has landed just outside the frame and leans back in for a last look: x of his seat, tilt, ears
+LOOK={56:(1330,4,0),57:(1225,-6,-20),58:(1150,-15,-26),59:(1128,-18,8),60:(1134,-17,0),62:(1134,-17,26),63:(1134,-17,-6),65:(1130,-19,0),66:(1210,-6,24)}
+def branch_y(x,dip): return 1322+(x+70)*np.tan(np.deg2rad(dip))
 def shadow(i):
     """the shadow mask for drawing i, and the leap's heading for speed lines"""
     t=i/12;br=load('grein.png');m=np.zeros((H,W),np.float32)
     dip=0
-    if t<2.25: dip=DIP.get(i,.9*np.sin(t*2.6)+(2.1 if i>8 else 0))
-    if t>=2.25: s=t-2.25;dip=9*np.exp(-s*.95)*np.cos(s*7.2+2.5)+.9*np.sin(t*2.6)*ss(3.5,5,t)
+    dip=DIP.get(i,.9*np.sin(t*np.pi)) if i<28 else 9*np.exp(-(t-2.25)*.95)*np.cos((t-2.25)*7.2+2.5)+.9*np.sin(t*np.pi)*ss(3.5,5,t)
     m=put(br,1.12,dip,(-70,1318),(985,580),flip=True)
     hero=None;lines=None
-    if 8<=i<27:
-        x,lift,sx,sy,rot,tail,ear=IN.get(i,(440,0,1,1,0,0,0));skew={9:-.34,10:-.26,13:-.36,14:-.28,26:-.34}.get(i,0)   # he leans into each bound
-        y=SEAT[1]+(x+70)*np.tan(np.deg2rad(dip))*.8+20-lift
-        z=dict(sc=.86,rot=rot,at=(x,y),anchor=(500,940),flip=True,sx=sx,sy=sy,skew=skew)
+    if i in RUN:
+        x,lift,tilt,k,j=RUN[i];z=dict(sc=.86,rot=tilt,anchor=(OX+540,OY+420),warp=arch(k));y=1000
+        if lift is None:                                        # let the lowest paw touch the branch
+            f=put(rig(**{**j,'tail':75}),at=(x,y),**z);hh=np.argwhere(f[::4,::4]>128)*4;gap=(branch_y(hh[:,1],dip)-hh[:,0]).min();y+=gap+14
+        else: y=1090-lift
+        hero=put(rig(**j),at=(x,y),**z)
+        if i>=26: lines=(x,y,tilt,.9)
+    elif 16<=i<26:
+        sx,sy,tail,ear=SIT.get(i,(1,1,0,0));z=dict(sc=.86,rot=0,at=(440,branch_y(440,dip*.8)+20),anchor=(500,940),flip=True,sx=sx,sy=sy)
         hero=np.maximum(put(load('sitter-kropp.png'),warp=ear_warp(ear),**z),put(load('sitter-hale.png'),warp=tail_warp(tail),**z))
-    elif 2.25<=t<4.2:
+    elif 28<=i and t<4.2:
         s=t-2.25;p=load('flyr.png')
         cx=np.interp(s,[0,.17,.42,1.0,1.3,1.5,1.67,1.85],[430,500,545,592,690,960,1420,1900]);cy=np.interp(s,[0,.17,.42,1.0,1.3,1.5,1.67,1.85],[960,800,690,640,640,650,670,700])
         rot=np.interp(s,[0,.17,.42,1.0,1.5],[-34,-24,-13,-3,4]);st=np.interp(s,[0,.2,.45,1.2,1.5,1.7],[.9,1.05,1,1,1.12,1.3])
         hero=put(p,.93,rot,(cx,cy),(512,350),sx=st,sy=1/st**.5,warp=fly_warp(-i*.95,26))
         lines=(cx,cy,rot,np.interp(s,[0,.2,.5,1,1.3,1.7],[1,1,.35,.2,.8,1]))
+    elif 56<=i<67:
+        x,rot,ear=LOOK.get(i,(1134,-17,0));z=dict(sc=.93,rot=rot,at=(x,1230),anchor=(500,940))
+        hero=np.maximum(put(load('sitter-kropp.png'),warp=ear_warp(ear),**z),put(load('sitter-hale.png'),**z))
+    elif i in(67,68):                                           # and he is off again, cape and tail last
+        cx,cy=((1270,720),(1430,700))[i-67];hero=put(load('flyr.png'),.93,-8,(cx,cy),(512,350),sx=1.08,warp=fly_warp(-i*.95,26));lines=(cx,cy,-8,.5)
     if hero is not None: m=np.maximum(m,hero)
     return m/255,(None if hero is None else hero/255),lines
 def speed(i,l):
@@ -120,20 +177,13 @@ def drop(im,m,dx=0,dy=0,d=1):                                   # the shadow fal
     plate=cv2.remap(mm,X+7,Y-5,cv2.INTER_LINEAR);im=lay(im,RDARK*.72,soft(plate>.5)*.9*d)
     b=cv2.GaussianBlur(mm,(0,0),10);edge=(SCF<np.clip(b-.08,0,1)*1.25)&(b>.1)
     im=lay(im,DEEP,soft(edge)*.9*d);return lay(im,DEEP*.86,np.clip((mm-.35)/.3,0,1)*.93*d)
-def cape(i,im):
-    t=i/12
-    if not 4.75<=t<5.75: return im
-    k={57:1060,58:640,59:500,60:470,61:492,62:470,63:505,64:480,65:560,66:760,67:960,68:1090}.get(i,2000)
-    src=load('kappe.webp');z=dict(sc=1.45,rot=-7+3*np.sin(i*.9),at=(k,640+8*np.sin(i)),anchor=(850,300),flip=True,warp=cape_warp(i*.85,30))
-    al=put(src[...,3],**z)/255;im=drop(im,al,70,64,.92);rgb=np.dstack([put(src[...,j],**z) for j in range(3)])
-    rgb=(rgb/255)**1.02*255;return lay(im,rgb,np.clip((al-.2)/.6,0,1))
 BASE=None
 def frame(a):
     i,out=a;global BASE
     if BASE is None: BASE=np.load(out+'/wall.npy')
     im=BASE.copy();m,hero,l=shadow(i)
     if l: im=lay(im,INK,speed(i,l)*.95)
-    im=cape(i,drop(im,m))
+    im=drop(im,m)
     r=np.random.default_rng(i%6);g=cv2.GaussianBlur(r.normal(0,1,(H,W)).astype(np.float32),(0,0),.8);g/=g.std()      # print grain, same strength throughout
     im=im*(1+.055*g[...,None])+2.2*g[...,None];r2=r.uniform(-1,1,2)
     im=cv2.warpAffine(np.clip(im,0,255).astype(np.uint8),np.float32([[1,0,r2[0]*.7],[0,1,r2[1]*.9]]),(W,H),borderMode=cv2.BORDER_REPLICATE)   # the paper is never quite still
