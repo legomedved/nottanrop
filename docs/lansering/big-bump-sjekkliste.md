@@ -8,6 +8,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] Body text and lists in DM Sans; eight label styles from «Space Mono» (never loaded) to DM Mono
 - [x] Top bar: «Gavekort på Spleis» removed (nanspleis 1.0.1; recipe-card styles kept)
 - [x] Shipping from 1 Jan 2027: top bar, buy box and cart say «Frakt 99 kr per ordre»; the free-shipping bar is hidden. Switches automatically at 00:00 Oslo time on 1 Jan (nanhandlekurv 1.8.0, 38 tests)
+- [x] Same new cards (v3 design, glass-v9) on the homepage («Nøtta i glasset») and on every product page («Passer godt med»): kort.js, generated from the prototype, loaded via nanProduktKort2 1.1.0
 - [x] FAQ rewrites + JSON-LD, 120 g prices, accessibility fixes, opened-jar line, jordbær EU, 5 real reviews
 
 ## B. Lego clicks (cannot be done via the API)
@@ -25,7 +26,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] **Nav wordmark:** cream SVG (nan-ordmerke-krem.svg, alt «Nøttanrop») in the nav component, all 26 pages (Lego 29.12: «Cream on dark nav»). Brown stays for light backgrounds
 - [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
 
-- [ ] **Nav «Julemarked»:** the markets ended on 20 Dec, but the link is still first in the nav. Remove it, or swap it for something else?
+- [x] **Julemarked links gone** (Lego 29.12): nav, footer, fullscreen menu and the temporary menu embed (all marked data-midlertidig). The /julemarked page itself still exists, with nothing linking to it
 
 ## D. Waiting on content
 - [ ] Barbora's photos of the new jars
@@ -33,6 +34,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [ ] One line on «sant på glasset» on Om oss (Claude drafts, Lego approves)
 
 ## E. The publish itself
+0. **BLOCKER, Claude does this right before the publish:** the new look only loads on *.webflow.io. nanpv3head, nanpv3velg and nanProduktKort2 check `\.webflow\.io$`; on nottanrop.no they serve the old collage and old cards. Register new versions without that gate, and remove the kl.js fallback
 1. A–D as far as Lego wants before the launch
 2. Production publish = everything pending on the site goes live at once
 3. Check afterwards: /, /produkter, one product page, the cart (add → checkout opens), the top bar
