@@ -20,7 +20,7 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
   Home 01, Home 02, Home 03, Home 05, Old Home · About Us 02, 03, 04, 05 · Why Donutland 02, 03, 04, 05 · Subscribe & Save 01, 04, 05 · Contact Us 02, 03, 04 · Kontakt-2 · Instructions
 
 ## C. Needs Lego's yes before I act
-- [ ] **Kjøpsvilkår «Kort fortalt»:** now says «Frakt 99 kr. Gratis frakt når du handler for 1 200 kr eller mer.» Proposed from 1 Jan: «Frakt 99 kr per ordre.» (Also check section 06.)
+- [x] **Kjøpsvilkår:** «Kort fortalt» now reads «Frakt 99 kr per ordre.» and the «Fra 1 200 kr → Gratis» card is gone (Lego 29.12)
 - [ ] **Delete template images** (doughnuts, models): I'll list them before deleting
 - [ ] **Nav wordmark:** the manual says brown #5A3A1C, but the nav is dark, so brown would be unreadable. Proposal: cream (ordmerke-krem.svg) on dark, brown on light
 - [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
