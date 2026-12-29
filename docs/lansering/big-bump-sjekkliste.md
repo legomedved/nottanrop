@@ -1,0 +1,35 @@
+# The big bump: checklist (29.12.2026)
+
+Source: manual 13.12 «Før den store publiseringen». Status refers to staging (nottanrop-staging.webflow.io). Nothing is on nottanrop.no yet.
+
+## A. Done on staging, goes live with the bump
+- [x] Product pages v3 (/produkter and six product pages), new jar images (glass-v9), taglines aligned with the manual
+- [x] Buttons brown (color-schemes base: button-grd-1/2, -inverse, text-inverse). Product buy buttons keep the product colour
+- [x] Body text and lists in DM Sans; eight label styles from «Space Mono» (never loaded) to DM Mono
+- [x] Top bar: «Gavekort på Spleis» removed (nanspleis 1.0.1; recipe-card styles kept)
+- [x] Shipping from 1 Jan 2027: top bar, buy box and cart say «Frakt 99 kr per ordre»; the free-shipping bar is hidden. Switches automatically at 00:00 Oslo time on 1 Jan (nanhandlekurv 1.8.0, 38 tests)
+- [x] FAQ rewrites + JSON-LD, 120 g prices, accessibility fixes, opened-jar line, jordbær EU, 5 real reviews
+
+## B. Lego clicks (cannot be done via the API)
+- [ ] **Shopify 1 Jan:** shipping 99 kr flat, remove the free-shipping rule
+- [ ] **Site settings → Fonts:** remove Anton and Plus Jakarta Sans (Google fonts; no page uses them, checked across 85 pages)
+- [ ] **Site settings → Favicon:** brand/logo/nan-favicon-32.png and -256.png (the alarm)
+- [ ] **Site settings → 301:** /product/(.*) → /produkt/%1
+- [ ] **Shopify:** unhide the new sizes at the moment of the bump
+
+## C. Needs Lego's yes before I act
+- [ ] **Kjøpsvilkår «Kort fortalt»:** now says «Frakt 99 kr. Gratis frakt når du handler for 1 200 kr eller mer.» Proposed from 1 Jan: «Frakt 99 kr per ordre.» (Also check section 06.)
+- [ ] **Delete 23 template drafts:** Home 01/02/03/05, Old Home, About Us 02/03/04/05, Why Donutland 02/03/04/05, Subscribe & Save 01/04/05, Contact Us 02/03/04, Kontakt-2, Instructions, Style Guide, Om oss (gammel). Note: Style Guide and Om oss (gammel) are ours, not the template's; delete them anyway, or keep?
+- [ ] **Delete template images** (doughnuts, models): I'll list them before deleting
+- [ ] **Nav wordmark:** the manual says brown #5A3A1C, but the nav is dark, so brown would be unreadable. Proposal: cream (ordmerke-krem.svg) on dark, brown on light
+- [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
+
+## D. Waiting on content
+- [ ] Barbora's photos of the new jars
+- [ ] Accessibility statement (Claude drafts, Lego approves)
+- [ ] One line on «sant på glasset» on Om oss (Claude drafts, Lego approves)
+
+## E. The publish itself
+1. A–D as far as Lego wants before the launch
+2. Production publish = everything pending on the site goes live at once
+3. Check afterwards: /, /produkter, one product page, the cart (add → checkout opens), the top bar
