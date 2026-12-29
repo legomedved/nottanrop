@@ -13,6 +13,8 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 
 - [x] Bug round 29.12, evening (staging): menu, wordmark and hero text pass contrast on all six jars; wordmark readable on every page; no page jump on product pages; lighter phone heroes (AVIF); right «fra» prices on Sunntella (219) and Matcha (99); broken review photo fixed; «Se spleisen» after the campaign ended; share images for six jars, two gift packs, /produkter, /klaer, /tilgjengelighet
 - [ ] **Sunntella «fra» price:** CMS says 219 because 350 g is the smallest jar on sale. Set it to 129 when 120 g opens
+- [ ] **Gledespakker in stock at launch (Lego 29.12: «In stock at launch»):** both packs are Shopify bundles of the NEW jars. Klassisk = Mandelykke + Sunntella + Cashewdrøm (3×250 g, 3×400 g), Cashew = Cashewdrøm + Jordbær + Matcha (3×250 g). All of those jars stood at 0 on 29.12. The pack has no stock of its own: put stock on the jars, then check both pages show «Legg i kurven»
+- [ ] **Sunntella stock, 29.12:** 1 × 350 g and 2 × 700 g left, everything else 0
 - [ ] **Allergen traces (Barbora):** /allergeninformasjon and the labels must agree. Also check rørsukker/kokossukker in Sunntella against the label
 - [ ] **New wording from 29.12 awaits Lego's yes:** see the list at the end of this file
 
