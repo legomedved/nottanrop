@@ -3,7 +3,7 @@ Same cylinder projection as oversikt.py, but dressed for the shop window (Lego 2
 the lid has no stripes, it is clean copper lid … more glass texture and textured paste inside, more realism to the fact that it
 is artificial»): a smooth copper lid, a glass wall and thick glass base you can see, the spread inside with its own swirl and
 a few air bubbles, highlights from the upper left, a contact shadow to the lower right, and print grain over all of it.
-Run from this folder (after etiketter.js):  python3 glassbilde.py [produkt …] [--g 250] [--bredde 640] [--ut <mappe>]"""
+Run from this folder (after etiketter.js):  python3 glassbilde.py [produkt …] [--g 250] [--bredde 640] [--ut <mappe>] [--uten-skygge]"""
 import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -39,7 +39,7 @@ def stoy(h, w, rng, skalaer=((3, .5), (9, .3), (28, .2)), strekk=(1, 1)):
     return np.clip(acc, -1, 1)
 
 
-def glass(i, g=250, S=12, frø=7):
+def glass(i, g=250, S=12, frø=7, skygge=True):
     d, H, panel, LD, LH = STR[g]
     r = d / 2
     rng = np.random.default_rng(frø + IDS.index(i))
@@ -191,7 +191,9 @@ def glass(i, g=250, S=12, frø=7):
 
     jar = np.dstack([np.clip(img, 0, 255), np.clip(alfa, 0, 1) * 255]).astype(np.uint8)
     jar = Image.fromarray(jar, "RGBA")
-    # contact shadow to the lower right
+    # contact shadow to the lower right (left out for a jar held in a paw: --uten-skygge)
+    if not skygge:
+        return jar.crop(jar.getbbox())
     sk = Image.new("L", (w_, h_), 0)
     ImageDraw.Draw(sk).ellipse([X(-r + 3), y0(1.6), X(r + 6), y0(-3.2)], fill=110)
     sk = sk.filter(ImageFilter.GaussianBlur(1.6 * S))
@@ -208,7 +210,7 @@ if __name__ == "__main__":
     ids = [x for x in a if x in IDS] or IDS
     os.makedirs(ut, exist_ok=True)
     for i in ids:
-        im = glass(i, g)
+        im = glass(i, g, skygge="--uten-skygge" not in a)
         im = im.resize((bredde, round(im.height * bredde / im.width)), Image.LANCZOS)
         im.save(os.path.join(ut, f"nan-glass-{i}-{g}g.webp"), quality=86, method=6)
         print(i, im.size)
