@@ -39,8 +39,9 @@ function html(j, stil, bmm, hmm) {
   const p = P[j.id], lav = hmm < 50, k = lav ? 0.5 : 1;
   const band = lav ? 2.2 : 4;
   // the drips: a fixed pattern of rounded runs, longest near the middle, none across the front text
-  const drypp = [[-40, 9], [-31, 14], [-24, 7], [-12, 5], [13, 6], [22, 12], [30, 8], [41, 15]]
-    .filter(([x]) => !lav || Math.abs(x) > 22).map(([x, l]) => `<i style="left:calc(50% + ${lav ? x * 1.6 : x}mm);height:${l * k + band}mm"></i>`).join("");
+  // the low label (Pistasjel 100 g) shows less of its width from the front: short drips beside the logotype, clear of the name
+  const drypp = (lav ? [[-34, 7], [-27, 11], [-20, 5], [19, 6], [26, 10], [33, 6]] : [[-40, 9], [-31, 14], [-24, 7], [-12, 5], [13, 6], [22, 12], [30, 8], [41, 15]])
+    .map(([x, l]) => `<i style="left:calc(50% + ${x}mm);height:${l * k + band}mm"></i>`).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Fraunces";font-weight:400;src:url(${font("fraunces", "fraunces-latin-400-normal.woff2")})}
 @font-face{font-family:"Fraunces";font-weight:600;src:url(${font("fraunces", "fraunces-latin-600-normal.woff2")})}

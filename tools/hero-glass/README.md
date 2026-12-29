@@ -16,3 +16,18 @@ Working folder: `$HERO_ARBEID` (default `./arbeid`, not in the repo):
 3. `free.py`: the free-standing glass layers and their new boxes (1.3× the old jar's area, same centre and table line).
 4. `eksport.py`: writes the WebP files into `assets/produktunivers/`. Each 1× file is kept at the old file's size, and
    desktop 2× files at about 650 KB (2880 px wide at most). No mobile 2× files: a mobile plate is already about 2× on a phone.
+
+## 29 Dec: today's jars, drip label (Lego: «bottom row»)
+
+The heroes now show the jars sold today with today's label in its drip version. Render them, then point
+hold.py / free.py at these files instead of the 250 g ones (jboxes, zones and old boxes stay as they are):
+
+    node art/etiketter-v8/gamle-etiketter.js
+    cd art/etiketter-v8
+    python3 glassbilde.py mandelykke cashewdrom --g 230 --bredde 1400 --ut $HERO_ARBEID/jar --stil drypp --lokk svart
+    python3 glassbilde.py sunntella --g 350 --bredde 1400 --ut $HERO_ARBEID/jar --stil drypp --lokk svart
+    python3 glassbilde.py jordbaer matcha --g 230 --bredde 1400 --ut $HERO_ARBEID/jar/hold --uten-skygge --stil drypp --lokk svart
+    python3 glassbilde.py pistasjel --g 85 --bredde 1400 --ut $HERO_ARBEID/jar/hold --uten-skygge --stil drypp --lokk svart   # 85 jar = 100 g
+
+Files: nan-glass-<id>-<g>g-drypp.webp. Export only the glass layers and the held scenes (the room plates are unchanged),
+and drop the mobile -2x files. When the new glass arrives, render with the v8 label (no --stil/--lokk) at the new size.

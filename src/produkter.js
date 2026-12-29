@@ -7,8 +7,9 @@
   (like object-fit: cover), anchored at fokus [x%, y%].
   himmel (optional): the hero's CSS background, so the text has its world's colour before (or without) the art.
   Layer: { id, src (relative to the repo root), z, box: [x, y, w, h] in % of the plate, fit: "contain" | "cover", blend?: CSS mix-blend-mode for an overprinted ink plate }
-  id "glass" is the jar: always the 250 g jar (Lego, 29 Dec), drawn by art/etiketter-v8/glassbilde.py from the real
-  label and given the scenes' print (tools/hero-glass/). Where Helt Nøtta holds it, jar and paws are baked into the scene.
+  id "glass" is the jar: the jar sold today with today's label in its drip version (Lego, 29 Dec: «two three months with
+  the old glass … 230g real versions»; «bottom row»): 230 g, Sunntella 350 g (sold in 350/700 only), Pistasjel 100 g.
+  Drawn by art/etiketter-v8/gamle-etiketter.js + glassbilde.py --stil drypp --lokk svart, given the scenes' print (tools/hero-glass/). Where Helt Nøtta holds it, jar and paws are baked into the scene.
   x2: a 2× copy (plate.js), desktop only; the mobile plates are already about 2× on a phone. Text sits on calm sky: upper left on desktop, top on mobile; keep layers out of it.
 */
 const H = "assets/produktunivers/mandelykke/nan-hero-mandelykke-";
@@ -35,7 +36,7 @@ export const PRODUKTER = {
     hvile: { fjordplate: [2, 1.5] },
     alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet, der Helt Nøtta holder utkikk fra en mandelgrein.",
     // the room with an empty window; behind it California, the Nesodden line plate overprinted in one aqua ink (multiply),
-    // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is the 250 g jar with the real label (29 Dec),
+    // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is today's 230 g jar with the drip label (29 Dec),
     // 1.3x the area of the old painted 400 g jar, standing on the same line (Lego: «free standing products can be bigger»).
     // Weight: the mobile crop's layers total about 349 KB (budget 350; 5 Dec, with the tree, alpha planes at quality 50).
     format: { desktop: 1344 / 752, mobil: 752 / 1546 },
@@ -69,7 +70,7 @@ export const PRODUKTER = {
         { id: "grein", src: H + "grein.webp", z: 3, box: [61, 30.4, 14, 16.81] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] },
         { id: "rom", src: H + "rom-desktop.webp", x2: H + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: H + "glass.webp", x2: H + "glass-2x.webp", z: 5, box: [64.94, 55.68, 17.12, 25.32] },
+        { id: "glass", src: H + "glass.webp", x2: H + "glass-2x.webp", z: 5, box: [67.38, 45.58, 12.24, 35.42] },
       ],
       mobil: [
         { id: "california", src: H + "california-mobil.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
@@ -78,7 +79,7 @@ export const PRODUKTER = {
         { id: "grein", src: H + "grein.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
         { id: "rom", src: H + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: H + "glass-2x.webp", z: 5, box: [40.0, 73.92, 30.01, 12.08] },
+        { id: "glass", src: H + "glass-2x.webp", z: 5, box: [44.28, 69.1, 21.45, 16.9] },
       ],
     },
   },
@@ -106,7 +107,7 @@ export const PRODUKTER = {
     alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. Helt Nøtta knekker en hasselnøtt i vinduskarmen. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
     // sketch R2, approved by Lego 3 Dec. The room (wall coral, table brick) with the window keyed out; behind it the Black Sea
     // hazel slopes, and over them the same Nesodden line plate as Mandelykke, in one aqua ink (multiply): home over the origin.
-    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is the 250 g Sunntella jar with its real label (29 Dec).
+    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is today's 350 g Sunntella jar with the drip label (29 Dec).
     // Weight: the mobile crop's layers total about 340 KB (budget 350).
     // desktop: the room was widened (3 Dec) so the text column sits on bare wall at every width, as on Mandelykke: the
     // window and table take the right ~55 %, anchored right (fokus x 100) and to the top (y 0, Helt Nøtta clear of the nav)
@@ -119,14 +120,14 @@ export const PRODUKTER = {
         { id: "rom", src: S + "rom-desktop.webp", x2: S + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         // Sunday morning (Lego, 4 Dec: each jar's hour gets its action): he sits on the sill, cracking a hazelnut
         { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [60.6, 42.2, 6.5, 9.8] },
-        { id: "glass", src: S + "glass.webp", x2: S + "glass-2x.webp", z: 5, box: [72.74, 48.38, 12.61, 15.92] },
+        { id: "glass", src: S + "glass.webp", x2: S + "glass-2x.webp", z: 5, box: [74.13, 43.89, 9.83, 20.41] },
       ],
       mobil: [
         { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
         { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
         { id: "rom", src: S + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
-        { id: "glass", src: S + "glass-2x.webp", z: 5, box: [40.94, 65.97, 35.12, 14.13] },
+        { id: "glass", src: S + "glass-2x.webp", z: 5, box: [44.81, 61.97, 27.38, 18.13] },
       ],
     },
   },
@@ -169,14 +170,14 @@ export const PRODUKTER = {
         { id: "fjordplate", src: C + "fjordplate-natt-desktop.webp", z: 2, box: [80.1, 39.7, 19.9, 10.3], fit: "cover", blend: "multiply" },
         { id: "rom", src: C + "rom-desktop.webp", x2: C + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [65.1, 30.8, 12, 10.46] },
-        { id: "glass", src: C + "glass.webp", x2: C + "glass-2x.webp", z: 5, box: [59.76, 66.37, 13.31, 14.34] },
+        { id: "glass", src: C + "glass.webp", x2: C + "glass-2x.webp", z: 5, box: [61.66, 60.65, 9.51, 20.06] },
       ],
       mobil: [
         { id: "vietnam", src: C + "vietnam-mobil.webp", z: 1, box: [59, 40, 41, 40], fit: "cover" },
         { id: "fjordplate", src: C + "fjordplate-natt-mobil.webp", z: 2, box: [59, 50, 41, 8], fit: "cover", blend: "multiply" },
         { id: "rom", src: C + "rom-mobil.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
         { id: "heltnotta", src: C + "heltnotta.webp", z: 5, box: [15, 44.2, 34, 11.07] },
-        { id: "glass", src: C + "glass-2x.webp", z: 5, box: [28.94, 81.52, 40.11, 16.14] },
+        { id: "glass", src: C + "glass-2x.webp", z: 5, box: [34.66, 75.07, 28.67, 22.59] },
       ],
     },
   },
@@ -241,7 +242,7 @@ export const PRODUKTER = {
     // dawn offline (sage-cream sky, a printed mist band at the horizon; the warm inks of squirrel, cape, jar and bamboo are
     // masked out, so the jar layer still matches), and the hour stays «morgentåke». Desktop outpainted up and left to open sky for the text (jUF9k2vLD0); mobile is a
     // portrait crop round Helt Nøtta, outpainted upward, then the cloth above his ears cleared to calm sky (SyKRsKKUb8).
-    // 29 Dec: the painted blank jar is replaced in the scene itself by the real 250 g jar, the paw traced back over it
+    // 29 Dec: the painted blank jar is replaced in the scene itself by today's 230 g jar with the drip label, the paw traced back over it
     // (tools/hero-glass/). Mobile layers about 216 KB.
     format: { desktop: 1600 / 1228, mobil: 752 / 1545 },
     fokus: { desktop: [100, 100], mobil: [50, 100] },
