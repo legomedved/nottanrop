@@ -83,26 +83,24 @@ def cape_warp(ph,A):
     def f(u,v): w=np.clip(u/880,0,1.1)**1.2;return A*.35*w*np.cos(u/130+ph),A*w*np.sin(u/118+ph)
     return f
 SEAT=(440,1322)
+# he comes in along the branch in two hops (the branch is too thin to hide him): x, lift, stretch x, stretch y, tilt, tail, ears
+IN={8:(-600,0,1,1,0,0,0),9:(-60,70,1.12,.84,-5,-24,34),10:(80,46,1.1,.84,7,-18,22),11:(150,0,1.09,.84,3,14,-16),12:(158,0,1.05,.92,0,18,-8),
+    13:(255,58,1.12,.86,-8,-24,30),14:(370,54,1.12,.83,6,-22,26),15:(436,0,1.1,.82,3,10,-18),16:(440,0,1.03,.93,0,22,-8),17:(440,0,.98,1.03,0,14,4),18:(440,0,1,1,0,4,0),
+    20:(440,0,1,1,0,-3,24),21:(440,0,1,1,0,-3,0),22:(440,0,1,1,0,0,-12),24:(440,0,1.07,.86,0,26,0),25:(440,0,1.1,.8,0,30,0),26:(440,0,.9,1.17,0,-30,0)}
+DIP={6:.9,7:-.3,8:.2,9:-.4,10:.1,11:2.6,12:1.9,13:.3,14:.2,15:4.6,16:3.6,17:2.2,18:2.8,19:3,20:2.8,21:2.8,22:2.8,23:2.8,24:4.4,25:5,26:3.6}
 def shadow(i):
     """the shadow mask for drawing i, and the leap's heading for speed lines"""
     t=i/12;br=load('grein.png');m=np.zeros((H,W),np.float32)
     dip=0
-    if t<1: dip=.9*np.sin(t*2.6)
-    if 1<=t<2.25: dip=1.1+3.2*ss(1,1.5,t)+(3.2 if t>2 else 0)
+    if t<2.25: dip=DIP.get(i,.9*np.sin(t*2.6)+(2.1 if i>8 else 0))
     if t>=2.25: s=t-2.25;dip=9*np.exp(-s*.95)*np.cos(s*7.2+2.5)+.9*np.sin(t*2.6)*ss(3.5,5,t)
     m=put(br,1.12,dip,(-70,1318),(985,580),flip=True)
     hero=None;lines=None
-    if 1<=t<2.25:
-        up={12:120,13:250,14:262,15:262,16:262,17:262,18:262,19:470,20:700,21:905,22:940,23:940}.get(i,940)
-        ear={14:0,15:26,16:0,17:-14,18:0}.get(i,0);tail={20:-26,21:-14,22:8,23:20}.get(i,0)
-        q=dict(sx=1,sy=1,skew=0)
-        if i==24: q=dict(sx=1.07,sy=.86,skew=0);tail=26
-        if i==25: q=dict(sx=1.1,sy=.8,skew=0);tail=30
-        if i==26: q=dict(sx=.9,sy=1.17,skew=-.34);tail=-30
-        y=SEAT[1]+dip*4
-        z=dict(sc=.86,rot=0,at=(SEAT[0],y+(940-up)*.86),anchor=(500,940),flip=True,**q)
+    if 8<=i<27:
+        x,lift,sx,sy,rot,tail,ear=IN.get(i,(440,0,1,1,0,0,0));skew={9:-.34,10:-.26,13:-.36,14:-.28,26:-.34}.get(i,0)   # he leans into each bound
+        y=SEAT[1]+(x+70)*np.tan(np.deg2rad(dip))*.8+20-lift
+        z=dict(sc=.86,rot=rot,at=(x,y),anchor=(500,940),flip=True,sx=sx,sy=sy,skew=skew)
         hero=np.maximum(put(load('sitter-kropp.png'),warp=ear_warp(ear),**z),put(load('sitter-hale.png'),warp=tail_warp(tail),**z))
-        if up<940: hero*=(Y<y+6+(X-SEAT[0])*np.tan(np.deg2rad(dip)))
     elif 2.25<=t<4.2:
         s=t-2.25;p=load('flyr.png')
         cx=np.interp(s,[0,.17,.42,1.0,1.3,1.5,1.67,1.85],[430,500,545,592,690,960,1420,1900]);cy=np.interp(s,[0,.17,.42,1.0,1.3,1.5,1.67,1.85],[960,800,690,640,640,650,670,700])
