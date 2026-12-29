@@ -3,7 +3,7 @@ import sys
 from PIL import Image,ImageOps
 o,dst=sys.argv[1:3];S=Image.new('RGB',(2400,1620),'#fbf7f3');ink=Image.new('RGB',(1080,1920),'#1b1108')
 P=[]
-for i in(16,28,31,32,34,38):
+for i in(14,27,36,37,39,43):
     m=ImageOps.invert(Image.open(f'{o}/sil-{i:03d}.png').convert('L'));b=m.point(lambda v:255*(v>20)).getbbox();P.append(m.crop(b))
 def row(y,h,cw,x0):
     for n,m in enumerate(P):
