@@ -22,8 +22,10 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 ## C. Needs Lego's yes before I act
 - [x] **Kjøpsvilkår:** «Kort fortalt» now reads «Frakt 99 kr per ordre.» and the «Fra 1 200 kr → Gratis» card is gone (Lego 29.12)
 - [ ] **Delete template images** (doughnuts, models): I'll list them before deleting
-- [ ] **Nav wordmark:** the manual says brown #5A3A1C, but the nav is dark, so brown would be unreadable. Proposal: cream (ordmerke-krem.svg) on dark, brown on light
+- [x] **Nav wordmark:** cream SVG (nan-ordmerke-krem.svg, alt «Nøttanrop») in the nav component, all 26 pages (Lego 29.12: «Cream on dark nav»). Brown stays for light backgrounds
 - [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
+
+- [ ] **Nav «Julemarked»:** the markets ended on 20 Dec, but the link is still first in the nav. Remove it, or swap it for something else?
 
 ## D. Waiting on content
 - [ ] Barbora's photos of the new jars
