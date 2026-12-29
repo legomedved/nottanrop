@@ -125,8 +125,9 @@ def him(n):
             return (x0+(x-x0)*q,y0+(y-y0)*q-np.sin(np.pi*t)*260*s),s,38*np.sin(np.pi*t**.8)+15*t,'fly',j-1
     (x0,y0),s0=TREE[3];(x,y),sc=HOME
     if n>=85: return (x+[0,0,0,0,0,0,0,-4,-8][n-85],y),sc,0,'fly',-1
-    t=(n-73)/12;q=1-(1-t)**1.9;s=np.exp(np.log(s0)*(1-q)+np.log(sc)*q)
-    return (x0+(x-x0)*(1-(1-t)**2.1),y0+(y-y0)*t**1.5-np.sin(np.pi*t)*170*(1-t)),s,62*np.sin(np.pi*min(1,t*1.15+.12))**.7,'fly',3 if t<.35 else -1
+    t=(n-73)/12;o=min(1,.3+2.6*t);q=(1-(1-t)**1.9)*o;      # o: he leaves slowly, then the night takes him
+    s=np.exp(np.log(s0)*(1-q)+np.log(sc)*q)
+    return (x0+(x-x0)*(1-(1-t)**2.1)*o,y0+(y-y0)*t**1.5-np.sin(np.pi*t)*170*(1-t)*o),s,62*np.sin(np.pi*min(1,t*1.15+.05))**.9,'fly',3 if t<.35 else -1
 BASE=None
 OPEN={88:.4,89:.85,90:1,91:1,92:1,93:1,94:1,95:.7,96:.3}
 def frame(job):
