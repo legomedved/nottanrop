@@ -6,7 +6,7 @@ treated: the drip stickers stay in full colour (codex §8: risograph suits photo
 
 Run from a folder holding ./raw (sources below):  python3 path/to/tools/produkt-collage.py
 Sources: Om oss photos (omoss-10-ferdig-1, omoss-08-tregere-1, omoss-11-lego-1), the Kiosken illustration
-(nan-hero-produkter-kiosken-2x), the three drip stickers (nan-*-klistremerke.png).
+(nan-hero-produkter-fjord-vinter-2x), the three drip stickers (nan-*-klistremerke.png).
 """
 import os, math, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter

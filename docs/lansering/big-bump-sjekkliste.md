@@ -24,7 +24,8 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] **Kjøpsvilkår:** «Kort fortalt» now reads «Frakt 99 kr per ordre.» and the «Fra 1 200 kr → Gratis» card is gone (Lego 29.12)
 - [x] Template images deleted (Lego 29.12: «delete what you can yeah»): 291 Donutland assets, 115 MB. Webflow now holds 421. None were used on staging, production, CMS or repo; 0 broken images afterwards. Own 2026 files (214) kept, list in malbilder-til-sletting.md
 - [x] **Nav wordmark:** cream SVG (nan-ordmerke-krem.svg, alt «Nøttanrop») in the nav component, all 26 pages (Lego 29.12: «Cream on dark nav»). Brown stays for light backgrounds
-- [ ] **/produkter hero:** re-upload under a neutral filename (the current name contains the production site)
+- [x] **/produkter hero:** re-uploaded 29.12 as nan-hero-produkter-fjord-vinter-2x.webp (same pixels, asset 6b330c5b7eca81d197dba08f); class kiosk-cover renamed to hero-cover; staging source has 0 «kiosk»
+- [ ] **After the bump (Claude):** delete the old asset 6b07bee972bb7630e1ab7282 (nan-hero-produkter-kiosken-2x.webp). Production uses it until the publish. Then update the manual's finding in 9 (k09.js) to «rettet»
 
 - [x] **Julemarked links gone** (Lego 29.12): nav, footer, fullscreen menu and the temporary menu embed (all marked data-midlertidig). The /julemarked page is a draft (Lego 29.12: «Move it to drafts»). On production it disappears at the bump; consider a 301 /julemarked → / in Site settings
 
