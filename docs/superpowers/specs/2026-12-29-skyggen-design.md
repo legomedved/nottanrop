@@ -1,0 +1,14 @@
+# Skyggen: Helt Nøtta as a shadow
+
+**Why:** build up accuracy in his depiction. A shadow has no emblem, face or colour to hide behind: he must read as a squirrel first, and only the cape makes him a hero.
+
+**What:** 6 s, 1080 x 1920, 12 drawings a second, silent. Branch shadow; ears; tail curl; leap; empty wall; a corner of the real cape leaves the frame.
+
+**Approaches:** (A) paper theatre: approved poses cut out and moved by hand, no credits, he stays himself. (B) AI video: freer movement, costs credits, may redraw him. (C) a mix by scene. Picked: A for Skyggen.
+
+**Rules:** no digital blur; ink speed lines and a slipped colour plate; ink #1b1108; low sun from the upper left; no nutcracker in the shadow, so the outline is his alone.
+
+**Rebuild:** `python3 art/skyggen/skyggen.py OUT`, then `python3 art/skyggen/ark.py OUT sheet.png`, then
+`ffmpeg -framerate 12 -i OUT/%03d.png -r 24 -c:v libx264 -crf 25 -tune grain -pix_fmt yuv420p -movflags +faststart skyggen.mp4`
+
+**Open:** sound (one drum hit on the leap); whether the ears are too hare-like in flight at very small sizes.
