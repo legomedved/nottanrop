@@ -11,6 +11,11 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 - [x] Same new cards (v3 design, glass-v9) on the homepage («Nøtta i glasset») and on every product page («Passer godt med»): kort.js, generated from the prototype, loaded via nanProduktKort2 1.1.0
 - [x] FAQ rewrites + JSON-LD, 120 g prices, accessibility fixes, opened-jar line, jordbær EU, 5 real reviews
 
+- [x] Bug round 29.12, evening (staging): menu, wordmark and hero text pass contrast on all six jars; wordmark readable on every page; no page jump on product pages; lighter phone heroes (AVIF); right «fra» prices on Sunntella (219) and Matcha (99); broken review photo fixed; «Se spleisen» after the campaign ended; share images for six jars, two gift packs, /produkter, /klaer, /tilgjengelighet
+- [ ] **Sunntella «fra» price:** CMS says 219 because 350 g is the smallest jar on sale. Set it to 129 when 120 g opens
+- [ ] **Allergen traces (Barbora):** /allergeninformasjon and the labels must agree. Also check rørsukker/kokossukker in Sunntella against the label
+- [ ] **New wording from 29.12 awaits Lego's yes:** see the list at the end of this file
+
 ## B. Lego clicks (cannot be done via the API)
 - [ ] **Shopify 1 Jan (Lego does this):** shipping 99 kr flat, remove the free-shipping rule
 - [x] (checked 29.12 on staging: no Anton/Jakarta in HTML) **Site settings → Fonts:** remove Anton and Plus Jakarta Sans (Google fonts; no page uses them, checked across 85 pages)
@@ -38,7 +43,15 @@ Source: manual 13.12 «Før den store publiseringen». Status refers to staging 
 
 ## E. The publish itself
 0. **BLOCKER, Claude does this right before the publish:** the new look only loads on *.webflow.io. nanpv3head, nanpv3velg and nanProduktKort2 check `\.webflow\.io$`; on nottanrop.no they serve the old collage and old cards. Register new versions without that gate, and remove the kl.js fallback
-   Also (found 29.12): the product universe (heroes, Nøtteklokka) is gated by `aktiv()` in src/aktiv.js, same `\.webflow\.io$` test. Go-live without a rebuild: add `<script>window.NAN_PU_PAA=true</script>` right before the produktunivers bundle in the Produkter Template footer (page 6afa8f2411b585310e04fef9). Check whether notteklokka.min.js is embedded elsewhere and needs the same flag
+   Also (found 29.12): the product universe (heroes, Nøtteklokka) is gated by `aktiv()` in src/aktiv.js, same `\.webflow\.io$` test. Go-live without a rebuild: add `<script>window.NAN_PU_PAA=true</script>` in the Produkter Template **head** (page 6afa8f2411b585310e04fef9), right before the «Hero plass» snippet. Since 29.12 that snippet reads the same flag, so the footer is too late for it; one flag in the head covers both. Check whether notteklokka.min.js is embedded elsewhere and needs the same flag
 1. A–D as far as Lego wants before the launch
 2. Production publish = everything pending on the site goes live at once
 3. Check afterwards: /, /produkter, one product page, the cart (add → checkout opens), the top bar
+
+## Wording proposed 29.12 (on staging, Lego decides)
+- Homepage H1: «Helt Nøtta redder dagen.» · market card: «…på marked rundt Oslofjorden.»
+- Spleis button after the end date: «Se spleisen»
+- «Mens Hasselhoff venter»: «på verkstedet ved Oslofjorden»
+- /nottekjokkenet: «Kommer snart» · «De første oppskriftene er på vei. Meld deg på Nøttpost nederst på siden, så får du dem først.» · «Oppskriftene kommer snart.»
+- /allergeninformasjon: Pistasjel's ingredient line, Sunntella «rørsukker», «…holder vi til i Vinterbro. Om natta kverner vi nøtter.»
+- Texts on the new share images (art/og/)
