@@ -37,7 +37,7 @@ def feet(n):
         if c<.5: r,up=(.25-c)*STRIDE,0
         else: t=(c-.5)*2;r,up=(-.25+.5*t*t*(3-2*t))*STRIDE,np.sin(np.pi*t)*26
         if d>=0:                                                 # the last short steps: down from the approved pose
-            q=np.clip(d/158,0,1);t={'near':ss(0,.72,q),'far':ss(.3,1,q),'arm':ss(.28,1,q),'leg':ss(.24,.96,q)}[k];r=(t-q)*158;up=26*np.sin(np.pi*t)
+            q=np.clip(d/158,0,1);t={'near':ss(0,.72,q),'far':ss(0,.5,q),'arm':ss(.28,1,q),'leg':ss(.44,1,q)}[k];r=(t-q)*158;up=26*np.sin(np.pi*t)
         elif d>-STRIDE*.25: r*=np.clip(-d/(STRIDE*.25),0,1);up*=np.clip(-d/(STRIDE*.25),0,1)
         y=p[1]+d+r+(t*18 if d>=0 and k in('leg','far') else 0);x0,r0=rootx(np.clip(p[1],0,1600));x1,r1=rootx(np.clip(y,0,1600));o[k]=np.array([x1+(p[0]-x0)*r1/r0-up+({'leg':34,'far':10}.get(k,0)*t if d>=0 else 0),y])      # the hind feet land where the legs reach, so the ankles keep their shape
     return o
@@ -53,7 +53,7 @@ def earth(im,k,L,I,g):
     if k<=0: return im
     x=X-NUT[0];w=noise(H,W,26,31,3);lead=150-330*ss(0,.62,k);top=NUT[1]+92-(168*np.exp(-np.abs((x-12)/128)**2.4)*(.42*ss(0,.55,k)+.58*ss(.45,1,k))+20*np.exp(-((x-lead)/46)**2)*ss(0,.1,k)*(1-ss(.5,.62,k)))*ss(lead-30,lead+30,x)+w*3.5
     m=soft((Y>top)&(Y<NUT[1]+134+10*np.cos(x/40)+w*3)&(np.abs(x-12)<205),.8)*ss(212,150,np.abs(x-12))
-    gy,gx=np.gradient(blur(top,5));nx,ny=gx[:],-np.ones_like(gx);q=np.sqrt(gx**2+1.8);t=np.clip(R.shine(L,170,-gx/q,-1/q,np.sqrt(.8)/q,I)+.16*g*np.exp(-(np.hypot(x,Y-NUT[1])/70)**2),0,1.05)*(1+.25*w)*np.clip(1.15-(Y-top)/210,.3,1)
+    gy,gx=np.gradient(blur(top,5));nx,ny=gx[:],-np.ones_like(gx);q=np.sqrt(gx**2+1.8);t=np.clip(R.shine(L,170,-gx/q,-1/q,np.sqrt(.8)/q,I)+.16*g*np.exp(-(np.hypot(x,Y-NUT[1])/70)**2),0,1.05)*(1+.25*w)*np.clip(1.15-(Y-top)/210,.3,1)*(.22+.78*ss(128,40,Y-NUT[1]))
     c=np.zeros_like(im)+EARTH;c=lay(c,DEEP,soft(SCR<np.clip((Y-top)/150,0,.75)));c=R.tone(c,np.clip(t,0,1));c=lay(c,INK,soft(np.abs(w-.8)<.09,.6)*.75);c=lay(c,INK,soft((Y-top)<3.5,.7))
     im=lay(im,c,m);r=np.random.default_rng(5);z=np.zeros((H,W),np.uint8)
     for _ in range(46):                                          # clods that roll in front
@@ -70,7 +70,7 @@ def springs():
     return o
 SP=None
 def line(n):
-    a=float(np.clip(SP[n][0],-.22,1.08));A=np.float32(K.SPINE);k=float(ss(CREEP,REACH+2,n));A=A*(1-k)+np.float32(LOW)*k;t=np.linspace(0,1,8)
+    a=float(np.clip(SP[n][0],-.22,1.08))+.34*float(np.exp(-((n-TOUCH-7)/(3. if n<TOUCH+7 else 4.5))**2));A=np.float32(K.SPINE);k=float(ss(CREEP,REACH+2,n));A=A*(1-k)+np.float32(LOW)*k;t=np.linspace(0,1,8)
     ang=np.zeros(8);F=np.float32(FLY);dl=lambda P:np.diff(P,axis=0);u,v=dl(A),dl(F);la,lv=np.hypot(*u.T),np.hypot(*v.T);ta,tv=np.unwrap(np.arctan2(u[:,1],u[:,0])),np.unwrap(np.arctan2(v[:,1],v[:,0]));tv+=2*np.pi*np.round((ta-tv)/(2*np.pi))
     th=ta+(tv-ta)*a*np.clip(.35+t[1:]*.8,0,1)+.05*t[1:]*np.sin(2*np.pi*(n/20.-t[1:]*.8))+.13*a*np.sin(2*np.pi*(n/5.-t[1:]*1.1))*t[1:];ln=la;return np.r_[A[:1],A[0]+np.cumsum(np.c_[np.cos(th),np.sin(th)]*ln[:,None],0)].tolist()
 def lid(n):
@@ -90,16 +90,16 @@ def hero(im,L,I):
     if n<RUN1 or n>=DARK+5: return im
     s=seat(n);to=feet(n)
     if n>=REACH: to['arm']=hand(n,to['arm'])
-    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH,TOUCH+14],[0,1050])))
+    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
     was=im
     def between(im):
         if n<CREEP: return im
         ch=(np.abs(im-was).max(2)>.5).astype(np.float32);im=lay(im,R.nut(im,g,L,I),ch) if ch.any() else im;return earth(im,cover(n),L,I,g)
     return K.climber(im,L,I,seat=s,between=between,**kw)
 def frame(job):
-    n,out=job;R.NOW=n;R.frame((n,out));k=float(ss(DARK+1,DARK+6,n)*(1-ss(NF-8,NF-.5,n)))
+    n,out=job;R.NOW=n;R.frame((n,out));k=float(ss(DARK,DARK+4,n)*(1-ss(NF-8,NF-.5,n)))
     if k>0:                                                      # one breath of night between two rounds
-        p=f'{out}/{n:03d}.png';im=cv2.imread(p).astype(np.float32);cv2.imwrite(p,np.clip(im*(1-.9*k)+np.float32([26,14,9])*.9*k,0,255).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1])
+        p=f'{out}/{n:03d}.png';im=cv2.imread(p).astype(np.float32);cv2.imwrite(p,np.clip(im*(1-.97*k)+np.float32([26,14,9])*.97*k,0,255).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1])
 def start():
     global SP
     R.GEO=R.build();R.FIG=K.fig();R.HERO=hero;R.state=state;SP=springs();shifts()

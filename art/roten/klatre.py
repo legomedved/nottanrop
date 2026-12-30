@@ -41,7 +41,7 @@ def clasp(b,h,w,o,ink):
     sh=np.roll(blur(wall,2.6*n),(int(4*n),int(3*n)),(0,1));im=put(im,ink*.8,np.clip(sh*1.25,0,.8))      # its shadow on the fur
     h0=np.zeros((hh*n,ww*n),np.uint8)
     im=put(im,ink*.72,on(blur(wall,.5)-.5,0.));t=np.clip((on(edge(T*.12),1.0)-on(top,4.4)),0,1);im=put(im,hx('#d9742e'),t*.95)      # the edge: dark metal with one strip of light along it
-    im=put(im,ink*.72,on(top,2.2));u,v=face(T);g=cv2.remap(blur(m,2.2),u,v,cv2.INTER_AREA);nut=np.abs(g-hx('#5a3a1c')).sum(2)<90;g[...,:]=np.where(nut[...,None],ink*.72,g)
+    im=put(im,ink*.72,on(top,2.2));u,v=face(T);g=cv2.remap(blur(m,2.2),u,v,cv2.INTER_AREA);nut=np.abs(g-hx('#5a3a1c')).sum(2)<90;g[...,:]=np.where(nut[...,None],ink*.72,g);base_=nut&(v>462);g=np.where(base_[...,None],hx('#8a5729')*(1.18-.5*np.clip((v-462)/110,0,1))[...,None],g)      # the shell of the nut is brown and lit, not a hole
     g=g*np.float32([.97,.95,.90]);ph=np.clip(q/(CL['w']/2),-1,1);sc_=.5-.25*(np.cos(2*np.pi*(px+py)/7.4)+np.cos(2*np.pi*(px-py)/7.4));sd_=np.clip((-ph-.22)*.62+(p/CL['l'])*.22,0,.42)      # the side turned from us and from the light, in dots
     g=put(g,ink*.72,np.clip((sd_-sc_)*9+.5,0,1)*(sd_>.03))
     wear=np.clip((R.noise(hh*n,ww*n,9,8,2)-2.05)*3,0,1);g=put(g,cream,wear*.8)      # pinholes where the ink missed
@@ -94,7 +94,7 @@ def fig():
 def sunn(c):
     """the cape in Sunntella's colours: orange becomes her red, red goes deeper, the browns turn to cocoa, cream stays cream"""
     r,g,b=c[...,0],c[...,1],c[...,2];mx=c.max(2)+1e-3;sat=(mx-c.min(2))/mx;lum=mx/255;e=lambda a,b_,x:ss(a,b_,x)
-    warm=e(.45,.70,sat);org=warm*e(.30,.42,(g-b)/mx);n=np.zeros_like(c);cocoa=hx('#4a130e')*1.35;red=hx('#ff4634');deep=hx('#c9281d')
+    warm=e(.45,.70,sat);org=warm*e(.30,.42,(g-b)/mx);n=np.zeros_like(c);cocoa=hx('#4a130e')*1.35;red=hx('#fb3530');deep=hx('#b51f1e')
     base=np.where((org>.5)[...,None],red,deep)*np.clip(lum**.6*1.05,0,1.08)[...,None];dark=1-e(.30,.55,lum);base=base*(1-dark[...,None])+cocoa*(lum*1.6)[...,None]*dark[...,None];return c*(1-warm[...,None])+base*warm[...,None]
 def cloth(F,spine=SPINE,vs=VS,wide=WIDE,turn=None,flat=1.):
     """the same cloth, laid along a line from his neck. turn: how far down it has changed colour (None: not at all)"""
@@ -105,7 +105,7 @@ def cloth(F,spine=SPINE,vs=VS,wide=WIDE,turn=None,flat=1.):
     U=u/ln_[-1]*830;V=v/(wide*(1+1.3*np.exp(-np.clip(U,0,900)/170)))+vs*np.exp(-np.clip(U,0,900)/190);V=np.where(V>0,V/(1+(flat-1)*ss(520,330,U)),V);cx=np.interp(U,*zip(*[(0,345),(120,335),(300,325),(450,285),(600,215),(720,215),(830,285)]));big=lambda z:cv2.resize(np.float32(z),(w,h),interpolation=cv2.INTER_LINEAR)
     cp=np.clip(cv2.remap(F['cape'],big(cx+o+V),big(985-U),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)*big(u>-6)[...,None],0,255)
     if turn is not None:
-        U=big(U);m=np.clip(cp[...,3:],1e-3,1);c=np.clip(cp[...,:3]/m,0,255);k_=(ss(0,90,turn-U-16*np.sin(U/30)))[...,None];band=(np.exp(-((turn-U-22)/34)**2)*ss(0,60,turn)*ss(1010,880,turn))[...,None];c=c*(1-k_)+sunn(c)*k_;a_,b_=np.mgrid[:h,:w].astype(np.float32);sc=.5-.25*(np.cos(2*np.pi*(a_+b_)/14)+np.cos(2*np.pi*(a_-b_)/14));c=c+(hx('#ffb878')-c)*np.clip((band[...,0]*.62-sc)*9+.5,0,1)[...,None]*(band>.08)*np.clip(c.mean(2,keepdims=True)/70-.6,0,1);cp=np.dstack([c*m,cp[...,3]])
+        U=big(U);m=np.clip(cp[...,3:],1e-3,1);c=np.clip(cp[...,:3]/m,0,255);k_=(ss(0,90,turn-U-16*np.sin(U/30)))[...,None];band=(np.exp(-((turn-U-22)/34)**2)*ss(0,60,turn)*ss(1010,880,turn))[...,None];c=c*(1-k_)+sunn(c)*k_;a_,b_=np.mgrid[:h,:w].astype(np.float32);sc=.5-.25*(np.cos(2*np.pi*(a_+b_)/14)+np.cos(2*np.pi*(a_-b_)/14));c=c+(hx('#ffb878')-c)*np.clip((band[...,0]*.78-sc)*9+.5,0,1)[...,None]*(band>.08)*np.clip(c.mean(2,keepdims=True)/70-.6,0,1);cp=np.dstack([c*m,cp[...,3]])
     return cp
 def bend(l,o,S,W0,W1,ramp,b=None):
     """a limb turns and stretches in its joint S so that the paw goes from W0 to W1; near the joint it stays as it was"""
