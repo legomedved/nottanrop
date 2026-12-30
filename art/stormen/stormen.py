@@ -240,8 +240,8 @@ def frame(job):
         im=im*(1-a[...,None])+b*a[...,None]
         if sc>.08: im=snowcap(im,np.clip(s,0,1)*(a>.02),I)
         if n not in OPEN:
-            q=.10+.90*min(1,p*1.9);im=lay(im,rgb*q*np.float32([1,.72+.28*p,.48+.52*p])+NIGHT*(1-q)*.7,soft(e*a,.8));im=lay(im,BLUE,soft(SCF<.30*max(0,1-1.9*p))*soft(e*a)*.8)
-            gl=soft(gl*a,.6);im=lay(im,RED,gl*min(1,.35+p));core=np.exp(-(np.hypot(X-lamp[0],Y-lamp[1]-14*sc)/(44*sc))**2)*p;im=lay(im,ORA,gl*soft(SCF<core*.62));im=lay(im,ORL,gl*np.clip((core-.35)*1.5,0,.75))      # the glass glows, the mark stays whole
+            q=.04+.96*min(1,p*1.9)**1.3;im=lay(im,rgb*q*np.float32([1,.72+.28*p,.48+.52*p])+NIGHT*(1-q)*.7,soft(e*a,.8));im=lay(im,BLUE,soft(SCF<.30*max(0,1-1.9*p))*soft(e*a)*.8)
+            gl=soft(gl*a,.6);im=lay(im,RED,gl*min(1,.35+p));core=np.exp(-(np.hypot(X-lamp[0],Y-lamp[1]-14*sc)/(44*sc))**2)*p;im=lay(im,ORA,gl*soft(SCF<core*.40));im=lay(im,ORL,gl*np.clip((core-.45)*1.2,0,.3))      # the glass glows, the mark stays whole
         if sc>.2 and p<.5 and name!='blink':                     # his eyes stay awake in the dark
             ex,ey=1262-FIST[0],1046-FIST[1];im=lay(im,AQ,soft(np.hypot(X-at[0]-sc*(ex*c+ey*s),Y-at[1]-sc*(-ex*s+ey*c))<max(9*sc,1.6),.6)*min(1,(.5-p)*4))
         if sc<.09 and n<73:                                              # far off he is mostly a lamp

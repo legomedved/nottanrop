@@ -50,9 +50,10 @@ Every line comes from something that once got through.
 - Same proportions, same props in the same hand, from first drawing to last.
 
 **Emblem and gear**
-- The real mark, never redrawn. It has a JOB: it is the clasp that holds his cape shut at the throat. The folds run into it from both sides, it casts a contact shadow, and it follows his turn and light. Never a badge, strap, buckle or medal (a strapped badge once passed this gate and Lego sent it straight back).
+- **Before drawing his chest, open the approved heroes** (home page, djembe, stretching down, `assets/produktunivers/*heltnotta*`) and lay the new chest beside them. They decide, not a shirt, not your own idea. (Two versions of *Stormen* were sent back for inventing gear: a leather badge, then a cape clasp.)
+- How he wears it there: the real mark, never redrawn, in the middle of his open cream chest, thin brown outline, no white rim. The cape hangs BEHIND his shoulders; two red tabs with a rivet end in straps that meet the crest in a V; one narrow strap goes round his ribs. It is bent to his chest, turns with him and throws a shadow. The chest stays bare fur, never covered in cloth.
 - Ask of every piece of gear: what does it do, and what holds it? No answer, no gear.
-- The cape is broad cloth with a few wide folds, over both shoulders and visibly joined to the part behind him. Narrow ribs in a ring read as a knitted scarf, and a scarf is clothing.
+- Cloth round his neck or over his chest reads as a scarf or clothing.
 - A raised arm runs into a shoulder. No straight edge, no row of fringe across it, or it looks like a cut-off sleeve.
 - Nothing looks pasted. Test: cover the emblem. Does the body say where it was?
 - All lettering is the real lettering, with ø, and still reads right after dots, grain and scaling (once "Nøttanrop" turned into "Rottanrop": rat). Enlarge the ø: the stroke must be visible.

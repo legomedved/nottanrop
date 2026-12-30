@@ -37,4 +37,8 @@ goes in. The gate itself is `.claude/skills/studio-gate/`.
 has its fur again. The mark is now the clasp of the cape, as on the shirts (`spenne.py`, which replaces `merke.py`): wide folds fan out from it over
 both shoulders and join the cape behind him. Snow lies on the dark lid, so the jar is clearly shut. The snow he lands in is solid.
 
-**Status:** version 4 waiting for approval. Not published anywhere.
+**Version 5, the chest from the heroes:** Lego sent the clasp back too: crest and cape must match the hero pictures, above all the chest. `spenne.py` now
+follows them: cape behind the shoulders, two red tabs with rivets, straps in a V, a strap round the ribs, the crest in the middle of the cream chest.
+**Approved by Lego and not to be touched:** the jump down into the snow and how he disappears into the hytta.
+
+**Status:** version 5 waiting for approval. Not published anywhere.
