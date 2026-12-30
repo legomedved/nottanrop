@@ -35,6 +35,12 @@
 .hb-glass img{position:absolute;bottom:0;left:5.5%;width:43%!important;height:auto;max-width:none;filter:drop-shadow(.3rem 0 0 rgba(27,17,8,.25))}
 .hb-glass img:nth-child(2){left:27%;bottom:47%}
 .hb-glass img:nth-child(3){left:auto;right:5.5%}
+/* Hang tag on the top jar: the 250 g jar is not on sale yet. Remove the element in Webflow when it is. */
+.hb-merkelapp{position:absolute;z-index:1;top:4.5%;left:calc(61.3% + 2.85rem);background:var(--al);border:2px solid var(--ink);border-radius:1.1rem .25rem .3rem 1.1rem;padding:.75rem 1.1rem .8rem 2.1rem;transform:rotate(5deg);transform-origin:0 50%;box-shadow:.25rem .3rem 0 var(--or);white-space:nowrap}
+.hb-merkelapp::before{content:"";position:absolute;left:.75rem;top:50%;width:.7rem;height:.7rem;margin-top:-.35rem;box-sizing:border-box;border:2px solid var(--ink);border-radius:50%;background:#efd9bd}
+.hb-merkelapp::after{content:"";position:absolute;right:calc(100% - 1.05rem);top:50%;width:3.9rem;height:1.5rem;margin-top:-1.4rem;box-sizing:border-box;border-bottom:2px solid var(--ink);border-radius:0 0 60% 40%/0 0 100% 90%}
+.hb .hb-merkelapp b{display:block;font:600 1.3rem/1.1 var(--d);letter-spacing:-.01em;color:var(--ink)}
+.hb .hb-merkelapp span{display:block;font:500 1rem/1.3 var(--b);color:var(--br);padding-top:.2rem}
 .hb-kasse{position:relative;display:block;width:100%;max-width:none;height:auto}
 .hb-seddel{position:absolute;right:4%;bottom:-2.6rem;width:18.5rem;background:var(--cr);border:2px solid var(--ink);padding:1rem 1.2rem .6rem;transform:rotate(3deg);box-shadow:.4rem .45rem 0 rgba(27,17,8,.32)}
 .hb-seddel::before{content:"";position:absolute;left:50%;top:-.75rem;width:5.4rem;height:1.5rem;transform:translateX(-50%) rotate(-3deg);background:#e9c99d;opacity:.95}
@@ -68,3 +74,15 @@
  .hb-scene{margin:0 -.8rem}
  .hb-seddel{position:relative;right:auto;bottom:auto;width:auto;margin:-.2rem 1.4rem 0;transform:rotate(1deg)}
 }
+/* Narrow tag where there is little room beside the jar */
+@media(max-width:1300px){.hb-merkelapp{left:calc(61.3% + 1.05rem);top:2%;padding:.5rem .7rem .55rem 1.45rem;border-radius:.9rem .2rem .2rem .9rem;box-shadow:.15rem .2rem 0 var(--or)}
+ .hb-merkelapp::before{left:.45rem;width:.55rem;height:.55rem;margin-top:-.28rem}
+ .hb-merkelapp::after{right:calc(100% - .7rem);width:1.75rem}
+ .hb .hb-merkelapp b{width:min-content;min-width:5.2rem;white-space:normal;font-size:1.05rem}
+ .hb .hb-merkelapp span{font-size:.9rem;padding-top:.15rem}}
+/* Phones: the top jar moves left on the two lids to make room for the tag */
+@media(max-width:560px){.hb-glass img:nth-child(2){left:14%}
+ .hb-merkelapp{left:calc(53.6% + 1rem);top:1.5%;padding:.4rem .6rem .45rem 1.35rem}
+ .hb .hb-merkelapp b{font-size:1rem;line-height:1.05}}
+@media(max-width:360px){.hb-merkelapp{left:calc(53.6% + .5rem);top:1%;padding-right:.45rem;padding-left:1.2rem}
+ .hb-merkelapp::before{left:.35rem}.hb-merkelapp::after{width:1.15rem;right:calc(100% - .6rem)}}
