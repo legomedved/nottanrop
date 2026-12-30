@@ -41,4 +41,4 @@ both shoulders and join the cape behind him. Snow lies on the dark lid, so the j
 follows them: cape behind the shoulders, two red tabs with rivets, straps in a V, a strap round the ribs, the crest in the middle of the cream chest.
 **Approved by Lego and not to be touched:** the jump down into the snow and how he disappears into the hytta.
 
-**Status:** version 5 waiting for approval. Not published anywhere.
+**Status:** version 5 APPROVED by Lego, 30 December 2026. Not published anywhere.
