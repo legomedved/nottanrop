@@ -186,7 +186,7 @@ def frame(job):
     for dx,dy,ra in((60,112,11),(74,117,13),(90,113,12),(103,118,9),(82,126,12)): cv2.ellipse(m,(int((NUT[0]+dx)*8),int((NUT[1]+dy)*8)),(ra*8,int(ra*5.4)),dx%30,0,360,255,-1,cv2.LINE_AA,3)      # earth where the root goes in
     m=m/255.;im=lay(im,INK,soft(cv2.dilate(m,np.ones((5,5)))));im=lay(im,EARTH,m);up=np.clip(m-np.roll(m,(5,0),(0,1)),0,1);im=lay(im,ORA,m*soft(SCF<fl*.55));im=lay(im,ORL,up*np.clip(fl*.9,0,1))
     if HERO: im=HERO(im,L,I)
-    halo=np.exp(-(np.hypot(X-L[0],Y-L[1])/190)**1.3)*min(1,I)*(1 if run is None else .55);im=lay(im,ORL,soft(SCR<np.clip(halo*.42-.05,0,.4))*(np.hypot(X-NUT[0],Y-NUT[1])>70))
+    halo=np.exp(-(np.hypot(X-L[0],Y-L[1])/190)**1.3)*min(1,I)*(1 if run is None else 1-.45*float(ss(0,.2,run/WS[-1])));im=lay(im,ORL,soft(SCR<np.clip(halo*.42-.05,0,.4))*(np.hypot(X-NUT[0],Y-NUT[1])>70))
     for q in G['front']: im=draw_root(im,q,L,I,.5,0,h=-40)
     sl=im.copy();sl[1:,2:,1:]=im[:-1,:-2,1:];k=1 if STILL is None else 1-.75*soft(np.hypot(X-STILL[0],Y-STILL[1])<STILL[2],5.)[...,None];im=im*(1-k)+sl*k      # the plate slips, less where something small must be read
     rng=np.random.default_rng(4+n%8);im*=(1+.055*rng.normal(0,1,(H,W)).astype(np.float32))[...,None];im+=5*np.clip(blur(rng.normal(0,1,(H,W)),1.1)*3-1.2,0,1)[...,None]

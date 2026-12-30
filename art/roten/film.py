@@ -110,8 +110,7 @@ def earth(im,n,L,I,g,front=None):
         for a,b,s_,an in C:
             if s_>.8: cv2.ellipse(z,(int((NUT[0]+a)*8),int((NUT[1]+b)*8)),(int(s_*8),int(s_*.72*8)),an,0,360,255,-1,cv2.LINE_AA,3)
         z=z/255.*clip;im=lay(im,INK,np.clip(soft(cv2.dilate(z.astype(np.float32),np.ones((5,5))))*clip,0,1));im=lay(im,EARTH,z);up=np.clip(z-np.roll(z,(5,0),(0,1)),0,1);im=lay(im,ORA,z*soft(SCF<np.clip(t*.8,0,.7)));return lay(im,ORL,up*np.clip(t*1.1,0,1))
-    if front: return im
-    yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-2,d+30,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return clods(im,loose(n),np.ones_like(m))
+    yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-2,d+30,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return im if front else clods(im,loose(n),np.ones_like(m))      # the same clods lie on the lip too, so none goes missing
 # ---------- cloth and tail come after ----------
 FLY=[(450,925),(360,905),(270,860),(190,780),(125,670),(75,540),(40,400),(20,260)]      # the cape when he runs down: it streams up behind him
 LOW=[(450,925),(350,940),(262,985),(176,1062),(98,1168),(30,1284),(-52,1392),(-158,1476)]      # down by the nut: it hangs behind it, its tip out to the side
@@ -135,7 +134,7 @@ def state(n):
     if n<UP:
         g=float(ss(-3,13,n))*(.88+.12*br);t=np.exp(-((n-TOUCH-2)/4.)**2)*.35 if n>=TOUCH-1 else 0;k=cover(n);lk=(NUT[0]+10*k,NUT[1]-64*k);return lk,(g+t)*(1-.40*k),(g+t)*(1-.3*k),None
     if n<DARK:
-        k=(n-UP)/(DARK-1-UP);s=R.WS[-1]*1.10*(.02+.98*k**1.45);q=R.at(min(s,R.WS[-1]));j=float(ss(-1,5,n-UP));q=np.array([NUT[0]+10,NUT[1]-64])*(1-j)+q*j;return q,.38+.82*float(ss(0,.2,k)),.66*float(1-ss(0,.45,k)),s
+        k=(n-UP)/(DARK-1-UP);s=R.WS[-1]*1.10*(.02+.98*k**1.45);q=R.at(min(s,R.WS[-1]));j=float(ss(-1,5,n-UP));q=np.array([NUT[0]+10,NUT[1]-64])*(1-j)+q*j;i0=state(UP-1)[1];return q,i0+(1.2-i0)*float(ss(0,.3,k)),.66*float(1-ss(0,.45,k)),s
     return (R.WAY[-1][0],-200),float(1-ss(DARK-1,DARK+4,n))*.6,0.,None
 def hero(im,L,I):
     n=R.NOW;g=state(n)[2]
