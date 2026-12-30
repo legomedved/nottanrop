@@ -29,11 +29,12 @@
 .hb{width:min(80rem,100% - 6rem);margin:0 auto;padding:2.6rem 0 6.5rem;display:grid;grid-template-columns:.82fr 1.18fr;gap:3rem;align-items:center}
 .hb-tittel{font:600 clamp(3rem,6.4vw,5.75rem)/.95 var(--d);letter-spacing:-.035em;color:var(--ink);text-shadow:.045em .04em 0 var(--or)}
 .hb-ingress{font:400 1.3rem/1.5 var(--b);color:var(--br);padding-top:1.3rem;max-width:26rem}
-.hb-scene{position:relative;padding-top:29.5%;margin:0 -3rem 0 -1rem}
-.hb-glass{position:absolute;inset:0 18% auto;display:flex;justify-content:space-between;align-items:flex-end;aspect-ratio:1.59}
-.hb-glass img{width:29.5%!important;height:auto;max-width:none;filter:drop-shadow(.3rem 0 0 rgba(27,17,8,.25))}
-/* The middle jar is the 350 g size, so it is the big one */
-.hb-glass img:nth-child(2){width:36.5%!important;margin-bottom:2.2%}
+.hb-scene{position:relative;padding-top:34.8%;margin:0 -3rem 0 -1rem}
+/* The new 250 g jars, stacked: Mandelykke and Cashewdrom in the wood wool, Sunntella on their lids */
+.hb-glass{position:absolute;inset:0 21% auto;aspect-ratio:1.39}
+.hb-glass img{position:absolute;bottom:0;left:5.5%;width:43%!important;height:auto;max-width:none;filter:drop-shadow(.3rem 0 0 rgba(27,17,8,.25))}
+.hb-glass img:nth-child(2){left:27%;bottom:47%}
+.hb-glass img:nth-child(3){left:auto;right:5.5%}
 .hb-kasse{position:relative;display:block;width:100%;max-width:none;height:auto}
 .hb-seddel{position:absolute;right:4%;bottom:-2.6rem;width:18.5rem;background:var(--cr);border:2px solid var(--ink);padding:1rem 1.2rem .6rem;transform:rotate(3deg);box-shadow:.4rem .45rem 0 rgba(27,17,8,.32)}
 .hb-seddel::before{content:"";position:absolute;left:50%;top:-.75rem;width:5.4rem;height:1.5rem;transform:translateX(-50%) rotate(-3deg);background:#e9c99d;opacity:.95}
