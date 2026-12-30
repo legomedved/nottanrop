@@ -90,3 +90,12 @@ Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bi
 - AI tegner bare plassen til merket. Det ekte legges på etterpå.
 - Magnific, prosjekt «& nan - Nøttanrop»: merket `aFdnFUjfSh`, på brystet `SyKayWIUb8`, hele Helt Nøtta `JNxuNM4Oq4`.
 - `ut.py` leser telefonbildet fra `m-for.webp` (originalen, `git show e6f571c:…-mobil.webp`), aldri fra den ferdige fila.
+
+### Ørene er låst (Lego, 30. des 2026: «lock his ears too ... it is kind of his signature»)
+
+Fasit er de tegnede ørene fra Jordbær: `brand/helt-notta/nan-ill-orer-laast.png`, lagt på med `rekk/orer.py`. «Not too ridiculously long but also not the shortest.»
+
+- Mål: øre med dusk = 0,85 × hodets lengde (nesetipp til bakhode). Løse, spisse hår, lengst i tuppen, mørk kant og varm midte.
+- Nye poser **importerer** `orer.py` og oppgir bare rot og tupp for hvert øre. Aldri strekk dem, aldri la AI finne på dusken.
+- Mørk bakgrunn: `moerkt=True` trykker de ytterste hårene varme, som på Matcha. Ellers forsvinner dusken og ørene ser korte ut.
+- Jordbær og Pistasjel har dem fra før. Matcha ser oss forfra og har sin egen, litt lengre sveip.
