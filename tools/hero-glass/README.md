@@ -82,6 +82,12 @@ Rekkefølge: `plate.py`, `rom.py` (leser de gamle lagene: hent dem fra commit 1b
 
 Riso over hele bildet, lett nivå etter merkevaremanualen 7.5: korn 6 % likt over alt, runde 45°-prikker på 4,9 px (ved 1080) bare i møblenes skygger, én fargeplate 1,5 px ned mot høyre. Ikke på ansiktet, etiketten eller veggen bak teksten. Lego har ikke låst nivået i manualen ennå.
 
+### rekk/sunntella/: Sunntella (skisse 30. des 2026, venter på ja fra Lego)
+
+Tegningen: Canva `MAHfNI0rdsU`, `DAHfKNjli68` side 8, eksporteres 1536 px som `a0.png`. `ref-rom.png` er utsnittet 1220,0 (1660 px) av dagens scene på 2880 px uten glass og liten figur, skalert til 1536; `a.png` er tegningen lagt over det (SIFT). Rommet er uendret, bare han og glasset er nye.
+Etiketten er den trykte 350 g (`DAHHbY29ONs` side 5): `glassbilde.py sunntella --g 350 --stil marked --lokk svart --uten-skygge`. Så `skisse.py`.
+Når den bygges: øretuppene ligger rett under menyen på 1440 px, så han må litt ned. Kappen i Sunntella-rødt, aldri mot rosa (det er jordbær).
+
 ### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)
 
 Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bilde i `brand/helt-notta/nan-ill-brystmerke-laast.png`. Nye poser **importerer** `merke.py`; aldri kopier, tegn på nytt, vri eller farg om.
