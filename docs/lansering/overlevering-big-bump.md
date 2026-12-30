@@ -10,7 +10,8 @@ Lego (29.12): «test being run in the next session, so align with this one to pl
 - **Branch:** `ramen-and-pho/exciting-goodall-xkev5r` (pushed; continues `ampersand-house/lucid-bell-q0busq`). The repo is served through jsDelivr at pinned commits. Keep the repo under jsDelivr's 50 MB (about 47.6 MB by `git ls-files` now: little room left).
 
 ## Decided by Lego (29.12), don't reopen
-- Heroes show today's jars with the drip version of today's label: 230 g, Sunntella 350 g, Pistasjel 100 g. Footer of page 6afa8f2411b585310e04fef9 loads `dist/produktunivers.4337df7.min.js` at commit 41ae818, with SRI.
+- Heroes show today's jars with the drip version of today's label: 230 g, Sunntella 350 g, Pistasjel 100 g. Footer of page 6afa8f2411b585310e04fef9 loads `dist/produktunivers.073d70f.min.js` at commit e6f571c, with SRI (staging, 30.12).
+- Jordbær hero (30.12, Lego: «Build it on staging»): Helt Nøtta hands the jar over on hover, tap and keyboard, and the cape turns strawberry. Code `src/rekk.js`, test `tools/rekk-test.js --url <page>`, art `tools/hero-glass/rekk/`. Label says «med jordbær». Its share card still shows the old still: re-render needs Recoleta in `fonts-local/`.
 - The Matcha paw covers «230g» on its label: leave it.
 - Om oss says Vinterbro («gammel iskiosk i Vinterbro»). Never name Kiosken på Nesset in brand text, alt text or file names.
 - Gledespakker stay visible at the bump (Lego 29.12: «Keep them visible»).
