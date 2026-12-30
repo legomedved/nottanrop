@@ -43,3 +43,8 @@ Rebuild: `python3 art/roten/film.py OUTDIR [drawing ...]`, then ffmpeg at 12 dra
 - **Lego's wishes:** the roots at the top grow out of the stem instead of looking cut; the emblem is a worn, domed clasp after the Chillimangaro shirt (`clasp()`, mark in `kilder/merke.png`);
   the cape turns to Sunntella colours when he touches the hazelnut (`sunn()`), and stays so until the dark. The ordinary cape keeps the logo's colours.
 - **How he moves:** two diagonal pairs of paws; a planted paw does not move at all. The light runs from the buried nut up his root, past him and out at the top.
+
+**Version 2, 30 December 2026.** Lego on version 1: the emblem still not natural enough; the burying (how the paw moves, how the earth rises). 179 drawings, 14.9 s. Not published. Waiting for Lego's eye.
+- **The emblem:** what made it look glued on was the drawing, not the texture: too round (it read as an eye), black ink, dots of its own, hairs like eyelashes. Now it is in the same hand as him:
+  the real slim nut, whole, his brown line, his cream, held by straps that reach it, one plain edge, a shadow in the fur, and less colour slip just there.
+- **The burying:** three pushes and two pats. The earth piles up in front of the paw, closes over the fingers, slides on over the nut; clods roll; his shoulders sink into each push and lift when the light passes.

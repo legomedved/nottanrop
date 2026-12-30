@@ -31,6 +31,7 @@ def noise(h,w,cell,seed,oct_=3):
         z+=k*cv2.resize(r.normal(0,1,(max(2,int(h/cy)+2),max(2,int(w/cx)+2))).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC);k*=.5;cy=max(cy/2,1);cx=max(cx/2,1)
     return z/z.std()
 # ---------- where things are ----------
+STILL=None
 NUT=(388,1566)
 R1=[(742,-60,60),(762,150,72),(806,330,84),(764,600,74),(792,860,66),(742,1120,56),(716,1330,44),(618,1500,30),(530,1612,19),(476,1690,13)]      # the root he climbs
 R2=[(420,-60,46),(408,150,56),(330,330,66),(196,560,60),(150,840,54),(92,1140,46),(60,1500,34),(-40,1800,20)]
@@ -187,7 +188,7 @@ def frame(job):
     if HERO: im=HERO(im,L,I)
     halo=np.exp(-(np.hypot(X-L[0],Y-L[1])/190)**1.3)*min(1,I)*(1 if run is None else .55);im=lay(im,ORL,soft(SCR<np.clip(halo*.42-.05,0,.4))*(np.hypot(X-NUT[0],Y-NUT[1])>70))
     for q in G['front']: im=draw_root(im,q,L,I,.5,0,h=-40)
-    im[1:,2:,1:]=im[:-1,:-2,1:].copy()                           # the plate slips
+    sl=im.copy();sl[1:,2:,1:]=im[:-1,:-2,1:];k=1 if STILL is None else 1-.75*soft(np.hypot(X-STILL[0],Y-STILL[1])<STILL[2],5.)[...,None];im=im*(1-k)+sl*k      # the plate slips, less where something small must be read
     rng=np.random.default_rng(4+n%8);im*=(1+.055*rng.normal(0,1,(H,W)).astype(np.float32))[...,None];im+=5*np.clip(blur(rng.normal(0,1,(H,W)),1.1)*3-1.2,0,1)[...,None]
     Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save(f'{out}/{n:03d}.png',compress_level=1)
 if __name__=='__main__':

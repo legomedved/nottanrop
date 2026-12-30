@@ -4,7 +4,7 @@ import sys,os,numpy as np,cv2
 from concurrent.futures import ProcessPoolExecutor
 import roten as R,klatre as K
 from roten import W,H,X,Y,lay,soft,blur,ss,hx,SCF,SCR,INK,DEEP,EARTH,BRN,ODK,ORA,ORL,NUT,noise
-WAKE,RUN1,STOP,RUN2,LOOK,CREEP,REACH,TOUCH,PUSH,REST,UP,DARK,NF=0,8,24,29,47,60,68,76,94,120,126,150,164
+WAKE,RUN1,STOP,RUN2,LOOK,CREEP,REACH,TOUCH,PUSH,REST,UP,DARK,NF=0,8,24,29,47,60,68,76,94,136,141,165,179
 STRIDE=150.
 # ---------- how far down the root he is: 0 is the approved pose ----------
 KEY=[(RUN1,-1600),(STOP-2,-690),(STOP,-668),(RUN2,-664),(LOOK-3,-14),(LOOK,0),(CREEP,0),(CREEP+3,70),(CREEP+4,76),(REACH-1,150),(REACH+1,158),(NF,158)]
@@ -26,7 +26,7 @@ def shifts():
 def seat(n,e=None):
     """he follows the root: sideways with it, and turning a little with it"""
     d=surge(n);f=lambda y:np.mean([rootx(np.clip(y+e,0,1590))[0] for e in(-160,-80,0,80,160)]);x=f(1130+d)-f(1130);a=np.degrees(np.arctan2(f(1330+d)-f(930+d),400)-np.arctan2(f(1330)-f(930),400))
-    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k,K.AT[1]+d),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k)
+    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-9*lean(n),K.AT[1]+d+25*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-2.6*lean(n))
 REST0={k:K.Seat().out(v[1]) for k,v in K.J.items()}
 PH=dict(near=.25,far=.25,arm=.75,leg=.75)                        # the two pairs that move together
 def feet(n):
@@ -43,23 +43,75 @@ def feet(n):
     return o
 # ---------- the far paw at the nut ----------
 TIP=(NUT[0]+50,NUT[1]-50)
+# three pushes: (first drawing, contact, end of the push, the paw at contact, the paw at the end); then two pats
+SWEEP=[(PUSH,PUSH+5,PUSH+11,(152,60),(86,24)),(PUSH+12,PUSH+17,PUSH+23,(158,54),(62,-32)),(PUSH+24,PUSH+28,PUSH+34,(140,30),(42,-56))]
+PATS=[PUSH+38,PUSH+42];LAST=(46,-62)
+def ease(t): t=np.clip(t,0,1);return t*t*(3-2*t)
 def hand(n,rest):
-    P=[(REACH,rest),(REACH+4,(NUT[0]+104,NUT[1]-88)),(REACH+6,(NUT[0]+106,NUT[1]-90)),(TOUCH,TIP),(PUSH,TIP),(PUSH+3,(NUT[0]+140,NUT[1]-40)),(PUSH+5,(NUT[0]+148,NUT[1]+26)),(PUSH+10,(NUT[0]+58,NUT[1]-8)),(PUSH+13,(NUT[0]+142,NUT[1]-22)),(PUSH+15,(NUT[0]+144,NUT[1]+10)),(PUSH+20,(NUT[0]+44,NUT[1]-54)),(PUSH+22,(NUT[0]+46,NUT[1]-76)),(PUSH+24,(NUT[0]+44,NUT[1]-56)),(NF,(NUT[0]+44,NUT[1]-56))]
-    for (a,p),(b,q) in zip(P,P[1:]):
-        if n<=b: t=np.clip((n-a)/(b-a),0,1);t=t*t*(3-2*t);return np.array(p)*(1-t)+np.array(q)*t
-def cover(n): return .62*float(ss(PUSH+5,PUSH+10,n))+.38*float(ss(PUSH+15,PUSH+20,n))
-def earth(im,k,L,I,g):
-    """the earth he pushes over it: comes from the right, ends as a low heap"""
-    if k<=0: return im
-    x=X-NUT[0];w=noise(H,W,26,31,3);lead=150-330*ss(0,.62,k);top=NUT[1]+92-(168*np.exp(-np.abs((x-12)/128)**2.4)*(.42*ss(0,.55,k)+.58*ss(.45,1,k))+20*np.exp(-((x-lead)/46)**2)*ss(0,.1,k)*(1-ss(.5,.62,k)))*ss(lead-30,lead+30,x)+w*3.5
-    m=soft((Y>top)&(Y<NUT[1]+134+10*np.cos(x/40)+w*3)&(np.abs(x-12)<205),.8)*ss(212,150,np.abs(x-12))
-    gy,gx=np.gradient(blur(top,5));nx,ny=gx[:],-np.ones_like(gx);q=np.sqrt(gx**2+1.8);t=np.clip(R.shine(L,170,-gx/q,-1/q,np.sqrt(.8)/q,I)+.16*g*np.exp(-(np.hypot(x,Y-NUT[1])/70)**2),0,1.05)*(1+.25*w)*np.clip(1.15-(Y-top)/210,.3,1)*(.22+.78*ss(128,40,Y-NUT[1]))
-    c=np.zeros_like(im)+EARTH;c=lay(c,DEEP,soft(SCR<np.clip((Y-top)/150,0,.75)));c=R.tone(c,np.clip(t,0,1));c=lay(c,INK,soft(np.abs(w-.8)<.09,.6)*.75);c=lay(c,INK,soft((Y-top)<3.5,.7))
-    im=lay(im,c,m);r=np.random.default_rng(5);z=np.zeros((H,W),np.uint8)
-    for _ in range(46):                                          # clods that roll in front
-        u=r.uniform(-1,1);px=NUT[0]+12+u*165;yy=np.interp(px,np.arange(W),top[int(NUT[1])])+r.uniform(2,90)
-        if px-NUT[0]>lead-20 and r.uniform()<k: a=r.uniform(3,8);cv2.ellipse(z,(int(px*8),int(yy*8)),(int(a*8),int(a*.7*8)),r.uniform(0,90),0,360,255,-1,cv2.LINE_AA,3)
-    z=z/255.*np.clip(m*1.2,0,1);im=lay(im,INK,np.clip(soft(cv2.dilate(z,np.ones((5,5))))*m,0,1));im=lay(im,EARTH,z);up=np.clip(z-np.roll(z,(5,0),(0,1)),0,1);im=lay(im,ORA,z*soft(SCF<np.clip(t*.8,0,.7)));return lay(im,ORL,up*np.clip(t*1.1,0,1))
+    """the far paw: to the nut, waits, touches; then down behind the loose earth, and leans into it"""
+    N=np.array(NUT,float);P=[(REACH,rest),(REACH+4,N+(104,-88)),(REACH+6,N+(106,-90)),(TOUCH,TIP),(PUSH,TIP)]
+    if n<=PUSH:
+        for (a,p),(b,q) in zip(P,P[1:]):
+            if n<=b: t=ease((n-a)/(b-a));return np.array(p)*(1-t)+np.array(q)*t
+    p=np.array(TIP,float)
+    for a,c,e,q0,q1 in SWEEP:
+        q0,q1=N+q0,N+q1
+        if n<=c: t=ease((n-a)/(c-a));return p*(1-t)+q0*t+np.array([26,-46])*np.sin(np.pi*t)      # lifts, and goes round behind the earth
+        if n<=e: t=((n-c)/(e-c));t=t*(2-t)*.55+t*.45;return q0*(1-t)+q1*t+np.array([0,9])*np.sin(np.pi*t)      # and pushes: quick first, slower as it gets heavy
+        p=q1
+    q=N+LAST;t=ease((n-SWEEP[-1][2])/3);p=p*(1-t)+q*t
+    for k in PATS: p=p+np.array([5,-34])*max(0,1-abs(n-(k-1.5))/1.5)
+    return p
+def lean(n):
+    """how much of his body is in it: he sinks into each push, and lifts a little when the light passes"""
+    v=0.
+    for a,c,e,_,_ in SWEEP: v=max(v,float(ss(a+1,c+2,n)*(1-ss(e,e+4,n))))
+    for k in PATS: v=max(v,.35*max(0.,1-abs(n-k)/2))
+    return max(v,.4*float(ss(PUSH+30,PUSH+35,n)*(1-ss(UP+2,UP+9,n))))-.45*float(ss(UP+4,UP+13,n))
+def stage(n,i): a,c,e=SWEEP[i][:3];return float(ease((n-c-1)/(e+2-c-1)))
+def cover(n): return .16*stage(n,0)+.42*stage(n,1)+.42*stage(n,2)
+def ground(n):
+    """how high the earth lies in each column, and where the wave in front of the paw is"""
+    x=np.arange(W)-NUT[0];b=lambda m,w,h,p:h*np.exp(-np.abs((x-m)/w)**p);S=[b(118,62,9,2.),np.maximum(b(74,62,92,2.),b(70,110,12,2.4)),np.maximum(b(44,96,146,2.3),b(74,66,80,2.)),b(12,128,168,2.4)];y=S[0]*float(ss(PUSH+3,PUSH+6,n))
+    for i in range(3): q=stage(n,i);lag=np.clip(q*1.5-.5*np.clip((SWEEP[i][4][0]+30-x)/170,0,1),0,1);y=y+(S[i+1]-y)*lag      # it slides on over the nut after the paw
+    hit=0.
+    for i,(a,c,e,_,_) in enumerate(SWEEP):
+        if c-1<=n<=e+3:
+            p=hand(min(n,e),None)-NUT;need=max(8.,92-(p[1]-2)-float(y[int(np.clip(NUT[0]+p[0]-34,0,W-1))]));k=float(ss(c-2,c+1,n)*(1-ss(e,e+4,n)));u=x-(p[0]-34);y=y+k*min(need,46.)*np.where(u>0,np.exp(-(u/26.)**2),np.exp(-(u/44.)**2))
+    for k in PATS: hit+=max(0.,1-abs(n-k-.4)/1.6)
+    return y-hit*9*np.exp(-((x-LAST[0])/46)**2)+hit*3*np.exp(-((np.abs(x-LAST[0])-84)/26)**2)
+r0=np.random.default_rng(5);CLOD=[(r0.uniform(-150,176),r0.uniform(4,84),r0.uniform(3,8.5),r0.uniform(0,90)) for _ in range(54)]
+def loose(n):
+    """clods on their way: thrown ahead of the paw, rolling down the far side, and crumbs that fall when it lifts"""
+    o=[];r=np.random.default_rng(12)
+    for i,(a,c,e,_,_) in enumerate(SWEEP):
+        for _ in range(11):
+            t0=r.uniform(c,e);v=np.array([-r.uniform(4,15),-r.uniform(7,17)]);z=r.uniform(3,7.5);sp=r.uniform(-30,30);k=n-t0
+            if 0<=k<16:
+                p=hand(t0,None)-NUT+(-40,-26);q=p+v*k+np.array([0,2.6*k*k]);g=ground(n);fl=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]
+                if q[1]>fl-3: q[0]-=2.*max(0,k-5);q[1]=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]-2
+                o.append((q[0],q[1],z*(1-float(ss(12,16,k))),sp*k))
+        for _ in range(5):
+            t0=e+r.uniform(.6,4.);d=r.uniform(-20,16);z=r.uniform(2.2,4.4);k=n-t0
+            if 0<=k<9:
+                p=hand(t0,None)-NUT+(d,16);g=ground(n);q=[p[0],min(p[1]+2.8*k*k,90-g[int(np.clip(NUT[0]+p[0],0,W-1))])];o.append((q[0],q[1],z*(1-float(ss(6,9,k))),0))
+    return o
+def earth(im,n,L,I,g,front=None):
+    """the earth itself. front: only the lip that closes over his fingers (middle and half width)"""
+    if n<PUSH+3: return im
+    x=X-NUT[0];w=noise(H,W,26,31,3);lift=blur(ground(n)[None].repeat(3,0).astype(np.float32),2.5)[1];top=NUT[1]+92-lift[None]+w*3.5*np.clip(lift[None]/30,0,1)
+    if front: top=top+front[2]
+    edge=np.clip(lift[None]/7,0,1);m=soft((Y>top)&(Y<NUT[1]+134+10*np.cos(x/40)+w*3)&(np.abs(x-12)<205),.8)*ss(212,150,np.abs(x-12))*edge
+    if front: m=m*ss(front[1],front[1]*.55,np.abs(X-front[0]))*ss(66,30,Y-top)
+    gy,gx=np.gradient(blur(top,5));q=np.sqrt(gx**2+1.8);t=np.clip(R.shine(L,170,-gx/q,-1/q,np.sqrt(.8)/q,I)+.16*g*np.exp(-(np.hypot(x,Y-NUT[1])/70)**2),0,1.05)*(1+.25*w)*np.clip(1.15-(Y-top)/210,.3,1)*(.22+.78*ss(128,40,Y-NUT[1]))
+    c=np.zeros_like(im)+EARTH;c=lay(c,DEEP,soft(SCR<np.clip((Y-top)/150,0,.75)));c=R.tone(c,np.clip(t,0,1));c=lay(c,INK,soft(np.abs(w-.8)<.09,.6)*.75);c=lay(c,INK,soft((Y-top)<3.5,.7)*(.35 if front else 1.));im=lay(im,c,m)
+    def clods(im,C,clip):
+        z=np.zeros((H,W),np.uint8)
+        for a,b,s_,an in C:
+            if s_>.8: cv2.ellipse(z,(int((NUT[0]+a)*8),int((NUT[1]+b)*8)),(int(s_*8),int(s_*.72*8)),an,0,360,255,-1,cv2.LINE_AA,3)
+        z=z/255.*clip;im=lay(im,INK,np.clip(soft(cv2.dilate(z.astype(np.float32),np.ones((5,5))))*clip,0,1));im=lay(im,EARTH,z);up=np.clip(z-np.roll(z,(5,0),(0,1)),0,1);im=lay(im,ORA,z*soft(SCF<np.clip(t*.8,0,.7)));return lay(im,ORL,up*np.clip(t*1.1,0,1))
+    if front: return im
+    yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-6,d+10,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return clods(im,loose(n),np.ones_like(m))
 # ---------- cloth and tail come after ----------
 FLY=[(450,925),(360,905),(270,860),(190,780),(125,670),(75,540),(40,400),(20,260)]      # the cape when he runs down: it streams up behind him
 LOW=[(450,925),(350,940),(262,985),(176,1062),(98,1168),(30,1284),(-52,1392),(-158,1476)]      # down by the nut: it hangs behind it, its tip out to the side
@@ -90,12 +142,15 @@ def hero(im,L,I):
     if n<RUN1 or n>=DARK+5: return im
     s=seat(n);to=feet(n)
     if n>=REACH: to['arm']=hand(n,to['arm'])
-    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
+    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-5*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
     was=im
     def between(im):
         if n<CREEP: return im
-        ch=(np.abs(im-was).max(2)>.5).astype(np.float32);im=lay(im,R.nut(im,g,L,I),ch) if ch.any() else im;return earth(im,cover(n),L,I,g)
-    return K.climber(im,L,I,seat=s,between=between,**kw)
+        ch=(np.abs(im-was).max(2)>.5).astype(np.float32);im=lay(im,R.nut(im,g,L,I),ch) if ch.any() else im;return earth(im,n,L,I,g)
+    im=K.climber(im,L,I,seat=s,between=between,**kw)
+    for a,c,e,_,_ in SWEEP:                                      # while he pushes, the earth closes over his fingers
+        if c-1<=n<=e+1: p=hand(n,None);im=earth(im,n,L,I,g,(p[0]-22,62,15))
+    return im
 def frame(job):
     n,out=job;R.NOW=n;R.frame((n,out));k=float(ss(DARK,DARK+4,n)*(1-ss(NF-8,NF-.5,n)))
     if k>0:                                                      # one breath of night between two rounds

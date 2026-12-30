@@ -19,37 +19,33 @@ WHISK=[[(365,712),(350,780),(352,850)],[(380,718),(385,830),(403,908)],[(400,728
 CAPE=[(300,1000),(262,955),(228,880),(170,560),(120,420),(150,250),(292,155),(300,240),(262,300),(330,400),(420,480),(452,590),(478,650),(496,720),(500,800),(478,848),(462,868),(448,884),(410,902),(376,944),(376,1004),(362,994),(350,972),(341,936),(290,992)]
 BACK=[(500,690),(503,770),(492,812),(470,846),(436,880),(396,908),(356,944),(322,972),(292,1004),(330,1010),(372,1008),(388,950),(420,912),(456,892),(500,870),(522,800),(520,690)]
 # ---------- the clasp: the real mark (kilder/merke.png) as a domed piece of metal that sits on his chest ----------
-CL=dict(c=(441,1090),l=118.,w=86.,turn=-4.,yaw=34.,thick=11.)      # middle, length, breadth, turn in the picture, how far his chest turns away, how thick
+CL=dict(c=(436,1086),l=117.,w=67.,turn=-3.)      # middle, length, breadth and turn of the emblem on his chest
 def clasp(b,h,w,o,ink):
-    """b: his body in colour. The old flat mark goes, fur grows where it was, and the clasp is set there with its edge, its shadow and its dots."""
-    n=4;x0,y0,ww,hh=350+o,1000,190,180;c=b[y0:y0+hh,x0:x0+ww].copy();yy,xx=np.mgrid[:hh*n,:ww*n].astype(np.float32)/n;px,py=xx+350,yy+1000
-    up=lambda z:cv2.resize(z,(ww*n,hh*n),interpolation=cv2.INTER_CUBIC);im=up(c);r=np.random.default_rng(6)
-    m=np.asarray(Image.open(HERE+'/kilder/merke.png').convert('RGB')).astype(np.float32);cream=hx('#f4e2c0')
-    MX,MY,ML=225.,300.,540.                                      # middle and length of the mark on its sheet
-    a=np.deg2rad(CL['turn']);dx,dy=px-CL['c'][0],py-CL['c'][1];p,q=dx*np.cos(a)+dy*np.sin(a),-dx*np.sin(a)+dy*np.cos(a)      # p runs tail-wards, tip towards his chin; q across his chest
-    wob=(R.noise(hh*n,ww*n,34,3,2)*.35+R.noise(hh*n,ww*n,12,4,2)*.22);sc=ML/CL['l'];ys=np.deg2rad(CL['yaw'])
-    def face(d,grow=0.):                                         # the mark seen on a dome lifted d from his chest; what lies under each pixel
-        z=q+d*np.sin(ys);v=z/(CL['w']/2);v2=np.clip(v,-1.4,1.4);bend=v2+.10*(1-v2*v2)      # the dome pushes its middle towards us
-        return np.float32(MX+bend*166),np.float32(MY+(p+3*(1-np.clip(v2*v2,0,1)))*sc)
-    mask=np.zeros((600,450),np.uint8);bg=np.abs(m-m[2,2]).sum(2)>24;f=(~bg).astype(np.uint8);k_,lab=cv2.connectedComponents(f);mask[lab!=lab[2,2]]=1
-    sd=(cv2.distanceTransform(mask,cv2.DIST_L2,5)-cv2.distanceTransform(1-mask,cv2.DIST_L2,5)).astype(np.float32)      # signed distance to the edge of the mark
-    def edge(d): u,v=face(d);return cv2.remap(sd,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=-200)/4.2+wob      # in source pixels
-    put=lambda i,col,k:i*(1-k[...,None])+np.float32(col)*k[...,None];on=lambda e,g=0.:np.clip((e+g)*n*.6+.5,0,1)
-    # the old mark: his own cream chest again, with hairs the way they grow
-    old=poly([((x-350)*n,(y-1000)*n) for x,y in[(388,1088),(408,1060),(436,1046),(470,1040),(497,1050),(501,1100),(500,1128),(470,1130),(430,1124),(404,1108)]],hh*n,ww*n,3.);im=put(im,cream,old)
-    T=CL['thick'];top,base=edge(T),edge(0);wall=np.maximum.reduce([on(edge(t),2.6) for t in np.linspace(0,T,8)])
-    sh=np.roll(blur(wall,2.6*n),(int(4*n),int(3*n)),(0,1));im=put(im,ink*.8,np.clip(sh*1.25,0,.8))      # its shadow on the fur
-    h0=np.zeros((hh*n,ww*n),np.uint8)
-    im=put(im,ink*.72,on(blur(wall,.5)-.5,0.));t=np.clip((on(edge(T*.12),1.0)-on(top,4.4)),0,1);im=put(im,hx('#d9742e'),t*.95)      # the edge: dark metal with one strip of light along it
-    im=put(im,ink*.72,on(top,2.2));u,v=face(T);g=cv2.remap(blur(m,2.2),u,v,cv2.INTER_AREA);nut=np.abs(g-hx('#5a3a1c')).sum(2)<90;g[...,:]=np.where(nut[...,None],ink*.72,g);base_=nut&(v>462);g=np.where(base_[...,None],hx('#8a5729')*(1.18-.5*np.clip((v-462)/110,0,1))[...,None],g)      # the shell of the nut is brown and lit, not a hole
-    g=g*np.float32([.97,.95,.90]);ph=np.clip(q/(CL['w']/2),-1,1);sc_=.5-.25*(np.cos(2*np.pi*(px+py)/7.4)+np.cos(2*np.pi*(px-py)/7.4));sd_=np.clip((-ph-.22)*.62+(p/CL['l'])*.22,0,.42)      # the side turned from us and from the light, in dots
-    g=put(g,ink*.72,np.clip((sd_-sc_)*9+.5,0,1)*(sd_>.03))
-    wear=np.clip((R.noise(hh*n,ww*n,9,8,2)-2.05)*3,0,1);g=put(g,cream,wear*.8)      # pinholes where the ink missed
-    im=im*(1-on(top)[...,None])+g*on(top)[...,None]
-    for i in range(44):                                          # short hairs lie over its lower edge: it is sunk in his fur
-        x=r.uniform(-.40,.46)*CL['l'];yy0=np.interp(abs(x)/CL['l'],[0,.25,.46],[.50,.42,.20])*CL['w']+r.uniform(1,5);qx,qy=CL['c'][0]+x*np.cos(a)-yy0*np.sin(a),CL['c'][1]+x*np.sin(a)+yy0*np.cos(a);L=r.uniform(6,12);P0=np.array([qx+r.uniform(2,6),qy+3]);P1=P0+np.array([-L*.55,-L*.75]);k=np.array([1.1,-.6])
-        z=np.zeros_like(h0);cv2.fillPoly(z,[np.int32((np.array([P0+k,P1,P0-k])-(350,1000))*n*8)],255,cv2.LINE_AA,3);im=put(im,(cream if r.uniform()<.6 else hx('#c98a50')),z/255.*(im.mean(2)<235))
-    out=cv2.resize(im.astype(np.float32),(ww,hh),interpolation=cv2.INTER_AREA);k=poly([(6,20),(184,20),(184,174),(6,174)],hh,ww,3.)
+    """The emblem in the same hand as the rest of him: his brown line, his cream, the straps that hold it, one plain edge.
+    b: his body in colour. The old flat mark goes, belly fur grows where it was, the straps run on, and the whole nut hangs in them."""
+    n=4;x0,y0,ww,hh=340+o,990,200,190;c=b[y0:y0+hh,x0:x0+ww].copy();yy,xx=np.mgrid[:hh*n,:ww*n].astype(np.float32)/n;px,py=xx+340,yy+990;br=hx('#5b3216')
+    put=lambda i,col,k:i*(1-k[...,None])+np.float32(col)*k[...,None];pg=lambda P,bl=2.:poly([((x-340)*n,(y-990)*n) for x,y in P],hh*n,ww*n,bl);up=lambda z:cv2.resize(z,(ww*n,hh*n),interpolation=cv2.INTER_CUBIC);im=up(c)
+    fur=up(b[y0-205:y0-205+hh,x0+170:x0+170+ww].copy());old=pg([(384,1088),(404,1058),(432,1044),(462,1044),(484,1054),(497,1070),(500,1130),(470,1131),(430,1127),(402,1112)],5.);im=put(im,fur,old)      # his own belly fur
+    gr=np.random.default_rng(8);grain=cv2.GaussianBlur(gr.normal(0,1,(hh*n,ww*n)).astype(np.float32),(0,0),1.7)*4.2
+    def strap(P,wd,C):                                             # the same leather as above and below: brown, a darker edge, fine cream specks
+        nonlocal im
+        z=np.zeros((hh*n,ww*n),np.uint8);q=np.int32((R.spl(P,16)-(340,990))*n*8);cv2.polylines(z,[q],False,255,int((wd+3)*n),cv2.LINE_AA,3);C=pg(C,.8*n);e=np.zeros_like(z);cv2.polylines(e,[q],False,255,int((wd-4)*n),cv2.LINE_AA,3)
+        im=put(im,hx('#4a270f'),z/255.*C);im=put(im,hx('#66391a'),e/255.*C);im=put(im,hx('#b58350'),e/255.*C*np.clip((grain-1.75)*3,0,.7))
+    strap([(384,1036),(404,1052),(430,1074)],21,[(403,1036),(440,1050),(440,1090),(393,1068)]);strap([(384,1135),(404,1120),(430,1100)],19,[(396,1104),(440,1080),(440,1110),(408,1136)]);strap([(450,1070),(466,1052),(488,1028)],17,[(446,1036),(462,1044),(484,1054),(494,1066),(480,1080),(440,1076)])
+    m=np.asarray(Image.open(HERE+'/kilder/merke.png').convert('RGB')).astype(np.float32);t=np.deg2rad(CL['turn']);dx,dy=px-CL['c'][0],py-CL['c'][1]
+    wob=(R.noise(hh*n,ww*n,40,3,2)*.3+R.noise(hh*n,ww*n,13,4,2)*.18)      # the hand is never quite steady
+    mask=np.zeros((600,450),np.uint8);k_,lab=cv2.connectedComponents((np.abs(m-m[2,2]).sum(2)<=24).astype(np.uint8));mask[lab!=lab[2,2]]=1;sd=(cv2.distanceTransform(mask,cv2.DIST_L2,5)-cv2.distanceTransform(1-mask,cv2.DIST_L2,5)).astype(np.float32)
+    def at(ex,ey):                                               # what of the mark lies under each pixel, when it is moved ex,ey; bent softly round his chest
+        X_,Y_=dx-ex,dy-ey;p,q=X_*np.cos(t)+Y_*np.sin(t),-X_*np.sin(t)+Y_*np.cos(t);v=np.clip(q/(CL['w']/2),-1.5,1.5);p=p+3.2*(1-v*v)*0+2.6*v*v;return np.float32(225+(v+.07*(1-np.minimum(v*v,1)))*166),np.float32(300+p*540/CL['l'])
+    def cut(ex,ey,g=0.): u,v=at(ex,ey);return np.clip((cv2.remap(sd,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=-200)*CL['l']/540+wob+g)*n*.6+.5,0,1)
+    sh=np.maximum.reduce([cut(1.+i*.5,3.+i*1.5,1.) for i in range(5)]);im=put(im,hx('#8a5226'),blur(sh,1.2*n)*.72)      # its shadow in the fur
+    wall=np.maximum.reduce([cut(.25*i,.9*i,1.5) for i in range(6)]);im=put(im,br,wall);im=put(im,hx('#d4702a'),np.clip(cut(1.,3.7,-.1)-cut(.7,2.4,.5),0,1)*.9)      # its edge, with a line of light
+    u,v=at(0,0);g=cv2.remap(blur(m,1.6),u,v,cv2.INTER_AREA);d=np.abs(g-hx('#5a3a1c')).sum(2);nut=np.clip((150-d)/60,0,1);wh=np.clip((g.min(2)-150)/60,0,1);g=put(g,br,nut);g=put(g,hx('#f8e3b9'),wh)
+    g=put(g,hx('#9a5f2c'),nut*np.clip((v-466)/5,0,1)*np.clip((cv2.remap(sd,u,v,cv2.INTER_LINEAR)-15)/3,0,1))      # the brown shell of the nut
+    q_=(-dx*np.sin(t)+dy*np.cos(t))/(CL['w']/2);sd_=ss(.42,.62,q_+wob*.03);g=g*(1-sd_[...,None]*np.float32([.13,.22,.28]))      # it rounds away from the light below
+    gl=np.clip(1-np.abs(q_+.74+.10*(dx/40)**2)/.055,0,1)*np.clip(1-np.abs(dx+18)/21,0,1)**.5;g=put(g,hx('#ffd49a'),gl*.9)      # and shines a little above
+    im=put(im,g,cut(0,0,-.9));im=im+grain[...,None]*np.maximum(wall,cut(0,0,.6))[...,None]
+    out=cv2.resize(np.clip(im,0,255).astype(np.float32),(ww,hh),interpolation=cv2.INTER_AREA);k=poly([(8,12),(192,12),(192,172),(8,172)],hh,ww,3.)
     b=b.copy();b[y0:y0+hh,x0:x0+ww]=c*(1-k[...,None])+out*k[...,None];return b
 def fig():
     s=np.asarray(Image.open(HERE+'/kilder/flyr-mot-venstre.png').convert('RGB')).astype(np.float32);s=np.ascontiguousarray(np.rot90(s));s=np.pad(s,((0,220),(320,200),(0,0)),mode='edge');o=320
@@ -78,7 +74,7 @@ def fig():
     ar=poly(P([(352,1190),(474,1190),(470,1300),(430,1420),(400,1536),(240,1536),(255,1440),(335,1330),(345,1260)]),h,w,.6)[...,None];top=poly(P([(352,1140),(474,1140),(474,1196),(352,1196)]),h,w,.6)[...,None]*ss(1150,1182,yy)[...,None];arm=body*np.maximum(ar,top);body=body*(1-ar);# the arm lies a little over the shoulder, so the joint never opens
     px,py=412+o,1262      # the far arm bends at the elbow
     al=-np.deg2rad(ELBOW)*ss(-60,60,-(xx-px)*.28+(yy-py)*.96);dx,dy=xx-px,yy-py;arm=cv2.remap(arm,np.float32(px+dx*np.cos(al)+dy*np.sin(al)),np.float32(py-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
-    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*nr;body=body*(1-nr);near=over(paw(526,1258,-62),near)
+    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*np.maximum(nr,poly(P([(512,1092),(600,1060),(640,1100),(640,1140),(512,1130)]),h,w,7.)[...,None]);body=body*(1-nr);near=over(paw(526,1258,-62),near)
     tm=poly(P([(200,0),(705,0),(705,170),(640,330),(200,330)]),h,w,.1)[...,None];tail=body*tm;body=body*(1-tm)
     body=over(paw(822,250,-146,1.32,False,26,ph),body)      # hind toes in line with the foot, then the whole foot turns at the ankle
     al=np.deg2rad(FOOT)*ss(-20,95,(xx-742-o)*.8-(yy-372)*.6)*ss(672,716,xx-o)*(yy<470);dx,dy=xx-742-o,yy-372;body=cv2.remap(body,np.float32(742+o+dx*np.cos(al)+dy*np.sin(al)),np.float32(372-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
@@ -149,6 +145,7 @@ def climber(im,L,I,F=None,seat=None,between=None,dim=.85,**kw):
     im=light(im,cp,L,I,dim=dim);sh=np.roll(blur(m,7),(8,-6),(0,1))*np.clip(cp[...,3],0,1);im=lay(im,INK,np.clip(sh*.8,0,.62))
     if between: im=between(im)
     hd=kw.get('head',0.);tp=lambda p:turnp((392,1040),p,hd) if hd else p;ex,ey=seat.out(tp((300,1150)));cx,cy=seat.out(CL['c'])
+    R.STILL=(cx,cy,46)
     im=light(im,b,L,I,calm=np.clip(np.maximum(1.9-np.hypot(X-ex,Y-ey)/52,1.45-np.hypot(X-cx,Y-cy)/34),0,1));w=np.zeros((H,W),np.uint8);rs=Seat()
     for p in WHISK: cv2.polylines(w,[np.int32(np.array([seat.out(tp(rs.back((440+a/5,1110+b/5)))) for a,b in R.spl(p,14)])*8)],False,255,1,cv2.LINE_AA,3)
     w=np.clip(blur(w/255.,.45)*1.5,0,1);return lay(lay(im,INK,np.clip(blur(w,1.4)*1.3,0,.7)),ORL,w*.8*np.clip(.25+I,0,1))
