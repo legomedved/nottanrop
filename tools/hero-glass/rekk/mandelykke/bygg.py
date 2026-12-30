@@ -1,5 +1,5 @@
-"""Mandelykke sketch: he lands on the table and stands tall, the real 230 g jar on his palm. Layers: room, shadow, him, the arm in 15 drawings, cape, clean jar.
-In the folder: b0.png (the drawing, Canva DAHfKNjli68 page 10), plate-d.png + ref-rom.png (rom.py), nan-glass-mandelykke-230g-drypp.webp. Run: rom.py, skisse.py"""
+"""Mandelykke: he lands on the table and stands tall, the real 230 g jar on his palm. Layers: room, shadow, him, the arm in 15 drawings, cape, clean jar.
+In the folder: b0.png (the drawing, Canva DAHfKNjli68 page 10), plate-d.png + ref-rom.png (rom.py), nan-glass-mandelykke-230g-drypp.webp. Run: rom.py, bygg.py, eksport.py. Working frame: the drawing's own 1536 px."""
 import sys,os,json,cv2,numpy as np
 R0=os.environ.get('REPO','/home/user/nottanrop')+'/tools/hero-glass';sys.path[:0]=[R0,R0+'/rekk']
 from trykkglass import PAD,trykk
@@ -14,8 +14,9 @@ les=lambda f:np.asarray(Image.open(f).convert('RGB')).astype(np.float32)
 a,D=les('b0.png'),les('plate-d.png');M=np.float32([[.978539,.000594,-.162],[.000203,.979595,-1.121]])          # drawing -> room (SIFT, about 1 px)
 P=cv2.warpAffine(les('ref-rom.png'),M,(N,N),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
 # the ferry sails clear of the jar: it stood half behind the lid
-y0_,y1_,x0_,x1_,FL=192,292,1604,1738,66;b0=D[y0_:y1_,x0_:x1_].copy();hv=G(np.pad(np.ones((y1_-y0_-24,x1_-x0_-24),np.float32),12),4)[...,None]
+y0_,y1_,x0_,x1_,FL=362,462,1604,1738,66;b0=D[y0_:y1_,x0_:x1_].copy();hv=G(np.pad(np.ones((y1_-y0_-24,x1_-x0_-24),np.float32),12),4)[...,None]
 sjo=D[y0_:y1_,x0_+136:x1_+136].copy();D[y0_:y1_,x0_:x1_]=b0*(1-hv)+sjo*hv;q_=D[y0_:y1_,x0_+FL:x1_+FL];D[y0_:y1_,x0_+FL:x1_+FL]=q_*(1-hv)+b0*hv
+LUFT=cv2.warpAffine(D,np.float32([[M[0,0],M[0,1],M[0,2]+1184],[M[1,0],M[1,1],M[1,2]+170]]),(N,N),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)       # the finished room, in the drawing's frame
 # loose: him and his shadow
 f=(G(np.abs(G(a,1.5)-G(P,1.5)).max(-1),2)>26).astype(np.uint8);f[:,:325]=0;f[1270:]=0;f[1000:,:570]=0;f=cv2.morphologyEx(f,cv2.MORPH_CLOSE,E(6));n,l,st,_=cv2.connectedComponentsWithStats(f);f=(l==1+np.argmax(st[1:,4])).astype(np.uint8)
 # tight: only him
@@ -62,7 +63,11 @@ def ramme(i,z=0):
     return over(np.dstack([c*u[...,None],u]),j),j
 from concurrent.futures import ThreadPoolExecutor as TP
 with TP(4) as tp:RA=list(tp.map(ramme,range(ANT)))
+R0_=RA[0][0];FIG=over(F,R0_)                                                                 # at rest: one picture
 rent=ramme(ANT-1,1)[1]
+# where the resting arm and jar were, the sheet lays the room back
+rc=np.clip(G(cv2.dilate(R0_[...,3]*(xx<700),E(3)),1.),0,1)*(1-s1(xx,672,690))*(1-kropp)
+ARK=[np.dstack([r[0][...,:3]+LUFT*(rc*(1-r[0][...,3]))[...,None],r[0][...,3]+rc*(1-r[0][...,3])]) for r in RA]
 # the cape: brown -> burnt orange, red -> orange, cream -> off-white
 h=lambda s:np.array([int(s[i:i+2],16) for i in(0,2,4)],np.float32);ink=h('1b1108');ramp=lambda L,q:np.dstack([np.interp(L,[p[0] for p in q],[p[1][c] for p in q]) for c in range(3)])
 K=[(812,424),(826,407),(840,397),(860,385),(885,376),(905,373),(920,364),(943,364),(960,374),(973,391),(990,399),(1008,411),(1022,427),(1040,451),(1070,477),(1100,501),(1135,529),(1165,555),(1200,584),(1235,614),(1270,647),(1305,679),(1345,711),(1385,743),(1405,764),(1425,789),(1445,814),(1462,841),(1478,874),(1484,891),(1440,888),(1410,891),(1375,901),(1340,916),(1310,931),(1280,941),(1260,939),(1235,935),(1175,939),(1160,943),(1130,939),(1112,934),(1104,915),(1094,890),(1084,862),(1066,830),(1046,790),(1024,752),(1004,722),(992,696),(1020,652),(1045,627),(1056,602),(1051,578),(1036,548),(1011,513),(981,478),(955,454),(920,438),(890,431),(865,433),(845,436),(832,441),(818,436)]
@@ -77,20 +82,27 @@ for _ in range(3):ute|=cv2.dilate(ute,E(1))&pels
 m=np.minimum(m,1-G(ute.astype(np.float32),.8))*(1-cr[...,3])
 for q in((737,424,9),(827,424,11)):m=m*(1-G((np.hypot(xx-q[0],yy-q[1])<q[2]).astype(np.float32),1.1))
 sk_=G(cv2.dilate(f.astype(np.float32),E(4)),3)*(1-G((cv2.erode((t>0).astype(np.uint8),E(6))>0).astype(np.float32),2))*s1(yy,1120,1150);sk=np.dstack([a*sk_[...,None],sk_])
-# out: the page's crop of the plate (540,0)-(2688,1504) at 1800 px
-X0=540;SW,SH=1800,round(1800*1504/2148);k=SW/2148;A=np.float32([[M[0,0]*k,0,(1184-X0+M[0,2])*k],[0,M[1,1]*k,M[1,2]*k]]);info={}
-ned=lambda p:cv2.warpAffine(p,A,(SW,SH),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_CONSTANT)
-def boks(al):ys,xs=np.where(al>.015);return xs.min(),ys.min(),xs.max()+1,ys.max()+1
+import fjes
+FA,(fw,fh)=fjes.ark(FIG[...,:3]+LUFT*(1-FIG[...,3:]),FIG[...,3]);fb=fjes.BOKS
+# out: the whole plate, and the phone's crop of it
+os.makedirs('ut',exist_ok=True);A=np.float32([[M[0,0],0,M[0,2]+1184],[0,M[1,1],M[1,2]+170]]);H0,W0=D.shape[:2];BX=dict(d=(0,0,W0,H0),m=(1400,0,2688,H0));info={}
+ned=lambda p,f=cv2.INTER_CUBIC:cv2.warpAffine(p,A,(W0,H0),flags=f,borderMode=cv2.BORDER_CONSTANT)
+def boks(al):ys,xs=np.where(al>.015);return int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1
 bilde=lambda p:np.dstack([(p[...,:3]/np.maximum(p[...,3:],1e-3)).clip(0,255),p[...,3].clip(0,1)*255]).astype(np.uint8)
-def lagre(n,v,bx):Image.fromarray(v,'RGBA').save(n+'.webp',quality=86,method=5);info[n]=[round(float(100*q),3) for q in(bx[0]/SW,bx[1]/SH,(bx[2]-bx[0])/SW,(bx[3]-bx[1])/SH)]
-def ut(n,p):p=ned(p);bx=boks(p[...,3]);lagre(n,bilde(p)[bx[1]:bx[3],bx[0]:bx[2]],bx);return p
-rom=cv2.resize(D[:,X0:],(SW,SH),interpolation=cv2.INTER_AREA);Image.fromarray(rom.astype(np.uint8)).save('rom.webp',quality=84,method=5)
-ls=[ut('skygge',sk),ut('figur',F),ut('kappe',np.dstack([u.clip(0,255)*m[...,None],m])),ut('rent',rent)]
-fr=[ned(r[0]) for r in RA];bx=boks(np.max([q[...,3] for q in fr],0));w_,h_=bx[2]-bx[0],bx[3]-bx[1];ark=np.zeros((h_*3,w_*KOL,4),np.uint8)
-for i,q in enumerate(fr):ark[i//KOL*h_:(i//KOL+1)*h_,i%KOL*w_:(i%KOL+1)*w_]=bilde(q)[bx[1]:bx[3],bx[0]:bx[2]]
-lagre('ark',ark,bx);info['rute']=[int(w_),int(h_)];json.dump(info,open('info.json','w'));print(info)
+KU=np.dstack([u.clip(0,255)*m[...,None],m]);LG=dict(skygge=ned(sk),nott=ned(FIG),kappe=ned(KU));Image.fromarray(D.clip(0,255).astype(np.uint8)).save('ut/rom-d.png');Image.fromarray(D[:,1400:].clip(0,255).astype(np.uint8)).resize((900,1128),1).save('ut/rom-m.png')
+bA=boks(np.max([q[...,3] for q in ARK],0));bR=boks(rent[...,3])
+for c,(x0,y0,x1,y1) in BX.items():
+    w,h=x1-x0,y1-y0;I=info['desktop' if c=='d' else 'mobil']={}
+    pst=lambda b:[round(float(100*v),3) for v in((A[0,0]*b[0]+A[0,2]-x0)/w,(A[1,1]*b[1]+A[1,2]-y0)/h,A[0,0]*(b[2]-b[0])/w,A[1,1]*(b[3]-b[1])/h)]
+    for n_,p in LG.items():
+        b_=boks(p[...,3]);b_=(max(b_[0],x0),b_[1],b_[2],b_[3]);q=p[b_[1]:b_[3],b_[0]:b_[2]];f_=1 if c=='d' else 900/w*(1 if n_!='kappe' else .9)
+        if f_!=1:q=cv2.resize(q,(round(q.shape[1]*f_),round(q.shape[0]*f_)),interpolation=cv2.INTER_AREA)
+        Image.fromarray(bilde(q),'RGBA').save(f'ut/{n_}-{c}.png');I[n_]=[round(100*v,3) for v in((b_[0]-x0)/w,b_[1]/h,(b_[2]-b_[0])/w,(b_[3]-b_[1])/h)]
+    fk=.7 if c=='d' else .72;wA,hA=round((bA[2]-bA[0])*fk),round((bA[3]-bA[1])*fk);ark=np.zeros((hA*3,wA*KOL,4),np.uint8)
+    for i,q in enumerate(ARK):ark[i//KOL*hA:(i//KOL+1)*hA,i%KOL*wA:(i%KOL+1)*wA]=bilde(cv2.resize(q[bA[1]:bA[3],bA[0]:bA[2]],(wA,hA),interpolation=cv2.INTER_AREA))
+    Image.fromarray(ark,'RGBA').save(f'ut/ark-{c}.png');Image.fromarray(bilde(rent[bR[1]:bR[3],bR[0]:bR[2]]),'RGBA').save(f'ut/rent-{c}.png');Image.fromarray(FA,'RGBA').save(f'ut/fjes-{c}.png')
+    I.update(ark=pst(bA),rent=pst(bR),rute=[wA,hA],fjes=pst(fb),fjesrute=[fw,fh])
+json.dump(info,open('info.json','w'));print(json.dumps(info))
 z=lambda v,p:v*(1-p[...,3:])+p[...,:3]
-g0=z(z(rom,ls[0]),ls[1]);h1=z(g0,fr[0]);h2=z(z(z(g0,fr[-1]),ls[2]),ls[3])
-for n_,v in(('1-hvile',h1),('2-rekker',h2)):Image.fromarray(v.clip(0,255).astype(np.uint8)).save(n_+'.png')
-bl_=np.full_like(rom,(90,150,210));Image.fromarray(np.hstack([z(z(bl_,ls[1]),fr[0]),z(z(bl_,ls[1]),fr[-1])])[:1060,:].clip(0,255).astype(np.uint8)).save('se.png')
-Image.fromarray(np.hstack([v[130:560,740:1320] for v in(h1,h2)]).clip(0,255).astype(np.uint8)).resize((2320,860),1).save('se-naer.png')
+h1=z(z(LUFT,sk),FIG);lys=z(z(z(z(LUFT,sk),FIG),ARK[-1]),rent);Image.fromarray(np.hstack([z(h1,ARK[7]),z(lys,KU)]).clip(0,255).astype(np.uint8)[:760,:]).save('se.png')
+Image.fromarray(np.vstack([np.hstack([fjes.ramme(FIG[...,:3]+LUFT*(1-FIG[...,3:]),*q)[205:350,655:845] for q in fjes.RUTER[a_:a_+3]]) for a_ in(0,3)]).clip(0,255).astype(np.uint8)).resize((1710,870),1).save('se-fjes.png')

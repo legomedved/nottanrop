@@ -32,20 +32,22 @@ export const PRODUKTER = {
     lys: "skumring",
     aksent: "#FF7A2A",
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
-    aapning: "agner",
-    // Helt Nøtta mid-leap (Lego picked a separate jump pose, 15 Dec; Magnific LwEJwYtswO, cut out N2LGnh36D9): the opening
-    // loads it and jumps him in from the right, the way he faces, onto the branch. w/h: the picture's pixels, drawn at
-    // the same scale as the standing figure (640 px canvas)
-    hopp: { src: H + "hopp.webp", w: 615, h: 347 },
-    // plates that stay a little out of register at rest (px), like every printed asset
-    hvile: { fjordplate: [2, 1.5] },
-    alt: "Et glass Mandelykke på et kjøkkenbord i skumringen, med Oslofjorden og blomstrende mandeltrær i vinduet, der Helt Nøtta holder utkikk fra en mandelgrein.",
-    // the room with an empty window; behind it California, the Nesodden line plate overprinted in one aqua ink (multiply),
-    // and Helt Nøtta small in the sky. The knife leans on the plate rim. The jar is today's 230 g jar with the drip label (29 Dec),
-    // 1.3x the area of the old painted 400 g jar, standing on the same line (Lego: «free standing products can be bigger»).
-    // Weight: the mobile crop's layers total about 349 KB (budget 350; 5 Dec, with the tree, alpha planes at quality 50).
-    format: { desktop: 1344 / 752, mobil: 752 / 1546 },
-    fokus: { desktop: [20, 50], mobil: [50, 100] },
+    // Helt Nøtta leaps in from the right with the jar in his hand, lands on the kitchen table and stands tall; almonds tumble in
+    // after him (Lego, 30 Dec: «proudly standing, makes sense»). Reduced motion: he stands there from the start
+    aapning: "sprang",
+    alt: "Helt Nøtta står rakrygget på kjøkkenbordet i skumringen og holder fram et glass Mandelykke, med Oslofjorden, ferja og blomstrende mandeltrær i vinduet bak.",
+    // the hand-over (src/rekk.js): the arm reaches out while the jar grows, the cape takes the jar's orange, then a wink and a smile
+    rekk: { navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
+      fjes: { kol: 4, inn: [[0, 260], [1, 70], [2, 70], [3, 190], [4, 80], [5, 0]], ut: [[6, 110]] },
+      desktop: { ark: [53.325, 20.721, 16.637, 28.526], rent: [53.434, 21.024, 6.844, 19.118], kappe: [69.345, 32.466, 28.757, 35.316], rute: [320, 329], fjes: [69.379, 23.088, 5.825, 8.254], fjesrute: [160, 136], src: { ark: H + "rekk-ark-desktop.avif", rent: H + "rekk-rent-desktop.avif", kappe: H + "rekk-kappe-desktop.avif", fjes: H + "rekk-fjes-desktop.avif" } },
+      mobil: { ark: [2.59, 20.721, 34.72, 28.526], rent: [2.818, 21.024, 14.283, 19.118], kappe: [36.025, 32.466, 60.016, 35.316], rute: [329, 338], fjes: [36.095, 23.088, 12.156, 8.254], fjesrute: [160, 136], src: { ark: H + "rekk-ark-mobil.avif", rent: H + "rekk-rent-mobil.avif", kappe: H + "rekk-kappe-mobil.avif", fjes: H + "rekk-fjes-mobil.avif" } } },
+    // one room (tools/hero-glass/rekk/mandelykke/), with him and his shadow as their own layers so he can leap in
+    format: { desktop: 2688 / 1614, mobil: 1288 / 1614 },
+    fokus: { desktop: [100, 20], mobil: [45, 30] },
+    // a tablet shows the jar, the hand and his face beside the shop's text; the wall's own orange lies over the window's edge
+    // behind the text there (the desktop needs no haze)
+    dis: "none",
+    tablet: { fokus: [58, 0], dis: "linear-gradient(90deg, rgba(252,142,58,.9) 0%, rgba(252,142,58,.86) 34%, rgba(252,142,58,0) 50%)" },
     // the spine's ornaments (src/pynt.js; Lego 5 Dec). Every figure's numbers are the copy's own (docs/produktunivers/
     // mandelykke-tekst.md, sourced there); krever: the phrases the figure is drawn from, so it hides if the copy changes
     pynt: {
@@ -65,29 +67,18 @@ export const PRODUKTER = {
     },
     lag: {
       desktop: [
-        { id: "california", src: H + "california-desktop.webp", x2: H + "california-desktop-2x.webp", z: 1, box: [53.5, -1, 42.8, 57.5], fit: "cover" },
-        { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [53.5, -3, 42.8, 30.5], fit: "cover", blend: "multiply" },
-        // the near almond tree (Lego, 5 Dec: "he flies on a branch to the middle of the window"): its bough runs in behind the
-        // centre post at the branch's height, so Helt Nøtta's branch has a tree to grow from; warmed to the dusk light
-        { id: "tre", src: H + "tre.webp", z: 3, box: [74.78, 27.2, 18.29, 49.0] },
-        // the lookout (Lego, 4 Dec): his almond branch tucks in behind the centre post, below the nav. Branch and figure are
-        // two layers on one canvas (Lego, 15 Dec: "separate him from the branch"), so the opening can land him on it
-        { id: "grein", src: H + "grein.webp", z: 3, box: [61, 30.4, 14, 16.81] },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [61, 30.4, 14, 16.81] },
-        { id: "rom", src: H + "rom-desktop.webp", x2: H + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: H + "glass.webp", x2: H + "glass-2x.webp", z: 5, box: [67.38, 45.58, 12.24, 35.42] },
+        { id: "rom", src: H + "rom-desktop.webp", x2: H + "rom-desktop-2x.webp", z: 2, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "skygge", src: H + "skygge.webp", z: 3, box: [64.583, 78.501, 35.082, 8.86], fit: "cover" },
+        { id: "heltnotta", src: H + "heltnotta-desktop.webp", x2: H + "heltnotta-desktop-2x.webp", z: 4, box: [56.101, 14.312, 43.638, 72.367], fit: "cover" },
       ],
       mobil: [
-        { id: "california", src: H + "california-mobil.webp", z: 1, box: [16, 42.4, 68.6, 27.5], fit: "cover" },
-        { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [16, 42.4, 68.6, 13.3], fit: "cover", blend: "multiply" },
-        { id: "tre", src: H + "tre.webp", z: 3, box: [50, 43.79, 35.37, 25.87] }, // trunk runs down through both right panes
-        { id: "grein", src: H + "grein.webp", z: 3, box: [24, 45.6, 26, 8.5] },
-        { id: "heltnotta", src: H + "heltnotta.webp", z: 3, box: [24, 45.6, 26, 8.5] },
-        { id: "rom", src: H + "rom-mobil.webp", avif: H + "rom-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "glass", src: H + "glass-2x.webp", z: 5, box: [44.28, 69.1, 21.45, 16.9] },
+        { id: "rom", src: H + "rom-mobil.webp", avif: H + "rom-mobil.avif", z: 2, box: [0, 0, 100, 100], fit: "cover" },
+        { id: "skygge", src: H + "skygge.webp", z: 3, box: [26.087, 78.501, 73.214, 8.86], fit: "cover" },
+        { id: "heltnotta", src: H + "heltnotta-mobil.webp", avif: H + "heltnotta-mobil.avif", z: 4, box: [8.385, 14.312, 91.071, 72.367], fit: "cover" },
       ],
     },
   },
+
   sunntella: {
     slug: "sunntella",
     meny: { blekk: "mork", dis: "250,150,130,0.9" },

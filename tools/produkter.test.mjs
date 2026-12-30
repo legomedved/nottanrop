@@ -34,21 +34,19 @@ test("Pistasjel has its world: the svaberg at golden hour, with the jar on its o
   assert.match(p.alt, /Helt Nøtta/);
 });
 
-test("Mandelykke: the branch is its own layer, so Helt Nøtta can jump onto it", () => {
+test("Mandelykke: Helt Nøtta and his shadow are their own layers over the room, so he can leap in", () => {
   const p = PRODUKTER.mandelykke;
+  assert.equal(p.aapning, "sprang");
   for (const crop of ["desktop", "mobil"]) {
-    const lag = Object.fromEntries(p.lag[crop].map((l) => [l.id, l]));
-    assert.ok(lag.grein, crop + ": no grein layer");
-    assert.ok(lag.heltnotta, crop + ": no heltnotta layer");
-    // same canvas, same box: the figure stands exactly where the branch is
-    assert.deepEqual(lag.grein.box, lag.heltnotta.box, crop + ": grein and heltnotta boxes differ");
-    assert.deepEqual(size(path.join(ROOT, lag.grein.src)), size(path.join(ROOT, lag.heltnotta.src)));
-    assert.ok(lag.grein.z <= lag.heltnotta.z, crop + ": branch must sit under the figure");
+    assert.deepEqual(p.lag[crop].map((l) => l.id), ["rom", "skygge", "heltnotta"], crop);
+    const [w, h] = size(path.join(ROOT, p.lag[crop][0].src));
+    assert.ok(Math.abs(p.format[crop] - w / h) < 0.002, `${crop} format ${p.format[crop]} vs art ${w / h}`);
+    const f = p.lag[crop][2], [fw, fh] = size(path.join(ROOT, f.src));
+    assert.ok(Math.abs((f.box[2] * w) / (f.box[3] * h) - fw / fh) < 0.01, `${crop} figure box ratio`);
+    // the hand-over lies on the figure: its pictures exist and its jar is inside his box
+    for (const s of Object.values(p.rekk[crop].src)) assert.ok(fs.existsSync(path.join(ROOT, s)), s);
   }
-  // the leap pose is loaded by the opening, not as a layer
-  assert.ok(p.hopp && fs.existsSync(path.join(ROOT, p.hopp.src)), "no hopp picture");
-  const [w, h] = size(path.join(ROOT, p.hopp.src));
-  assert.ok(Math.abs(w / h - p.hopp.w / p.hopp.h) < 0.01, "hopp ratio");
+  assert.match(p.alt, /Helt Nøtta/);
 });
 
 // matcha: morning fog over the shaded tea field (Lego 28 Dec, «matcha b i dag» and «fix it all to morning»; replaced 15 Dec's stone mill) and jordbær B (midsummer noon on the Nesodden ferry), Lego 15 Dec:

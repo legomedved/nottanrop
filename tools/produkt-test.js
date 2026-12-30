@@ -180,13 +180,13 @@ function check(name, ok, detail) {
   const restState = () => {
     const st = document.querySelector(".nan-pu-stage"); const q = (id) => st && st.querySelector('[data-lag="' + id + '"]');
     const m = (n) => { if (!n) return null; const t = new DOMMatrixReadOnly(getComputedStyle(n).transform); return [t.e, t.f, t.a]; };
-    return { fjord: m(q("fjordplate")), helt: m(q("heltnotta")), glass: m(q("glass")), rest: (window.NanProduktunivers.hvile || {}).fjordplate || null,
-      loose: st ? st.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp").length : -1,
-      heltOp: q("heltnotta") ? +getComputedStyle(q("heltnotta")).opacity : null, greinOp: q("grein") ? +getComputedStyle(q("grein")).opacity : null, layers: st ? st.querySelectorAll("[data-lag]").length : 0 };
+    return { helt: m(q("heltnotta")), glass: m(q("glass")),
+      loose: st ? st.querySelectorAll(".nan-pu-agn, .nan-pu-mandel").length : -1, knapp: !!document.querySelector(".nan-pu-rekk"),
+      heltOp: q("heltnotta") ? +getComputedStyle(q("heltnotta")).opacity : null, skyggeOp: q("skygge") ? +getComputedStyle(q("skygge")).opacity : null, layers: st ? st.querySelectorAll("[data-lag]").length : 0 };
   };
-  // a hero baked into one picture (Cashewdrøm, Sunntella) has no loose plates to register: one layer, nothing loose, is its rest
-  const atRest = (r) => r.layers === 1 ? !r.fjord && !r.glass && r.loose === 0 : r.fjord && r.rest && Math.abs(r.fjord[0] - r.rest[0]) <= 3 && Math.abs(r.fjord[1] - r.rest[1]) <= 3
-    && r.helt && Math.abs(r.helt[0]) < 0.5 && Math.abs(r.helt[1]) < 0.5 && r.glass && Math.abs(r.glass[2] - 1) < 0.01;
+  // at rest: Helt Nøtta's own layer (where the scene has one) stands untransformed and shown, his shadow under him, nothing loose
+  const atRest = (r) => r.layers > 0 && r.loose === 0 && (r.helt === null || Math.abs(r.helt[0]) < 0.5 && Math.abs(r.helt[1]) < 0.5 && Math.abs(r.helt[2] - 1) < 0.01 && r.heltOp === 1 && r.skyggeOp === 1)
+    && (r.glass === null || Math.abs(r.glass[2] - 1) < 0.01);
   if (!urlArg) {
     // reduced motion: the final frame at once
     let ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
@@ -198,18 +198,18 @@ function check(name, ok, detail) {
     // full motion: everything in register by 4 s, nothing loose
     ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
     p = await ctx.newPage(); await p.goto(page(SLUG), { waitUntil: "load" });
-    await p.waitForTimeout(900);
+    await p.waitForTimeout(600);
     const mid = await p.evaluate(restState);
     const harAapning = await p.evaluate(() => !!window.NanProduktunivers.produkter[window.__SLUG].aapning);
-    if (harAapning) check("opening: something is moving at 0.9 s", mid.loose > 0 || !atRest(mid), mid);
-    if (harAapning) check("opening: the branch waits empty at 0.9 s (Helt Nøtta not yet landed)", mid.greinOp === 1 && mid.heltOp === 0, mid);
+    if (harAapning) check("opening: something is moving at 0.6 s", mid.loose > 0 || !atRest(mid), mid);
+    if (harAapning) check("opening: Helt Nøtta not yet on his feet at 0.6 s, and no hand-over button before he is", (mid.heltOp === 0 || Math.abs(mid.helt[0]) > 1) && !mid.knapp, mid);
     else check("opening: none yet, so the final frame at once", atRest(mid) && mid.loose === 0, mid);
     await p.screenshot({ path: path.join(out, "pu-aapning-0900.png") });
-    await p.waitForTimeout(3100);
+    await p.waitForTimeout(3400);
     r = await p.evaluate(restState);
     check("opening: plates in register by 4 s", atRest(r), r);
     check("opening: chaff gone by 4 s", r.loose === 0, r);
-    check("opening: Helt Nøtta standing on the branch by 4 s", r.heltOp === 1 && r.greinOp === 1, r);
+    if (harAapning) check("opening: Helt Nøtta stands, with the hand-over ready, by 4 s", r.heltOp === 1 && r.skyggeOp === 1 && r.knapp, r);
     await ctx.close();
     // resize mid-animation: snap to the mobile final frame
     ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });

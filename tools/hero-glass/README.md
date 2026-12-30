@@ -92,10 +92,12 @@ Rekkefølge: `scene.py` (rom + han + bord, lett riso), `bygg.py` (lagene), `eksp
 - 80 px er lagt til øverst, bak menyen, så ørene går klar. Telefonen er et utsnitt av samme bord.
 - Kappen i Sunntella-rødt og off-white, aldri mot rosa (det er jordbær).
 
-### rekk/mandelykke/: Mandelykke (skisse, 30. des 2026)
+### rekk/mandelykke/: Mandelykke (på staging, 30. des 2026)
 
 Tegningen av ham: Canva `MAHfN5OijYA`, `DAHfKNjli68` side 10, eksporteres 1536 px som `b0.png` (side 9 er den første, sammenkrøpne). Etiketten er 230 g drypp: `glassbilde.py mandelykke --g 230 --bredde 1400 --stil drypp --lokk svart --uten-skygge`.
-Rekkefølge fra rota: `rom.py <mappe>` (kjøkkenet uten ham og glasset), så `skisse.py` i mappa. Han, skyggen, armen (15 tegninger, beveges fra skulderen), kappen og det rene glasset er egne lag, så han kan hoppe inn i ett stykke.
+Rekkefølge: hent de gamle lagene fra git (`git archive eaab93c assets/produktunivers/mandelykke | tar -x -C <lag>`), `LAG=<lag> rom.py <mappe>` (kjøkkenet uten ham og glasset, med mer himmel øverst så ørene går klar av menyen), så `bygg.py` og `eksport.py` i mappa. `fjes.py` er blunket og smilet.
+Scenen er tre lag: rommet, skyggen og Helt Nøtta. Derfor kan han hoppe inn (`sprang` i `src/aapninger.js`), og fem mandler faller ned i glasset etter ham. Rekk-lagene lastes og knappen kommer først når han står. På nettbrett har scenen eget utsnitt (`tablet.fokus`) og et oransje slør bak teksten.
+Nytt glass senere: bytt etikettbildet, kjør `bygg.py` og `eksport.py`.
 Merket sitter i pelsen med `rekk/merke_pels.py`: samme låste merke fra `merke.py`, bøyd etter brystet, med pels over kanten.
 
 ### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)

@@ -91,12 +91,12 @@ export function mountHero(section, cfg, opts) {
     api.rekk = cfg.rekk && cfg.rekk[api.crop] ? monterRekk(section, stage, api.plate, cfg.rekk, api.crop, BASE()) : null;
     if (api.rekk) sideInne().then(api.rekk.last);
   };
-  api.ready.then(rekk);
   const aapning = !api.reduce && window.gsap && cfg.aapning && AAPNINGER[cfg.aapning];
   if (aapning) {
-    api.tl = aapning(stage, api.layers, cfg, { base: BASE() });
+    // the hand-over's layers lie still on the plate, so they wait until the opening has put him on his feet
+    api.tl = aapning(stage, api.layers, cfg, { base: BASE(), crop: naa, ferdig: () => { api.tl = null; rekk(); } });
     api.ready.then(() => { if (api.tl) api.tl.play(); });
-  } else finalFrame(api.layers, cfg);
+  } else { finalFrame(api.layers, cfg); api.ready.then(rekk); }
   // the hero can grow after mount (the shop's size buttons arrive later, fonts swap): keep the plate covering the stage
   if (window.ResizeObserver) {
     let sist = [stage.clientWidth, stage.clientHeight];
@@ -108,12 +108,14 @@ export function mountHero(section, cfg, opts) {
   }
   // a resize stops the opening and shows the final frame for the new size
   window.addEventListener("resize", () => {
-    if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp")); ryddLost(stage); }
+    const avbrutt = !!api.tl;
+    if (avbrutt) { api.tl.kill(); api.tl = null; window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel")); ryddLost(stage); }
     const ny = crop();
     if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; if (api.rekk) rekk(); }
     else { legg(stage, api.plate, cfg, ny); if (api.rekk) api.rekk.legg(); }
     if (window.gsap) window.gsap.set(Object.values(api.layers), { clearProps: "transform,opacity" });
     finalFrame(api.layers, cfg);
+    if (avbrutt) rekk();
     heroBlekk(section, cfg);
   });
   return api;

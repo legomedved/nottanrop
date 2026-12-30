@@ -2,6 +2,8 @@
    picture per crop for the Nøtteverden film's kitchen shot: assets/notteverden-film/nan-film-kjokken-{desktop,mobil}.{avif,webp}.
    The sky behind the window is the product hero's CSS gradient (src/produktunivers.css), so it is painted behind the layers.
    Renders at the plate's native size (the room picture's own pixels), so nothing is resampled twice.
+   30 Dec 2026: the hero's layers now include Helt Nøtta himself (src/produkter.js). To render the empty film kitchen again,
+   check out commit eaab93c first, where the room, window and jar were separate layers.
    Run: node tools/film-kjokken.js   (needs esbuild, playwright and python3 with Pillow) */
 const fs = require("fs"), path = require("path"), http = require("http"), { execFileSync } = require("child_process");
 const esbuild = require("esbuild");
