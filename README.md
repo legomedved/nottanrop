@@ -139,3 +139,16 @@ record it with `tools/film-opptak.js` to judge the pace.
 **Add a shot:** export its stills (AVIF + WebP, ≤200 KB, desktop 16:9 and mobile 9:16) into `assets/notteverden-film/`,
 add an entry to `SKUDD` with `inn` (how it arrives), `punkt` (the point the cut flies into) and `lag`, and keep the
 last entry the hero (`hero: true`). The coverage check fails if any frame shows paper or a box edge.
+
+## New Year hero (31 Dec 2026 – 2 Jan 2027)
+
+`webflow/nyttaar/nyttaar.js` dresses the live homepage hero (`hjem-hero.js`) for New Year: night falls, a drawn, silent firework
+parade runs Asker → Oslo → Nordstrand, and Helt Nøtta arrives with a postcard. Nothing is edited in Webflow's own hero.
+
+- **Dates:** on from 31 Dec 12:00 to 3 Jan 00:00 (Oslo time), decided at page load. `?nyttaar=1` shows it any day, `?nyttaar=0` never.
+- **Words:** `ORD` at the top of the script.
+- **Install:** homepage footer, after `hjem-hero.js`:
+  `<script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/webflow/nyttaar/nyttaar.js" defer></script>`. Remove it any time after 3 Jan.
+- **Art:** baked from the dusk hero by `tools/nyttaar-kunst.py`; no new illustrations.
+- **Checks:** `node tools/nyttaar-test.js <out-dir>` (staging page, local build). **Film:** `node tools/nyttaar-opptak.js <out-dir>`.
+- If the art or styles don't load, the normal hero stays. Reduced motion gets a still picture.

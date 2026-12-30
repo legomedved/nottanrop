@@ -1,0 +1,46 @@
+/* New Year hero: layers added by nyttaar.js on top of the live winter hero (hjem-hero.css). Nothing here applies without .ny */
+.ny .ny-sky,.ny .ny-land,.ny canvas.ny-vann{opacity:0;transition:opacity 1.6s ease}
+.ny.ny-natt .ny-sky,.ny.ny-natt .ny-land,.ny.ny-natt canvas.ny-vann{opacity:1}
+.ny.ny-straks *{transition:none!important}
+.ny-sky{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#1B1108 0,#250E1F calc(var(--hz) * .18),#31122A calc(var(--hz) * .55),#622553 calc(var(--hz) - 3rem),#7A2E68 var(--hz),#250E1F calc(var(--hz) + 9rem))}
+.ny .nt-stars{opacity:.8}
+canvas.ny-himmel{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.ny-land{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.ny-land img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+canvas.ny-vann{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:var(--ny-vann) center/100% 100% no-repeat;mask:var(--ny-vann) center/100% 100% no-repeat}
+.ny.ny-natt .nt-gren{filter:brightness(.8) saturate(.85);transition:filter 1.6s ease}
+.ny .nt-gren{transform-origin:100% 8%}
+.ny.ny-tom .nt-gren{background:url(img/gren-tom.webp) top/100% auto no-repeat;clip-path:none}
+
+/* Helt Nøtta in the air: .ny-helt is placed and turned by the script, .ny-kropp is mirrored when he looks left */
+.ny-helt{position:absolute;left:0;top:0;z-index:3;pointer-events:none;visibility:hidden;will-change:transform}
+.ny-kropp{position:absolute;inset:0;filter:drop-shadow(-5px 6px 0 rgba(27,17,8,.45))}
+.ny-kropp img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.ny-helt.er-venstre .ny-kropp{transform:scaleX(-1)}
+.ny-fart{position:absolute;right:88%;top:18%;width:75%;height:70%;overflow:visible;opacity:0}
+.ny-fart path{fill:#F5E0C6}
+.ny-smell{position:absolute;left:0;top:0;z-index:4;pointer-events:none;visibility:hidden;overflow:visible}
+
+/* the postcard: real type, never drawn into the picture. Its size follows --kw (card width) */
+.ny-kort{position:absolute;width:var(--kw);height:calc(var(--kw) * .66);background:#FBF7F3;color:#5A3A1C;
+  border:max(1.5px,calc(var(--kw) * .008)) solid #1B1108;border-radius:calc(var(--kw) * .012);box-shadow:calc(var(--kw) * .018) calc(var(--kw) * .022) 0 #E23C2E;
+  left:91%;top:-8%;rotate:5deg}
+.er-venstre .ny-kort{left:auto;right:91%;rotate:-4deg}
+.ny-kort::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle,#F5E0C6 1px,transparent 1.4px) 0 0/5px 5px;-webkit-mask:linear-gradient(315deg,#000,transparent 60%);mask:linear-gradient(315deg,#000,transparent 60%)}
+.ny-tekst{position:absolute;left:7%;top:9%;width:66%;font:700 max(12.5px,calc(var(--kw) * .083))/1.12 Recoleta,Fraunces,Georgia,serif;letter-spacing:-.01em}
+.ny-tekst span{display:block}
+.ny-tekst span+span{margin-top:.35em;color:#B43024}
+.ny-hilsen{position:absolute;left:7%;bottom:8%;font:400 max(12px,calc(var(--kw) * .05))/1.2 "DM Sans",system-ui,sans-serif}
+.ny-merke{position:absolute;right:6%;top:8%;width:19%;aspect-ratio:3/4;display:grid;place-items:center;background:#FFE4D4;outline:max(1px,calc(var(--kw) * .006)) dotted #5A3A1C;outline-offset:1px}
+.ny-merke img{height:78%;width:auto}
+/* a vector, in its own units: the site lifts HTML text under 12 px, which would burst the ring */
+.ny-stempel{position:absolute;right:7%;top:42%;width:28%;aspect-ratio:1;rotate:-14deg;opacity:.8;overflow:visible}
+.ny-stempel circle{fill:none;stroke:#1B1108;stroke-width:2.6}
+.ny-stempel text{font:700 15px "Space Mono",monospace;text-anchor:middle;fill:#1B1108}
+
+.ny-pause{position:absolute;z-index:8;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--hz) + 1.1rem);min-height:44px;padding:.6rem 1.1rem;border:2px solid #F5E0C6;border-radius:999px;
+  background:#31122A;color:#F5E0C6;font:700 .75rem/1 "Space Mono",Dmmono,monospace;letter-spacing:.06em;cursor:pointer}
+.ny-pause:hover{background:#5A3A1C}
+.ny-pause:focus-visible{outline:3px solid #FFA169;outline-offset:3px}
+@media (max-width:767px){.ny-pause{top:calc(var(--hz) - 4.4rem)}}
