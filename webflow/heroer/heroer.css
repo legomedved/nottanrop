@@ -41,10 +41,8 @@
 .hb-seddel a:is(:hover,:focus-visible) i{background:var(--or)}
 .hp-bord a:focus-visible,.hb a:focus-visible{outline:3px solid var(--or);outline-offset:4px}
 
-/* Anchors above the cards: Webflow's smooth scroll ignores scroll-margin, so the anchor itself sits higher.
-   Webflow moves focus to the anchor after the jump, which lights up the chosen card. */
+/* Anchors above the cards: Webflow's smooth scroll ignores scroll-margin, so the anchor itself sits higher. */
 .hb-anker{position:absolute;top:-7rem;left:0;width:1px;height:1px;outline:0;pointer-events:none}
-.section-enkel_card:has(>.hb-anker:focus){box-shadow:.55rem .55rem 0 #ff7a2a}
 
 @media(max-width:991px){.hp-stempel{display:none}.hb{grid-template-columns:1fr;width:min(44rem,100% - 4rem);gap:1rem}}
 @media(max-width:767px){
