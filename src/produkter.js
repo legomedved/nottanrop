@@ -164,9 +164,9 @@ export const PRODUKTER = {
     // manual 7.5). One scene per crop, all baked in. Art and scripts: tools/hero-glass/rekk/cashewdrom/
     rekk: {
       navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
-      desktop: { ark: [54.217, 37.163, 12.444, 23.766], rent: [54.285, 37.406, 9.359, 18.341], kappe: [60.868, 49.42, 26.806, 21.6], rute: [235, 376],
+      desktop: { ark: [54.217, 37.163, 12.444, 23.766], rent: [54.285, 37.406, 9.359, 18.341], kappe: [61.007, 49.42, 26.667, 21.6], rute: [235, 376],
         src: { ark: C + "rekk-ark-desktop.avif", rent: C + "rekk-rent-desktop.avif", kappe: C + "rekk-kappe-desktop.avif" } },
-      mobil: { ark: [0.134, 40.523, 33.308, 25.915], rent: [0.316, 40.788, 25.049, 19.999], kappe: [17.952, 53.881, 71.676, 23.609], rute: [257, 411],
+      mobil: { ark: [0.134, 40.523, 33.308, 25.915], rent: [0.316, 40.788, 25.049, 19.999], kappe: [18.351, 53.881, 71.277, 23.609], rute: [257, 411],
         src: { ark: C + "rekk-ark-mobil.avif", rent: C + "rekk-rent-mobil.avif", kappe: C + "rekk-kappe-mobil.avif" } },
     },
     format: { desktop: 2880 / 2412, mobil: 752 / 1546 },

@@ -1,9 +1,9 @@
-"""Cashewdrøm: the new kitchen (N0.npy from mobel.py) joined to the long wall, then a light riso print pass by the brand manual 7.5.
-Order: rom.py, forste.py, figur.py, mobel.py, scene.py, trykk.py, bygg.py, eksport.py. Writes S.png (2880 x 2412) and vern.npy."""
+"""Cashewdrøm: the new kitchen (Nf.npy from form.py) joined to the long wall, then a light riso print pass by the brand manual 7.5.
+Order: rom.py, forste.py, figur.py, mobel.py, form.py, scene.py, trykk.py, bygg.py, eksport.py. Writes S.png (2880 x 2412) and vern.npy."""
 import cv2,numpy as np
 from PIL import Image
 G=lambda v,s:cv2.GaussianBlur(v,(0,0),s);Lw=np.float32([.3,.59,.11]);X0=1272
-O=np.load('D.npy').astype(np.float32);k=np.load('N0.npy').astype(np.float32);fw=np.load('fw.npy').astype(np.float32);H,W=O.shape[:2];w=W-X0
+O=np.load('D.npy').astype(np.float32);k=np.load('Nf.npy').astype(np.float32);fw=np.load('ff.npy').astype(np.float32);H,W=O.shape[:2];w=W-X0
 # the smudge beside his foot: the same drawer's clean wood from further right, and a soft shadow of the foot instead
 m=np.zeros((H,w),np.float32);cv2.fillPoly(m,[np.int32([(600,1850),(700,1845),(775,1870),(775,1960),(745,2045),(640,2050),(580,2005),(560,1990)])],1.);m=G(m,5)*(1-np.clip(G(cv2.dilate((fw>.4).astype(np.uint8),np.ones((9,9))).astype(np.float32),1.5),0,1));m=m[...,None]
 k=k*(1-m)+np.roll(k,-125,1)*m;sk=G(np.roll(fw,(16,20),(0,1)),13)*(1-np.clip(fw*1.2,0,1));yy=np.mgrid[:H,:w][0];sk=(sk*(yy>1800)*.42)[...,None];k=k*(1-sk)+np.float32([48,24,14])*sk

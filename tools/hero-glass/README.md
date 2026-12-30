@@ -78,7 +78,7 @@ Lego: «yes hes lovely, a little riso here and there in the full image», og om 
 
 Kjøkkenet er tegnet på nytt (Canva `MAHfNIKBz7A`): rolig vegg, frittstående skap med brune vegger inni, eget vindu, benk med ekte skuffer. Helt Nøtta er den godkjente tegningen (Canva `MAHfMw_8GKw`), lagt inn på samme sted.
 
-Rekkefølge: `plate.py`, `rom.py` (leser de gamle lagene: hent dem fra commit 1b0ce92), `forste.py`, `figur.py` (klipper ham ut), `mobel.py` (legger ham på det nye kjøkkenet), `scene.py` (én vegg, riso), glasset med `glassbilde.py cashewdrom --stil marked` og `trykkglass.trykk` (`j0.png` trykt, `j1.png` rent), `trykk.py`, `bygg.py`, `eksport.py`.
+Rekkefølge: `plate.py`, `rom.py` (leser de gamle lagene: hent dem fra commit 1b0ce92), `forste.py`, `figur.py` (klipper ham ut), `mobel.py` (legger ham på det nye kjøkkenet), `form.py` (kropp og lys: ved siden av de andre heltene var han for menneskelig, så slankere arm og bein, lavere mage, lys fra øvre venstre med blekkstrøk i pelsen), `scene.py` (én vegg, riso), glasset med `glassbilde.py cashewdrom --stil marked` og `trykkglass.trykk` (`j0.png` trykt, `j1.png` rent), `trykk.py`, `bygg.py`, `eksport.py`.
 
 Riso over hele bildet, lett nivå etter merkevaremanualen 7.5: korn 6 % likt over alt, runde 45°-prikker på 4,9 px (ved 1080) bare i møblenes skygger, én fargeplate 1,5 px ned mot høyre. Ikke på ansiktet, etiketten eller veggen bak teksten. Lego har ikke låst nivået i manualen ennå.
 

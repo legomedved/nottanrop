@@ -1,5 +1,5 @@
 """Cashewdrøm: the hand-over as layers over S.png (scene.py). Working frame: the crop (1330,620) + 1500 px at 1536.
-In the folder: S.png, W.npy, fw.npy, jt.png and j1.png (trykk.py). The phone's plate is a straight crop of the desktop plate, so one build
+In the folder: S.png, Wf.npy, ff.npy, jt.png and j1.png (trykk.py). The phone's plate is a straight crop of the desktop plate, so one build
 serves both. Run: python3 bygg.py, then eksport.py."""
 import sys,json,os,cv2,numpy as np
 R0=os.environ.get('REPO','/home/user/nottanrop')+'/tools/hero-glass';sys.path[:0]=[R0,R0+'/rekk']
@@ -13,7 +13,7 @@ s1=lambda x,lo,hi:np.clip((x-lo)/(hi-lo),0,1)
 poly=lambda p,s=1.:G(cv2.resize(cv2.fillPoly(np.zeros((N*2,N*2),np.uint8),[np.int32(np.float32(k)*2) for k in p],255),(N,N),interpolation=cv2.INTER_AREA).astype(np.float32),s)/255
 PL=np.asarray(Image.open('S.png').convert('RGB')).astype(np.float32);a=cv2.resize(PL[OY:OY+1500,OX:OX+1500],(N,N),interpolation=cv2.INTER_CUBIC);a0=a.copy()
 # he was traced in the old drawing; W says where each pixel of the new plate was there
-X0=1272;px_,py_=xx/q+OX-X0,yy/q+OY;WW=cv2.remap(np.load('W.npy'),px_,py_,cv2.INTER_LINEAR);VX,VY=((WW[...,0]+X0-OX)*q).astype(np.float32),((WW[...,1]-OY)*q).astype(np.float32);FW=cv2.remap(np.load('fw.npy').astype(np.float32),px_,py_,cv2.INTER_LINEAR)
+X0=1272;px_,py_=xx/q+OX-X0,yy/q+OY;WW=cv2.remap(np.load('Wf.npy'),px_,py_,cv2.INTER_LINEAR);VX,VY=((WW[...,0]+X0-OX)*q).astype(np.float32),((WW[...,1]-OY)*q).astype(np.float32);FW=cv2.remap(np.load('ff.npy').astype(np.float32),px_,py_,cv2.INTER_LINEAR)
 poly0=poly;poly=lambda p,s=1.:cv2.remap(poly0(p,s),VX,VY,cv2.INTER_LINEAR)
 def pkt(x,y):
     j=np.argmin((VX-x)**2+(VY-y)**2+((VX-xx)**2+(VY-yy)**2)*1e-6);return float(j%N),float(j//N)
