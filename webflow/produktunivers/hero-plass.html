@@ -5,12 +5,13 @@
 A='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@__SHA__/assets/produktunivers/',
 M={'mandelykke':'mandelykke/nan-hero-mandelykke-rom','sunntella':'sunntella/nan-hero-sunntella-rom','cashewdrom':'cashewdrom/nan-hero-cashewdrom-rom','pistasjel':'pistasjel/nan-hero-pistasjel-svaberg','cashewdrom-med-matcha':'cashewdrom-med-matcha/nan-hero-matcha-morgentaake','cashewdrom-med-jordbaer':'cashewdrom-med-jordbaer/nan-hero-jordbaer-ferje'};
 if(!M[s]||w.NAN_PU_PAA===false||!(w.NAN_PU_PAA===true||/\.webflow\.io$/.test(l.hostname)))return;
-h.classList.add('nan-pu-plass');
+h.classList.add('nan-pu-plass','nan-pu-kurv','nan-pu-'+s);
 var p=document.createElement('link');p.rel='preload';p.as='image';p.setAttribute('fetchpriority','high');
 if(matchMedia('(max-width: 767px)').matches){p.type='image/avif';p.href=A+M[s]+'-mobil.avif'}
 else{p.setAttribute('imagesrcset',A+M[s]+'-desktop.webp 1x, '+A+M[s]+'-desktop-2x.webp 2x');p.href=A+M[s]+'-desktop.webp'}
 document.head.appendChild(p);
-addEventListener('load',function(){setTimeout(function(){if(!document.querySelector('.nan-pu'))h.classList.remove('nan-pu-plass')},4000)})})();
+addEventListener('load',function(){setTimeout(function(){if(!document.querySelector('.nan-pu'))h.classList.remove('nan-pu-plass')},4000);
+setTimeout(function(){if(!document.querySelector('.section-produkt-hero .nan-kjop'))h.classList.remove('nan-pu-kurv')},6000)})})();
 </script>
 <style>
 .nan-pu-plass .section-produkt-hero_media{display:none}
@@ -22,4 +23,24 @@ addEventListener('load',function(){setTimeout(function(){if(!document.querySelec
 .nan-pu-plass .section-produkt-hero:not(.nan-pu)::before{content:"";display:block;position:static;height:min(56svh,500px);background:none}
 .nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_container{padding-top:32px}
 .nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_text{max-width:none}}
+/* The buy box (handlekurv.js) and the breadcrumb come after first paint: hold their room, so the scene does not move. Heights
+   measured 30 Dec 2026 for the sizes on sale then; a jar that gets more sizes wraps earlier: measure again. */
+.nan-pu-kurv{--kj:calc(36px + 11.72rem);--sm:calc(1px + 2.21rem)}
+@media (max-width:1460px){.nan-pu-kurv{--kj:226.4px}}
+@media (max-width:1115px){.nan-pu-kurv{--kj:245.9px}}
+@media (max-width:1067px){.nan-pu-kurv.nan-pu-mandelykke{--kj:314.5px}}
+@media (min-width:768px) and (max-width:974px){.nan-pu-kurv.nan-pu-cashewdrom-med-matcha,.nan-pu-kurv.nan-pu-cashewdrom-med-jordbaer{--sm:56.7px}}
+@media (max-width:875px){.nan-pu-kurv{--kj:306.7px}.nan-pu-kurv.nan-pu-mandelykke{--kj:375.3px}}
+@media (min-width:768px) and (max-width:815px){.nan-pu-kurv.nan-pu-cashewdrom{--kj:375.3px;--sm:56.7px}}
+@media (max-width:767px){.nan-pu-kurv{--kj:231.5px}}
+@media (max-width:437px){.nan-pu-kurv{--kj:250.9px}}
+@media (max-width:425px){.nan-pu-kurv.nan-pu-mandelykke{--kj:319.6px}}
+@media (max-width:347px){.nan-pu-kurv{--kj:311.7px}.nan-pu-kurv.nan-pu-mandelykke{--kj:380.4px}}
+.nan-pu-kurv .section-produkt-hero_actions:not(:has(.nan-kjop)){flex-direction:column;align-items:flex-start;gap:1.4rem}
+.nan-pu-kurv .section-produkt-hero_actions:not(:has(.nan-kjop))::before{content:"";flex:none;height:var(--kj)}
+.nan-pu-kurv .section-produkt-hero_button,.nan-pu-kurv .section-produkt-hero_note{display:none!important}
+/* the drip's room under the hero (webflow/site/drips.js, --nan-drip-h), until that script adds it as padding */
+.nan-pu-plass .section-produkt-hero:not(.nan-drips)::after{content:"";display:block;height:clamp(64px,9.77vw,190px)}
+.nan-pu-plass .section-produkt-hero_drip{display:none!important}
+.nan-pu-kurv .section-produkt-hero_text:not(:has(.nan-smuler))::before{content:"";display:block;height:var(--sm)}
 </style>
