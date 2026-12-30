@@ -10,7 +10,7 @@ let feil = 0; const check = (n, ok, d) => { console.log((ok ? "ok   " : "FAIL ")
   const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(new URL(q.url, "http://x").pathname)); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { "content-type": TYPE[path.extname(f)] || "application/octet-stream" }); r.end(b); }); });
   await new Promise((r) => srv.listen(0, r));
   const url = arg("--url") || "http://localhost:" + srv.address().port + "/prototype/produktunivers.html?p=" + slug;
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ["--disable-web-security"] }); // the test reads the canvases; on the live page their pictures come from the CDN
   const side = async (o, treg) => {
     const c = await b.newContext(o), p = await c.newPage(); p.feil = []; p.bedt = [];
     p.on("pageerror", (e) => { if (!/website-files\.com\/[^ ]*\/js\/|webflow\.[a-z0-9.]*\.js/.test(e.stack || "")) p.feil.push(e.message); });
@@ -26,7 +26,7 @@ let feil = 0; const check = (n, ok, d) => { console.log((ok ? "ok   " : "FAIL ")
   const ute = (s) => s.trykt === "true" && s.ark && s.rent && s.kappe, hjemme = (s) => s.trykt === "false" && !s.ark && !s.rent && !s.kappe;
   const til = async (p, f, ms = 4000) => { let s; for (let t = 0; t < ms; t += 120) { s = await naa(p); if (f(s)) return s; await p.waitForTimeout(120); } return s; };
   const lagInne = (p) => p.waitForFunction(() => { const c = document.querySelector('[data-rekk="kappe"]'); return c && c.width !== 300; }, null, { timeout: 20000 });
-  const foto = async (p, n) => { const h = await p.$(".section-produkt-hero"); await p.screenshot({ path: path.join(ut, n + ".png") }); };
+  const foto = async (p, n) => { await p.waitForTimeout(900); await p.screenshot({ path: path.join(ut, n + ".png") }); };
 
   await Promise.all([
     (async () => { const p = await side({ viewport: { width: 1440, height: 900 } }); await lagInne(p); await p.mouse.move(5, 895);
