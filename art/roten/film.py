@@ -26,7 +26,7 @@ def shifts():
 def seat(n,e=None):
     """he follows the root: sideways with it, and turning a little with it"""
     d=surge(n);f=lambda y:np.mean([rootx(np.clip(y+e,0,1590))[0] for e in(-160,-80,0,80,160)]);x=f(1130+d)-f(1130);a=np.degrees(np.arctan2(f(1330+d)-f(930+d),400)-np.arctan2(f(1330)-f(930),400))
-    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-26*k,K.AT[1]+d),K.TH+np.clip(a,-14,14)*.7*(1-k)-15*k)
+    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k,K.AT[1]+d),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k)
 REST0={k:K.Seat().out(v[1]) for k,v in K.J.items()}
 PH=dict(near=.25,far=.25,arm=.75,leg=.75)                        # the two pairs that move together
 def feet(n):
@@ -39,7 +39,7 @@ def feet(n):
         if d>=0:                                                 # the last short steps: down from the approved pose
             q=np.clip(d/158,0,1);t={'near':ss(0,.72,q),'far':ss(.3,1,q),'arm':ss(.28,1,q),'leg':ss(.24,.96,q)}[k];r=(t-q)*158;up=26*np.sin(np.pi*t)
         elif d>-STRIDE*.25: r*=np.clip(-d/(STRIDE*.25),0,1);up*=np.clip(-d/(STRIDE*.25),0,1)
-        y=p[1]+d+r;x0,r0=rootx(np.clip(p[1],0,1600));x1,r1=rootx(np.clip(y,0,1600));o[k]=np.array([x1+(p[0]-x0)*r1/r0-up,y])
+        y=p[1]+d+r+(t*18 if d>=0 and k in('leg','far') else 0);x0,r0=rootx(np.clip(p[1],0,1600));x1,r1=rootx(np.clip(y,0,1600));o[k]=np.array([x1+(p[0]-x0)*r1/r0-up+({'leg':34,'far':10}.get(k,0)*t if d>=0 else 0),y])      # the hind feet land where the legs reach, so the ankles keep their shape
     return o
 # ---------- the far paw at the nut ----------
 TIP=(NUT[0]+50,NUT[1]-50)
@@ -97,7 +97,7 @@ def hero(im,L,I):
         ch=(np.abs(im-was).max(2)>.5).astype(np.float32);im=lay(im,R.nut(im,g,L,I),ch) if ch.any() else im;return earth(im,cover(n),L,I,g)
     return K.climber(im,L,I,seat=s,between=between,**kw)
 def frame(job):
-    n,out=job;R.NOW=n;R.frame((n,out));k=float(ss(DARK+1,DARK+6,n)*(1-ss(NF-6,NF+2,n)))
+    n,out=job;R.NOW=n;R.frame((n,out));k=float(ss(DARK+1,DARK+6,n)*(1-ss(NF-8,NF-.5,n)))
     if k>0:                                                      # one breath of night between two rounds
         p=f'{out}/{n:03d}.png';im=cv2.imread(p).astype(np.float32);cv2.imwrite(p,np.clip(im*(1-.9*k)+np.float32([26,14,9])*.9*k,0,255).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1])
 def start():
