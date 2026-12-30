@@ -42,3 +42,15 @@ paw that grips it, and the stretched arm for the interaction. It replaces `hold.
 - The label is always our own file, never the generated one.
 - `gamle-etiketter.js` needs only the *size* of `out/nan-etikett-v8-<id>-<g>g.png`. Without the scenes from Drive, a blank
   picture of that size is enough (230 g: 2156 × 991 px).
+
+## rekk/: Helt Nøtta rekker glasset (skisse, ikke i `src/` ennå)
+
+Kilder i Canva: `DAHfKNjli68` (side 1 = p2, 2 = p0, 3 = p1, 4 = p3, 5 = p4, eksporteres 1536 px) og etiketten `DAHHbY29ONs` side 6.
+Tegningene ligger ikke i repoet, fordi det må holde seg under 50 MB. Skriptene kjøres fra en arbeidsmappe med `p0..p4.png` og `g1.webp`:
+
+1. `etikett.py` lager Jordbær-etiketten av den trykte Cashewdrøm-etiketten.
+2. `faser.py`, `hull.py` legger tegningene over hverandre og finner glassets åpning.
+3. `mellom.py` lager 15 bilder. Glasset beveger seg jevnt; hånden byttes med rene kutt, aldri overtoning (det gir to tomler).
+4. `plate.py`, `kappe.py`, `lapp.py` lager platen, kappen i produktfarge, benken og vaffelen.
+5. `ut.py` (med `albue.py`) baker hvilebildet og pakker arket. Hvert bilde må også dekke hvilestillingen under.
+6. `pakk.py` skriver AVIF. `skisse.html` er den spillbare skissen, `skudd.js` prøver mus, trykk, tastatur og redusert bevegelse.

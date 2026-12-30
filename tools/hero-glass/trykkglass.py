@@ -20,8 +20,10 @@ def _glatt(rng, h, w, s):
     return n / n.std()
 
 
-def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=False):
-    """rent=True: the clean jar on the same outline and in the same box, so the print can fade off it"""
+def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=False, etikett=None, gleam=(.115, .14)):
+    """rent=True: the clean jar on the same outline and in the same box, so the print can fade off it
+    etikett: the label's top and foot as shares of the jar's height (measured from the render if left out)
+    gleam: where the flat gleam runs, as shares of the width; keep it off the label's lettering"""
     S = 3                                           # drawn at 3x, printed down
     im = render.convert("RGBA")
     W = bredde * S; im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
@@ -49,6 +51,7 @@ def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=Fa
     # the spread itself prints in the jar's own inks only (no camel or orange in the shadows above and below the label)
     kol2 = rgb[:, B // 2 - W // 5:B // 2 + W // 5]; pap = ((kol2.max(-1) - kol2.min(-1) < 40) & (kol2.mean(-1) > 150)).mean(1) > .5
     et = np.nonzero(pap)[0]; e0, e1 = et.min() - round(W * .068), et.max() + round(W * .068)
+    if etikett: e0, e1 = (round(y0 + (y1 - y0) * v) for v in etikett)
     d[:e0, :, 3:6] = 1e9; d[e1:, :, 3:6] = 1e9
     # on the label one accent ink prints solid: the render's gloss must not split the band, the drips or the name in tones
     d[e0:e1, :, 6] = 1e9; d[e0:e1, :, 8:] = 1e9
@@ -64,7 +67,7 @@ def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=Fa
     ut[L & (Y > y0 + lh * .15) & (Y < y0 + lh * .2) & (X > .05) & (X < .95)] = (90, 58, 28)
     # glass: two flat gleams on the left, over label and spread alike
     G = (Y >= lokk) & sil
-    g1 = G & (X + vob > .115) & (X + vob < .14) & (Y > lokk + lh * .55) & (Y < y1 - lh * .9)
+    g1 = G & (X + vob > gleam[0]) & (X + vob < gleam[1]) & (Y > lokk + lh * .55) & (Y < y1 - lh * .9)
     ut[g1] = (255, 246, 228)
 
     # shadow side: 45° dots that grow towards the right edge and the foot, light from the upper left
@@ -74,7 +77,7 @@ def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=Fa
     P = prikk * S; t = np.pi / 4; yy, xx = np.mgrid[0:H, 0:B].astype(np.float32)
     u = (xx * np.cos(t) + yy * np.sin(t)) / P; v = (-xx * np.sin(t) + yy * np.cos(t)) / P
     av = np.hypot(u - np.round(u), v - np.round(v)); r = np.sqrt(np.clip(skygge, 0, .8)) * .56
-    dekk = np.clip((r - av) * P * .7 + .5, 0, 1) * G * (skygge > .03)
+    dekk = np.clip((r - av) * P * .7 + .5, 0, 1) * G * (skygge > .03) * (ut.sum(-1) > 180)      # no dots on solid ink: they only roughen dark type and seals
     ut = ut * (1 - dekk[..., None] * .8) + np.array([90, 40, 34], np.float32) * dekk[..., None] * .8
 
     # riso: ink that did not take everywhere (small pinholes), then grain
