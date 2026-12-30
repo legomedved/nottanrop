@@ -58,3 +58,5 @@ Hånden på glasset skal være like stor som den på rekka (`HS` i `arm.py`). É
 5. `reg.py` legger tegningen over platen. `arm.py` klipper ut armen, tegner himmelen bak og lager 15 bilder.
 6. `ut.py` baker hvilebildet og pakker arket for desktop og mobil. Hvert bilde dekker også hvilestillingen.
 7. `skisse.html` er den spillbare skissen, `skudd.js` prøver mus, trykk, tastatur og redusert bevegelse.
+
+Bygd inn på produktsiden 30. des 2026: `src/rekk.js` spiller lagene, `cfg.rekk` i `src/produkter.js` har plasseringene (fra `info.json` som `ut.py` skriver), lagene heter `nan-hero-jordbaer-rekk-*`. Sjekk med `node tools/rekk-test.js <mappe>` (`--url` for staging).

@@ -23,6 +23,7 @@ import { PRODUKTER } from "./produkter.js";
 import { TIMER } from "./timer.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
+import { monterRekk } from "./rekk.js";
 import { pynt } from "./pynt.js";
 import { monterKlokke } from "./dagklokka.js";
 import { monterNotteklokka } from "./notteklokka.js";
@@ -74,6 +75,13 @@ export function mountHero(section, cfg, opts) {
   const first = bygg(stage, cfg, naa);
   const api = { stage, plate: first.plate, layers: first.layers, crop: naa, reduce: !!(opts && opts.reduce) };
   api.ready = Promise.race([first.loaded, new Promise((r) => setTimeout(r, VENT_MS))]);
+  // Helt Nøtta hands the jar over (cfg.rekk): its layers load once the scene and the page are in, so the first view never waits
+  const rekk = () => {
+    if (api.rekk) api.rekk.fjern();
+    api.rekk = cfg.rekk && cfg.rekk[api.crop] ? monterRekk(section, stage, api.plate, cfg.rekk, api.crop, BASE()) : null;
+    if (api.rekk) sideInne().then(api.rekk.last);
+  };
+  api.ready.then(rekk);
   const aapning = !api.reduce && window.gsap && cfg.aapning && AAPNINGER[cfg.aapning];
   if (aapning) {
     api.tl = aapning(stage, api.layers, cfg, { base: BASE() });
@@ -85,20 +93,28 @@ export function mountHero(section, cfg, opts) {
     new ResizeObserver(() => {
       const naaMaal = [stage.clientWidth, stage.clientHeight];
       if (Math.abs(naaMaal[0] - sist[0]) < 1 && Math.abs(naaMaal[1] - sist[1]) < 1) return;
-      sist = naaMaal; legg(stage, api.plate, cfg, api.crop);
+      sist = naaMaal; legg(stage, api.plate, cfg, api.crop); if (api.rekk) api.rekk.legg();
     }).observe(stage);
   }
   // a resize stops the opening and shows the final frame for the new size
   window.addEventListener("resize", () => {
     if (api.tl) { api.tl.kill(); api.tl = null; if (window.gsap) window.gsap.killTweensOf(stage.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp")); ryddLost(stage); }
     const ny = crop();
-    if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; }
-    else legg(stage, api.plate, cfg, ny);
+    if (ny !== naa) { naa = ny; api.crop = ny; const b = bygg(stage, cfg, ny); api.plate = b.plate; api.layers = b.layers; if (api.rekk) rekk(); }
+    else { legg(stage, api.plate, cfg, ny); if (api.rekk) api.rekk.legg(); }
     if (window.gsap) window.gsap.set(Object.values(api.layers), { clearProps: "transform,opacity" });
     finalFrame(api.layers, cfg);
     heroBlekk(section, cfg);
   });
   return api;
+}
+
+// the page has loaded and the browser has a quiet moment
+function sideInne() {
+  return new Promise((res) => {
+    const ro = () => (window.requestIdleCallback ? window.requestIdleCallback(res, { timeout: 2000 }) : setTimeout(res, 300));
+    if (document.readyState === "complete") ro(); else window.addEventListener("load", ro, { once: true });
+  });
 }
 
 function stil() { if (!document.getElementById("nan-pu-css")) { const s = el("style"); s.id = "nan-pu-css"; s.textContent = css; document.head.appendChild(s); } }

@@ -15,6 +15,11 @@
 .nan-pu .nan-pu-lag img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .nan-pu .nan-pu-lag--cover img { object-fit: cover; }
 .nan-pu .nan-pu-lag img.nan-pu-feil { visibility: hidden; }
+/* Helt Nøtta hands the jar over (src/rekk.js): drawings over the scene, and one button over jar and cape */
+.nan-pu .nan-pu-rekk-lag { position: absolute; z-index: 5; display: block; }
+.nan-pu .nan-pu-rekk { position: absolute; z-index: 3; margin: 0; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nan-pu .nan-pu-rekk[hidden] { display: none; }
+.nan-pu .nan-pu-rekk:focus-visible { outline: 3px solid #1b1108; outline-offset: -3px; box-shadow: inset 0 0 0 6px #fbf7f3; }
 .nan-pu .nan-pu-dis { position: absolute; inset: 0; z-index: 8; }
 .nan-pu .nan-pu-dis--meny { bottom: auto; height: 150px; }
 /* the menu over the scene, in the ink the jar's config names; the wordmark follows (the file is cream, the filter prints it brown) */

@@ -299,7 +299,16 @@ export const PRODUKTER = {
     // sketch B (midsummer noon on the Nesodden ferry, which only sails Nesoddtangen–Oslo), Lego 15 Dec: «jordbær b»; the
     // lid widened to the jar's diameter («better now»). Built like matcha: desktop outpainted to about 1.3:1 (sky and sea
     // to the left), mobile outpainted upward to open sky; the source's thin print border is cropped off before each
-    // outpaint, or it shows as a seam. Blank label until the final labels land. Mobile layers about 317 KB.
+    // outpaint, or it shows as a seam. 29 Dec (Lego): «Build it on staging»: the arm and
+    // hand redrawn, the real mark as an enamel badge, and today's 230 g jar with the drip label in strawberry.
+    // he hands the jar over (src/rekk.js). To change the glass or label: tools/hero-glass/rekk/
+    rekk: {
+      navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
+      desktop: { ark: [60.283, 40.141, 13.021, 22.604], rent: [60.409, 40.306, 9.295, 19.166], kappe: [73.958, 45.118, 25.417, 13.562], rute: [259, 346],
+        src: { ark: J + "rekk-ark-desktop.avif", rent: J + "rekk-rent-desktop.avif", kappe: J + "rekk-kappe-desktop.avif" } },
+      mobil: { ark: [16.111, 59.246, 27.46, 17.706], rent: [16.378, 59.375, 19.603, 15.013], kappe: [44.947, 63.151, 53.723, 10.675], rute: [206, 275],
+        src: { ark: J + "rekk-ark-mobil.avif", rent: J + "rekk-rent-mobil.avif", kappe: J + "rekk-kappe-mobil.avif" } },
+    },
     format: { desktop: 1600 / 1229, mobil: 752 / 1555 },
     fokus: { desktop: [100, 100], mobil: [50, 100] },
     lag: {
