@@ -8,7 +8,7 @@ const SKJERM = [['desktop', 1440, 900], ['nettbrett', 820, 1100], ['mobil', 390,
   await Promise.all(SIDER.flatMap(([slug, fil]) => SKJERM.map(async ([n, w, h]) => {
     const g = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     await g.goto('https://nottanrop-staging.webflow.io/' + slug, { waitUntil: 'load' }); await g.waitForTimeout(2500);
-    await g.addStyleTag({ content: les('heroer.css') + '[class*=consent-pro],[fs-consent-element],[class*=samtykke]{display:none!important}' });
+    await g.addStyleTag({ content: les('../../webflow/heroer/heroer.css') + '[class*=consent-pro],[fs-consent-element],[class*=samtykke]{display:none!important}' });
     const html = les(fil).replace(/img\/[\w-]+\.\w+/g, uri);
     const m = await g.evaluate(html => { const s = document.querySelector('h1').closest('section'); s.querySelector('.container').outerHTML = html;
       for (const e of document.querySelectorAll('body *')) if (getComputedStyle(e).position === 'fixed' && /ikke kjeks/.test(e.textContent)) e.style.display = 'none';
