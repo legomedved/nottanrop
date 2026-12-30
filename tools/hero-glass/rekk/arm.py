@@ -48,8 +48,15 @@ def himmel(under,fing):
 E0=np.float32([853,1173]);W0=np.float32([660,1100]);d=(W0-E0);L=np.hypot(*d);d/=L
 def vekt(x,y):
     u=np.clip(((x-E0[0])*d[0]+(y-E0[1])*d[1])/L,0,1);return u*u*(3-2*u)
+HS=.62                                                 # the hand, measured against the paw on the rail
+def liten(*v):
+    """hand smaller, eased in through the wrist; the line where the jar rests stays put"""
+    x,y=xx.copy(),yy.copy()
+    for _ in range(40):
+        u=np.clip((815-x)/165,0,1);w=u*u*(3-2*u)*np.clip((y-930)/40,0,1);X=672+(x-700)*HS;Y=1079+(y-1079)*HS;x,y=x+.6*(xx-(x+w*(X-x))),y+.6*(yy-(y+w*(Y-y)))
+    return [cv2.remap(q,x.astype(np.float32),y.astype(np.float32),cv2.INTER_AREA if 0 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE) for q in v]
 def T(t):
-    s=1+.25*t;v=np.deg2rad(-5.5*t);R=np.array([[np.cos(v),-np.sin(v)],[np.sin(v),np.cos(v)]])*s;c=np.array([570,1080.]);mv=np.array([-34,14.])*t
+    s=1+.17*t;v=np.deg2rad(-5.5*t);R=np.array([[np.cos(v),-np.sin(v)],[np.sin(v),np.cos(v)]])*s;c=np.array([570,1080.]);mv=np.array([-34,14.])*t
     M=np.eye(3);M[:2,:2]=R;M[:2,2]=c+mv-R@c;return M
 def ramme(arg):
     i,t=arg;D=np.load('lag.npz');under,fing,bg,m0=D['under'],D['fing'],D['bg'],D['m0'];M=T(t)
@@ -57,7 +64,7 @@ def ramme(arg):
     for _ in range(24):
         w=vekt(x,y);X=M[0,0]*x+M[0,1]*y+M[0,2];Y=M[1,0]*x+M[1,1]*y+M[1,2];x,y=x+.8*(xx-(x+w*(X-x))),y+.8*(yy-(y+w*(Y-y)))
     rm=lambda v:cv2.remap(v,x.astype(np.float32),y.astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-    A=rm(a).clip(0,255);u=rm(under).clip(0,1);f=rm(fing).clip(0,1);J=jar();ut={}
+    A=rm(D['a']).clip(0,255);u=rm(under).clip(0,1);f=rm(fing).clip(0,1);J=jar();ut={}
     for k in('trykk','rent') if i==ANT-1 else('trykk',):
         j,H=J[k];w=cv2.warpPerspective(j,M@H,(N,N),flags=cv2.INTER_AREA).clip(0,255);ja=w[...,3]/255
         c=bg*(1-u[...,None])+A*u[...,None];c=c*(1-ja[...,None])+w[...,:3]*ja[...,None];c=c*(1-f[...,None])+A*f[...,None];ut[k]=c.clip(0,255).astype(np.uint8);ut['ja']=(ja*(1-f)*255).astype(np.uint8)
@@ -69,7 +76,8 @@ if __name__=='__main__':
     m0=np.maximum(np.maximum(m.astype(np.float32),(w>.03)),0);m0=G(cv2.dilate(m0.astype(np.float32),np.ones((7,7))),2)
     sm=np.zeros((N,N),np.float32);cv2.fillPoly(sm,[Z([(1755,40),(1735,180),(1712,300),(1700,440),(1680,560),(1650,690),(1605,800),(1580,870),(1900,900),(1900,0)])],1);m0=m0*(1-G(sm,1.5))
     m0=m0*(1-G(((yy<985)&(xx>840)).astype(np.float32),1.5))
-    np.savez('lag.npz',under=under,fing=fing,bg=bg.astype(np.float32),m0=m0.astype(np.float32))
+    a2,under,fing=liten(a,under,fing);under=under.clip(0,1);fing=fing.clip(0,1)
+    np.savez('lag.npz',a=a2,under=under,fing=fing,bg=bg.astype(np.float32),m0=m0.astype(np.float32))
     with Pool(4) as p:p.map(ramme,list(enumerate(Tt)))
     v=[np.load(f'b_{i:02d}.npz') for i in(0,4,7,14)];h=lambda z:cv2.resize(z[150:1350,150:1350],(700,700),interpolation=cv2.INTER_AREA)
-    Image.fromarray(np.vstack([np.hstack([h(bg.clip(0,255).astype(np.uint8)),h(v[0]['trykk']),h(v[1]['trykk'])]),np.hstack([h(v[2]['trykk']),h(v[3]['trykk']),h(v[3]['rent'])])])).save('se.png')
+    z=v[0]['trykk'][850:1536,340:1240];Image.fromarray(np.hstack([z,v[3]['trykk'][850:1536,340:1240]])).save('se2.png');Image.fromarray(np.vstack([np.hstack([h(bg.clip(0,255).astype(np.uint8)),h(v[0]['trykk']),h(v[1]['trykk'])]),np.hstack([h(v[2]['trykk']),h(v[3]['trykk']),h(v[3]['rent'])])])).save('se.png')

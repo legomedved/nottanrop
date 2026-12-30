@@ -49,7 +49,7 @@ Kilder i Canva: `DAHfKNjli68` side 2 (armen, eksporteres 1536 px) og etiketten `
 Tegningene ligger ikke i repoet, fordi det må holde seg under 50 MB.
 
 Anatomi: skulder, overarm, albue ved ribbeina, smalt håndledd, fire tynne fingre med små klør, nesten ingen tommel.
-Én riktig tegnet arm beveges fra albuen. Tegn aldri en ny hånd per bilde, og lim aldri en albue oppå den gamle armen.
+Hånden på glasset skal være like stor som den på rekka (`HS` i `arm.py`). Én riktig tegnet arm beveges fra albuen. Tegn aldri en ny hånd per bilde, og lim aldri en albue oppå den gamle armen.
 
 1. `etikett.py` lager Jordbær-etiketten av den trykte Cashewdrøm-etiketten.
 2. `faser.py`, `hull.py`, `mellom.py` lager det trykte og det rene glasset (`j_*.npy`, `r_00.npz`).
