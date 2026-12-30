@@ -41,7 +41,7 @@ let knapp,I,C,bilde=0,sist=0,mål=0,kappe=0,rent=0,raf=0,forr=0,tempo=1,klar=fal
 function rist(c,im,p){const x=c.getContext('2d'),w=c.width,h=c.height;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);if(p<=0)return;x.drawImage(im,0,0,w,h);if(p>=1)return;
  const d=w/Math.max(26,c.clientWidth/8),R=d*.76,bølge=.55;x.globalCompositeOperation='destination-in';x.beginPath();
  for(let j=0,y=0;y<h+d;y+=d/2,j++)for(let q=(j%2)*d/2;q<w+d;q+=d){const r=R*Math.min(1,Math.max(0,(p*(1+bølge)-q/w-.12*(y/h))/bølge));if(r>.3){x.moveTo(q+r,y);x.arc(q,y,r,0,7)}}x.fill()}
-function tegn(){const x=C.ark.getContext('2d'),k=B[mq.matches?'mobil':'desktop'];x.clearRect(0,0,k.fw,k.fh);if(bilde>0)x.drawImage(I.ark,bilde%KOL*k.fw,(bilde/KOL|0)*k.fh,k.fw,k.fh,0,0,k.fw,k.fh)}
+function tegn(){const x=C.ark.getContext('2d'),k=B[bygd?'mobil':'desktop'];x.clearRect(0,0,k.fw,k.fh);if(bilde>0)x.drawImage(I.ark,bilde%KOL*k.fw,(bilde/KOL|0)*k.fh,k.fw,k.fh,0,0,k.fw,k.fh)}
 function steg(t){const dt=Math.min(50,t-(forr||t))*tempo;forr=t;let igjen=false;
  const kp=Math.min(1,Math.max(0,kappe+(mål?dt/850:-dt/650)));if(kp!==kappe){kappe=kp;rist(C.kappe,I.kappe,kappe);igjen=true}
  // the clean jar comes last and leaves first
@@ -53,20 +53,23 @@ function sett(v){mål=v?1:0;knapp.setAttribute('aria-pressed',!!v);if(!klar)retu
  if(!raf)raf=requestAnimationFrame(steg)}
 function last(s){const f=n=>{const i=new Image;i.src=`${n}-${s}.avif`;return i.decode().then(()=>i)};
  return Promise.all(['ark','kappe','rent'].map(f)).then(([ark,kappe,rent])=>({ark,kappe,rent}))}
-function bygg(){const m=mq.matches,b=B[m?'mobil':'desktop'],s=m?'m':'d';cancelAnimationFrame(raf);raf=forr=bilde=rent=kappe=mål=0;klar=false;
+let bygd=null;
+function bygg(){const m=bygd=mq.matches,b=B[m?'mobil':'desktop'],s=m?'m':'d';cancelAnimationFrame(raf);raf=forr=bilde=rent=kappe=mål=0;klar=false;
  plate.innerHTML=`<img class="lag rom" src="rom-${s}.avif" alt="Midtsommer på Nesoddferja: Helt Nøtta holder et glass Cashewdrøm Jordbær."><canvas class="lag kappe" style="${pos(b.kappe)}"></canvas><canvas class="lag ark" width="${b.fw}" height="${b.fh}" style="${pos(b.ark)}"></canvas><canvas class="lag rent" style="${pos(b.rent)}"></canvas>
  <button class="ta" aria-pressed="false" aria-label="Be Helt Nøtta rekke deg glasset" style="left:${b.ark[0]}%;top:${b.ark[1]}%;width:${b.kappe[0]+b.kappe[2]*.98-b.ark[0]}%;height:${b.ark[3]}%"></button>`;
  C={kappe:plate.querySelector('.kappe'),ark:plate.querySelector('.ark'),rent:plate.querySelector('.rent')};knapp=plate.querySelector('.ta');
- const rom=plate.querySelector('.rom');rom.decode().catch(()=>{}).then(()=>last(s)).then(i=>{if(mq.matches!==m)return;I=i;for(const n of['kappe','rent']){C[n].width=i[n].naturalWidth;C[n].height=i[n].naturalHeight}klar=true;document.documentElement.dataset.klar=s;if(mål)sett(true)});
+ const rom=plate.querySelector('.rom');rom.decode().catch(()=>{}).then(()=>last(s)).then(i=>{if(bygd!==m||!plate.contains(rom))return;I=i;for(const n of['kappe','rent']){C[n].width=i[n].naturalWidth;C[n].height=i[n].naturalHeight}klar=true;document.documentElement.dataset.klar=s;if(mål)sett(true)});
  let mus=false,fest=false;
  knapp.addEventListener('pointerenter',x=>{if(x.pointerType==='mouse'){mus=true;sett(true)}});
  knapp.addEventListener('pointerleave',x=>{if(x.pointerType==='mouse'){mus=false;if(!fest)sett(false)}});
  knapp.addEventListener('click',()=>{if(mus)return;fest=!mål;sett(fest)});
  knapp.addEventListener('keydown',x=>{if(x.key==='Escape'){fest=false;sett(false)}});
  knapp.addEventListener('blur',()=>{if(!mus){fest=false;sett(false)}});legg()}
-function legg(){const m=mq.matches,F=m?752/1555:1600/1229,W=scene.clientWidth,H=scene.clientHeight,w=Math.max(W,H*F),h=w/F;plate.style.cssText=`width:${w}px;height:${h}px;left:${(W-w)*(m?.5:1)}px;top:${H-h}px`}
+function legg(){const m=bygd,F=m?752/1555:1600/1229,W=scene.clientWidth,H=scene.clientHeight,w=Math.max(W,H*F),h=w/F;plate.style.cssText=`width:${w}px;height:${h}px;left:${(W-w)*(m?.5:1)}px;top:${H-h}px`}
 document.getElementById('om').textContent=(matchMedia('(hover:hover)').matches?'Point at Helt Nøtta, or tab to him and press Enter.':'Tap Helt Nøtta; tap again and he takes it back.')+' He hands you the jar, the cape catches the flavour, and the print dissolves into the real glass.';
 document.querySelector('.spill').onclick=()=>{scene.scrollIntoView({block:'nearest',behavior:ro.matches?'auto':'smooth'});tempo=.35;sett(true);setTimeout(()=>{tempo=.6;sett(false)},6200)};
 globalThis.__p=()=>({bilde,rent,kappe,mål,klar});
-mq.addEventListener('change',bygg);addEventListener('resize',legg);bygg();
+// the shape follows the picture that is loaded; the format is read from the size, never from a signal that may not come
+const passe=()=>{if(mq.matches!==bygd)bygg();else legg()};
+mq.addEventListener('change',passe);addEventListener('resize',passe);new ResizeObserver(passe).observe(scene);bygg();
 }</script></body></html>
