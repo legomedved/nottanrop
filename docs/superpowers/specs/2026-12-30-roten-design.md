@@ -34,8 +34,12 @@ References: Library character `helt-notta` (2626001), Library product `helt-nott
 
 **The gate for it:** same face as the heroes; hind feet really turned; claws in the bark; cape obeys gravity; chest strap and crest place right. The real mark is composited afterwards.
 
-**Status:** resting, on Lego's word, 30 December 2026. The place is done. To go on: a yes from Lego, credits in Magnific, a fresh price, then the first climbing drawing above.
-
-**Free test, 30 December 2026:** Lego asked whether we can do without Magnific. `art/roten/klatre.py` builds the climbing pose from the approved flying picture (`art/roten/kilder/flyr-mot-venstre.png`), 0 credits. Waiting for Lego's eye.
+**Free test, 30 December 2026:** Lego asked whether we can do without Magnific. `art/roten/klatre.py` builds the climbing pose from the approved flying picture (`art/roten/kilder/flyr-mot-venstre.png`), 0 credits. The pose: APPROVED by Lego, 30 December 2026, with wishes for the film (below).
 What made it a climb and not a dive: four paws on the bark with claws out, a bent elbow, the belly's shadow on the root, the cape falling from the shoulder, ink lines kept dark and whiskers lit.
-Two hanging root tips in the place were shortened, because they read as part of his cape. If the pose is approved, the Magnific order above is not needed for the climb.
+Two hanging root tips in the place were shortened, because they read as part of his cape. The Magnific order above is no longer needed.
+
+**The film, version 1, 30 December 2026:** `art/roten/film.py`, 164 drawings, 13.7 s instead of about 8: he needs time to stop, hesitate and touch. 0 credits, not published. Waiting for Lego's eye.
+Rebuild: `python3 art/roten/film.py OUTDIR [drawing ...]`, then ffmpeg at 12 drawings a second. Videos are not kept in git.
+- **Lego's wishes:** the roots at the top grow out of the stem instead of looking cut; the emblem is a worn, domed clasp after the Chillimangaro shirt (`clasp()`, mark in `kilder/merke.png`);
+  the cape turns to Sunntella colours when he touches the hazelnut (`sunn()`), and stays so until the dark. The ordinary cape keeps the logo's colours.
+- **How he moves:** two diagonal pairs of paws; a planted paw does not move at all. The light runs from the buried nut up his root, past him and out at the top.

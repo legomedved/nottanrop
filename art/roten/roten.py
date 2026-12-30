@@ -38,7 +38,7 @@ R4=[(930,-60,44),(950,150,52),(1010,360,60),(1064,700,52),(1040,1040,42),(1100,1
 SIDE=[[(774,900,34),(890,1040,28),(950,1240,21),(910,1440,15),(960,1620,8)],[(240,480,34),(330,640,24),(330,800,16),(400,930,10),(390,1040,5)],[(120,980,30),(220,1130,20),(230,1290,14),(290,1400,7)],[(728,1230,26),(800,1380,19),(780,1520,12),(840,1640,6)]]
 BACK=[[(390,250,30),(520,400,36),(520,640,28),(560,900,22),(470,1180,14),(500,1380,6)],[(860,200,30),(900,600,36),(850,900,30),(880,1250,20),(800,1500,10)],[(300,300,26),(440,560,24),(300,900,20),(360,1200,12),(330,1360,6)]]
 FRONT=[[(1130,1430,50),(980,1640,54),(760,1770,46),(560,1850,36),(330,1960,30)],[(-50,1560,50),(90,1720,44),(190,1870,38),(230,1980,30)]]
-HOLE=[(486,150),(462,260),(380,430),(270,620),(206,860),(168,1160),(172,1440),(236,1660),(520,1740),(800,1716),(930,1560),(968,1240),(948,900),(910,640),(800,420),(690,280),(664,150)]
+HOLE=[(436,120),(400,260),(330,400),(232,600),(190,860),(168,1160),(172,1440),(236,1660),(520,1740),(800,1716),(930,1560),(968,1240),(948,900),(910,640),(800,420),(748,280),(716,120)]
 def root(pts,seed):
     """mask, how far along (px), how far across (-1..1), direction, bark"""
     p=spl(pts,60);c=p[:,:2];rad=p[:,2];s=np.r_[0,np.cumsum(np.hypot(*np.diff(c,axis=0).T))];n=int(s[-1]);t=np.linspace(0,s[-1],n)
@@ -56,6 +56,10 @@ GR=186+13*np.sin(X/83+.6)+7*np.sin(X/31)+3*np.sin(X/11)
 def build():
     G={}
     G['back']=[root(p,20+i) for i,p in enumerate(BACK)];G['mid']=[root(R4,3)]+[root(p,40+i) for i,p in enumerate(SIDE)]+[root(R2,2),root(R1,1)];G['front']=[root(p,60+i) for i,p in enumerate(FRONT)]
+    # two branches of the left stem grow out of it: thick where they leave it, the same bark and light there, darker as they go back. Their tips end before his cape
+    for i,p in((0,[(384,236,34),(410,284,44),(478,372,43),(522,520,36),(524,700,30),(552,900,21),(520,1050,13),(560,1170,4)]),(2,[(250,440,30),(276,500,38),(338,590,32),(368,720,25),(318,900,19),(350,1130,11),(372,1250,4)])):
+        q=root(p,20+i);q['dim']=(.42+.58*np.exp(-(np.maximum(q['u']-(120 if i==0 else 100),0)/170)**1.3)).astype(np.float32);G['back'][i]=q
+    f=np.maximum(np.exp(-(((X-428)/62)**2+((Y-318)/58)**2)**2),np.exp(-(((X-292)/50)**2+((Y-522)/52)**2)**2));G['mid'][-2]['fork']=f.astype(np.float32)      # no ink line between stem and branch
     wob=noise(H,W,60,7,4);h=np.zeros((H,W),np.uint8);p=spl(HOLE+HOLE[:1],20);cv2.fillPoly(h,[np.int32(p*8)],255,cv2.LINE_AA,3)
     dt=cv2.distanceTransform((h>127).astype(np.uint8),cv2.DIST_L2,5)-cv2.distanceTransform((h<=127).astype(np.uint8),cv2.DIST_L2,5)+wob*7
     G['hole']=soft(dt>0,1.);G['dt']=dt;G['rock']=noise(H,W,34,9,4);G['wall']=noise(H,W,(70,110),12,4)
@@ -90,14 +94,12 @@ def build():
         m=np.zeros((H,W),np.uint8);so_=m.copy()
         for _ in range(54):
             tx=r.uniform(-10,W+10);n_=r.integers(3,9)
-            if 346<tx<474 or 482<tx<842 or 896<tx<1012: continue      # not in the gap, and only at the feet of the stems
+            if 312<tx<868 or 890<tx<1016: continue      # not in the gap, and only at the feet of the stems
             by=GR[0,int(np.clip(tx,0,W-1))]+(4 if row==0 else r.uniform(10,30));cv2.ellipse(so_,(int(tx*8),int((by+5)*8)),(int(r.uniform(12,22)*8),int(r.uniform(5,9)*8)),r.uniform(-10,10),0,360,255,-1,cv2.LINE_AA,3)
             for _ in range(n_):
                 x=tx+r.normal(0,11);h_=r.uniform(18,58)*(1 if row else .8);b=(x-tx)*.9+r.normal(0,8);y=by+4;p=spl([(x,y),(x+b*.25,y-h_*.6),(x+b,y-h_)],6);o=np.c_[3.3*(1-np.linspace(0,1,len(p))**1.5),0*p[:,0]];cv2.fillPoly(m,[np.int32(np.r_[p+o,(p-o)[::-1]]*8)],255,cv2.LINE_AA,3)
         G['grass'].append((np.float32(m/255.),np.float32(so_/255.)))
     G['floor']=1668+10*np.sin(X/70)+6*np.sin(X/23+1)-46*np.exp(-((X-NUT[0]-10)/150)**2)+wob*3
-    # two hanging tips end a little higher, or they read as a part of his cape
-    G['back'][0]=root([(390,250,30),(520,400,36),(520,640,28),(560,900,22),(520,1050,13),(560,1170,4)],20);G['back'][2]=root([(300,300,26),(440,560,24),(300,900,20),(350,1130,11),(372,1250,4)],22)
     return G
 # ---------- the way the light goes: out of the sprout, into the root, up and out ----------
 SPROUT=spl([(NUT[0]+30,NUT[1]+50),(NUT[0]+47,NUT[1]+70),(NUT[0]+66,NUT[1]+80),(NUT[0]+80,NUT[1]+98),(NUT[0]+82,NUT[1]+122)],16)
@@ -117,12 +119,14 @@ def shine(L,h,nx,ny,nz,I,rr=420,b=...):                                # light f
 def tone(base,t,scr=SCF):                                        # dark earth, brown, burnt orange, orange, cream
     im=lay(base,BRN,soft(scr<np.clip(t*2.6,0,1)));im=lay(im,ODK,soft(scr<np.clip((t-.20)*2.1,0,.95)));im=lay(im,ORA,soft(scr<np.clip((t-.44)*1.9,0,.95)));return lay(im,ORL,soft(scr<np.clip((t-.80)*1.5,0,.8)))
 def draw_root(im,q,L,I,dim=1.,cold=1.,h=130,run=None,tail=None):
-    b=q['b'];whole=im;im=im[b];q={k:(v[b] if k in('m','u','v','nx','ny','R','bark') else v) for k,v in q.items()};SF,SR=SCF[b],SCR[b]
+    b=q['b'];whole=im;im=im[b];fork=q['fork'][b] if 'fork' in q else 0.
+    if 'dim' in q: dim=q['dim'][b];cold=.5+.5*np.clip(dim*1.7-.7,0,1)
+    q={k:(v[b] if k in('m','u','v','nx','ny','R','bark') else v) for k,v in q.items()};SF,SR=SCF[b],SCR[b]
     nz=np.sqrt(np.clip(1-q['v']**2,0,1));nx,ny=q['nx']*q['v'],q['ny']*q['v'];t=shine(L,h,nx,ny,nz,I,b=b)*dim*(1+.10*np.clip(q['bark'],-2,2))
-    c=np.zeros_like(im)+EARTH*(.55+.45*dim);c=lay(c,DEEP,soft(SR<np.clip(np.abs(q['v'])*.9-.25,0,.7)));mo=np.clip(-ny*.75-nx*.15+.18*nz,0,1)*np.exp(-np.maximum(Y[b]-120,0)/620)*cold
+    c=np.zeros_like(im)+EARTH*np.asarray(.55+.45*dim)[...,None];c=lay(c,DEEP,soft(SR<np.clip(np.abs(q['v'])*.9-.25,0,.7)));mo=np.clip(-ny*.75-nx*.15+.18*nz,0,1)*np.exp(-np.maximum(Y[b]-120,0)/620)*cold
     c=lay(c,AQD,soft(SF<mo*1.1));c=tone(c,t,SF)
     e=np.abs(q['bark']);w=np.clip(.20-.12*t,.05,.2);lines=soft((e<w*np.clip(q['R']/40,.5,1))&(np.abs(q['v'])<.94),.6)*np.clip((q['R']-8)/16,0,1);c=lay(c,INK,lines*(.55+.45*np.clip(t*3,0,1)))
-    m=q['m'];im=lay(im,INK,soft(cv2.dilate(m,np.ones((7,7))),.7)*(.55+.45*dim));whole=whole.copy();whole[b]=lay(im,c,m);return whole
+    m=q['m'];im=lay(im,INK,soft(cv2.dilate(m,np.ones((7,7))),.7)*(.55+.45*dim)*(1-fork));whole=whole.copy();whole[b]=lay(im,c,m);return whole
 def nut(im,g,L,I):
     b=(slice(1450,1720),slice(290,520));whole=im;im=im[b];X,Y,SCF=globals()['X'][b],globals()['Y'][b],globals()['SCF'][b]
     x,y=X-NUT[0],Y-NUT[1];a=np.deg2rad(150);p,q=(x*np.cos(a)+y*np.sin(a))/63,(-x*np.sin(a)+y*np.cos(a))/64

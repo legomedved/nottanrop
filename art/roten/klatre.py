@@ -18,6 +18,39 @@ ELBOW=27;VS=-13;FOOT=22;WIDE=1.08;SPINE=[(450,925),(352,934),(272,958),(185,1012
 WHISK=[[(365,712),(350,780),(352,850)],[(380,718),(385,830),(403,908)],[(400,728),(415,790),(452,840)],[(548,800),(550,900),(595,972)],[(580,785),(610,870),(668,932)],[(610,765),(640,825),(690,860)]]
 CAPE=[(300,1000),(262,955),(228,880),(170,560),(120,420),(150,250),(292,155),(300,240),(262,300),(330,400),(420,480),(452,590),(478,650),(496,720),(500,800),(478,848),(462,868),(448,884),(410,902),(376,944),(376,1004),(362,994),(350,972),(341,936),(290,992)]
 BACK=[(500,690),(503,770),(492,812),(470,846),(436,880),(396,908),(356,944),(322,972),(292,1004),(330,1010),(372,1008),(388,950),(420,912),(456,892),(500,870),(522,800),(520,690)]
+# ---------- the clasp: the real mark (kilder/merke.png) as a domed piece of metal that sits on his chest ----------
+CL=dict(c=(441,1090),l=118.,w=86.,turn=-4.,yaw=34.,thick=11.)      # middle, length, breadth, turn in the picture, how far his chest turns away, how thick
+def clasp(b,h,w,o,ink):
+    """b: his body in colour. The old flat mark goes, fur grows where it was, and the clasp is set there with its edge, its shadow and its dots."""
+    n=4;x0,y0,ww,hh=350+o,1000,190,180;c=b[y0:y0+hh,x0:x0+ww].copy();yy,xx=np.mgrid[:hh*n,:ww*n].astype(np.float32)/n;px,py=xx+350,yy+1000
+    up=lambda z:cv2.resize(z,(ww*n,hh*n),interpolation=cv2.INTER_CUBIC);im=up(c);r=np.random.default_rng(6)
+    m=np.asarray(Image.open(HERE+'/kilder/merke.png').convert('RGB')).astype(np.float32);cream=hx('#f4e2c0')
+    MX,MY,ML=225.,300.,540.                                      # middle and length of the mark on its sheet
+    a=np.deg2rad(CL['turn']);dx,dy=px-CL['c'][0],py-CL['c'][1];p,q=dx*np.cos(a)+dy*np.sin(a),-dx*np.sin(a)+dy*np.cos(a)      # p runs tail-wards, tip towards his chin; q across his chest
+    wob=(R.noise(hh*n,ww*n,34,3,2)*.35+R.noise(hh*n,ww*n,12,4,2)*.22);sc=ML/CL['l'];ys=np.deg2rad(CL['yaw'])
+    def face(d,grow=0.):                                         # the mark seen on a dome lifted d from his chest; what lies under each pixel
+        z=q+d*np.sin(ys);v=z/(CL['w']/2);v2=np.clip(v,-1.4,1.4);bend=v2+.10*(1-v2*v2)      # the dome pushes its middle towards us
+        return np.float32(MX+bend*166),np.float32(MY+(p+3*(1-np.clip(v2*v2,0,1)))*sc)
+    mask=np.zeros((600,450),np.uint8);bg=np.abs(m-m[2,2]).sum(2)>24;f=(~bg).astype(np.uint8);k_,lab=cv2.connectedComponents(f);mask[lab!=lab[2,2]]=1
+    sd=(cv2.distanceTransform(mask,cv2.DIST_L2,5)-cv2.distanceTransform(1-mask,cv2.DIST_L2,5)).astype(np.float32)      # signed distance to the edge of the mark
+    def edge(d): u,v=face(d);return cv2.remap(sd,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=-200)/4.2+wob      # in source pixels
+    put=lambda i,col,k:i*(1-k[...,None])+np.float32(col)*k[...,None];on=lambda e,g=0.:np.clip((e+g)*n*.6+.5,0,1)
+    # the old mark: his own cream chest again, with hairs the way they grow
+    old=poly([((x-350)*n,(y-1000)*n) for x,y in[(388,1088),(408,1060),(436,1046),(470,1040),(497,1050),(501,1100),(500,1128),(470,1130),(430,1124),(404,1108)]],hh*n,ww*n,3.);im=put(im,cream,old)
+    T=CL['thick'];top,base=edge(T),edge(0);wall=np.maximum.reduce([on(edge(t),2.6) for t in np.linspace(0,T,8)])
+    sh=np.roll(blur(wall,2.6*n),(int(4*n),int(3*n)),(0,1));im=put(im,ink*.8,np.clip(sh*1.25,0,.8))      # its shadow on the fur
+    h0=np.zeros((hh*n,ww*n),np.uint8)
+    im=put(im,ink*.72,on(blur(wall,.5)-.5,0.));t=np.clip((on(edge(T*.12),1.0)-on(top,4.4)),0,1);im=put(im,hx('#d9742e'),t*.95)      # the edge: dark metal with one strip of light along it
+    im=put(im,ink*.72,on(top,2.2));u,v=face(T);g=cv2.remap(blur(m,2.2),u,v,cv2.INTER_AREA);nut=np.abs(g-hx('#5a3a1c')).sum(2)<90;g[...,:]=np.where(nut[...,None],ink*.72,g)
+    g=g*np.float32([.97,.95,.90]);ph=np.clip(q/(CL['w']/2),-1,1);sc_=.5-.25*(np.cos(2*np.pi*(px+py)/7.4)+np.cos(2*np.pi*(px-py)/7.4));sd_=np.clip((-ph-.22)*.62+(p/CL['l'])*.22,0,.42)      # the side turned from us and from the light, in dots
+    g=put(g,ink*.72,np.clip((sd_-sc_)*9+.5,0,1)*(sd_>.03))
+    wear=np.clip((R.noise(hh*n,ww*n,9,8,2)-2.05)*3,0,1);g=put(g,cream,wear*.8)      # pinholes where the ink missed
+    im=im*(1-on(top)[...,None])+g*on(top)[...,None]
+    for i in range(44):                                          # short hairs lie over its lower edge: it is sunk in his fur
+        x=r.uniform(-.40,.46)*CL['l'];yy0=np.interp(abs(x)/CL['l'],[0,.25,.46],[.50,.42,.20])*CL['w']+r.uniform(1,5);qx,qy=CL['c'][0]+x*np.cos(a)-yy0*np.sin(a),CL['c'][1]+x*np.sin(a)+yy0*np.cos(a);L=r.uniform(6,12);P0=np.array([qx+r.uniform(2,6),qy+3]);P1=P0+np.array([-L*.55,-L*.75]);k=np.array([1.1,-.6])
+        z=np.zeros_like(h0);cv2.fillPoly(z,[np.int32((np.array([P0+k,P1,P0-k])-(350,1000))*n*8)],255,cv2.LINE_AA,3);im=put(im,(cream if r.uniform()<.6 else hx('#c98a50')),z/255.*(im.mean(2)<235))
+    out=cv2.resize(im.astype(np.float32),(ww,hh),interpolation=cv2.INTER_AREA);k=poly([(6,20),(184,20),(184,174),(6,174)],hh,ww,3.)
+    b=b.copy();b[y0:y0+hh,x0:x0+ww]=c*(1-k[...,None])+out*k[...,None];return b
 def fig():
     s=np.asarray(Image.open(HERE+'/kilder/flyr-mot-venstre.png').convert('RGB')).astype(np.float32);s=np.ascontiguousarray(np.rot90(s));s=np.pad(s,((0,220),(320,200),(0,0)),mode='edge');o=320
     h,w=s.shape[:2];bg=np.median(s[-60:,-60:].reshape(-1,3),0);s[1536:]=bg;s[:,:o]=bg;s[:,-200:]=bg;P=lambda p:[(x+o,y) for x,y in p];brown=hx('#5b3216')
@@ -34,7 +67,7 @@ def fig():
         cv2.fillPoly(ln,[np.int32(np.array([a+k,q,a-k*1.4])*8)],255,cv2.LINE_AA,3)
     cv2.polylines(ln,[np.int32(c*8)],False,255,5,cv2.LINE_AA,3);ln=ln/255.;b=b*(1-ln[...,None])+brown*ln[...,None]
     st=np.zeros((h,w),np.uint8);sp=R.spl(P([(452,872),(462,880),(474,892)]),12);cv2.polylines(st,[np.int32(sp*8)],False,255,24,cv2.LINE_AA,3);st=st/255.;b=b*(1-st[...,None])+brown*st[...,None]
-    am=alpha(b,bg);body=pre(b,am)
+    am=alpha(b,bg);cb=clasp(b,h,w,o,hx('#2a120a'));na=poly(P([(500,1000),(560,1000),(560,1140),(506,1140),(499,1100),(497,1060)]),h,w,.8)[...,None];body=pre(cb*(1-na)+b*na,am)      # the near arm stays in front of the clasp
     # four paws on the bark, all his own front paw with the claws out, each turned its own way
     ps=poly(P([(338,1372),(382,1384),(392,1440),(384,1512),(290,1530),(262,1480),(296,1430)]),h,w,1.)*full;pw=pre(s,ps)
     yy,xx=np.mgrid[:h,:w].astype(np.float32)
@@ -42,23 +75,66 @@ def fig():
     s2=s.copy();s2[1380:1530,o+250:o+400]=np.clip(hf,0,255);ph=pre(s2,ps)      # hind feet have no thumb
     def paw(x1,y1,deg,sc=1.05,flip=False,fade=0,src=None):
         a=np.deg2rad(deg);A=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])*sc@(np.diag([-1.,1.]) if flip else np.eye(2));q=np.array([x1+o,y1])-A@np.array([352+o,1392.]);src=pw if src is None else src;l=src if not fade else src*ss(0,fade,-(xx-352-o)*.22+(yy-1380)*.975)[...,None];return warp(l,np.c_[A,q],h,w)
-    ar=poly(P([(352,1190),(474,1190),(470,1300),(430,1420),(400,1536),(240,1536),(255,1440),(335,1330),(345,1260)]),h,w,.6)[...,None];arm=body*ar;body=body*(1-ar);px,py=412+o,1262      # the far arm bends at the elbow
+    ar=poly(P([(352,1190),(474,1190),(470,1300),(430,1420),(400,1536),(240,1536),(255,1440),(335,1330),(345,1260)]),h,w,.6)[...,None];top=poly(P([(352,1140),(474,1140),(474,1196),(352,1196)]),h,w,.6)[...,None]*ss(1150,1182,yy)[...,None];arm=body*np.maximum(ar,top);body=body*(1-ar);# the arm lies a little over the shoulder, so the joint never opens
+    px,py=412+o,1262      # the far arm bends at the elbow
     al=-np.deg2rad(ELBOW)*ss(-60,60,-(xx-px)*.28+(yy-py)*.96);dx,dy=xx-px,yy-py;arm=cv2.remap(arm,np.float32(px+dx*np.cos(al)+dy*np.sin(al)),np.float32(py-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
-    body=over(arm,body);body=over(paw(526,1258,-62),body);
+    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*nr;body=body*(1-nr);near=over(paw(526,1258,-62),near)
     tm=poly(P([(200,0),(705,0),(705,170),(640,330),(200,330)]),h,w,.1)[...,None];tail=body*tm;body=body*(1-tm)
     body=over(paw(822,250,-146,1.32,False,26,ph),body)      # hind toes in line with the foot, then the whole foot turns at the ankle
-    al=np.deg2rad(FOOT)*ss(-20,95,(xx-742-o)*.8-(yy-372)*.6)*ss(672,716,xx-o)*(yy<470);dx,dy=xx-742-o,yy-372;body=tail+cv2.remap(body,np.float32(742+o+dx*np.cos(al)+dy*np.sin(al)),np.float32(372-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
+    al=np.deg2rad(FOOT)*ss(-20,95,(xx-742-o)*.8-(yy-372)*.6)*ss(672,716,xx-o)*(yy<470);dx,dy=xx-742-o,yy-372;body=cv2.remap(body,np.float32(742+o+dx*np.cos(al)+dy*np.sin(al)),np.float32(372-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
     ft=body*poly(P([(690,420),(694,300),(800,130),(1000,110),(1000,330),(840,330),(772,400)]),h,w,.6)[...,None]*ss(405,350,yy)[...,None];g=np.deg2rad(9);k=.93;C=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]])*k;q=np.array([784+o,436])-C@np.array([742+o,350.])      # the far hind foot: same build, further in and in shade
-    ft=warp(ft,np.c_[C,q],h,w);ft[...,:3]*=.80;nl=poly(P([(560,700),(640,420),(690,300),(800,130),(1000,110),(1000,300),(800,345),(768,400),(764,520),(745,640)]),h,w,.6)[...,None];body=over(body*nl,over(ft,body*(1-nl)))
-    # cape: the same cloth, laid along a new line: out over his neck, past the ears and down
-    sp=R.spl(P(SPINE),60);d=np.gradient(sp,axis=0);ln_=np.r_[0,np.cumsum(np.hypot(*np.diff(sp,axis=0).T))];d/=np.hypot(*d.T)[:,None];best=np.full((h,w),1e9,np.float32);u=best.copy();v=best.copy()
-    for k in range(0,len(sp),2):
-        ex,ey=xx-sp[k,0],yy-sp[k,1];q=ex*ex+ey*ey;m=q<best;best[m]=q[m];u[m]=(ln_[k]+ex*d[k,0]+ey*d[k,1])[m];v[m]=(-ex*d[k,1]+ey*d[k,0])[m]
-    U=u/ln_[-1]*830;V=v/(WIDE*(1+1.3*np.exp(-np.clip(U,0,900)/170)))+VS*np.exp(-np.clip(U,0,900)/190);cx=np.interp(U,*zip(*[(0,345),(120,335),(300,325),(450,285),(600,215),(720,215),(830,285)]));mx=np.float32(cx+o+V);my=np.float32(985-U);cp=pre(s,poly(P(CAPE),h,w)*full);cp[985:]=0
-    cp=cv2.remap(cp,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)*(u>-6)[...,None]
-    return np.clip(cp,0,255),np.clip(body,0,255),o
-def place(l,o):
-    g=np.deg2rad(TH);c,s=np.cos(g)*SC,np.sin(g)*SC;x,y=PAW[0]+o,PAW[1];return warp(blur(l,.45),[[c,s,AT[0]-c*x-s*y],[-s,c,AT[1]+s*x-c*y]],H,W)
+    ft=warp(ft,np.c_[C,q],h,w);ft[...,:3]*=.80;nl=poly(P([(560,700),(640,420),(690,300),(800,130),(1000,110),(1000,300),(800,345),(768,400),(764,520),(745,640)]),h,w,.6)[...,None];rest=body*(1-nl);body=body*nl
+    lg=poly(P([(742,470),(700,300),(780,150),(1090,120),(1090,335),(860,345),(812,420)]),h,w,.6)[...,None]*ss(-6,6,(xx-770-o)*.89-(yy-372)*.46)[...,None];leg=body*lg;body=body*(1-lg)
+    U0=poly(P(CAPE),h,w);cs=pre(s,U0*full);cs[985:]=0
+    tb=poly(P([(200,300),(638,300),(662,400),(652,452),(604,512),(552,578),(520,636),(505,690),(300,690)]),h,w,.7)[...,None];both=over(body,rest);tail=tail+both*tb;both=both*(1-tb)      # the whole tail, down to where it leaves his back
+    def clean(l):                                                # scraps of ink that hang loose in the air
+        n,lab,st,_=cv2.connectedComponentsWithStats((l[...,3]>.05).astype(np.uint8));k=np.zeros(n,np.float32);k[1:]=st[1:,4]>1500;return l*k[lab][...,None]
+    tail,both=clean(tail),clean(both)
+    return dict(o=o,h=h,w=w,body=both,near=near,arm=arm,leg=leg,far=ft,tail=tail,cape=cs)
+def sunn(c):
+    """the cape in Sunntella's colours: orange becomes her red, red goes deeper, the browns turn to cocoa, cream stays cream"""
+    r,g,b=c[...,0],c[...,1],c[...,2];mx=c.max(2)+1e-3;sat=(mx-c.min(2))/mx;lum=mx/255;e=lambda a,b_,x:ss(a,b_,x)
+    warm=e(.45,.70,sat);org=warm*e(.30,.42,(g-b)/mx);n=np.zeros_like(c);cocoa=hx('#4a130e')*1.35;red=hx('#ff4634');deep=hx('#c9281d')
+    base=np.where((org>.5)[...,None],red,deep)*np.clip(lum**.6*1.05,0,1.08)[...,None];dark=1-e(.30,.55,lum);base=base*(1-dark[...,None])+cocoa*(lum*1.6)[...,None]*dark[...,None];return c*(1-warm[...,None])+base*warm[...,None]
+def cloth(F,spine=SPINE,vs=VS,wide=WIDE,turn=None,flat=1.):
+    """the same cloth, laid along a line from his neck. turn: how far down it has changed colour (None: not at all)"""
+    o,h,w=F['o'],F['h'],F['w'];k=2;yy,xx=np.mgrid[:h:k,:w:k].astype(np.float32);sp=R.spl([(x+o,y) for x,y in spine],60);d=np.gradient(sp,axis=0);ln_=np.r_[0,np.cumsum(np.hypot(*np.diff(sp,axis=0).T))];d/=np.hypot(*d.T)[:,None]
+    best=np.full(xx.shape,1e9,np.float32);u=best.copy();v=best.copy()
+    for j in range(0,len(sp),4):
+        ex,ey=xx-sp[j,0],yy-sp[j,1];q=ex*ex+ey*ey;m=q<best;best[m]=q[m];u[m]=(ln_[j]+ex*d[j,0]+ey*d[j,1])[m];v[m]=(-ex*d[j,1]+ey*d[j,0])[m]
+    U=u/ln_[-1]*830;V=v/(wide*(1+1.3*np.exp(-np.clip(U,0,900)/170)))+vs*np.exp(-np.clip(U,0,900)/190);V=np.where(V>0,V/(1+(flat-1)*ss(520,330,U)),V);cx=np.interp(U,*zip(*[(0,345),(120,335),(300,325),(450,285),(600,215),(720,215),(830,285)]));big=lambda z:cv2.resize(np.float32(z),(w,h),interpolation=cv2.INTER_LINEAR)
+    cp=np.clip(cv2.remap(F['cape'],big(cx+o+V),big(985-U),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)*big(u>-6)[...,None],0,255)
+    if turn is not None:
+        U=big(U);m=np.clip(cp[...,3:],1e-3,1);c=np.clip(cp[...,:3]/m,0,255);k_=(ss(0,90,turn-U-16*np.sin(U/30)))[...,None];band=(np.exp(-((turn-U-22)/34)**2)*ss(0,60,turn)*ss(1010,880,turn))[...,None];c=c*(1-k_)+sunn(c)*k_;a_,b_=np.mgrid[:h,:w].astype(np.float32);sc=.5-.25*(np.cos(2*np.pi*(a_+b_)/14)+np.cos(2*np.pi*(a_-b_)/14));c=c+(hx('#ffb878')-c)*np.clip((band[...,0]*.62-sc)*9+.5,0,1)[...,None]*(band>.08)*np.clip(c.mean(2,keepdims=True)/70-.6,0,1);cp=np.dstack([c*m,cp[...,3]])
+    return cp
+def bend(l,o,S,W0,W1,ramp,b=None):
+    """a limb turns and stretches in its joint S so that the paw goes from W0 to W1; near the joint it stays as it was"""
+    h,w=l.shape[:2];S=np.float32(S)+(o,0);a0=np.float32(W0)+(o,0)-S;a1=np.float32(W1)+(o,0)-S;L=np.hypot(*a0);t0=a0/L;ang=np.arctan2(a1[1],a1[0])-np.arctan2(a0[1],a0[0]);ang=(ang+np.pi)%(2*np.pi)-np.pi;k=np.clip(np.hypot(*a1)/L,.7,1.45)
+    if abs(ang)<1e-3 and abs(k-1)<1e-3: return l
+    yy,xx=np.mgrid[:h:2,:w:2].astype(np.float32);ox,oy=xx-S[0],yy-S[1];px,py=ox,oy
+    for _ in range(7):
+        t=px*t0[0]+py*t0[1];r=ss(0,ramp,t);c,s_=np.cos(ang*r),np.sin(ang*r);qx,qy=c*ox+s_*oy,-s_*ox+c*oy;kk=1+(k-1)*ss(0,ramp*1.4,t);al=qx*t0[0]+qy*t0[1];pr=-qx*t0[1]+qy*t0[0];al=np.where(al>0,al/kk,al);nx,ny=al*t0[0]-pr*t0[1],al*t0[1]+pr*t0[0];px,py=px*.4+nx*.6,py*.4+ny*.6
+    big=lambda z:cv2.resize(np.float32(z),(w,h),interpolation=cv2.INTER_LINEAR);return cv2.remap(l,big(px+S[0]),big(py+S[1]),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
+# joint, middle of the paw at rest, how long the soft part of the joint is
+J=dict(near=((548,1122),(556,1306),90),arm=((412,1190),(430,1470),120),leg=((770,372),(955,262),70),far=((800,470),(960,385),80))
+def pose(F,to={},tail=0.,head=0.,lid=0.,spine=SPINE,turn=None,flat=1.):
+    """to: where each paw is (source picture), tail and head: degrees, lid: 0 open .. 1 shut"""
+    o=F['o'];g=lambda k:bend(F[k],o,*J[k][:2],to.get(k,J[k][1]),J[k][2]);b=F['body']
+    if lid>0: b=wink(b,o,lid)
+    if head: b=bend(b,o,(392,1040),(260,1150),turnp((392,1040),(260,1150),head),70)
+    t=F['tail'] if not tail else bend(F['tail'],o,(590,640),(480,200),turnp((590,640),(480,200),tail),330)
+    b=over(b,g('far'));b=over(g('leg'),b);b=over(g('arm'),b);b=over(g('near'),b);return cloth(F,spine,turn=turn,flat=flat),np.clip(over(b,t),0,255)
+def turnp(S,p,deg): a=np.deg2rad(deg);x,y=p[0]-S[0],p[1]-S[1];return S[0]+x*np.cos(a)-y*np.sin(a),S[1]+x*np.sin(a)+y*np.cos(a)
+def wink(b,o,k):
+    x0,y0=233+o,1145;n=4;z=b[y0-60:y0+60,x0-50:x0+50].copy();h=np.zeros((480,400),np.uint8);L=h.copy()      # the lid comes from the brow side
+    e=R.spl([(0,-30),(9,-14),(12,2),(8,18),(-2,31)],10);br=R.spl([(0,-30),(-9,-12),(-11,4),(-7,20),(-2,31)],10);lidl=e*(1-k)+br*k
+    cv2.fillPoly(h,[np.int32((np.r_[e,lidl[::-1]]+(50,60))*n*8)],255,cv2.LINE_AA,3);cv2.polylines(L,[np.int32((lidl+(50,60))*n*8)],False,255,14,cv2.LINE_AA,3);d=lambda q:cv2.resize(q,(100,120),interpolation=cv2.INTER_AREA)[...,None]/255.
+    f=np.dstack([np.full((120,100,3),hx('#ee8636')),np.ones((120,100,1))]).astype(np.float32);i=np.dstack([np.full((120,100,3),hx('#3a1a0c')),np.ones((120,100,1))]).astype(np.float32);z=z*(1-d(h))+f*d(h);z=z*(1-d(L))+i*d(L);b=b.copy();b[y0-60:y0+60,x0-50:x0+50]=z;return b
+class Seat:                                                      # where he sits in the picture: a point in his drawing (PAW), where it goes, and how he is turned
+    def __init__(q,at=AT,th=TH): g=np.deg2rad(th);q.c,q.s=np.cos(g)*SC,np.sin(g)*SC;q.at=at
+    def out(q,p): x,y=p[0]-PAW[0],p[1]-PAW[1];return np.array([q.at[0]+q.c*x+q.s*y,q.at[1]-q.s*x+q.c*y])
+    def back(q,p): x,y=p[0]-q.at[0],p[1]-q.at[1];d=SC*SC;return np.array([PAW[0]+(q.c*x-q.s*y)/d,PAW[1]+(q.s*x+q.c*y)/d])
+    def place(q,l,o): x,y=PAW[0]+o,PAW[1];return warp(blur(l,.45),[[q.c,q.s,q.at[0]-q.c*x-q.s*y],[-q.s,q.c,q.at[1]+q.s*x-q.c*y]],H,W)
 def light(im,l,L,I,rr=760,dim=1.,calm=None):
     m=np.clip(l[...,3],0,1);c=np.clip(l[...,:3]/np.maximum(m,1e-3)[...,None],0,255);z=blur(m,5)*.35+blur(m,14)*.4+blur(m,30)*.6;gy,gx=np.gradient(z);k=40;nx,ny=-gx*k,-gy*k;q=np.sqrt(1+nx*nx+ny*ny);nx,ny,nz=nx/q,ny/q,1/q
     dx,dy=L[0]-X,L[1]-Y;d=np.sqrt(dx*dx+dy*dy+150**2);t=I*np.clip((dx*nx+dy*ny+150*nz)/d*.75+.34,0,1)*1.5/(1+(d/rr)**2)*dim
@@ -67,11 +143,14 @@ def light(im,l,L,I,rr=760,dim=1.,calm=None):
     f=lay(f,INK,np.clip((.40-lum[...,0])*4.5,0,.85))      # ink stays ink
     sky=np.clip(-ny*1.2-.25,0,1)*np.exp(-np.maximum(Y-350,0)/420);f=lay(f,AQD,soft(SCF<sky*.5))
     im=lay(im,INK,soft(cv2.dilate(m,np.ones((5,5))),.7));return lay(im,f,m)
-def climber(im,L,I):
-    cp,b,o=fig();cp,b=place(cp,o),place(b,o);rt=R.GEO['mid'][-1]['m'];m=np.clip(b[...,3],0,1)
+def climber(im,L,I,F=None,seat=None,between=None,dim=.85,**kw):
+    F=F or R.FIG;seat=seat or Seat();cp,b=pose(F,**kw);o=F['o'];cp,b=seat.place(cp,o),seat.place(b,o);rt=R.GEO['mid'][-1]['m'];m=np.clip(b[...,3],0,1)
     sh=np.maximum(np.roll(blur(m,8),(-12,16),(0,1))*.75,np.roll(blur(m,3),(-3,7),(0,1))*.95)*rt;im=lay(im,INK,np.clip(sh,0,.85))
-    im=light(im,cp,L,I,dim=.85);sh=np.roll(blur(m,7),(8,-6),(0,1))*np.clip(cp[...,3],0,1);im=lay(im,INK,np.clip(sh*.8,0,.62));g=np.deg2rad(TH);x,y=455-PAW[0],1090-PAW[1];ex,ey=AT[0]+SC*(np.cos(g)*x+np.sin(g)*y),AT[1]+SC*(-np.sin(g)*x+np.cos(g)*y);im=light(im,b,L,I,calm=np.clip(np.maximum(1.6-np.hypot(X-ex,Y-ey)/30,1.7-np.hypot((X-528)/62,(Y-1225)/52)),0,1));w=np.zeros((H,W),np.uint8)
-    for p in WHISK: cv2.polylines(w,[np.int32(R.spl([(440+a/5,1110+b/5) for a,b in p],14)*8)],False,255,1,cv2.LINE_AA,3)
-    w=np.clip(blur(w/255.,.45)*1.5,0,1);return lay(lay(im,INK,np.clip(blur(w,1.4)*1.3,0,.7)),ORL,w*.8)
+    im=light(im,cp,L,I,dim=dim);sh=np.roll(blur(m,7),(8,-6),(0,1))*np.clip(cp[...,3],0,1);im=lay(im,INK,np.clip(sh*.8,0,.62))
+    if between: im=between(im)
+    hd=kw.get('head',0.);tp=lambda p:turnp((392,1040),p,hd) if hd else p;ex,ey=seat.out(tp((300,1150)));cx,cy=seat.out(CL['c'])
+    im=light(im,b,L,I,calm=np.clip(np.maximum(1.9-np.hypot(X-ex,Y-ey)/52,1.45-np.hypot(X-cx,Y-cy)/34),0,1));w=np.zeros((H,W),np.uint8);rs=Seat()
+    for p in WHISK: cv2.polylines(w,[np.int32(np.array([seat.out(tp(rs.back((440+a/5,1110+b/5)))) for a,b in R.spl(p,14)])*8)],False,255,1,cv2.LINE_AA,3)
+    w=np.clip(blur(w/255.,.45)*1.5,0,1);return lay(lay(im,INK,np.clip(blur(w,1.4)*1.3,0,.7)),ORL,w*.8*np.clip(.25+I,0,1))
 if __name__=='__main__':
-    R.GEO=R.build();R.HERO=climber;n=int(sys.argv[2]) if len(sys.argv)>2 else 40;d=os.path.dirname(os.path.abspath(sys.argv[1]));R.frame((n,d+'/_k'));Image.open(d+'/_k/%03d.png'%n).save(sys.argv[1])
+    R.GEO=R.build();R.FIG=fig();R.HERO=climber;n=int(sys.argv[2]) if len(sys.argv)>2 else 40;d=os.path.dirname(os.path.abspath(sys.argv[1]));os.makedirs(d+'/_k',exist_ok=True);R.frame((n,d+'/_k'));Image.open(d+'/_k/%03d.png'%n).save(sys.argv[1])
