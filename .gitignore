@@ -21,3 +21,4 @@ carousel/out/
 docs/produktunivers/*.jpg
 docs/produktunivers/*.png
 docs/notteverden-film/
+__pycache__/
