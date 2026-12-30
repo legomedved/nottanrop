@@ -7,45 +7,84 @@ from roten import W,H,X,Y,lay,soft,blur,ss,hx,SCF,SCR,INK,DEEP,EARTH,BRN,ODK,ORA
 WAKE,RUN1,STOP,RUN2,LOOK,CREEP,REACH,TOUCH,PUSH,REST,UP,DARK,NF=0,8,24,29,47,60,68,76,94,136,141,165,179
 STRIDE=150.
 # ---------- how far down the root he is: 0 is the approved pose ----------
-KEY=[(RUN1,-1600),(STOP-2,-690),(STOP,-668),(RUN2,-664),(LOOK-3,-14),(LOOK,0),(CREEP,0),(CREEP+3,70),(CREEP+4,76),(REACH-1,150),(REACH+1,158),(NF,158)]
+KEY=[(RUN1,-1480),(STOP-2,-690),(STOP,-668),(RUN2,-664),(LOOK-3,-14),(LOOK,0),(CREEP,0),(CREEP+3,70),(CREEP+4,76),(REACH-1,150),(REACH+1,158),(NF,158)]
 def travel(n):
     for (a,p),(b,q) in zip(KEY,KEY[1:]):
         if n<=b:
             t=np.clip((n-a)/(b-a),0,1);t=t if (a in(RUN1,)) else t*t*(3-2*t) if b!=STOP and b!=LOOK else 1-(1-t)**2;return p+(q-p)*t
     return KEY[-1][1]
-def surge(n): d=travel(n);return d+(14*np.sin(2*np.pi*d/STRIDE*2) if RUN1<=n<LOOK-4 else 0)
+def surge(n):
+    """he bounds: the hind legs push, he flies a little ahead, the front paws catch him"""
+    d=travel(n);return d+(16*np.sin(2*np.pi*(d+60)/334) if RUN1<=n<LOOK-3 else 0)*float(ss(0,60,abs(d+668)) if d<-300 else ss(0,60,-d))
 def rootx(y): c=R.GEO['mid'][-1];i=int(np.argmin(np.abs(c['c'][:,1]-y)));return c['c'][i,0],c['rad'][i]
-SHIFT=None
-def shifts():
-    """he keeps his hips close enough to the root for the hind feet to reach it"""
-    global SHIFT
-    SHIFT=np.zeros(NF);o=np.zeros(NF)
-    for n in range(RUN1,LOOK):
-        f=feet(n);b=min(np.arange(-20,71,3),key=lambda e:sum((np.hypot(*(seat(n,e).back(f[k])-np.array(K.J[k][0])))/np.hypot(*(np.array(K.J[k][1])-np.array(K.J[k][0])))-1.04)**2 for k in K.J)+(e/160)**2);o[n]=b
-    o[:RUN1]=o[RUN1];g=np.exp(-(np.arange(-6,7)/2.2)**2);SHIFT=np.convolve(np.pad(o,6,mode='edge'),g/g.sum(),'valid')*np.array([1-ss(-150,-5,travel(n)) for n in range(NF)])
+import lemmer as M
+SHIFT=np.zeros(NF);PHI=np.zeros(NF);G_=.5                        # how far he leans in to the root, how far the thighs have turned, where on the paw it touches
 def seat(n,e=None):
     """he follows the root: sideways with it, and turning a little with it"""
-    d=surge(n);f=lambda y:np.mean([rootx(np.clip(y+e,0,1590))[0] for e in(-160,-80,0,80,160)]);x=f(1130+d)-f(1130);a=np.degrees(np.arctan2(f(1330+d)-f(930+d),400)-np.arctan2(f(1330)-f(930),400))
-    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-14*lean(n),K.AT[1]+d+46*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-5.*lean(n))
-REST0={k:K.Seat().out(v[1]) for k,v in K.J.items()}
-PH=dict(near=.25,far=.25,arm=.75,leg=.75)                        # the two pairs that move together
-def feet(n):
-    """each paw stands still on the bark while he passes over it, then lets go, and reaches ahead"""
-    d=travel(n);o={}
-    for k,p in REST0.items():
-        c=(d/STRIDE+PH[k])%1;mv=RUN1<=n<LOOK-1 or CREEP<=n<REACH+1
-        if c<.5: r,up=(.25-c)*STRIDE,0
-        else: t=(c-.5)*2;r,up=(-.25+.5*t*t*(3-2*t))*STRIDE,np.sin(np.pi*t)*26
-        if d>=0:                                                 # the last short steps: down from the approved pose
-            q=np.clip(d/158,0,1);t={'near':ss(0,.72,q),'far':ss(CREEP-.5,CREEP+4.5,n),'arm':ss(.28,1,q),'leg':ss(CREEP+3,CREEP+8,n)}[k];r=(t-q)*158;up=26*np.sin(np.pi*t)
-        elif d>-STRIDE*.25: r*=np.clip(-d/(STRIDE*.25),0,1);up*=np.clip(-d/(STRIDE*.25),0,1)
-        y=p[1]+d+r+(t*18 if d>=0 and k in('leg','far') else 0);x0,r0=rootx(np.clip(p[1],0,1600));x1,r1=rootx(np.clip(y,0,1600));o[k]=np.array([x1+(p[0]-x0)*r1/r0-up+({'leg':34,'far':10}.get(k,0)*t if d>=0 else 0),y])      # the hind feet land where the legs reach, so the ankles keep their shape
+    d=surge(n);f=lambda y:np.mean([rootx(np.clip(y+e_,0,1590))[0] for e_ in(-160,-80,0,80,160)]);x=f(1130+d)-f(1130);a=np.degrees(np.arctan2(f(1330+d)-f(930+d),400)-np.arctan2(f(1330)-f(930),400))
+    k=ss(0,158,d);w=3.5*np.sin(2*np.pi*(d+20)/334)*float(ss(0,60,abs(d+668)))*float(ss(0,60,-d));return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-16*lean(n),K.AT[1]+d+LOW_*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-5.*lean(n)+w)
+LOW_=30
+# where each paw holds the bark: the body's place (travel) in the middle of each hold. Front paws first, hind feet after, as a squirrel bounds.
+HOLD=dict(near=[-1335,-985,-668,-350,0,158],arm=[-1360,-1010,-668,-375,0,158],leg=[-1500,-1200,-935,-668,-255,0,184],far=[-1478,-1178,-915,-668,-235,0,184])
+SWING={('near',0):(8,84),('far',0):(26,100),('leg',0):(66,146),('arm',0):(60,150)}      # the last short steps, one paw at a time
+LASTX=dict(leg=0.,far=.30)
+HIND=dict(leg=(560,-0.62),far=(620,-0.35))
+def spot(k,d):
+    """the place on the bark a paw holds, when the body's place is d"""
+    if k in('near','arm'): w,f=np.array(M.REST[k][2]),np.array(M.REST[k][3]);p=K.Seat().out(w+(f-w)*G_);y=p[1]+d;x0,r0=rootx(np.clip(p[1],0,1600));x1,r1=rootx(np.clip(y,0,1600));return np.array([x1+np.clip((p[0]-x0)/r0,-.62,.5)*r1,y])
+    y=HIND[k][0]+d;x,r=rootx(np.clip(y,0,1600));return np.array([x+(HIND[k][1] if d==0 or d==-668 else LASTX[k] if d>0 else {'leg':-.12,'far':.25}[k])*r,y])      # in the run the feet land under him, on the middle of the root
+DEG=dict(near=66.,arm=82.,leg=-74.,far=-70.)                     # which way each paw points on the bark, in the picture (90 is down)
+def step(n,k):
+    """where a paw is in this drawing: its place, the way it points, and how far into a step it is (0: it holds)"""
+    d=travel(n);H=HOLD[k];LET,TAKE=(40,66) if k in('near','arm') else (34,58)      # lets go before the limb folds or stretches, takes hold well ahead
+    for a,b in zip(H,H[1:]):
+        u,v=SWING.get((k,a),(a+LET,b-TAKE))
+        if d<=u: return spot(k,a),DEG[k],0.
+        if d<v:
+            t=(d-u)/(v-u);q=t*t*(3-2*t);p=spot(k,a)*(1-q)+spot(k,b)*q;l=np.sin(np.pi*min(1,t*1.04));fr=k in('near','arm')
+            p=p+np.array([-34. if fr else -26.,0])*l;return p,DEG[k]+(58*np.sin(np.pi*t**.8)*(1-t*.55) if fr else -26*l),float(l)
+    return spot(k,H[-1]),DEG[k],0.
+HOCKS=(-104.,-14.)                                               # how far the hock folds and opens, in his drawing (at rest: -59)
+def joints(n,s,phi,free=1.):
+    """the whole figure: from the paws in the picture to every joint in his drawing"""
+    q={}
+    for k in('near','arm','leg','far'):
+        c,g,l=step(n,k)
+        if k=='arm' and n>=REACH: c,g,l=reach(n)
+        f=k in('near','arm');v=np.array([np.cos(np.deg2rad(g)),np.sin(np.deg2rad(g))]);b=M.BONE[k][-1]*K.SC*(G_ if f else .62);w=s.back(c-v*b);t=s.back(c)-w;q[k]=dict(w=w,a=w,deg=M.ang(t),close=1.06-.30*l if f else 1.28-.42*l,curl=1.-.22*l if f else .96,slide=110 if k=='arm' and n>=REACH else 46)
+        if f:                                                        # an arm folds only so far, and never up over his chest
+            j=np.array(M.REST[k][0],float);u=w-j;L=np.hypot(*u);A=sum(M.BONE[k][:2]);m=.70*A
+            if L<m or u[1]<.35*L: a=np.clip(M.ang(u) if u[1]>0 else (38. if u[0]>0 else 100.),38,118);q[k]['w']=j+M.rot(np.array([1.,0]),a)*np.clip(L,m,A)
+        if not f:                                                    # the bone keeps its length: at the end of the push the foot lets go
+            j=M.thigh(phi,M.REST[k][0]);u=w-j;L=np.hypot(*u);a=M.ang(u);u=M.rot(np.array([1.,0]),a+free*(np.clip(a,*HOCKS)-a));B=M.BONE[k][0];N=np.clip(L,.86*B,1.1*B);t=min(1,l*2.5);q[k]['a']=w+(j+u*(N+(B-N)*t)-w)*(1. if l>0 else free)
+    return M.rig(phi,q['near'],q['arm'],q['leg'],q['far'])
+def strain(n,e,phi):
+    """how much the bones would have to give"""
+    r=joints(n,seat(n,e),phi,0.);o=[]
+    for k in('leg','far'): o.append((M.seg(r[k]['at'])[0]/M.BONE[k][0]-1)*(1. if k=='leg' else .8))
+    for k in('leg','far'): v=np.subtract(r[k]['at'][1],r[k]['at'][0]);a=M.ang(v);o.append((max(0,a+22)+max(0,-96-a))/45+(a+54)/(400. if n<CREEP else 130.))
+    o.append(max(0,.8-M.seg(r['leg']['at'])[0]/M.BONE['leg'][0])*2)
+    for k in('near','arm'): b=M.seg(r[k]['at'])/M.BONE[k];o.append(max(0,b[1]-1)*1.5)
     return o
+def shifts():
+    """for every drawing: how close he sits and how his thighs turn, so that all four paws reach without stretching"""
+    from scipy.optimize import least_squares as fit
+    global SHIFT,PHI
+    e=np.zeros(NF);f=np.zeros(NF);p=(0.,0.)
+    for n in range(RUN1,NF):
+        z=fit(lambda q:strain(n,q[0]*40,q[1]*10)+[q[0]*(.10 if n<CREEP else .22),q[1]*(.035 if n<CREEP else .10),(q[0]*40-p[0])*(.006 if n<CREEP else .016),(q[1]*10-p[1])*(.010 if n<CREEP else .025)],(p[0]/40,p[1]/10),bounds=((-1.6,-2.4),(1.9,2.2)),diff_step=.02).x;p=(z[0]*40,z[1]*10);e[n],f[n]=p
+    e[:RUN1]=e[RUN1];f[:RUN1]=f[RUN1];g=np.exp(-(np.arange(-3,4)/.9)**2);m=lambda a:np.convolve(np.pad(a,3,mode='edge'),g/g.sum(),'valid');SHIFT=m(e);PHI=m(f)
 # ---------- the far paw at the nut ----------
 TIP=(NUT[0]+50,NUT[1]-50)
 # three pushes: (first drawing, contact, end of the push, the paw at contact, the paw at the end); then two pats
 SWEEP=[(PUSH,PUSH+5,PUSH+11,(152,60),(86,24)),(PUSH+12,PUSH+17,PUSH+23,(158,54),(62,-32)),(PUSH+24,PUSH+28,PUSH+34,(140,30),(26,-60))]
 PATS=[PUSH+38,PUSH+42];LAST=[(-6,-60),(48,-62)]
+def reach(n):
+    """the far paw at work: open towards the nut, light on its shell, claws down into the earth, flat when it pushes and pats"""
+    c=np.array(hand(n,step(REACH,'arm')[0]),float);k=[(REACH,DEG['arm']),(REACH+5,112),(TOUCH,124),(PUSH,124)]
+    for a,c0,e,_,_ in SWEEP: k+=[(a+3,84),(c0,86),(c0+2,100),(e,132)]
+    k+=[(PATS[0]-1,146),(PATS[0],136),(PATS[1]-1,138),(PATS[1],128),(NF,128)];g=float(np.interp(n,*zip(*k)));dig=max(float(ss(c0-1,c0+1,n)*(1-ss(e-3,e+1,n))) for _,c0,e,_,_ in SWEEP);up=max(float(np.sin(np.pi*np.clip((n-a)/(c0-a),0,1))) for a,c0,_,_,_ in SWEEP)
+    return c,g,max(.55*dig,.8*up,.7*float(np.sin(np.pi*np.clip((n-REACH)/5,0,1))))
 def ease(t): t=np.clip(t,0,1);return t*t*(3-2*t)
 def hand(n,rest):
     """the far paw: to the nut, waits, touches; then down behind the loose earth, and leans into it"""
@@ -145,9 +184,8 @@ def state(n):
 def hero(im,L,I):
     n=R.NOW;g=state(n)[2]
     if n<RUN1 or n>=DARK+5: return im
-    s=seat(n);to=feet(n)
-    if n>=REACH: to['arm']=hand(n,to['arm'])
-    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)+9*lean(n-2)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-9*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
+    s=seat(n);r=joints(n,s,PHI[n])
+    kw=dict(rig=r,tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)+9*lean(n-2)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-9*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
     was=im
     def between(im):
         if n<CREEP: return im

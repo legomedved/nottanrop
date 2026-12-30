@@ -2,7 +2,7 @@
 Run:  python3 klatre.py OUT.png [drawing]      Cape turned so it falls, nutcracker taken away, near paw set on the bark, lit by the nut."""
 import sys,os,numpy as np,cv2
 from PIL import Image
-import roten as R
+import roten as R,lemmer as M
 from roten import W,H,lay,soft,blur,ss,hx,SCF,SCR,X,Y,INK,DEEP,NIGHT,BLUE,AQD,BRN,ODK,ORA,ORL,CREAM
 HERE=os.path.dirname(os.path.abspath(__file__));TH=17.;SC=.60;PAW=(556,1306);AT=(720,1246)      # turn, size, a point on the near paw and where it goes
 def poly(pts,h,w,s=.8):
@@ -61,7 +61,7 @@ def fig():
     h,w=s.shape[:2];bg=np.median(s[-60:,-60:].reshape(-1,3),0);s[1536:]=bg;s[:,:o]=bg;s[:,-200:]=bg;P=lambda p:[(x+o,y) for x,y in p];brown=hx('#5b3216')
     cape=poly(P(CAPE),h,w);full=alpha(s,bg)
     # nutcracker and the paw that held it: gone
-    gone=np.maximum.reduce([poly(P([(826,212),(862,262),(1010,215),(1010,100),(760,100)]),h,w,.5),poly(P([(812,372),(850,404),(1010,384),(1010,240),(905,262),(850,306)]),h,w,.5)])      # the flying feet: gone
+    gone=np.maximum.reduce([poly(P([(812,40),(1010,40),(1010,20),(812,20)]),h,w,.5)])
     gone=np.maximum(gone,poly(P([(404,1362),(434,1326),(468,1298),(486,1264),(560,1250),(600,1190),(700,1190),(700,1420),(400,1420)]),h,w,.5));b=s*(1-gone[...,None])+bg*gone[...,None]
     b=b*(1-cape[...,None])+bg*cape[...,None]
     # the back that was hidden under the cape: his own fur, his own ink line
@@ -83,18 +83,19 @@ def fig():
     ar=poly(P([(352,1190),(474,1190),(470,1300),(430,1420),(400,1536),(240,1536),(255,1440),(335,1330),(345,1260)]),h,w,.6)[...,None];top=poly(P([(352,1140),(474,1140),(474,1196),(352,1196)]),h,w,.6)[...,None]*ss(1150,1182,yy)[...,None];arm=body*np.maximum(ar,top);body=body*(1-ar);# the arm lies a little over the shoulder, so the joint never opens
     px,py=412+o,1262      # the far arm bends at the elbow
     al=-np.deg2rad(ELBOW)*ss(-60,60,-(xx-px)*.28+(yy-py)*.96);dx,dy=xx-px,yy-py;arm=cv2.remap(arm,np.float32(px+dx*np.cos(al)+dy*np.sin(al)),np.float32(py-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
-    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*np.maximum(nr,poly(P([(512,1092),(600,1060),(640,1100),(640,1140),(512,1130)]),h,w,7.)[...,None]);body=body*(1-nr);near=over(paw(526,1258,-62),near)
+    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*np.maximum(nr,poly(P([(512,1092),(600,1060),(640,1100),(640,1140),(512,1130)]),h,w,7.)[...,None]);sh_=np.clip(np.hypot((xx-o-545)/58,(yy-1082)/66),0,9);body=body*(1-nr*(1-ss(1.08,.92,sh_)[...,None]));near=near*(1-poly(P([(400,1000),(494,1000),(494,1190),(400,1190)]),h,w,1.)[...,None]);near=over(paw(526,1258,-62),near)
     tm=poly(P([(200,0),(705,0),(705,170),(640,330),(200,330)]),h,w,.1)[...,None];tail=body*tm;body=body*(1-tm)
-    body=over(paw(822,250,-146,1.32,False,26,ph),body)      # hind toes in line with the foot, then the whole foot turns at the ankle
-    al=np.deg2rad(FOOT)*ss(-20,95,(xx-742-o)*.8-(yy-372)*.6)*ss(672,716,xx-o)*(yy<470);dx,dy=xx-742-o,yy-372;body=cv2.remap(body,np.float32(742+o+dx*np.cos(al)+dy*np.sin(al)),np.float32(372-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
-    ft=body*poly(P([(690,420),(694,300),(800,130),(1000,110),(1000,330),(840,330),(772,400)]),h,w,.6)[...,None]*ss(405,350,yy)[...,None];g=np.deg2rad(9);k=.93;C=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]])*k;q=np.array([784+o,436])-C@np.array([742+o,350.])      # the far hind foot: same build, further in and in shade
-    ft=warp(ft,np.c_[C,q],h,w);ft[...,:3]*=.80;nl=poly(P([(560,700),(640,420),(690,300),(800,130),(1000,110),(1000,300),(800,345),(768,400),(764,520),(745,640)]),h,w,.6)[...,None];rest=body*(1-nl);body=body*nl
-    lg=poly(P([(742,470),(700,300),(780,150),(1090,120),(1090,335),(860,345),(812,420)]),h,w,.6)[...,None]*ss(-6,6,(xx-770-o)*.89-(yy-372)*.46)[...,None];leg=body*lg;body=body*(1-lg)
+    HL=M.hind(b,am,o,h,w);cut=ss(352,392,yy+(xx-o-738)*.25)*(xx-o<764)+ss(424,462,yy)*(xx-o>=764);cut=np.where((yy>520)|(xx-o<684),1,cut);body=body*blur(cut.astype(np.float32),1.2)[...,None]      # his own hind legs, loose from the hock out
+    rest=body*0;leg=HL['leg'];ft=HL['far']
     U0=poly(P(CAPE),h,w);cs=pre(s,U0*full);cs[985:]=0
     tb=poly(P([(200,300),(638,300),(662,400),(652,452),(604,512),(552,578),(520,636),(505,690),(300,690)]),h,w,.7)[...,None];both=over(body,rest);tail=tail+both*tb;both=both*(1-tb)      # the whole tail, down to where it leaves his back
     def clean(l):                                                # scraps of ink that hang loose in the air
         n,lab,st,_=cv2.connectedComponentsWithStats((l[...,3]>.05).astype(np.uint8));k=np.zeros(n,np.float32);k[1:]=st[1:,4]>1500;return l*k[lab][...,None]
     tail,both=clean(tail),clean(both)
+    # the far shoulder: the chest ends in fur, and the arm comes out from behind it, long enough to slide
+    x_=xx-o;tf=np.abs(((x_+5*np.sin(x_/9))/8.5)%1-.5)*2;edge=np.interp(x_,[340,362,395,430,476],[1150,1158,1153,1151,1142])+13*tf**1.6*ss(372,392,x_);stub=(x_>345)&(x_<484)&(yy>1100)
+    old=both*(stub&(yy>1150))[...,None];src=over(arm,old);both=both*(1-(stub*ss(edge-.8,edge+.8,yy))[...,None])
+    rows=np.where(yy<1176,2*1176-yy,yy);m_=cv2.remap(src.astype(np.float32),np.float32(xx+(1176-yy)*.05*(yy<1176)),np.float32(rows),cv2.INTER_LINEAR);arm=m_*(yy>1030)[...,None]*((x_<490)|(yy>1200))[...,None]
     return dict(o=o,h=h,w=w,body=both,near=near,arm=arm,leg=leg,far=ft,tail=tail,cape=cs)
 def sunn(c):
     """the cape in Sunntella's colours: orange becomes her red, red goes deeper, the browns turn to cocoa, cream stays cream"""
@@ -122,13 +123,21 @@ def bend(l,o,S,W0,W1,ramp,b=None):
     big=lambda z:cv2.resize(np.float32(z),(w,h),interpolation=cv2.INTER_LINEAR);return cv2.remap(l,big(px+S[0]),big(py+S[1]),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
 # joint, middle of the paw at rest, how long the soft part of the joint is
 J=dict(near=((548,1122),(556,1306),90),arm=((412,1190),(430,1470),120),leg=((770,372),(955,262),70),far=((800,470),(960,385),80))
-def pose(F,to={},tail=0.,head=0.,lid=0.,spine=SPINE,turn=None,flat=1.):
-    """to: where each paw is (source picture), tail and head: degrees, lid: 0 open .. 1 shut"""
-    o=F['o'];g=lambda k:bend(F[k],o,*J[k][:2],to.get(k,J[k][1]),J[k][2]);b=F['body']
+def pose(F,rig=None,tail=0.,head=0.,lid=0.,spine=SPINE,turn=None,flat=1.):
+    """rig: phi (how far the thighs have turned), and per limb its joints and what the paw does. tail and head: degrees, lid: 0 open .. 1 shut"""
+    o,h,w=F['o'],F['h'],F['w'];rig=rig or M.rest();O=np.array([o,0]);b=F['body'];phi=rig['phi']
     if lid>0: b=wink(b,o,lid)
     if head: b=bend(b,o,(392,1040),(260,1150),turnp((392,1040),(260,1150),head),70)
-    t=F['tail'] if not tail else bend(F['tail'],o,(590,640),(480,200),turnp((590,640),(480,200),tail),330)
-    b=over(b,g('far'));b=over(g('leg'),b);b=over(g('arm'),b);b=over(g('near'),b);return cloth(F,spine,turn=turn,flat=flat),np.clip(over(b,t),0,255)
+    if abs(phi)>.05: b=bend(b,o,M.HIP,M.HOCK,turnp(M.HIP,M.HOCK,phi),M.RAMP)
+    t=F['tail'] if abs(phi)<=.05 else bend(F['tail'],o,M.HIP,M.HOCK,turnp(M.HIP,M.HOCK,phi),M.RAMP);a=tail      # the tail goes with the rump
+    if abs(a)>.05: t=bend(t,o,(590,640),(480,200),turnp((590,640),(480,200),a),330)
+    def limb(k):
+        r=rig[k];A=[np.add(p,O) for p in M.REST[k]];B=[np.add(p,O) for p in r['at']]
+        if k in('near','arm'): return M.tube(F[k],A,B,78 if k=='arm' else 66,h,w,close=r['close'],curl=r['curl'],knuckle=sum(M.BONE[k][:2])+42)
+        l=M.tube(F[k],A,B,62,h,w,close=r['close'],curl=r['curl'],knuckle=M.BONE[k][0]+42)
+        if k=='far': l=l*np.float32([.80,.80,.80,1])
+        return l
+    b=over(b,over(limb('arm'),limb('far')));b=over(limb('leg'),b);b=over(limb('near'),b);return cloth(F,spine,turn=turn,flat=flat),np.clip(over(b,t),0,255)
 def turnp(S,p,deg): a=np.deg2rad(deg);x,y=p[0]-S[0],p[1]-S[1];return S[0]+x*np.cos(a)-y*np.sin(a),S[1]+x*np.sin(a)+y*np.cos(a)
 def wink(b,o,k):
     x0,y0=233+o,1145;n=4;z=b[y0-60:y0+60,x0-50:x0+50].copy();h=np.zeros((480,400),np.uint8);L=h.copy()      # the lid comes from the brow side
