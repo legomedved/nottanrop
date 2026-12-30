@@ -47,6 +47,8 @@
 /* Anchors above the cards: Webflow's smooth scroll ignores scroll-margin, so the anchor itself sits higher. */
 .hb-anker{position:absolute;top:-7rem;left:0;width:1px;height:1px;outline:0;pointer-events:none}
 
+/* Small laptops: the slip hangs lower so the logotype on the crate stays readable */
+@media(min-width:992px) and (max-width:1300px){.hb{padding-bottom:9.5rem}.hb-seddel{right:0;bottom:-7rem}}
 @media(max-width:991px){.hp-stempel{display:none}.hb{grid-template-columns:1fr;width:min(44rem,100% - 4rem);gap:1rem}}
 @media(max-width:767px){
  .hp-bord{width:calc(100% - 2rem);padding:1.4rem 0 2.5rem}
