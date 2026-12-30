@@ -4,9 +4,10 @@
   The still scene (the "rom" layer) already holds the first drawing, so without this file, or before its pictures land,
   the hero is complete. Config, per crop: cfg.rekk = { navn, tid: [ms per drawing], kol, desktop|mobil: { ark, rent,
   kappe: [x, y, w, h] in % of the plate, rute: [w, h] px of one drawing, src: { ark, rent, kappe } } }.
+  Optional: fjes, his face when the jar has arrived (a wink, a smile), a second sheet: cfg.rekk.fjes = { kol, inn: [[drawing,
+  ms]...], ut: [[drawing, ms]...] }, and per crop fjes: [x, y, w, h], fjesrute: [w, h], src.fjes. The last of inn stays.
   Made with tools/hero-glass/rekk/.
 */
-const NAVN = ["kappe", "ark", "rent"];
 const KAPPE_INN = 850, KAPPE_UT = 650, RENT_INN = 600, RENT_UT = 260;
 
 // 45° dots that swell from left to right: p 0 = nothing, 1 = the whole picture
@@ -26,10 +27,10 @@ export function rist(c, im, p) {
 }
 
 export function monterRekk(section, stage, plate, rekk, crop, base) {
-  const b = rekk[crop], siste = rekk.tid.length - 1, [fw, fh] = b.rute;
+  const b = rekk[crop], F = b.fjes && rekk.fjes, NAVN = F ? ["kappe", "fjes", "ark", "rent"] : ["kappe", "ark", "rent"], siste = rekk.tid.length - 1, [fw, fh] = b.rute;
   const ro = window.matchMedia("(prefers-reduced-motion: reduce)");
   const lerret = {}, bilder = {};
-  let maal = 0, nr = 0, siden = 0, kappe = 0, rent = 0, raf = 0, forr = 0, klar = false, lastes = false, borte = false, mus = false;
+  let maal = 0, nr = 0, siden = 0, kappe = 0, rent = 0, raf = 0, forr = 0, klar = false, lastes = false, borte = false, mus = false, fnr = 0, ftid = 0, fvei = 0;
   NAVN.forEach((n) => {
     const c = lerret[n] = document.createElement("canvas"), r = b[n];
     c.className = "nan-pu-rekk-lag"; c.setAttribute("data-rekk", n);
@@ -37,6 +38,7 @@ export function monterRekk(section, stage, plate, rekk, crop, base) {
     plate.appendChild(c);
   });
   lerret.ark.width = fw; lerret.ark.height = fh;
+  if (F) { lerret.fjes.width = b.fjesrute[0]; lerret.fjes.height = b.fjesrute[1]; }
   // beside the stage, not in it: the stage is one image (role="img") and takes no pointer
   const knapp = document.createElement("button");
   knapp.type = "button"; knapp.className = "nan-pu-rekk";
@@ -47,6 +49,24 @@ export function monterRekk(section, stage, plate, rekk, crop, base) {
     const x = lerret.ark.getContext("2d");
     x.clearRect(0, 0, fw, fh);
     if (nr > 0) x.drawImage(bilder.ark, nr % rekk.kol * fw, Math.floor(nr / rekk.kol) * fh, fw, fh, 0, 0, fw, fh);
+  }
+  function ansikt(n) {
+    if (!F || n === fnr) return; fnr = n;
+    const x = lerret.fjes.getContext("2d"), [w, h] = b.fjesrute;
+    x.clearRect(0, 0, w, h);
+    if (n) x.drawImage(bilder.fjes, n % F.kol * w, Math.floor(n / F.kol) * h, w, h, 0, 0, w, h);
+  }
+  // true while his face still moves
+  function mine(dt) {
+    if (!F) return false;
+    const vei = maal ? (nr === siste ? 1 : fvei) : fvei && -1;
+    if (vei !== fvei) { fvei = vei; ftid = 0; } else ftid += dt;
+    if (!fvei) return !!maal;
+    const rad = fvei > 0 ? F.inn : F.ut; let i = 0, igjen = ftid;
+    while (i < rad.length && igjen >= rad[i][1]) igjen -= rad[i++][1];
+    if (i < rad.length) { ansikt(rad[i][0]); return true; }
+    if (fvei > 0) { ansikt(rad[rad.length - 1][0]); return false; }
+    ansikt(0); fvei = 0; return false;
   }
   function steg(t) {
     const dt = Math.min(50, t - (forr || t)); forr = t;
@@ -59,14 +79,15 @@ export function monterRekk(section, stage, plate, rekk, crop, base) {
       siden += dt;
       if (siden >= rekk.tid[nr] * (maal ? 1 : .75)) { siden = 0; nr += maal ? 1 : -1; tegn(); }
     }
-    if (maal ? nr < siste || rent < 1 || kappe < 1 : nr || rent || kappe) raf = requestAnimationFrame(steg);
+    const f = mine(dt);
+    if (f || (maal ? nr < siste || rent < 1 || kappe < 1 : nr || rent || kappe)) raf = requestAnimationFrame(steg);
     else raf = forr = 0;
   }
   function spill() {
     if (!klar || borte) return;
     if (ro.matches) {
       cancelAnimationFrame(raf); raf = forr = siden = 0;
-      nr = maal ? siste : 0; rent = kappe = maal; tegn();
+      nr = maal ? siste : 0; rent = kappe = maal; tegn(); fvei = maal; ftid = 1e4; if (F) ansikt(maal ? F.inn[F.inn.length - 1][0] : 0);
       rist(lerret.rent, bilder.rent, rent); rist(lerret.kappe, bilder.kappe, kappe);
     } else if (!raf) raf = requestAnimationFrame(steg);
   }
@@ -99,5 +120,5 @@ export function monterRekk(section, stage, plate, rekk, crop, base) {
   knapp.addEventListener("keydown", (e) => { if (e.key === "Escape") sett(false); });
   knapp.addEventListener("blur", () => { if (!mus) sett(false); });
   legg();
-  return { legg, last, fjern, knapp, get tilstand() { return { nr, rent, kappe, maal, klar }; } };
+  return { legg, last, fjern, knapp, get tilstand() { return { nr, rent, kappe, maal, klar, fnr }; } };
 }

@@ -184,7 +184,8 @@ function check(name, ok, detail) {
       loose: st ? st.querySelectorAll(".nan-pu-agn, .nan-pu-mandel, .nan-pu-hopp").length : -1,
       heltOp: q("heltnotta") ? +getComputedStyle(q("heltnotta")).opacity : null, greinOp: q("grein") ? +getComputedStyle(q("grein")).opacity : null, layers: st ? st.querySelectorAll("[data-lag]").length : 0 };
   };
-  const atRest = (r) => r.fjord && r.rest && Math.abs(r.fjord[0] - r.rest[0]) <= 3 && Math.abs(r.fjord[1] - r.rest[1]) <= 3
+  // a hero baked into one picture (Cashewdrøm, Sunntella) has no loose plates to register: one layer, nothing loose, is its rest
+  const atRest = (r) => r.layers === 1 ? !r.fjord && !r.glass && r.loose === 0 : r.fjord && r.rest && Math.abs(r.fjord[0] - r.rest[0]) <= 3 && Math.abs(r.fjord[1] - r.rest[1]) <= 3
     && r.helt && Math.abs(r.helt[0]) < 0.5 && Math.abs(r.helt[1]) < 0.5 && r.glass && Math.abs(r.glass[2] - 1) < 0.01;
   if (!urlArg) {
     // reduced motion: the final frame at once

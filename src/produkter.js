@@ -108,32 +108,31 @@ export const PRODUKTER = {
     slots: ["hero", "time", "felt", "skapning", "ingredienser", "prosess", "skygge", "oppskrift", "gave"],
     // the opening (the jar printing itself plate by plate, by recipe share) is not built yet: final frame until then
     aapning: null,
-    hvile: { fjordplate: [2, 1.5] },
     himmel: "linear-gradient(180deg, #f58a6b 0%, #f47052 55%, #e25a3c 100%)",
-    alt: "Søndag morgen på et kjøkken: hjertevafler, hjemmelaget bringebærsyltetøy, en kopp kaffe og et glass Sunntella. Helt Nøtta knekker en hasselnøtt i vinduskarmen. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
-    // sketch R2, approved by Lego 3 Dec. The room (wall coral, table brick) with the window keyed out; behind it the Black Sea
-    // hazel slopes, and over them the same Nesodden line plate as Mandelykke, in one aqua ink (multiply): home over the origin.
-    // Helt Nøtta sits on the sill cracking a hazelnut (Sunday morning; 4 Dec). The jar is today's 350 g Sunntella jar with the drip label (29 Dec).
-    // Weight: the mobile crop's layers total about 340 KB (budget 350).
-    // desktop: the room was widened (3 Dec) so the text column sits on bare wall at every width, as on Mandelykke: the
-    // window and table take the right ~55 %, anchored right (fokus x 100) and to the top (y 0, Helt Nøtta clear of the nav)
-    format: { desktop: 1600 / 1049, mobil: 752 / 1546 },
-    fokus: { desktop: [100, 0], mobil: [50, 100] },
+    alt: "Søndag morgen på et kjøkken: Helt Nøtta står bak frokostbordet og holder et glass Sunntella på den ene hånda. På bordet står hjertevafler, bringebærsyltetøy, prestekrager i et glass, hasselnøtter og en kopp kaffe. I vinduet ligger Oslofjorden over bratte hasselskråninger ved Svartehavet.",
+    // the room is sketch R2, approved by Lego 3 Dec: wall coral, table brick, the Black Sea hazel slopes in the window under the Nesodden
+    // line. 30 Dec, Lego: he comes to the table and hands the jar over («his hand reaching a little towards while it enlarges»), winks and
+    // smiles; the jam jar redrawn, daisies and hazelnuts («something mild»). One scene per crop, all baked in; the jar wears the printed
+    // 350 g label. Art and scripts: tools/hero-glass/rekk/sunntella/
+    rekk: {
+      navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
+      fjes: { kol: 4, inn: [[0, 260], [1, 70], [2, 70], [3, 190], [4, 80], [5, 0]], ut: [[6, 110]] },
+      desktop: { ark: [54.144, 30.205, 15.348, 26.14], rent: [54.257, 30.479, 9.869, 19.715], kappe: [71.458, 35.569, 22.188, 25.254], rute: [262, 305], fjes: [70.205, 26.69, 8.631, 10.104], fjesrute: [230, 184],
+        src: { ark: S + "rekk-ark-desktop.avif", rent: S + "rekk-rent-desktop.avif", kappe: S + "rekk-kappe-desktop.avif", fjes: S + "rekk-fjes-desktop.avif" } },
+      mobil: { ark: [-0.057, 25.36, 38.774, 21.947], rent: [0.227, 25.59, 24.933, 16.552], kappe: [43.617, 29.819, 56.117, 21.281], rute: [286, 333], fjes: [40.518, 22.409, 21.804, 8.484], fjesrute: [230, 184],
+        src: { ark: S + "rekk-ark-mobil.avif", rent: S + "rekk-rent-mobil.avif", kappe: S + "rekk-kappe-mobil.avif", fjes: S + "rekk-fjes-mobil.avif" } },
+    },
+    // desktop: the picture's top 80 px lie behind the menu, so his ears clear it; the phone is a close crop of the same table
+    format: { desktop: 2880 / 1968, mobil: 752 / 1546 },
+    fokus: { desktop: [100, 0], mobil: [50, 24] },
+    // 768-1199 px: the scene moves right so the jar stands clear of the size buttons
+    tablet: { fokus: [68, 0] },
     lag: {
       desktop: [
-        { id: "svartehavet", src: S + "svartehavet-desktop.webp", x2: S + "svartehavet-desktop-2x.webp", z: 1, box: [66, -1, 31.6, 52.5], fit: "cover" },
-        { id: "fjordplate", src: H + "fjordplate-desktop.webp", z: 2, box: [66, -1, 31.6, 33], fit: "cover", blend: "multiply" },
         { id: "rom", src: S + "rom-desktop.webp", x2: S + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        // Sunday morning (Lego, 4 Dec: each jar's hour gets its action): he sits on the sill, cracking a hazelnut
-        { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [60.6, 42.2, 6.5, 9.8] },
-        { id: "glass", src: S + "glass.webp", x2: S + "glass-2x.webp", z: 5, box: [74.13, 43.89, 9.83, 20.41] },
       ],
       mobil: [
-        { id: "svartehavet", src: S + "svartehavet-mobil.webp", z: 1, box: [26, 41, 64.5, 25.5], fit: "cover" },
-        { id: "fjordplate", src: H + "fjordplate-mobil.webp", z: 2, box: [26, 41, 64.5, 12], fit: "cover", blend: "multiply" },
         { id: "rom", src: S + "rom-mobil.webp", avif: S + "rom-mobil.avif", z: 4, box: [0, 0, 100, 100], fit: "cover" },
-        { id: "heltnotta", src: S + "heltnotta.webp", z: 5, box: [16.5, 61.25, 13, 6.25] },
-        { id: "glass", src: S + "glass-2x.webp", z: 5, box: [44.81, 61.97, 27.38, 18.13] },
       ],
     },
   },
