@@ -171,9 +171,9 @@ export const PRODUKTER = {
     },
     format: { desktop: 2880 / 2412, mobil: 752 / 1546 },
     // the furniture stands right of the 38 % text column; vertically so that both the jar and his feet clear menu and drip
-    fokus: { desktop: [100, 80], mobil: [50, 100] },
+    fokus: { desktop: [100, 75], mobil: [50, 100] },
     // 768-1199 px: the scene moves right so the jar stands clear of the size buttons
-    tablet: { fokus: [62, 60] },
+    tablet: { fokus: [55, 60] },
     lag: {
       desktop: [
         { id: "rom", src: C + "rom-desktop.webp", x2: C + "rom-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },
