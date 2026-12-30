@@ -48,3 +48,5 @@ Rebuild: `python3 art/roten/film.py OUTDIR [drawing ...]`, then ffmpeg at 12 dra
 - **The emblem:** what made it look glued on was the drawing, not the texture: too round (it read as an eye), black ink, dots of its own, hairs like eyelashes. Now it is in the same hand as him:
   the real slim nut, whole, his brown line, his cream, held by straps that reach it, one plain edge, a shadow in the fur, and less colour slip just there.
 - **The burying:** three pushes and two pats. The earth piles up in front of the paw, closes over the fingers, slides on over the nut; clods roll; his shoulders sink into each push and lift when the light passes.
+- **After two cold reviews:** the emblem's line swells and thins, short strokes shade it, fur grows over the rim; his back and head go into every push; he leaves a scraped hollow where he digs;
+  pebbles stay where they land; one pat on each side; the light passes evenly into the root; the hind feet step at the creep instead of flipping.

@@ -168,7 +168,7 @@ def frame(job):
     for q in G['mid']: im=draw_root(im,q,L,I)
     # the light on its way up: a vein in the root
     if run is not None:
-        q=G['mid'][-1];u0=float(np.argmin(np.hypot(q['c'][:,0]-L[0],q['c'][:,1]-L[1])));k=q['u']-u0-95*np.abs(q['v'])**1.6-34*np.clip(q['bark'],-1.6,1.6)-22*np.sin(q['v']*7+q['u']/60);tail=np.where(k>0,np.exp(-k/250),np.exp(k/42))*(run>60)*q['m']*(1 if run<WS[-1] else np.exp(-(run-WS[-1])/60))
+        q=G['mid'][-1];u0=float(np.argmin(np.hypot(q['c'][:,0]-L[0],q['c'][:,1]-L[1])));k=q['u']-u0-95*np.abs(q['v'])**1.6-34*np.clip(q['bark'],-1.6,1.6)-22*np.sin(q['v']*7+q['u']/60);tail=np.where(k>0,np.exp(-k/250),np.exp(k/42))*float(ss(110,270,run))*q['m']*(1 if run<WS[-1] else np.exp(-(run-WS[-1])/60))
         grain=np.abs(q['bark']+.35*np.sin(q['u']/40+q['v']*3));fib=soft(grain<.10+.42*tail*(1-.75*np.abs(q['v'])),.7)
         im=lay(im,ORA,soft(SCF<tail*1.3*(1-.5*np.abs(q['v']))));im=lay(im,ORL,soft(SCF<(tail-.3)*1.5*(1-.8*q['v']**2)));im=lay(im,CREAM,fib*np.clip(tail*2.2-.25,0,1)*np.clip(1.25-np.abs(q['v'])*1.3,0,1))
     # tufts of grass and last year's leaves along the ground

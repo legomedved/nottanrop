@@ -26,7 +26,7 @@ def shifts():
 def seat(n,e=None):
     """he follows the root: sideways with it, and turning a little with it"""
     d=surge(n);f=lambda y:np.mean([rootx(np.clip(y+e,0,1590))[0] for e in(-160,-80,0,80,160)]);x=f(1130+d)-f(1130);a=np.degrees(np.arctan2(f(1330+d)-f(930+d),400)-np.arctan2(f(1330)-f(930),400))
-    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-14*lean(n),K.AT[1]+d+40*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-5.*lean(n))
+    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-14*lean(n),K.AT[1]+d+46*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-5.*lean(n))
 REST0={k:K.Seat().out(v[1]) for k,v in K.J.items()}
 PH=dict(near=.25,far=.25,arm=.75,leg=.75)                        # the two pairs that move together
 def feet(n):
@@ -37,15 +37,15 @@ def feet(n):
         if c<.5: r,up=(.25-c)*STRIDE,0
         else: t=(c-.5)*2;r,up=(-.25+.5*t*t*(3-2*t))*STRIDE,np.sin(np.pi*t)*26
         if d>=0:                                                 # the last short steps: down from the approved pose
-            q=np.clip(d/158,0,1);t={'near':ss(0,.72,q),'far':ss(0,.5,q),'arm':ss(.28,1,q),'leg':ss(.44,1,q)}[k];r=(t-q)*158;up=26*np.sin(np.pi*t)
+            q=np.clip(d/158,0,1);t={'near':ss(0,.72,q),'far':ss(CREEP-.5,CREEP+4.5,n),'arm':ss(.28,1,q),'leg':ss(CREEP+3,CREEP+8,n)}[k];r=(t-q)*158;up=26*np.sin(np.pi*t)
         elif d>-STRIDE*.25: r*=np.clip(-d/(STRIDE*.25),0,1);up*=np.clip(-d/(STRIDE*.25),0,1)
         y=p[1]+d+r+(t*18 if d>=0 and k in('leg','far') else 0);x0,r0=rootx(np.clip(p[1],0,1600));x1,r1=rootx(np.clip(y,0,1600));o[k]=np.array([x1+(p[0]-x0)*r1/r0-up+({'leg':34,'far':10}.get(k,0)*t if d>=0 else 0),y])      # the hind feet land where the legs reach, so the ankles keep their shape
     return o
 # ---------- the far paw at the nut ----------
 TIP=(NUT[0]+50,NUT[1]-50)
 # three pushes: (first drawing, contact, end of the push, the paw at contact, the paw at the end); then two pats
-SWEEP=[(PUSH,PUSH+5,PUSH+11,(152,60),(86,24)),(PUSH+12,PUSH+17,PUSH+23,(158,54),(62,-32)),(PUSH+24,PUSH+28,PUSH+34,(140,30),(42,-56))]
-PATS=[PUSH+38,PUSH+42];LAST=(46,-62)
+SWEEP=[(PUSH,PUSH+5,PUSH+11,(152,60),(86,24)),(PUSH+12,PUSH+17,PUSH+23,(158,54),(62,-32)),(PUSH+24,PUSH+28,PUSH+34,(140,30),(26,-60))]
+PATS=[PUSH+38,PUSH+42];LAST=[(-6,-60),(48,-62)]
 def ease(t): t=np.clip(t,0,1);return t*t*(3-2*t)
 def hand(n,rest):
     """the far paw: to the nut, waits, touches; then down behind the loose earth, and leans into it"""
@@ -59,7 +59,7 @@ def hand(n,rest):
         if n<=c: t=ease((n-a)/(c-a));return p*(1-t)+q0*t+np.array([26,-46])*np.sin(np.pi*t)      # lifts, and goes round behind the earth
         if n<=e: t=((n-c)/(e-c));t=t*(2-t)*.55+t*.45;return q0*(1-t)+q1*t+np.array([0,9])*np.sin(np.pi*t)      # and pushes: quick first, slower as it gets heavy
         p=q1
-    q=N+LAST;t=ease((n-SWEEP[-1][2])/3);p=p*(1-t)+q*t
+    t=ease((n-SWEEP[-1][2])/3);p=p*(1-t)+(N+LAST[0])*t;t=ease((n-PATS[0]-1)/2.5);p=p*(1-t)+(N+LAST[1])*t      # one pat on the far side, one on the near
     for k in PATS: p=p+np.array([5,-34])*max(0,1-abs(n-(k-1.5))/1.5)
     return p
 def lean(n):
@@ -74,12 +74,11 @@ def ground(n):
     """how high the earth lies in each column, and where the wave in front of the paw is"""
     x=np.arange(W)-NUT[0];b=lambda m,w,h,p:h*np.exp(-np.abs((x-m)/w)**p);S=[b(118,62,9,2.),np.maximum(b(74,62,92,2.),b(70,110,12,2.4)),np.maximum(b(44,96,146,2.3),b(74,66,80,2.)),b(12,128,168,2.4)];y=S[0]*float(ss(PUSH+3,PUSH+6,n))
     for i in range(3): q=stage(n,i);lag=np.clip(q*1.5-.5*np.clip((SWEEP[i][4][0]+30-x)/170,0,1),0,1);y=y+(S[i+1]-y)*lag      # it slides on over the nut after the paw
-    hit=0.
     for i,(a,c,e,_,_) in enumerate(SWEEP):
         if c-1<=n<=e+3:
             p=hand(min(n,e),None)-NUT;need=max(8.,92-(p[1]-2)-float(y[int(np.clip(NUT[0]+p[0]-34,0,W-1))]));k=float(ss(c-2,c+1,n)*(1-ss(e,e+4,n)));u=x-(p[0]-34);y=y+k*min(need,46.)*np.where(u>0,np.exp(-(u/26.)**2),np.exp(-(u/44.)**2))
-    for k in PATS: hit+=max(0.,1-abs(n-k-.4)/1.6)
-    return y-hit*9*np.exp(-((x-LAST[0])/46)**2)+hit*3*np.exp(-((np.abs(x-LAST[0])-84)/26)**2)
+    for k,l in zip(PATS,LAST): hit=max(0.,1-abs(n-k-.4)/1.6);y=y-hit*9*np.exp(-((x-l[0])/46)**2)+hit*3*np.exp(-((np.abs(x-l[0])-84)/26)**2)
+    return y
 r0=np.random.default_rng(5);CLOD=[(r0.uniform(-150,176),r0.uniform(4,84),r0.uniform(3,8.5),r0.uniform(0,90)) for _ in range(54)]
 def loose(n):
     """clods on their way: thrown ahead of the paw, rolling down the far side, and crumbs that fall when it lifts"""
@@ -89,7 +88,7 @@ def loose(n):
             t0=r.uniform(c,e);v=np.array([-r.uniform(2,7),-r.uniform(0,5)]);z=r.uniform(3,7.5);sp=r.uniform(-30,30);k=n-t0
             if 0<=k<12:
                 p=hand(t0,None)-NUT+(-46,-14);q=p+v*k+np.array([0,2.6*k*k]);g=ground(n);fl=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]
-                if q[1]>fl-3: q[0]-=2.*max(0,k-5);q[1]=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]-2
+                if q[1]>fl-3: q[0]-=2.*max(0,k-5);q[1]=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]+4
                 o.append((q[0],q[1],z*(1-float(ss(7,12,k))),sp*k))
         for _ in range(5):
             t0=e+r.uniform(.6,4.);d=r.uniform(-20,16);z=r.uniform(2.2,4.4);k=n-t0
@@ -110,6 +109,13 @@ def earth(im,n,L,I,g,front=None):
         for a,b,s_,an in C:
             if s_>.8: cv2.ellipse(z,(int((NUT[0]+a)*8),int((NUT[1]+b)*8)),(int(s_*8),int(s_*.72*8)),an,0,360,255,-1,cv2.LINE_AA,3)
         z=z/255.*clip;im=lay(im,INK,np.clip(soft(cv2.dilate(z.astype(np.float32),np.ones((5,5))))*clip,0,1));im=lay(im,EARTH,z);up=np.clip(z-np.roll(z,(5,0),(0,1)),0,1);im=lay(im,ORA,z*soft(SCF<np.clip(t*.8,0,.7)));return lay(im,ORL,up*np.clip(t*1.1,0,1))
+    clods_=lambda im,C,t:clods(im,C,np.ones_like(m))
+    if not front:                                                # and the hollow he takes it from, deeper with every push
+        h=sum(a*float(ss(s[1],s[1]+4,n)) for a,s in zip((.55,.25,.2),SWEEP));ex,ey=x-156-w*7,Y-(NUT[1]+90)-w*4+.06*(x-156)
+        if h>0:
+            rx,ry=60*h+1,20*h+1;e=np.hypot(ex/rx,ey/ry);hm=soft(e<1,1.2);sh=np.clip(.62-.62*ey/ry,0,1)*np.clip(1.5-1.2*e,0,1);cc=lay(np.zeros_like(im)+EARTH,DEEP,soft(SCR<np.clip(sh*1.1,0,.9)));cc=lay(R.tone(cc,np.clip(t*.55+.5*ss(0,1,ey/ry)*I*.5,0,.7)),INK,soft(SCR<np.clip(sh*.55-.12,0,.42)))
+            im=lay(im,cc,hm);rim=np.clip(1-np.abs(e-1)*ry/2.4,0,1);im=lay(im,INK,rim*(ey<ry*.1)*(np.abs(w+.2)<1.1)*.85);im=lay(im,ORA,np.clip(1-np.abs(e-1.06)*ry/3.2,0,1)*(ey>ry*.25)*soft(SCF<.55)*min(1,I))
+            im=clods_(im,[(156+rx*np.cos(a_)*1.04,90+ry*np.sin(a_)*1.1,z_*min(1,h*1.3),0) for a_,z_ in ((.1,5),(.42,3.4),(.75,5.6),(1.2,3),(1.75,4.4),(-.35,3.6))],t)
     yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-2,d+30,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return im if front else clods(im,loose(n),np.ones_like(m))      # the same clods lie on the lip too, so none goes missing
 # ---------- cloth and tail come after ----------
 FLY=[(450,925),(360,905),(270,860),(190,780),(125,670),(75,540),(40,400),(20,260)]      # the cape when he runs down: it streams up behind him
@@ -141,7 +147,7 @@ def hero(im,L,I):
     if n<RUN1 or n>=DARK+5: return im
     s=seat(n);to=feet(n)
     if n>=REACH: to['arm']=hand(n,to['arm'])
-    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)+9*lean(n-2)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-5*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
+    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)+9*lean(n-2)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-9*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
     was=im
     def between(im):
         if n<CREEP: return im
