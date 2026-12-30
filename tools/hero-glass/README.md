@@ -54,6 +54,7 @@ Hånden på glasset skal være like stor som den på rekka (`HS` i `arm.py`). É
 1. `etikett.py` lager Jordbær-etiketten av den trykte Cashewdrøm-etiketten.
 2. `faser.py`, `hull.py`, `mellom.py` lager det trykte og det rene glasset (`j_*.npy`, `r_00.npz`).
 3. `plate.py`, `kappe.py`, `lapp.py` lager platen, kappen i produktfarge, benken og vaffelen.
-4. `reg.py` legger tegningen over platen. `arm.py` klipper ut armen, tegner himmelen bak og lager 15 bilder.
-5. `ut.py` baker hvilebildet og pakker arket for desktop og mobil. Hvert bilde dekker også hvilestillingen.
-6. `skisse.html` er den spillbare skissen, `skudd.js` prøver mus, trykk, tastatur og redusert bevegelse.
+4. `merke.py` trykker det ekte merket (`brand/logo/`) som emaljemerke på brystet. Kjøres på platene før `ut.py`. Aldri en AI-tegnet logo.
+5. `reg.py` legger tegningen over platen. `arm.py` klipper ut armen, tegner himmelen bak og lager 15 bilder.
+6. `ut.py` baker hvilebildet og pakker arket for desktop og mobil. Hvert bilde dekker også hvilestillingen.
+7. `skisse.html` er den spillbare skissen, `skudd.js` prøver mus, trykk, tastatur og redusert bevegelse.
