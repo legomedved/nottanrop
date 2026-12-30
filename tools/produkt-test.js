@@ -525,7 +525,7 @@ function check(name, ok, detail) {
   // the ring's paths and the nut, in page px, against the case box (.nan-nkl_ur)
   const ringOgNott = (p) => p.evaluate(() => {
     const k = document.querySelector(".nan-nkl"), u = k.querySelector(".nan-nkl_ur").getBoundingClientRect();
-    const ps = [...k.querySelectorAll("a.nan-nkl_bue path.nan-nkl_strek")].map((n) => n.getBoundingClientRect()), n = k.querySelector(".nan-nkl_nott img");
+    const ps = [...k.querySelectorAll("a.nan-nkl_bue path.nan-nkl_treff")].map((n) => n.getBoundingClientRect()), n = k.querySelector(".nan-nkl_nott img");
     const r = (q) => ({ l: Math.round(q.left), t: Math.round(q.top), r: Math.round(q.right), b: Math.round(q.bottom) });
     const ring = ps.length ? { left: Math.min(...ps.map((q) => q.left)), top: Math.min(...ps.map((q) => q.top)), right: Math.max(...ps.map((q) => q.right)), bottom: Math.max(...ps.map((q) => q.bottom)) } : null;
     const b = k.querySelector(".nan-nkl_blokk");
@@ -599,10 +599,16 @@ function check(name, ok, detail) {
           return { ettFyll: new Set(fyll).size === 1 && !!gr, stopp: gr ? [...gr.querySelectorAll("stop")].map((s) => s.getAttribute("stop-color").toLowerCase()) : [],
             kant: [...new Set(cs.map((c) => c.getAttribute("stroke").toLowerCase()))], radier: new Set(cs.map((c) => c.getAttribute("r"))).size,
             skygge: getComputedStyle(sv).filter }; })() : null,
-        // the ring: each arc a link with its jar's name, its visible stroke in the accent
-        buer: buer.map((a) => { const s = a.querySelector("path.nan-nkl_strek");
-          return { slug: a.dataset.slug, href: a.getAttribute("href"), navn: a.getAttribute("aria-label"), cur: a.getAttribute("aria-current"), farge: s ? getComputedStyle(s).stroke : null }; }),
-        buerNaa: buer.filter((a) => a.classList.contains("is-naa")).map((a) => a.dataset.slug),
+        // the ring: each arc an unseen link with its jar's name (no coloured stripe since 30 Dec: the light took over)
+        buer: buer.map((a) => { const synlig = [...a.querySelectorAll("path")].filter((n) => { const c = getComputedStyle(n); return c.display !== "none" && c.stroke !== "rgba(0, 0, 0, 0)" && c.stroke !== "none"; });
+          return { slug: a.dataset.slug, href: a.getAttribute("href"), navn: a.getAttribute("aria-label"), cur: a.getAttribute("aria-current"), striper: synlig.length }; }),
+        // the alarm light: behind the case, in the zone's accent, turned to the hand, inside the page's width
+        lys: (() => { const l = k && k.querySelector(":scope > .nan-nkl_scene > .nan-nkl_lys"); if (!l) return null; const q = l.getBoundingClientRect();
+          // the light 12 px outside the case, where the hand points (up, at 23:45) and on the far side: [r, g, b, mean alpha]
+          const prove = (y) => { const d = l.getContext("2d").getImageData(l.width / 2 - 20, y, 40, 6).data, s = [0, 0, 0, 0]; let n = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 60) { n++; for (const c of [0, 1, 2]) s[c] += d[i + c]; } s[3] += d[i + 3]; } return [s[0] / n, s[1] / n, s[2] / n, s[3] / (d.length / 4)].map(Math.round); };
+          const ut = Math.round(u.left - q.left);
+          return { sone: l.dataset.sone, mot: prove(ut - 15), fra: prove(l.height - ut + 9),
+            bak: !!(l.compareDocumentPosition(k.querySelector(".nan-nkl_ur")) & 4), skjult: l.getAttribute("aria-hidden"), peker: getComputedStyle(l).pointerEvents, inne: q.left >= -0.5 && q.right <= innerWidth + 0.5, ut }; })(),
         // the nut: one sprite, outside the case box
         nott: nott.map((i) => { const q = i.getBoundingClientRect(); return { src: i.getAttribute("src"), alt: i.getAttribute("alt"),
           paaKassa: q.right > u.left && q.left < u.right && q.bottom > u.top && q.top < u.bottom, w: Math.round(q.width) }; }),
@@ -620,6 +626,9 @@ function check(name, ok, detail) {
     if (!r.levende) { check("nøtteklokka " + crop + ": mounted behind ?klokke=levende", false, r); await ctx.close(); continue; }
     const s0 = await ettSentrum(p);
     check("nøtteklokka " + crop + ": the hand at Oslo 23:45 points at 356.25° (Tokyo device)", naer(r.vinkel, NKL_VINKEL), r.vinkel);
+    check("nøtteklokka " + crop + ": the alarm light behind the case, in the zone's accent (cashewdrom at 23:45), only where the hand points, inside the page",
+      !!r.lys && r.lys.sone === "cashewdrom" && [0x98, 0xb8, 0xaf].every((v, i) => Math.abs(v - r.lys.mot[i]) <= 4) && r.lys.mot[3] > 100 && r.lys.fra[3] === 0
+      && r.lys.bak && r.lys.skjult === "true" && r.lys.peker === "none" && r.lys.inne && r.lys.ut >= 40, r.lys);
     check("nøtteklokka " + crop + ": one centre (face, dot ring, pivot within 0.5 px of the window centre; canvas = size × DPR)", iSentrum(s0), s0);
     if (crop === "desktop") {
       check("nøtteklokka: behind its switch the living clock replaces the static one", r.levende && !r.statisk, r);
@@ -633,9 +642,8 @@ function check(name, ok, detail) {
           && r.perler.radier > 2 && /rgba\(90, 58, 28/.test(r.perler.skygge) && !/rgb\(27, 17, 8\)/.test(r.perler.skygge), r.perler);
       check("nøtteklokka: alt text names the light the hand is in", /^En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på natt\.$/.test(r.alt), r.alt);
       // the ring (spec 2d): six arcs, clockwise from midnight, each a link to its jar in its accent
-      const ventet = SONER.map((s) => ({ slug: s.slug, href: "/produkt/" + s.slug, navn: s.navn, cur: s.slug === SLUG ? "page" : null, farge: rgb(s.aksent) }));
-      check("nøtteklokka ring: six arcs link to /produkt/<slug>, named, in their accents, own arc aria-current", JSON.stringify(r.buer) === JSON.stringify(ventet), [r.buer, ventet]);
-      check("nøtteklokka ring: one arc is-naa, the zone of 23:45 (cashewdrom)", JSON.stringify(r.buerNaa) === '["cashewdrom"]', r.buerNaa);
+      const ventet = SONER.map((s) => ({ slug: s.slug, href: "/produkt/" + s.slug, navn: s.navn, cur: s.slug === SLUG ? "page" : null, striper: 0 }));
+      check("nøtteklokka ring: six arcs link to /produkt/<slug>, named, no visible stripes, own arc aria-current", JSON.stringify(r.buer) === JSON.stringify(ventet), [r.buer, ventet]);
       // each arc: a hit stroke ≥ 24 px wide, found 11 px either side of the arc's middle; Tab reaches it; focus shows its name
       await tilKlokka(p); await p.waitForTimeout(100);
       await p.focus(".nan-nkl_grep"); await p.keyboard.press("Tab");
@@ -649,7 +657,7 @@ function check(name, ok, detail) {
           const t = document.querySelector(".nan-nkl_tips"), vist = !!t && !t.hidden && getComputedStyle(t).display !== "none";
           return { slug: a.dataset.slug, bredde: parseFloat(getComputedStyle(hit).strokeWidth), treff, fokus: document.activeElement === a, tips: vist ? t.textContent : null,
             // the focus ring: an ink stroke round the arc (not orange)
-            ring: (() => { const f = a.querySelector("path.nan-nkl_fokus"), c = f && getComputedStyle(f); return !!c && c.display !== "none" && c.stroke === "rgb(27, 17, 8)" && parseFloat(c.strokeWidth) > parseFloat(getComputedStyle(a.querySelector("path.nan-nkl_strek")).strokeWidth); })() };
+            ring: (() => { const f = a.querySelector("path.nan-nkl_fokus"), c = f && getComputedStyle(f); return !!c && c.display !== "none" && c.stroke === "rgb(27, 17, 8)" && parseFloat(c.strokeWidth) >= 3; })() };
         }, sel));
       }
       await p.evaluate(() => document.activeElement && document.activeElement.blur());
@@ -687,9 +695,9 @@ function check(name, ok, detail) {
       const for0 = await blokken(p);
       await p.evaluate(() => document.querySelector(".nan-nkl").__nanKlokke.settTime(12));
       const holdt = await p.evaluate(() => ({ t: document.querySelector(".nan-nkl").__nanKlokke.tilstand(), v: +document.querySelector(".nan-nkl_viser").dataset.vinkel,
-        naa: [...document.querySelectorAll("a.nan-nkl_bue.is-naa")].map((a) => a.dataset.slug), nott: [...document.querySelectorAll(".nan-nkl_nott img:not(.is-ut)")].map((i) => i.getAttribute("src")) }));
+        naa: [...document.querySelectorAll(".nan-nkl_lys")].map((l) => l.dataset.sone), nott: [...document.querySelectorAll(".nan-nkl_nott img:not(.is-ut)")].map((i) => i.getAttribute("src")) }));
       const midtI = await blokken(p);
-      check("nøtteklokka: settTime(12) holds the hand at 12 and the marks follow (the arc is-naa, the nut)", holdt.t.modus === "holdt" && holdt.t.time === 12 && naer(holdt.v, 180)
+      check("nøtteklokka: settTime(12) holds the hand at 12 and the marks follow (the light, the nut)", holdt.t.modus === "holdt" && holdt.t.time === 12 && naer(holdt.v, 180)
         && JSON.stringify(holdt.naa) === '["cashewdrom-med-jordbaer"]' && holdt.nott.length === 1 && /nan-ill-jordbaer-160\.webp$/.test(holdt.nott[0]), holdt);
       await p.clock.fastForward(300);
       const spor = await farge(p, NKL_VINKEL, SPOR_F);
@@ -704,6 +712,7 @@ function check(name, ok, detail) {
       check("nøtteklokka block: settTime(12) mid-drag leaves the block as it was; slipp() parks it at «Klokka 12 ved Oslofjorden.» and MIDT PÅ DAGEN",
         !!for0 && JSON.stringify(midtI) === JSON.stringify(for0) && !!parkert && parkert.linje.startsWith("Klokka 12 ved Oslofjorden. ") && parkert.etikett === "MIDT PÅ DAGEN · 10.30–14.30"
         && parkert.navn === "Cashewdrøm Jordbær", [for0, midtI, parkert]);
+      check("nøtteklokka light: parked in a new zone, the beam sweeps", await p.evaluate(() => document.querySelector(".nan-nkl_lys").dataset.sveip === "1"));
       // the note card (Lego, 15 Dec: «mock looks great, keep it such»): taped, tilted, the zone's accent as its ink;
       // a new park swaps the card in
       const kort = await p.evaluate(() => { const b = document.querySelector(".nan-nkl_blokk"), c = getComputedStyle(b), g = getComputedStyle(b.querySelector(".nan-nkl_glassnavn"));
@@ -804,6 +813,8 @@ function check(name, ok, detail) {
       await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
       const etter = await farge(p, NKL_VINKEL, SPOR_F);
       check("nøtteklokka light, reduced motion: the old spot is grey on the next frame (< 3)", for_ > 30 && etter < 3, [for_, etter]);
+      const stille = await p.evaluate(() => { const k = document.querySelector(".nan-nkl"); k.__nanKlokke.slipp(); const l = k.querySelector(".nan-nkl_lys"); return [l.dataset.sone, l.dataset.sveip === "1"]; });
+      check("nøtteklokka light, reduced motion: the light changes jar without sweeping", JSON.stringify(stille) === '["cashewdrom-med-jordbaer",false]', stille);
     }
     await ctx.close();
   }
@@ -887,8 +898,8 @@ function check(name, ok, detail) {
         const nott = [...k.querySelectorAll(".nan-nkl_nott img")], u = k.querySelector(".nan-nkl_ur").getBoundingClientRect();
         return { reserveSkjult: res.hidden || getComputedStyle(res).display === "none", himmel: /gradient/.test(getComputedStyle(c).backgroundImage) && !c.hidden,
           vinkel: +k.querySelector("svg.nan-nkl_viser").dataset.vinkel, prikker: k.querySelectorAll(".nan-nkl_ring circle").length,
-          links: k.querySelectorAll("a.nan-nkl_bue[href]").length, strek: [...k.querySelectorAll("a.nan-nkl_bue path.nan-nkl_strek")].filter((s) => (s.getAttribute("d") || "").length > 10).length,
-          naa: [...k.querySelectorAll("a.nan-nkl_bue.is-naa")].map((a) => a.dataset.slug),
+          links: k.querySelectorAll("a.nan-nkl_bue[href]").length, baner: [...k.querySelectorAll("a.nan-nkl_bue path.nan-nkl_treff")].filter((s) => (s.getAttribute("d") || "").length > 10).length,
+          naa: [...k.querySelectorAll(".nan-nkl_lys")].map((l) => l.dataset.sone),
           nott: nott.map((i) => { const q = i.getBoundingClientRect(); return { src: (i.getAttribute("src") || "").split("/").pop(), ok: i.complete && i.naturalWidth > 0, ute: q.bottom <= u.top || q.top >= u.bottom || q.right <= u.left || q.left >= u.right }; }),
           etikett: k.querySelector(".nan-nkl_etikett").innerText, linje: k.querySelector(".nan-nkl_linje").textContent }; });
       const r = await les();
@@ -897,7 +908,7 @@ function check(name, ok, detail) {
       await p.waitForTimeout(300);
       const r2 = await les();
       check("nøtteklokka fallback: face blocked (route aborts the skive) → reserve ring, arcs, nut and block still work, no page errors",
-        r.reserveSkjult && r.himmel && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.strek === 6 && JSON.stringify(r.naa) === '["cashewdrom"]'
+        r.reserveSkjult && r.himmel && naer(r.vinkel, NKL_VINKEL) && r.prikker === 24 && r.links === 6 && r.baner === 6 && JSON.stringify(r.naa) === '["cashewdrom"]'
         && r.nott.length === 1 && r.nott[0].src === "nan-ill-cashew-160.webp" && r.nott[0].ok && r.nott[0].ute
         && r.etikett === "NATT · 22.30–03.30" && r.linje.startsWith("Klokka er 23:45 ved Oslofjorden.")
         && JSON.stringify(r2.naa) === '["cashewdrom-med-jordbaer"]' && r2.nott.length >= 1 && r2.nott[r2.nott.length - 1].src === "nan-ill-jordbaer-160.webp" && r2.linje.startsWith("Klokka 12 ved Oslofjorden.")
@@ -940,7 +951,7 @@ function check(name, ok, detail) {
         await tilKlokka(p); await p.waitForTimeout(100);
         // the ring's arcs, the nut and the text block, round the case
         const m = await p.evaluate(() => { const u = document.querySelector(".nan-nkl_ur").getBoundingClientRect(), b = (document.querySelector(".nan-nkl_blokk") || document.querySelector(".nan-nkl_linje")).getBoundingClientRect();
-          const as = [...document.querySelectorAll("a.nan-nkl_bue path.nan-nkl_strek, .nan-nkl_nott img")].map((a) => a.getBoundingClientRect()).concat([b]);
+          const as = [...document.querySelectorAll("a.nan-nkl_bue path.nan-nkl_treff, .nan-nkl_nott img")].map((a) => a.getBoundingClientRect()).concat([b]);
           const topp = Math.min(u.top, ...as.map((q) => q.top)), bunn = Math.max(u.bottom, ...as.map((q) => q.bottom));
           return { hoyde: Math.round(bunn - topp), vh: innerHeight, blokkPaaKassa: b.right > u.left && b.left < u.right && b.bottom > u.top && b.top < u.bottom,
             ute: as.filter((q) => q.left < 8 || q.right > innerWidth - 8).length }; });
@@ -969,7 +980,7 @@ function check(name, ok, detail) {
   const grepen = (p) => api(p, () => { const k = document.querySelector(".nan-nkl"), g = k.querySelector(".nan-nkl_grep");
     return { t: k.__nanKlokke.tilstand(), v: +k.querySelector(".nan-nkl_viser").dataset.vinkel, now: g.getAttribute("aria-valuenow"), tekst: g.getAttribute("aria-valuetext"),
       min: g.getAttribute("aria-valuemin"), max: g.getAttribute("aria-valuemax"), linje: k.querySelector(".nan-nkl_linje").textContent.replace(/\s+/g, " ").trim(),
-      naa: [...k.querySelectorAll("a.nan-nkl_bue.is-naa")].map((a) => a.dataset.slug) }; });
+      naa: [...k.querySelectorAll(".nan-nkl_lys")].map((l) => l.dataset.sone) }; });
   const teller = (p) => api(p, () => { const t = document.querySelector(".nan-nkl").__nanKlokke.tellere; return t ? { rammer: t.rammer, tegn: t.tegn } : null; });
   const vibrer = () => { window.__vib = []; Object.defineProperty(Navigator.prototype, "vibrate", { configurable: true, writable: true, value: function (x) { window.__vib.push(x); return true; } }); };
   for (const [crop, vp] of [["desktop", { width: 1440, height: 900 }], ["mobil", { width: 390, height: 844 }]]) {
@@ -989,7 +1000,7 @@ function check(name, ok, detail) {
     // drag snaps to a dot (ruling R3: 120° → 08, Sunntella's morning)
     await dra(p, 120);
     const d = await grepen(p);
-    check(N + "drag snaps to a dot (120° → held at 08: slider 8 «08:00, morgen, Sunntella», Sunntella's arc lit, the block still «Klokka er 23:45» while held)",
+    check(N + "drag snaps to a dot (120° → held at 08: slider 8 «08:00, morgen, Sunntella», the light Sunntella's, the block still «Klokka er 23:45» while held)",
       d.t.modus === "holdt" && d.t.time === 8 && naer(d.v, 120) && d.now === "8" && d.min === "0" && d.max === "23" && d.tekst === "08:00, morgen, Sunntella"
       && d.linje.startsWith("Klokka er 23:45 ved Oslofjorden.") && JSON.stringify(d.naa) === '["sunntella"]', d);
     const holdtKursor = await api(p, () => { const g = document.querySelector(".nan-nkl_grep"); return { cur: getComputedStyle(g).cursor, fokus: document.activeElement === g, ring: g.matches(":focus-visible") }; });

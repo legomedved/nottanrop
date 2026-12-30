@@ -2,8 +2,10 @@
   Nøtteklokka: the living kitchen clock (spec docs/superpowers/specs/2026-12-05-notteklokka-levende-design.md, new form
   2026-12-07-notteklokka-ny-form-design.md). Night at the top, clockwise. The face rests in two inks and comes alive in
   colour where the hand points (the canvas light, notteklokka-lys.js); 24 glazed studs and the hand are SVG on the one
-  measured centre of the case window (notteklokka-vindu.json). Round the case: a thin ring of six arcs in the jars'
-  accents, each a link to its jar, and one nut, the zone's, rolling just outside the ring at the hand's angle. Beside the
+  measured centre of the case window (notteklokka-vindu.json). Behind the case: the alarm light (30 Dec 2026, in place of
+  the six coloured stripes), a soft grainy glow in the zone's accent, only where the hand points; when the hand is
+  parked in a new zone its beam sweeps round like a siren's and comes to rest. Round the case, unseen: six arcs, each a link to its
+  jar (tooltip and focus ring), and one nut, the zone's, rolling just outside them at the hand's angle. Beside the
   clock (under it on a phone) one still text block: the zone's label, its jar, and the line; it changes only when the
   hand is parked (let go, keys settled, home, the minute at rest), never mid-drag. The hand turns: drag its grip (pointer
   or thumb) or use the keys on it, and it clicks into the 24 dots (a short vibrate tick per dot where the phone has one);
@@ -13,6 +15,7 @@
   DOM: .nan-nkl > .nan-nkl_scene > .nan-nkl_ur > (.nan-nkl_bilde[role=img] > canvas.nan-nkl_lerret, img.nan-nkl_reserve,
        svg.nan-nkl_prikker, img.nan-nkl_kasse, svg.nan-nkl_viser) + .nan-nkl_grep[role=slider] (beside the picture: the
        children of role=img are hidden from screen readers);
+       .nan-nkl_scene > canvas.nan-nkl_lys (the light, first, so behind it all);
        .nan-nkl_scene > svg.nan-nkl_buer > a.nan-nkl_bue[href][aria-label] × 6 (the ring), .nan-nkl_tips (one tooltip),
        .nan-nkl_nott > img (the nut); all three on the case's box (px of an S×S case, laid over .nan-nkl_ur);
        .nan-nkl > .nan-nkl_blokk > p.nan-nkl_etikett, p.nan-nkl_glassnavn, p.nan-nkl_linje (built once: its words change
@@ -29,6 +32,7 @@ import { lagLys } from "./notteklokka-lys.js";
 import { klokkeLinje } from "./klokke-tekst.js";
 import { SONER, soneVed, etikett, NOTT_SRC } from "./notteklokka-soner.js";
 import { bane, ved, rull } from "./notteklokka-bane.js";
+import { lagGlod } from "./notteklokka-glod.js";
 import { moerk, stempel } from "./notteklokka-farge.js";
 
 // The approved art, under the site's base: the painted face (already turned, so no code rotation), the case, and the
@@ -55,7 +59,8 @@ const VISER_SKALA = 0.95;
 const VISER = 0.41 * VISER_SKALA;
 const STOR = "(min-width: 1100px)"; // desktop: the block beside the clock, the ring at its desktop size
 const RING = [10, 7]; // px: the ring's line, this far outside the case (desktop, phone)
-const STROK = [4, 3]; // px: the arcs' stroke (desktop, phone)
+const STROK = [4, 3]; // px: the arcs' focus stroke is drawn round this (desktop, phone); the nut keeps clear of it
+const LYS_UT = [120, 55]; // px: how far outside the case the light may reach (desktop, phone); it has faded out by there
 const GAP = 3; // degrees: each arc stops this short of its zone's edges
 const TREFF = 24; // px: the arcs' hit stroke (WCAG 2.5.8)
 const NOTT_LUFT = 6; // px between the ring's outer edge and the nut
@@ -149,6 +154,10 @@ function bygg(mount, egenSlug, base, opts, dod) {
   const erStoppet = () => stoppet || dod.v;
 
   const scene = lag("div", "nan-nkl_scene", mount);
+  // the alarm light (notteklokka-glod.js), first in the scene, so behind it all
+  const glodLerret = lag("canvas", "nan-nkl_lys", scene);
+  glodLerret.setAttribute("aria-hidden", "true");
+  const glod = lagGlod(glodLerret, reduce);
   const ur = lag("div", "nan-nkl_ur", scene);
   // the picture: everything but the grip (inset 0, so the same box as the case)
   const bildeBoks = lag("div", "nan-nkl_bilde", ur);
@@ -215,9 +224,9 @@ function bygg(mount, egenSlug, base, opts, dod) {
   }
   vise();
 
-  // The ring: six arcs, clockwise from midnight, each a link to its jar (named for a screen reader, its name in the
-  // tooltip on hover and focus). A transparent stroke 24 px wide under each is its hit area; an ink stroke just wider
-  // than the arc is its focus ring (an outline would box the whole arc). Their paths come in bygRing().
+  // The ring, unseen: six arcs, clockwise from midnight, each a link to its jar (named for a screen reader, its name in the
+  // tooltip on hover and focus). A transparent stroke 24 px wide under each is its hit area; an ink stroke
+  // is its focus ring (an outline would box the whole arc). Their paths come in bygRing().
   const buer = document.createElementNS(SVG, "svg");
   buer.setAttribute("class", "nan-nkl_buer");
   scene.appendChild(buer);
@@ -230,14 +239,12 @@ function bygg(mount, egenSlug, base, opts, dod) {
     a.setAttribute("aria-label", z.navn);
     a.setAttribute("tabindex", "0"); // an SVG link is not in every browser's tab order on its own
     if (z.slug === egenSlug) a.setAttribute("aria-current", "page");
-    const treff = document.createElementNS(SVG, "path"), fokus = document.createElementNS(SVG, "path"), strek = document.createElementNS(SVG, "path");
+    const treff = document.createElementNS(SVG, "path"), fokus = document.createElementNS(SVG, "path");
     treff.setAttribute("class", "nan-nkl_treff");
     fokus.setAttribute("class", "nan-nkl_fokus");
-    strek.setAttribute("class", "nan-nkl_strek");
-    strek.setAttribute("stroke", z.aksent);
-    a.appendChild(treff); a.appendChild(fokus); a.appendChild(strek);
+    a.appendChild(treff); a.appendChild(fokus);
     buer.appendChild(a);
-    bue[z.slug] = { a, deler: [treff, fokus, strek], z };
+    bue[z.slug] = { a, deler: [treff, fokus], z };
   });
   // one tooltip: the jar's name at its arc's middle, while a pointer is on the arc or it has focus
   const tips = lag("div", "nan-nkl_tips", scene);
@@ -337,6 +344,10 @@ function bygg(mount, egenSlug, base, opts, dod) {
       const path = "M" + d.join(" L");
       bue[slug].deler.forEach((n) => n.setAttribute("d", path));
     });
+    // the light's box: the case and LYS_UT round it, never wider than the page
+    const ut = Math.max(0, Math.min(LYS_UT[i], (document.documentElement.clientWidth - S) / 2));
+    glodLerret.style.cssText = "left:" + (ox - ut).toFixed(1) + "px;top:" + (oy - ut).toFixed(1) + "px;width:" + (S + 2 * ut).toFixed(1) + "px;height:" + (S + 2 * ut).toFixed(1) + "px";
+    glod.storrelse(S, ut, V);
     nott.style.width = nott.style.height = storrelse.toFixed(1) + "px";
     if (tipsSlug) visTips(tipsSlug);
     return true;
@@ -372,7 +383,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
     return { a, titt, time, hhmm: titt ? String(time).padStart(2, "0") + ":00" : naaHhmm };
   }
 
-  // the hand, the arcs' mark, the nut and the slider's value, for the hand's angle now (every frame; the block is not
+  // the hand, the light, the nut and the slider's value, for the hand's angle now (every frame; the block is not
   // touched here: it changes only in parker())
   let nottForm = "";
   function vis(t) {
@@ -382,7 +393,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
     attr(viser, "data-vinkel", String(Math.round(a * 1000) / 1000));
     grep.style.transform = "rotate(" + a.toFixed(3) + "deg)";
     attr(bildeBoks, "aria-label", "En keramikk-kjøkkenklokke med Oslofjorden i alle døgnets lys; viseren står på " + l.lys + ".");
-    Object.keys(bue).forEach((s) => bue[s].a.classList.toggle("is-naa", s === z.slug));
+    glod.vis(a, z.slug, z.aksent);
     // the slider keeps its value through the swing home and takes the real time once, when the hand lands
     if (modus !== "hjem") {
       attr(grep, "aria-valuenow", String(Math.floor(h.time)));
@@ -408,7 +419,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
       blokk.style.setProperty("--nk-a", z.aksent);
       blokk.style.setProperty("--nk-d", moerk(z.aksent));
       blokk.style.setProperty("--nk-s", stempel(z.aksent));
-      if (!forste) { blokk.classList.remove("is-ny"); void blokk.offsetWidth; blokk.classList.add("is-ny"); }
+      if (!forste) { glod.sveip(); blokk.classList.remove("is-ny"); void blokk.offsetWidth; blokk.classList.add("is-ny"); }
     }
     sett(etikettP, etikett(z));
     sett(glassP, z.navn);
@@ -603,7 +614,7 @@ function bygg(mount, egenSlug, base, opts, dod) {
     get tellere() { return { rammer, tegn: tegninger }; },
     stopp() {
       stoppet = true;
-      clearTimeout(tikkId); clearTimeout(slippId); clearTimeout(hjemId); clearTimeout(settleId); clearTimeout(utId); hvil();
+      clearTimeout(tikkId); clearTimeout(slippId); clearTimeout(hjemId); clearTimeout(settleId); clearTimeout(utId); hvil(); glod.stopp();
       window.removeEventListener("blur", blur);
       if (ro) ro.disconnect(); else window.removeEventListener("resize", maal);
       if (io) io.disconnect();
