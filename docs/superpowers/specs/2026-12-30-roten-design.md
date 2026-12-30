@@ -20,6 +20,16 @@ Hazel has several stems and a pale tip on the nut. Everything has a reason: he c
 
 **Rebuild the place:** `python3 art/roten/roten.py OUT [drawing ...]`
 
-**The place, version 1:** built and through the gate, waiting for Lego. The root he climbs is the thick one on the right; the dark space to its left is his.
+**The place, version 1:** APPROVED by Lego, 30 December 2026. Not published anywhere. The root he climbs is the thick one on the right; the dark space to its left is his.
 The first root comes out of the pointed tip of the nut, as in nature. The light runs in the grain of the bark (drawings 64 to 90), never as a tube.
 **Next:** a word on credits, then one climbing drawing: headfirst, hind feet turned backwards, claws in the bark.
+
+**The first climbing drawing, ready to order (nothing ordered yet):** Nano Banana 3, 9:16, 2k, one picture, 65 credits when priced on 30 December. Price it again first.
+References: Library character `helt-notta` (2626001), Library product `helt-notta-brystmerke` (2628855).
+> 1960s Scandinavian printed comic illustration, brush ink outlines in dark brown, halftone dot shading, risograph print grain, flat colour fills, grown-up, not childish.
+> @helt-notta, a real red squirrel with a squirrel's body, bare fur and bare paws, climbs headfirst straight down a thick vertical root on the right side of the picture. Seen from the side, belly
+> against the root, head lowest, looking down, calm. Hind feet turned backwards at the ankle, long claws hooked into the bark above him, carrying his weight. One front paw grips the bark, the other
+> reaches down for the next hold. Spine long and gently curved. Bushy tail up along the root. The short red and orange cape hangs down past his shoulders towards his ears and never covers his face.
+> Brown straps on a cream chest. Plain pale background, whole body in the picture. No clothes, no human muscles, no text.
+
+**The gate for it:** same face as the heroes; hind feet really turned; claws in the bark; cape obeys gravity; chest strap and crest place right. The real mark is composited afterwards.
