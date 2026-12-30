@@ -7,8 +7,7 @@
 .hp-avis{position:relative;background:var(--cr);border:2px solid var(--ink);border-radius:.15rem .3rem .2rem .25rem;padding:1.5rem 2.25rem 2rem;transform:rotate(-1.2deg);box-shadow:.55rem .65rem 0 var(--or)}
 /* brettekanten: avisen ligger brettet, med flere sider under */
 .hp-avis::after{content:"";position:absolute;inset:auto .5rem -.62rem .35rem;height:.6rem;background:repeating-linear-gradient(#fbf7f3 0 2px,#5a3a1c 2px 3px);border:2px solid var(--ink);border-top:0;border-radius:0 0 .5rem .5rem}
-.hp-avis--under{position:absolute;inset:3.8rem 0 6.5rem 0;transform:rotate(2deg);background:var(--al);box-shadow:none}
-.hp-avis--under::after{display:none}
+.hp-avis--under{border:2px solid var(--ink);border-radius:.15rem .3rem .2rem .25rem;position:absolute;inset:3.8rem 0 6.5rem 0;transform:rotate(2deg);background:var(--al);box-shadow:none}
 .hp-hode{position:relative;text-align:center;border-bottom:5px double var(--ink);padding-bottom:.8rem}
 .hp-tittel{font:600 clamp(4.4rem,11.5vw,9.5rem)/.86 var(--d);letter-spacing:-.045em;color:var(--ink)}
 .hp-ingress{font:400 1.12rem/1.45 var(--b);color:var(--br);padding-top:.9rem}
@@ -36,6 +35,7 @@
 .hb-seddel .hb-seddel_t{font:600 1.45rem/1 var(--d);padding:.3rem 0 .7rem;border-bottom:2px solid var(--ink)}
 .hb-seddel a{display:flex;gap:.75rem;align-items:flex-start;padding:.7rem 0;text-decoration:none;color:var(--br);font:400 .95rem/1.35 var(--b)}
 .hb-seddel a+a{border-top:1px solid #c49a6c}
+.hb-seddel a>span{display:block}
 .hb-seddel b{display:block;font-weight:700;font-size:1.05rem;color:var(--ink)}
 .hb-seddel i{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border:2px solid var(--ink);border-radius:50%;margin-top:.1rem;font:700 .95rem/1 var(--b);color:var(--ink)}
 .hb-seddel a:is(:hover,:focus-visible) i{background:var(--or)}
