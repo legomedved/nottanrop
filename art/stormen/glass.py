@@ -16,17 +16,11 @@ def clean(P):
     low=b([(176,1284),(300,1304),(480,1308),(700,1286),(900,1246),(1040,1214),(1200,1156),(1290,1110),(1328,1062)])
     up=np.roll(P[...,:3],30,0);put(up,fill(b([(1322,1040),(1262,1084),(620,1214),(176,1214)])+low))
     L=np.zeros((h,w),np.uint8);cv2.polylines(L,[np.int32(np.float32(low)*8)],False,255,6,cv2.LINE_AA,3);put(np.float32([58,24,10]),L/255.)
+    # the lid is shut: a plain dark top, and stormen.py lays snow on it. The big white sticker lit up like an open jar
+    e=lambda ax,th,s:cv2.GaussianBlur(cv2.ellipse(np.zeros((h,w),np.uint8),(948*8,1333*8),(ax[0]*8,ax[1]*8),-9,0,360,255,th,cv2.LINE_AA,3),(0,0),s)/255.
+    lit=(P[...,:3].max(2)>92).astype(np.uint8);k=cv2.GaussianBlur(cv2.dilate(lit,np.ones((5,5))).astype(np.float32),(0,0),1)*e((158,34),-1,1.5);put(np.float32([38,34,34]),np.maximum(k,e((146,21),-1,1)))
     return P
 
-def strap(P):
-    """the cape's band ended in a round red tab that read as an earring: now one band, from his neck to the emblem"""
-    h,w=P.shape[:2];P=P.copy();q=lambda pts:np.int32([(8*(1380+x/4),8*(1080+y/4)) for x,y in pts]);S=lambda m,s:cv2.GaussianBlur(m,(0,0),s).astype(np.float32)/255
-    m=np.zeros((h,w),np.uint8);cv2.fillPoly(m,[q([(495,0),(392,110),(330,290),(262,520),(236,640),(228,720),(240,815),(380,812),(418,740),(448,560),(478,300),(505,60)])],255,cv2.LINE_AA,3)
-    r=S(m,.7)*np.clip((P[...,0]-P[...,1]*1.9-40)/50,0,1)*np.clip((P[...,0]-140)/40,0,1);P[...,:3]=P[...,:3]*(1-r[...,None])+np.float32([250,112,10])*r[...,None]
-    m[:]=0;cv2.fillPoly(m,[q([(266,570),(425,560),(404,700),(398,850),(236,850),(238,690)])],255,cv2.LINE_AA,3);r=S(m,.9);P[...,:3]=P[...,:3]*(1-r[...,None])+np.float32([250,112,10])*r[...,None]
-    m[:]=0
-    for pts,k in(([(300,440),(268,560),(248,690),(238,860)],4),([(362,440),(338,560),(322,690),(318,850)],2),([(462,430),(432,560),(412,700),(400,860)],4)): cv2.polylines(m,[q(pts)],False,255,k,cv2.LINE_AA,3)
-    r=S(m,.6);P[...,:3]=P[...,:3]*(1-r[...,None])+np.float32([92,40,18])*r[...,None];return P
 def label(P,S):
     """empties the label and sets the real lettering (kilder/etikett.webp) so it can be read in a film.   -> plate, dark ink, red ink
     Left out on purpose: tagline and web address, which are only specks at this size."""

@@ -50,7 +50,10 @@ Every line comes from something that once got through.
 - Same proportions, same props in the same hand, from first drawing to last.
 
 **Emblem and gear**
-- The real mark, never redrawn. It is WORN: follows the curve and turn of the chest, is held by the straps, has fur over the rim, a contact shadow, and the same light, line and dots as the body.
+- The real mark, never redrawn. It has a JOB: it is the clasp that holds his cape shut at the throat. The folds run into it from both sides, it casts a contact shadow, and it follows his turn and light. Never a badge, strap, buckle or medal (a strapped badge once passed this gate and Lego sent it straight back).
+- Ask of every piece of gear: what does it do, and what holds it? No answer, no gear.
+- The cape is broad cloth with a few wide folds, over both shoulders and visibly joined to the part behind him. Narrow ribs in a ring read as a knitted scarf, and a scarf is clothing.
+- A raised arm runs into a shoulder. No straight edge, no row of fringe across it, or it looks like a cut-off sleeve.
 - Nothing looks pasted. Test: cover the emblem. Does the body say where it was?
 - All lettering is the real lettering, with ø, and still reads right after dots, grain and scaling (once "Nøttanrop" turned into "Rottanrop": rat). Enlarge the ø: the stroke must be visible.
 - In the dark, all words on a label fade together. Never one readable and one gone.
@@ -59,6 +62,7 @@ Every line comes from something that once got through.
 - Make a list of every place a symbol or word sits: chest, jar label, seal, lid, ribbon, sign, parcel, vehicle. Enlarge each one. Not just the one you worked on.
 - Each symbol appears once and whole. Nothing sticks out from behind a label, stripe or ribbon (a second emblem tip once did).
 - One label, one lid, one edge. No leftovers from an earlier version underneath, no white scissor edges.
+- The jar is clearly shut. A bright lid top, or a ring on it, reads as an open jar, and then he seems to drink from it. At night: a heap of snow on a dark lid.
 - Product, size and text match what is really sold. What is too small to read is left out, not turned to mush.
 - A fault found in a source picture is searched for in every picture made from it.
 

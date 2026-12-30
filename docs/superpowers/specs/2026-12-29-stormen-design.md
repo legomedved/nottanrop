@@ -30,6 +30,11 @@ seal are left out on purpose, they cannot be read at this size. Lettering is pri
 The leap shrinks in even steps, he stays the same drawn figure with cape and jar down to the roof, lands in his knees, sits up,
 goes in. The gate itself is `.claude/skills/studio-gate/`.
 
-**Status:** version 3 waiting for approval. Not published anywhere.
 
 **v3, final landing:** he swings out whole inside the frame, lands on the open snow to the right of the house (side view, ears, tail, cape, emblem and jar readable), gets up, takes two hops to the door and goes in through half light. His lamp makes snow lighter, never darker. Snow lies on the branches again.
+
+**Version 4, the clasp:** Lego sent v3's strapped badge back ("no no, look at that"). Badge, stitching, strap and buckle are gone and his chest
+has its fur again. The mark is now the clasp of the cape, as on the shirts (`spenne.py`, which replaces `merke.py`): wide folds fan out from it over
+both shoulders and join the cape behind him. Snow lies on the dark lid, so the jar is clearly shut. The snow he lands in is solid.
+
+**Status:** version 4 waiting for approval. Not published anywhere.

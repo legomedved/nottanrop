@@ -3,7 +3,7 @@ Run:  python3 stormen.py OUTDIR [drawing ...]      (needs numpy, opencv-python, 
 import sys,os,numpy as np,cv2
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import merke,glass
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import spenne,glass
 cv2.setNumThreads(1)
 K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'kilder','')
 W,H=1080,1920;N=100
@@ -20,14 +20,14 @@ soft=lambda m,s=.7:cv2.GaussianBlur(m.astype(np.float32),(0,0),s)
 blur=lambda m,s:cv2.GaussianBlur(m.astype(np.float32),(0,0),s)
 poly=lambda m,p,c=255:cv2.fillPoly(m,[np.int32(np.float32(p)*8)],c,cv2.LINE_AA,3)
 # ---------- the plate: him, and the branch he holds ----------
-FIST,EMB,EW,EH=(1572,492),(1400,1566),122,220
+FIST,EMB=(1572,492),spenne.C
 def cap(m,pts,th,seed):                                          # a little ridge of snow along pts
     r=np.random.default_rng(seed);p=np.float32(pts)
     for i,t in enumerate(np.linspace(0,len(p)-1,46)):
         x,y=[np.interp(t,range(len(p)),p[:,k]) for k in(0,1)];s=th*np.sin(np.pi*min(1,(i+1.2)/47))**.6*r.uniform(.65,1.15)
         cv2.ellipse(m,(int(x*8),int((y-s*.45)*8)),(int(s*10),int(s*6.4)),0,0,360,255,-1,cv2.LINE_AA,3)
 def plates():
-    P=np.array(Image.open(K+'henger.webp').convert('RGBA')).astype(np.float32);h,w=P.shape[:2];P=glass.strap(glass.clean(P));merke.SRC=P.copy();P,E,G=merke.wear(P);a=P[...,3]
+    P=np.array(Image.open(K+'henger.webp').convert('RGBA')).astype(np.float32);h,w=P.shape[:2];P=glass.clean(P);P,E,G=spenne.wear(P,P.copy());a=P[...,3]
     P,DT,OT=glass.label(P,np.array(Image.open(K+'etikett.webp').convert('RGB')).astype(np.float32))
     cut=(a>90).astype(np.uint8);cut[360:640,1483:1488]=0;cut[360:640,1664:1669]=0
     tw=np.zeros((h,w),np.uint8);poly(tw,[(0,0),(1484,0),(1484,600),(1202,600),(1182,720),(1128,800),(1100,1000),(900,1080),(0,1080)]);cut[tw>0]=0      # the twigs to the left of his ears
@@ -54,7 +54,10 @@ def plates():
     br[...,3]=np.maximum(br[...,3],bs*255)
     S=np.zeros((h,w),np.uint8)
     for p,t,k in([(1182,934),(1212,911),(1250,894),(1282,888)],9,1),([(1222,1038),(1260,1012),(1305,1011),(1342,1016)],8,2),([(1706,1112),(1770,1142),(1860,1205),(2000,1315),(2200,1420)],27,3),([(788,1340),(880,1310),(990,1296),(1120,1300)],20,4): cap(S,p,t,k)
-    z=np.s_[1230:1350,850:1130];S[z]*=cv2.morphologyEx((him[...,3]>90).astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(21,21)))[z]      # snow on the lid, not on his whiskers
+    z=np.s_[1230:1350,850:1130];whole_=cv2.morphologyEx((him[...,3]>90).astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(21,21)));S[z]*=whole_[z]      # snow on the lid, not on his whiskers
+    q=np.float32([(780,1356),(796,1326),(846,1304),(908,1288),(972,1277),(1030,1273),(1068,1280),(1090,1296),(1084,1318),(1058,1322),(1040,1342),(1016,1346),(1000,1338),(978,1346),(960,1374),(938,1378),(922,1362),(896,1362),(876,1376),(850,1374),(832,1384),(806,1386),(786,1374)])
+    for _ in range(3): d=np.roll(q,-1,0);q=np.stack([q*.75+d*.25,q*.25+d*.75],1).reshape(-1,2)
+    d=np.zeros((h,w),np.uint8);poly(d,q);S=np.maximum(S,d*whole_)       # a soft heap over the whole lid: the jar is shut, and he has been out for a while
     yy,xx=np.mgrid[:h,:w].astype(np.float32)
     fist=him.copy();f=np.zeros((h,w),np.uint8);poly(f,[(1503,476),(1640,470),(1655,585),(1545,572),(1500,530)]);f=blur(f,2)[...,None]/255;fist[...,:3]=fist[...,:3]*(1-f)+np.float32([222,104,34])*f;fist[...,3]=np.maximum(fist[...,3],f[...,0]*255)
     for x in(1534,1572,1612): cv2.line(fist,(x,470),(x-6,548),(60,26,12,255),6,cv2.LINE_AA)
@@ -193,6 +196,10 @@ SNOW=(blur((Y>1742+.00042*np.maximum(X-150,0)**1.95+10*np.sin(X/90)).astype(np.f
 def warm(im,g):
     """his lamp on the air: red dots in the dark, but on snow light only ever makes it lighter"""
     s=SNOW*(im.mean(2)>55);im=lay(im,RDD,soft(SCR<(g-.035)*1.3)*(1-s));return lay(im,ORL,soft(SCF<np.clip((g-.06)*1.25,0,.85))*s)
+def whole(q,keep):
+    """a flake is whole or not there: never cut in half by the space kept clear in front of him"""
+    if np.isscalar(keep): return q
+    k,l=cv2.connectedComponents((q>.02).astype(np.uint8));bad=np.zeros(k,bool);bad[np.unique(l[(keep<=.5)&(l>0)])]=True;return q*~bad[l]
 def frame(job):
     n,out=job;global PL,BASE,WATER
     if PL is None: PL=plates();BASE=setting();WATER=water()
@@ -215,10 +222,10 @@ def frame(job):
         if n>=92: q[:,:DOOR[0]-20]=0;q[:,DOOR[0]+36:]=0
         im=lay(im,NIGHT,q)
         if n<93:                                                 # lit from the chest: warm in front, dark along the back and tail
-            k={91:.62,92:.22}.get(n,1);im=lay(im,RED,put(cv2.erode(SIL,np.ones((13,13))))*k);im=lay(im,ORA,put(LIT[0])*k);im=lay(im,ORL,put(LIT[1])*k);im=lay(im,NIGHT,put(cv2.dilate(LIT[4],np.ones((15,15)))));im=lay(im,RED,cape*k);im=lay(im,RDD,cape*soft(SCF<.4)*np.clip((X-cx)/(z*.5)+.5,0,1)*k);im=lay(im,NIGHT,put(LIT[2]));im=lay(im,ORA,put(LIT[3])*max(k,.5));im=lay(im,ALM,put(cv2.erode(LIT[3],np.ones((45,21))))*max(k,.5));im=lay(im,NIGHT,put(LIT[5]));im=lay(im,RED,put(LIT[6]));im=lay(im,CREAM,put(cv2.erode(LIT[6],np.ones((23,17))))*k)
+            k={91:.62,92:.22}.get(n,1);im=lay(im,RED,put(cv2.erode(SIL,np.ones((13,13))))*k);im=lay(im,ORA,put(LIT[0])*k);im=lay(im,RED,put(np.clip(SIL.astype(np.float32)-np.roll(SIL,(-int(.05*SIL.shape[0]),-int(.05*SIL.shape[0])),(0,1)),0,255).astype(np.uint8))*soft(SCF<.55)*k);im=lay(im,ORL,put(LIT[1])*k);im=lay(im,NIGHT,put(cv2.dilate(LIT[4],np.ones((15,15)))));im=lay(im,RED,cape*k);im=lay(im,RDD,cape*soft(SCF<.4)*np.clip((X-cx)/(z*.5)+.5,0,1)*k);im=lay(im,NIGHT,put(LIT[2]));im=lay(im,ORA,put(LIT[3])*max(k,.5));im=lay(im,ALM,put(cv2.erode(LIT[3],np.ones((45,21))))*max(k,.5));im=lay(im,NIGHT,put(LIT[5]));im=lay(im,RED,put(LIT[6]));im=lay(im,CREAM,put(cv2.erode(LIT[6],np.ones((23,17))))*k)
         else: im=lay(im,ORL,np.clip(q-np.roll(q,(2,0),(0,1)),0,1)*.9*(X>DOOR[0]+34));im=lay(im,ORL,np.clip(cv2.dilate(cape,np.ones((3,3)))-cape,0,1)*.75*(X>DOOR[0]-20)*(X<DOOR[0]+36))
     if PUFF is not None:
-        q=PUFF;im=lay(im,NIGHT,np.clip(cv2.dilate(q,np.ones((4,4)))-q,0,1)*.8);im=lay(im,AQD,q);im=lay(im,AQ,q*soft(SCF<.62));im=lay(im,ORL,q*soft(SCF<np.clip(1.1-np.hypot(X-406,Y-1806)/46,0,.9)*GLOW.get(n,0)))
+        q=PUFF;q=np.clip((blur(q,2.2)-.34)*5,0,1);im=lay(im,BLUE,np.clip(np.roll(q,(3,2),(0,1))-q,0,1)*.7);im=lay(im,AQ,q);im=lay(im,ORL,q*soft(SCF<np.clip(1.1-np.hypot(X-406,Y-1806)/46,0,.9)*GLOW.get(n,0)))
     if h:
         at,sc,rot,name,where=h;c,s=np.cos(np.deg2rad(rot)),np.sin(np.deg2rad(rot));ex,ey=EMB[0]-FIST[0],EMB[1]-FIST[1];lamp=(at[0]+sc*(ex*c+ey*s),at[1]+sc*(-ex*s+ey*c));k=sc/.88;R=np.hypot(X-lamp[0],Y-lamp[1])+1;rr=max(330*k,46)
         g=p*(.3 if n in OPEN else 1)/(1+(R/rr)**2.1);im=warm(im,g);im=lay(im,RED,soft(SCR<(g-.40)*.9)*.9*(1-SNOW))
@@ -233,8 +240,8 @@ def frame(job):
         im=im*(1-a[...,None])+b*a[...,None]
         if sc>.08: im=snowcap(im,np.clip(s,0,1)*(a>.02),I)
         if n not in OPEN:
-            q=.10+.90*min(1,p*1.12);im=lay(im,rgb*q*np.float32([1,.62+.38*p,.42+.58*p])+NIGHT*(1-q)*.7,soft(e*a,.8));im=lay(im,BLUE,soft(SCF<.30*(1-p))*soft(e*a)*.8)
-            gl=soft(gl*a,.6);im=lay(im,RED,gl*min(1,.35+p));core=np.exp(-(np.hypot(X-lamp[0],Y-lamp[1]-14*sc)/(58*sc))**2)*p;im=lay(im,ORA,gl*soft(SCF<core*.62));im=lay(im,ORL,gl*np.clip((core-.35)*1.5,0,.75))      # the glass glows, the mark stays whole
+            q=.10+.90*min(1,p*1.9);im=lay(im,rgb*q*np.float32([1,.72+.28*p,.48+.52*p])+NIGHT*(1-q)*.7,soft(e*a,.8));im=lay(im,BLUE,soft(SCF<.30*max(0,1-1.9*p))*soft(e*a)*.8)
+            gl=soft(gl*a,.6);im=lay(im,RED,gl*min(1,.35+p));core=np.exp(-(np.hypot(X-lamp[0],Y-lamp[1]-14*sc)/(44*sc))**2)*p;im=lay(im,ORA,gl*soft(SCF<core*.62));im=lay(im,ORL,gl*np.clip((core-.35)*1.5,0,.75))      # the glass glows, the mark stays whole
         if sc>.2 and p<.5 and name!='blink':                     # his eyes stay awake in the dark
             ex,ey=1262-FIST[0],1046-FIST[1];im=lay(im,AQ,soft(np.hypot(X-at[0]-sc*(ex*c+ey*s),Y-at[1]-sc*(-ex*s+ey*c))<max(9*sc,1.6),.6)*min(1,(.5-p)*4))
         if sc<.09 and n<73:                                              # far off he is mostly a lamp
@@ -247,7 +254,7 @@ def frame(job):
         if 1<=k<13 and j>1:                                      # snow knocked off the branch
             r=np.random.default_rng(70+j);m=np.zeros((H,W),np.uint8);f=s_/.88
             for _ in range(34):
-                x=at_[0]+r.normal(0,190)*f;y=at_[1]+r.normal(4,26)*f+(x-at_[0])*.2+(9*k+4.6*k*k)*f*r.uniform(.6,1.15);z=r.uniform(3,10)*f*max(.3,1-k/15);cv2.circle(m,(int((x+k*7*f)*8),int(y*8)),int(z*8),255,-1,cv2.LINE_AA,3)
+                x=at_[0]+r.normal(0,190)*f;y=at_[1]+r.normal(4,26)*f+(x-at_[0])*.2+(9*k+4.6*k*k)*f*r.uniform(.6,1.15);z=max(2.3,r.uniform(3.5,10)*f)*max(.72,1-k/22);cv2.circle(m,(int((x+k*7*f)*8),int(y*8)),int(z*8),255,-1,cv2.LINE_AA,3)
             m=m/255.;im=lay(im,AQ,m*.9);im=lay(im,ORL,m*ss(.1,.4,g))
         if h and where==j: im=hero(im)
     keep=1.
@@ -255,7 +262,7 @@ def frame(job):
     if h and sc>.5:
         q=sc/.88;f=lambda px,py:((X-at[0])/sc*c-(Y-at[1])/sc*s+FIST[0]-px,(X-at[0])/sc*s+(Y-at[1])/sc*c+FIST[1]-py)
         a1=f(*EMB);a2=f(1285,1060);a3=f(935,1740);keep=1-np.clip(np.exp(-(a1[0]/150)**4-(a1[1]/250)**4)*1.8+np.exp(-(a2[0]/190)**2-(a2[1]/130)**2)*1.6+np.exp(-(a3[0]/200)**4-(a3[1]/240)**4)*1.6,0,1)
-    for q in(storm(11,150,3,6,6,2,3.2,n),storm(12,16,7,11,11,4,4.2,n)): q=q*(keep>.5);im=lay(im,AQ,q*.85);im=lay(im,ORL,q*ss(.12,.45,g));im=lay(im,CREAM,q*soft(SCF<(g-.35)*1.6))
+    for q in(storm(11,150,3,6,6,2,3.2,n),storm(12,16,7,11,11,4,4.2,n)): q=whole(q,keep);im=lay(im,AQ,q*.85);im=lay(im,ORL,q*ss(.12,.45,g));im=lay(im,CREAM,q*soft(SCF<(g-.35)*1.6))
     clean=im.copy();im[1:,2:,1:]=im[:-1,:-2,1:].copy();m=blur(cv2.dilate(TX[0].astype(np.float32),np.ones((5,5))),.8)[...,None];im=im*(1-m)+clean*m      # the plate slips, but never on the lettering
     rng=np.random.default_rng(4+n%8);gr=rng.normal(0,1,(H,W)).astype(np.float32);im*=(1+.055*gr)[...,None];im+=5*np.clip(blur(rng.normal(0,1,(H,W)),1.1)*3-1.2,0,1)[...,None]
     Image.fromarray(np.clip(im,0,255).astype(np.uint8)).save(f'{out}/{n:03d}.png',compress_level=1)
