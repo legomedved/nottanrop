@@ -72,6 +72,12 @@ Tegningen: Canva `MAHfMjM8e7A`, `DAHfKNjli68` side 5, eksporteres 1536 px som `a
 Rekkefølge: `glassbilde.py pistasjel --g 85 --bredde 1400 --uten-skygge --stil drypp --lokk svart`, `reg.py`, `bygg.py d` og `bygg.py m` (samtidig, ca. 40 s), `eksport.py`.
 Figuren bygges én gang per bakgrunn, fordi himmel og furu er ulike på desktop og telefon. Munnen er dempet i `bygg.py`.
 
+### rekk/cashewdrom/: Cashewdrøm (skisse 30. des 2026, venter på ja fra Lego)
+
+Tegningen: Canva `MAHfMw_8GKw`, `DAHfKNjli68` side 6, eksporteres 1536 px som `a.png`. Etiketten er den trykte markedsetiketten (`DAHHbY29ONs` side 6).
+Rekkefølge: `plate.py`, `rom.py` (tømmer hylla og åpner vinduet igjen), `glassbilde.py cashewdrom --stil marked`, `trykkglass.trykk` (`j0.png` trykt, `j1.png` rent), `trykk.py` (skiller den bleke etiketten i riktige farger), `skisse.py`.
+Feil i dagens hero: rutene i `rom-*` har mistet gjennomsiktigheten, så cashewhagen bak vises aldri. `rom.py` retter det.
+
 ### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)
 
 Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bilde i `brand/helt-notta/nan-ill-brystmerke-laast.png`. Nye poser **importerer** `merke.py`; aldri kopier, tegn på nytt, vri eller farg om.
