@@ -19,7 +19,7 @@ WHISK=[[(365,712),(350,780),(352,850)],[(380,718),(385,830),(403,908)],[(400,728
 CAPE=[(300,1000),(262,955),(228,880),(170,560),(120,420),(150,250),(292,155),(300,240),(262,300),(330,400),(420,480),(452,590),(478,650),(496,720),(500,800),(478,848),(462,868),(448,884),(410,902),(376,944),(376,1004),(362,994),(350,972),(341,936),(290,992)]
 BACK=[(500,690),(503,770),(492,812),(470,846),(436,880),(396,908),(356,944),(322,972),(292,1004),(330,1010),(372,1008),(388,950),(420,912),(456,892),(500,870),(522,800),(520,690)]
 # ---------- the clasp: the real mark (kilder/merke.png) as a domed piece of metal that sits on his chest ----------
-CL=dict(c=(436,1086),l=117.,w=67.,turn=-3.)      # middle, length, breadth and turn of the emblem on his chest
+CL=dict(c=(434,1086),l=123.,w=72.,turn=-3.)      # middle, length, breadth and turn of the emblem on his chest
 def clasp(b,h,w,o,ink):
     """The emblem in the same hand as the rest of him: his brown line, his cream, the straps that hold it, one plain edge.
     b: his body in colour. The old flat mark goes, belly fur grows where it was, the straps run on, and the whole nut hangs in them."""
@@ -36,15 +36,24 @@ def clasp(b,h,w,o,ink):
     wob=(R.noise(hh*n,ww*n,40,3,2)*.3+R.noise(hh*n,ww*n,13,4,2)*.18)      # the hand is never quite steady
     mask=np.zeros((600,450),np.uint8);k_,lab=cv2.connectedComponents((np.abs(m-m[2,2]).sum(2)<=24).astype(np.uint8));mask[lab!=lab[2,2]]=1;sd=(cv2.distanceTransform(mask,cv2.DIST_L2,5)-cv2.distanceTransform(1-mask,cv2.DIST_L2,5)).astype(np.float32)
     def at(ex,ey):                                               # what of the mark lies under each pixel, when it is moved ex,ey; bent softly round his chest
-        X_,Y_=dx-ex,dy-ey;p,q=X_*np.cos(t)+Y_*np.sin(t),-X_*np.sin(t)+Y_*np.cos(t);v=np.clip(q/(CL['w']/2),-1.5,1.5);p=p+3.2*(1-v*v)*0+2.6*v*v;return np.float32(225+(v+.07*(1-np.minimum(v*v,1)))*166),np.float32(300+p*540/CL['l'])
+        X_,Y_=dx-ex,dy-ey;p,q=X_*np.cos(t)+Y_*np.sin(t),-X_*np.sin(t)+Y_*np.cos(t);v=np.clip(q/(CL['w']/2),-1.5,1.5);p=p+5.*v*v;return np.float32(225+(v+.15*(1-np.minimum(v*v,1)))*166),np.float32(300+p*540/CL['l'])
     def cut(ex,ey,g=0.): u,v=at(ex,ey);return np.clip((cv2.remap(sd,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=-200)*CL['l']/540+wob+g)*n*.6+.5,0,1)
     sh=np.maximum.reduce([cut(1.+i*.5,3.+i*1.5,1.) for i in range(5)]);im=put(im,hx('#8a5226'),blur(sh,1.2*n)*.72)      # its shadow in the fur
-    wall=np.maximum.reduce([cut(.25*i,.9*i,1.5) for i in range(6)]);im=put(im,br,wall);im=put(im,hx('#d4702a'),np.clip(cut(1.,3.7,-.1)-cut(.7,2.4,.5),0,1)*.9)      # its edge, with a line of light
+    wall=np.maximum.reduce([cut(.25*i,.9*i,1.5) for i in range(6)]);thin=ss(-1.1,1.3,R.noise(hh*n,ww*n,60,9,2)+.9*np.clip(dy/30,-1,1));wall=np.maximum(cut(0,0,.2+1.7*thin),wall*ss(-.2,.5,dy/30+.25*wob));im=put(im,br,wall);im=put(im,hx('#d4702a'),np.clip(cut(1.,3.7,-.1)-cut(.7,2.4,.5),0,1)*.9)      # its edge, with a line of light
     u,v=at(0,0);g=cv2.remap(blur(m,1.6),u,v,cv2.INTER_AREA);d=np.abs(g-hx('#5a3a1c')).sum(2);nut=np.clip((150-d)/60,0,1);wh=np.clip((g.min(2)-150)/60,0,1);g=put(g,br,nut);g=put(g,hx('#f8e3b9'),wh)
     g=put(g,hx('#9a5f2c'),nut*np.clip((v-466)/5,0,1)*np.clip((cv2.remap(sd,u,v,cv2.INTER_LINEAR)-15)/3,0,1))      # the brown shell of the nut
-    q_=(-dx*np.sin(t)+dy*np.cos(t))/(CL['w']/2);sd_=ss(.42,.62,q_+wob*.03);g=g*(1-sd_[...,None]*np.float32([.13,.22,.28]))      # it rounds away from the light below
+    q_=(-dx*np.sin(t)+dy*np.cos(t))/(CL['w']/2);ht=np.zeros((hh*n,ww*n),np.uint8)
+    for a_ in np.arange(-46,47,3.6):                             # it rounds away from the light: short strokes, thick at the rim, thin inwards, as in his fur
+        a_=a_+gr.uniform(-1,1);e_=CL['w']/2*np.clip(1-(abs(a_)/(CL['l']/2))**1.9,0,1);L_=gr.uniform(.22,.52)*e_+2;q0=np.array([a_,e_+1]);q1=q0+np.array([gr.uniform(1.5,4.5),-L_]);k0=np.array([gr.uniform(.6,1.),.2]);rt=lambda z:(np.array([z[0]*np.cos(t)-z[1]*np.sin(t),z[0]*np.sin(t)+z[1]*np.cos(t)])+CL['c']-(340,990))*n*8
+        cv2.fillPoly(ht,[np.int32([rt(q0-k0),rt(q1),rt(q0+k0)])],255,cv2.LINE_AA,3)
+    g=put(g,br,ht/255.*.92)
     gl=np.clip(1-np.abs(q_+.74+.10*(dx/40)**2)/.055,0,1)*np.clip(1-np.abs(dx+18)/21,0,1)**.5;g=put(g,hx('#ffd49a'),gl*.9)      # and shines a little above
     im=put(im,g,cut(0,0,-.9));im=im+grain[...,None]*np.maximum(wall,cut(0,0,.6))[...,None]
+    for x_,y_,cnt,an in ((398,1111,7,-.62),(424,1121,5,-.40),(470,1112,8,-.75),(452,1052,5,.62),(480,1066,5,.9)):      # his fur comes up over the rim, in tufts, the way it grows
+        for i in range(cnt):
+            ax,ay=x_+gr.uniform(-9,9),y_+gr.uniform(-1,4)*(1 if y_>1086 else -1);d_=an+gr.uniform(-.22,.22);L_=gr.uniform(9,17);e_=np.array([ax+np.cos(d_)*L_,ay+np.sin(d_)*L_]);nr_=np.array([-np.sin(d_),np.cos(d_)])
+            for wd,cl in ((1.75,br),(1.05,hx('#fbe3b4') if gr.uniform()<.62 else hx('#f08a35'))):
+                z=np.zeros((hh*n,ww*n),np.uint8);md=(np.array([ax,ay])+e_)/2+nr_*1.6;cv2.fillPoly(z,[np.int32((np.array([(ax,ay)-nr_*wd*.7,md-nr_*wd*.8,e_,md+nr_*wd*.8,(ax,ay)+nr_*wd*.7])-(340,990))*n*8)],255,cv2.LINE_AA,3);im=put(im,cl,z/255.)
     out=cv2.resize(np.clip(im,0,255).astype(np.float32),(ww,hh),interpolation=cv2.INTER_AREA);k=poly([(8,12),(192,12),(192,172),(8,172)],hh,ww,3.)
     b=b.copy();b[y0:y0+hh,x0:x0+ww]=c*(1-k[...,None])+out*k[...,None];return b
 def fig():

@@ -26,7 +26,7 @@ def shifts():
 def seat(n,e=None):
     """he follows the root: sideways with it, and turning a little with it"""
     d=surge(n);f=lambda y:np.mean([rootx(np.clip(y+e,0,1590))[0] for e in(-160,-80,0,80,160)]);x=f(1130+d)-f(1130);a=np.degrees(np.arctan2(f(1330+d)-f(930+d),400)-np.arctan2(f(1330)-f(930),400))
-    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-9*lean(n),K.AT[1]+d+25*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-2.6*lean(n))
+    k=ss(0,158,d);return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-14*lean(n),K.AT[1]+d+40*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-5.*lean(n))
 REST0={k:K.Seat().out(v[1]) for k,v in K.J.items()}
 PH=dict(near=.25,far=.25,arm=.75,leg=.75)                        # the two pairs that move together
 def feet(n):
@@ -68,7 +68,7 @@ def lean(n):
     for a,c,e,_,_ in SWEEP: v=max(v,float(ss(a+1,c+2,n)*(1-ss(e,e+4,n))))
     for k in PATS: v=max(v,.35*max(0.,1-abs(n-k)/2))
     return max(v,.4*float(ss(PUSH+30,PUSH+35,n)*(1-ss(UP+2,UP+9,n))))-.45*float(ss(UP+4,UP+13,n))
-def stage(n,i): a,c,e=SWEEP[i][:3];return float(ease((n-c-1)/(e+2-c-1)))
+def stage(n,i): a,c,e=SWEEP[i][:3];return float(ease((n-c-1)/(e+4-c-1)))
 def cover(n): return .16*stage(n,0)+.42*stage(n,1)+.42*stage(n,2)
 def ground(n):
     """how high the earth lies in each column, and where the wave in front of the paw is"""
@@ -85,12 +85,12 @@ def loose(n):
     """clods on their way: thrown ahead of the paw, rolling down the far side, and crumbs that fall when it lifts"""
     o=[];r=np.random.default_rng(12)
     for i,(a,c,e,_,_) in enumerate(SWEEP):
-        for _ in range(11):
-            t0=r.uniform(c,e);v=np.array([-r.uniform(4,15),-r.uniform(7,17)]);z=r.uniform(3,7.5);sp=r.uniform(-30,30);k=n-t0
-            if 0<=k<16:
-                p=hand(t0,None)-NUT+(-40,-26);q=p+v*k+np.array([0,2.6*k*k]);g=ground(n);fl=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]
+        for _ in range(6):
+            t0=r.uniform(c,e);v=np.array([-r.uniform(2,7),-r.uniform(0,5)]);z=r.uniform(3,7.5);sp=r.uniform(-30,30);k=n-t0
+            if 0<=k<12:
+                p=hand(t0,None)-NUT+(-46,-14);q=p+v*k+np.array([0,2.6*k*k]);g=ground(n);fl=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]
                 if q[1]>fl-3: q[0]-=2.*max(0,k-5);q[1]=92-g[int(np.clip(NUT[0]+q[0],0,W-1))]-2
-                o.append((q[0],q[1],z*(1-float(ss(12,16,k))),sp*k))
+                o.append((q[0],q[1],z*(1-float(ss(7,12,k))),sp*k))
         for _ in range(5):
             t0=e+r.uniform(.6,4.);d=r.uniform(-20,16);z=r.uniform(2.2,4.4);k=n-t0
             if 0<=k<9:
@@ -102,7 +102,7 @@ def earth(im,n,L,I,g,front=None):
     x=X-NUT[0];w=noise(H,W,26,31,3);lift=blur(ground(n)[None].repeat(3,0).astype(np.float32),2.5)[1];top=NUT[1]+92-lift[None]+w*3.5*np.clip(lift[None]/30,0,1)
     if front: top=top+front[2]
     edge=np.clip(lift[None]/7,0,1);m=soft((Y>top)&(Y<NUT[1]+134+10*np.cos(x/40)+w*3)&(np.abs(x-12)<205),.8)*ss(212,150,np.abs(x-12))*edge
-    if front: m=m*ss(front[1],front[1]*.55,np.abs(X-front[0]))*ss(66,30,Y-top)
+    if front: m=m*ss(front[1],front[1]*.55,np.abs(X-front[0]))*ss(120,80,Y-top)
     gy,gx=np.gradient(blur(top,5));q=np.sqrt(gx**2+1.8);t=np.clip(R.shine(L,170,-gx/q,-1/q,np.sqrt(.8)/q,I)+.16*g*np.exp(-(np.hypot(x,Y-NUT[1])/70)**2),0,1.05)*(1+.25*w)*np.clip(1.15-(Y-top)/210,.3,1)*(.22+.78*ss(128,40,Y-NUT[1]))
     c=np.zeros_like(im)+EARTH;c=lay(c,DEEP,soft(SCR<np.clip((Y-top)/150,0,.75)));c=R.tone(c,np.clip(t,0,1));c=lay(c,INK,soft(np.abs(w-.8)<.09,.6)*.75);c=lay(c,INK,soft((Y-top)<3.5,.7)*(.35 if front else 1.));im=lay(im,c,m)
     def clods(im,C,clip):
@@ -111,7 +111,7 @@ def earth(im,n,L,I,g,front=None):
             if s_>.8: cv2.ellipse(z,(int((NUT[0]+a)*8),int((NUT[1]+b)*8)),(int(s_*8),int(s_*.72*8)),an,0,360,255,-1,cv2.LINE_AA,3)
         z=z/255.*clip;im=lay(im,INK,np.clip(soft(cv2.dilate(z.astype(np.float32),np.ones((5,5))))*clip,0,1));im=lay(im,EARTH,z);up=np.clip(z-np.roll(z,(5,0),(0,1)),0,1);im=lay(im,ORA,z*soft(SCF<np.clip(t*.8,0,.7)));return lay(im,ORL,up*np.clip(t*1.1,0,1))
     if front: return im
-    yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-6,d+10,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return clods(im,loose(n),np.ones_like(m))
+    yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-2,d+30,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return clods(im,loose(n),np.ones_like(m))
 # ---------- cloth and tail come after ----------
 FLY=[(450,925),(360,905),(270,860),(190,780),(125,670),(75,540),(40,400),(20,260)]      # the cape when he runs down: it streams up behind him
 LOW=[(450,925),(350,940),(262,985),(176,1062),(98,1168),(30,1284),(-52,1392),(-158,1476)]      # down by the nut: it hangs behind it, its tip out to the side
@@ -133,7 +133,7 @@ def state(n):
     """where the lamp is, how strong, the nut's own glow, how far the light has run"""
     br=.5+.5*np.sin(2*np.pi*n/24-1.2)
     if n<UP:
-        g=float(ss(-3,13,n))*(.88+.12*br);t=np.exp(-((n-TOUCH-2)/4.)**2)*.35 if n>=TOUCH-1 else 0;k=cover(n);lk=(NUT[0]+10*k,NUT[1]-64*k);return lk,(g+t)*(1-.62*k),(g+t)*(1-.3*k),None
+        g=float(ss(-3,13,n))*(.88+.12*br);t=np.exp(-((n-TOUCH-2)/4.)**2)*.35 if n>=TOUCH-1 else 0;k=cover(n);lk=(NUT[0]+10*k,NUT[1]-64*k);return lk,(g+t)*(1-.40*k),(g+t)*(1-.3*k),None
     if n<DARK:
         k=(n-UP)/(DARK-1-UP);s=R.WS[-1]*1.10*(.02+.98*k**1.45);q=R.at(min(s,R.WS[-1]));j=float(ss(-1,5,n-UP));q=np.array([NUT[0]+10,NUT[1]-64])*(1-j)+q*j;return q,.38+.82*float(ss(0,.2,k)),.66*float(1-ss(0,.45,k)),s
     return (R.WAY[-1][0],-200),float(1-ss(DARK-1,DARK+4,n))*.6,0.,None
@@ -142,14 +142,14 @@ def hero(im,L,I):
     if n<RUN1 or n>=DARK+5: return im
     s=seat(n);to=feet(n)
     if n>=REACH: to['arm']=hand(n,to['arm'])
-    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-5*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
+    kw=dict(to={k:s.back(v) for k,v in to.items()},tail=float(np.clip(-SP[n][1]*13,-16,10)+3*np.sin(2*np.pi*n/36)+9*lean(n-2)),head=float(-5*ss(CREEP,REACH+2,n)+3*ss(PUSH,PUSH+6,n)-5*lean(n)-4*(ss(UP+4,UP+10,n))+(4*np.sin(np.pi*np.clip((n-STOP)/6,0,1)))),lid=lid(n),spine=line(n),flat=1-.62*float(max(np.clip(SP[n][0],0,1),ss(CREEP,REACH,n))),dim=.85+.2*float(ss(TOUCH,TOUCH+10,n)),turn=None if n<TOUCH else float(np.interp(n,[TOUCH+1,TOUCH+17],[0,1050])))
     was=im
     def between(im):
         if n<CREEP: return im
         ch=(np.abs(im-was).max(2)>.5).astype(np.float32);im=lay(im,R.nut(im,g,L,I),ch) if ch.any() else im;return earth(im,n,L,I,g)
     im=K.climber(im,L,I,seat=s,between=between,**kw)
     for a,c,e,_,_ in SWEEP:                                      # while he pushes, the earth closes over his fingers
-        if c-1<=n<=e+1: p=hand(n,None);im=earth(im,n,L,I,g,(p[0]-22,62,15))
+        if c-1<=n<=e+1: p=hand(n,None);im=earth(im,n,L,I,g,(p[0]-22,74,15))
     return im
 def frame(job):
     n,out=job;R.NOW=n;R.frame((n,out));k=float(ss(DARK,DARK+4,n)*(1-ss(NF-8,NF-.5,n)))
