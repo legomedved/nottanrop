@@ -33,3 +33,5 @@ References: Library character `helt-notta` (2626001), Library product `helt-nott
 > Brown straps on a cream chest. Plain pale background, whole body in the picture. No clothes, no human muscles, no text.
 
 **The gate for it:** same face as the heroes; hind feet really turned; claws in the bark; cape obeys gravity; chest strap and crest place right. The real mark is composited afterwards.
+
+**Status:** resting, on Lego's word, 30 December 2026. The place is done. To go on: a yes from Lego, credits in Magnific, a fresh price, then the first climbing drawing above.
