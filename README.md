@@ -147,8 +147,9 @@ parade runs Asker → Oslo → Nordstrand, and Helt Nøtta arrives with a postca
 
 - **Dates:** on from 31 Dec 12:00 to 3 Jan 00:00 (Oslo time), decided at page load. `?nyttaar=1` shows it any day, `?nyttaar=0` never.
 - **Words:** `ORD` at the top of the script.
-- **Install:** homepage footer, after `hjem-hero.js`:
-  `<script src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@<commit>/webflow/nyttaar/nyttaar.js" defer></script>`. Remove it any time after 3 Jan.
+- **Install:** a small Webflow script, `nannyttaar` 1.0.0, in the homepage footer. It loads the pinned `nyttaar.js` **on `*.webflow.io` only**.
+  To go live, register a new version without the hostname check, apply it to the homepage and publish the live domains
+  (a full publish, so everything waiting on staging goes too). Remove it from the page any time after 3 Jan.
 - **Art:** baked from the dusk hero by `tools/nyttaar-kunst.py`; no new illustrations.
 - **Checks:** `node tools/nyttaar-test.js <out-dir>` (staging page, local build). **Film:** `node tools/nyttaar-opptak.js <out-dir>`.
 - If the art or styles don't load, the normal hero stays. Reduced motion gets a still picture.
