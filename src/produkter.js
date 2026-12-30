@@ -219,6 +219,8 @@ export const PRODUKTER = {
     },
     format: { desktop: 1600 / 1232, mobil: 752 / 1544 },
     fokus: { desktop: [100, 0], mobil: [50, 100] },
+    // 768–1199 px: the scene moves right so the jar stands clear of the size buttons, and the haze stays on the text column
+    tablet: { fokus: [74, 0], dis: "radial-gradient(ellipse 42% 27% at 12% 16%, rgba(255,190,122,.86) 0%, rgba(255,184,112,.78) 60%, rgba(252,158,70,0) 100%), linear-gradient(90deg, rgba(255,190,122,.62) 0%, rgba(255,188,118,.58) 24%, rgba(252,170,95,0) 36%)", menyHoyde: "104px" },
     lag: {
       desktop: [
         { id: "rom", src: P + "svaberg-desktop.webp", x2: P + "svaberg-desktop-2x.webp", z: 4, box: [0, 0, 100, 100], fit: "cover" },

@@ -35,6 +35,7 @@ export { aktiv };
 const scriptSrc = document.currentScript && document.currentScript.src;
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
 const MOBIL = "(max-width: 767px)";
+const TABLET = "(min-width: 768px) and (max-width: 1199px)"; // same as in produktunivers.css
 const VENT_MS = 2500;
 
 function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) n.className = cls; if (parent) parent.appendChild(n); return n; }
@@ -42,11 +43,20 @@ function el(tag, cls, parent) { const n = document.createElement(tag); if (cls) 
 function crop() { return window.matchMedia(MOBIL).matches ? "mobil" : "desktop"; }
 
 // size the plate like object-fit: cover, anchored at the jar's focus point
-function legg(stage, plate, cfg, hvilken) { leggPlate(stage, plate, cfg.format[hvilken], cfg.fokus[hvilken]); }
+// (cfg.tablet: on a tablet the desktop art may need its own focus point, so the jar stands clear of the shop's text)
+function legg(stage, plate, cfg, hvilken) {
+  const tablet = cfg.tablet && window.matchMedia(TABLET).matches;
+  leggPlate(stage, plate, cfg.format[hvilken], tablet ? cfg.tablet.fokus : cfg.fokus[hvilken]);
+}
 
 // hazes over the art: behind the menu, and (cfg.dis) behind text that would stand on busy ink
 function dis(stage, cfg) {
-  if (cfg.dis) el("div", "nan-pu-dis", stage).style.background = cfg.dis;
+  if (cfg.dis) {
+    const s = el("div", "nan-pu-dis", stage).style;
+    s.setProperty("--dis", cfg.dis);
+    if (cfg.tablet && cfg.tablet.dis) s.setProperty("--dis-tablet", cfg.tablet.dis);
+    if (cfg.tablet && cfg.tablet.menyHoyde) stage.style.setProperty("--dis-meny-tablet", cfg.tablet.menyHoyde);
+  }
   if (!cfg.meny) return;
   const i = cfg.meny.dis.lastIndexOf(","), rgb = cfg.meny.dis.slice(0, i), a = cfg.meny.dis.slice(i + 1);
   el("div", "nan-pu-dis nan-pu-dis--meny", stage).style.background = `linear-gradient(180deg, rgba(${rgb},${a}) 0%, rgba(${rgb},${a}) 86%, rgba(${rgb},0) 100%)`;

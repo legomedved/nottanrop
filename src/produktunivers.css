@@ -20,8 +20,11 @@
 .nan-pu .nan-pu-rekk { position: absolute; z-index: 3; margin: 0; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .nan-pu .nan-pu-rekk[hidden] { display: none; }
 .nan-pu .nan-pu-rekk:focus-visible { outline: 3px solid #1b1108; outline-offset: -3px; box-shadow: inset 0 0 0 6px #fbf7f3; }
-.nan-pu .nan-pu-dis { position: absolute; inset: 0; z-index: 8; }
+.nan-pu .nan-pu-dis { position: absolute; inset: 0; z-index: 8; background: var(--dis); }
 .nan-pu .nan-pu-dis--meny { bottom: auto; height: 150px; }
+/* cfg.tablet: a haze of its own while the scene is tight; the menu is lower below 992 px, so its haze can end above the breadcrumbs */
+@media (min-width: 768px) and (max-width: 1199px) { .nan-pu .nan-pu-dis { background: var(--dis-tablet, var(--dis)); } }
+@media (min-width: 768px) and (max-width: 991px) { .nan-pu .nan-pu-dis--meny { height: var(--dis-meny-tablet, 150px); } }
 /* the menu over the scene, in the ink the jar's config names; the wordmark follows (the file is cream, the filter prints it brown) */
 html[data-nan-meny="mork"] .nav-main_link, html[data-nan-meny="mork"] .nav-link_dropdown-text { color: #1b1108 !important; }
 html[data-nan-meny="mork"] .nav-main_brand-link img { filter: brightness(0) invert(11%) sepia(38%) saturate(1900%) hue-rotate(352deg) !important; }
