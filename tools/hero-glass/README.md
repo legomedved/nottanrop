@@ -31,3 +31,14 @@ hold.py / free.py at these files instead of the 250 g ones (jboxes, zones and ol
 
 Files: nan-glass-<id>-<g>g-drypp.webp. Export only the glass layers and the held scenes (the room plates are unchanged),
 and drop the mobile -2x files. When the new glass arrives, render with the v8 label (no --stil/--lokk) at the new size.
+
+## 30 Dec: Jordbær in separate layers, the jar as print
+
+`trykkglass.py` redraws the real jar render in the scene's own inks (flat colours, 45° dots, brown-darkest contour; `rent=True`
+gives the clean jar on the same outline). `jordbaer.py` builds the scene from it: a clean plate with an empty paw, the jar, the
+paw that grips it, and the stretched arm for the interaction. It replaces `hold.py` for this jar; its header lists the inputs.
+
+- The paw edits were made with Muse Image 2 in Magnific («& nan - Nøttanrop»), from the scene's own crop, so the face is unchanged.
+- The label is always our own file, never the generated one.
+- `gamle-etiketter.js` needs only the *size* of `out/nan-etikett-v8-<id>-<g>g.png`. Without the scenes from Drive, a blank
+  picture of that size is enough (230 g: 2156 × 991 px).
