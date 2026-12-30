@@ -35,17 +35,24 @@ K=[(925,682),(922,668),(930,653),(946,646),(962,640),(985,628),(1010,615),(1050,
 K2=[(776,690),(793,668),(799,650),(806,642),(821,642),(828,626),(848,613),(862,609),(859,640),(857,660),(850,680),(836,691),(815,681),(800,685),(786,694)]
 m=np.maximum(poly(K),poly(K2))
 b=cv2.medianBlur(a.clip(0,255).astype(np.uint8),7).astype(np.float32);R,Gr,B=b[...,0],b[...,1],b[...,2];rel=Gr/np.maximum(R,1);s=lambda x,lo,hi:np.clip((x-lo)/(hi-lo),0,1);L=a@Lw
-kr=np.maximum(s(rel,.58,.66)*s(R,170,205),0);ro=(1-kr)*s(R-Gr,72,104);br=1-kr-ro;kr,ro,br=[G(z.astype(np.float32),1)[...,None] for z in(kr,ro,br)]
+b9=cv2.medianBlur(a.clip(0,255).astype(np.uint8),13).astype(np.float32);krage=poly([(925,600),(1090,560),(1130,600),(1090,622),(1020,636),(965,660),(960,690),(915,690)],2)+poly([(770,600),(864,600),(864,700),(770,700)],2);kr=np.clip(1-krage,0,1)*s(b9[...,1]/np.maximum(b9[...,0],1),.53,.60)*s(b9[...,0],128,158);ro=(1-kr)*s(R-Gr,72,104);br=1-kr-ro;kr,ro,br=[G(z.astype(np.float32),1)[...,None] for z in(kr,ro,br)]
 ink=h('1b1108');ramp=lambda L,q:np.dstack([np.interp(L,[p[0] for p in q],[p[1][c] for p in q]) for c in range(3)])
-u=ro*ramp(L,[(16,ink),(34,h('5a1812')),(62,h('b43024')),(96,h('e23c2e')),(150,h('e8543f')),(200,h('ea766c'))])+br*ramp(L,[(14,ink),(36,h('43120d')),(60,h('7d2017')),(100,h('9c2a1f')),(140,h('b43024'))])+kr*ramp(L,[(20,ink),(75,h('b43024')),(120,h('ea9a80')),(155,h('f9dcc8')),(210,h('fff1e9'))])
+# one family, as on the other jars: brown -> red-dark, red -> red, cream -> red-light. Tone from the smoothed drawing, the dots laid back gently
+Lb=cv2.bilateralFilter(L.astype(np.float32),9,38,5);Ls=Lb+.55*(L-Lb)
+u=ro*ramp(Ls,[(14,ink),(32,h('5a1812')),(54,h('b43024')),(78,h('e23c2e')),(150,h('e64a36')),(200,h('ea766c'))])+br*ramp(Ls,[(12,ink),(28,h('43120d')),(48,h('5a1812')),(75,h('8a251b')),(120,h('b43024'))])+kr*ramp(Lb+1.15*(L-Lb),[(18,ink),(62,h('b43024')),(100,h('ea766c')),(138,h('f9d8d5')),(172,h('fcebea')),(205,h('fbf7f3'))])
 pels=((R-B>105)&(rel<.62)&(rel>.40)&(R>150)).astype(np.uint8);ute=(m<.5).astype(np.uint8)
 for _ in range(3):ute|=cv2.dilate(ute,E_(1))&pels
 m=np.minimum(m,1-G(ute.astype(np.float32),.8))
 for q in((832,670,9),(944,668,10)):m=m*(1-G((np.hypot(xx-q[0],yy-q[1])<q[2]).astype(np.float32),1.1))
 v=mk.inn_i(sett(a,0,192,474,811),MID,Q);w=a*(1-m[...,None])+u*m[...,None];w=mk.inn_i(sett(w,1,236,470,811),MID,Q)
-np.save('v.npy',v);np.save('w.npy',w)
+lag_m=m
 t=np.minimum(np.minimum(np.arange(1660),np.full(1660,99))/20,1);T=np.tile(t[None,:,None],(1660,1,1)).astype(np.float32)
 fs=G(cv2.resize(cv2.dilate(np.maximum(f,(cv2.dilate(((J and 1)*np.ones((1,1),np.uint8)),np.ones((1,1)))[0,0]*0)),E_(20)).astype(np.float32),(1660,1660)),3)[...,None];br_=np.zeros_like(fs);br_[int(440*1.08):int(850*1.08),int(320*1.08):int(620*1.08)]=1;fs=np.maximum(fs,G(br_,4)[...,None] if br_.ndim==2 else cv2.GaussianBlur(br_,(0,0),4)[...,None])
 for n_,z in(('1-hvile',v),('2-rekker',w)):
     e=D.copy();e[:1660,1220:]=e[:1660,1220:]*(1-fs)+cv2.resize(z,(1660,1660),interpolation=cv2.INTER_CUBIC)*fs;Image.fromarray(e.clip(0,255).astype(np.uint8)).save(n_+'.png')
-o=np.vstack([np.hstack([cv2.resize(z[440:900,330:790],(900,900),interpolation=3),cv2.resize(z[560:1080,740:1390][:, :],(1125,900),interpolation=3)]) for z in(v,w)]);Image.fromarray(o.clip(0,255).astype(np.uint8)).save('se.png')
+# layers for the dot wave (src/rekk.js): cape and clean jar, in the page's crop (640,0)-(2880,1800) at 1800 px
+import json;info={};W2=np.asarray(Image.open('2-rekker.png'));dj=G((np.abs(w-v).max(-1)>1.5).astype(np.float32),1);dj[:, 640:]=0;dj[900:]=0;dj=np.clip(cv2.dilate((dj>.05).astype(np.float32),E_(3)),0,1)
+for n_,mm in(('kappe',np.clip(lag_m*1.6,0,1)),('rent',G(dj,1.2))):
+    A=np.zeros(D.shape[:2],np.float32);A[:1660,1220:]=cv2.resize(mm.astype(np.float32),(1660,1660));A=(A[:1800,640:]*255).clip(0,255).astype(np.uint8);im=Image.fromarray(np.dstack([W2[:1800,640:],A]),'RGBA').resize((1800,1446),1);bx=im.getchannel('A').point(lambda q:255*(q>4)).getbbox();im.crop(bx).save(n_+'.webp',quality=88,method=6);info[n_]=[round(100*q,3) for q in(bx[0]/1800,bx[1]/1446,(bx[2]-bx[0])/1800,(bx[3]-bx[1])/1446)]
+json.dump(info,open('info.json','w'));print(info)
+o=np.hstack([z[560:1060,740:1390] for z in(v,w)]);Image.fromarray(o.clip(0,255).astype(np.uint8)).resize((1820,700),1).save('se.png')
