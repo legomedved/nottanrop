@@ -94,8 +94,9 @@ Rekkefølge: `scene.py` (rom + han + bord, lett riso), `bygg.py` (lagene), `eksp
 
 ### rekk/mandelykke/: Mandelykke (skisse, 30. des 2026)
 
-Tegningen av ham: Canva `MAHfNwV133U`, `DAHfKNjli68` side 9, eksporteres 1536 px som `a0.png`. Etiketten er 230 g drypp: `glassbilde.py mandelykke --g 230 --bredde 1400 --stil drypp --lokk svart --uten-skygge`.
-Rekkefølge fra rota: `rom.py <mappe>` (kjøkkenet uten ham og glasset), så `skisse.py` i mappa. Han, skyggen, kappen og det rene glasset er egne lag, så han kan hoppe inn i ett stykke.
+Tegningen av ham: Canva `MAHfN5OijYA`, `DAHfKNjli68` side 10, eksporteres 1536 px som `b0.png` (side 9 er den første, sammenkrøpne). Etiketten er 230 g drypp: `glassbilde.py mandelykke --g 230 --bredde 1400 --stil drypp --lokk svart --uten-skygge`.
+Rekkefølge fra rota: `rom.py <mappe>` (kjøkkenet uten ham og glasset), så `skisse.py` i mappa. Han, skyggen, armen (15 tegninger, beveges fra skulderen), kappen og det rene glasset er egne lag, så han kan hoppe inn i ett stykke.
+Merket sitter i pelsen med `rekk/merke_pels.py`: samme låste merke fra `merke.py`, bøyd etter brystet, med pels over kanten.
 
 ### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)
 
