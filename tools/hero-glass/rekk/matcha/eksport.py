@@ -5,8 +5,8 @@ from PIL import Image
 R=os.environ.get('REPO','/home/user/nottanrop')+'/assets/produktunivers/cashewdrom-med-matcha/nan-hero-matcha-'
 d,m=Image.open('ut/rom-d.png').convert('RGB'),Image.open('ut/rom-m.png').convert('RGB')
 def rom(a):
-    im,n,mal,q=a;f=n.rsplit('.')[-1]
-    while 1:                                    # straight to file: written to memory, the AVIF writer ignores the quality
+    im,n,mal,q=a;im=im.copy();f=n.rsplit('.')[-1]
+    while 1:                                    # straight to file: own copy per job: two threads saving one image swap settings
         im.save(R+n,quality=q,**({'method':6} if f=='webp' else {'speed':5}));k=os.path.getsize(R+n)
         if k<=mal or q<45:break
         q-=2

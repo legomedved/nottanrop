@@ -2,7 +2,7 @@ import cv2,numpy as np,json,os
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor as TP
 G=lambda v,s:cv2.GaussianBlur(v,(0,0),s);N=1536;OX,OY,q,dx=1440,740,1.6,192;ANT,KOL=15,5;os.makedirs('ut',exist_ok=True);os.makedirs('../skisse3',exist_ok=True);S='../skisse3/'
-D0=np.asarray(Image.open('d-for.png').convert('RGB'));M0=np.asarray(Image.open('/home/user/nottanrop/assets/produktunivers/cashewdrom-med-matcha/nan-hero-matcha-morgentaake-mobil.webp').convert('RGB'))
+D0=np.asarray(Image.open('d-for.png').convert('RGB'));M0=np.asarray(Image.open('m-for.webp').convert('RGB'))
 # desktop plate → phone plate, from the drawing itself
 sf=cv2.SIFT_create(6000);gy=lambda v:cv2.cvtColor(v,cv2.COLOR_RGB2GRAY);c=D0[600:2210,1300:2880];c2=cv2.resize(c,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)
 k1,d1=sf.detectAndCompute(gy(c2),None);k2,d2=sf.detectAndCompute(gy(M0),None);mm=[m for m,n in cv2.BFMatcher().knnMatch(d1,d2,k=2) if m.distance<.7*n.distance]

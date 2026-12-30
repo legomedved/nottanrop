@@ -1,7 +1,7 @@
-import cv2,numpy as np,os,re
+import cv2,numpy as np,os,re,sys
 from PIL import Image
 N=1536;G=lambda v,s:cv2.GaussianBlur(v,(0,0),s);L_=np.float32([.3,.59,.11])
-a=np.asarray(Image.open('c.png')).astype(np.float32);lag=np.load('lag.npz');a=lag['a'];b0=np.load('b_00.npz');alt=np.load('alltid.npy')
+a=np.asarray(Image.open('c.png')).astype(np.float32);lag=np.load('lag.npz');import feste as F;a,FL=F.monter(lag['a']);a,fal=F.print_(a,FL);b0=np.load('b_00.npz');alt=np.load('alltid.npy')
 D=np.asarray(Image.open('d1.png').convert('RGB')).astype(np.float32)
 # plate at crop scale 1.6: work area = plate 1440..2520 x 740..1700
 q=1.6;OX,OY=1440,740;W,H=1728,1536;U=cv2.resize(D[OY:OY+960,OX:OX+1080],(W,H),interpolation=cv2.INTER_CUBIC);dx=192
@@ -29,9 +29,12 @@ m=np.minimum(m,1-G(ute.astype(np.float32),1.0));skj=np.zeros((H,W),np.float32);s
 np.savez('kappe.npz',u=u.clip(0,255),m=m)
 # rest pose baked in, badge on
 Uh=U.copy();Uh[:,dx:]=U[:,dx:]*(1-hv[...,None])+b0['trykk']
-src=open('/home/user/nottanrop/tools/hero-glass/rekk/merke.py').read().replace('VINK=5.;SMAL=1.03','VINK=-9.;SMAL=1.06');open('merke_m.py','w').write(src);import merke_m as mk
-mid=(dx+1402,681);qq=1.6*1.22
-Uh=mk.inn_i(Uh,mid,qq);bm=mk.inn_i(np.zeros((H,W,3),np.float32),mid,qq);np.savez('hvile.npz',U=Uh)
+sys.path.insert(0,'/home/user/nottanrop/tools/hero-glass/rekk');import merke as mk          # the locked crest, never a copy
+mid=(dx+1400,684);qq=1.6*1.2
+al=1-(mk.inn_i(np.full((H,W,3),255.,np.float32),mid,qq)-mk.inn_i(np.zeros((H,W,3),np.float32),mid,qq))[...,0]/255
+z2=cv2.GaussianBlur(c,(0,0),1.5);br=G(((z2[...,1]/np.maximum(z2[...,0],1)>.5)&(z2[...,0]>140)).astype(np.float32),4);br=np.clip((br-.12)/.2,0,1);omr=np.zeros((H,W),np.float32);omr[560:720,dx+1180:dx+1330]=1;m=m*(1-br*G(omr,5))   # chest beside the gathered cape end stays chest
+fest=np.zeros((H,W),np.float32);fest[:,dx:]=fal;m=m*(1-np.clip(np.maximum(fest,al),0,1));np.savez('kappe.npz',u=u.clip(0,255),m=m)   # crest and leather keep their colours
+Uh=mk.inn_i(Uh,mid,qq);np.savez('hvile.npz',U=Uh)
 v=Uh;v2=v*(1-m[...,None])+u*m[...,None];z=np.load('b_14.npz');v2[:,dx:]=v2[:,dx:]*(1-z['al'][...,None])+z['rent']
 Image.fromarray(np.hstack([v,v2]).clip(0,255).astype(np.uint8)).resize((2000,889),1).save('se3.png')
-Image.fromarray(np.hstack([v[480:880,dx+1200:dx+1600],Uh[780:980,dx+190:dx+390].repeat(2,0).repeat(2,1),v2[780:1180,dx+300:dx+700]]).clip(0,255).astype(np.uint8)).resize((1800,600),1).save('se4.png')
+Image.fromarray(np.hstack([v[480:880,dx+1130:dx+1530],Uh[780:980,dx+190:dx+390].repeat(2,0).repeat(2,1),v2[480:880,dx+1130:dx+1530]]).clip(0,255).astype(np.uint8)).resize((1800,600),1).save('se4.png')

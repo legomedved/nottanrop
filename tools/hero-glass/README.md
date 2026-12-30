@@ -65,3 +65,12 @@ Bygd inn på produktsiden 30. des 2026: `src/rekk.js` spiller lagene, `cfg.rekk`
 
 Tegningen: Canva `DAHfKNjli68` side 1, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1560,740 (960 px) av `-desktop-2x.webp`, skalert til 1536.
 Rekkefølge: `etikett.py`, `glassbilde.py matcha --stil marked`, `glass.py`, `reg.py`, `sett.py`, `arm.py`, `plate.py`, `ut.py`, `eksport.py` (skriver filene inn i `assets/`). Telefonbildet finnes fra selve tegningen (SIFT), ikke for hånd.
+
+### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)
+
+Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bilde i `brand/helt-notta/nan-ill-brystmerke-laast.png`. Nye poser **importerer** `merke.py`; aldri kopier, tegn på nytt, vri eller farg om.
+- Festet hører med: to brune skulderreimer med nagle der kappen slutter, brunt belte ut på hver side, ingen spenne (`rekk/matcha/feste.py`).
+- Skala følger kroppen (plate-px 2880 bred: Jordbær 1,0, Matcha 1,2). Merket og lærreimene holder fargen når kappen skifter.
+- AI tegner bare plassen til merket. Det ekte legges på etterpå.
+- Magnific, prosjekt «& nan - Nøttanrop»: merket `aFdnFUjfSh`, på brystet `SyKayWIUb8`, hele Helt Nøtta `JNxuNM4Oq4`.
+- `ut.py` leser telefonbildet fra `m-for.webp` (originalen, `git show e6f571c:…-mobil.webp`), aldri fra den ferdige fila.
