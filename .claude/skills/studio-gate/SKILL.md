@@ -76,6 +76,7 @@ Every line comes from something that once got through.
 - Take-off and arrival are eased. Swapping one drawing for another never shows as a pop.
 - He is the same drawn figure from near to far. When he gets small he is simplified, not swapped for another animal, and the cape stays on.
 - Real legs that carry him. Cloth, tail and ears follow late.
+- Hands and feet are finished in EVERY drawing, not only in the pose. Hind feet are hind feet, never a borrowed front paw. Bones keep their length, joints bend the right way, each paw does something: grips, lets go, swings, reaches, digs. Enlarge all four paws through the whole movement.
 - He is framed with air around him. Close is not the same as strong.
 - A loop closes without a jump.
 

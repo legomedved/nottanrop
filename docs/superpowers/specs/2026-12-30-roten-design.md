@@ -50,3 +50,13 @@ Rebuild: `python3 art/roten/film.py OUTDIR [drawing ...]`, then ffmpeg at 12 dra
 - **The burying:** three pushes and two pats. The earth piles up in front of the paw, closes over the fingers, slides on over the nut; clods roll; his shoulders sink into each push and lift when the light passes.
 - **After two cold reviews:** the emblem's line swells and thins, short strokes shade it, fur grows over the rim; his back and head go into every push; he leaves a scraped hollow where he digs;
   pebbles stay where they land; one pat on each side; the light passes evenly into the root; the hind feet step at the creep instead of flipping.
+
+## v3: hands and feet (30 Dec 2026)
+
+Lego on v2: "his feet are not good, hands and feet look in motion very not finished."
+
+- **Cause:** one front paw stood in for all four, and the legs were stretched to reach. The method was changed, not polished.
+- **`lemmer.py`:** every limb is a chain of joints with bones that keep their length. His own fur is laid along it. The hind feet are the ones in his approved flying drawing.
+- **Gait:** a bound. Each paw has a list of holds on the bark (`HOLD`). `shifts()` finds how close he sits and how his thighs turn so that all four reach. In the air a hind leg swings in one arc (`arcs()`).
+- **At the nut:** hips stay on the root, the shoulder slides, and the far arm comes out from behind the chest fur.
+- **Checks:** `angles` and slips measured for every drawing, paws enlarged, one cold review, then its faults fixed.

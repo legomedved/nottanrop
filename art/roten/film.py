@@ -25,8 +25,8 @@ def seat(n,e=None):
     k=ss(0,158,d);w=3.5*np.sin(2*np.pi*(d+20)/334)*float(ss(0,60,abs(d+668)))*float(ss(0,60,-d));return K.Seat((K.AT[0]+x*.8+(SHIFT[n] if e is None else e)-38*k-16*lean(n),K.AT[1]+d+LOW_*lean(n)),K.TH+np.clip(a,-14,14)*.7*(1-k)-10*k-5.*lean(n)+w)
 LOW_=30
 # where each paw holds the bark: the body's place (travel) in the middle of each hold. Front paws first, hind feet after, as a squirrel bounds.
-HOLD=dict(near=[-1335,-985,-668,-350,0,158],arm=[-1360,-1010,-668,-375,0,158],leg=[-1500,-1200,-935,-668,-255,0,184],far=[-1478,-1178,-915,-668,-235,0,184])
-SWING={('near',0):(8,84),('far',0):(26,100),('leg',0):(66,146),('arm',0):(60,150)}      # the last short steps, one paw at a time
+HOLD=dict(near=[-1335,-985,-668,-350,0,158],arm=[-1360,-1010,-668,-375,0,158],leg=[-1500,-1200,-935,-668,-255,0,184],far=[-1478,-1178,-915,-668,-262,0,184])
+SWING={('near',0):(66,150),('far',0):(20,96),('leg',0):(66,146),('arm',0):(8,86)}      # the last short steps, one paw at a time
 LASTX=dict(leg=0.,far=.30)
 HIND=dict(leg=(560,-0.62),far=(620,-0.35))
 def spot(k,d):
@@ -44,7 +44,7 @@ def step(n,k):
             t=(d-u)/(v-u);q=t*t*(3-2*t);p=spot(k,a)*(1-q)+spot(k,b)*q;l=np.sin(np.pi*min(1,t*1.04));fr=k in('near','arm')
             p=p+np.array([-34. if fr else -26.,0])*l;return p,DEG[k]+(58*np.sin(np.pi*t**.8)*(1-t*.55) if fr else -26*l),float(l)
     return spot(k,H[-1]),DEG[k],0.
-HOCKS=(-104.,-14.)                                               # how far the hock folds and opens, in his drawing (at rest: -59)
+HOCKS=(-80.,-24.)                                               # how far the hock folds and opens, in his drawing (at rest: -59)
 def joints(n,s,phi,free=1.):
     """the whole figure: from the paws in the picture to every joint in his drawing"""
     q={}
@@ -57,7 +57,23 @@ def joints(n,s,phi,free=1.):
             if L<m or u[1]<.35*L: a=np.clip(M.ang(u) if u[1]>0 else (38. if u[0]>0 else 100.),38,118);q[k]['w']=j+M.rot(np.array([1.,0]),a)*np.clip(L,m,A)
         if not f:                                                    # the bone keeps its length: at the end of the push the foot lets go
             j=M.thigh(phi,M.REST[k][0]);u=w-j;L=np.hypot(*u);a=M.ang(u);u=M.rot(np.array([1.,0]),a+free*(np.clip(a,*HOCKS)-a));B=M.BONE[k][0];N=np.clip(L,.86*B,1.1*B);t=min(1,l*2.5);q[k]['a']=w+(j+u*(N+(B-N)*t)-w)*(1. if l>0 else free)
+        if not f and free and ARC is not None and ARC[k][n] is not None: a,L=ARC[k][n];q[k]['a']=M.thigh(phi,M.REST[k][0])+M.rot(np.array([L,0.]),a)
     return M.rig(phi,q['near'],q['arm'],q['leg'],q['far'])
+ARC=None
+def arcs():
+    """in the air, and in the drawing before and after, a hind leg swings in one arc: no angle jumps from one drawing to the next"""
+    global ARC
+    ARC=None;o={k:[None]*NF for k in('leg','far')};z={k:[] for k in o}
+    for n in range(NF):
+        r=joints(n,seat(n),PHI[n])
+        for k in o: v=np.subtract(r[k]['at'][1],r[k]['at'][0]);z[k].append((M.ang(v),np.hypot(*v)))
+    for k in o:
+        a=np.array(z[k]);b=a.copy()
+        for _ in range(2): p=np.pad(b,((1,1),(0,0)),mode='edge');b=(p[:-2]+2*p[1:-1]+p[2:])/4
+        air=np.array([step(n,k)[2]>0 for n in range(NF)],float);w=np.maximum(air,.6*np.maximum(np.roll(air,1),np.roll(air,-1)))
+        for n in range(NF):
+            if w[n]>0: o[k][n]=tuple(a[n]*(1-w[n])+b[n]*w[n])
+    ARC=o
 def strain(n,e,phi):
     """how much the bones would have to give"""
     r=joints(n,seat(n,e),phi,0.);o=[]
@@ -153,7 +169,7 @@ def earth(im,n,L,I,g,front=None):
         h=sum(a*float(ss(s[1],s[1]+4,n)) for a,s in zip((.55,.25,.2),SWEEP));ex,ey=x-156-w*7,Y-(NUT[1]+90)-w*4+.06*(x-156)
         if h>0:
             rx,ry=60*h+1,20*h+1;e=np.hypot(ex/rx,ey/ry);hm=soft(e<1,1.2);sh=np.clip(.62-.62*ey/ry,0,1)*np.clip(1.5-1.2*e,0,1);cc=lay(np.zeros_like(im)+EARTH,DEEP,soft(SCR<np.clip(sh*1.1,0,.9)));cc=lay(R.tone(cc,np.clip(t*.55+.5*ss(0,1,ey/ry)*I*.5,0,.7)),INK,soft(SCR<np.clip(sh*.55-.12,0,.42)))
-            im=lay(im,cc,hm);rim=np.clip(1-np.abs(e-1)*ry/2.4,0,1);im=lay(im,INK,rim*(ey<ry*.1)*(np.abs(w+.2)<1.1)*.85);im=lay(im,ORA,np.clip(1-np.abs(e-1.06)*ry/3.2,0,1)*(ey>ry*.25)*soft(SCF<.55)*min(1,I))
+            im=lay(im,cc,hm);rim=np.clip(1-np.abs(e-1)*ry/2.4,0,1);im=lay(im,INK,rim*(ey<ry*.1)*(np.abs(w+.2)<1.1)*.85);im=lay(im,ORA,np.clip(1-np.abs(e-1.06)*ry/3.2,0,1)*(ey>ry*.25)*soft(SCF<.55)*min(1,I)*np.clip(t*1.5-.12,0,1)*(1-ss(UP+2,UP+9,n)))
             im=clods_(im,[(156+rx*np.cos(a_)*1.04,90+ry*np.sin(a_)*1.1,z_*min(1,h*1.3),0) for a_,z_ in ((.1,5),(.42,3.4),(.75,5.6),(1.2,3),(1.75,4.4),(-.35,3.6))],t)
     yb=lambda a:92-lift[int(np.clip(NUT[0]+a,0,W-1))];im=clods(im,[(a,yb(a)+d,s_*float(ss(d-2,d+30,lift[int(NUT[0]+a)])),an) for a,d,s_,an in CLOD],np.clip(m*1.2,0,1));return im if front else clods(im,loose(n),np.ones_like(m))      # the same clods lie on the lip too, so none goes missing
 # ---------- cloth and tail come after ----------
@@ -200,7 +216,7 @@ def frame(job):
         p=f'{out}/{n:03d}.png';im=cv2.imread(p).astype(np.float32);cv2.imwrite(p,np.clip(im*(1-.97*k)+np.float32([26,14,9])*.97*k,0,255).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,1])
 def start():
     global SP
-    R.GEO=R.build();R.FIG=K.fig();R.HERO=hero;R.state=state;SP=springs();shifts()
+    R.GEO=R.build();R.FIG=K.fig();R.HERO=hero;R.state=state;SP=springs();shifts();arcs()
 if __name__=='__main__':
     out=sys.argv[1];os.makedirs(out,exist_ok=True);ids=[int(v) for v in sys.argv[2:]] or range(NF);start()
     with ProcessPoolExecutor(min(4,os.cpu_count() or 2)) as p: list(p.map(frame,[(i,out) for i in ids]))

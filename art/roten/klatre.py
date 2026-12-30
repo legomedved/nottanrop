@@ -83,7 +83,7 @@ def fig():
     ar=poly(P([(352,1190),(474,1190),(470,1300),(430,1420),(400,1536),(240,1536),(255,1440),(335,1330),(345,1260)]),h,w,.6)[...,None];top=poly(P([(352,1140),(474,1140),(474,1196),(352,1196)]),h,w,.6)[...,None]*ss(1150,1182,yy)[...,None];arm=body*np.maximum(ar,top);body=body*(1-ar);# the arm lies a little over the shoulder, so the joint never opens
     px,py=412+o,1262      # the far arm bends at the elbow
     al=-np.deg2rad(ELBOW)*ss(-60,60,-(xx-px)*.28+(yy-py)*.96);dx,dy=xx-px,yy-py;arm=cv2.remap(arm,np.float32(px+dx*np.cos(al)+dy*np.sin(al)),np.float32(py-dx*np.sin(al)+dy*np.cos(al)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
-    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*np.maximum(nr,poly(P([(512,1092),(600,1060),(640,1100),(640,1140),(512,1130)]),h,w,7.)[...,None]);sh_=np.clip(np.hypot((xx-o-545)/58,(yy-1082)/66),0,9);body=body*(1-nr*(1-ss(1.08,.92,sh_)[...,None]));near=near*(1-poly(P([(400,1000),(494,1000),(494,1190),(400,1190)]),h,w,1.)[...,None]);near=over(paw(526,1258,-62),near)
+    nr=poly(P([(478,1118),(600,1090),(640,1130),(640,1420),(490,1420),(470,1250)]),h,w,.6)[...,None];near=body*np.maximum(nr,poly(P([(512,1092),(600,1060),(640,1100),(640,1140),(512,1130)]),h,w,7.)[...,None]);sh_=np.clip(np.hypot((xx-o-541)/50,(yy-1080)/46),0,9);body=body*(1-nr*(1-ss(1.08,.92,sh_)[...,None]));near=near*(1-poly(P([(400,1000),(494,1000),(494,1190),(400,1190)]),h,w,1.)[...,None]);near=over(paw(526,1258,-62),near)
     tm=poly(P([(200,0),(705,0),(705,170),(640,330),(200,330)]),h,w,.1)[...,None];tail=body*tm;body=body*(1-tm)
     HL=M.hind(b,am,o,h,w);cut=ss(352,392,yy+(xx-o-738)*.25)*(xx-o<764)+ss(424,462,yy)*(xx-o>=764);cut=np.where((yy>520)|(xx-o<684),1,cut);body=body*blur(cut.astype(np.float32),1.2)[...,None]      # his own hind legs, loose from the hock out
     rest=body*0;leg=HL['leg'];ft=HL['far']
@@ -93,7 +93,7 @@ def fig():
         n,lab,st,_=cv2.connectedComponentsWithStats((l[...,3]>.05).astype(np.uint8));k=np.zeros(n,np.float32);k[1:]=st[1:,4]>1500;return l*k[lab][...,None]
     tail,both=clean(tail),clean(both)
     # the far shoulder: the chest ends in fur, and the arm comes out from behind it, long enough to slide
-    x_=xx-o;tf=np.abs(((x_+5*np.sin(x_/9))/8.5)%1-.5)*2;edge=np.interp(x_,[340,362,395,430,476],[1150,1158,1153,1151,1142])+13*tf**1.6*ss(372,392,x_);stub=(x_>345)&(x_<484)&(yy>1100)
+    x_=xx-o;tf=np.abs(((x_+5*np.sin(x_/9))/8.5)%1-.5)*2;edge=np.interp(x_,[340,362,395,430,476,515],[1150,1158,1153,1151,1144,1128])+13*tf**1.6*ss(372,392,x_);stub=(x_>345)&(x_<520)&(yy>1100);hole=poly(P([(466,1106),(514,1096),(518,1160),(466,1160)]),h,w,1.)[...,None]*(1-both[...,3:]);both=both+cv2.warpAffine(both,np.float32([[1,0,40],[0,1,-6]]),(w,h))*hole      # chest fur in the armpit too
     old=both*(stub&(yy>1150))[...,None];src=over(arm,old);both=both*(1-(stub*ss(edge-.8,edge+.8,yy))[...,None])
     rows=np.where(yy<1176,2*1176-yy,yy);m_=cv2.remap(src.astype(np.float32),np.float32(xx+(1176-yy)*.05*(yy<1176)),np.float32(rows),cv2.INTER_LINEAR);arm=m_*(yy>1030)[...,None]*((x_<490)|(yy>1200))[...,None]
     return dict(o=o,h=h,w=w,body=both,near=near,arm=arm,leg=leg,far=ft,tail=tail,cape=cs)
