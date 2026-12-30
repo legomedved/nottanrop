@@ -61,7 +61,7 @@ Hånden på glasset skal være like stor som den på rekka (`HS` i `arm.py`). É
 
 Bygd inn på produktsiden 30. des 2026: `src/rekk.js` spiller lagene, `cfg.rekk` i `src/produkter.js` har plasseringene (fra `info.json` som `ut.py` skriver), lagene heter `nan-hero-jordbaer-rekk-*`. Sjekk med `node tools/rekk-test.js <mappe>` (`--url` for staging).
 
-### rekk/matcha/: samme grep for Matcha (skisse 30. des 2026, venter på Legos ja, ikke i `src/`)
+### rekk/matcha/: samme grep for Matcha (på staging 30. des 2026)
 
 Tegningen: Canva `DAHfKNjli68` side 1, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1560,740 (960 px) av `-desktop-2x.webp`, skalert til 1536.
-Rekkefølge: `etikett.py`, `glassbilde.py matcha --stil marked`, `glass.py`, `reg.py`, `sett.py`, `arm.py`, `plate.py`, `ut.py`. Telefonbildet finnes fra selve tegningen (SIFT), ikke for hånd.
+Rekkefølge: `etikett.py`, `glassbilde.py matcha --stil marked`, `glass.py`, `reg.py`, `sett.py`, `arm.py`, `plate.py`, `ut.py`, `eksport.py` (skriver filene inn i `assets/`). Telefonbildet finnes fra selve tegningen (SIFT), ikke for hånd.

@@ -248,7 +248,7 @@ export const PRODUKTER = {
     himmel: "linear-gradient(180deg, #d0d8c2 0%, #e3e8d8 55%, #f2f1e6 100%)",
     // the morning fog lies over the tea rows where the shipping line and the dealer link stand
     dis: "radial-gradient(ellipse 46% 40% at 14% 82%, rgba(242,241,230,.94) 0%, rgba(242,241,230,.9) 52%, rgba(242,241,230,0) 100%)",
-    alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder et glass Cashewdrøm Matcha. Langt borte ligger tåka over en fjord med en liten holme.",
+    alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder fram et glass Cashewdrøm Matcha. Langt borte ligger tåka over en fjord med en liten holme.",
     // Lego 28 Dec: «jordbær 15.12., matcha b i dag» (sketch B: the shade cloth over the tea field, Magnific tCM5MYimZJ;
     // jar redrawn as the approved wide copper-lid Bricol jar and the face set to the canonical s7myK7Ql8e: SyKRj2GUb8).
     // Replaces 15 Dec's stone mill. Lego 28 Dec: «we should fix it all to morning thing»: the sketch's afternoon is graded to
@@ -257,6 +257,15 @@ export const PRODUKTER = {
     // portrait crop round Helt Nøtta, outpainted upward, then the cloth above his ears cleared to calm sky (SyKRsKKUb8).
     // 29 Dec: the painted blank jar is replaced in the scene itself by today's 230 g jar with the drip label, the paw traced back over it
     // (tools/hero-glass/). Mobile layers about 216 KB.
+    // 30 Dec (Lego: «Build Matcha on staging»): he holds the jar out over the valley instead of hugging it, whole face free, the real mark on
+    // the chest, the printed market label in matcha ink. He hands it over (src/rekk.js); art in tools/hero-glass/rekk/matcha/
+    rekk: {
+      navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
+      desktop: { ark: [57.118, 37.811, 23.134, 26.329], rent: [57.205, 37.981, 9.353, 20.305], kappe: [51.458, 41.448, 36.042, 25.068], rute: [384, 335],
+        src: { ark: M + "rekk-ark-desktop.avif", rent: M + "rekk-rent-desktop.avif", kappe: M + "rekk-kappe-desktop.avif" } },
+      mobil: { ark: [15.45, 54.213, 45.601, 19.382], rent: [15.621, 54.338, 18.434, 14.949], kappe: [4.255, 56.893, 71.144, 18.511], rute: [343, 300],
+        src: { ark: M + "rekk-ark-mobil.avif", rent: M + "rekk-rent-mobil.avif", kappe: M + "rekk-kappe-mobil.avif" } },
+    },
     format: { desktop: 1600 / 1228, mobil: 752 / 1545 },
     fokus: { desktop: [100, 100], mobil: [50, 100] },
     lag: {
