@@ -66,6 +66,12 @@ Bygd inn på produktsiden 30. des 2026: `src/rekk.js` spiller lagene, `cfg.rekk`
 Tegningen: Canva `DAHfKNjli68` side 1, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1560,740 (960 px) av `-desktop-2x.webp`, skalert til 1536.
 Rekkefølge: `etikett.py`, `glassbilde.py matcha --stil marked`, `glass.py`, `reg.py`, `sett.py`, `arm.py`, `plate.py`, `ut.py`, `eksport.py` (skriver filene inn i `assets/`). Telefonbildet finnes fra selve tegningen (SIFT), ikke for hånd.
 
+### rekk/pistasjel/: Pistasjel (på staging 30. des 2026)
+
+Tegningen: Canva `MAHfMjM8e7A`, `DAHfKNjli68` side 5, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1330,620 (1500 px) av den gamle `-desktop-2x.webp` (`git show cba58af:…`), skalert til 1536.
+Rekkefølge: `glassbilde.py pistasjel --g 85 --bredde 1400 --uten-skygge --stil drypp --lokk svart`, `reg.py`, `bygg.py d` og `bygg.py m` (samtidig, ca. 40 s), `eksport.py`.
+Figuren bygges én gang per bakgrunn, fordi himmel og furu er ulike på desktop og telefon. Munnen er dempet i `bygg.py`.
+
 ### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)
 
 Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bilde i `brand/helt-notta/nan-ill-brystmerke-laast.png`. Nye poser **importerer** `merke.py`; aldri kopier, tegn på nytt, vri eller farg om.

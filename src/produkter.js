@@ -204,10 +204,19 @@ export const PRODUKTER = {
     himmel: "linear-gradient(180deg, #674349 0%, #c9603f 22%, #f57d35 45%, #fc9e46 100%)",
     // the low sun's glow, wider: breadcrumbs, title and tagline stand on light instead of the plum top of the sky
     dis: "radial-gradient(ellipse 52% 62% at 10% 22%, rgba(255,190,122,.82) 0%, rgba(255,184,112,.74) 50%, rgba(252,158,70,0) 100%)",
-    alt: "Gyllen time på svaberget ved Oslofjorden: Helt Nøtta holder et glass Pistasjel opp mot den lave sola, så det grønne lyser. Ved siden av står en croissant på et emaljefat, med smørkniv og åpne pistasjnøtter. På andre siden av vannet går fjorden over i rader av pistasjtrær i Iran.",
+    alt: "Gyllen time på svaberget ved Oslofjorden: Helt Nøtta bærer et glass Pistasjel på den ene hånda, foran den lave sola. Ved siden av står en croissant på et emaljefat, med smørkniv og åpne pistasjnøtter. På andre siden av vannet går fjorden over i rader av pistasjtrær i Iran.",
     // sketch B (Svaberg), final 15 Dec, Lego: «b is better glass». One scene per crop (the sky outpainted for each
     // shape) with the real lettering printed into the jar's label; the jar is cut from the same art onto its own layer,
     // pixel on pixel, so the label can be swapped without touching the scene. Mobile layers total about 270 KB.
+    // 30 Dec (Lego: «Build it on staging»): one hand under the jar instead of two, calm mouth, the locked crest, today's 100 g jar
+    // printed into the scene. He hands it over (src/rekk.js) and the cape turns pistachio; art in tools/hero-glass/rekk/pistasjel/
+    rekk: {
+      navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
+      desktop: { ark: [49.232, 33.677, 14.615, 26.505], rent: [49.368, 33.853, 12.783, 15.85], kappe: [65.104, 42.606, 31.424, 17.448], rute: [259, 361],
+        src: { ark: P + "rekk-ark-desktop.avif", rent: P + "rekk-rent-desktop.avif", kappe: P + "rekk-kappe-desktop.avif" } },
+      mobil: { ark: [10.898, 55.546, 26.179, 17.79], rent: [11.141, 55.665, 22.9, 10.638], kappe: [39.362, 61.528, 56.383, 11.788], rute: [197, 275],
+        src: { ark: P + "rekk-ark-mobil.avif", rent: P + "rekk-rent-mobil.avif", kappe: P + "rekk-kappe-mobil.avif" } },
+    },
     format: { desktop: 1600 / 1232, mobil: 752 / 1544 },
     fokus: { desktop: [100, 0], mobil: [50, 100] },
     lag: {
