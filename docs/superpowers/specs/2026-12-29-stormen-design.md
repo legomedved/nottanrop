@@ -24,4 +24,12 @@ stitched leather on the straps, fur over the rim, the red glass is the lamp). Th
 Oslofjord from our homepage (`kilder/oslofjord.webp`, window lights in `kilder/lys.png`). He hangs further back (scale .60, was .88).
 **Keep:** the rhythm of the cut, the slow blink close up, the house and the open door.
 
-**Status:** version 2 waiting for review. Not published anywhere.
+**Version 3, first piece through the studio gate:** the second emblem tip under the jar's ribbon is gone, and with it the white
+scissor edges (`glass.py`). The label carries the real mark, wordmark with a clear ø, MANDELYKKE and 230 g; tagline, web address and
+seal are left out on purpose, they cannot be read at this size. Lettering is printed solid, never through dots, and fades as one.
+The leap shrinks in even steps, he stays the same drawn figure with cape and jar down to the roof, lands in his knees, sits up,
+goes in. The gate itself is `.claude/skills/studio-gate/`.
+
+**Status:** version 3 waiting for approval. Not published anywhere.
+
+**v3, final landing:** he swings out whole inside the frame, lands on the open snow to the right of the house (side view, ears, tail, cape, emblem and jar readable), gets up, takes two hops to the door and goes in through half light. His lamp makes snow lighter, never darker. Snow lies on the branches again.

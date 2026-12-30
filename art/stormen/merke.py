@@ -1,4 +1,4 @@
-"""The emblem as something he wears: bent around his chest, set in leather on the straps, with fur falling over the edge.
+"""The emblem as something he wears: bent around his chest, set in leather on the straps, with fur falling over the top.
 wear(plate) -> plate, emblem mask, siren glass mask.   The drawing is the real mark; it is only bent and turned, never redrawn."""
 import numpy as np,cv2
 C=(1396,1562);TILT=-7;WB,HB=101,203                             # middle, tilt, half width and height on the turned chest
@@ -32,6 +32,7 @@ def wear(P):
     put((255,240,214),S((np.abs(p/WB+.60+.18*(q/HB)**2)<.022)&(np.abs(q/HB+.12)<.24),1.2)*.85)         # a glint along the enamel
     G=S((art[...,0]>150)&(art[...,1]<75)&(e<-.05)&(np.abs(q)<HB*.6),1.)
     # fur over the edge: it grows downwards, so it hides the upper rim and closes in on the sides
+    st=(xx>1706)&(xx<1766)&(yy>1505)&(yy<1615)&(P[...,1]>120);st=S(cv2.dilate(st.astype(np.uint8),np.ones((5,5))),1.2);put((112,54,27),st)      # the strap goes on round his back
     r=np.random.default_rng(8);L=np.zeros((h,w),np.uint8);F=L.copy();FO=L.copy()
     def tuft(x,y,dx,dy,wd,orange):
         n=np.hypot(dx,dy);nx,ny=-dy/n*wd,dx/n*wd;t=np.linspace(0,1,9);bend=r.uniform(-.16,.16)*n;cx=x+dx*t+(-dy/n)*bend*t*t;cy=y+dy*t+(dx/n)*bend*t*t;k=(1-t)**.75
@@ -43,9 +44,6 @@ def wear(P):
             if sd<0 and -.66<k<-.36: continue                     # the red strap goes in here
             if sd>0 and k>-.80: continue                          # and the orange one here
             x,y=edge(k,gx*1.10,gy*1.05,sd);tuft(x+sd*4,y-26,-sd*r.uniform(4,20)+r.normal(0,5),r.uniform(52,80),r.uniform(9,14),False)
-    for k in np.linspace(.16,.86,11):
-        for sd in(-1,1):
-            x,y=edge(k,gx*1.10,gy*1.03,sd);tuft(x+sd*12,y-r.uniform(14,30),-sd*r.uniform(20,40),r.uniform(38,62),r.uniform(9,13),False)
     al=np.clip(P[...,3:]/255,0,1);put((247,226,188),F/255.);put((238,118,38),FO/255.);put(INKC,L/255.*.92)
     fur=np.maximum(np.maximum(F,FO),L)/255.;P[...,3]=np.maximum(P[...,3],0);return P,E*(1-fur)*255,G*(1-fur)*255
 SRC=None
