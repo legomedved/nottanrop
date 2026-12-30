@@ -4,7 +4,7 @@ import sys,os,numpy as np,cv2
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 cv2.setNumThreads(1)
-W,H=1080,1920;N=96
+W,H=1080,1920;N=96;HERO=None
 hx=lambda s:np.float32([int(s[i:i+2],16) for i in(1,3,5)])
 NIGHT,BLUE,AQD,AQ=map(hx,('#0b1830','#17305a','#4f7893','#bfdbe2'));INK,DEEP,EARTH,BRN,ODK,ORA,ORL,ALM,CREAM=map(hx,('#120c0e','#1f1413','#3a2113','#6a3b1a','#b4521a','#ff7a2a','#ffa169','#f5e0c6','#fbf7f3'))
 Y,X=np.mgrid[:H,:W].astype(np.float32)
@@ -96,6 +96,8 @@ def build():
                 x=tx+r.normal(0,11);h_=r.uniform(18,58)*(1 if row else .8);b=(x-tx)*.9+r.normal(0,8);y=by+4;p=spl([(x,y),(x+b*.25,y-h_*.6),(x+b,y-h_)],6);o=np.c_[3.3*(1-np.linspace(0,1,len(p))**1.5),0*p[:,0]];cv2.fillPoly(m,[np.int32(np.r_[p+o,(p-o)[::-1]]*8)],255,cv2.LINE_AA,3)
         G['grass'].append((np.float32(m/255.),np.float32(so_/255.)))
     G['floor']=1668+10*np.sin(X/70)+6*np.sin(X/23+1)-46*np.exp(-((X-NUT[0]-10)/150)**2)+wob*3
+    # two hanging tips end a little higher, or they read as a part of his cape
+    G['back'][0]=root([(390,250,30),(520,400,36),(520,640,28),(560,900,22),(520,1050,13),(560,1170,4)],20);G['back'][2]=root([(300,300,26),(440,560,24),(300,900,20),(350,1130,11),(372,1250,4)],22)
     return G
 # ---------- the way the light goes: out of the sprout, into the root, up and out ----------
 SPROUT=spl([(NUT[0]+30,NUT[1]+50),(NUT[0]+47,NUT[1]+70),(NUT[0]+66,NUT[1]+80),(NUT[0]+80,NUT[1]+98),(NUT[0]+82,NUT[1]+122)],16)
@@ -177,6 +179,7 @@ def frame(job):
         cv2.ellipse(m,(int(x*8),int(y*8)),(int(r.uniform(2.5,7)*8),int(r.uniform(2,5)*8)),r.uniform(0,90),0,360,255,-1,cv2.LINE_AA,3)
     for dx,dy,ra in((60,112,11),(74,117,13),(90,113,12),(103,118,9),(82,126,12)): cv2.ellipse(m,(int((NUT[0]+dx)*8),int((NUT[1]+dy)*8)),(ra*8,int(ra*5.4)),dx%30,0,360,255,-1,cv2.LINE_AA,3)      # earth where the root goes in
     m=m/255.;im=lay(im,INK,soft(cv2.dilate(m,np.ones((5,5)))));im=lay(im,EARTH,m);up=np.clip(m-np.roll(m,(5,0),(0,1)),0,1);im=lay(im,ORA,m*soft(SCF<fl*.55));im=lay(im,ORL,up*np.clip(fl*.9,0,1))
+    if HERO: im=HERO(im,L,I)
     halo=np.exp(-(np.hypot(X-L[0],Y-L[1])/190)**1.3)*min(1,I)*(1 if run is None else .55);im=lay(im,ORL,soft(SCR<np.clip(halo*.42-.05,0,.4))*(np.hypot(X-NUT[0],Y-NUT[1])>70))
     for q in G['front']: im=draw_root(im,q,L,I,.5,0,h=-40)
     im[1:,2:,1:]=im[:-1,:-2,1:].copy()                           # the plate slips

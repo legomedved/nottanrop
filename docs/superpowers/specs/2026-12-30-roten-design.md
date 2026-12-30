@@ -35,3 +35,7 @@ References: Library character `helt-notta` (2626001), Library product `helt-nott
 **The gate for it:** same face as the heroes; hind feet really turned; claws in the bark; cape obeys gravity; chest strap and crest place right. The real mark is composited afterwards.
 
 **Status:** resting, on Lego's word, 30 December 2026. The place is done. To go on: a yes from Lego, credits in Magnific, a fresh price, then the first climbing drawing above.
+
+**Free test, 30 December 2026:** Lego asked whether we can do without Magnific. `art/roten/klatre.py` builds the climbing pose from the approved flying picture (`art/roten/kilder/flyr-mot-venstre.png`), 0 credits. Waiting for Lego's eye.
+What made it a climb and not a dive: four paws on the bark with claws out, a bent elbow, the belly's shadow on the root, the cape falling from the shoulder, ink lines kept dark and whiskers lit.
+Two hanging root tips in the place were shortened, because they read as part of his cape. If the pose is approved, the Magnific order above is not needed for the climb.
