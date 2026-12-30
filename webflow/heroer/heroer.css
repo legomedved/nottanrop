@@ -14,6 +14,11 @@
 .hp-stempel{position:absolute;right:-.5rem;top:.4rem;width:13.5rem!important;height:auto;transform:rotate(9deg);mix-blend-mode:multiply}
 .hp-side{display:grid;grid-template-columns:1.02fr 1fr;gap:2rem;padding-top:1.3rem;align-items:start}
 .hp-foto img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;border:2px solid var(--ink)}
+/* Hover: the ink turns burnt orange, the paper stays cream (lighten only lifts the dark dots) */
+.hp-foto{position:relative;isolation:isolate}
+.hp-foto::before{content:"";box-sizing:border-box;position:absolute;z-index:1;top:0;left:0;width:100%;aspect-ratio:1.5;border:2px solid transparent;background:#b4501a padding-box;mix-blend-mode:lighten;opacity:0;pointer-events:none;transition:opacity .45s ease}
+@media(hover:hover){.hp-foto:hover::before{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hp-foto::before{transition:none}}
 .hp-foto figcaption{font:400 .9rem/1.4 var(--b);color:var(--br);padding-top:.45rem;text-align:left}
 .hp-sak h2{font:600 clamp(2.1rem,3.5vw,3.1rem)/1 var(--d);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
 .hp-sak>p{font:400 1.06rem/1.5 var(--b);color:var(--br);padding-top:.8rem}
