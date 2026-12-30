@@ -92,6 +92,11 @@ Rekkefølge: `scene.py` (rom + han + bord, lett riso), `bygg.py` (lagene), `eksp
 - 80 px er lagt til øverst, bak menyen, så ørene går klar. Telefonen er et utsnitt av samme bord.
 - Kappen i Sunntella-rødt og off-white, aldri mot rosa (det er jordbær).
 
+### rekk/mandelykke/: Mandelykke (skisse, 30. des 2026)
+
+Tegningen av ham: Canva `MAHfNwV133U`, `DAHfKNjli68` side 9, eksporteres 1536 px som `a0.png`. Etiketten er 230 g drypp: `glassbilde.py mandelykke --g 230 --bredde 1400 --stil drypp --lokk svart --uten-skygge`.
+Rekkefølge fra rota: `rom.py <mappe>` (kjøkkenet uten ham og glasset), så `skisse.py` i mappa. Han, skyggen, kappen og det rene glasset er egne lag, så han kan hoppe inn i ett stykke.
+
 ### Brystmerket er låst (Lego, 30. des 2026: «lock his crest»)
 
 Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bilde i `brand/helt-notta/nan-ill-brystmerke-laast.png`. Nye poser **importerer** `merke.py`; aldri kopier, tegn på nytt, vri eller farg om.
