@@ -10,9 +10,9 @@ Lego (29.12): «test being run in the next session, so align with this one to pl
 - **Branch:** `ramen-and-pho/exciting-goodall-xkev5r` (pushed; continues `ampersand-house/lucid-bell-q0busq`). The repo is served through jsDelivr at pinned commits. Keep the repo under jsDelivr's 50 MB (about 47.6 MB by `git ls-files` now: little room left).
 
 ## Decided by Lego (29.12), don't reopen
-- Heroes show today's jars with the drip version of today's label: 230 g, Sunntella 350 g, Pistasjel 100 g. Footer of page 6afa8f2411b585310e04fef9 loads `dist/produktunivers.efb1495.min.js` at commit 37907b2, with SRI (staging, 30.12).
+- Heroes show today's jars with the drip version of today's label: 230 g, Sunntella 350 g, Pistasjel 100 g. Footer of page 6afa8f2411b585310e04fef9 loads `dist/produktunivers.efb1495.min.js` at commit 591520e, with SRI (staging, 30.12).
 - Jordbær hero (30.12, Lego: «Build it on staging»): Helt Nøtta hands the jar over on hover, tap and keyboard, and the cape turns strawberry. Code `src/rekk.js`, test `tools/rekk-test.js --url <page>`, art `tools/hero-glass/rekk/`. Label says «med jordbær». Its share card still shows the old still: re-render needs Recoleta in `fonts-local/`.
-- Matcha hero (30.12, Lego: «Build Matcha on staging»): the same hand-over over the tea field, matcha cape. Art `tools/hero-glass/rekk/matcha/`. The whole label shows now, so the older «paw covers 230g: leave it» no longer applies. Label says «med matcha» and «2 % matcha». Its share card also needs Recoleta.
+- Matcha hero (30.12, Lego: «Build Matcha on staging»): the same hand-over over the tea field, matcha cape. Art `tools/hero-glass/rekk/matcha/`. The whole label shows now, so the older «paw covers 230g: leave it» no longer applies. Label says «med matcha» and «2 % matcha». Its share card also needs Recoleta. The chest crest is locked to the Jordbær one (Lego, 30.12), rules in `tools/hero-glass/README.md`.
 - Known, not from the pictures: on desktop the size chips arrive about 2 s in and make the hero taller, so the page jumps (measured 30.12: Matcha .11 at 1440 px, .34 at 1024 px).
 - Om oss says Vinterbro («gammel iskiosk i Vinterbro»). Never name Kiosken på Nesset in brand text, alt text or file names.
 - Gledespakker stay visible at the bump (Lego 29.12: «Keep them visible»).
