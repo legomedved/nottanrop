@@ -4,9 +4,12 @@ import * as T from 'three';
    farger: the filling and the seal strip, FARGER.mandelykke unless given (the ribbon is orange on every jar).
    papir: draw the paper too (else transparent, only the jar and its shadow's dots); sving: one welcoming swing when first seen. */
 const FARGER={
- // filling: light, dark, dark crumbs, pale crumbs, thin at the foot; seal: the lid label's strip
- mandelykke:{lys:[.93,.60,.26],mork:[.86,.50,.18],smule:[.40,.21,.08],korn:[1.,.78,.48],fot:[.97,.78,.52],segl:[1.,.435,.13]},
- sunntella:{lys:[.50,.275,.15],mork:[.385,.20,.105],smule:[.22,.105,.055],korn:[.74,.50,.30],fot:[.66,.42,.25],segl:[.886,.215,.165]},
+ // filling: light, dark, dark crumbs, pale crumbs, thin at the foot; segl: the lid label's strip; glans: glints on pale
+ // surfaces; tone: how much ink texture the filling takes (a pale one looks dirty with much); fin: below 1, dots step
+ // aside for fainter lettering too
+ mandelykke:{lys:[.93,.60,.26],mork:[.86,.50,.18],smule:[.40,.21,.08],korn:[1.,.78,.48],fot:[.97,.78,.52],segl:[1.,.435,.13],glans:[1.,.83,.60],tone:1,fin:1},
+ sunntella:{lys:[.41,.215,.12],mork:[.31,.155,.085],smule:[.18,.085,.045],korn:[.66,.43,.26],fot:[.60,.37,.22],segl:[.886,.215,.165],glans:[1.,.83,.60],tone:1,fin:1},
+ cashewdrom:{lys:[.975,.875,.69],mork:[.935,.80,.585],smule:[.78,.60,.37],korn:[1.,.95,.83],fot:[.985,.92,.79],segl:[.735,.872,.775],glans:[1.,.975,.90],tone:.3,fin:.4},
 };
 function mount(cv, o) {
 const F=o.farger||FARGER.mandelykke;
@@ -16,7 +19,7 @@ const load=s=>new Promise((ok,no)=>new T.TextureLoader().load(s,t=>{t.colorSpace
 const VS=`in vec3 position;in vec3 normal;in vec2 uv;uniform mat4 modelViewMatrix,projectionMatrix;uniform mat3 normalMatrix;out vec3 vN,vP,vV;out vec2 vU;void main(){vN=normalMatrix*normal;vP=position;vU=uv;vec4 p=modelViewMatrix*vec4(position,1.);vV=p.xyz;gl_Position=projectionMatrix*p;}`;
 const FS=`precision highp float;in vec3 vN,vP,vV;in vec2 vU;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
 uniform int kind;uniform float id;uniform sampler2D map;uniform vec3 axis;// jar axis in view space (screen x, z)
-uniform vec3 up,lys,mork,smule,korn,fot,segl;
+uniform vec3 up,lys,mork,smule,korn,fot,segl;uniform float tone,fin;
 float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float br(float ph,float c,float w,float y,float k){float e=n3(vec3(y*7.,c*9.,k))-.5,e2=n3(vec3(y*38.,ph*26.,k+3.))-.5;float x=abs(ph-c-e*.035)/(w*(1.+e*.7));float gap=smoothstep(.26,.40,n3(vec3(y*3.1,c*21.,k+7.))+e2*.25);return smoothstep(1.,.55,x+e2*.55)*gap;}
@@ -31,13 +34,13 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
   float b=vP.y;vec3 q=vP;q.y*=1.25;float f1=n3(q*7.),f2=n3(q*24.),f3=n3(q*80.);
   a=mix(lys,mork,clamp(f1*.75+f2*.35-.05,0.,1.));a*=.93+.14*f3; // ground almonds: soft clouds, then crumbs
   a=mix(a,smule,smoothstep(.83,.87,n3(q*44.+4.))*.75);a=mix(a,smule,smoothstep(.83,.87,n3(q*85.+11.))*.8);a=mix(a,korn,smoothstep(.80,.86,n3(q*38.+19.))*.5);
-  sh=sh*.98+.10*(1.-smoothstep(.0,.9,f1))+.05;
+  sh=sh*.98+tone*(.10*(1.-smoothstep(.0,.9,f1))+.05);
   float in_=smoothstep(.10,.145,b+.012*(f1-.5));a=mix(fot,a,in_);sh=mix(sh*.8+.12,sh,in_);
   sh+=1.7*smoothstep(.011,.003,abs(b-.115-.006*(f1-.5)))+.5*smoothstep(.055,.0,b);
   sh+=.8*smoothstep(2.31,2.385,b)*step(b,2.4)+2.*step(2.57,b);
   li=br(ph,-.93,.075,b,1.)+.95*br(ph,-.70,.05,b,2.)+.55*br(ph,-.60,.018,b,3.)+.7*br(ph,1.17,.035,b,4.)*step(.5,n3(vec3(b*2.,3.,1.)))+.16*g(ph,-.5,.2);
   li*=smoothstep(.13,.2,b);li+=.85*smoothstep(.016,.004,abs(b-.075))*br(ph,-.55,.55,ph*1.4,5.);}
- else if(kind==1){vec3 tx=texture(map,vU).rgb;float de=smoothstep(.05,.22,length(tx-textureLod(map,vU,4.6).rgb));float sa=max(tx.r,max(tx.g,tx.b))-min(tx.r,min(tx.g,tx.b));tx.g-=.075*sa*smoothstep(.75,.95,tx.r);tx.b-=.05*sa*smoothstep(.75,.95,tx.r);a=clamp(tx,0.,1.)*vec3(.995,.912,.80);float e=min(vU.y,1.-vU.y);a=mix(vec3(1.,.93,.82),a,smoothstep(.002,.006,e));sh*=.66*(1.-.72*de);li=(.55*br(ph,-.93,.06,vP.y,1.)+.35*g(ph,-.80,.14))*(1.-de);}
+ else if(kind==1){vec3 tx=texture(map,vU).rgb;float de=smoothstep(.05*fin,.22*fin,length(tx-textureLod(map,vU,4.6).rgb));vec3 pa=mix(vec3(.995,.912,.80),vec3(.98,.965,.895),smoothstep(.02,.10,tx.b-tx.r));float sa=max(tx.r,max(tx.g,tx.b))-min(tx.r,min(tx.g,tx.b));tx.g-=.075*sa*smoothstep(.75,.95,tx.r);tx.b-=.05*sa*smoothstep(.75,.95,tx.r);a=clamp(tx,0.,1.)*pa;float e=min(vU.y,1.-vU.y);a=mix(vec3(1.,.93,.82),a,smoothstep(.002,.006,e));sh*=.66*(1.-.72*de);li=(.55*br(ph,-.93,.06,vP.y,1.)+.35*g(ph,-.80,.14))*(1.-de);}
  else if(kind==2){ // black lid
   float s=n3(vP*70.),f=n3(vP*9.);a=mix(vec3(.20,.12,.075),vec3(.31,.195,.12),s*.6+f*.4);sh=0.;float r=length(vP.xz),vx=vV.x-axis.x,y=vP.y;
   float ww=n3(vec3(ph*5.,y*30.,1.))-.5;
@@ -51,7 +54,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
   li+=top*(.20+.26*max(vx,0.)+.22*g(vx,-.75,.22)+.18*s+1.1*ring*(.25+.9*smoothstep(-.1,.9,abs(vx)))*smoothstep(.25,.45,n3(vec3(az*3.5,1.,8.)))+.9*ring2*smoothstep(.35,.55,n3(vec3(az*2.6,4.,8.))));}
  else if(kind==3){ // ribbon, uv.x runs along it, uv.y across
   float w=.5+.5*cos(vU.x*520.);a=vec3(1.,.435,.13)*(1.-.07*w);float e=abs(vU.y-.5)*2.;a=mix(a,vec3(.84,.33,.063),g(e,.86,.05)*.7);li=.85*br(ph,-.93,.07,vP.y*2.,21.)+.75*br(ph,-.70,.055,vP.y*2.,22.)+.3*g(ph,-.55,.16)+.22*g(e,.97,.03)*step(ph,.4);sh=sh*1.02+.04+.25*smoothstep(.75,1.,(1.-vU.y))*.6;}
- else if(kind==4){vec2 q=vU;vec3 tx=texture(map,q).rgb;float de=smoothstep(.04,.18,length(tx-textureLod(map,q,5.).rgb));tx.g-=.05*(max(tx.r,tx.b)-min(tx.r,tx.b))*smoothstep(.75,.95,tx.r);a=tx*vec3(.995,.918,.81);float vx=vV.x-axis.x;sh=pow(clamp((vx-.1)/.75,0.,1.),1.3)*.24*(1.-.9*de);li=.42*g(vx*.9-(q.y-.5)*.5,-.52,.1)*(1.-de);}
+ else if(kind==4){vec2 q=vU;vec3 tx=texture(map,q).rgb;float de=smoothstep(.04,.18,length(tx-textureLod(map,q,5.).rgb));tx.g-=.05*(max(tx.r,tx.b)-min(tx.r,tx.b))*smoothstep(.75,.95,tx.r);a=tx*mix(vec3(.995,.918,.81),vec3(.98,.965,.895),smoothstep(.02,.10,tx.b-tx.r));float vx=vV.x-axis.x;sh=pow(clamp((vx-.1)/.75,0.,1.),1.3)*.24*(1.-.9*de);li=.42*g(vx*.9-(q.y-.5)*.5,-.52,.1)*(1.-de);}
  else if(kind==5){a=segl;sh=sh*side+top*.12;li*=side*.8;}
  else if(kind==6){float d=length((vP.xz-vec2(.34,-.02))*vec2(1.0,1.35));sh=smoothstep(1.32,.62,d)*.5;a=vec3(.996,.916,.815);o0=vec4(a,sh);o1=vec4(0.,0.,0.,1.);return;}
  else if(kind==7){ // bow
@@ -59,7 +62,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
   sh*=.72;if(id<8.5&&vU.x>.5){sh=.62;li=0.;a*=.93;}sh+=1.6*smoothstep(.86,.92,e);float c=smoothstep(.0,.25,vU.x)*smoothstep(1.,.75,vU.x);sh+=(1.-c)*.25;}
  else if(kind==8){a=vec3(1.,.435,.13);float f=abs(fract(vU.x*9.)-.5);sh=clamp(n.x*.6-n.y*.4,0.,1.)*.6+1.5*smoothstep(.07,.02,f)*step(.2,vU.y)*step(vU.y,.8);li=.6*pow(clamp(dot(n,normalize(vec3(-.5,.55,.67))),0.,1.),16.);}
  o0=vec4(a,sh);o1=vec4(id,li,axis.z-vV.z,1.);}`;
-const mats=[];const mat=(kind,id,map)=>{const m=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:VS,fragmentShader:FS,side:T.DoubleSide,blending:T.NoBlending,uniforms:{kind:{value:kind},id:{value:id},map:{value:map||null},axis:{value:new T.Vector3},up:{value:new T.Vector3},...Object.fromEntries(Object.entries(F).map(([k,v])=>[k,{value:v}]))}});mats.push(m);return m};
+const mats=[];const mat=(kind,id,map)=>{const m=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:VS,fragmentShader:FS,side:T.DoubleSide,blending:T.NoBlending,uniforms:{kind:{value:kind},id:{value:id},map:{value:map||null},axis:{value:new T.Vector3},up:{value:new T.Vector3},...Object.fromEntries(Object.entries(F).filter(([k])=>k!='glans').map(([k,v])=>[k,{value:v}]))}});mats.push(m);return m};
 function grid(nu,nv,f){const p=[],u=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const q=f(i/nu,j/nv);p.push(q[0],q[1],q[2]);u.push(q[3]??i/nu,q[4]??j/nv)}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;ix.push(a,b,d,a,d,c)}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals();
@@ -95,7 +98,7 @@ const kn=new T.SphereGeometry(1,32,20);kn.scale(.052,.066,.05);const km=add(kn,m
 const G=add(new T.PlaneGeometry(6,6).rotateX(-Math.PI/2),mat(6,0),S);G.position.y=-.002;
 // ---- print pass
 const cam=new T.PerspectiveCamera(9,.75,8,60);let rt;
-const PS=new T.Scene,PC=new T.Camera,post=new T.RawShaderMaterial({glslVersion:T.GLSL3,depthTest:false,vertexShader:`in vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}`,uniforms:{A:{value:null},I:{value:null},res:{value:new T.Vector2},trykk:{value:1},papir:{value:o.papir?1:0}},fragmentShader:`precision highp float;uniform sampler2D A,I;uniform vec2 res;uniform float trykk,papir;out vec4 O;
+const PS=new T.Scene,PC=new T.Camera,post=new T.RawShaderMaterial({glslVersion:T.GLSL3,depthTest:false,vertexShader:`in vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}`,uniforms:{A:{value:null},I:{value:null},res:{value:new T.Vector2},trykk:{value:1},papir:{value:o.papir?1:0},glans:{value:F.glans}},fragmentShader:`precision highp float;uniform sampler2D A,I;uniform vec2 res;uniform float trykk,papir;uniform vec3 glans;out vec4 O;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 p=gl_FragCoord.xy;float s=max(min(res.y,res.x/.75)/1024.,.62);vec2 q=vec2(p.x,res.y-p.y)/s; // q: units of the drawing
@@ -109,7 +112,7 @@ void main(){vec2 p=gl_FragCoord.xy;float s=max(min(res.y,res.x/.75)/1024.,.62);v
  float P=5.57;vec2 u=(q+vec2(gr,gl)*.7)/P,ce=floor(u+.5);vec2 jt=vec2(h(ce),h(ce+17.3))-.5;float sz=h(ce+5.1)-.5;vec2 w=6.28318*(u-jt*.16);float d=(cos(w.x)+cos(w.y))*.5+gr*.42+sz*.16;float aa=4.2*max(1.,s*.75);
  float t=clamp(sh,0.,1.);float dt=clamp((d-(1.-2.*sqrt(t)*.72))*aa,0.,1.)*smoothstep(.045,.12,t);
  vec2 u2=(q+.45*vec2(gf,gr))/3.5,c2=floor(u2+.5);vec2 w2=6.28318*(u2-(vec2(h(c2+3.),h(c2+31.))-.5)*.2);float d2=(cos(w2.x)+cos(w2.y))*.5+gf*.75+(h(c2+9.)-.5)*.3;float dl=clamp((d2+li*2.-1.05)*3.,0.,1.)*step(.02,li);
- vec3 pr=col*mix(vec3(1.),vec3(.84,.70,.58),smoothstep(.05,.8,t))*mix(vec3(1.),vec3(1.05,1.05,1.06),clamp(li,0.,1.)*.5);pr=pr*(1.+gf*.17+gr*.12)+gl*.02;pr=mix(pr,mix(ink,col*.33,.35),dt*(.86+gr*.3));pr=mix(pr,vec3(1.,.83,.60),dl*.86);pr=mix(pr,ink,clamp(sh-1.,0.,1.));
+ vec3 pr=col*mix(vec3(1.),vec3(.84,.70,.58),smoothstep(.05,.8,t))*mix(vec3(1.),vec3(1.05,1.05,1.06),clamp(li,0.,1.)*.5);pr=pr*(1.+gf*.17+gr*.12)+gl*.02;pr=mix(pr,mix(ink,col*.33,.35),dt*(.86+gr*.3));pr=mix(pr,mix(vec3(1.,.83,.60),glans,smoothstep(.55,.72,dot(col,vec3(.3,.6,.1)))),dl*.86);pr=mix(pr,ink,clamp(sh-1.,0.,1.));
  col=mix(plain,pr,trykk);
  // ink line from what lies in front of what
  float ow=vn(q*.045+3.);vec2 wb=vec2(vn(q*.12)-.5,vn(q*.12+50.)-.5)*.75*s*trykk;float r=(1.05+vn(q*.09)*.8+gr*.6)*s,r2=(1.7+ow*1.5+gr*.9)*s,e=0.,ou=0.;for(int k=0;k<16;k++){float an=float(k)*.392699;vec2 dd=vec2(cos(an),sin(an));vec4 m=texture(I,(p+dd*r)/res);float i1=abs(m.r-c.r);e+=step(.5,i1)+step(i1,.5)*smoothstep(.035,.07,abs(m.b-c.b))*step(6.5,c.r);ou+=abs(step(.5,texture(I,(p+wb+dd*r2)/res).r)-step(.5,texture(I,(p+wb)/res).r));}
