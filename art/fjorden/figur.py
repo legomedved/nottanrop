@@ -32,6 +32,11 @@ def closed(F,lid=1.):
     q=spl([(356,354),(374,346),(396,346)],16)
     for i in range(len(q)-1): cv2.line(li,tuple(np.int32(q[i]*12.8)),tuple(np.int32(q[i+1]*12.8)),150,3,cv2.LINE_AA,3)
     li=(li/255.)[...,None];o[...,:3]=o[...,:3]*(1-li)+LINE*li;return F*(1-lid)+o*lid
+def heavy(F):
+    """on the way up from sleep: the lid halfway, a real lid of fur with its own line, the eye dark under it"""
+    h,w=F.shape[:2];e=spl([(341,380),(356,374),(374,370),(392,363),(414,353)],16);P=np.r_[e,[(418,338),(384,333),(350,345),(338,366)]];m=poly(P,h,w,1.1);s=np.zeros_like(F);s[...]=np.r_[hx('#f08030'),1];o=F*(1-m[...,None])+s*m[...,None];li=np.zeros((h,w),np.uint8)
+    for i in range(len(e)-1): cv2.line(li,tuple(np.int32(e[i]*12.8)),tuple(np.int32(e[i+1]*12.8)),255,int(round(3+5*np.sin(np.pi*(i+.5)/len(e)))),cv2.LINE_AA,3)
+    q=spl([(352,357),(374,347),(398,343)],16);cv2.polylines(li,[np.int32(q*12.8)],False,170,3,cv2.LINE_AA,3);li=(li/255.)[...,None];o[...,:3]=o[...,:3]*(1-li)+LINE*li;return o
 # ---------- the bell ----------
 class Bell:
     """The cape as a jellyfish bell seen a little from below, in its own measure: x -1..1 across, y down, 0 at his neck.
@@ -95,10 +100,11 @@ def draw_bell(B,glow=0.,nape=(0,-20),edges=()):
     m=np.clip(np.maximum(np.maximum(mo,ml),brush([(O(*fr.T),np.full(len(fr),6.5)),(O(*dm.T),np.full(len(dm),7.5))])),0,1);return np.dstack([c*m[...,None],m]).astype(np.float32)
 def swing(l,S,ang,ramp,axis):
     """everything beyond the joint S turns ang degrees, the joint itself bends softly"""
-    h,w=l.shape[:2];S=np.float32(S)*1.6;ax=np.float32(axis)/np.hypot(*axis);an=np.deg2rad(ang);yy,xx=np.mgrid[:h,:w].astype(np.float32);ox,oy=xx-S[0],yy-S[1];px,py=ox,oy
-    for _ in range(9):
+    h,w=l.shape[:2];S=np.float32(S)*1.6;ax=np.float32(axis)/np.hypot(*axis);an=np.deg2rad(ang);yy,xx=np.mgrid[:h:4,:w:4].astype(np.float32);ox,oy=xx-S[0],yy-S[1];px,py=ox,oy
+    for _ in range(12):
         r=ss(-ramp*.8,ramp*.8,px*ax[0]+py*ax[1]);c,s_=np.cos(an*r),np.sin(an*r);px,py=px*.4+(c*ox+s_*oy)*.6,py*.4+(-s_*ox+c*oy)*.6
-    return cv2.remap(l,np.float32(px+S[0]),np.float32(py+S[1]),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
+    big=lambda z:cv2.warpAffine(np.float32(z),np.float32([[.25,0,0],[0,.25,0]]),(w,h),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+    return cv2.remap(l,big(px+S[0]),big(py+S[1]),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
 def loose(F,left=-84,right=-46,wl=-22,wr=22):
     """both forearms let go: they float out from the elbow, the wrists hang"""
     h,w=F.shape[:2];o=F.copy();L=poly([(150,420),(232,420),(244,480),(262,500),(300,519),(324,527),(350,508),(362,506),(376,530),(393,560),(390,602),(352,640),(250,640),(150,600)],h,w,.8);R_=poly([(634,455),(700,430),(800,520),(800,660),(716,660),(692,622),(668,590),(652,552),(638,532),(630,508)],h,w,3.5)
@@ -113,6 +119,15 @@ def loose(F,left=-84,right=-46,wl=-22,wr=22):
     m=ln/255.;o=o*(1-m[...,None])+np.r_[LINE,1].astype(np.float32)*m[...,None]
     return np.clip(o,0,255)
 def over(a,b): return a+b*(1-np.clip(a[...,3:],0,1))
+TAIL=[(742,650),(1100,650),(1100,1100),(900,1480),(630,1480),(638,1240),(700,1130),(728,1010),(742,930),(738,840),(746,760)]
+LEGL=[(505,935),(560,940),(622,965),(622,1040),(600,1150),(490,1150),(490,1060)];LEGR=[(640,930),(735,930),(728,985),(716,1040),(704,1090),(696,1128),(686,1152),(660,1162),(596,1165),(604,1060),(634,1000)]
+def alive(F,tail=0.,ll=0.,lr=0.):
+    """tail and shins move in the water, in degrees"""
+    h,w=F.shape[:2];yy,xx=np.mgrid[:h,:w].astype(np.float32);base=F;L=[]
+    for P,S,a,ramp,ax,near in((TAIL,(770,790),tail,620,(.35,1),120),(LEGL,(588,965),ll,46,(-.25,1),44),(LEGR,(690,965),lr,46,(-.25,1),44)):      # all three are cut from the drawing first, then moved
+        m=poly(P,h,w,2.);L.append(swing(F*m[...,None],S,a,ramp,ax) if abs(a)>.05 else F*m[...,None]);k=np.exp(-(((xx-S[0]*1.6)**2+(yy-S[1]*1.6)**2)/(near*1.6)**2)**2);base=base*(1-(m*(1-k)+blur(cv2.erode(m,np.ones((11,11))),1.)*k))[...,None]
+    o=over(L[2],over(L[1],over(base,L[0])))
+    return np.clip(o,0,255)
 def place(F,at,sc,rot=0.,piv=(480,470)):
     """the drawing into the picture: point piv (v) lands on at"""
     M=cv2.getRotationMatrix2D((piv[0]*1.6,piv[1]*1.6),-rot,sc/1.6);M[:,2]+=np.array(at)-np.array(piv)*1.6;return np.clip(cv2.warpAffine(cv2.GaussianBlur(F,(0,0),max(.01,.36*1.6/sc-.25)),M,(W,H),flags=cv2.INTER_AREA if sc<.8 else cv2.INTER_CUBIC),0,255)
