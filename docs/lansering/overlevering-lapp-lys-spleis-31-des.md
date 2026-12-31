@@ -32,5 +32,5 @@ The shelf-card source is now on this branch too; `ramen-and-pho/magical-bardeen-
 
 ## Gift boxes redrawn (31 Dec 2026, evening)
 
-On **staging only**: both gift pack heroes show the box as a lit object (`art/gavepakke/boks3d/README.md`). The Produkter Template head pins `assets/gavepakke` to `b0d7bd49`; to go back to the flat box, pin `2992eaff`. `tools/gavepakke-test.js` passes at five widths, plus reduced motion before the pin was moved.
+On **staging only**: both gift pack heroes show the box as a lit object (`art/gavepakke/boks3d/README.md`). The Produkter Template head pins `assets/gavepakke` to `762fcd0e` (ribbon in one vibrant orange, on top of the card); `b0d7bd49` is the version before, `2992eaff` the flat box. `tools/gavepakke-test.js` passes at five widths, plus reduced motion.
 `nanlivebryter` (the light and the redrawn jar on every domain) is saved and on staging; it goes live with the next full publish. The price tag was live already.
