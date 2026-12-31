@@ -60,3 +60,5 @@ Lego on v2: "his feet are not good, hands and feet look in motion very not finis
 - **Gait:** a bound. Each paw has a list of holds on the bark (`HOLD`). `shifts()` finds how close he sits and how his thighs turn so that all four reach. In the air a hind leg swings in one arc (`arcs()`).
 - **At the nut:** hips stay on the root, the shoulder slides, and the far arm comes out from behind the chest fur.
 - **Checks:** `angles` and slips measured for every drawing, paws enlarged, one cold review, then its faults fixed.
+
+**Approved by Lego, 31 December 2026 (v3).** `lemmer.py` (jointed limbs, his own hind feet) is the approved way to move him from here on.
