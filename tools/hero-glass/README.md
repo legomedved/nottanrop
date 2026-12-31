@@ -107,6 +107,7 @@ Fasit er merket fra Jordbær: `rekk/merke.py` (`VINK=5`, `SMAL=1.03`), ferdig bi
 - Skala følger kroppen (plate-px 2880 bred: Jordbær 1,0, Matcha 1,2). Merket og lærreimene holder fargen når kappen skifter.
 - AI tegner bare plassen til merket. Det ekte legges på etterpå.
 - Magnific, prosjekt «& nan - Nøttanrop»: merket `aFdnFUjfSh`, på brystet `SyKayWIUb8`, hele Helt Nøtta `JNxuNM4Oq4`.
+- Jordbær bærer det bøyd etter brystet, ren kant uten pels (Lego, 31. des 2026: «Build B»): `rekk/jordbaer_merke.py`, siste steg etter `ut.py`. Lagre bildene ett om gangen; fire i parallell ødela telefonbildet.
 - `ut.py` leser telefonbildet fra `m-for.webp` (originalen, `git show e6f571c:…-mobil.webp`), aldri fra den ferdige fila.
 
 ### Ørene er låst (Lego, 30. des 2026: «lock his ears too ... it is kind of his signature»)
