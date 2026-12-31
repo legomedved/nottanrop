@@ -19,7 +19,8 @@ function mot(aksent, maal, bak, min) {
 // bak: the relative luminances behind the hero's text (the sky's stops, or the world band's colours)
 // egne: a jar's own title colours, { morkt: [title, plate], lyst: [title, plate] } by the ground behind them, for an accent too
 // pale for the rule (aqua mixed with brown turns grey). They count only while they read at 4.5:1; else the rule decides.
-export function heroFarger(aksent, bak, egne) {
+// egneKnapper: the same for the buy button and the chosen size, [fill, shadow, label]; they count while the label reads at 7:1.
+export function heroFarger(aksent, bak, egne, egneKnapper) {
   if (!/^#[0-9a-f]{6}$/i.test(String(aksent)) || !bak || !bak.length) return null;
   const snitt = bak.reduce((x, y) => x + y, 0) / bak.length;
   const lyst = snitt >= 0.185; // the same crossing as the ink: on a light ground the title goes dark, on a dark one light
@@ -32,6 +33,10 @@ export function heroFarger(aksent, bak, egne) {
   // the buy button and the chosen size: the accent deep enough that its cream label reads at 7:1, the accent as its shadow
   const knapp = (mot(aksent, BRUN, [lum(KNAPPTEKST)], 7) || { farge: hex(BRUN) }).farge;
   const e = egne && egne[lyst ? "lyst" : "morkt"], egen = e && bak.every((b) => kontrastL(lum(rgb(e[0])), b) >= 4.5) ? e : null;
-  return { tittel: egen ? egen[0] : t ? t.farge : null, skygge: egen ? egen[1] : skygge, knapp, knappSkygge: aksent };
+  const kn = egneKnapper && egneKnapper[lyst ? "lyst" : "morkt"], k = kn && kontrastL(lum(rgb(kn[0])), lum(rgb(kn[2]))) >= 7 ? kn : [knapp, aksent, hex(KNAPPTEKST)];
+  // the small marks (nuts, the jar's tag in the breadcrumb, the brush stroke): the title's colour, or the ink where the title keeps it
+  const tittel = egen ? egen[0] : t ? t.farge : null, merke = tittel || hex(lyst ? BRUN : KREM), m = lum(rgb(merke));
+  return { tittel, skygge: egen ? egen[1] : skygge, knapp: k[0], knappSkygge: k[1], knappTekst: k[2],
+    merke, merkeTekst: hex(kontrastL(m, lum(KREM)) >= kontrastL(m, lum(BRUN)) ? KREM : BRUN) };
 }
 export const luminans = (h) => lum(rgb(h));

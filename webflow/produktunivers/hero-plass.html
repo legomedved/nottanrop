@@ -25,13 +25,12 @@ setTimeout(function(){if(!document.querySelector('.section-produkt-hero .nan-kjo
 .nan-pu-plass .section-produkt-hero:not(.nan-pu) .section-produkt-hero_text{max-width:none}}
 /* The buy box (handlekurv.js) and the breadcrumb come after first paint: hold their room, so the scene does not move. Heights
    measured 30 Dec 2026 for the sizes on sale then; a jar that gets more sizes wraps earlier: measure again. */
-.nan-pu-kurv{--kj:calc(36px + 11.72rem);--sm:calc(1px + 2.21rem)}
+.nan-pu-kurv{--kj:calc(36px + 11.72rem);--sm:38px}
 @media (max-width:1460px){.nan-pu-kurv{--kj:226.4px}}
 @media (max-width:1115px){.nan-pu-kurv{--kj:245.9px}}
 @media (max-width:1067px){.nan-pu-kurv.nan-pu-mandelykke{--kj:314.5px}}
-@media (min-width:768px) and (max-width:974px){.nan-pu-kurv.nan-pu-cashewdrom-med-matcha,.nan-pu-kurv.nan-pu-cashewdrom-med-jordbaer{--sm:56.7px}}
 @media (max-width:875px){.nan-pu-kurv{--kj:306.7px}.nan-pu-kurv.nan-pu-mandelykke{--kj:375.3px}}
-@media (min-width:768px) and (max-width:815px){.nan-pu-kurv.nan-pu-cashewdrom{--kj:375.3px;--sm:56.7px}}
+@media (min-width:768px) and (max-width:815px){.nan-pu-kurv.nan-pu-cashewdrom{--kj:375.3px}}
 @media (max-width:767px){.nan-pu-kurv{--kj:231.5px}}
 @media (max-width:437px){.nan-pu-kurv{--kj:250.9px}}
 @media (max-width:425px){.nan-pu-kurv.nan-pu-mandelykke{--kj:319.6px}}
@@ -42,5 +41,10 @@ setTimeout(function(){if(!document.querySelector('.section-produkt-hero .nan-kjo
 /* the drip's room under the hero (webflow/site/drips.js, --nan-drip-h), until that script adds it as padding */
 .nan-pu-plass .section-produkt-hero:not(.nan-drips)::after{content:"";display:block;height:clamp(64px,9.77vw,190px)}
 .nan-pu-plass .section-produkt-hero_drip{display:none!important}
+/* the subtitle and the price tag at the size the scene's script gives them (src/produktunivers.css), so nothing moves when it loads */
+html.nan-pu-plass body .section-produkt-hero:not(.nan-pu) .section-produkt-hero_lead{font:700 30px/1.18 Recoleta,Georgia,serif;text-wrap:balance;margin-bottom:28px}
+html.nan-pu-plass body .section-produkt-hero:not(.nan-pu) .nan-smuler{flex-wrap:nowrap;white-space:nowrap;height:20px;margin-bottom:18px}
+html.nan-pu-plass body .section-produkt-hero:not(.nan-pu) .section-produkt-hero_price{box-sizing:border-box;height:58px;margin:0 0 30px}
+@media (max-width:1100px){html.nan-pu-plass body .section-produkt-hero:not(.nan-pu) .section-produkt-hero_lead{font-size:23px;margin-bottom:24px}}
 .nan-pu-kurv .section-produkt-hero_text:not(:has(.nan-smuler))::before{content:"";display:block;height:var(--sm)}
 </style>

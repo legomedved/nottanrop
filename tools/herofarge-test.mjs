@@ -4,8 +4,8 @@ const L = (h) => luminans(h), K = (a, b) => { a = L(a); b = L(b); return (Math.m
 let feil = 0;
 for (const p of Object.values(PRODUKTER)) {
   const sky = (p.himmel || "").match(/#[0-9a-f]{6}/gi) || ["#fbf7f3"];
-  const f = heroFarger(p.aksent, sky.map(L), p.tittelfarger);
-  const t = f.tittel ? Math.min(...sky.map((s) => K(f.tittel, s))) : 99, b = K(f.knapp, "#fffcfb");
+  const f = heroFarger(p.aksent, sky.map(L), p.tittelfarger, p.knappfarger);
+  const t = f.tittel ? Math.min(...sky.map((s) => K(f.tittel, s))) : 99, b = K(f.knapp, f.knappTekst);
   const ok = t >= 3 && b >= 7; if (!ok) feil++;
   console.log((ok ? "ok  " : "FAIL") + " " + p.slug.padEnd(24) + JSON.stringify(f) + " tittel " + t.toFixed(1) + " knapp " + b.toFixed(1));
 }

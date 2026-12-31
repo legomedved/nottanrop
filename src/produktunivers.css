@@ -49,10 +49,36 @@ html[data-nan-meny="lys"]:not(.nan-scrolled) .nav-main_hamburger-line { backgrou
 /* the jar's own colours (heroFarge, 28 Dec): the title in the accent's readable step with the accent printed a little off
    register under it; the buy button and the chosen size in the accent's deep step, cream label at 7:1, accent shadow */
 .section-produkt-hero.nan-pu[data-nan-tittel] .section-produkt-hero_heading { color: var(--nan-tittel) !important; text-shadow: .05em .045em 0 var(--nan-tittel-skygge) !important; }
-.section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_add { background-color: var(--nan-knapp) !important; color: #fffcfb !important; box-shadow: 4px 4px 0 0 var(--nan-knapp-skygge) !important; }
+.section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_add { background-color: var(--nan-knapp) !important; color: var(--nan-knapp-tekst, #fffcfb) !important; box-shadow: 4px 4px 0 0 var(--nan-knapp-skygge) !important; }
 .section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_add:hover { filter: brightness(1.12); }
-.section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_size input:checked + span { background-color: var(--nan-knapp) !important; border-color: var(--nan-knapp) !important; color: #fffcfb !important; box-shadow: 3px 3px 0 0 var(--nan-knapp-skygge) !important; }
-.section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_size input:checked + span small { color: inherit !important; }
+.section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_size input:checked + span { background-color: var(--nan-knapp) !important; border-color: var(--nan-knapp) !important; color: var(--nan-knapp-tekst, #fffcfb) !important; -webkit-text-fill-color: var(--nan-knapp-tekst, #fffcfb) !important; box-shadow: 3px 3px 0 0 var(--nan-knapp-skygge) !important; }
+.section-produkt-hero.nan-pu[data-nan-knapp] .nan-kjop_size input:checked + span small { color: inherit !important; -webkit-text-fill-color: inherit !important; }
+.section-produkt-hero.nan-pu[data-nan-knapp="lys"] .nan-kjop_add { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .33 0 0 0 0 .3 0 0 0 -40 12.6'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") !important; }
+/* the hero's text (Lego 31 Dec 2026: «Build the price tag»): nuts between the breadcrumb's words with the jar's name on a tag, the
+   subtitle in the display type with a brush stroke under its last words, the price on a paper tag with a real hole.
+   The sizes and margins are repeated in webflow/produktunivers/hero-plass.html, which holds the room before this loads. */
+.section-produkt-hero.nan-pu nav[aria-label="Brødsmuler"] .nan-smuler, .section-produkt-hero.nan-pu nav[aria-label="Brødsmuler"] .nan-smuler * { font-family: Dmmono, "DM Mono", monospace !important; }
+.section-produkt-hero.nan-pu .nan-smuler { font-size: 13.5px; letter-spacing: .05em; gap: 0; flex-wrap: nowrap; white-space: nowrap; height: 20px; margin-bottom: 18px; }
+.section-produkt-hero.nan-pu .nan-smuler li { opacity: 1; gap: 0; }
+.section-produkt-hero.nan-pu .nan-smuler li + li::before { width: 11px; height: 14px; margin: 0 11px; border: 0; opacity: 1; transform: rotate(28deg); background: var(--nan-merke, currentColor);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.5C15 6 18 11 17.4 17c-.5 5-3.6 7.5-7.4 7.5S3.1 22 2.6 17C2 11 5 6 10 1.5Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.5C15 6 18 11 17.4 17c-.5 5-3.6 7.5-7.4 7.5S3.1 22 2.6 17C2 11 5 6 10 1.5Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.section-produkt-hero.nan-pu.nan-pu nav[aria-label="Brødsmuler"] .nan-smuler [aria-current] { display: inline-block; padding: 3px 10px; margin: -3px 0; border-radius: 9px 5px 10px 5px;
+  transform: rotate(-1deg); background: var(--nan-merke); color: var(--nan-merke-tekst) !important; -webkit-text-fill-color: currentColor; }
+html body .section-produkt-hero.nan-pu .section-produkt-hero_lead { font: 700 30px/1.18 Recoleta, Georgia, serif; text-wrap: balance; margin-bottom: 28px; }
+.section-produkt-hero.nan-pu .nan-poeng { position: relative; white-space: nowrap; }
+.section-produkt-hero.nan-pu .nan-poeng::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -.24em; height: .26em; background: var(--nan-merke, currentColor);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 62 3 98 5s70 1 100-3c-1 3-1 4 0 6-34 4-66 3-100 3S34 11 3 13c1-2 0-3-1-4Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C30 4 62 3 98 5s70 1 100-3c-1 3-1 4 0 6-34 4-66 3-100 3S34 11 3 13c1-2 0-3-1-4Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+html body .section-produkt-hero.nan-pu .section-produkt-hero_price { display: flex; width: max-content; align-items: baseline; gap: 7px; box-sizing: border-box; height: 58px; padding: 9px 20px 9px 40px; margin: 0 0 30px;
+  border: 2px solid #1b1108; border-radius: 4px 9px 9px 4px; transform: rotate(-2deg); box-shadow: 4px 4px 0 0 var(--nan-tittel-skygge, var(--nan-knapp-skygge));
+  background: radial-gradient(circle at 18px 50%, transparent 4.6px, #1b1108 5.1px 6.9px, #fbf7f3 7.4px); }
+html body .section-produkt-hero.nan-pu.nan-pu .section-produkt-hero_price > * { color: #24170b !important; font: 400 14px/1 Dmmono, "DM Mono", monospace; }
+html body .section-produkt-hero.nan-pu.nan-pu .section-produkt-hero_price > .section-produkt-hero_price-value { font: 700 34px/1 Recoleta, Georgia, serif; }
+/* a narrow column: the breadcrumb starts at «Produkter», as on a phone, so it always keeps to one line */
+@media (max-width: 1100px) {
+  .section-produkt-hero.nan-pu .nan-smuler { font-size: 12.5px; }
+  .section-produkt-hero.nan-pu .nan-smuler li:first-child, .section-produkt-hero.nan-pu .nan-smuler li:nth-child(2)::before { display: none; }
+  html body .section-produkt-hero.nan-pu .section-produkt-hero_lead { font-size: 23px; margin-bottom: 24px; }
+}
 @media (max-width: 767px) {
   /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
      It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */

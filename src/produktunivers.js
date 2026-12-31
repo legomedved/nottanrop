@@ -256,14 +256,26 @@ function bandLys(section) {
   const m = maling(section), x = m ? lysstyrke(m) : null;
   return x === null ? [] : [x];
 }
+// the subtitle's last words (cfg.poeng) in a span of their own, for the brush stroke under them. The text itself is the CMS's.
+function poeng(section, cfg) {
+  const p = section.querySelector(".section-produkt-hero_lead"), o = cfg && cfg.poeng;
+  if (!p || !o || p.querySelector(".nan-poeng") || p.childElementCount) return;
+  const t = p.textContent.replace(/\s+$/, "");
+  if (!t.endsWith(o)) return;
+  const s = document.createElement("span"); s.className = "nan-poeng"; s.textContent = o;
+  p.textContent = t.slice(0, -o.length); p.appendChild(s);
+}
 export function heroFarge(section, cfg, ls) {
   const bak = ls && ls.length && himmelBak(section, cfg) ? ls : bandLys(section);
-  const f = heroFarger(cfg && cfg.aksent, bak, cfg && cfg.tittelfarger);
+  const f = heroFarger(cfg && cfg.aksent, bak, cfg && cfg.tittelfarger, cfg && cfg.knappfarger);
   const sett = (k, v) => (v ? section.style.setProperty(k, v) : section.style.removeProperty(k));
   sett("--nan-tittel", f && f.tittel); sett("--nan-tittel-skygge", f && f.skygge);
   sett("--nan-knapp", f && f.knapp); sett("--nan-knapp-skygge", f && f.knappSkygge);
+  sett("--nan-knapp-tekst", f && f.knappTekst); sett("--nan-merke", f && f.merke); sett("--nan-merke-tekst", f && f.merkeTekst);
   section.toggleAttribute("data-nan-tittel", !!(f && f.tittel));
-  section.toggleAttribute("data-nan-knapp", !!(f && f.knapp));
+  // "lys": a light button with a dark label, whose printed grain has to be dark to show
+  if (f && f.knapp) section.setAttribute("data-nan-knapp", luminans(f.knapp) > 0.4 ? "lys" : ""); else section.removeAttribute("data-nan-knapp");
+  poeng(section, cfg);
   return f;
 }
 function dekker(section) {

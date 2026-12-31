@@ -26,6 +26,7 @@ const J = "assets/produktunivers/cashewdrom-med-jordbaer/nan-hero-jordbaer-";
 export const PRODUKTER = {
   mandelykke: {
     slug: "mandelykke",
+    poeng: "0% tull.", // the end of the CMS subtitle that gets the brush stroke in the hero; no match, no stroke
     meny: { blekk: "mork", dis: "255,190,120,0.88" },
     navn: "Mandelykke",
     time: "tirsdag-skumring",
@@ -81,6 +82,7 @@ export const PRODUKTER = {
 
   sunntella: {
     slug: "sunntella",
+    poeng: "uten drama.", // the end of the CMS subtitle that gets the brush stroke in the hero; no match, no stroke
     meny: { blekk: "mork", dis: "250,150,130,0.9" },
     navn: "Sunntella",
     time: "sondag-morgen",
@@ -129,6 +131,7 @@ export const PRODUKTER = {
   },
   cashewdrom: {
     slug: "cashewdrom",
+    poeng: "redder dagen.", // the end of the CMS subtitle that gets the brush stroke in the hero; no match, no stroke
     meny: { blekk: "lys", dis: "22,40,40,0.72" },
     navn: "Cashewdrøm",
     time: "klokka-to",
@@ -136,6 +139,8 @@ export const PRODUKTER = {
     aksent: "#98B8AF",
     // Lego, 31 Dec 2026 («Build A»): the brand's own aqua steps; the shared rule turned the aqua grey
     tittelfarger: { morkt: ["#bee6db", "#4c5c57"], lyst: ["#394541", "#98b8af"] },
+    // Lego, 31 Dec 2026 (button B): [fill, shadow, label]; light aqua on the dark kitchen, the deepest aqua on mint
+    knappfarger: { morkt: ["#bee6db", "#4c5c57", "#24170b"], lyst: ["#394541", "#98b8af", "#fffcfb"] },
     // ornaments from the copy (docs/produktunivers/cashewdrom-tekst.md): the 14 hours on stone in the jar's aqua, and
     // loose cashews on the recipe sheet. Section figures wait for new art
     pynt: {
@@ -177,6 +182,7 @@ export const PRODUKTER = {
   },
   pistasjel: {
     slug: "pistasjel",
+    poeng: "grønn av glede.", // the end of the CMS subtitle that gets the brush stroke in the hero; no match, no stroke
     meny: { blekk: "lys", dis: "62,28,48,0.78" },
     navn: "Pistasjel",
     time: "gyllen-time",
@@ -219,6 +225,7 @@ export const PRODUKTER = {
   },
   "cashewdrom-med-matcha": {
     slug: "cashewdrom-med-matcha",
+    poeng: "stille morgener.", // the end of the CMS subtitle that gets the brush stroke in the hero; no match, no stroke
     meny: { blekk: "mork", dis: "242,241,230,0.92" },
     navn: "Cashewdrøm Matcha",
     time: "morgentaake",
@@ -277,6 +284,7 @@ export const PRODUKTER = {
   },
   "cashewdrom-med-jordbaer": {
     slug: "cashewdrom-med-jordbaer",
+    poeng: "smaker juli.", // the end of the CMS subtitle that gets the brush stroke in the hero; no match, no stroke
     meny: { blekk: "mork", dis: "190,214,200,0.8" },
     navn: "Cashewdrøm Jordbær",
     time: "midtsommer-middag",
