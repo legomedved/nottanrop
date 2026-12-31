@@ -134,6 +134,8 @@ export const PRODUKTER = {
     time: "klokka-to",
     lys: "natt",
     aksent: "#98B8AF",
+    // Lego, 31 Dec 2026 («Build A»): the brand's own aqua steps; the shared rule turned the aqua grey
+    tittelfarger: { morkt: ["#bee6db", "#4c5c57"], lyst: ["#394541", "#98b8af"] },
     // ornaments from the copy (docs/produktunivers/cashewdrom-tekst.md): the 14 hours on stone in the jar's aqua, and
     // loose cashews on the recipe sheet. Section figures wait for new art
     pynt: {

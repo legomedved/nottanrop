@@ -17,7 +17,9 @@ function mot(aksent, maal, bak, min) {
   return null;
 }
 // bak: the relative luminances behind the hero's text (the sky's stops, or the world band's colours)
-export function heroFarger(aksent, bak) {
+// egne: a jar's own title colours, { morkt: [title, plate], lyst: [title, plate] } by the ground behind them, for an accent too
+// pale for the rule (aqua mixed with brown turns grey). They count only while they read at 4.5:1; else the rule decides.
+export function heroFarger(aksent, bak, egne) {
   if (!/^#[0-9a-f]{6}$/i.test(String(aksent)) || !bak || !bak.length) return null;
   const snitt = bak.reduce((x, y) => x + y, 0) / bak.length;
   const lyst = snitt >= 0.185; // the same crossing as the ink: on a light ground the title goes dark, on a dark one light
@@ -29,6 +31,7 @@ export function heroFarger(aksent, bak) {
   const skygge = !t ? null : t.k < 0.1 ? hex(bland(rgb(aksent), BRUN, 0.45)) : lyst ? aksent : hex(bland(rgb(aksent), BRUN, 0.55));
   // the buy button and the chosen size: the accent deep enough that its cream label reads at 7:1, the accent as its shadow
   const knapp = (mot(aksent, BRUN, [lum(KNAPPTEKST)], 7) || { farge: hex(BRUN) }).farge;
-  return { tittel: t ? t.farge : null, skygge, knapp, knappSkygge: aksent };
+  const e = egne && egne[lyst ? "lyst" : "morkt"], egen = e && bak.every((b) => kontrastL(lum(rgb(e[0])), b) >= 4.5) ? e : null;
+  return { tittel: egen ? egen[0] : t ? t.farge : null, skygge: egen ? egen[1] : skygge, knapp, knappSkygge: aksent };
 }
 export const luminans = (h) => lum(rgb(h));

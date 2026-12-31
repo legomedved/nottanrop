@@ -258,7 +258,7 @@ function bandLys(section) {
 }
 export function heroFarge(section, cfg, ls) {
   const bak = ls && ls.length && himmelBak(section, cfg) ? ls : bandLys(section);
-  const f = heroFarger(cfg && cfg.aksent, bak);
+  const f = heroFarger(cfg && cfg.aksent, bak, cfg && cfg.tittelfarger);
   const sett = (k, v) => (v ? section.style.setProperty(k, v) : section.style.removeProperty(k));
   sett("--nan-tittel", f && f.tittel); sett("--nan-tittel-skygge", f && f.skygge);
   sett("--nan-knapp", f && f.knapp); sett("--nan-knapp-skygge", f && f.knappSkygge);
