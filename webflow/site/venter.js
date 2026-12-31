@@ -5,14 +5,14 @@
  * Nøtteverden at dusk. Text above on paper, the printed scene below, edge to edge, and one
  * printed button to /notteverden. Desktop and phone get their own art crop.
  *
- * «Passer godt med» (.nan-relatert) is built after load by the product work, so we wait
- * for it and settle right after it. If it never shows, we close the page wrapper instead.
+ * It closes the page wrapper from the start. «Passer godt med» (.nan-relatert) is built later by the
+ * product work, when the reader nears it; we stay right behind it.
  * The images live in the repo's history (assets/nan-ill-venter-*.webp at 6b93eaf).
  */
 (function () {
   "use strict";
   if (window.NanVenter) return;
-  window.NanVenter = { v: "1.0.2" };
+  window.NanVenter = { v: "1.0.3" };
   if (!/^\/produkt\//.test(location.pathname)) return;
 
   var me = document.currentScript && document.currentScript.src;
@@ -58,15 +58,14 @@
     var rel = document.querySelector(".nan-relatert");
     if (rel) return place(rel);
     if (!wrap) return;
-    // «Passer godt med» can arrive late (or not at all on a slow phone): close the wrapper after 8 s,
-    // and if it shows up later, step in behind it.
+    // «Passer godt med» comes only when the reader nears it (produktside.js), or never. Take our room at the bottom at once,
+    // so the page does not grow 1200 px under the reader later; the cards land above us, and we step in behind them if not.
+    place(null, wrap);
     var mo = new MutationObserver(function () {
       var r = document.querySelector(".nan-relatert");
       if (r) { mo.disconnect(); place(r); }
     });
     mo.observe(wrap, { childList: true, subtree: true });
-    setTimeout(function () { if (!document.querySelector(".nan-relatert")) place(null, wrap); }, 8000);
-    setTimeout(function () { mo.disconnect(); }, 60000);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
