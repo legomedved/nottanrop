@@ -166,7 +166,7 @@ A build script turns addresses into coordinates with Kartverket's address API (G
 
 - **Decided:** a hybrid map (our printed Norway, plus "Vis vei" to Apple or Google Maps). All the fun suggestions are in.
 - **Shops:** the Webflow CMS collection "Forhandlere" (`6af990b3f772377c64c0ca2b`) has 14 items, and each has `koordinater` ("lat, lon") already filled in. Hokholt Gård is "prøvedrift" (on trial).
-- **Two sketch directions** in `docs/butikkart/`, built on real geography (Natural Earth 1:10m, transverse Mercator centred on 15°E; swap for Kartverket in production) and the real 14 shops. Scripts are in `tools/butikkart-skisse/`.
+- **Two sketch directions** (pictures in `docs/butikkart/` up to commit 4f397660, removed to stay under 50 MB), built on real geography (Natural Earth 1:10m, transverse Mercator centred on 15°E; swap for Kartverket in production) and the real 14 shops. Scripts are in `tools/butikkart-skisse/`.
   - **A, Skoleatlas:** a sibling of the globe.
     - Cream paper, aqua sea with halftone, olive Norway plate, neighbours in almond.
     - An **Oslofjord loupe** for the dense cluster: "9 glass på én fjord".
