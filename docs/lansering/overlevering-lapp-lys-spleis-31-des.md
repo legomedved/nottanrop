@@ -21,8 +21,9 @@ and `window.NAN_UT_GLASS = true` (Produkter) before them. Everything else goes l
 - Label: the old asset `6b07bcc1e42fcdfc81a0b470` is still in the library.
 - The rest: remove the page script, or the added lines in the Om oss head code.
 
-## Open
-`art/etiketter-v8/produkter.js` (branch `ramen-and-pho/magical-bardeen-1caxgy`) still says jaggery for Pistasjel. The printed label comes from there.
+## Jaggery
+Lego: no jaggery, two cane sugars. Print label source changed 31 Dec (`art/etiketter-v8/produkter.js`, branch `ramen-and-pho/magical-bardeen-1caxgy`).
+Still jaggery: the Pistasjel answer on /faq, twice (visible text and structured data), and the homepage shelf card (`webflow/site/hyllekort.js` line 46).
 
 ## Tests
 `node tools/lapp-lys-test.js <out-dir> --publisert` checks the tag and the light on staging.
