@@ -6,7 +6,7 @@ R0=os.environ.get('REPO','/home/user/nottanrop')+'/tools/hero-glass';sys.path[:0
 from trykkglass import PAD
 from PIL import Image
 from concurrent.futures import ThreadPoolExecutor as TP
-import merke as mk                                              # the locked crest, never a copy
+import merke_pels as mp                                         # the locked crest, never a copy: bent round his chest, clean rim (Lego, 31 Dec 2026)
 N=1536;OX,OY,q=1330,620,1.024;ANT,KOL=15,5;cv2.setNumThreads(2);os.makedirs('ut',exist_ok=True)
 G=lambda v,s:cv2.GaussianBlur(v,(0,0),s);Lw=np.float32([.3,.59,.11]);yy,xx=np.mgrid[:N,:N].astype(np.float32);E=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 s1=lambda x,lo,hi:np.clip((x-lo)/(hi-lo),0,1)
@@ -56,9 +56,9 @@ def ramme(i):
         k=rc[...,None]*(1-al)*(1 if i else 0);o[n]=c+LUFT*k;o['al']=(al+k)[...,0]
     return o
 with TP(4) as t:RA=list(t.map(ramme,range(ANT)))
-MID,QQ=pkt(714.5,783),1.06
+MID,QQ=((2015-OX)*q,(1341-OY)*q),1.0617                         # centred between the straps; covers the blank plate drawn under it
 ren=G(cv2.dilate(JB.astype(np.uint8),E(4)).astype(np.float32),1.5)[...,None]*(1-armf[...,None]);a=a*(1-ren)+LUFT*ren     # the drawn jar goes
-U=mk.inn_i(a*(1-RA[0]['al'][...,None])+RA[0]['trykk'],MID,QQ)
+U=a*(1-RA[0]['al'][...,None])+RA[0]['trykk'];MR=mp.paa(U,MID,QQ,bue=6.1,runding=.16,ton=(.96,.92,.86),glisne=0);U=U*(1-MR[...,3:])+MR[...,:3]
 # the cape in Cashewdrøm aqua, over every red and orange stripe out to its tips
 h_=lambda s:np.array([int(s[i:i+2],16) for i in(0,2,4)],np.float32)
 Q=dict(darkest=h_('394541'),darker=h_('4c5c57'),dark=h_('98b8af'),base=h_('bee6db'),light=h_('d1ede5'),lighter=h_('f2faf7'),lightest=h_('f8fcfb'));ink=h_('1b1108')
@@ -73,7 +73,7 @@ pels=((R-B>105)&(rel<.62)&(rel>.40)&(R>150)).astype(np.uint8);ute=(m<.5).astype(
 for _ in range(4):ute|=cv2.dilate(ute,E(1))&pels
 m=np.minimum(m,1-G(ute.astype(np.float32),.8))
 for v in((*pkt(682,698),11),(*pkt(775,706),10)):m=m*(1-G((np.hypot(xx-v[0],yy-v[1])<v[2]).astype(np.float32),1.2))
-al=1-(mk.inn_i(np.full((N,N,3),255.,np.float32),MID,QQ)-mk.inn_i(np.zeros((N,N,3),np.float32),MID,QQ))[...,0]/255;m=m*(1-al)
+m=m*(1-MR[...,3])
 # out: the desktop plate, and the phone's crop of it
 H0,W0_=PL.shape[:2];BX=dict(d=(0,0,W0_,H0),m=(1560,0,1560+1076,2212));A=np.float32([[1/q,0,OX],[0,1/q,OY]])
 endr=G(cv2.dilate((np.abs(U-a0).max(-1)>1.5).astype(np.uint8),E(5)).astype(np.float32),2);ned=lambda v:cv2.warpAffine(v,A,(W0_,H0),flags=cv2.INTER_CUBIC)
