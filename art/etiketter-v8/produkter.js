@@ -63,7 +63,7 @@ module.exports = {
     navn: "Pistasjel", betegnelse: "Pistasjkrem, grønn av glede.",
     key: "#45501c", plate: "#cdd59a", aksent: "#7f8f2c",
     tid: ["Kveld", "Gyllen time"],
-    ingredienser: "Ristede <b>pistasjnøtter</b> (85 %), kakaosmør, rørsukker, jaggery, olivenolje, havsalt.",
+    ingredienser: "Ristede <b>pistasjnøtter</b> (85 %), kakaosmør, rørsukker, mørkt rørsukker, olivenolje, havsalt.",
     allergener: "Kan inneholde spor av andre <b>nøtter</b>.",
     naering: ["2480 kJ / 598 kcal", "46,9 g", "9,1 g", "21,7 g", "12,8 g", "8,8 g", "18,0 g", "0,31 g"],
     opprinnelse: "Pistasjnøtter fra Iran",
