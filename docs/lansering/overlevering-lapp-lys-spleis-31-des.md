@@ -23,7 +23,8 @@ and `window.NAN_UT_GLASS = true` (Produkter) before them. Everything else goes l
 
 ## Jaggery
 Lego: no jaggery, two cane sugars. Print label source changed 31 Dec (`art/etiketter-v8/produkter.js`, branch `ramen-and-pho/magical-bardeen-1caxgy`).
-Still jaggery: the Pistasjel answer on /faq, twice (visible text and structured data), and the homepage shelf card (`webflow/site/hyllekort.js` line 46).
+On staging since 15:27 UTC 31 Dec, not on live: the Pistasjel answer on /faq (CMS text, summary and the page's structured data) and the shelf card (`webflow/site/hyllekort.js` 0.5.5, script `nanhyllekort` on Hjem and Produkter; undo = apply 0.5.4). Both go live with the next full publish.
+The shelf-card source is now on this branch too; `ramen-and-pho/magical-bardeen-1caxgy` still has the old copy, so bring this change along before the next version.
 
 ## Tests
 `node tools/lapp-lys-test.js <out-dir> --publisert` checks the tag and the light on staging.
