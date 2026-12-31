@@ -138,7 +138,24 @@
     set(a,el,'--nan-drip-x','calc('+TW+' * -'+seed(path+key).toFixed(3)+')');
     el.classList.add('nan-drips'); applied.push(a);
   }
+  // Redrawing takes every drip down and puts it back, so for a moment all the sections have other heights. The browser's own
+  // scroll anchoring then corrects the scroll once per drip and does not undo it: the page jumped 200-700 px under a reader
+  // when «Passer godt med» arrived (31 Dec 2026). So: anchoring off while we draw, and we hold what is mid-screen in place.
+  function midt(){
+    var a=D.elementsFromPoint ? D.elementsFromPoint(innerWidth/2,innerHeight/2) : [];
+    for(var i=0;i<a.length;i++){ var n=a[i], fast=false; if(n===D.body||n===R) break;
+      for(var e=n;e&&e!==D.body;e=e.parentElement){ if(/fixed|sticky/.test(getComputedStyle(e).position)){ fast=true; break; } }
+      if(!fast) return n; }
+    return null; }
   function run(){
+    var m=scrollY>1 && midt(); if(!m){ tegn(); return; }
+    var y=m.getBoundingClientRect().top, for_=[R.style.getPropertyValue('overflow-anchor'),R.style.getPropertyPriority('overflow-anchor')];
+    R.style.setProperty('overflow-anchor','none','important');
+    try{ tegn(); var d=m.isConnected ? m.getBoundingClientRect().top-y : 0; if(Math.abs(d)>=1) scrollBy({top:d,behavior:'instant'}); }
+    finally{ requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      if(for_[0]&&for_[0]!=='none') R.style.setProperty('overflow-anchor',for_[0],for_[1]); else R.style.removeProperty('overflow-anchor'); }); }); }
+  }
+  function tegn(){
     reset();
     var pw=D.querySelector('.page_wrapper');
     var heroes=[].slice.call(D.querySelectorAll('.nh-hero,.home-hero_section,.products-hero_section,.section-produkt-hero,.nuts-hero_section,.section-om-hero,.fh-hero,.legal_hero'));

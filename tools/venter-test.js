@@ -21,7 +21,16 @@ let feil = 0; const check = (n, ok, d) => { if (!ok) feil++; console.log((ok ? "
       return { antall: document.querySelectorAll(".nan-venter").length, over: a && a.className, overDet: a && a.previousElementSibling && a.previousElementSibling.getAttribute("data-nan-slot"), under: e && e.className }; });
     check(n + ": clock, cards, then the workshop, last on the page", slutt.antall === 1 && /nan-relatert/.test(slutt.over || "") && slutt.overDet === "time" && !slutt.under, slutt);
     check(n + ": no page errors", !js.length, js); await p.close(); };
-  const jobber = slugs.flatMap((s) => [[s, 1440, 900], [s, 390, 844]]);
-  await Promise.all([0, 1, 2, 3].map(async () => { while (jobber.length) await en(...jobber.shift()); }));
+  // the cards arrive while the reader is in one of these: what is on screen must stay where it is (webflow/site/drips.js)
+  const ro = async (slug, w, h) => { const ut = [];
+    for (const sel of [".section-produkt-smak", '[data-nan-slot="gave"]', '[data-nan-slot="time"]']) { const p = await b.newPage({ viewport: { width: w, height: h } });
+      await p.goto("https://nottanrop-staging.webflow.io/produkt/" + slug, { waitUntil: "load" }); await p.waitForTimeout(400);
+      ut.push(await p.evaluate(async (sel) => { const e = document.querySelector(sel); if (!e || !e.offsetHeight) return [sel, null];
+        e.scrollIntoView({ block: "center", behavior: "instant" }); const y = e.getBoundingClientRect().top; let m = 0; const t = performance.now();
+        await new Promise((d) => { const f = () => { m = Math.max(m, Math.abs(e.getBoundingClientRect().top - y)); performance.now() - t < 2600 ? requestAnimationFrame(f) : d(); }; f(); });
+        return [sel, Math.round(m), document.querySelectorAll(".nan-relatert").length]; }, sel)); await p.close(); }
+    check(slug + " " + w + ": the page holds still under the reader when the cards arrive", ut.every((u) => u[1] === null || u[1] <= 2) && ut.some((u) => u[2]), ut); };
+  const jobber = slugs.flatMap((s) => [[1440, 900], [390, 844]].flatMap((v) => [() => en(s, ...v), () => ro(s, ...v)]));
+  await Promise.all([0, 1, 2, 3].map(async () => { while (jobber.length) await jobber.shift()(); }));
   await b.close(); console.log(feil ? feil + " check(s) failed" : "all passed"); process.exit(feil ? 1 : 0);
 })();
