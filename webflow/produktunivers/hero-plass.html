@@ -10,11 +10,11 @@ var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/ot
 f.href='https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69aee82867fa33ca5ce604ce_Recoleta-SemiBold.otf';document.head.appendChild(f);
 function slipp(){setTimeout(function(){if(!document.querySelector('.section-produkt-hero .nan-kjop'))h.classList.remove('nan-pu-kurv')},6000)}
 if(/^gledespakke/.test(s)){h.classList.add('nan-lapp-plass','nan-pu-kurv');addEventListener('load',slipp);
-/* the gift box as it really is (art/gavepakke), in place of the picture in the CMS */
-var e='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@__ESKE__/assets/gavepakke/nan-gavepakke-'+(/cashew/.test(s)?'cashew':'klassisk')+(matchMedia('(max-width:767px)').matches?'-mobil':'')+'.webp',
-g=document.createElement('link');g.rel='preload';g.as='image';g.href=e;g.setAttribute('fetchpriority','high');document.head.appendChild(g);
-h.style.setProperty('--nan-eske','url("'+e+'")');
-document.addEventListener('DOMContentLoaded',function(){var i=document.querySelector('.section-produkt-hero_image');if(i){i.removeAttribute('srcset');i.src=e}});return}
+/* the nøtteskrike with the gift box (art/gavepakke/skrike): the still scene and the box; src/skrike.js brings the parts that move */
+var B='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@__ESKE__/assets/gavepakke/nan-skrike-',m=matchMedia('(max-width:599px)').matches?'-mobil':'',
+u={scene:B+'scene'+m+'.webp',eske:B+'eske-'+(/cashew/.test(s)?'cashew':'klassisk')+m+'.webp',nebb:B+'nebb.webp'};w.NAN_SKRIKE=B;
+for(var k in u){h.style.setProperty('--nan-'+k,'url("'+u[k]+'")');if(k!='nebb'){var g=document.createElement('link');g.rel='preload';g.as='image';g.href=u[k];g.setAttribute('fetchpriority','high');document.head.appendChild(g)}}
+document.addEventListener('DOMContentLoaded',function(){var i=document.querySelector('.section-produkt-hero_image');if(i){i.removeAttribute('srcset');i.src=u.eske}});return}
 if(!M[s])return;
 h.classList.add('nan-pu-plass','nan-pu-kurv','nan-pu-'+s);
 var p=document.createElement('link');p.rel='preload';p.as='image';p.setAttribute('fetchpriority','high');
@@ -45,9 +45,26 @@ addEventListener('load',function(){setTimeout(function(){if(!document.querySelec
 @media (max-width:437px){.nan-pu-kurv{--kj:250.9px}}
 @media (max-width:425px){.nan-pu-kurv.nan-pu-mandelykke{--kj:319.6px}}
 @media (max-width:347px){.nan-pu-kurv{--kj:311.7px}.nan-pu-kurv.nan-pu-mandelykke{--kj:380.4px}}
-/* the packs' picture keeps its room while it loads */
-.nan-lapp-plass .section-produkt-hero_image{width:100%;max-width:540px;height:auto;aspect-ratio:auto 1200/984;content:var(--nan-eske)}
-@media (max-width:991px){.nan-lapp-plass .section-produkt-hero_media{margin-top:28px}}
+/* the nøtteskrike scene. Its drawing is 2600 x 1200 units: --u is one unit, --bx where the bill is, from the hero's left edge.
+   Wide screens hang it from the top, narrow ones stand it on the bottom, under the text. */
+.nan-lapp-plass .section-produkt-hero{--u:calc(.046vw + .075px);--bx:61.5vw}
+html.nan-lapp-plass body .section-produkt-hero.section-produkt-hero{overflow:clip;background:var(--nan-grain),linear-gradient(#fcf1df,#f8e2bf 52%)!important}
+@media (max-width:1279px){.nan-lapp-plass .section-produkt-hero{--bx:74vw}}
+.nan-lapp-plass .section-produkt-hero::before,.nan-skrike{content:"";position:absolute;top:0;bottom:auto;left:calc(var(--bx) - 1700*var(--u));width:calc(2600*var(--u));height:calc(1200*var(--u));pointer-events:none}
+.nan-lapp-plass .section-produkt-hero::before{background:linear-gradient(90deg,rgba(251,238,216,.86) 34%,rgba(251,238,216,.6) 46%,rgba(251,238,216,0) 60%),var(--nan-scene) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+.nan-lapp-plass .section-produkt-hero_container{position:relative}
+.nan-lapp-plass .section-produkt-hero .section-produkt-hero_media{position:static;height:calc(560*var(--u));min-height:0}
+html.nan-lapp-plass body .section-produkt-hero_image.section-produkt-hero_image{content:var(--nan-eske);transform:none;filter:none}
+.nan-lapp-plass .section-produkt-hero_media .section-produkt-hero_image,.nan-lapp-plass .section-produkt-hero_media::after{position:absolute;margin:0;max-width:none;left:calc(var(--bx) - 283*var(--u));top:calc(398*var(--u));width:calc(560*var(--u));height:auto;aspect-ratio:auto 900/683}
+.nan-lapp-plass .section-produkt-hero_media::after{content:"";left:calc(var(--bx) - 40*var(--u));top:calc(320*var(--u));width:calc(120*var(--u));aspect-ratio:120/150;background:var(--nan-nebb) 0 0/100% 100%}
+@media (max-width:991px){.nan-lapp-plass .section-produkt-hero{--u:.076vw;--bx:46vw}
+.nan-lapp-plass .section-produkt-hero::before,.nan-skrike{top:auto;bottom:0}
+.nan-lapp-plass .section-produkt-hero::before{background:var(--nan-scene) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 15%);mask:linear-gradient(transparent,#000 15%)}
+.nan-lapp-plass .section-produkt-hero .section-produkt-hero_media{height:calc(1040*var(--u) - 140px)}
+.nan-lapp-plass .section-produkt-hero_media .section-produkt-hero_image{top:auto;bottom:calc(377*var(--u))}
+.nan-lapp-plass .section-produkt-hero_media::after{top:auto;bottom:calc(730*var(--u))}}
+@media (max-width:599px){.nan-lapp-plass .section-produkt-hero{--u:.108vw;--bx:39vw}
+.nan-lapp-plass .section-produkt-hero::before{background:var(--nan-scene) calc(1300*var(--u)) calc(60*var(--u))/calc(1000*var(--u)) calc(1140*var(--u)) no-repeat;-webkit-mask:linear-gradient(transparent 5%,#000 15%);mask:linear-gradient(transparent 5%,#000 15%)}}
 /* the gift packs: no sizes to choose; measured 31 Dec 2026 with both sold out */
 .nan-pu-kurv.nan-lapp-plass{--kj:max(122.9px,2px + 7.08rem)}
 @media (max-width:439px){.nan-pu-kurv.nan-lapp-plass{--kj:142.3px}}

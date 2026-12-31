@@ -54,6 +54,7 @@ def lag(k,drypp,lys,mork):
     a=(d45<t)*kr*.34; c=c*(1-a[...,None])+INK*a[...,None]
     r=c.copy(); r[...,0]=nd.shift(c[...,0],(2,3),order=0,mode='nearest'); c=c*.5+r*.5
     c=np.clip(c*(1+nd.gaussian_filter(rng.standard_normal((H,W)),.7)[...,None]*.07),0,255)
+    if k0=='ren': o=Image.fromarray(np.dstack([c,ja*255]).clip(0,255).astype('uint8')); o.crop(o.getbbox()).save(TMP+f'/ren-{k}.png'); return   # the box alone, for skrike/lag.py
     L=np.zeros((H,W,4)); d=-nd.distance_transform_edt(ja<.5); n=nd.gaussian_filter(rng.standard_normal((H,W)),34); n/=n.std()
     form=d+44+n*5>0; ys,xs=np.where(ja>.5); x0,x1=xs.min(),xs.max(); I=Image.new('L',(W,H)); D=ImageDraw.Draw(I)
     for u,l,b in drypp:
@@ -62,5 +63,5 @@ def lag(k,drypp,lys,mork):
     legg(L,INK,myk((nd.gaussian_filter(nd.binary_dilation(F>.5,iterations=5).astype(float),1.5)-.5)*4)); legg(L,rgb(lys),F)
     ned=(nd.distance_transform_edt(F>.5)<24)*(nd.shift(F,(-18,-16),order=0)<.5); legg(L,rgb(mork),F*ned*(d45>.38)); legg(L,PAPIR,myk(d+18)); legg(L,c,ja)
     L[...,3]*=255; o=Image.fromarray(L.round().clip(0,255).astype('uint8')); print(k,o.getbbox()); ferdig(o,k)
-k=sys.argv[1]
+k=sys.argv[1]; k0=(sys.argv+[''])[2]
 lag(k,[(.08,34,17),(.13,22,12),(.7,38,14),(.93,30,17)],*(('#ff7a2a','#cc6121') if k=='klassisk' else ('#bee6db','#98b8af')))

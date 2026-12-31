@@ -85,19 +85,18 @@ html body .section-produkt-hero:is(.nan-pu, .nan-pakkehero):is(.nan-pu, .nan-pak
 .section-produkt-hero.nan-pakkehero { --nan-merke: #5a3a1c; --nan-merke-tekst: #fbf7f3; --nan-tittel-skygge: #ff7a2a; }
 .section-produkt-hero.nan-pakkehero .section-produkt-hero_heading { text-shadow: .045em .04em 0 #ff7a2a; }
 .section-produkt-hero.nan-pakkehero .section-produkt-hero_lead { color: #24170b; }
-/* the gift box pops up off the page; a printed dot shadow stays on the ground */
-.nan-lapp-plass .nan-pakkehero .section-produkt-hero_media { position: relative; perspective: 1100px; --len-x: 0; --len-y: 0; }
-.nan-lapp-plass .nan-pakkehero .section-produkt-hero_image { position: relative; filter: none; transform: rotate(3deg); transform-origin: 50% 88%; transition: transform .5s cubic-bezier(.3, 1.7, .5, 1); }
-.nan-pakkehero .er-oppe .section-produkt-hero_image { transform: translateY(-20px) scale(1.07) rotate(-1deg) rotateX(calc(var(--len-y) * -5deg)) rotateY(calc(var(--len-x) * 8deg)); }
-.nan-pakkehero .nan-eske_skygge { position: absolute; left: 50%; bottom: -4%; width: min(100%, 540px); height: 15%; transform: translateX(-47%); pointer-events: none;
-  background: radial-gradient(circle, #1b1108 1.5px, transparent 1.9px) 0 0 / 6px 6px, radial-gradient(circle, #1b1108 1.5px, transparent 1.9px) 3px 3px / 6px 6px;
-  -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); opacity: .5; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
-.nan-pakkehero .er-oppe .nan-eske_skygge { transform: translateX(-47%) translateY(8px) scale(.86, .8); opacity: .32; }
-.nan-pakkehero .nan-eske_knapp { all: unset; position: absolute; inset: 0; margin: auto; width: min(100%, 540px); z-index: 3; cursor: pointer; border-radius: 28px; -webkit-tap-highlight-color: transparent; }
-.nan-pakkehero .nan-eske_knapp:focus-visible { outline: 3px solid #1b1108; outline-offset: 4px; }
-/* stacked under the shop's text: a gentler lift, clear of the link above (its room is in the head, hero-plass.html) */
-@media (max-width: 991px) { .nan-pakkehero .er-oppe .section-produkt-hero_image { transform: translateY(-10px) scale(1.035) rotate(-1deg) rotateX(calc(var(--len-y) * -5deg)) rotateY(calc(var(--len-x) * 8deg)); } }
-@media (prefers-reduced-motion: reduce) { .nan-pakkehero .nan-eske_knapp { display: none; } }
+/* the nøtteskrike hands over the gift box (src/skrike.js); measures in hero-plass.html, units of the drawing (2600 x 1200) */
+.nan-pakkehero .nan-ph { display: none; } /* webflow/produkt-hero's loose nuts: the scene takes their place */
+.nan-skrike > div, .nan-skrike > div div { position: absolute; inset: 0; will-change: transform; }
+.nan-skrike_over { z-index: 2; } .nan-skrike img { position: absolute; max-width: none; height: auto; }
+.nan-skrike_kropp { transform-origin: calc(2075 * var(--u)) calc(630 * var(--u)); }
+.nan-skrike_hode { transform-origin: calc(1890 * var(--u)) calc(325 * var(--u)); }
+.nan-skrike_krok { transform-origin: calc(1697 * var(--u)) calc(414 * var(--u)); }
+.nan-skrike .section-produkt-hero_image { left: calc(1417 * var(--u)); top: calc(398 * var(--u)); width: calc(560 * var(--u)); margin: 0; filter: none; }
+.nan-skrike_lokk { opacity: 0; } .nan-skrike_lokk.er-lukket { opacity: 1; }
+.nan-har-skrike .section-produkt-hero_media::after { display: none; }
+.nan-skrike .nan-eske_knapp { all: unset; position: absolute; left: calc(1410 * var(--u)); top: calc(180 * var(--u)); width: calc(840 * var(--u)); height: calc(660 * var(--u)); cursor: pointer; pointer-events: auto; border-radius: 28px; -webkit-tap-highlight-color: transparent; }
+.nan-skrike .nan-eske_knapp:focus-visible { outline: 3px solid #1b1108; outline-offset: 4px; }
 @media (max-width: 767px) {
   /* on a phone the hero carries the whole shop (sizes, quantity, buy button): the scene can't sit behind all that.
      It becomes a band at the top, anchored at the plate's bottom (table and jar), and the text follows below it. */

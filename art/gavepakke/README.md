@@ -12,3 +12,13 @@ template's head (`webflow/produktunivers/hero-plass.html`), in place of the pict
 
 Run: `node boks.js && python3 trykk.py klassisk && python3 trykk.py cashew` (needs `fonts-local/Recoleta-SemiBold.otf`).
 `etiketter.js` made the labels (from the Canva pages, kept outside git); `art/etiketter-v8/glassbilde.py` wrapped them on the 350 g jar (`glass/`).
+
+## Nøtteskrika (31 Dec 2026)
+
+The box now hangs from a jay's bill in both gift pack heroes (`src/skrike.js`, room and still in `webflow/produktunivers/hero-plass.html`).
+
+- `skrike/skrike.webp`, `skrike/venstre.webp`: the two drawings (Canva working file, pages 11 and 12). No lettering in either; the box in the first is blank and is cut away.
+- `skrike/lag.py` makes everything in `assets/gavepakke/`: the still scene (wide and phone), the clean sky, the bird in parts (body, head, bill, eyelid) and the two boxes. Run `node boks.js`, `python3 trykk.py klassisk ren`, `python3 trykk.py cashew ren`, then `python3 skrike/lag.py`.
+- New glass or new label: change it in `boks.js`/`etiketter.js` and run the same four commands. The bird stays as it is.
+- The movement: feet > body > neck > box, each turning about its own joint; the box is a damped pendulum (`steg()` in `src/skrike.js`), so every start and stop makes it swing, and it is at rest after about 3.5 s.
+- The stills `nan-gavepakke-*` from earlier the same day are gone from the tree; the pages pinned to 736797c still find them there.
