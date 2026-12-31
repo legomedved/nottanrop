@@ -100,13 +100,9 @@ const P=[
  {s:'pistasjel',n:'Pistasjel',l:'Pistasjkrem, grønn av glede.',p:189,c:'#b8be6e',k:'#373921',kat:'klassiker',tid:'dag',t:'Gyllen time',sted:'Lav sol over sensommerenga',sym:'En pistasj som ler, og en olivengren'},
  {s:'gledespakke',n:'Gledespakke Klassisk',l:'Tre glass, én gave. Klassikerne fra Oslofjorden.',p:479,c:'#ff7a2a',k:'#4c240c',kat:'gave',tid:'',t:'Til noen du er glad i',pakke:['mandelykke','sunntella','cashewdrom']},
  {s:'gledespakke-cashew',n:'Gledespakke Cashew',l:'Tre cashewdrømmer i én pakke.',p:529,c:'#bee6db',k:'#394541',kat:'gave',tid:'',t:'Til noen du er glad i',pakke:['cashewdrom-med-jordbaer','cashewdrom','cashewdrom-med-matcha']},
- {s:'chillimangaro',n:'Chillimangaro',l:'Mandelkrem med mango og chili som biter tilbake.',p:99,c:'#ffb02e',k:'#4c350e',kat:'snart',tid:'morgen',t:'Sommermorgen',sted:'Kaffe på terrassen, sola står opp',sym:'Mango, en liten chili som en flamme, ananas'},
- {s:'solbaer',n:'Solbærskyss',l:'Mandelkrem med solbær, hele veien hjem.',p:99,c:'#7a2e68',k:'#250e1f',kat:'snart',tid:'natt',t:'Lys sommernatt',sted:'Hagen i august, hvitt stakittgjerde',sym:'Solbærklase over hvite mandler',lys:1},
- {s:'hjernetrim',n:'Hjernetrim',l:'Valnøttsmør for lange tanker.',p:99,c:'#2f4b6e',k:'#0e1621',kat:'snart',tid:'kveld',t:'Sen kveld',sted:'Skrivebordslampe, fyr i mørket',sym:'En valnøtt formet som en hjerne',lys:1},
- {s:'kastanjetta',n:'Kastanjetta',l:'Kastanjekrem som holder takten.',p:89,c:'#9a4a2c',k:'#2e160d',kat:'snart',tid:'kveld',t:'Desemberkveld',sted:'Julemarked, glør og snø',sym:'Ristede kastanjer i kremmerhus, kastanjetter',lys:1}
 ];
 cms();
-const KAT=[['alle','Alle'],['klassiker','Klassikerne'],['cashew','Cashew-familien'],['gave','Gledespakker'],['snart','Kommer snart']];
+const KAT=[['alle','Alle'],['klassiker','Klassikerne'],['cashew','Cashew-familien'],['gave','Gledespakker']];
 const TID=[['alle','Hele døgnet','◐'],['morgen','Morgen','☀'],['dag','Dag','◯'],['kveld','Kveld','◑'],['natt','Natt','☾']];
 const ICON={morgen:'☀',dag:'◯',kveld:'◑',natt:'☾','':'♥'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
