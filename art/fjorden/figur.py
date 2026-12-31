@@ -19,6 +19,11 @@ def figure():
     c=np.where(band[...,None],np.minimum(cv2.erode(s,np.ones((5,5))),LINE*1.25),s)      # the rim is ink, never the grey paper behind him
     cut=np.clip(poly(CAPE_R,h,w)+poly(CAPE_L,h,w),0,1);a=a*(1-cut);ln=np.zeros((h,w),np.uint8);cv2.polylines(ln,[np.int32(np.float32(ROLL)*12.8)],False,255,8,cv2.LINE_AA,3);ln=(ln/255.)[...,None];c=c*(1-ln)+LINE*ln
     return np.dstack([c*a[...,None],a]).astype(np.float32)
+def chin(F):
+    """a clean chin: a corner of the old arm was left under it"""
+    h,w=F.shape[:2];o=F.copy();c=np.r_[hx('#fce0b4'),1];m=poly([(319,483),(330,483),(345,484),(352,487),(345,491),(332,493),(322,491)],h,w,.8)[...,None];o=o*(1-m)+c*m
+    q=spl([(310,484),(316,490),(326,493.5),(338,493.5),(350,490),(362,484.5)],20);o=o*(1-poly(np.r_[q,[(361,492),(352,502),(330,503),(306,496)]],h,w,.7))[...,None]
+    li=np.zeros((h,w),np.uint8);cv2.polylines(li,[np.int32(q*12.8)],False,255,7,cv2.LINE_AA,3);li=(li/255.)[...,None];return o*(1-li)+np.r_[hx('#5a3018'),1]*li
 def closed(F,lid=1.,near=True):
     """his eyes shut: the fur comes down over the eye, a soft lash line, the frown goes"""
     h,w=F.shape[:2];o=F.copy();yy,xx=np.mgrid[:h,:w].astype(np.float32);xx/=1.6;yy/=1.6
@@ -128,7 +133,7 @@ TAIL=[(742,650),(1100,650),(1100,1100),(900,1480),(630,1480),(638,1240),(700,113
 LEGL=[(505,935),(560,940),(622,965),(622,1040),(600,1150),(490,1150),(490,1060)];LEGR=[(640,930),(735,930),(728,985),(716,1040),(704,1090),(696,1128),(686,1152),(660,1162),(596,1165),(604,1060),(634,1000)]
 def alive(F,tail=0.,ll=0.,lr=0.):
     """tail and shins move in the water, in degrees"""
-    h,w=F.shape[:2];yy,xx=np.mgrid[:h,:w].astype(np.float32);base=F;L=[]
+    F=np.pad(F,((0,480),(0,640),(0,0)));h,w=F.shape[:2];yy,xx=np.mgrid[:h,:w].astype(np.float32);base=F;L=[]      # room for the tail to swing
     for P,S,a,ramp,ax,near in((TAIL,(770,790),tail,620,(.35,1),120),(LEGL,(588,965),ll,46,(-.25,1),44),(LEGR,(690,965),lr,46,(-.25,1),44)):      # all three are cut from the drawing first, then moved
         m=poly(P,h,w,2.);L.append(swing(F*m[...,None],S,a,ramp,ax) if abs(a)>.05 else F*m[...,None]);k=np.exp(-(((xx-S[0]*1.6)**2+(yy-S[1]*1.6)**2)/(near*1.6)**2)**2);base=base*(1-(m*(1-k)+blur(cv2.erode(m,np.ones((11,11))),1.)*k))[...,None]
     def one(z): c,lab,st,_=cv2.connectedComponentsWithStats((z[...,3]>.45).astype(np.uint8));return z*blur(cv2.dilate((lab==1+int(np.argmax(st[1:,4]))).astype(np.float32),np.ones((7,7))),.6)[...,None]
