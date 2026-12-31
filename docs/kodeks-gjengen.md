@@ -16,14 +16,13 @@ Each family member resembles the real person enough that people who know them re
 **Shared sign:** a knotted scarf striped in the cape colours (red, orange, cream, brown). [proposed]
 **Helt Nøtta stays wild:** he never comes inside their house; they meet outdoors. [proposed]
 **Drawing style for the family: Lego's line is the standard.** [decided 5 Dec 2026: "lets stick to my type of lines, same hatching for all"]
-A clean, bold brown-black outline, sparse and confident hatching, flat colour fills, soft shading. Less fine cross-hatching than Jakob's first sheet. Every family member is drawn in it. How: attach Lego's canonical drawing as the style reference ("Image 2 is the style master: copy its line weight…"). Cohesion with Helt Nøtta is still tested in the group image (design step 3).
+A clean, bold brown-black outline, sparse and confident hatching, flat colour fills, soft shading. Less fine cross-hatching than Keeperen's first sheet. Every family member is drawn in it. How: attach Lego's canonical drawing as the style reference ("Image 2 is the style master: copy its line weight…"). Cohesion with Helt Nøtta is still tested in the group image (design step 3).
 
-### Jakob: the goalkeeper, Nøtteskrike's apprentice
+### Keeperen: the goalkeeper, Nøtteskrike's apprentice
 
 | | |
 |---|---|
 | Status | **Canonical v2** [decided 5 Dec 2026]: candidate A, redrawn in Lego's line. (v1, 4 Dec: "Satisfied enough for now, we can still evolve.") |
-| Age | 6 |
 | Face | Slim oval face, narrow chin, almond-shaped dark brown eyes, straight light brows, straight nose, a small calm lopsided closed-mouth smile. **No freckles, no blush.** |
 | Hair | Pale golden-blond, straight, jaw length, soft fringe, a scruffy little topknot on the crown. Lego loves the hair, keep it. |
 | Kit | Goalkeeper: yellow jersey with black shoulder and sleeve panels, long black padded keeper trousers (quilted hips and knees), black and yellow gloves, cream socks, dark boots. [decided] |
@@ -33,23 +32,23 @@ A clean, bold brown-black outline, sparse and confident hatching, flat colour fi
 | Never | Open-mouth grin, big cartoon eyes, button nose, animal ears or tail (the family is human). |
 
 **Known to fix in the next evolution** (not blocking):
-- The head is slightly large for a six-year-old's body.
+- The head is slightly large for a child's body.
 - He faces front; the codex prefers three-quarter, facing into the page.
 - Ink colours: the yellow and black should be pulled to mango gold `#FFB02E` and brown-darkest `#1B1108` when the art is prepared for print.
 
-**Pose library (Magnific, project "& nan - Nøttanrop"):**
+**Pose library (Magnific, project "& nan - Nøttanrop"):** find the pictures by ID. The file names here are shortened, so they differ from the names in Magnific.
 
 | Pose | Original | Cut-out |
 |---|---|---|
-| Goalkeeper, hands on hips, foot on ball, in Lego's line (**canonical v2**) | 1lIvXu0r4r (`nan-jakob-keeper-kanon-v2`) | lJfQk3bgv9 (`nan-jakob-keeper-kanon-v2-utklipp`) |
-| Same, candidate B (cleaner line; not chosen) | gOCFhKtSXO (`nan-jakob-keeper-lubomir-strek-b`) | — |
-| Same pose, fine hatching (canonical v1, superseded) | gOCoit2SXO (`nan-jakob-keeper-kanon-v1`) | bxXDHbW5Y2 (`nan-jakob-keeper-kanon-v1-utklipp`) |
+| Goalkeeper, hands on hips, foot on ball, in Lego's line (**canonical v2**) | 1lIvXu0r4r (`nan-keeper-kanon-v2`) | lJfQk3bgv9 (`nan-keeper-kanon-v2-utklipp`) |
+| Same, candidate B (cleaner line; not chosen) | gOCFhKtSXO (`nan-keeper-lubomir-strek-b`) | — |
+| Same pose, fine hatching (canonical v1, superseded) | gOCoit2SXO (`nan-keeper-kanon-v1`) | bxXDHbW5Y2 (`nan-keeper-kanon-v1-utklipp`) |
 | Same face, green football kit (face round) | 8aA4FFpIrU | — |
-| Earlier squirrel-folk sheet (superseded, drawing base) | 0eOW2s5TfW (`nan-ekorn-jakob`) | — |
+| Earlier squirrel-folk sheet (superseded, drawing base) | 0eOW2s5TfW (`nan-ekorn-keeper`) | — |
 
-**Likeness references** (real photos, cropped to Jakob alone; never publish): `ref-jakob-ansikt-1` (jUhDM3DLD0), `ref-jakob-ansikt-2` (vQW6NlTa47), `ref-jakob-hel-1` (mEn94jYhJQ).
+**Likeness references** (real photos, cropped to him alone; never publish): `ref-keeper-ansikt-1` (jUhDM3DLD0), `ref-keeper-ansikt-2` (vQW6NlTa47), `ref-keeper-hel-1` (mEn94jYhJQ).
 
-**How to make a new pose:** attach the canonical v2 plus `ref-jakob-ansikt-1` as references, say "keep his face, hair and line style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
+**How to make a new pose:** attach the canonical v2 plus `ref-keeper-ansikt-1` as references, say "keep his face, hair and line style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
 
 ### Lego: dispatch (Utrykningssentralen)
 
@@ -171,9 +170,9 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 
 | Image | Original | Verdict |
 |---|---|---|
-| Group, version A | O6q1Czpynm (`nan-gjengen-gruppe-v1-a`) | One world, but the drum is a conga, Jakob in shorts, Lego in a beard |
+| Group, version A | O6q1Czpynm (`nan-gjengen-gruppe-v1-a`) | One world, but the drum is a conga, Keeperen in shorts, Lego in a beard |
 | Group, version B | IfGcibytvE (`nan-gjengen-gruppe-v1-b`) | Best composition; drum is a **djembe** (on the never-list) |
-| B with Jakob's keeper trousers fixed | SyEqmt8Ub8 (`nan-gjengen-gruppe-v2-b-beste-hittil`) | Best so far; the djembe and the beard stayed |
+| B with Keeperen's keeper trousers fixed | SyEqmt8Ub8 (`nan-gjengen-gruppe-v2-b-beste-hittil`) | Best so far; the djembe and the beard stayed |
 | Fix attempt that redrew everything | N21sHFm6D9 (`nan-gjengen-gruppe-v2-a-mistet-alle`) | Never use: a blue jay (American), Helt Nøtta without his cape, generic faces |
 
 **What the test showed:**
@@ -188,11 +187,11 @@ Note: Magnific can't preview stock creations to the agent; they work as generati
 | Plate: svaberg at dusk, campfire, pine with long branch, Nøtteskrike on the low bough | 79FKEZCJAL (`nan-gjengen-plate-svaberg-skrike-v1`) | An edit of the empty plate 79FKfGHJAL with the official jay as reference. She is drawn *into* the plate, because a cut-out jay brings her own twig, which floated |
 | Lego with Hasselhoff | fH0pzsKCDY (cut-out of 0ey6ljrTfW) | 0.60 × image height; faces the fire |
 | Barbora | ks8hQPw16B | 172 cm against Lego's 175 cm **[decided 5 Dec]**. Measured crown to sole (not Lego's bun), her drawing is at 98.1 % of him (target 98.3 %) |
-| Jakob | lJfQk3bgv9 | 0.66 × Lego (a 6-year-old) |
+| Keeperen | lJfQk3bgv9 | 0.66 × Lego (a child) |
 | Helt Nøtta | v1: rgo7R33xtc with the snowy branch masked away. v2: summer version ov2YAJc829 (cut-out of 9ZkL1WPNYZ), own branch masked, only the fur of the paw kept | His paw grips the plate's own pine branch; he faces left toward the group |
 | Result v1 | ov2YRhg829 (`nan-gjengen-gruppe-komp-v1`) | Clean figures, winter-hero cut-out. Superseded |
 | Result v2 | jUhEaNMLD0 (`nan-gjengen-gruppe-komp-v2-riso`) | Summer, riso print pass. Superseded |
-| Result v2.1 | TdPiNIHVNR (`nan-gjengen-gruppe-komp-v2-1-riso`) | Jakob's face deepened (it read too bright, L 189 vs Barbora 161 and Lego 181; now 169). Superseded |
+| Result v2.1 | TdPiNIHVNR (`nan-gjengen-gruppe-komp-v2-1-riso`) | Keeperen's face deepened (it read too bright, L 189 vs Barbora 161 and Lego 181; now 169). Superseded |
 | Result v3 | ks8vmuq16B (`nan-gjengen-gruppe-komp-v3-riso`) | Helt Nøtta redrawn in the family line. Lego: "so far so good". Superseded |
 | Result v3.1 | s7aQFIsl8e (`nan-gjengen-gruppe-komp-v3-1-riso`) | Barbora "three kilos down" (Lego). Superseded |
 | **Result v4** | **rgtfryYxtc (`nan-gjengen-gruppe-komp-v4-riso-ekte-etikett`, 2528 × 1696)** | **Real Mandelykke label on Helt Nøtta's jar. Published as the private page "Gjengen". [proposed]** |
@@ -202,14 +201,14 @@ Not used: empty grey plate aFcDGxBfSh, alternative jay plate TdPiJtrVNR, jay sin
 Unifying pass (script `komp-gruppe.py`, scratch): figures multiplied warm (R 1.0, G 0.95, B 0.86) and slightly darker; soft brown contact shadows; firelight glow; one shared grain over everything; cream border restored from the plate.
 
 **Helt Nøtta in the family line (v3), Lego: "bring here helt nøtta in lines like us, make him blend with the rest".**
-- He was redrawn from the summer hanging pose, with Lego's sheet and Jakob's sheet as the line master and his face reference attached. Bold even outline, flat orange fill, a few fur strokes instead of engraved fur.
+- He was redrawn from the summer hanging pose, with Lego's sheet and Keeperen's sheet as the line master and his face reference attached. Bold even outline, flat orange fill, a few fur strokes instead of engraved fur.
 - Result: gOCHQPHSXO (`nan-hero-heng-sommer-familielinje-a`), cut-out TdPiNk7VNR. Version B 0ey69XzTfW lost all fill colour; never use it.
 - In the composite his ink is thickened by one step before scaling, because he is scaled down more than the family. Two steps clogged his face and emblem.
 - This applies to images where he stands *with the family* (the group image, the episode). **The homepage hero is not changed [decided 6 Dec 2026]**: it keeps style A. The winter family-line drawing (5f) gets another place.
 
 **Barbora, three kilos down (v3.1).** Her body is narrowed to 97.5 % width below the neck, around her own centre line. The head is untouched, with a soft ramp across the shoulders. **[inference]** 3 kg is about 4–5 % of body mass; at the same height that is roughly 2–3 % in width. **Canon [decided 6 Dec 2026]**, Lego: "Yes, of course, not only in the group image." Carried into her sheet as v2 huYmNYfvqL, same numbers, face and head untouched. Every new image of Barbora starts from v2.
 
-**Story in the frame:** the jay calls from the left, Lego answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Jakob guards the goal by the pine. The upper-left sky stays calm, ready for type.
+**Story in the frame:** the jay calls from the left, Lego answers on the drum, Helt Nøtta hangs over the fire, Barbora photographs, Keeperen guards the goal by the pine. The upper-left sky stays calm, ready for type.
 
 **Known issues:**
 - ~~Helt Nøtta's jar has a blank label~~: fixed in v4. The front panel of `label700.png` (logo, Nøttanrop, Mandelykke) is wrapped on the line-style cut-out, giving ks8vkOx16B (`nan-hero-heng-sommer-familielinje-a-utklipp-ekte-etikett`). In the composite the label area is **protected from the riso colour-plate step**, which otherwise erases small lettering (the label keeps paper, ink drift and grain).
@@ -246,7 +245,7 @@ Six panels, 1080 × 1440 (3:4), one call told from the empty jar to the rescue. 
 |---|---|---|---|---|
 | 1 | Kitchen table, 07.12: empty jar, rotary phone | vQWDE6Ya47 | w4Q5wHH7EI | s7aQsC1l8e |
 | 2 | Nøtteskrike raises the alarm over the fjord | lJfHwX6gv9 | jUhEjfCLD0 | mEnTmc8hJQ |
-| 3 | Jakob in goal answers on the acorn whistle | KLovx0Tkqp | rgtfrfjxtc | yibryrRPW9 (blush cheeks) |
+| 3 | Keeperen in goal answers on the acorn whistle | KLovx0Tkqp | rgtfrfjxtc | yibryrRPW9 (blush cheeks) |
 | 4 | Lego at Utrykningssentralen, Hasselhoff | SyEbJ8NUb8 | composite, see below | mEnTmTthJQ (face drift), 3zjS3UnREY (beard, djembe) |
 | 5 | Barbora fills a new jar at the stone mill | ks8ajVz16B | CqTeCXqEEy | 79FK7klJAL |
 | 6 | Helt Nøtta already in the air with the jar | p86ABw3ehw | mEnTmDvhJQ | EbVdEoguuO (cute eyes) |
@@ -259,7 +258,7 @@ Six panels, 1080 × 1440 (3:4), one call told from the empty jar to the rescue. 
 
 1. Kl. 07.12. Glasset er tomt. / Det er nøtt-nød.
 2. Nøtteskrika hører det først. / Hun slår alarm over hele fjorden.
-3. Jakob svarer fra hagen. / Eikenøttfløyta sender beskjeden videre.
+3. Keeperen svarer fra hagen. / Eikenøttfløyta sender beskjeden videre.
 4. Utrykningssentralen. / Lego tar imot anropet. Hasselhoff varsler resten.
 5. Barbora fyller et nytt glass. / Kvernet på stein, samme morgen.
 6. Helt Nøtta er allerede i lufta. / Ved nøtt-nød – ring oss.

@@ -7,7 +7,7 @@ Labels: **[decided]** Lego decided it in conversation · **[proposed]** Claude's
 
 Helt Nøtta works as a symbol but not yet as a story: he has a mission and a prop, but nobody calls him, nobody answers the phone, nobody makes what he carries, and he has nobody to talk to. This round gives him a cast, so that every future image (site moments, carousels, packaging, Spleis, julemarked) can tell a small story instead of showing a mascot.
 
-The cast is the real family behind Nøttanrop, plus one bird from the Nesodden woods. It's a long-term mission: the characters are meant to grow up with the brand and with Jakob. [decided]
+The cast is the real family behind Nøttanrop, plus one bird from the Nesodden woods. It's a long-term mission: the characters are meant to grow up with the brand and with the family. [decided]
 
 ## The cast
 
@@ -38,17 +38,16 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **Clothes:** the black fruit-tapestry jacket, top in **mango gold `#FFB02E`**, lipstick and enamel necklace in **solbær plum**, thin gold hoops. [proposed]
 - **Camera:** she keeps her vintage film camera: she makes the jars and she also bears witness. [proposed]
 
-### Jakob: Nøtteskrike's apprentice [proposed role]
-- **Face:** real likeness, may look real [decided], drawn from two real photos Lego shared (cropped to Jakob alone before upload; saved as *ref-jakob-ansikt-1/-2* and *ref-jakob-hel-1* in the Nøttanrop project). **No freckles.** [decided] Slim, slightly long oval face, narrow chin, straight defined nose, dark brown eyes, straight light brows, thin lips with a small lopsided smile. Fine pale golden-blond hair, soft fringe, scruffy little topknot.
+### Keeperen: Nøtteskrike's apprentice [proposed role]
+- **Face:** real likeness, may look real [decided], drawn from two real photos Lego shared (cropped to him alone before upload; saved as *ref-keeper-ansikt-1/-2* and *ref-keeper-hel-1* in the Nøttanrop project). **No freckles.** [decided] Slim, slightly long oval face, narrow chin, straight defined nose, dark brown eyes, straight light brows, thin lips with a small lopsided smile. Fine pale golden-blond hair, soft fringe, scruffy little topknot.
 - **His real everyday outfit** (from the photos) is a candidate alternative to the football kit: olive-green softshell with small yellow diggers, navy trousers, aqua rubber boots, navy backpack. Both fit the inks.
-- **Age:** six, as on his sheet. [from sheet]
 - **Kit: goalkeeper.** Yellow jersey with black panels, long black padded goalkeeper trousers, goalkeeper gloves, cream socks, dark boots, plus the **acorn whistle** on a cord. [decided 4 Dec] In ink terms: yellow = mango gold `#FFB02E`, black = brown-darkest `#1B1108` (never pure black). [proposed]
-- **Line style:** Lego's line is the family standard (decided 5 Dec); Jakob is being redrawn in it.
-- **Drawing base:** the earlier sheet *nan-ekorn-jakob* (pose with hands on hips, foot on the ball), with the face redrawn from the photos and the squirrel traits removed. [decided 4 Dec]
+- **Line style:** Lego's line is the family standard (decided 5 Dec); Keeperen is being redrawn in it.
+- **Drawing base:** the earlier sheet *nan-ekorn-keeper* (pose with hands on hips, foot on the ball), with the face redrawn from the photos and the squirrel traits removed. [decided 4 Dec]
 - **Job:** when Nøtteskrike screams, he's the one who hears her and blows the acorn whistle.
 - **Face rule:** a real, lively child, but natural-size eyes and a closed or small smile in canonical poses. No open-mouth grin on the sheet. This keeps Barbora's veto on childish illustration. [proposed]
 
-**Status (4 Dec):** canonical v1 locked, see `docs/kodeks-gjengen.md`. The principle Lego named: *likeness at a distance*, resembling the real Jakob yet far enough to be universal. It now applies to the whole family.
+**Status (4 Dec):** canonical v1 locked, see `docs/kodeks-gjengen.md`. The principle Lego named: *likeness at a distance*, resembling the real person yet far enough to be universal. It now applies to the whole family.
 
 ### The shared sign
 A knotted scarf striped in the cape colours (red, orange, cream, brown), as in the existing drum-circle scene. That is how anyone can tell they're Helt Nøtta's people. [proposed, from Lego's own scene]
@@ -77,7 +76,7 @@ A knotted scarf striped in the cape colours (red, orange, cream, brown), as in t
 - Prompts built from the codex's three blocks (style / subject / negative, §11). For people: add "real likeness, natural proportions, no caricature" and remove "detailed faces of the people" from the negative block (the drum-circle prompts hid faces; this round shows them).
 - Generate in Magnific, project "& nan - Nøttanrop". Every pick recorded by id in the skill.
 - Real jars only via the real-label references (as in the Helt Nøtta hero v2).
-- The comic still speaks to parents, not to children (codex §5). Jakob is a character, not the audience.
+- The comic still speaks to parents, not to children (codex §5). Keeperen is a character, not the audience.
 
 ## Approaches considered
 - **A. Sheets first** → group image → episode. Slower start, but faces stay the same from image to image, which matters most for real people. **Chosen.** [proposed, not objected to]
@@ -100,7 +99,7 @@ A knotted scarf striped in the cape colours (red, orange, cream, brown), as in t
 **4. Episode: *Første anrop*.** Six panels, carousel 1080×1440, built with the existing carousel pipeline (`carousel/lib.js`), type in DM Sans/Recoleta/Space Mono, never in the art:
 1. A kitchen table at 07:12 from above; empty jar, a hand on the phone.
 2. Nøtteskrike in the pine, crest up, screaming.
-3. Jakob in the garden, acorn whistle to his lips.
+3. Keeperen in the garden, acorn whistle to his lips.
 4. Utrykningssentralen: Lego with headphones, both hands on Hasselhoff.
 5. Barbora at the stone mill, filling the jar.
 6. Helt Nøtta in flight over the fjord with the jar.
@@ -112,13 +111,13 @@ Copy in Norwegian, brand voice. First version carries the red "Utkast · ikke pu
 Exact prompt wording, number of variants per round, which existing jay photos to license, panel crops, and carousel layout, all within the codex.
 
 ## Builder's calls (Claude, open to correction)
-- **Approval first.** (Lego asked to start with Jakob on 4 Dec, so his sheet goes ahead.) Nothing else is generated and the codex isn't touched until Lego and Barbora approve this document. Rejected [proposed] items are changed here first.
+- **Approval first.** (Lego asked to start with Keeperen on 4 Dec, so his sheet goes ahead.) Nothing else is generated and the codex isn't touched until Lego and Barbora approve this document. Rejected [proposed] items are changed here first.
 - **Codex edits.** The art-direction skill is managed outside the repo. Steps 0 and 5 write the new sections as a ready-to-paste file, `docs/kodeks-gjengen.md`, and Lego updates the skill from it. Until then, that file is the canon.
 - **Hasselhoff without a photo.** Lego's sheet is drawn without the drum (headphones and drumsticks only). Hasselhoff is added in a separate round once the photo arrives. The group image and panel 4 wait for it. A generic drum is never invented.
 - **Wing patch.** Aqua first. Blue only if Lego, looking at the jay's sheet, says the aqua is wrong. **Settled 5 Dec: aqua stays** (canonical v1). The §3 inks entry can now be written: wing patch = `green-dark #98B8AF` with `brown-darkest` bars.
 
 ## Open questions for Lego (to settle before step 2)
 1. ~~Freckles~~ settled: none drawn for either.
-2. Likeness source: real photos for Jakob (shared 4 Dec). Lego: his own earlier sheet (confirmed). Barbora: her earlier sheet so far; photos if she wants a closer likeness.
+2. Likeness source: real photos for Keeperen (shared 4 Dec). Lego: his own earlier sheet (confirmed). Barbora: her earlier sheet so far; photos if she wants a closer likeness.
 3. ~~A photo of Hasselhoff~~ shared 5 Dec (eight photos). Height 70 cm (given 5 Dec).
 4. Is there a date this must be ready for?
