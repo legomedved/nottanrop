@@ -101,11 +101,11 @@ def swing(l,S,ang,ramp,axis):
     return cv2.remap(l,np.float32(px+S[0]),np.float32(py+S[1]),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT)
 def loose(F,left=-84,right=-46,wl=-22,wr=22):
     """both forearms let go: they float out from the elbow, the wrists hang"""
-    h,w=F.shape[:2];o=F.copy();L=poly([(150,420),(232,420),(244,480),(262,500),(300,519),(324,527),(350,508),(362,506),(376,530),(393,560),(390,602),(352,640),(250,640),(150,600)],h,w,.8);R_=poly([(634,455),(700,430),(800,520),(800,660),(716,660),(692,622),(668,590),(652,552),(638,532),(630,508)],h,w,2.4)
+    h,w=F.shape[:2];o=F.copy();L=poly([(150,420),(232,420),(244,480),(262,500),(300,519),(324,527),(350,508),(362,506),(376,530),(393,560),(390,602),(352,640),(250,640),(150,600)],h,w,.8);R_=poly([(634,455),(700,430),(800,520),(800,660),(716,660),(692,622),(668,590),(652,552),(638,532),(630,508)],h,w,3.5)
     for m,S,a,ax,W0,aw,wx in((L,(330,575),left,(-1,-.6),(228,528),wl,(-.35,-1)),(R_,(676,500),right,(.8,.6),(712,566),wr,(.45,1))):
         l=F*m[...,None]
         if S[0]<400: op=cv2.dilate(cv2.morphologyEx(l[...,3],cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))),np.ones((3,3)));l=np.where((np.mgrid[:h,:w][1]<262*1.6)[...,None],l*np.minimum(1,op)[...,None],l)      # no loose ends of whisker
-        l=swing(l,W0,aw,34,wx);o=o*(1-m[...,None]);l=swing(l,S,a,34 if S[0]<400 else 36,ax);o=over(l,o)
+        l=swing(l,W0,aw,34,wx);o=o*(1-(m if S[0]<400 else blur(cv2.erode(m,np.ones((15,15))),1.))[...,None]);l=swing(l,S,a,34 if S[0]<400 else 36,ax);o=over(l,o)
     top=spl([(371,508),(346,522),(316,546),(290,574),(272,592)],24);o=o*(1-poly(np.r_[top,[(250,592),(250,490),(300,494.5),(330,497.5),(364,500)]],h,w,.7)[...,None])      # the shoulder line of the lowered arm, in ink, with fur
     ln=np.zeros((h,w),np.uint8);cv2.polylines(ln,[np.int32(top[:-10]*12.8)],False,255,6,cv2.LINE_AA,3);r=np.random.default_rng(2)
     for i in range(6,len(top)-14,6): p=top[i]+(0,1);q=p+np.float32([-9-4*r.random(),1.5+3*r.random()]);cv2.fillPoly(ln,[np.int32(np.float32([p+(2,-1.6),q,p+(-1,2.6)])*12.8)],255,cv2.LINE_AA,3)
