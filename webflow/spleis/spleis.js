@@ -5,6 +5,9 @@
      <div data-nan-spleis></div>               full section: jar, sum, thank-you note, the call log
      <div data-nan-spleis="band"></div>        slim band for the whole site (navbar / global symbol): sum + bar + link
 
+     <div data-nan-spleis="takk"></div>        after the campaign: the full section as a thank-you. The jar with one layer
+                                               per call, the thank-you, the messages. No sum, goal, bar or amounts.
+
    Options (attributes on the div):
      data-nan-spleis-src="<url>"   where the JSON lives (default: data/spleis.json in this repo, via raw.githubusercontent,
                                    which allows cross-site reads and caches for ~5 min; jsDelivr would cache @main for hours)
@@ -53,6 +56,7 @@
     "@keyframes nan-sp-ring{0%{background:rgba(255,122,42,.25)}100%{background:transparent}}" +
     "@media (max-width:479px){.nan-sp__row{grid-template-columns:1fr auto}.nan-sp__row>.nan-sp__mono{grid-column:1/3}.nan-sp__msg{grid-column:1/3}}" +
     ".nan-sp__more{margin-top:1.2em;background:none;border:2px solid var(--sp-ink);color:var(--sp-brown);padding:10px 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}" +
+    ".nan-sp__ut{margin:1.6em 0 0}.nan-sp__lenke{display:inline-block;padding:10px 0;color:var(--sp-brown);font-weight:700;text-underline-offset:4px}" +
     ".nan-sp__tom{margin-top:2em;font-size:1.1rem}" +
     /* the jar */
     "@media (min-width:768px){.nan-sp__jar{position:sticky;top:96px}}" +
@@ -170,37 +174,42 @@
     if (d.eksempel) txt.appendChild(el("div", "nan-sp__mono nan-sp__draft", "Eksempeldata · ikke publiser"));
     txt.appendChild(el("div", "nan-sp__mono", "Anropsloggen · Spleis"));
     txt.appendChild(el("h2", "nan-sp__h", "De som redder dagen"));
+    var bar = el("div", "nan-sp__bar"), fillBar = el("span");
+    if (!opts.takk) {
     var sum = el("p", "nan-sp__sum", kroner(k.innsamlet));
     txt.appendChild(sum);
     txt.appendChild(el("p", "nan-sp__of",
       (num(k.maal) ? "av " + kroner(k.maal) + " · " : "") + antall + " anrop så langt"));
-    var bar = el("div", "nan-sp__bar"), fillBar = el("span");
     bar.setAttribute("role", "progressbar");
     bar.setAttribute("aria-label", "Innsamlet av målet");
     bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
     bar.setAttribute("aria-valuenow", String(Math.round(p * 100)));
     bar.setAttribute("aria-valuetext", Math.round(p * 100) + " prosent, " + kroner(k.innsamlet));
     bar.appendChild(fillBar); txt.appendChild(bar);
+    }
     var meta = [];
     var slutt = k.slutt ? new Date(k.slutt) : null;
     if (slutt && !isNaN(slutt)) {
       var dager = Math.ceil((slutt - Date.now()) / 864e5);
       meta.push(dager > 1 ? dager + " dager igjen" : dager === 1 ? "Siste dag" : "Spleisen er avsluttet");
     }
-    if (k.oppdatert) meta.push("Sist oppdatert " + when(k.oppdatert));
-    if (meta.length) txt.appendChild(el("div", "nan-sp__mono", meta.join(" · ")));
+    if (opts.takk) meta = meta.concat(antall + " anrop"); else if (k.oppdatert) meta.push("Sist oppdatert " + when(k.oppdatert));
+    if (meta.length && !opts.takk) txt.appendChild(el("div", "nan-sp__mono", meta.join(" · ")));
     if (d.takk) txt.appendChild(el("p", "nan-sp__takk", String(d.takk)));
-    var cta = el("a", "nan-sp__cta", "Bli med på spleisen");
+    var cta = el("a", "nan-sp__cta", slutt && !isNaN(slutt) && slutt < Date.now() ? "Se spleisen" : "Bli med på spleisen");
     cta.href = safeUrl(k.url); cta.target = "_blank"; cta.rel = "noopener";
     cta.appendChild(el("span", "nan-sp__sr", " (åpner spleis.no i ny fane)"));
-    txt.appendChild(cta);
+    if (opts.takk) { cta.className = "nan-sp__lenke"; txt.appendChild(el("div", "nan-sp__mono", meta.join(" · "))); } else txt.appendChild(cta);
 
+    // the thank-you shows those who left words first; the rest wait behind "Vis alle"
+    var nr = new Map(); bidrag.forEach(function (b, i) { nr.set(b, bidrag.length - i); });
+    if (opts.takk) bidrag = bidrag.filter(function (b) { return b.melding; }).concat(bidrag.filter(function (b) { return !b.melding; }));
     if (bidrag.length) {
       var log = el("ol", "nan-sp__log");
       log.setAttribute("aria-label", "Alle som har bidratt, nyeste først");
       var vis = opts.vis, seen = root._seen || {};
       bidrag.forEach(function (b, i) {
-        var li = row(b, bidrag.length - i, opts.belop);
+        var li = row(b, nr.get(b), opts.belop);
         var key = (b.tid || "") + "|" + (b.navn || "") + "|" + b.belop;
         if (root._seen && !seen[key]) li.classList.add("is-ny");
         seen[key] = 1;
@@ -223,10 +232,11 @@
     } else {
       txt.appendChild(el("p", "nan-sp__tom", "Linjen er åpen. Bli den første som ringer inn."));
     }
+    if (opts.takk) { var p2 = el("p", "nan-sp__ut"); p2.appendChild(cta); txt.appendChild(p2); }
     txt.appendChild(root._live);
     wrap.appendChild(txt);
     root.appendChild(wrap);
-    setJar(root, bidrag);
+    setJar(root, bidrag.slice().sort(function (a, b) { return nr.get(b) - nr.get(a); }));
     requestAnimationFrame(function () { fillBar.style.width = Math.round(p * 1000) / 10 + "%"; });
   }
 
@@ -249,7 +259,8 @@
     var src = root.getAttribute("data-nan-spleis-src") || window.NAN_SPLEIS_SRC || DEFAULT_SRC;
     var band = root.getAttribute("data-nan-spleis") === "band";
     var opts = {
-      belop: root.getAttribute("data-nan-spleis-belop") !== "nei",
+      takk: root.getAttribute("data-nan-spleis") === "takk",
+      belop: root.getAttribute("data-nan-spleis-belop") !== "nei" && root.getAttribute("data-nan-spleis") !== "takk",
       vis: parseInt(root.getAttribute("data-nan-spleis-vis"), 10) || 12,
     };
     root.classList.add("nan-sp");
