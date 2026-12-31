@@ -4,7 +4,7 @@ import sys,os,numpy as np,cv2
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 cv2.setNumThreads(1)
-W,H=1080,1920;N=96;HERO=None
+W,H=map(int,__import__('os').environ.get('ARK','1080x1920').split('x'));N=96;HERO=None
 hx=lambda s:np.float32([int(s[i:i+2],16) for i in(1,3,5)])
 NIGHT,BLUE,AQD,AQ=map(hx,('#0b1830','#17305a','#4f7893','#bfdbe2'));INK,DEEP,EARTH,BRN,ODK,ORA,ORL,ALM,CREAM=map(hx,('#120c0e','#1f1413','#3a2113','#6a3b1a','#b4521a','#ff7a2a','#ffa169','#f5e0c6','#fbf7f3'))
 Y,X=np.mgrid[:H,:W].astype(np.float32)
