@@ -10,11 +10,11 @@ const FARGER={
  mandelykke:{lys:[.93,.60,.26],mork:[.86,.50,.18],smule:[.40,.21,.08],korn:[1.,.78,.48],fot:[.97,.78,.52],segl:[1.,.435,.13],glans:[1.,.83,.60],tone:1,fin:1},
  sunntella:{lys:[.41,.215,.12],mork:[.31,.155,.085],smule:[.18,.085,.045],korn:[.66,.43,.26],fot:[.60,.37,.22],segl:[.886,.215,.165],glans:[1.,.83,.60],tone:1,fin:1},
  cashewdrom:{lys:[.975,.875,.69],mork:[.935,.80,.585],smule:[.78,.60,.37],korn:[1.,.95,.83],fot:[.985,.92,.79],segl:[.735,.872,.775],glans:[1.,.975,.90],tone:.3,fin:.4},
- 'cashewdrom-med-jordbaer':{lys:[.94,.655,.60],mork:[.87,.53,.495],smule:[.70,.19,.21],korn:[1.,.88,.83],fot:[.97,.77,.70],segl:[.886,.314,.431],glans:[1.,.965,.92],tone:.4,fin:.6,form:'g230'},
+ 'cashewdrom-med-jordbaer':{lys:[.88,.485,.415],mork:[.79,.40,.34],smule:[.58,.12,.12],korn:[.98,.72,.61],fot:[.93,.60,.51],segl:[.886,.314,.431],glans:[1.,.90,.82],tone:.4,fin:.6,form:'g230'},
 };
 // the glass, in units of its own radius. dy: taller than the 350 g by this; LR: lid; lr: lid label (55 mm on every jar);
-// Hl, y0: label height (180 x 70 mm on both) and its foot. 230 g: 63.2 mm wide, 113 high, lid 68 (art/etiketter-v8/glassbilde.py)
-const FORM={g350:{dy:0,LR:1.035,lr:.715,Hl:1.75,y0:.36},g230:{dy:.55,LR:1.076,lr:.87,Hl:2.215,y0:.40}};
+// Hl, y0: label height and its foot. 230 g: 63.2 mm wide, 113 high, lid 68 (art/etiketter-v8/glassbilde.py); its printed label is 149 x 58 mm (print sheet, Canva DAHYBnCHKAs)
+const FORM={g350:{dy:0,LR:1.035,lr:.715,Hl:1.75,y0:.36},g230:{dy:.55,LR:1.076,lr:.87,Hl:1.832,y0:.36}};
 function mount(cv, o) {
 const F=o.farger||FARGER.mandelykke,M=FORM[F.form||'g350'];
 const R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:!o.papir,premultipliedAlpha:true,preserveDrawingBuffer:true});

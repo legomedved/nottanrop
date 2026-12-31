@@ -32,6 +32,8 @@ const T = { ".js": "text/javascript", ".webp": "image/webp" };
     sjekk("the 3D starts when the reader is there", await p.evaluate(() => !!document.querySelector(".nan-snu--paa .nan-snu_lerret")), p.lagt);
     sjekk("the section keeps its height", h0 === await p.evaluate(() => document.querySelector(".nan-snu").offsetHeight), h0);
     const a = await px(p); await p.waitForTimeout(700); sjekk("stands still with reduced motion", ulik(a, await px(p)) < .01);
+    const st = await p.evaluate(async () => { const i = await createImageBitmap(await (await fetch(document.querySelector(".nan-snu_bilde").src)).blob()), c = new OffscreenCanvas(60, 80), x = c.getContext("2d"); x.drawImage(i, 0, 0, 60, 80); return [...x.getImageData(0, 0, 60, 80).data]; });
+    sjekk("the still is the same jar as the 3D (filling, label, shape)", ulik(a, st) < 6, +ulik(a, st).toFixed(1));
     sjekk("transparent around the jar", a[3] === 0 && a[(40 * 60 + 30) * 4 + 3] === 255, [a[3], a[(40 * 60 + 30) * 4 + 3]]);
     await p.screenshot({ path: ut + "/" + glass + "-bred.png" });
     const r = await p.locator(".nan-snu_lerret").boundingBox(); await p.mouse.move(r.x + 200, r.y + 300); await p.mouse.down(); await p.mouse.move(r.x + 380, r.y + 300, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(1500);

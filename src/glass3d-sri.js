@@ -1,2 +1,2 @@
 // written by tools/glass3d-sri.js
-export const SRI = "sha384-DGCq8F5cuz2rp0JPoGe35dm7aIfwpHTuwGpZq61PcfPhFMRRwq2fUi8f+6y3Wwec";
+export const SRI = "sha384-hS8CFO/K6raLaM8GWFgEM7tXSPTe+uDopTxRUhcU69CBWn3gEQ9lZ48MksSe6G1g";
