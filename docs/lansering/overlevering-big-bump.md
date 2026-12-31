@@ -23,6 +23,9 @@ Lego (29.12): «test being run in the next session, so align with this one to pl
 - Pistasjel: on staging (30.12, Lego: «Build it on staging»). One hand under the 100 g jar, calm mouth, locked crest, pistachio cape, same hand-over as Jordbær and Matcha. Drawing: Canva media `MAHfMjM8e7A`; compositing in `tools/hero-glass/rekk/pistasjel/`. From 768 to 1199 px the scene has its own framing (`tablet` in `src/produkter.js`): the jar stands clear of the size buttons, and the haze keeps to the text column.
 - Om oss says Vinterbro («gammel iskiosk i Vinterbro»). Never name Kiosken på Nesset in brand text, alt text or file names.
 - Gledespakker stay visible at the bump (Lego 29.12: «Keep them visible»).
+- Gift pack pages, staging since 31 Dec 15:35 UTC, not yet on nottanrop.no: the hero shows the real kraft box (350 g jars), served from `assets/gavepakke/` through «Hero plass» in the Produkter Template head, not from the CMS. It pops up on hover, tap and Enter; reduced motion gets a still. Sources and assumptions: `art/gavepakke/README.md`. Test: `node tools/gavepakke-test.js`.
+- The gift pack hero's class is `nan-pakkehero`. The name `nan-lapp` belongs to `webflow/site/lapp-og-lys.js`, whose styles hid the hero on staging. On nottanrop.no that script is off. Before `NAN_LAPP_LYS = true` goes live, the new Produkter Template head and footer must be published too.
+- Next for the gift packs, asked for by Lego 31 Dec: a full scene where a nøtteskrike hands a pack over from his beak. Sketch first.
 - Lego does the Shopify clicks: 99 kr flat shipping and removing the free-shipping rule (1 Jan), and unhiding the new sizes at the bump.
 - Barbora's photos come after 6 Jan. The bump does not wait for them.
 - Shipping copy switches by itself at 00:00 Oslo time on 1 Jan (nanhandlekurv 1.8.0).
