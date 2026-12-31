@@ -1,5 +1,7 @@
 # Handover: six changes on staging, 31 Dec 2026
 
+**Live since 15:33 UTC 31 Dec 2026** (Lego: "Publish to live"): everything below, except the price tag/light and the redrawn jar, which stay off on live until `window.NAN_LAPP_LYS=true` / `window.NAN_UT_GLASS=true`.
+
 On staging only. Live was last published 15:16 UTC, without these. Live needs Lego's yes.
 
 | Change | Where in Webflow | File |
@@ -23,7 +25,7 @@ and `window.NAN_UT_GLASS = true` (Produkter) before them. Everything else goes l
 
 ## Jaggery
 Lego: no jaggery, two cane sugars. Print label source changed 31 Dec (`art/etiketter-v8/produkter.js`, branch `ramen-and-pho/magical-bardeen-1caxgy`).
-On staging since 15:27 UTC 31 Dec, not on live: the Pistasjel answer on /faq (CMS text, summary and the page's structured data) and the shelf card (`webflow/site/hyllekort.js` 0.5.5, script `nanhyllekort` on Hjem and Produkter; undo = apply 0.5.4). Both go live with the next full publish.
+Corrected, live since 15:33 UTC 31 Dec: the Pistasjel answer on /faq (CMS text, summary and the page's structured data) and the shelf card (`webflow/site/hyllekort.js` 0.5.5, script `nanhyllekort` on Hjem and Produkter; undo = apply 0.5.4).
 The shelf-card source is now on this branch too; `ramen-and-pho/magical-bardeen-1caxgy` still has the old copy, so bring this change along before the next version.
 
 ## Tests
