@@ -46,9 +46,9 @@ A clean, bold brown-black outline, sparse and confident hatching, flat colour fi
 | Same face, green football kit (face round) | 8aA4FFpIrU | — |
 | Earlier squirrel-folk sheet (superseded, drawing base) | 0eOW2s5TfW (`nan-ekorn-keeper`) | — |
 
-**Likeness references** (real photos, cropped to him alone; never publish): `ref-keeper-ansikt-1` (jUhDM3DLD0), `ref-keeper-ansikt-2` (vQW6NlTa47), `ref-keeper-hel-1` (mEn94jYhJQ).
+**Likeness references:** real photos exist. They are kept privately and never listed here.
 
-**How to make a new pose:** attach the canonical v2 plus `ref-keeper-ansikt-1` as references, say "keep his face, hair and line style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
+**How to make a new pose:** attach the canonical v2 plus the private face reference, say "keep his face, hair and line style exactly as in image 1", then describe only the new pose. The edit model that held his face best: Nano Banana Pro (`imagen-nano-banana-2`).
 
 ### Lego: dispatch (Utrykningssentralen)
 

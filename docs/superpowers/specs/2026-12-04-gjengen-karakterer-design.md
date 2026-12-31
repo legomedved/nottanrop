@@ -39,8 +39,7 @@ Everything in the art-direction codex §5 stands. One addition: **he stays wild.
 - **Camera:** she keeps her vintage film camera: she makes the jars and she also bears witness. [proposed]
 
 ### Keeperen: Nøtteskrike's apprentice [proposed role]
-- **Face:** real likeness, may look real [decided], drawn from two real photos Lego shared (cropped to him alone before upload; saved as *ref-keeper-ansikt-1/-2* and *ref-keeper-hel-1* in the Nøttanrop project). **No freckles.** [decided] Slim, slightly long oval face, narrow chin, straight defined nose, dark brown eyes, straight light brows, thin lips with a small lopsided smile. Fine pale golden-blond hair, soft fringe, scruffy little topknot.
-- **His real everyday outfit** (from the photos) is a candidate alternative to the football kit: olive-green softshell with small yellow diggers, navy trousers, aqua rubber boots, navy backpack. Both fit the inks.
+- **Face:** real likeness, may look real [decided], drawn from two real photos Lego shared (kept privately). **No freckles.** [decided] Slim, slightly long oval face, narrow chin, straight defined nose, dark brown eyes, straight light brows, thin lips with a small lopsided smile. Fine pale golden-blond hair, soft fringe, scruffy little topknot.
 - **Kit: goalkeeper.** Yellow jersey with black panels, long black padded goalkeeper trousers, goalkeeper gloves, cream socks, dark boots, plus the **acorn whistle** on a cord. [decided 4 Dec] In ink terms: yellow = mango gold `#FFB02E`, black = brown-darkest `#1B1108` (never pure black). [proposed]
 - **Line style:** Lego's line is the family standard (decided 5 Dec); Keeperen is being redrawn in it.
 - **Drawing base:** the earlier sheet *nan-ekorn-keeper* (pose with hands on hips, foot on the ball), with the face redrawn from the photos and the squirrel traits removed. [decided 4 Dec]
