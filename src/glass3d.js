@@ -1,15 +1,22 @@
 import * as T from 'three';
 /* A jar in real 3D, printed live in the comic style (art/glass-3d/README.md): shade becomes halftone dots, edges become ink.
-   window.NanGlass3D.mount(canvas, { etikett, lokk, papir, sving, skjult }) → Promise<{ til(view), snu(rad), stopp() }>
+   window.NanGlass3D.mount(canvas, { etikett, lokk, farger, papir, sving, skjult }) → Promise<{ til(view), snu(rad), stopp() }>
+   farger: the filling and the seal strip, FARGER.mandelykke unless given (the ribbon is orange on every jar).
    papir: draw the paper too (else transparent, only the jar and its shadow's dots); sving: one welcoming swing when first seen. */
+const FARGER={
+ // filling: light, dark, dark crumbs, pale crumbs, thin at the foot; seal: the lid label's strip
+ mandelykke:{lys:[.93,.60,.26],mork:[.86,.50,.18],smule:[.40,.21,.08],korn:[1.,.78,.48],fot:[.97,.78,.52],segl:[1.,.435,.13]},
+ sunntella:{lys:[.50,.275,.15],mork:[.385,.20,.105],smule:[.22,.105,.055],korn:[.74,.50,.30],fot:[.66,.42,.25],segl:[.886,.215,.165]},
+};
 function mount(cv, o) {
+const F=o.farger||FARGER.mandelykke;
 const R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:!o.papir,premultipliedAlpha:true,preserveDrawingBuffer:true});
 R.outputColorSpace=T.LinearSRGBColorSpace; R.autoClear=false; R.setClearColor(0,0);
 const load=s=>new Promise((ok,no)=>new T.TextureLoader().load(s,t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;ok(t)},undefined,no));
 const VS=`in vec3 position;in vec3 normal;in vec2 uv;uniform mat4 modelViewMatrix,projectionMatrix;uniform mat3 normalMatrix;out vec3 vN,vP,vV;out vec2 vU;void main(){vN=normalMatrix*normal;vP=position;vU=uv;vec4 p=modelViewMatrix*vec4(position,1.);vV=p.xyz;gl_Position=projectionMatrix*p;}`;
 const FS=`precision highp float;in vec3 vN,vP,vV;in vec2 vU;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
 uniform int kind;uniform float id;uniform sampler2D map;uniform vec3 axis;// jar axis in view space (screen x, z)
-uniform vec3 up;
+uniform vec3 up,lys,mork,smule,korn,fot,segl;
 float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float br(float ph,float c,float w,float y,float k){float e=n3(vec3(y*7.,c*9.,k))-.5,e2=n3(vec3(y*38.,ph*26.,k+3.))-.5;float x=abs(ph-c-e*.035)/(w*(1.+e*.7));float gap=smoothstep(.26,.40,n3(vec3(y*3.1,c*21.,k+7.))+e2*.25);return smoothstep(1.,.55,x+e2*.55)*gap;}
@@ -22,10 +29,10 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
  vec3 a=vec3(1.);float pt=n3(vec3(vP.y*5.,ph*4.,2.))-.5;sh=clamp(sh*(1.+pt*.35)+pt*.05*step(.02,sh),0.,1.4);
  if(kind==0){ // glass with almond butter
   float b=vP.y;vec3 q=vP;q.y*=1.25;float f1=n3(q*7.),f2=n3(q*24.),f3=n3(q*80.);
-  a=mix(vec3(.93,.60,.26),vec3(.86,.50,.18),clamp(f1*.75+f2*.35-.05,0.,1.));a*=.93+.14*f3; // ground almonds: soft clouds, then crumbs
-  a=mix(a,vec3(.40,.21,.08),smoothstep(.83,.87,n3(q*44.+4.))*.75);a=mix(a,vec3(.40,.21,.08),smoothstep(.83,.87,n3(q*85.+11.))*.8);a=mix(a,vec3(1.,.78,.48),smoothstep(.80,.86,n3(q*38.+19.))*.5);
+  a=mix(lys,mork,clamp(f1*.75+f2*.35-.05,0.,1.));a*=.93+.14*f3; // ground almonds: soft clouds, then crumbs
+  a=mix(a,smule,smoothstep(.83,.87,n3(q*44.+4.))*.75);a=mix(a,smule,smoothstep(.83,.87,n3(q*85.+11.))*.8);a=mix(a,korn,smoothstep(.80,.86,n3(q*38.+19.))*.5);
   sh=sh*.98+.10*(1.-smoothstep(.0,.9,f1))+.05;
-  float in_=smoothstep(.10,.145,b+.012*(f1-.5));a=mix(vec3(.97,.78,.52),a,in_);sh=mix(sh*.8+.12,sh,in_);
+  float in_=smoothstep(.10,.145,b+.012*(f1-.5));a=mix(fot,a,in_);sh=mix(sh*.8+.12,sh,in_);
   sh+=1.7*smoothstep(.011,.003,abs(b-.115-.006*(f1-.5)))+.5*smoothstep(.055,.0,b);
   sh+=.8*smoothstep(2.31,2.385,b)*step(b,2.4)+2.*step(2.57,b);
   li=br(ph,-.93,.075,b,1.)+.95*br(ph,-.70,.05,b,2.)+.55*br(ph,-.60,.018,b,3.)+.7*br(ph,1.17,.035,b,4.)*step(.5,n3(vec3(b*2.,3.,1.)))+.16*g(ph,-.5,.2);
@@ -45,14 +52,14 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
  else if(kind==3){ // ribbon, uv.x runs along it, uv.y across
   float w=.5+.5*cos(vU.x*520.);a=vec3(1.,.435,.13)*(1.-.07*w);float e=abs(vU.y-.5)*2.;a=mix(a,vec3(.84,.33,.063),g(e,.86,.05)*.7);li=.85*br(ph,-.93,.07,vP.y*2.,21.)+.75*br(ph,-.70,.055,vP.y*2.,22.)+.3*g(ph,-.55,.16)+.22*g(e,.97,.03)*step(ph,.4);sh=sh*1.02+.04+.25*smoothstep(.75,1.,(1.-vU.y))*.6;}
  else if(kind==4){vec2 q=vU;vec3 tx=texture(map,q).rgb;float de=smoothstep(.04,.18,length(tx-textureLod(map,q,5.).rgb));tx.g-=.05*(max(tx.r,tx.b)-min(tx.r,tx.b))*smoothstep(.75,.95,tx.r);a=tx*vec3(.995,.918,.81);float vx=vV.x-axis.x;sh=pow(clamp((vx-.1)/.75,0.,1.),1.3)*.24*(1.-.9*de);li=.42*g(vx*.9-(q.y-.5)*.5,-.52,.1)*(1.-de);}
- else if(kind==5){a=vec3(1.,.435,.13);sh=sh*side+top*.12;li*=side*.8;}
+ else if(kind==5){a=segl;sh=sh*side+top*.12;li*=side*.8;}
  else if(kind==6){float d=length((vP.xz-vec2(.34,-.02))*vec2(1.0,1.35));sh=smoothstep(1.32,.62,d)*.5;a=vec3(.996,.916,.815);o0=vec4(a,sh);o1=vec4(0.,0.,0.,1.);return;}
  else if(kind==7){ // bow
   float w=.5+.5*cos(vU.x*90.);a=vec3(1.,.435,.13);float e=abs(vU.y-.5)*2.;sh=clamp((n.x*.55-n.y*.55+.12),0.,1.)*.62;li=.8*pow(clamp(dot(n,normalize(vec3(-.45,.35,.82))),0.,1.),22.);
   sh*=.72;if(id<8.5&&vU.x>.5){sh=.62;li=0.;a*=.93;}sh+=1.6*smoothstep(.86,.92,e);float c=smoothstep(.0,.25,vU.x)*smoothstep(1.,.75,vU.x);sh+=(1.-c)*.25;}
  else if(kind==8){a=vec3(1.,.435,.13);float f=abs(fract(vU.x*9.)-.5);sh=clamp(n.x*.6-n.y*.4,0.,1.)*.6+1.5*smoothstep(.07,.02,f)*step(.2,vU.y)*step(vU.y,.8);li=.6*pow(clamp(dot(n,normalize(vec3(-.5,.55,.67))),0.,1.),16.);}
  o0=vec4(a,sh);o1=vec4(id,li,axis.z-vV.z,1.);}`;
-const mats=[];const mat=(kind,id,map)=>{const m=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:VS,fragmentShader:FS,side:T.DoubleSide,blending:T.NoBlending,uniforms:{kind:{value:kind},id:{value:id},map:{value:map||null},axis:{value:new T.Vector3},up:{value:new T.Vector3}}});mats.push(m);return m};
+const mats=[];const mat=(kind,id,map)=>{const m=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:VS,fragmentShader:FS,side:T.DoubleSide,blending:T.NoBlending,uniforms:{kind:{value:kind},id:{value:id},map:{value:map||null},axis:{value:new T.Vector3},up:{value:new T.Vector3},...Object.fromEntries(Object.entries(F).map(([k,v])=>[k,{value:v}]))}});mats.push(m);return m};
 function grid(nu,nv,f){const p=[],u=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const q=f(i/nu,j/nv);p.push(q[0],q[1],q[2]);u.push(q[3]??i/nu,q[4]??j/nv)}
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c=a+nu+1,d=c+1;ix.push(a,b,d,a,d,c)}
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals();
@@ -70,7 +77,7 @@ const LR=1.035,yb=2.62,yt=3.05;
 add(lathe([[1.0,yb],[LR,yb],[LR,yb+.03]]),mat(2,3));
 add(lathe([[LR,yb+.03],[LR,yb+.2],[LR,yt-.05],...arc(LR-.05,yt-.05,.05,0,90)]),mat(2,3));
 add(lathe([[LR-.05,yt],[.93,yt],[.90,yt-.012],[.86,yt-.012],[0.001,yt-.012]]),mat(2,3));
-const Li=new T.Group;Li.rotation.y=-.42;J.add(Li);const lr=.715,yl=yt-.006;
+const Li=new T.Group;/* lid label and front label face the same way (Lego, 31 Dec 2026) */J.add(Li);const lr=.715,yl=yt-.006;
 add(grid(128,1,(u,v)=>{const a=u*Math.PI*2,r=v*lr;return[r*Math.sin(a),yl,r*Math.cos(a),.5+.5*v*Math.sin(a),.5-.5*v*Math.cos(a)]}),mat(4,4,lid),Li);
 // seal strip: over the back of the lid, down the skirt, onto the glass
 const w=.182*lr,path=[[.70,yl],[.9,yl+.002],[LR-.05,yt+.005],...arc(LR-.05,yt-.05,.056,90,0,6),[LR+.006,yb+.02],[LR+.004,yb-.004],[1.008,yb-.05],[1.008,2.19]];
@@ -110,7 +117,7 @@ void main(){vec2 p=gl_FragCoord.xy;float s=max(min(res.y,res.x/.75)/1024.,.62);v
  col*=1.+(gf*.05+gr*.035)*trykk;float obj=max(clamp(c.r,0.,1.),ln),al=max(papir,max(obj,dt*.9));if(papir<.5&&obj<1.)col=mix(ink*(1.+gf*.3),col,obj);O=vec4(clamp(col,0.,1.)*al,al);}`});
 PS.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 const V={y:0,e:.31,ty:0,te:.31,d:1,td:1,cy:1.47,tcy:1.47};let q=1,lt=0,slow=0,drag=null,rolig=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=!rolig&&!!o.sving,sett=false,t0=0,dirty=3,pr=1,tpr=1;
-const views={front:[0,.31,1,1.47],lid:[.42,1.08,o.papir?.66:.95,o.papir?2.55:1.5],back:[Math.PI-.42+0,.30,1,1.47]};
+const views={front:[0,.31,1,1.47],lid:[0,1.08,o.papir?.66:.95,o.papir?2.55:1.5],back:[Math.PI,.30,1,1.47]};
 const go=n=>{const v=views[n];auto=false;let y=v[0];y+=Math.round((V.ty-y)/(2*Math.PI))*2*Math.PI;[V.ty,V.te,V.td,V.tcy]=[y,v[1],v[2],v[3]];dirty=3};
 cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,V.ty,V.te];auto=false;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;V.ty=drag[2]+(e.clientX-drag[0])*.0085;if(e.pointerType!=='touch'||o.papir)V.te=Math.min(1.25,Math.max(.05,drag[3]+(e.clientY-drag[1])*.004));dirty=3};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 cv.onkeydown=e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(!k)return;e.preventDefault();auto=false;V.ty+=k[0];V.te=Math.min(1.25,Math.max(.05,V.te+k[1]));dirty=3};
@@ -125,4 +132,4 @@ size();draw();
 return{til:go,snu:r=>{auto=false;V.ty+=r;dirty=3},trykk:v=>{tpr=v?1:0;dirty=3},bilde:(y,e,d,cy,p=1)=>{auto=false;Object.assign(V,{y,ty:y,e,te:e,d,td:d,cy,tcy:cy});pr=tpr=p;size();draw();return cv.toDataURL('image/png')}};
 })();
 }
-window.NanGlass3D={mount};
+window.NanGlass3D={mount,FARGER};
