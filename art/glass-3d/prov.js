@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:390,height:780},deviceScaleFactor:1,reducedMotion:'reduce'});const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('file://'+__dirname+'/jar.html');await p.waitForFunction(()=>document.body.dataset.ready,{timeout:30000});const h=()=>p.evaluate(()=>{const u=document.getElementById('c').toDataURL();let x=0;for(let i=0;i<u.length;i+=7)x=(x*31+u.charCodeAt(i))|0;return x});
+await p.waitForTimeout(2500);const a=await h();await p.waitForTimeout(800);console.log('still under reduced motion',a==await h());
+await p.mouse.move(200,300);await p.mouse.down();await p.mouse.move(330,300,{steps:4});await p.mouse.up();await p.waitForTimeout(3500);const d=await h();console.log('drag turns',a!=d);
+await p.focus('#c');await p.keyboard.press('ArrowLeft');await p.waitForTimeout(3000);const e=await h();console.log('keys turn',e!=d);
+await p.click('[data-v=back]');await p.waitForTimeout(4000);await p.screenshot({path:'m-back.png'});await p.click('#p');await p.waitForTimeout(3500);await p.click('[data-v=front]');await p.waitForTimeout(4500);await p.screenshot({path:'m-plain.png'});
+console.log('errors',err,'overflow',await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));await b.close()})()
