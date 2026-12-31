@@ -11,5 +11,5 @@ x.putImageData(d,0,0);
 // thin black marker, by hand: each glyph sits a little differently
 x.fillStyle='#17120f';x.strokeStyle='#17120f';x.lineWidth=.6;x.lineJoin='round';
 const skriv=(t,X,y,s,rot)=>{x.save();x.translate(X,y);x.rotate(rot);x.font=s+'px H';let w=0;[...t].forEach((ch,i)=>{const j=Math.sin(i*2.7+y)*.5;x.save();x.translate(w,j*7);x.rotate(j*.05);x.fillText(ch,0,0);x.strokeText(ch,0,0);x.restore();w+=x.measureText(ch).width*(1.02+j*.03)});x.restore()};
-skriv('batch 014',392,2140,165,-.035);skriv('31.12.27',440,2262,160,-.025)},u('lokk-ekte.png','image/png'));
+skriv('113.127',420,2140,172,-.035);skriv('31.12.27',440,2262,160,-.025)},u('lokk-ekte.png','image/png'));
 fs.writeFileSync('lokk-mandel.png',await (await p.$('#c')).screenshot());await b.close()})()
