@@ -23,7 +23,21 @@ let feil = 0; const check = (n, ok, d) => { if (!ok) feil++; console.log((ok ? "
     check(n + "tag, price, button and chosen size read at 4.5:1", [r.merke, r.pris, r.knapp, r.valgt, r.valgtPris].every((k) => k >= 4.5), r);
     check(n + "price tag says «Fra … kr»", /^Fra \d+ kr$/.test(r.prisTekst), r.prisTekst);
     check(n + "brush stroke under the subtitle's last words, inside the column", !!r.poeng && r.poeng[1] === 1 && r.poeng[2], r.poeng);
-    check(n + "page jump under .025, no sideways scroll, no errors", r.cls < .025 && r.side && !pf.length, [r.cls, r.side, pf]); await p.close();
+    check(n + "page jump under .025, no sideways scroll, no errors", r.cls < .025 && r.side && !pf.length, [r.cls, r.side, pf]);
+    // the tag follows the size: picked with the keyboard, then back again with a click; nothing below it moves
+    const lapp = () => p.evaluate(() => { const h = document.querySelector(".section-produkt-hero"), l = h.querySelector(".section-produkt-hero_price"), v = h.querySelector(".nan-kjop_size input:checked + span"), t = h.querySelector(".section-produkt-hero_text").getBoundingClientRect(), rent = (x) => x.replace(/\s+/g, " ").trim();
+      return { tekst: rent(l.innerText), valgt: rent(v.innerText), kjop: Math.round(h.querySelector(".nan-kjop").getBoundingClientRect().top + scrollY), hoyde: l.offsetHeight, inne: l.offsetWidth <= t.width, sving: l.getAnimations().length }; });
+    const antall = await p.locator(".section-produkt-hero .nan-kjop_size").count(), for0 = await lapp();
+    if (antall > 1) {
+      await p.locator(".section-produkt-hero .nan-kjop_size input").first().focus();
+      for (let i = 1; i < antall; i++) await p.keyboard.press("ArrowRight");
+      const a = await lapp(); await p.evaluate(() => Promise.race([Promise.all(document.querySelector(".section-produkt-hero_price").getAnimations().map((x) => x.finished)), new Promise((r) => setTimeout(r, 6000))])); const c = await lapp();
+      check(n + "tag follows the size picked with the keyboard, swings once, nothing moves", a.tekst === a.valgt && /^\d+ g \d+ kr$/.test(a.tekst) && a.sving === 1 && c.sving === 0 && c.kjop === for0.kjop && c.hoyde === for0.hoyde && c.inne, [for0, a, c]);
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.evaluate(() => document.querySelector(".section-produkt-hero .nan-kjop_size").click());
+      const d = await lapp(); check(n + "back to the first size with a click; still for reduced motion", d.tekst === d.valgt && d.tekst !== a.tekst && d.sving === 0, d);
+    } else check(n + "one size only: the tag keeps «Fra»", /^Fra /.test(for0.tekst), for0);
+    await p.close();
   };
   const j = slugs.flatMap((s) => [1920, 1440, 1024, 820, 390].map((w) => [s, w]));
   await Promise.all([0, 1, 2, 3].map(async () => { while (j.length) await en(...j.shift()); }));

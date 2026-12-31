@@ -265,6 +265,22 @@ function poeng(section, cfg) {
   const s = document.createElement("span"); s.className = "nan-poeng"; s.textContent = o;
   p.textContent = t.slice(0, -o.length); p.appendChild(s);
 }
+// the price tag follows the chosen size (Lego 31 Dec 2026): «Fra 84 kr» until the reader picks one, then «230 g 139 kr», copied from
+// the size button itself (webflow/butikk/handlekurv.js) so the two never disagree. It swings once from its hole.
+function prislapp(section) {
+  if (section.__nanPris) return;
+  section.__nanPris = true;
+  section.addEventListener("change", (e) => {
+    const r = e.target, chip = r && r.closest && r.closest(".nan-kjop_size"), lapp = section.querySelector(".section-produkt-hero_price");
+    const s = chip && chip.querySelector("span"), pris = s && s.querySelector("small"), verdi = lapp && lapp.querySelector(".section-produkt-hero_price-value");
+    if (!r.checked || !pris || !verdi || !s.firstChild || s.firstChild === pris || !lapp.firstElementChild || lapp.firstElementChild === verdi) return;
+    lapp.firstElementChild.textContent = s.firstChild.textContent.trim();
+    verdi.textContent = pris.textContent.replace(/\s*kr\s*$/i, "");
+    if (section.__nanSving) section.__nanSving.cancel();
+    if (!lapp.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    section.__nanSving = lapp.animate([-2, 5, -6, 1, -3, -2].map((g) => ({ transform: "rotate(" + g + "deg)", transformOrigin: "18px 50%" })), { duration: 620, easing: "ease-in-out" });
+  });
+}
 export function heroFarge(section, cfg, ls) {
   const bak = ls && ls.length && himmelBak(section, cfg) ? ls : bandLys(section);
   const f = heroFarger(cfg && cfg.aksent, bak, cfg && cfg.tittelfarger, cfg && cfg.knappfarger);
@@ -275,7 +291,7 @@ export function heroFarge(section, cfg, ls) {
   section.toggleAttribute("data-nan-tittel", !!(f && f.tittel));
   // "lys": a light button with a dark label, whose printed grain has to be dark to show
   if (f && f.knapp) section.setAttribute("data-nan-knapp", luminans(f.knapp) > 0.4 ? "lys" : ""); else section.removeAttribute("data-nan-knapp");
-  poeng(section, cfg);
+  poeng(section, cfg); prislapp(section);
   return f;
 }
 function dekker(section) {
