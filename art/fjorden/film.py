@@ -37,11 +37,11 @@ def birth():
     for f in range(IN,SWAP+3):                                    # the column behind the dive
         x,y,a=smooth(f,DIVE);v=max(0,1-(f-IN)/20)
         for _ in range(int(9+26*v)): t=r.uniform(-.9,.5);x_,y_,_a=smooth(f+t,DIVE);add(f+r.uniform(0,1),x_+r.normal(0,38+16*v),y_-r.uniform(0,190),r.choice([3,5,8,13,20],p=[.34,.28,.2,.13,.05])*r.uniform(.8,1.2),r.uniform(9,22),r.normal(0,1.4))
-    for _ in range(74): a,q=r.uniform(0,6.3),r.uniform(.1,1)**.6;add(r.uniform(SWAP-4.2,SWAP+.8),528+q*200*np.cos(a),1000+q*250*np.sin(a),r.choice([8,15,24,36,48],p=[.2,.28,.26,.17,.09])*r.uniform(.85,1.15),r.uniform(5,14),r.normal(0,4))      # they catch up with him when he brakes
+    for _ in range(120): a,q=r.uniform(0,6.3),r.uniform(.1,1)**.6;add(r.uniform(SWAP-4.2,SWAP+.8),600+q*330*np.cos(a),1035+q*230*np.sin(a),r.choice([8,15,24,36,48],p=[.2,.28,.26,.17,.09])*r.uniform(.85,1.15),r.uniform(5,14),r.normal(0,4))      # they catch up with him when he brakes
     for f in range(OPEN-6,OPEN+14): add(f,520+r.uniform(-330,330),r.uniform(640,960),r.uniform(3,7),r.uniform(8,20))
     for i in range(3): add(BUB+i*1.6,362-3*i,776-3*i,(15,8,5)[i],34,-1.3)      # one breath
     for _ in range(46): a,q=r.uniform(0,6.3),r.uniform(.1,1)**.6;add(r.uniform(KICK,KICK+3.2),535+q*190*np.cos(a),800+q*190*np.sin(a)-60,r.choice([5,9,15,24],p=[.3,.32,.26,.12])*r.uniform(.8,1.2),r.uniform(8,17),r.normal(0,4))
-    for _ in range(40): a,q=r.uniform(0,6.3),r.uniform(.1,1)**.6;add(r.uniform(KICK+1.2,KICK+2.8),546+q*170*np.cos(a),660+q*230*np.sin(a),r.choice([8,15,24,36],p=[.25,.3,.28,.17])*r.uniform(.85,1.15),r.uniform(4,9),r.normal(0,4))      # the pulse of the cape
+    for _ in range(40): a,q=r.uniform(0,6.3),r.uniform(.1,1)**.6;add(r.uniform(KICK+.7,KICK+2.2),546+q*190*np.cos(a),690+q*230*np.sin(a),r.choice([8,15,24,36],p=[.25,.3,.28,.17])*r.uniform(.85,1.15),r.uniform(4,9),r.normal(0,4))      # the pulse of the cape
     for f in range(KICK+1,GONE-2):
         x,y,a=smooth(f,OUT)
         for _ in range(17): add(f+r.uniform(0,1),x+r.normal(0,46),max(y,HEAD)+r.uniform(40,340),r.choice([3,6,10,17])*r.uniform(.8,1.2),r.uniform(7,18),r.normal(0,1.5))
@@ -83,11 +83,11 @@ def shade(b,B,sh=.55):
 def afloat(im,n,ph):
     x,y,a=smooth(n,FLOAT);sc=.78;k=sc/.86;w,h,d,p=bell(n);e=float(min(ss(44,56,n),ss(111,104,n)));sw=lambda T,o:np.sin(2*np.pi*(n-o)/T)
     lid=float(ss(EYES+3,EYES-.5,n));F=S_['shut'] if lid>.66 else S_['half'] if lid>.2 else S_['open']
-    late=lerp(n,[(29,30,24),(33,30,24),(38,20,16),(44,-10,-6),(50,-9,-7),(57,3,3),(66,0,0),(107,0,0),(111,16,-34),(113,10,-26),(114,-26,24),(115,-34,30),(116,-36,30)]);t=late[0]+e*5.5*sw(38,60);lg=late[1]
-    F=G.alive(F,t,lg+e*4*sw(31,52),lg*.8+e*4*sw(31,60));b=under_water(G.place(F,(x,y),sc,a),ph=2*ph,face=(x-100,y-60))
+    late=lerp(n,[(29,-58,-20),(32,-52,-18),(36,-30,-10),(41,-6,2),(46,9,5),(52,5,1),(60,-2,-1),(66,0,0),(107,0,0),(111,10,-13),(113,8,-11),(114,-22,14),(115,-32,20),(116,-36,20)]);t=late[0]+e*5.5*sw(38,60);lg=late[1]
+    F=G.alive(F,t,lg*.45+e*3*sw(31,52),lg*.8+e*4*sw(31,60));b=under_water(G.place(F,(x,y),sc,a),ph=2*ph,face=(x-100,y-60))
     g=np.sin(np.pi*np.clip((n-GLOW[0])/(GLOW[1]-GLOW[0]),0,1))**1.6;r=np.deg2rad(a);ox,oy=22*k,-62*k;at=(x+ox*np.cos(r)-oy*np.sin(r),y+ox*np.sin(r)+oy*np.cos(r));cw=max(w,.24)
     ed=[((-30*k*cw,52*k),(-190*k*w,40*k),(-330*k*w,96*k*d),30*k*w),((50*k*cw,14*k),(190*k*w,-46*k),(350*k*w,44*k*d),52*k*w)]
-    B=under_water(G.draw_bell(G.Bell(at,w=470*k*w,h=358*k*h,drop=138*k*d,rot=-7+a*.75,puls=p,phase=.55*np.sin(2*np.pi*(n-54)/52)*e,sway=10*e*sw(44,50)-late[0]*.8),edges=ed,glow=g),.5,ph=2*ph,face=(-999,-999))
+    B=under_water(G.draw_bell(G.Bell(at,w=470*k*w,h=358*k*h,drop=138*k*d,rot=-7+a*.75+float(lerp(n,[(31,72),(33,60),(36,30),(39,8),(43,-3),(47,0)])[0]),puls=p,phase=.55*np.sin(2*np.pi*(n-54)/52)*e,sway=10*e*sw(44,50)-late[0]*.8),edges=ed,glow=g),.5,ph=2*ph,face=(-999,-999))
     im=put(im,shade(b,B));im=put(im,b);msk=np.maximum(np.clip(b[...,3],0,1),np.clip(B[...,3],0,1))
     if g>.02:                                                     # one slow heartbeat of the lamp
         q=np.float32([460-480,583-470])*sc;lx,ly=x+q[0]*np.cos(r)-q[1]*np.sin(r),y+q[0]*np.sin(r)+q[1]*np.cos(r);D=np.hypot(X-lx,Y-ly);im=lay(im,hx('#ff5224'),soft(SCF<np.clip(g*(1.15*np.exp(-(D/125)**1.5))-.12,0,.5))*(D>30)*msk*.6);im=lay(im,hx('#ff8a4a'),soft(SCR<np.clip(g*.24*np.exp(-(D/430)**2)-.03,0,.4))*(1-msk));dx,dy=(X-lx)*np.cos(r)+(Y-ly)*np.sin(r),-(X-lx)*np.sin(r)+(Y-ly)*np.cos(r);lamp=np.exp(-((dx/14)**2+(dy/19)**2)**2);im=lay(im,hx('#ff4a2a'),lamp*g*.55);im=lay(im,hx('#fff1d8'),np.exp(-((dx/5)**2+((dy+3)/8)**2))*g*.85)
@@ -99,7 +99,7 @@ def frame(job):
     n,out=job;ph=2*np.pi*n/NF;wv=wave(n);surf=J.HEAD-70+16*np.sin(X[:1]/150+ph)+9*np.sin(X[:1]/61-2*ph+1)+5*np.sin(X[:1]/27+3*ph)+wv
     im=water(n,NF,wv);j=lambda im,x,y,w,T,o,rot,dim,seed,ax=14,ay=22:moonjelly(im,x+ax*np.sin(ph+o),y+ay*np.sin(ph*2+o*1.7)-6*np.cos(ph*T),w,.5+.5*np.sin(ph*T+o),rot+.05*np.sin(ph*2+o),dim,seed=seed)
     im=j(im,112,392,46,7,.3,-.12,.6,2);im=j(im,952,392,40,8,2.,.2,.5,5);im=bottom(im,ph);im=specks(im,3,150,1,2.6,.5,ph)
-    im=j(im,188,1190,98,5,1.,.20,.95,1);im=j(im,900,1530,62,6,3.,-.30,.75,3);im=bubbles(im,n,False,surf);msk=np.zeros((H,W),np.float32)
+    im=j(im,142,1345,98,5,1.,.20,.95,1);im=j(im,455,1650,62,6,3.,-.30,.75,3);im=bubbles(im,n,False,surf);msk=np.zeros((H,W),np.float32)
     if IN-1<=n<SWAP: im2,msk=fly(im,n,DIVE,'dive',ph)
     elif SWAP<=n<KICK+3: im2,msk=afloat(im,n,ph)
     elif KICK<n<GONE: im2,msk=fly(im,n,OUT,'up',ph)
@@ -107,11 +107,11 @@ def frame(job):
     if IN-1<=n<SWAP or KICK+3<=n<GONE:                                      # above the water he is in the evening air, and the surface cuts him
         u=soft(Y>surf-1,.8)[...,None];im2=im2*u+im2*(1-u);sk=soft(np.abs(Y-surf-3)<4.5,.8)*(msk>.1);im2=lay(im2,hx('#f7efe2'),sk)
     face=None
-    if 36<=n<KICK+3: x,y,a=smooth(n,FLOAT);r=np.deg2rad(a);face=(x-86*np.cos(r)+52*np.sin(r),y-86*np.sin(r)-52*np.cos(r))
+    if 36<=n<KICK+2: x,y,a=smooth(n,FLOAT);r=np.deg2rad(a);face=(x-86*np.cos(r)+52*np.sin(r),y-86*np.sin(r)-52*np.cos(r))
     im=im2;im=bubbles(im,n,True,surf,face);im=splash(im,n,surf);im=im*msk[...,None]+specks(im,9,26,1.6,3.6,.8,ph)*(1-msk[...,None])
     Image.fromarray(np.clip(finish(im,n),0,255).astype(np.uint8)).save(f'{out}/{n:03d}.png',compress_level=1)
 def start():
-    o=G.figure();s=G.closed(o);return dict(shut=G.loose(s),half=G.loose(G.heavy(o)),open=G.loose(o),dive=flying(0.),up=flying(0.))
+    o=G.figure();s=G.closed(o);return dict(shut=G.loose(s),half=G.loose(G.awake(o,.55)),open=G.loose(G.awake(o)),dive=flying(0.),up=flying(0.))
 if __name__=='__main__':
     out=sys.argv[1];os.makedirs(out,exist_ok=True);ids=[int(v) for v in sys.argv[2:]] or range(NF);S_=start()
     with ProcessPoolExecutor(min(4,os.cpu_count() or 2)) as p: list(p.map(frame,[(i,out) for i in ids]))

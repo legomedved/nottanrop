@@ -17,6 +17,7 @@
 **Order:** the floating pose with the open cape first, at full finish and through the gate, then the place around him, then the film.
 **Rules:** the studio gate. Chest, crest and cape as in the approved heroes. Not to be done without a word from Lego: spending credits, publishing.
 
-**The key drawing, version 1:** shown to Lego 31 December 2026, waiting for a word. Afloat, eyes closed, arms let go, the cape as a bell gathered at the collar. Rebuild: `python3 art/fjorden/fjord.py OUT.png`
+**The key drawing, version 1:** shown to Lego 31 December 2026, taken on to film the same day. Afloat, eyes closed, arms let go, the cape as a bell gathered at the collar. Rebuild: `python3 art/fjorden/fjord.py OUT.png`
 The cape is drawn, not generated: `Bell` in `art/fjorden/figur.py` has width, height, pulse and phase, so the same cloth can open and breathe in the film.
-**Next:** the dive and the opening, then the film.
+**The film:** `python3 art/fjorden/film.py OUTDIR [drawing ...]`, 156 drawings, 13 s, about 4 minutes on four cores. Two bodies: *Roten*'s jointed one for the dive and the leap out, the floating one between. The bubbles that catch up with him cover the change at drawing 31, the pulse of the cape covers it at 116.
+His eye when he wakes is the one in the approved flying picture. The floating drawing has a frown, and he is calm.

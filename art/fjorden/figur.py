@@ -19,24 +19,29 @@ def figure():
     c=np.where(band[...,None],np.minimum(cv2.erode(s,np.ones((5,5))),LINE*1.25),s)      # the rim is ink, never the grey paper behind him
     cut=np.clip(poly(CAPE_R,h,w)+poly(CAPE_L,h,w),0,1);a=a*(1-cut);ln=np.zeros((h,w),np.uint8);cv2.polylines(ln,[np.int32(np.float32(ROLL)*12.8)],False,255,8,cv2.LINE_AA,3);ln=(ln/255.)[...,None];c=c*(1-ln)+LINE*ln
     return np.dstack([c*a[...,None],a]).astype(np.float32)
-def closed(F,lid=1.):
+def closed(F,lid=1.,near=True):
     """his eyes shut: the fur comes down over the eye, a soft lash line, the frown goes"""
     h,w=F.shape[:2];o=F.copy();yy,xx=np.mgrid[:h,:w].astype(np.float32);xx/=1.6;yy/=1.6
     p=[(337,381),(344,352),(382,334),(414,337),(423,356),(408,392),(372,404),(343,400)];m=poly(p,h,w,3.2)      # plain fur over the eye, with its own dots and a few hairs
     src=np.zeros_like(F);src[...]=np.r_[hx('#f08030'),1];u_,v_=(xx+yy)/4.4,(xx-yy)/4.4;dt=.5-.25*(np.cos(2*np.pi*u_)+np.cos(2*np.pi*v_));up=soft(dt<.42*np.exp(-(((xx-378)/34)**2+((yy-356)/15)**2)),.6)[...,None];src[...,:3]=src[...,:3]*(1-up)+hx('#f8b26e')*up
     o=o*(1-m[...,None])+src*m[...,None]
     m=poly([(291,370),(296,374),(303,384),(299,398),(293,396),(291,384)],h,w,1.6)*F[...,3];o=o*(1-m[...,None])+src*m[...,None]
-    li=np.zeros((h,w),np.uint8);cv2.polylines(li,[np.int32(spl([(285,384),(291,390),(298,389)],8)*12.8)],False,255,4,cv2.LINE_AA,3);cv2.polylines(li,[np.int32(spl([(287,370),(288,384),(290,400)],8)*12.8)],False,255,5,cv2.LINE_AA,3);q=spl([(350,371),(364,383),(382,386),(398,379),(408,364)],20);n=len(q)
+    li=np.zeros((h,w),np.uint8)
+    cv2.polylines(li,[np.int32(spl([(285,384),(291,390),(298,389)],8)*12.8)],False,255,4,cv2.LINE_AA,3);cv2.polylines(li,[np.int32(spl([(287,370),(288,384),(290,400)],8)*12.8)],False,255,5,cv2.LINE_AA,3)
+    if not near: li=(li/255.*F[...,3])[...,None];o[...,:3]=o[...,:3]*(1-li)+LINE*li;return o
+    q=spl([(350,371),(364,383),(382,386),(398,379),(408,364)],20);n=len(q)
     for i in range(n-1): cv2.line(li,tuple(np.int32(q[i]*12.8)),tuple(np.int32(q[i+1]*12.8)),255,int(round(2+7*np.sin(np.pi*(i+.5)/n)**.7)),cv2.LINE_AA,3)
     for a,b in(((399,379),(409,384)),((404,372),(416,375)),((356,378),(349,384))): cv2.line(li,tuple(np.int32(np.array(a)*12.8)),tuple(np.int32(np.array(b)*12.8)),255,3,cv2.LINE_AA,3)
     q=spl([(356,354),(374,346),(396,346)],16)
     for i in range(len(q)-1): cv2.line(li,tuple(np.int32(q[i]*12.8)),tuple(np.int32(q[i+1]*12.8)),150,3,cv2.LINE_AA,3)
-    li=(li/255.)[...,None];o[...,:3]=o[...,:3]*(1-li)+LINE*li;return F*(1-lid)+o*lid
-def heavy(F):
-    """on the way up from sleep: the lid halfway, a real lid of fur with its own line, the eye dark under it"""
-    h,w=F.shape[:2];e=spl([(341,380),(356,374),(374,370),(392,363),(414,353)],16);P=np.r_[e,[(418,338),(384,333),(350,345),(338,366)]];m=poly(P,h,w,1.1);s=np.zeros_like(F);s[...]=np.r_[hx('#f08030'),1];o=F*(1-m[...,None])+s*m[...,None];li=np.zeros((h,w),np.uint8)
-    for i in range(len(e)-1): cv2.line(li,tuple(np.int32(e[i]*12.8)),tuple(np.int32(e[i+1]*12.8)),255,int(round(3+5*np.sin(np.pi*(i+.5)/len(e)))),cv2.LINE_AA,3)
-    q=spl([(352,357),(374,347),(398,343)],16);cv2.polylines(li,[np.int32(q*12.8)],False,170,3,cv2.LINE_AA,3);li=(li/255.)[...,None];o[...,:3]=o[...,:3]*(1-li)+LINE*li;return o
+    li=(li/255.*F[...,3])[...,None];o[...,:3]=o[...,:3]*(1-li)+LINE*li;return F*(1-lid)+o*lid
+def awake(F,up=1.):
+    """awake and calm: the eye from his approved flying picture (art/roten/kilder/flyr-mot-venstre.png), on a brow without a frown. up: how far the lid is open"""
+    o=closed(F,near=False);h,w=o.shape[:2];s=np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../roten/kilder/flyr-mot-venstre.png')).convert('RGB')).astype(np.float32)
+    P=[(357,238),(361,222),(374,211),(394,206),(414,209),(428,217),(432,228),(424,240),(412,250),(394,255),(376,252),(362,246)];m=poly([(x/1.6,y/1.6) for x,y in P],*s.shape[:2],1.6)
+    a=np.deg2rad(-9);k=1.32;c,q=np.cos(a)*k,np.sin(a)*k;y0=246;M=lambda x,y:(c*(x-393)-q*up*(y-y0)+377*1.6,q*(x-393)+c*up*(y-y0)+386*1.6)
+    A=cv2.getAffineTransform(np.float32([(393,y0),(430,y0),(393,210)]),np.float32([M(393,y0),M(430,y0),M(393,210)]));l=cv2.warpAffine(np.dstack([s*m[...,None],m]),A,(w,h),flags=cv2.INTER_CUBIC);l=np.clip(l,0,255);l[...,3]=np.clip(l[...,3],0,1);return over(l,o)
+
 # ---------- the bell ----------
 class Bell:
     """The cape as a jellyfish bell seen a little from below, in its own measure: x -1..1 across, y down, 0 at his neck.
@@ -126,6 +131,8 @@ def alive(F,tail=0.,ll=0.,lr=0.):
     h,w=F.shape[:2];yy,xx=np.mgrid[:h,:w].astype(np.float32);base=F;L=[]
     for P,S,a,ramp,ax,near in((TAIL,(770,790),tail,620,(.35,1),120),(LEGL,(588,965),ll,46,(-.25,1),44),(LEGR,(690,965),lr,46,(-.25,1),44)):      # all three are cut from the drawing first, then moved
         m=poly(P,h,w,2.);L.append(swing(F*m[...,None],S,a,ramp,ax) if abs(a)>.05 else F*m[...,None]);k=np.exp(-(((xx-S[0]*1.6)**2+(yy-S[1]*1.6)**2)/(near*1.6)**2)**2);base=base*(1-(m*(1-k)+blur(cv2.erode(m,np.ones((11,11))),1.)*k))[...,None]
+    def one(z): c,lab,st,_=cv2.connectedComponentsWithStats((z[...,3]>.45).astype(np.uint8));return z*blur(cv2.dilate((lab==1+int(np.argmax(st[1:,4]))).astype(np.float32),np.ones((7,7))),.6)[...,None]
+    base=one(base);L[1:]=[one(z) for z in L[1:]]                 # no loose tufts left behind
     o=over(L[2],over(L[1],over(base,L[0])))
     return np.clip(o,0,255)
 def place(F,at,sc,rot=0.,piv=(480,470)):
