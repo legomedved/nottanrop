@@ -95,7 +95,7 @@ def draw_bell(B,glow=0.,nape=(0,-20),edges=()):
         c=c*(1-mk[...,None])+e*mk[...,None];e_=np.float32(p2);dr=e_-np.float32(p1);dr/=np.hypot(*dr);far_=curve(p2,e_+dr*60,(e_+(np.float32([np.sign(p2[0])*B.w*.99,p2[1]+B.h*.17])-e_)),30);c=lay(c,LINE*.8,brush([(O(*(q+n_*wd[:,None]).T),4.4*(1-t)**.3+.8),(O(*q.T),4.8-1.6*t),(O(*far_.T),3.2+2.2*np.linspace(0,1,30))]))
     # its hem, brown, all the way round the opening
     def band(P,u,w0,inn):
-        d=np.gradient(P,axis=0);k_=np.hanning(23);k_/=k_.sum();d=np.stack([np.convolve(np.pad(d[:,i],11,mode='edge'),k_,'valid') for i in(0,1)],1);d/=np.hypot(*d.T)[:,None]+1e-6;return P+np.stack([d[:,1],-d[:,0]],1)*w0
+        d=np.gradient(P,axis=0);k_=np.hanning(23);k_/=k_.sum();d=np.stack([np.convolve(np.pad(d[:,i],11,mode='edge'),k_,'valid') for i in(0,1)],1);d/=np.hypot(*d.T)[:,None]+1e-6;s_=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];q_=np.minimum(s_,s_[-1]-s_);return P+np.stack([d[:,1],-d[:,0]],1)*(w0*np.sqrt(np.clip(q_/46,0,1)))[:,None]      # it narrows into the corners, as sewn
     f2=band(fr,fu,19,1);hem=fill(O(*np.r_[fr,f2[::-1]].T));c=lay(c,TRIM,hem);c=lay(c,hx('#95602f'),brush([(O(*((fr*.45+f2*.55)).T),1.6+2.6*np.abs(np.sin(np.pi*fu)))]));c=lay(c,LINE*.8,brush([(O(*f2.T),np.full(len(f2),3.2))]))
     # ---- the red outside of the dome
     r=np.zeros_like(c)+RED;top=-ly/B.h;sh=np.clip(lx/B.w,-1.2,1.2);mer=np.arcsin(np.clip(lx/(B.w*np.sqrt(np.clip(1-np.clip(top,0,.985)**2,.03,1))),-1,1));fo=np.cos(mer*B.lob*.98+B.phase*.6+np.pi*(B.lob%2))
