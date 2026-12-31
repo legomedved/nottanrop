@@ -39,7 +39,7 @@ The shelf-card source is now on this branch too; `ramen-and-pho/magical-bardeen-
 
 Lego: «lets just keep shipping 99 flat and shipping free after 1200 nok». This replaces the 75 kr decided earlier the same day.
 
-- **Checkout reads the Norge market, not the delivery profile.** Shopify admin: Markets > Norge > shipping. Standard was 75 kr and free from **730 kr**; now 99 kr and free from 1200 kr. Ekspress (99 kr) untouched.
+- **Checkout reads the Norge market, not the delivery profile.** Shopify admin: Markets > Norge > shipping. Standard was 75 kr and free from **730 kr**; now 99 kr and free from 1200 kr. Ekspress is switched off there (Lego: «then remove express, lets keep just regular»); it can be switched on again in the same place.
 - The delivery profile's Standard rate is also 99 kr, but it has no effect while the shop uses market shipping.
 - On the site: both shipping lines on Kjøpsvilkår, `nanshopcfg` 1.2.4 (`frakt:99`, top bar «Fri frakt over 1 200 kr · ellers 99 kr») and the FAQ answer `hva-koster-frakten`. Published to every domain on Lego's yes. Undo: apply 1.2.3, set the FAQ item to draft.
 - The top bar is hidden at 820 px and narrower.
