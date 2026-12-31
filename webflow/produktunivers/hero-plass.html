@@ -9,7 +9,12 @@ if(w.NAN_PU_PAA===false||!(w.NAN_PU_PAA===true||/\.webflow\.io$/.test(l.hostname
 var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/otf';f.crossOrigin='anonymous';
 f.href='https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69aee82867fa33ca5ce604ce_Recoleta-SemiBold.otf';document.head.appendChild(f);
 function slipp(){setTimeout(function(){if(!document.querySelector('.section-produkt-hero .nan-kjop'))h.classList.remove('nan-pu-kurv')},6000)}
-if(/^gledespakke/.test(s)){h.classList.add('nan-lapp-plass','nan-pu-kurv');addEventListener('load',slipp);return}
+if(/^gledespakke/.test(s)){h.classList.add('nan-lapp-plass','nan-pu-kurv');addEventListener('load',slipp);
+/* the gift box as it really is (art/gavepakke), in place of the picture in the CMS */
+var e='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@__ESKE__/assets/gavepakke/nan-gavepakke-'+(/cashew/.test(s)?'cashew':'klassisk')+(matchMedia('(max-width:767px)').matches?'-mobil':'')+'.webp',
+g=document.createElement('link');g.rel='preload';g.as='image';g.href=e;g.setAttribute('fetchpriority','high');document.head.appendChild(g);
+h.style.setProperty('--nan-eske','url("'+e+'")');
+document.addEventListener('DOMContentLoaded',function(){var i=document.querySelector('.section-produkt-hero_image');if(i){i.removeAttribute('srcset');i.src=e}});return}
 if(!M[s])return;
 h.classList.add('nan-pu-plass','nan-pu-kurv','nan-pu-'+s);
 var p=document.createElement('link');p.rel='preload';p.as='image';p.setAttribute('fetchpriority','high');
@@ -41,7 +46,8 @@ addEventListener('load',function(){setTimeout(function(){if(!document.querySelec
 @media (max-width:425px){.nan-pu-kurv.nan-pu-mandelykke{--kj:319.6px}}
 @media (max-width:347px){.nan-pu-kurv{--kj:311.7px}.nan-pu-kurv.nan-pu-mandelykke{--kj:380.4px}}
 /* the packs' picture keeps its room while it loads */
-.nan-lapp-plass .section-produkt-hero_image{width:100%;height:auto;aspect-ratio:auto 1200/767}
+.nan-lapp-plass .section-produkt-hero_image{width:100%;max-width:540px;height:auto;aspect-ratio:auto 1200/984;content:var(--nan-eske)}
+@media (max-width:991px){.nan-lapp-plass .section-produkt-hero_media{margin-top:28px}}
 /* the gift packs: no sizes to choose; measured 31 Dec 2026 with both sold out */
 .nan-pu-kurv.nan-lapp-plass{--kj:max(122.9px,2px + 7.08rem)}
 @media (max-width:439px){.nan-pu-kurv.nan-lapp-plass{--kj:142.3px}}

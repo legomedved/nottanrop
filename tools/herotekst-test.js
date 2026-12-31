@@ -45,7 +45,7 @@ let feil = 0; const check = (n, ok, d) => { if (!ok) feil++; console.log((ok ? "
   const enkel = async (sti, w) => {
     const p = await b.newPage({ viewport: { width: w, height: w < 500 ? 844 : 900 } }), pf = [], pakke = sti !== "/produkter"; p.on("pageerror", (e) => pf.push(e.message.slice(0, 100)));
     await p.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: "layout-shift", buffered: true }); });
-    await p.goto("https://nottanrop-staging.webflow.io" + sti, { waitUntil: "load" }); await p.waitForSelector(pakke ? ".nan-lapp .nan-kjop_add" : ".pv3 .smuler", { timeout: 15000 }); await p.waitForTimeout(1500);
+    await p.goto("https://nottanrop-staging.webflow.io" + sti, { waitUntil: "load" }); await p.waitForSelector(pakke ? ".nan-pakkehero .nan-kjop_add" : ".pv3 .smuler", { timeout: 15000 }); await p.waitForTimeout(1500);
     const r = await p.evaluate(() => { const nav = [...document.querySelectorAll('nav[aria-label="Brødsmuler"]')], li = [...nav[0].querySelectorAll("li")].filter((e) => e.offsetHeight), m = nav[0].querySelector("[aria-current]"), c = getComputedStyle(m);
       const L = (x) => { const v = x.match(/[\d.]+/g).slice(0, 3).map((k) => (k /= 255) <= .03928 ? k / 12.92 : ((k + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }, y = li.map((e) => e.getBoundingClientRect().top), a = L(c.webkitTextFillColor), d = L(c.backgroundColor);
       const po = document.querySelector(".nan-poeng"), pr = document.querySelector(".section-produkt-hero_price");

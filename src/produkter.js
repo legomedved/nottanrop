@@ -340,6 +340,6 @@ export const PRODUKTER = {
 };
 // the gift packs: no scene, only the hero text (src/produktunivers.js, lappHero); poeng as above
 export const PAKKER = {
-  "gledespakke": { poeng: "fra Oslofjorden." },
-  "gledespakke-cashew": { poeng: "i én pakke." },
+  "gledespakke": { poeng: "fra Oslofjorden.", alt: "Gaveeske i brun papp med oransje bånd og tre vinduer: Sunntella, Mandelykke og Cashewdrøm." },
+  "gledespakke-cashew": { poeng: "i én pakke.", alt: "Gaveeske i brun papp med oransje bånd og tre vinduer: Cashewdrøm Matcha, Original og Jordbær." },
 };

@@ -355,9 +355,28 @@ export function flyttKlokke(root) {
 // a gift pack has no scene, but the same hero text as the jars: nut breadcrumb, brush stroke, price tag (Lego 31 Dec 2026)
 function lappHero(hero, cfg) {
   hero.__nanPu = true; stil();
-  hero.classList.add("nan-lapp");
-  poeng(hero, cfg); prislapp(hero);
+  hero.classList.add("nan-pakkehero"); // not nan-lapp: webflow/site/lapp-og-lys.js owns that name for its price tag
+  poeng(hero, cfg); prislapp(hero); eske(hero, cfg);
   return hero;
+}
+// the box pops up off the page (Lego 31 Dec 2026): mouse over, tap, or Tab and Enter; it leans a little after the mouse.
+// Reduced motion: no button, a calm still. The picture itself comes from «Hero plass» in the head (assets/gavepakke).
+function eske(hero, cfg) {
+  const media = hero.querySelector(".section-produkt-hero_media"), bilde = media && media.querySelector(".section-produkt-hero_image");
+  if (!bilde || !document.documentElement.classList.contains("nan-lapp-plass")) return;
+  bilde.alt = cfg.alt;
+  const skygge = document.createElement("span"); skygge.className = "nan-eske_skygge"; skygge.setAttribute("aria-hidden", "true"); bilde.before(skygge);
+  const knapp = document.createElement("button"); knapp.type = "button"; knapp.className = "nan-eske_knapp";
+  knapp.setAttribute("aria-label", "Løft gaveesken"); knapp.setAttribute("aria-pressed", "false"); media.append(knapp);
+  let mus = false, oppe = false;
+  const len = (x, y) => { media.style.setProperty("--len-x", x.toFixed(2)); media.style.setProperty("--len-y", y.toFixed(2)); };
+  const sett = (paa) => { oppe = paa; media.classList.toggle("er-oppe", paa); knapp.setAttribute("aria-pressed", String(paa)); if (!paa) len(0, 0); };
+  knapp.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { mus = true; sett(true); } });
+  knapp.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { mus = false; sett(false); } });
+  knapp.addEventListener("pointermove", (e) => { if (!mus) return; const r = knapp.getBoundingClientRect(); len((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+  knapp.addEventListener("click", (e) => { if (!mus || e.detail === 0) sett(!oppe); });
+  knapp.addEventListener("keydown", (e) => { if (e.key === "Escape") sett(false); });
+  knapp.addEventListener("blur", () => { if (!mus) sett(false); });
 }
 export function boot() {
   if (!aktiv(location, window)) return null;
