@@ -1,8 +1,9 @@
 /* Checks for «Snu på glasset» (src/snu.js) on a real product page.
-   node tools/snu-test.js <out-dir> [--lokal]   --lokal: the staging page runs this checkout's files in place of the pinned ones */
+   node tools/snu-test.js <out-dir> [--lokal] [--glass=mandelykke]   --lokal: the staging page runs this checkout's files in place of the pinned ones */
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const R = path.join(__dirname, ".."), ut = process.argv[2] || "/tmp/snu", LOKAL = process.argv.includes("--lokal"), URL_ = "https://nottanrop-staging.webflow.io/produkt/";
 fs.mkdirSync(ut, { recursive: true }); let feil = 0; const sjekk = (n, ok, d) => { console.log((ok ? "ok   " : "FAIL ") + n + (d === undefined ? "" : "  " + JSON.stringify(d))); if (!ok) feil++; };
+const merk = (g) => (n, ok, d) => sjekk(g + ": " + n, ok, d);
 const T = { ".js": "text/javascript", ".webp": "image/webp" };
 (async () => {
   const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
@@ -21,8 +22,8 @@ const T = { ".js": "text/javascript", ".webp": "image/webp" };
   };
   const px = (p) => p.evaluate(() => { const c = document.querySelector(".nan-snu_lerret"), k = document.createElement("canvas"); k.width = 60; k.height = 80; const x = k.getContext("2d"); x.drawImage(c, 0, 0, 60, 80); return [...x.getImageData(0, 0, 60, 80).data]; });
   const ulik = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length;
-  const bred = async () => {
-    const p = await side("mandelykke", 1440, 900, { ctx: { reducedMotion: "reduce" } });
+  const bred = async (glass) => { const sjekk = merk(glass);
+    const p = await side(glass, 1440, 900, { ctx: { reducedMotion: "reduce" } });
     sjekk("section stands right before the label facts", await p.evaluate(() => document.querySelector(".nan-snu")?.nextElementSibling?.classList.contains("section-produkt-fakta")));
     sjekk("nothing of the 3D is loaded with the page", !p.lagt.some((x) => /min\.js|etikett|lokk/.test(x)), p.lagt);
     const h0 = await p.evaluate(() => document.querySelector(".nan-snu").offsetHeight), cls0 = await p.evaluate(() => window.__cls);
@@ -32,30 +33,31 @@ const T = { ".js": "text/javascript", ".webp": "image/webp" };
     sjekk("the section keeps its height", h0 === await p.evaluate(() => document.querySelector(".nan-snu").offsetHeight), h0);
     const a = await px(p); await p.waitForTimeout(700); sjekk("stands still with reduced motion", ulik(a, await px(p)) < .01);
     sjekk("transparent around the jar", a[3] === 0 && a[(40 * 60 + 30) * 4 + 3] === 255, [a[3], a[(40 * 60 + 30) * 4 + 3]]);
-    await p.screenshot({ path: ut + "/bred.png" });
+    await p.screenshot({ path: ut + "/" + glass + "-bred.png" });
     const r = await p.locator(".nan-snu_lerret").boundingBox(); await p.mouse.move(r.x + 200, r.y + 300); await p.mouse.down(); await p.mouse.move(r.x + 380, r.y + 300, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(1500);
     const d = await px(p); sjekk("mouse turns it", ulik(a, d) > 2, +ulik(a, d).toFixed(1));
     await p.focus(".nan-snu_lerret"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(1500); const e = await px(p); sjekk("arrow keys turn it", ulik(d, e) > 1, +ulik(d, e).toFixed(1));
-    for (const [t, n] of [["Lokket", "lokk"], ["Forseglingen", "bak"], ["Forfra", "forfra"]]) { await p.click(".nan-snu_knapp:text-is('" + t + "')"); await p.waitForTimeout(1500); await p.screenshot({ path: ut + "/" + n + ".png" }); }
+    for (const [t, n] of [["Lokket", "lokk"], ["Forseglingen", "bak"], ["Forfra", "forfra"]]) { await p.click(".nan-snu_knapp:text-is('" + t + "')"); await p.waitForTimeout(1500); await p.screenshot({ path: ut + "/" + glass + "-" + n + ".png" }); }
     sjekk("«Forfra» brings it back", ulik(a, await px(p)) < 1);
     sjekk("no page jump from it", (await p.evaluate(() => window.__cls)) - cls0 < .02, +((await p.evaluate(() => window.__cls)) - cls0).toFixed(4));
     sjekk("no script errors", !p.feil.filter((x) => !/^l is not a function|jQuery|Webflow/.test(x)).length, p.feil); await p.context().close();
   };
-  const smal = async () => {
-    const p = await side("mandelykke", 390, 844, { ctx: { hasTouch: true, isMobile: true } });
+  const smal = async (glass) => { const sjekk = merk(glass);
+    const p = await side(glass, 390, 844, { ctx: { hasTouch: true, isMobile: true } });
     await p.evaluate(() => document.querySelector(".nan-snu").scrollIntoView()); await p.waitForSelector(".nan-snu--paa", { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(6000);
     sjekk("phone: 3D is on", await p.evaluate(() => !!document.querySelector(".nan-snu--paa"))); sjekk("phone: no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     sjekk("phone: the page still scrolls over the jar", (await p.evaluate(() => getComputedStyle(document.querySelector(".nan-snu_lerret")).touchAction)) === "pan-y");
     sjekk("phone: buttons are at least 44 px", await p.evaluate(() => [...document.querySelectorAll(".nan-snu_knapp")].every((x) => x.offsetHeight >= 44)));
     let hvil = 0, u = 9; for (; hvil < 20 && u >= .01; hvil++) { const a = await px(p); await p.waitForTimeout(700); u = ulik(a, await px(p)); } sjekk("phone: comes to rest after its swing", u < .01, { runder: hvil, u });
     sjekk("phone: and rests facing us", await (async () => { const a = await px(p); await p.evaluate(() => document.querySelector(".nan-snu_knapp").click()); await p.waitForTimeout(1500); return ulik(a, await px(p)) < .5; })());
-    await p.locator(".nan-snu").screenshot({ path: ut + "/smal.png" }); await p.context().close();
+    await p.locator(".nan-snu").screenshot({ path: ut + "/" + glass + "-smal.png" }); await p.context().close();
   };
   const uten = async () => {
     const p = await side("mandelykke", 1024, 800, { utenGL: true }); await p.evaluate(() => document.querySelector(".nan-snu").scrollIntoView()); await p.waitForTimeout(4000);
     sjekk("without WebGL: the still stays, no buttons", await p.evaluate(() => { const i = document.querySelector(".nan-snu_bilde"); return i.naturalWidth > 0 && getComputedStyle(i).visibility === "visible" && !!i.alt && document.querySelector(".nan-snu_knapper").hidden && !document.querySelector(".nan-snu_lerret"); }));
     await p.locator(".nan-snu").screenshot({ path: ut + "/uten.png" }); await p.context().close();
-    const q = await side("sunntella", 1024, 800); sjekk("other jars are left alone", await q.evaluate(() => !document.querySelector(".nan-snu") && !!document.querySelector(".nan-pu"))); await q.context().close();
+    const q = await side("cashewdrom", 1024, 800); sjekk("other jars are left alone", await q.evaluate(() => !document.querySelector(".nan-snu") && !!document.querySelector(".nan-pu"))); await q.context().close();
   };
-  await Promise.all([bred(), smal(), uten()]); await b.close(); console.log(feil ? feil + " failed" : "all checks passed"); process.exit(feil ? 1 : 0);
+  const G = (process.argv.find((x) => x.startsWith("--glass=")) || "--glass=mandelykke,sunntella").slice(8).split(",");
+  await Promise.all([...G.flatMap((g) => [bred(g), smal(g)]), uten()]); await b.close(); console.log(feil ? feil + " failed" : "all checks passed"); process.exit(feil ? 1 : 0);
 })();
