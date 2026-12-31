@@ -6,3 +6,4 @@ Lego: "dying to know if we can make such quality 3d model with that style". A re
 - Build: copy the folder outside the repo, `npm i three esbuild`, `bash bygg.sh` → `jar.html` (one file, about 830 kB). `skudd.js` takes stills, `prov.js` checks drag, keys and reduced motion.
 - A new product needs its label, lid colour and filling colour (`kind==0` in the shader).
 - Not on any page. Sizes assume a jar 80 mm wide.
+- Round 2 (Lego: "Refine the 3D jar"): brushed glints (`br`), uneven dots, livelier contour, soft tone under the dots, dots that step aside for lettering, the drawing's flat perspective (9° lens), dot size that follows the jar, fewer pixels on slow devices.
