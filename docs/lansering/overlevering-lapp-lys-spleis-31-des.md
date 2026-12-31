@@ -2,7 +2,6 @@
 
 **Live since 15:33 UTC 31 Dec 2026** (Lego: "Publish to live"): everything below, except the price tag/light and the redrawn jar, which stay off on live until `window.NAN_LAPP_LYS=true` / `window.NAN_UT_GLASS=true`.
 
-On staging only. Live was last published 15:16 UTC, without these. Live needs Lego's yes.
 
 | Change | Where in Webflow | File |
 |---|---|---|
