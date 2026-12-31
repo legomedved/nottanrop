@@ -49,6 +49,14 @@ im=im*(1-band[...,None])+rb*band[...,None]
 wob=noise(7,.22)
 for e,w in ((T,1.15),(B,1.5)): im=over(im,ink,aa(w+wob-np.abs(Y-e))*aa(R+1-np.abs(X-cx)))
 side=aa(1.5+wob-np.abs(np.abs(X-cx)-R))*aa(Y-(T-2))*aa(B+1-Y); im=over(im,ink,side)
+# ---- bow (mašľa) ------------------------------------------------------------
+m_=lambda n,bl=0:np.asarray((lambda i:i.filter(ImageFilter.GaussianBlur(bl)) if bl else i)(Image.open(f'masla-{n}.png').convert('L'))).astype(float)/255
+mk=m_('maske'); sk=np.roll(np.roll(m_('maske',5),14,0),11,1)*(1-mk)*aa(R-2-np.abs(X-cx))*aa(Y-T-2)
+im=over(im,ink,dots(np.clip(sk,0,1)*.8)*.92); im=over(im,ink,np.clip((sk-.38)*2.2,0,1)*.8)
+mb=np.ones((H,W,3))*np.array([255,120,40.])+noise(1.2,5)[...,None]; tm=m_('tone',2)
+mb=over(mb,np.array([196,74,16.]),np.clip((tm-.62)*3,0,1)*.75); mb=over(mb,np.array([112,48,18.]),dots(np.clip(tm-.13,0,1)*.66)*.88)
+mb=over(mb,np.array([255,206,150.]),np.clip((fin+m_('lys',3)*2.1-1.0)*3,0,1)*.85)
+im=im*(1-mk[...,None])+mb*mk[...,None]; im=over(im,ink,np.clip(m_('strek',.8)*1.25+wob*0,0,1))
 # ---- lid label ------------------------------------------------------------
 E=Image.open('lokk-mandel.png').convert('RGB'); E=np.asarray(E.filter(ImageFilter.GaussianBlur(1.0))).astype(float)
 ex,ey,a,b=369.,117.,187.,58.
