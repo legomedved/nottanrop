@@ -41,8 +41,7 @@ Lego: «lets just keep shipping 99 flat and shipping free after 1200 nok». This
 
 - **Checkout reads the Norge market, not the delivery profile.** Shopify admin: Markets > Norge > shipping. Standard was 75 kr and free from **730 kr**; now 99 kr and free from 1200 kr. Ekspress (99 kr) untouched.
 - The delivery profile's Standard rate is also 99 kr, but it has no effect while the shop uses market shipping.
-- Live: `nanshopcfg` 1.2.3 (`frakt:99`), and both shipping lines on Kjøpsvilkår.
-- On staging: `nanshopcfg` 1.2.4 (top bar «Fri frakt over 1 200 kr · ellers 99 kr») and the FAQ answer `hva-koster-frakten`. Both go live with the next full publish. Undo: apply 1.2.3, set the FAQ item to draft.
+- On the site: both shipping lines on Kjøpsvilkår, `nanshopcfg` 1.2.4 (`frakt:99`, top bar «Fri frakt over 1 200 kr · ellers 99 kr») and the FAQ answer `hva-koster-frakten`. Published to every domain on Lego's yes. Undo: apply 1.2.3, set the FAQ item to draft.
 - The top bar is hidden at 820 px and narrower.
 - `NAN_SHOP` overrides the date switch in `webflow/butikk/handlekurv.js`, so nothing changes at midnight.
 - To check checkout, create a Storefront cart with a Norwegian address and read `deliveryGroups`; don't trust the delivery profile.
