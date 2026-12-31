@@ -19,7 +19,7 @@
   Until Lego's yes the script only runs where aktiv() says so: the Webflow staging domain and local test pages.
 */
 import css from "./produktunivers.css";
-import { PRODUKTER } from "./produkter.js";
+import { PRODUKTER, PAKKER } from "./produkter.js";
 import { TIMER } from "./timer.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
@@ -352,11 +352,18 @@ export function flyttKlokke(root) {
   return "slutt";
 }
 
+// a gift pack has no scene, but the same hero text as the jars: nut breadcrumb, brush stroke, price tag (Lego 31 Dec 2026)
+function lappHero(hero, cfg) {
+  hero.__nanPu = true; stil();
+  hero.classList.add("nan-lapp");
+  poeng(hero, cfg); prislapp(hero);
+  return hero;
+}
 export function boot() {
   if (!aktiv(location, window)) return null;
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
   const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
-  const cfg = PRODUKTER[slug]; if (!cfg) return null;
+  const cfg = PRODUKTER[slug]; if (!cfg) return PAKKER[slug] ? lappHero(hero, PAKKER[slug]) : null;
   hero.__nanPu = true;
   // no CMS item for the jar yet (its copy not approved): the new hero, and the template's own sections as they were
   const spine = velgUnivers(document, slug) ? cfg : Object.assign({}, cfg, { slots: UTEN_UNIVERS });

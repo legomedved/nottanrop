@@ -3,7 +3,7 @@
    the scroll dive out of a Pistasjel jar into the workshop, and the reviews as reader letters. */
 /* take-over: the old hero, the kappe and the CMS list (read for data, then hidden) */
 html.pv3-on .products-hero_section,html.pv3-on .products-kappe_section,html.pv3-on .products-page_feed-section{display:none!important}
-html.pv3-js:not(.pv3-on) .products-hero_section{visibility:hidden}
+html.pv3-js:not(.pv3-on) .products-hero_section{visibility:hidden;min-height:130vh} /* tall, so the marquee below is not seen and then pushed away */
 html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;background-image:none!important}
 /* the module's own ground, and a reset against the site's element styles */
 .pv3{background:#FBF7F3;color:#1B1108;font:400 16px/1.55 "Dmsans Variablefont Opsz Wght","DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -29,6 +29,13 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
   background:radial-gradient(circle,#5A3A1C .9px,transparent 1.3px) 0 0/7px 7px;
   -webkit-mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%);mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%)}
 .pv3 .topp{max-width:1320px;margin:0 auto;padding-top:clamp(2.2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
+.pv3 .overlinje{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem}
+.pv3 .smuler{display:flex;align-items:center;height:20px;margin:0;padding:0;list-style:none;white-space:nowrap;font:400 13.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.pv3 .smuler li{display:flex;align-items:center}
+.pv3 .smuler :is(li,.pv3 a,.pv3 span){font-family:var(--mono)!important}
+.pv3 .smuler li+li::before{content:"";width:11px;height:14px;margin:0 11px;transform:rotate(28deg);background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.5C15 6 18 11 17.4 17c-.5 5-3.6 7.5-7.4 7.5S3.1 22 2.6 17C2 11 5 6 10 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.5C15 6 18 11 17.4 17c-.5 5-3.6 7.5-7.4 7.5S3.1 22 2.6 17C2 11 5 6 10 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.pv3 .smuler a:hover{text-decoration:underline;text-underline-offset:3px}
+.pv3 .smuler [aria-current]{display:inline-block;padding:3px 10px;border-radius:9px 5px 10px 5px;transform:rotate(-1deg);background:var(--ink);color:var(--paper)}
 .pv3 .kicker{font:500 .8rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .pv3 h1{margin:.7rem 0 0;font:600 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);letter-spacing:-.035em;color:var(--ink);
   text-shadow:.045em .04em 0 var(--orange)}

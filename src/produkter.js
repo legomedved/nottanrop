@@ -253,6 +253,8 @@ export const PRODUKTER = {
     himmel: "linear-gradient(180deg, #d0d8c2 0%, #e3e8d8 55%, #f2f1e6 100%)",
     // the morning fog lies over the tea rows where the shipping line and the dealer link stand
     dis: "radial-gradient(ellipse 46% 40% at 14% 82%, rgba(242,241,230,.94) 0%, rgba(242,241,230,.9) 52%, rgba(242,241,230,0) 100%)",
+    // tablets (31 Dec): the scene moves right and the fog drifts in behind the title, so it clears the dark cloth
+    tablet: { fokus: [84, 100], dis: "radial-gradient(ellipse 46% 40% at 14% 82%, rgba(242,241,230,.94) 0%, rgba(242,241,230,.9) 52%, rgba(242,241,230,0) 100%), radial-gradient(ellipse 48% 21% at 16% 20%, rgba(242,241,230,.95) 0%, rgba(242,241,230,.9) 62%, rgba(242,241,230,0) 100%)" },
     alt: "Morgentåke over et tefelt i Japan: tebuskene står i skygge under mørke duker på bambusstativ. Helt Nøtta henger i en bambusstang og holder fram et glass Cashewdrøm Matcha. Langt borte ligger tåka over en fjord med en liten holme.",
     // Lego 28 Dec: «jordbær 15.12., matcha b i dag» (sketch B: the shade cloth over the tea field, Magnific tCM5MYimZJ;
     // jar redrawn as the approved wide copper-lid Bricol jar and the face set to the canonical s7myK7Ql8e: SyKRj2GUb8).
@@ -335,4 +337,9 @@ export const PRODUKTER = {
       ],
     },
   },
+};
+// the gift packs: no scene, only the hero text (src/produktunivers.js, lappHero); poeng as above
+export const PAKKER = {
+  "gledespakke": { poeng: "fra Oslofjorden." },
+  "gledespakke-cashew": { poeng: "i én pakke." },
 };

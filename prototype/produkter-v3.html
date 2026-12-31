@@ -41,6 +41,13 @@ a{color:inherit}
   -webkit-mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%);mask:radial-gradient(60% 80% at 100% 0,#000,transparent 70%)}
 /* every product's colour drips from the top edge */
 .topp{max-width:1320px;margin:0 auto;padding-top:clamp(2.2rem,4vw,3.4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:end}
+.overlinje{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem}
+.smuler{display:flex;align-items:center;height:20px;margin:0;padding:0;list-style:none;white-space:nowrap;font:400 13.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.smuler li{display:flex;align-items:center}
+.smuler :is(li,a,span){font-family:var(--mono)!important}
+.smuler li+li::before{content:"";width:11px;height:14px;margin:0 11px;transform:rotate(28deg);background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.5C15 6 18 11 17.4 17c-.5 5-3.6 7.5-7.4 7.5S3.1 22 2.6 17C2 11 5 6 10 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Cpath d='M10 1.5C15 6 18 11 17.4 17c-.5 5-3.6 7.5-7.4 7.5S3.1 22 2.6 17C2 11 5 6 10 1.5Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.smuler a:hover{text-decoration:underline;text-underline-offset:3px}
+.smuler [aria-current]{display:inline-block;padding:3px 10px;border-radius:9px 5px 10px 5px;transform:rotate(-1deg);background:var(--ink);color:var(--paper)}
 .kicker{font:500 .8rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-variation-settings:"SOFT" 60,"opsz" 144;letter-spacing:-.035em;color:var(--ink);
   text-shadow:.045em .04em 0 var(--orange)}
@@ -198,7 +205,8 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   <div class="band" aria-hidden="true"></div>
   <div class="topp">
     <div>
-      <div class="kicker">Nettbutikk · håndlaget ved Oslofjorden</div>
+      <div class="overlinje"><nav aria-label="Brødsmuler"><ol class="smuler"><li><a href="/">Forsiden</a></li><li><span aria-current="page">Produkter</span></li></ol></nav>
+      <div class="kicker">Nettbutikk · håndlaget ved Oslofjorden</div></div>
       <h1 id="h">Produkter</h1>
       <p class="linje">Helt nøtta, ikke sant?</p>
     </div>
@@ -276,12 +284,8 @@ const P=[
  {s:'pistasjel',n:'Pistasjel',l:'Pistasjkrem, grønn av glede.',p:189,c:'#b8be6e',k:'#373921',kat:'klassiker',tid:'dag',t:'Gyllen time',sted:'Lav sol over sensommerenga',sym:'En pistasj som ler, og en olivengren'},
  {s:'gledespakke',n:'Gledespakke Klassisk',l:'Tre glass, én gave. Klassikerne fra Oslofjorden.',p:479,c:'#ff7a2a',k:'#4c240c',kat:'gave',tid:'',t:'Til noen du er glad i',pakke:['mandelykke','sunntella','cashewdrom']},
  {s:'gledespakke-cashew',n:'Gledespakke Cashew',l:'Tre cashewdrømmer i én pakke.',p:529,c:'#bee6db',k:'#394541',kat:'gave',tid:'',t:'Til noen du er glad i',pakke:['cashewdrom-med-jordbaer','cashewdrom','cashewdrom-med-matcha']},
- {s:'chillimangaro',n:'Chillimangaro',l:'Mandelkrem med mango og chili som biter tilbake.',p:99,c:'#ffb02e',k:'#4c350e',kat:'snart',tid:'morgen',t:'Sommermorgen',sted:'Kaffe på terrassen, sola står opp',sym:'Mango, en liten chili som en flamme, ananas'},
- {s:'solbaer',n:'Solbærskyss',l:'Mandelkrem med solbær, hele veien hjem.',p:99,c:'#7a2e68',k:'#250e1f',kat:'snart',tid:'natt',t:'Lys sommernatt',sted:'Hagen i august, hvitt stakittgjerde',sym:'Solbærklase over hvite mandler',lys:1},
- {s:'hjernetrim',n:'Hjernetrim',l:'Valnøttsmør for lange tanker.',p:99,c:'#2f4b6e',k:'#0e1621',kat:'snart',tid:'kveld',t:'Sen kveld',sted:'Skrivebordslampe, fyr i mørket',sym:'En valnøtt formet som en hjerne',lys:1},
- {s:'kastanjetta',n:'Kastanjetta',l:'Kastanjekrem som holder takten.',p:89,c:'#9a4a2c',k:'#2e160d',kat:'snart',tid:'kveld',t:'Desemberkveld',sted:'Julemarked, glør og snø',sym:'Ristede kastanjer i kremmerhus, kastanjetter',lys:1}
 ];
-const KAT=[['alle','Alle'],['klassiker','Klassikerne'],['cashew','Cashew-familien'],['gave','Gledespakker'],['snart','Kommer snart']];
+const KAT=[['alle','Alle'],['klassiker','Klassikerne'],['cashew','Cashew-familien'],['gave','Gledespakker']];
 const TID=[['alle','Hele døgnet','◐'],['morgen','Morgen','☀'],['dag','Dag','◯'],['kveld','Kveld','◑'],['natt','Natt','☾']];
 const ICON={morgen:'☀',dag:'◯',kveld:'◑',natt:'☾','':'♥'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
