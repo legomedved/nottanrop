@@ -1,0 +1,25 @@
+# Handover: six changes on staging, 31 Dec 2026
+
+Published to staging only (15:18 UTC). Live was last published 15:16 UTC, without these. Live needs Lego's yes.
+
+| Change | Where in Webflow | File |
+|---|---|---|
+| Price tag on the jar pages, light behind the label and on the homepage shelf | page script `nanlapplys` 1.0.0, footer of Hjem and Produkter Template (site-wide slots are full, 15 of 15) | `webflow/site/lapp-og-lys.js` |
+| Spleis below the shelf, as a thank-you | Hjem: `#spleis` moved after `product_feed-section`; mount `data-nan-spleis="takk"`, `data-nan-spleis-vis="3"`; page script `nanspleisspeil` 1.1.0 | `webflow/spleis/spleis.js` |
+| Pistasjel label | Produkter › Pistasjel › `etikett` (asset `6b36720b4f3c547b430d4e16`) | `art/etikett-pistasjel/` |
+| Homepage loops at rest | Hjem: inline page script `nanrolighjem` 1.0.0, header | in Webflow |
+| Kontakt keeps still while loading | Kontakt: inline page script `nankontaktplass` 1.0.0, header | in Webflow |
+| Jar in «Ut av glasset» | Produkter: page script `nanutglass` 1.0.0, footer | `webflow/site/ut-glass.js` |
+| Om oss photos in riso | Om oss head code: `NAN_FOTO` and one filter rule | `webflow/site/foto.js` (unchanged) |
+
+## Going live
+Two scripts stay silent on www until switched on: set `window.NAN_LAPP_LYS = true` (Hjem and Produkter Template)
+and `window.NAN_UT_GLASS = true` (Produkter) before them. Everything else goes live with the next full publish, whoever runs it.
+
+## Undo
+- Spleis: move `#spleis` before `home-shop_section`, set `data-nan-spleis="seksjon"` and `vis="6"`.
+- Label: old asset `6b07bcc1e42fcdfc81a0b470` is still in the library.
+- The rest: remove the page script, or the added lines in the Om oss head code.
+
+## Tests
+`node tools/lapp-lys-test.js <out-dir> --publisert` checks the tag and the light on staging.
