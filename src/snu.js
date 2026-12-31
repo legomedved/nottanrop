@@ -8,6 +8,7 @@ const MAPPE = "assets/glass3d/nan-3d-";
 export const SNU = {
   mandelykke: { alt: "Et glass Mandelykke, 350 g, med oransje bånd og sløyfe. Dra, eller bruk piltastene, for å snu det." },
   cashewdrom: { alt: "Et glass Cashewdrøm, 350 g, med oransje bånd og sløyfe. Dra, eller bruk piltastene, for å snu det." },
+  "cashewdrom-med-jordbaer": { alt: "Et glass Cashewdrøm Jordbær, 230 g, med oransje bånd og sløyfe. Dra, eller bruk piltastene, for å snu det." },
   sunntella: { alt: "Et glass Sunntella, 350 g, med oransje bånd og sløyfe. Dra, eller bruk piltastene, for å snu det." },
 };
 function el(tag, cls, parent, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; if (parent) parent.appendChild(n); return n; }
