@@ -6,5 +6,5 @@ Lego: "dying to know if we can make such quality 3d model with that style". A re
 - Code: `src/glass3d.js` (the jar and its print), `src/snu.js` (the section «Snu på glasset», before the label facts). `npm run build:produkt` builds both files in `dist/`; the page's bundle carries the 3D file's fingerprint.
 - `side.html` here is the sketch page (open it through a local server). `node tools/glass3d-bilde.js mandelykke` renders the still, `node tools/snu-test.js <out> [--lokal]` checks the section on staging.
 - A new product needs its label, lid label and still in `assets/glass3d/`, an entry in `SNU` (src/snu.js) and its filling and ribbon colours, which are fixed to Mandelykke in the shader today.
-- On the Mandelykke page, staging, 31 Dec 2026. The date on the lid (31.12.27) is a placeholder. Sizes assume a jar 80 mm wide.
+- On the Mandelykke page, staging, 31 Dec 2026. The lid carries the batch number and the best-before date, as Lego writes them by hand (Lego, 31 Dec 2026). 31.12.27 is 12 months from the day it was drawn, not checked against the real batch 113.127. Sizes assume a jar 80 mm wide.
 - Round 2 (Lego: "Refine the 3D jar"): brushed glints (`br`), uneven dots, livelier contour, soft tone under the dots, dots that step aside for lettering, the drawing's flat perspective (9° lens), dot size that follows the jar, fewer pixels on slow devices.
