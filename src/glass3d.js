@@ -1,6 +1,9 @@
 import * as T from 'three';
-import labelSrc from './label.webp'; import lidSrc from './lokk.webp';
-const cv=document.getElementById('c'), R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:false,preserveDrawingBuffer:true});
+/* A jar in real 3D, printed live in the comic style (art/glass-3d/README.md): shade becomes halftone dots, edges become ink.
+   window.NanGlass3D.mount(canvas, { etikett, lokk, papir, sving, skjult }) → Promise<{ til(view), snu(rad), stopp() }>
+   papir: draw the paper too (else transparent, only the jar and its shadow's dots); sving: one welcoming swing when first seen. */
+function mount(cv, o) {
+const R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:!o.papir,premultipliedAlpha:true,preserveDrawingBuffer:true});
 R.outputColorSpace=T.LinearSRGBColorSpace; R.autoClear=false; R.setClearColor(0,0);
 const load=s=>new Promise((ok,no)=>new T.TextureLoader().load(s,t=>{t.colorSpace=T.NoColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;ok(t)},undefined,no));
 const VS=`in vec3 position;in vec3 normal;in vec2 uv;uniform mat4 modelViewMatrix,projectionMatrix;uniform mat3 normalMatrix;out vec3 vN,vP,vV;out vec2 vU;void main(){vN=normalMatrix*normal;vP=position;vU=uv;vec4 p=modelViewMatrix*vec4(position,1.);vV=p.xyz;gl_Position=projectionMatrix*p;}`;
@@ -57,8 +60,8 @@ function grid(nu,nv,f){const p=[],u=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i
 const seam=g=>{const n=g.attributes.normal,p=g.attributes.position,m=new Map;for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(4)).join();(m.get(k)||m.set(k,[]).get(k)).push(i)}for(const l of m.values())if(l.length>1){const s=new T.Vector3;l.forEach(i=>s.add(new T.Vector3().fromBufferAttribute(n,i)));s.normalize();l.forEach(i=>n.setXYZ(i,s.x,s.y,s.z))}return g};
 const lathe=(pr)=>{const L=pr.length-1;return seam(grid(192,L,(u,v)=>{const k=Math.round(v*L),a=u*Math.PI*2;return[pr[k][0]*Math.sin(a),pr[k][1],pr[k][0]*Math.cos(a)]}))};
 const arc=(cx,cy,r,a0,a1,n=8)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a0)*i/n)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
-(async()=>{
-const [lab,lid]=await Promise.all([load(labelSrc),load(lidSrc)]);
+return (async()=>{
+const [lab,lid]=await Promise.all([load(o.etikett),load(o.lokk)]);
 const S=new T.Scene,J=new T.Group;S.add(J);const add=(g,m,p=J)=>{const x=new T.Mesh(g,m);x.frustumCulled=false;p.add(x);return x};
 const Hl=1.75,y0=.36,An=Hl*681/265,U0=.486;
 add(lathe([[0,0.02],[.8,0],...arc(.88,.12,.12,-90,0),[1,.3],[1,1],[1,2],[1,2.64]]),mat(0,1));
@@ -85,7 +88,7 @@ const kn=new T.SphereGeometry(1,32,20);kn.scale(.052,.066,.05);const km=add(kn,m
 const G=add(new T.PlaneGeometry(6,6).rotateX(-Math.PI/2),mat(6,0),S);G.position.y=-.002;
 // ---- print pass
 const cam=new T.PerspectiveCamera(9,.75,8,60);let rt;
-const PS=new T.Scene,PC=new T.Camera,post=new T.RawShaderMaterial({glslVersion:T.GLSL3,depthTest:false,vertexShader:`in vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}`,uniforms:{A:{value:null},I:{value:null},res:{value:new T.Vector2},trykk:{value:1}},fragmentShader:`precision highp float;uniform sampler2D A,I;uniform vec2 res;uniform float trykk;out vec4 O;
+const PS=new T.Scene,PC=new T.Camera,post=new T.RawShaderMaterial({glslVersion:T.GLSL3,depthTest:false,vertexShader:`in vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}`,uniforms:{A:{value:null},I:{value:null},res:{value:new T.Vector2},trykk:{value:1},papir:{value:o.papir?1:0}},fragmentShader:`precision highp float;uniform sampler2D A,I;uniform vec2 res;uniform float trykk,papir;out vec4 O;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 p=gl_FragCoord.xy;float s=max(min(res.y,res.x/.75)/1024.,.62);vec2 q=vec2(p.x,res.y-p.y)/s; // q: units of the drawing
@@ -104,18 +107,22 @@ void main(){vec2 p=gl_FragCoord.xy;float s=max(min(res.y,res.x/.75)/1024.,.62);v
  // ink line from what lies in front of what
  float ow=vn(q*.045+3.);vec2 wb=vec2(vn(q*.12)-.5,vn(q*.12+50.)-.5)*.75*s*trykk;float r=(1.05+vn(q*.09)*.8+gr*.6)*s,r2=(1.7+ow*1.5+gr*.9)*s,e=0.,ou=0.;for(int k=0;k<16;k++){float an=float(k)*.392699;vec2 dd=vec2(cos(an),sin(an));vec4 m=texture(I,(p+dd*r)/res);float i1=abs(m.r-c.r);e+=step(.5,i1)+step(i1,.5)*smoothstep(.035,.07,abs(m.b-c.b))*step(6.5,c.r);ou+=abs(step(.5,texture(I,(p+wb+dd*r2)/res).r)-step(.5,texture(I,(p+wb)/res).r));}
  float ln=max(smoothstep(.12,.34,e/16.),smoothstep(.10,.30,ou/16.));col=mix(col,ink*(1.+gf*.5),ln*mix(.25,.96,trykk));
- col*=1.+(gf*.05+gr*.035)*trykk;O=vec4(clamp(col,0.,1.),1.);}`});
+ col*=1.+(gf*.05+gr*.035)*trykk;float obj=max(clamp(c.r,0.,1.),ln),al=max(papir,max(obj,dt*.9));if(papir<.5&&obj<1.)col=mix(ink*(1.+gf*.3),col,obj);O=vec4(clamp(col,0.,1.)*al,al);}`});
 PS.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
-const V={y:0,e:.31,ty:0,te:.31,d:1,td:1,cy:1.47,tcy:1.47},qs=new URLSearchParams(location.hash.slice(1));let q=1,lt=0,slow=0,drag=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dirty=3,pr=1,tpr=1;
-const views={front:[0,.31,1,1.47],lid:[.42,.98,.66,2.55],back:[Math.PI-.42+0,.30,1,1.47]};
+const V={y:0,e:.31,ty:0,te:.31,d:1,td:1,cy:1.47,tcy:1.47};let q=1,lt=0,slow=0,drag=null,rolig=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=!rolig&&!!o.sving,sett=false,t0=0,dirty=3,pr=1,tpr=1;
+const views={front:[0,.31,1,1.47],lid:[.42,1.08,o.papir?.66:.95,o.papir?2.55:1.5],back:[Math.PI-.42+0,.30,1,1.47]};
 const go=n=>{const v=views[n];auto=false;let y=v[0];y+=Math.round((V.ty-y)/(2*Math.PI))*2*Math.PI;[V.ty,V.te,V.td,V.tcy]=[y,v[1],v[2],v[3]];dirty=3};
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));const pb=document.getElementById('p');pb.onclick=()=>{tpr=tpr?0:1;pb.setAttribute('aria-pressed',!!tpr);dirty=3};
-cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,V.ty,V.te];auto=false;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;V.ty=drag[2]+(e.clientX-drag[0])*.0085;V.te=Math.min(1.25,Math.max(.05,drag[3]+(e.clientY-drag[1])*.004));dirty=3};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,V.ty,V.te];auto=false;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;V.ty=drag[2]+(e.clientX-drag[0])*.0085;if(e.pointerType!=='touch'||o.papir)V.te=Math.min(1.25,Math.max(.05,drag[3]+(e.clientY-drag[1])*.004));dirty=3};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 cv.onkeydown=e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(!k)return;e.preventDefault();auto=false;V.ty+=k[0];V.te=Math.min(1.25,Math.max(.05,V.te+k[1]));dirty=3};
 function size(){const d0=Math.min(2,devicePixelRatio||1),dpr=Math.max(Math.min(1,d0),d0*q),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(rt&&rt.width==w&&rt.height==h)return;R.setSize(w,h,false);rt&&rt.dispose();rt=new T.WebGLRenderTarget(w,h,{count:2,samples:4,type:T.HalfFloatType});rt.textures[1].minFilter=rt.textures[1].magFilter=T.LinearFilter;post.uniforms.A.value=rt.textures[0];post.uniforms.I.value=rt.textures[1];post.uniforms.res.value.set(w,h);cam.aspect=w/h;dirty=3}
 const X=new T.Vector3;let mvd=0;const AX=new T.Vector3;
 function draw(){J.rotation.y=V.y;const D=24.2*V.d*Math.max(1,.75/cam.aspect);cam.position.set(0,V.cy+D*Math.sin(V.e),D*Math.cos(V.e));cam.lookAt(0,V.cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();X.set(0,1,0).transformDirection(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.up.value.copy(X));AX.set(0,3.05,0).applyMatrix4(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.axis.value.copy(AX));post.uniforms.trykk.value=pr;R.setRenderTarget(rt);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(PS,PC)}
-window.shot=(y,e,d,cy,p=1)=>{auto=false;Object.assign(V,{y,ty:y,e,te:e,d,td:d,cy,tcy:cy});pr=tpr=p;size();draw()};
 new ResizeObserver(()=>dirty=3).observe(cv);
-function loopF(t){const ms=t-lt;lt=t;if(mvd&&ms<400){slow=slow*.9+(ms>30?1:0)*.1;if(slow>.75&&q>.55){q*=.8;slow=0}}size();if(auto)V.ty=.42*Math.sin((t-t0)/2600);const k=.11;let mv=0;for(const[a,b]of[['y','ty'],['e','te'],['d','td'],['cy','tcy']]){const f=(V[b]-V[a]);mv+=Math.abs(f);V[a]+=f*k}const f=tpr-pr;mv+=Math.abs(f);pr+=f*.12;if(auto||mv>.0008||dirty>0){draw();dirty--;mvd=1}else mvd=0;requestAnimationFrame(loopF)}
-if(!window.STILL)requestAnimationFrame(loopF);document.body.dataset.ready=1;})().catch(e=>{document.body.dataset.ready='err '+e;document.getElementById('m').textContent='This browser could not start the 3D view.'});
+new IntersectionObserver(l=>{sett=l[l.length-1].isIntersecting;if(sett){dirty=3;if(!gaar){gaar=1;lt=0;requestAnimationFrame(loopF)}}},{rootMargin:'80px'}).observe(cv);let gaar=0;
+function loopF(t){if(!sett||borte){gaar=0;return}const ms=t-lt;lt=t;if(mvd&&ms<400){slow=slow*.9+(ms>30?1:0)*.1;if(slow>.75&&q>.55){q*=.8;slow=0}}size();if(auto){t0=t0||t;const f=(t-t0)/(o.sving*1000);if(f>=1){auto=false;V.ty=0}else V.ty=.5*Math.sin(f*2*Math.PI)*Math.sin(f*Math.PI)}const k=rolig?1:.11;let mv=0;for(const[a,b]of[['y','ty'],['e','te'],['d','td'],['cy','tcy']]){const f=(V[b]-V[a]);mv+=Math.abs(f);V[a]=Math.abs(f)<.0006?V[b]:V[a]+f*k}const f=tpr-pr;mv+=Math.abs(f);pr+=f*(rolig?1:.12);if(auto||mv>0||dirty>0){draw();dirty--;mvd=1}else mvd=0;requestAnimationFrame(loopF)}
+let borte=false;cv.addEventListener('webglcontextlost',()=>{borte=true;o.skjult&&o.skjult()});
+size();draw();
+return{til:go,snu:r=>{auto=false;V.ty+=r;dirty=3},trykk:v=>{tpr=v?1:0;dirty=3},bilde:(y,e,d,cy,p=1)=>{auto=false;Object.assign(V,{y,ty:y,e,te:e,d,td:d,cy,tcy:cy});pr=tpr=p;size();draw();return cv.toDataURL('image/png')}};
+})();
+}
+window.NanGlass3D={mount};

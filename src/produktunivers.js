@@ -21,6 +21,7 @@
 import css from "./produktunivers.css";
 import { PRODUKTER, PAKKER } from "./produkter.js";
 import { skrike } from "./skrike.js";
+import { snu } from "./snu.js";
 import { TIMER } from "./timer.js";
 import { AAPNINGER, finalFrame, ryddLost } from "./aapninger.js";
 import { legg as leggPlate, byggLag } from "./plate.js";
@@ -34,6 +35,8 @@ import { heroFarger, luminans } from "./herofarge.js";
 export { aktiv };
 
 const scriptSrc = document.currentScript && document.currentScript.src;
+// code that belongs to this very bundle (the 3D jar) comes from the bundle's own commit, not from the art's
+const EGEN = () => (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : BASE());
 const BASE = () => window.NAN_PU_BASE || (scriptSrc ? scriptSrc.replace(/dist\/[^/]*$/, "") : "");
 const MOBIL = "(max-width: 767px)";
 const TABLET = "(min-width: 768px) and (max-width: 1199px)"; // same as in produktunivers.css
@@ -382,6 +385,7 @@ export function boot() {
   });
   // ornaments only on the universe's own spine (not on the template's sections, while a jar waits for its CMS item)
   if (spine === cfg) pynt(document, cfg, BASE());
+  try { snu(document, slug, EGEN()); } catch (e) { /* an extra: never stops the hero */ }
   return mountHero(hero, cfg, { reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
 }
 

@@ -8,11 +8,12 @@
     "carousel:del2": "node carousel/del2.js",
     "build:globus": "esbuild src/nottekart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/nottekart.min.js",
     "build:butikkart": "esbuild src/butikkart.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/butikkart.min.js",
-    "build:produkt": "esbuild src/produktunivers.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/produktunivers.min.js",
+    "build:produkt": "npm run build:glass3d && esbuild src/produktunivers.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/produktunivers.min.js",
     "build:klokke": "esbuild src/notteklokka-embed.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/notteklokka.min.js",
     "test:produkt": "node tools/produkt-test.js ${OUT:-/tmp/pu}",
     "build:film": "esbuild src/notteverdenfilm.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/notteverdenfilm.min.js",
-    "test:film": "node tools/film-test.js ${OUT:-/tmp/film}"
+    "test:film": "node tools/film-test.js ${OUT:-/tmp/film}",
+    "build:glass3d": "esbuild src/glass3d.js --bundle --minify --format=iife --target=es2020 --outfile=dist/glass3d.min.js && node tools/glass3d-sri.js"
   },
   "repository": {
     "type": "git",
@@ -32,6 +33,7 @@
     "d3-geo": "^3.1.1",
     "esbuild": "^0.24.0",
     "gsap": "^3.12.5",
+    "three": "^0.188.0",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

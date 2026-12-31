@@ -300,3 +300,21 @@ html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-s
   html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment { width: auto; margin-left: 10px !important; }
   html body .section-produkt-hero.nan-pu ~ .section-produkt-smak.section-produkt-smak .produkt-moment:nth-child(2) { margin-left: 28px !important; }
 }
+
+/* «Snu på glasset» (src/snu.js): the jar in 3D, standing straight on the page */
+.nan-snu{padding:3.4rem 2.1rem 1rem;overflow:clip}
+.nan-snu_rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-inline:auto}
+.nan-snu_scene{position:relative;width:100%;max-width:560px;aspect-ratio:3/4;justify-self:center}
+.nan-snu_bilde,.nan-snu_lerret{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.nan-snu_bilde{object-fit:contain}
+.nan-snu--paa .nan-snu_bilde{visibility:hidden}
+.nan-snu_lerret{opacity:0;touch-action:pan-y;cursor:grab;outline:0;border-radius:1.6rem;-webkit-user-select:none;user-select:none}
+.nan-snu--paa .nan-snu_lerret{opacity:1}
+.nan-snu_lerret:active{cursor:grabbing}
+.nan-snu_lerret:focus-visible,.nan-snu_knapp:focus-visible{outline:3px solid #663010;outline-offset:3px}
+.nan-snu_knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem;min-height:46px}
+.nan-snu_knapper[hidden]{display:flex;visibility:hidden}
+.nan-snu_knapp{min-height:46px;padding:9px 20px;border:2px solid #1b1108;border-radius:99px;background:#fffcfb;color:#1b1108;font:700 16px/1.3 "Dmsans Variablefont Opsz Wght","DM Sans",Arial,sans-serif;cursor:pointer;box-shadow:3px 3px 0 #1b1108}
+.nan-snu_knapp:hover{background:#ffe4d4}
+.nan-snu_knapp:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1108}
+@media (max-width:767px){.nan-snu{padding:2.4rem 1.3rem .5rem}.nan-snu_rad{grid-template-columns:minmax(0,1fr);gap:20px}.nan-snu_scene{max-width:400px}.nan-snu_knapper{gap:8px}.nan-snu_knapp{padding-inline:15px}}
