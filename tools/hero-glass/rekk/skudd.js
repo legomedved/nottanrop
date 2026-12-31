@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');const D=process.env.ARBEID+'/';
+(async()=>{const b=await chromium.launch(),e=[];const st=p=>p.evaluate(()=>JSON.stringify(__p()));
+const ny=async(o)=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',x=>e.push(x.message));p.on('requestfailed',r=>e.push(r.url()));await p.goto('file://'+D+'skisse2/index.html');await p.waitForFunction(()=>__p().klar);return p};
+await Promise.all([
+(async()=>{const p=await ny({viewport:{width:1440,height:900}});await p.screenshot({path:D+'t-d0.png'});await p.hover('.ta');await p.waitForTimeout(520);await p.screenshot({path:D+'t-d1.png'});console.log('mid',await st(p));await p.waitForTimeout(1700);await p.screenshot({path:D+'t-d2.png'});console.log('hover end',await st(p));await p.mouse.move(5,890);await p.waitForTimeout(1500);console.log('left',await st(p),'sw',await p.evaluate(()=>document.documentElement.scrollWidth));
+ await p.focus('.ta');await p.keyboard.press('Enter');await p.waitForTimeout(1900);console.log('enter',await st(p));await p.keyboard.press('Escape');await p.waitForTimeout(1500);console.log('esc',await st(p))})(),
+(async()=>{const p=await ny({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true});await p.screenshot({path:D+'t-m0.png'});await p.tap('.ta');await p.waitForTimeout(2200);await p.screenshot({path:D+'t-m2.png'});console.log('tap',await st(p));await p.tap('.ta');await p.waitForTimeout(1600);console.log('tap2',await st(p),'sw',await p.evaluate(()=>document.documentElement.scrollWidth))})(),
+(async()=>{const p=await ny({viewport:{width:1440,height:900},reducedMotion:'reduce'});await p.hover('.ta');await p.waitForTimeout(60);console.log('reduced',await st(p));await p.mouse.move(5,890);await p.waitForTimeout(60);console.log('reduced off',await st(p))})()]);
+console.log('errors',e);await b.close()})()

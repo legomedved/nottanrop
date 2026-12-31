@@ -21,3 +21,16 @@ carousel/out/
 docs/produktunivers/*.jpg
 docs/produktunivers/*.png
 docs/notteverden-film/
+art/etiketter-v8/out/*.png
+art/etiketter-v8/out/skisse/*.png
+docs/merkevaremanual/fonts/
+docs/merkevaremanual/*/fonts/
+art/etiketter-v8/out/utkast/*.png
+
+# moved to Google Drive 28.12.2026 («& nan - Nøttanrop» / «Kunstprøver fra repoet»): label proofs, shelf-test PDF
+# and v8 renders. Renders regenerate with art/etiketter-v8/etiketter.js. Keeps the repo under jsDelivr's 50 MB limit.
+art/etiketter-v8/out/
+art/etiketter-v8/print/
+art/etiketter-v8/proof-*.jpg
+art/etiketter-v8/scener/
+__pycache__/

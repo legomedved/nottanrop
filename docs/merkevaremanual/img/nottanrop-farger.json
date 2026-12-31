@@ -1,0 +1,112 @@
+{
+ "kilde": "Webflow-stilarket til nottanrop-staging, lest 16.12.2026",
+ "palett": {
+  "brown": {
+   "lightest": "#eeebe8",
+   "lighter": "#f5e0c6",
+   "light": "#c49a6c",
+   "base": "#5a3a1c",
+   "dark": "#482e16",
+   "darker": "#24170b",
+   "darkest": "#1b1108"
+  },
+  "green": {
+   "white": "#fcfffe",
+   "lightest": "#f8fcfb",
+   "lighter": "#f2faf7",
+   "light": "#d1ede5",
+   "base": "#bee6db",
+   "dark": "#98b8af",
+   "darker": "#4c5c57",
+   "darkest": "#394541"
+  },
+  "grey": {
+   "lightest": "#fefefd",
+   "lighter": "#fefdfc",
+   "light": "#fcf9f6",
+   "base": "#fbf7f3",
+   "dark": "#c8c5c2",
+   "darker": "#646261",
+   "darkest": "#4b4a48"
+  },
+  "jordbaer": {
+   "white": "#fefafb",
+   "lightest": "#fcecef",
+   "lighter": "#f9dae1",
+   "light": "#eb849a",
+   "base": "#e2506e",
+   "dark": "#b54058",
+   "darker": "#5a202c",
+   "darkest": "#441821"
+  },
+  "mango": {
+   "white": "#fffdf9",
+   "lightest": "#fff6e8",
+   "lighter": "#ffeed3",
+   "light": "#ffc86d",
+   "base": "#ffb02e",
+   "dark": "#cc8d25",
+   "darker": "#664612",
+   "darkest": "#4c350e"
+  },
+  "matcha": {
+   "white": "#fbfcf9",
+   "lightest": "#f1f5e9",
+   "lighter": "#e4ebd4",
+   "light": "#a5be70",
+   "base": "#7fa233",
+   "dark": "#668229",
+   "darker": "#334114",
+   "darkest": "#26310f"
+  },
+  "neutral": {
+   "lightest": "#f2f2f2",
+   "lighter": "#e5e5e5",
+   "light": "#b6b4b3",
+   "base": "#868280",
+   "dark": "#55504d",
+   "darker": "#251e1b",
+   "darkest": "#0d0602"
+  },
+  "orange": {
+   "white": "#fffcfb",
+   "lightest": "#fff1e9",
+   "lighter": "#ffe4d4",
+   "light": "#ffa169",
+   "base": "#ff7a2a",
+   "dark": "#cc6121",
+   "darker": "#663010",
+   "darkest": "#4c240c"
+  },
+  "pistasj": {
+   "white": "#fdfdfb",
+   "lightest": "#f7f8ef",
+   "lighter": "#f0f1e1",
+   "light": "#cdd29a",
+   "base": "#b8be6e",
+   "dark": "#939858",
+   "darker": "#4a4c2c",
+   "darkest": "#373921"
+  },
+  "red": {
+   "white": "#fcf7f7",
+   "lightest": "#fcebea",
+   "lighter": "#f9d8d5",
+   "light": "#ea766c",
+   "base": "#e23c2e",
+   "dark": "#b43024",
+   "darker": "#5a1812",
+   "darkest": "#43120d"
+  },
+  "solbaer": {
+   "white": "#fbf9fa",
+   "lightest": "#f0e8ee",
+   "lighter": "#e3d3df",
+   "light": "#a26d95",
+   "base": "#7a2e68",
+   "dark": "#622553",
+   "darker": "#31122a",
+   "darkest": "#250e1f"
+  }
+ }
+}

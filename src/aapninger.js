@@ -22,53 +22,50 @@ export function ryddLost(stage) {
 
 function el(cls, parent) { const n = document.createElement("div"); n.className = cls; parent.appendChild(n); return n; }
 
-/* «agner» (Mandelykke): roasted almonds tumble in from above, on the upper-left (light) side, and land by the jar; their skins and
-   chaff lift away to the upper right; the almonds go into the jar; the Nesodden plate slides into register
-   over California; Helt Nøtta flies in with his parcel. Returns a paused timeline: call .play(). */
-function agner(stage, layers, cfg, opts) {
-  const gsap = window.gsap;
-  const W = stage.clientWidth, H = stage.clientHeight;
-  const jar = layers.glass.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-  const jx = jar.left - sr.left + jar.width / 2, jy = jar.top - sr.top + jar.height * 0.35;
-  const size = Math.max(28, Math.min(64, W * 0.04));
-  const rest = hvile(cfg).fjordplate || [0, 0];
-  const tl = gsap.timeline({ paused: true, onComplete: () => { ryddLost(stage); finalFrame(layers, cfg); } });
+/* «sprang» (Mandelykke, 30 Dec): Helt Nøtta leaps in from the right, the jar already in his hand, lands on the table with a small
+   squash and stands tall; then five roasted almonds tumble from the upper left (the light side) into the jar, and their
+   skins and chaff lift away to the upper right. He is one layer (heltnotta), his shadow another (skygge).
+   opts.ferdig is called when he stands still. Returns a paused timeline: call .play(). */
+function sprang(stage, layers, cfg, opts) {
+  const gsap = window.gsap, fig = layers.heltnotta, skygge = layers.skygge, plate = fig.parentNode;
+  const W = stage.clientWidth, H = stage.clientHeight, FLY = 0.65;
+  const tl = gsap.timeline({ paused: true, onComplete: () => { ryddLost(stage); finalFrame(layers, cfg); if (opts.ferdig) opts.ferdig(); } });
+  // the arc, in % of his own box: t 0 = outside the right edge, 1 = on his feet
+  const bue = (t) => ({ xPercent: 103 * (1 - t), yPercent: -28 * Math.sin(Math.PI * (0.36 + 0.64 * t)), rotation: -10 * (1 - t),
+    scaleX: 1 + 0.04 * Math.sin(Math.PI * t), scaleY: 1 - 0.03 * Math.sin(Math.PI * t) });
+  const naa = { t: 0 };
+  gsap.set(fig, { transformOrigin: "60% 96%", opacity: 0, ...bue(0) });
+  gsap.set(skygge, { opacity: 0 });
+  tl.set(fig, { opacity: 1 }, 0.1)
+    .to(naa, { t: 1, duration: FLY, ease: "none", onUpdate: () => gsap.set(fig, bue(naa.t)) }, 0.1)
+    .to(skygge, { opacity: 1, duration: 0.14, ease: "none" }, FLY)
+    .to(fig, { scaleX: 1.05, scaleY: 0.9, duration: 0.12, ease: "power2.out" }, 0.1 + FLY)
+    .to(fig, { scaleX: 0.988, scaleY: 1.018, duration: 0.27, ease: "power2.inOut" }, 0.22 + FLY)
+    .to(fig, { scaleX: 1, scaleY: 1, duration: 0.2, ease: "power1.inOut" }, 0.49 + FLY);
 
-  // start state: plates apart, hero outside the window, jar settling
-  gsap.set(layers.fjordplate, { x: rest[0] + 14, y: rest[1] - 10 });
-  gsap.set(layers.heltnotta, { x: -W * 0.3, y: H * 0.04, opacity: 0 });
-  gsap.set(layers.glass, { y: 8, scale: 0.97, transformOrigin: "50% 100%" });
-  tl.to(layers.glass, { y: 0, scale: 1, duration: 0.6, ease: "back.out(2)" }, 0.1);
-
-  const N = 5;
+  // the jar's place, from the hand-over's own numbers (% of the plate)
+  const r = cfg.rekk[opts.crop].rent;
+  const jx = plate.offsetLeft + (r[0] + r[2] * 0.45) / 100 * plate.offsetWidth, jy = plate.offsetTop + (r[1] + r[3] * 0.12) / 100 * plate.offsetHeight;
+  const size = Math.max(24, Math.min(50, W * 0.03)), N = 5;
   for (let i = 0; i < N; i++) {
-    const m = el("nan-pu-mandel", stage);
+    const m = el("nan-pu-mandel", stage), at = 0.75 + i * 0.11, fly = 0.6;
     m.style.cssText = `width:${size}px;height:${size}px;background-image:url(${opts.base}assets/nan-ill-mandel-160.webp)`;
-    const lx = jx + (i - (N - 1) / 2) * size * 0.9, ly = jy + size * (0.4 + (i % 2) * 0.5);
-    // from above, on the light side of the jar (upper left), never across the title
-    const sx = jx - W * (0.12 + i * 0.03), sy = -size * (2 + i * 0.8);
-    const at = 0.15 + i * 0.12, fly = 0.85;
-    gsap.set(m, { x: sx, y: sy, rotation: -160 - i * 30 });
-    tl.to(m, { x: lx - size / 2, duration: fly, ease: "power1.in" }, at)
-      .to(m, { y: ly - size / 2, rotation: 10 * (i - 2), duration: fly, ease: "power2.in" }, at)
-      // the skins lift off: three flakes of chaff each, drifting up and to the right
+    gsap.set(m, { x: jx - size * (3 + i * 0.8), y: -size * (1.5 + i * 0.5), rotation: -160 - i * 30 });
+    tl.to(m, { x: jx - size / 2, duration: fly, ease: "power1.in" }, at)
+      .to(m, { y: jy - size * 0.9, rotation: 10 * (i - 2), duration: fly, ease: "power2.in" }, at)
       .add(() => {
         for (let k = 0; k < 3; k++) {
-          const a = el("nan-pu-agn", stage), w = size * (0.5 + Math.random() * 0.3);
+          const a = el("nan-pu-agn", stage), w = size * (0.35 + Math.random() * 0.25);
           a.style.cssText = `width:${w}px;height:${w * 0.62}px`;
-          gsap.set(a, { x: lx - w / 2, y: ly - w / 2, rotation: Math.random() * 180 });
-          gsap.to(a, { x: lx + W * (0.12 + Math.random() * 0.22), y: ly - H * (0.3 + Math.random() * 0.3), rotation: "+=" + (200 + Math.random() * 260),
-            opacity: 0, duration: 1.1 + Math.random() * 0.4, ease: "power1.out", onComplete: () => a.remove() });
+          gsap.set(a, { x: jx - w / 2, y: jy - size * 0.6, rotation: Math.random() * 180 });
+          gsap.to(a, { x: jx + W * (0.05 + Math.random() * 0.16), y: jy - H * (0.12 + Math.random() * 0.22), rotation: "+=" + (200 + Math.random() * 260),
+            opacity: 0, duration: 0.9 + Math.random() * 0.4, ease: "power1.out", onComplete: () => a.remove() });
         }
       }, at + fly)
-      // the almond goes into the jar
-      .to(m, { x: jx - size / 2, y: jy - size / 2, scale: 0.3, opacity: 0, duration: 0.45, ease: "power2.in", onComplete: () => m.remove() }, at + fly + 0.12);
+      .to(m, { y: jy, scale: 0.3, opacity: 0, duration: 0.16, ease: "power1.in", onComplete: () => m.remove() }, at + fly);
   }
-
-  // the two places register into one picture
-  tl.to(layers.fjordplate, { x: rest[0], y: rest[1], duration: 0.7, ease: "back.out(2.4)" }, 1.55)
-    .to(layers.heltnotta, { x: 0, y: 0, opacity: 1, duration: 1.1, ease: "power2.out" }, 1.75);
+  tl.to({}, { duration: 1.3 }, 0.75 + (N - 1) * 0.11 + 0.76); // the last chaff
   return tl;
 }
 
-export const AAPNINGER = { agner };
+export const AAPNINGER = { sprang };

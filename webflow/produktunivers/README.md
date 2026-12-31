@@ -25,7 +25,10 @@ never the subject (Lego, spec section 2; this overrides the codex's older propos
    `src/timer.js`), `lys`, `aksent`, the opening, and the hero's `format`, `fokus` and layers per crop.
 2. Hero art: `assets/produktunivers/<slug>/nan-hero-<slug>-<layer>-<crop>.webp`, drawn to the art direction
    (printed comic, about 1965, brand inks, light from the upper left). Keep the text's sky clear. Mobile layers
-   under about 350 KB in all.
+   under about 350 KB in all. On desktop the art is cover-fitted into a stage about 1.4:1 on a laptop (the hero is as
+   tall as its text column), and the text column takes the left third down to the links: draw the scene into the right
+   ~55 % with bare wall on the left, anchor it with `fokus` x 100, and check 1280, 1440 and 1920 on staging, not only the
+   prototype (its hero is shorter). `himmel` sets the hero's background colour behind the art.
 3. The world band (`prosess`) takes the jar's world colour (`--w-mid`). The ink turns cream on its own for a dark
    world; nothing to list.
 4. `npm run build:produkt`, then `node tools/produkt-test.js <out-dir>` against the prototype
@@ -40,8 +43,10 @@ never the subject (Lego, spec section 2; this overrides the codex's older propos
 3. In the product template's footer code, change the commit hash and the `integrity` of the `produktunivers.min.js`
    line. Keep the order: colour worlds, then produktunivers (not deferred), then produkt-hero (deferred).
 4. Publish to the **webflow.io subdomain only** (no custom domains).
-5. `node tools/produkt-test.js <out-dir> --url https://nottanrop-staging.webflow.io/produkt/<slug>`, and check another
-   jar's page is unchanged.
+5. `node tools/produkt-test.js <out-dir> --url https://nottanrop-staging.webflow.io/produkt/<slug> --slug <slug>`, and
+   check another jar's page is unchanged. Until the jar's Produktunivers item is published, the page keeps the
+   template's own sections (`UTEN_UNIVERS`: hero, ingredienser, historie) and the test checks that fallback instead of
+   the spine.
 
 ## 4. Live (only on Lego's yes)
 

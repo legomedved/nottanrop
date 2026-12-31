@@ -154,8 +154,8 @@
       "vits": "Henger utenpå sin egen falske frukt. Ingen skam i det.",
       "produkter": [
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær"
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær"
       ],
       "vaare": {
         "land": "Vietnam",
@@ -238,8 +238,8 @@
       "vits": "I samme kategori som oliven. Det har ingen fortalt den.",
       "produkter": [
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær"
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær"
       ],
       "vaare": {
         "land": "Sri Lanka",
@@ -438,7 +438,7 @@
       "historie": "Zen-munken Eisai tok med seg te og pulverte fra Kina til Japan i 1191. Teplantene skygges i uker før høsting, som gir den dype grønnfargen.",
       "vits": "Den mest zen ingrediensen vi har. Den bryr seg ikke om at den er på et nøttekart.",
       "produkter": [
-        "Cashewdrøm med matcha"
+        "Cashewdrøm Matcha"
       ],
       "vaare": {
         "land": "Japan",
@@ -490,7 +490,7 @@
       "historie": "En krysning av en nordamerikansk og en chilensk art. Den oppstod i Bretagne rundt 1750.",
       "vits": "Halvt chilensk, halvt nordamerikansk, født i Bretagne, dyrket i Slovakia, pakket i Tsjekkia. Mer reist enn oss.",
       "produkter": [
-        "Cashewdrøm med jordbær"
+        "Cashewdrøm Jordbær"
       ],
       "vaare": {
         "land": "Slovakia",
@@ -1109,8 +1109,8 @@
       "produkter": [
         "Sunntella",
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær",
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær",
         "Pistasjel"
       ],
       "vaare": {
@@ -1234,8 +1234,8 @@
         "Mandelykke",
         "Sunntella",
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær",
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær",
         "Pistasjel"
       ],
       "vaare": {
@@ -1512,8 +1512,8 @@
       "i": [
         "Sunntella",
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær",
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær",
         "Pistasjel"
       ],
       "vaare": {
@@ -1532,8 +1532,8 @@
       "navn": "Cashew",
       "i": [
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær"
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær"
       ],
       "vaare": {
         "land": "Vietnam",
@@ -1551,8 +1551,8 @@
       "navn": "Kokos",
       "i": [
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær"
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær"
       ],
       "vaare": {
         "land": "Sri Lanka",
@@ -1569,7 +1569,7 @@
       "id": "matcha",
       "navn": "Matcha",
       "i": [
-        "Cashewdrøm med matcha"
+        "Cashewdrøm Matcha"
       ],
       "vaare": {
         "land": "Japan",
@@ -1585,7 +1585,7 @@
       "id": "jordbaer",
       "navn": "Jordbær",
       "i": [
-        "Cashewdrøm med jordbær"
+        "Cashewdrøm Jordbær"
       ],
       "vaare": {
         "land": "Slovakia",
@@ -1656,8 +1656,8 @@
         "Mandelykke",
         "Sunntella",
         "Cashewdrøm",
-        "Cashewdrøm med matcha",
-        "Cashewdrøm med jordbær",
+        "Cashewdrøm Matcha",
+        "Cashewdrøm Jordbær",
         "Pistasjel"
       ],
       "vaare": {

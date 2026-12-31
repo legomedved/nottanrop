@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Jordbær hero sketches</title>
+<meta name="claude:search" content="Playable sketch of the Cashewdrøm Jordbær product hero. Hover, tap or tab to the jar and Helt Nøtta hands it over in fifteen drawings, his cape turns strawberry and the print dissolves into the clean jar. Shows the real 230 g label.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,700,100&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fbf7f3;color:#1b1108;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h2{font:700 34px/1.05 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;margin:0 0 20px}
+.hero{position:relative;height:min(92svh,940px);min-height:540px;overflow:hidden;background:#98b3a2}
+.plate,.lag{position:absolute}.lag{display:block}.rom{inset:0;width:100%;height:100%}
+.ta{position:absolute;border:0;background:none;cursor:pointer;padding:0;border-radius:16px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ta:focus-visible,.spill:focus-visible{outline:3px solid #1b1108;outline-offset:3px;box-shadow:0 0 0 3px #fbf7f3}
+.tekst{position:absolute;z-index:8;left:max(24px,4vw);top:16%;width:34%;pointer-events:none}
+.tekst b{display:block;font:700 clamp(38px,5vw,68px)/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;color:#5a202c}
+.tekst p{margin:14px 0 20px;font-size:18px;max-width:26em}
+.str{display:inline-block;border:2px solid #1b1108;border-radius:22px;padding:9px 16px;font-weight:600}
+.kjop{display:inline-block;background:#5a202c;color:#fefafb;font-weight:700;padding:14px 24px;border-radius:6px;margin-left:8px}
+.om{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:24px;max-width:1240px;margin:auto}.om p{margin:0;font-size:18px;flex:1 1 320px;max-width:44em}
+.spill{font:600 16px "DM Sans",sans-serif;min-height:46px;padding:0 20px;border-radius:23px;border:0;background:#5a202c;color:#fefafb;cursor:pointer}
+.lapp{background:#f9dae1;padding:44px 24px}.lapp>div{max-width:1100px;margin:auto}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:24px}.par figure{margin:0}.par img{display:block;width:100%;height:auto}.par figcaption{padding-top:10px}
+.lapp li{margin:6px 0}.lapp ul{margin:24px 0 0;padding-left:20px;max-width:44em}
+@media(min-width:701px){.scene{position:absolute;inset:0;overflow:hidden}}
+@media(max-width:700px){.hero{height:auto;min-height:0;background:#f9dae1}.scene{position:relative;height:min(56svh,500px);overflow:hidden}.tekst{position:static;width:auto;padding:24px}.par{grid-template-columns:1fr}.lapp{padding:32px 16px}}
+</style></head><body>
+<section class="hero"><div class="scene"><div class="plate"></div></div>
+<div class="tekst"><b>Cashewdrøm Jordbær</b><p>Cashew-kokoskrem med jordbær som smaker juli.</p><span class="str">230 g</span><span class="kjop">Legg i kurv</span></div></section>
+<div class="om"><p id="om"></p><button class="spill">Play it slowly</button></div>
+<section class="lapp"><div><h2>The label</h2><div class="par">
+<figure><img src="etikett-ekte.webp" width="1600" height="622" alt="The printed Cashewdrøm 230 g label in aqua"><figcaption>Your market label, Cashewdrøm 230 g, from Canva</figcaption></figure>
+<figure><img src="etikett.webp" width="1600" height="622" alt="The same label in strawberry, with the line med jordbær and a 10 percent strawberry seal"><figcaption>The Jordbær version made from it</figcaption></figure></div>
+<ul><li>Drips, heart, logo and lettering are the original artwork in strawberry ink.</li><li>Mine to confirm with you: the line «med jordbær» and the seal «10 % jordbær».</li><li>The barcode is left out, since it belongs to Cashewdrøm.</li></ul></div></section>
+<script>{
+const B={"desktop":{"ark":[60.283,40.141,13.021,22.604],"rent":[60.409,40.306,9.295,19.166],"kappe":[73.958,45.118,25.417,13.562],"fw":259,"fh":346},"mobil":{"ark":[16.111,59.246,27.46,17.706],"rent":[16.378,59.375,19.603,15.013],"kappe":[44.947,63.151,53.723,10.675],"fw":206,"fh":275}};
+const ANT=15,KOL=5,TID=[50,70,60,50,45,45,45,45,45,50,55,60,70,70,70];
+const scene=document.querySelector('.scene'),plate=scene.querySelector('.plate'),mq=matchMedia('(max-width:700px)'),ro=matchMedia('(prefers-reduced-motion:reduce)');
+const pos=b=>`left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;
+let knapp,I,C,bilde=0,sist=0,mål=0,kappe=0,rent=0,raf=0,forr=0,tempo=1,klar=false;
+// the halftone wave: 45° dots that swell from one side to the other; p 0 → nothing, 1 → all
+function rist(c,im,p){const x=c.getContext('2d'),w=c.width,h=c.height;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);if(p<=0)return;x.drawImage(im,0,0,w,h);if(p>=1)return;
+ const d=w/Math.max(26,c.clientWidth/8),R=d*.76,bølge=.55;x.globalCompositeOperation='destination-in';x.beginPath();
+ for(let j=0,y=0;y<h+d;y+=d/2,j++)for(let q=(j%2)*d/2;q<w+d;q+=d){const r=R*Math.min(1,Math.max(0,(p*(1+bølge)-q/w-.12*(y/h))/bølge));if(r>.3){x.moveTo(q+r,y);x.arc(q,y,r,0,7)}}x.fill()}
+function tegn(){const x=C.ark.getContext('2d'),k=B[bygd?'mobil':'desktop'];x.clearRect(0,0,k.fw,k.fh);if(bilde>0)x.drawImage(I.ark,bilde%KOL*k.fw,(bilde/KOL|0)*k.fh,k.fw,k.fh,0,0,k.fw,k.fh)}
+function steg(t){const dt=Math.min(50,t-(forr||t))*tempo;forr=t;let igjen=false;
+ const kp=Math.min(1,Math.max(0,kappe+(mål?dt/850:-dt/650)));if(kp!==kappe){kappe=kp;rist(C.kappe,I.kappe,kappe);igjen=true}
+ // the clean jar comes last and leaves first
+ const r=mål?(bilde===ANT-1?Math.min(1,rent+dt/600):rent):Math.max(0,rent-dt/260);if(r!==rent){rent=r;rist(C.rent,I.rent,rent);igjen=true}
+ const vil=mål?ANT-1:0;if(bilde!==vil&&(mål||rent===0)){igjen=true;sist+=dt;const T=TID[bilde]*(mål?1:.75);if(sist>=T){sist=0;bilde+=mål?1:-1;tegn()}}
+ if(igjen||(mål&&(bilde<ANT-1||rent<1||kappe<1))||(!mål&&(bilde||rent||kappe)))raf=requestAnimationFrame(steg);else{raf=0;forr=0;tempo=1}}
+function sett(v){mål=v?1:0;knapp.setAttribute('aria-pressed',!!v);if(!klar)return;
+ if(ro.matches){bilde=v?ANT-1:0;rent=kappe=v?1:0;tegn();rist(C.rent,I.rent,rent);rist(C.kappe,I.kappe,kappe);return}
+ if(!raf)raf=requestAnimationFrame(steg)}
+function last(s){const f=n=>{const i=new Image;i.src=`${n}-${s}.avif`;return i.decode().then(()=>i)};
+ return Promise.all(['ark','kappe','rent'].map(f)).then(([ark,kappe,rent])=>({ark,kappe,rent}))}
+let bygd=null;
+function bygg(){const m=bygd=mq.matches,b=B[m?'mobil':'desktop'],s=m?'m':'d';cancelAnimationFrame(raf);raf=forr=bilde=rent=kappe=mål=0;klar=false;
+ plate.innerHTML=`<img class="lag rom" src="rom-${s}.avif" alt="Midtsommer på Nesoddferja: Helt Nøtta holder et glass Cashewdrøm Jordbær."><canvas class="lag kappe" style="${pos(b.kappe)}"></canvas><canvas class="lag ark" width="${b.fw}" height="${b.fh}" style="${pos(b.ark)}"></canvas><canvas class="lag rent" style="${pos(b.rent)}"></canvas>
+ <button class="ta" aria-pressed="false" aria-label="Be Helt Nøtta rekke deg glasset" style="left:${b.ark[0]}%;top:${b.ark[1]}%;width:${b.kappe[0]+b.kappe[2]*.98-b.ark[0]}%;height:${b.ark[3]}%"></button>`;
+ C={kappe:plate.querySelector('.kappe'),ark:plate.querySelector('.ark'),rent:plate.querySelector('.rent')};knapp=plate.querySelector('.ta');
+ const rom=plate.querySelector('.rom');rom.decode().catch(()=>{}).then(()=>last(s)).then(i=>{if(bygd!==m||!plate.contains(rom))return;I=i;for(const n of['kappe','rent']){C[n].width=i[n].naturalWidth;C[n].height=i[n].naturalHeight}klar=true;document.documentElement.dataset.klar=s;if(mål)sett(true)});
+ let mus=false,fest=false;
+ knapp.addEventListener('pointerenter',x=>{if(x.pointerType==='mouse'){mus=true;sett(true)}});
+ knapp.addEventListener('pointerleave',x=>{if(x.pointerType==='mouse'){mus=false;if(!fest)sett(false)}});
+ knapp.addEventListener('click',()=>{if(mus)return;fest=!mål;sett(fest)});
+ knapp.addEventListener('keydown',x=>{if(x.key==='Escape'){fest=false;sett(false)}});
+ knapp.addEventListener('blur',()=>{if(!mus){fest=false;sett(false)}});legg()}
+function legg(){const m=bygd,F=m?752/1555:1600/1229,W=scene.clientWidth,H=scene.clientHeight,w=Math.max(W,H*F),h=w/F;plate.style.cssText=`width:${w}px;height:${h}px;left:${(W-w)*(m?.5:1)}px;top:${H-h}px`}
+document.getElementById('om').textContent=(matchMedia('(hover:hover)').matches?'Point at Helt Nøtta, or tab to him and press Enter.':'Tap Helt Nøtta; tap again and he takes it back.')+' He hands you the jar, the cape catches the flavour, and the print dissolves into the real glass.';
+document.querySelector('.spill').onclick=()=>{scene.scrollIntoView({block:'nearest',behavior:ro.matches?'auto':'smooth'});tempo=.35;sett(true);setTimeout(()=>{tempo=.6;sett(false)},6200)};
+globalThis.__p=()=>({bilde,rent,kappe,mål,klar});
+// the shape follows the picture that is loaded; the format is read from the size, never from a signal that may not come
+const passe=()=>{if(mq.matches!==bygd)bygg();else legg()};
+mq.addEventListener('change',passe);addEventListener('resize',passe);new ResizeObserver(passe).observe(scene);bygg();
+}</script></body></html>

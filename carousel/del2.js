@@ -15,7 +15,7 @@ const { H, data, HOME, art, km, ACCENT, fontCSS, BASE_CSS, routeShots, exportSli
 const ING = data.ingredienser;
 const PRODUKT = {
   "Mandelykke": ACCENT.orange, "Sunntella": ACCENT.red, "Cashewdrøm": ACCENT.green,
-  "Cashewdrøm med matcha": ACCENT.matcha, "Cashewdrøm med jordbær": ACCENT.jordbaer, "Pistasjkrem": ACCENT.pistasj,
+  "Cashewdrøm med matcha": ACCENT.matcha, "Cashewdrøm med jordbær": ACCENT.jordbaer, "Cashewdrøm Matcha": ACCENT.matcha, "Cashewdrøm Jordbær": ACCENT.jordbaer, "Pistasjkrem": ACCENT.pistasj,
 };
 const TOTAL = ING.length + 2;
 const CONFIRMED = ING.filter((x) => x.vaare).length;
