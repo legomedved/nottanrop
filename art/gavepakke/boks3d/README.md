@@ -12,3 +12,5 @@ box part of `../skrike/lag.py` make the older, flat box: running them writes ove
 - The jars come from `../glass/*.webp`, wrapped on turned glass. New label or weight: change it there and run the last two lines.
 - Measures are those of `../boks.js` (from Lego's photos). **Assumed, not checked against the photos:** the depth of the box, the side
   panels, the gable folds, the inner liner round the windows and the shape of the gold bow.
+- The ribbon (Lego, 31 Dec 2026): «the real ribbon is unicolor with no stripes on the sides, its very vibrant orange». So: one orange, no crease lines
+  or hatching on it, and it lies on top of the card with its own shadow. Keep the loop's lower edge clear of the roof in `modell.py`.

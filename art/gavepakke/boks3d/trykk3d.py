@@ -17,18 +17,22 @@ gr=c.mean(-1,keepdims=True); c=c*(1-papp)+(gr+(c-gr)*.80)*np.array([.985,.968,.9
 u=(xx/W-.5)*.8+(yy/H-.5)*.75; c=c*(1.05-.17*np.clip(u+.25,0,1)[...,None]*np.array([.9,1,1.1]))                 # the light falls off away from the sun
 c=c*(1+.035*stoy(45*k)[...,None])
 # --- hatching: fine engraved lines on the slant, thicker the darker it is, crossed in the deepest shade; the labels stay clean
-kart=np.maximum(papp[...,0],stoff(.75)*.8); v=stoy(26*k)*1.3*k; pit=7.4*k
+R=stoff(.75).clip(0,1)                                                       # the ribbon: one clear orange, edge to edge, lying on top of the card
+flytt=lambda dx,dy,s:G(cv2.warpAffine(R,np.float32([[1,0,dx*k],[0,1,dy*k]]),(W,H)),s*k)
+sk=np.maximum(flytt(5,8,3)*.50,flytt(12,20,9)*.42)*(1-R)*(B>.9); c=c*(1-sk[...,None]*np.array([.85,1,1.1]))
+lr=G(lum*R,5*k)/np.maximum(G(R,5*k),1e-3); mid=np.median(lum[R>.9]); sats=np.clip(1+(lr/mid-1)*.60,.80,1.10)[...,None]; c=c*(1-R[...,None])+(np.array([255,116,30])/255*sats).clip(0,1)*R[...,None]
+kart=papp[...,0]*(1-R); v=stoy(26*k)*1.3*k; pit=7.4*k
 strek=lambda A,B,t:np.clip((t-np.abs(((A*xx+B*yy+v)/pit)%1-.5)*2)*pit/2/1.1/k+.5,0,1)*(t>.03)
 t1=np.clip((.66-lum)*1.25,0,.60)*(.8+.2*stoy(9*k).clip(-1,1)); t2=np.clip((.40-lum)*1.4,0,.45)
 ink=np.array([52,31,17])/255; h=np.maximum(strek(.55,.835,t1),strek(-.62,.785,t2))*kart*.46; c=c*(1-h[...,None])+ink*h[...,None]
 # --- light catches every raised edge on the side towards the sun
-indre=np.maximum(del_,kne); lyskant=G(np.roll(indre,(round(4*k),round(4*k)),(0,1)),1.3*k)*(lum>.42)*kart*.30; c=c+(1-c)*lyskant[...,None]*np.array([1,.86,.62])
+kne=kne*(cv2.dilate((R>.3).astype(np.uint8),np.ones((round(9*k)|1,)*2))==0); indre=np.maximum(del_,kne); lyskant=G(np.roll(indre,(round(4*k),round(4*k)),(0,1)),1.3*k)*(lum>.42)*kart*.30; c=c+(1-c)*lyskant[...,None]*np.array([1,.86,.62])
 # --- ink: outer line heavy, parts lighter, creases lightest; the line swells away from the sun and thins into it
 def linje(m,b0,b1):
     m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3))); d=cv2.distanceTransform(1-m,cv2.DIST_L2,5); tykk=G(np.clip((.62-lum)/.45,0,1),6*k); puls=stoy(20*k).clip(-1.6,1.6)*.17+stoy(3*k).clip(-2,2)*.05
     return np.clip((b0+(b1-b0)*tykk)*(1+puls)*k-d+.5,0,1)
 gul=G(np.abs(B-.5)<.1,2*k)
-bl=np.maximum.reduce([linje(ytre,.9,2.1)*.88,linje(del_,.25,1.35)*.80*(1-.55*gul),linje(kne,.05,.9)*.62*(1-.8*gul)]); al=np.maximum(a,linje(ytre,.9,2.1)*.9); rgb=np.where((a>.02)[...,None],c/np.maximum(1,1),ink); rgb=rgb*(1-bl[...,None])+ink*bl[...,None]
+bl=np.maximum.reduce([linje(ytre,.9,2.1)*.88,linje(del_,.25,1.35)*.80*(1-.55*gul)*(1-.45*R),linje(kne,.05,.9)*.62*(1-.8*gul)]); al=np.maximum(a,linje(ytre,.9,2.1)*.9); rgb=np.where((a>.02)[...,None],c/np.maximum(1,1),ink); rgb=rgb*(1-bl[...,None])+ink*bl[...,None]
 # --- crop to the frame the page has kept room for (900 x 683), the middle of the handle in the middle
 ys,xs=np.where(al>.5); y0,y1,x0,x1=ys.min()-2,ys.max()+3,xs.min()-2,xs.max()+3; w=max(x1-x0,(y1-y0)*900/683); hh=w*683/900; x0=(x0+x1)/2-w/2
 Mx=np.float32([[1,0,-x0],[0,1,-y0]]); st=(round(w),round(hh)); rgb=cv2.warpAffine(rgb.astype(np.float32),Mx,st,flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); al=cv2.warpAffine(al.astype(np.float32),Mx,st).clip(0,1); lum=cv2.warpAffine(lum,Mx,st)

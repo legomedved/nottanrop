@@ -111,14 +111,14 @@ def baand(navn,P,bredde,retning,m,t=.014,n=90,smal=None,bue=.0):
         for k in range(W): u=k/(W-1)*2-1; vs.append(p+d*u*b/2+nn*bue*(1-u*u)*b)
     fl=[(i*W+k,i*W+k+1,(i+1)*W+k+1,(i+1)*W+k) for i in range(L-1) for k in range(W-1)]
     o=ob(navn,vs,fl,m,lambda i:(i%W/(W-1),i//W/12),True); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=t; s.offset=0; return o
-OR=sateng('oransje','#f26a1c')
-zb=5.36; hoyde=lambda x:zb+.035*math.cos(x*.42); skr=lambda z:(z-H)/(RZ-H)*(RY-.05)-.05        # lies on the slope, under the handle
-baand('omkrets',[(x,skr(hoyde(x)),hoyde(x)) for x in (-4.05,-3,-1.8,-.6,.6,1.8,3,4.05)],.30,lambda s:(0,RY-.05,RZ-H),OR,.016,140,None,.015)
+OR=sateng('oransje','#ff7a2a')
+zb=5.36; hoyde=lambda x:zb+.035*math.cos(x*.42); skr=lambda z:(z-H)/(RZ-H)*(RY-.05)-.10        # lies on the slope, under the handle
+baand('omkrets',[(x,skr(hoyde(x)),hoyde(x)) for x in (-4.05,-3,-1.8,-.6,.6,1.8,3,4.05)],.30,lambda s:(0,RY-.05,RZ-H),OR,.006,140,None,0.)
 if K=='klassisk':
-    P=[(-.62,1.75,5.72),(-.46,1.30,5.98),(-.34,1.02,5.90),(-.10,.66,5.52),(.45,.34,5.16),(1.20,.22,5.04),(1.98,.34,5.26),(2.52,.66,5.80),(2.76,.98,6.55),(2.80,1.13,7.04),(2.80,1.25,7.17),(2.80,1.37,7.04),(2.78,1.42,6.3)]
+    P=[(-.62,1.75,5.72),(-.46,1.30,5.98),(-.34,.96,5.90),(-.10,.48,5.54),(.45,.10,5.20),(1.20,-.06,5.09),(1.98,.10,5.30),(2.52,.54,5.82),(2.76,.94,6.55),(2.80,1.13,7.04),(2.80,1.25,7.17),(2.80,1.37,7.04),(2.78,1.42,6.3)]
     L=kurve(P,220); tn=lambda s:(L[min(int(s*(len(L)-1))+1,len(L)-1)]-L[max(int(s*(len(L)-1))-1,0)]).normalized()
-    vri=lambda s:V((0,-1,.55*math.sin(s*7.5-.6)))                                      # it turns a little on its way, so the light runs along it
-    baand('sloyfeband',P,.33,lambda s:V((1,0,0)) if s>.70 else tn(s).cross(vri(s)).lerp(V((1,0,0)),max(0,(s-.58)/.12)),OR,.014,220,None,.02)
+    vri=lambda s:V((0,-1,.15*math.sin(s*7.5-.6)))                                      # it turns a little on its way, so the light runs along it
+    baand('sloyfeband',P,.33,lambda s:V((1,0,0)) if s>.70 else tn(s).cross(vri(s)).lerp(V((1,0,0)),max(0,(s-.58)/.12)),OR,.006,220,None,0.)
 GU=sateng('gull','#ffb52e',.22); import random; R=random.Random(4)
 for ring,(ant,lengde,opp) in enumerate(((13,.80,.0),(11,.68,.45),(8,.52,.85),(4,.34,1.2))):    # a star bow behind the hand hole
     for i in range(ant):
