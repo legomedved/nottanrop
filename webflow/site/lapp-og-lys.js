@@ -101,7 +101,9 @@
       tag.classList.toggle('is-inne', inne); d.documentElement.classList.toggle('nan-har-lapp', inne);
     }
     function be() { if (!planlagt) planlagt = requestAnimationFrame(plass); }
-    w.addEventListener('scroll', be, { passive: true }); w.addEventListener('resize', be); plass();
+    w.addEventListener('scroll', be, { passive: true }); w.addEventListener('resize', be);
+    if (w.ResizeObserver) new ResizeObserver(be).observe(d.body); // «Passer godt med» arrives late and moves the page without a scroll
+    plass();
   }
 
   /* ---------- the light ---------- */
