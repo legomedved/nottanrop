@@ -75,6 +75,13 @@ html.nan-lapp-plass body .section-produkt-hero_image.section-produkt-hero_image{
 /* the drip's room under the hero (webflow/site/drips.js, --nan-drip-h), until that script adds it as padding */
 :is(.nan-pu-plass,.nan-lapp-plass) .section-produkt-hero:not(.nan-drips)::after{content:"";display:block;height:clamp(64px,9.77vw,190px)}
 :is(.nan-pu-plass,.nan-lapp-plass) .section-produkt-hero_drip{display:none!important}
+/* drips.js then pulls the next section up under the hero by the same height: it lies there from the start, its text where it
+   will stay. A see-through border, because drips.js adds to the padding and margin it finds; ::before is the section's grain */
+:is(.nan-pu-plass,.nan-lapp-plass) .section-produkt-hero:not(.nan-drips){position:relative;z-index:3}
+.nan-lapp-plass .section-produkt-hero:not(.nan-drips)+*{margin-top:calc(-1*clamp(64px,9.77vw,190px));border-top:clamp(64px,9.77vw,190px) solid transparent}
+.nan-lapp-plass .section-produkt-hero:not(.nan-drips)+*::before{top:calc(-1*clamp(64px,9.77vw,190px))!important}
+/* a jar's page gets its own sections under the scene: on a tall screen the old ones were seen first and pushed down */
+.nan-pu-plass .section-produkt-hero:not(.nan-pu)~*{visibility:hidden}
 /* the subtitle and the price tag at the size the scene's script gives them (src/produktunivers.css), so nothing moves when it loads */
 html:is(.nan-pu-plass,.nan-lapp-plass) body .section-produkt-hero:not(.nan-pu) .section-produkt-hero_lead{font:700 30px/1.18 Recoleta,Georgia,serif;text-wrap:balance;margin-bottom:28px}
 html:is(.nan-pu-plass,.nan-lapp-plass) body .section-produkt-hero:not(.nan-pu) .nan-smuler{flex-wrap:nowrap;white-space:nowrap;height:20px;margin-bottom:18px}
