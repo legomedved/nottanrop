@@ -169,6 +169,24 @@ const PAGES = {
       const off = await heavierThanMedium(p, style);
       check("DM Mono, " + style + ": heavy weights print as the real Medium", off.length === 0, off);
     }
+    // the floating basket (something in the cart, page scrolled) lay on top of the big menu's close button; on a phone it hid it
+    for (const width of [1440, 820, 390]) {
+      await p.setViewportSize({ width, height: 900 });
+      await p.evaluate(() => { scrollTo(0, 1200); document.querySelector(".nan-kurv-knapp").classList.add("is-on"); }); await p.waitForTimeout(800);
+      const basket = () => p.evaluate(() => getComputedStyle(document.querySelector(".nan-kurv-knapp")).visibility);
+      const before = await basket();
+      await p.evaluate(() => document.querySelector(".nav-main_menu-button").click()); await p.waitForTimeout(700);
+      const open = await p.evaluate(() => {
+        const r = document.querySelector(".nm-meny_lukk").getBoundingClientRect(), free = [];
+        for (const x of [0.1, 0.5, 0.75, 0.95]) for (const y of [0.15, 0.5, 0.85]) free.push(!!document.elementFromPoint(r.left + r.width * x, r.top + r.height * y)?.closest(".nm-meny"));
+        return { covered: free.filter((f) => !f).length, at: [r.right - 24, r.top + r.height / 2] };
+      });
+      await p.mouse.click(...open.at); await p.waitForTimeout(800);
+      const shut = await p.evaluate(() => document.getElementById("nm-meny").hidden && !document.querySelector(".nan-kurv.is-open"));
+      const after = await basket();
+      check("Big menu at " + width + " px: nothing lies on its close button, it closes, and the basket comes back", before === "visible" && open.covered === 0 && shut && after === "visible", { before, covered: open.covered, shut, after });
+      if (!shut) await p.reload({ waitUntil: "load" }).then(() => p.waitForTimeout(2500));
+    }
   },
   "/notteverden/barunott": async (p) => {
     // the spreadability score is drawn as dots; its digit is hidden with font-size 0 and must stay hidden
