@@ -23,3 +23,25 @@ test("scrolling back to the dive builds it again, faster", () => { const v = til
 test("after it is built again a new knock makes a new crack", () => { const v = til(lagVegg(), .75); v.bank({ x: 1, y: 1 }); v.steg(5); til(v, .3, 5); til(v, .75); v.bank({ x: 5, y: 5 }); v.steg(.1); assert.deepEqual(v.opphav, { x: 5, y: 5 }); assert.ok(v.t > 0); });
 test("straks() sets the state without playing it", () => { const v = lagVegg(); v.straks(1); assert.equal(v.t, 1); v.steg(1); assert.equal(v.t, 1); });
 test("no knock while the room is not there yet", () => { const v = til(lagVegg(), .4); v.bank({ x: 1, y: 1 }); v.steg(5); assert.equal(v.t, 0); });
+
+// --- the wall in pieces
+import { del, stilling, SKJELV } from "../src/utavglasset/vegg.js";
+const V = { w: 2400, h: 900, flis: 100, planker: [[0, 700, 2400, 100], [0, 800, 2400, 100]], hyller: [[300, 200, 700, 200]] }, O = { x: 1700, y: 350 };
+// a wall where nothing lines up with the tiles, as a drawn one
+const SKEIV = { w: 1080, h: 733, flis: 92, planker: [[0, 640, 1080, 93]], hyller: [[130, 155, 410, 61]] };
+const hel = { x: 0, y: 0, r: 0, s: 1, f: 0, borte: false }, flyttet = (b, t, o = O, v = V) => { const s = stilling(b, t, o, v); return s.y > 0 || s.r !== 0; };
+const median = (a) => a.sort((x, y) => x - y)[a.length >> 1], forst = (b) => { for (let t = 0; t <= 1; t += .005) if (flyttet(b, t)) return t; return 9; };
+for (const [navn, v] of [["even", V], ["uneven", SKEIV]]) test(`the pieces cover the ${navn} wall exactly once`, () => {
+  const B = del(v); assert.ok(Math.abs(B.reduce((s, b) => s + b.w * b.h, 0) - v.w * v.h) < 1e-6);
+  for (const b of B) assert.ok(b.w > 0 && b.h > 0 && b.x >= 0 && b.y >= 0 && b.x + b.w <= v.w + 1e-9 && b.y + b.h <= v.h + 1e-9);
+  B.forEach((a, i) => B.slice(i + 1).forEach((b) => assert.ok(a.x + a.w <= b.x + 1e-9 || b.x + b.w <= a.x + 1e-9 || a.y + a.h <= b.y + 1e-9 || b.y + b.h <= a.y + 1e-9, a.id + " and " + b.id)));
+});
+test("whole at 0, every piece gone at 1", () => { for (const v of [V, SKEIV]) for (const b of del(v)) { assert.deepEqual(stilling(b, 0, O, v), hel); assert.ok(stilling(b, 1, O, v).borte, b.id); } });
+test("it starts where you knocked", () => {
+  const B = del(V).filter((b) => b.slag === "flis"), d = (b) => Math.hypot(b.x + b.w / 2 - O.x, b.y + b.h / 2 - O.y), n = B.reduce((a, b) => (d(b) < d(a) ? b : a)), f = B.reduce((a, b) => (d(b) > d(a) ? b : a));
+  assert.ok(flyttet(n, .08)); assert.ok(!flyttet(f, .08));
+});
+test("tiles first, then planks, then the shelf", () => { const m = (k) => median(del(V).filter((b) => b.slag === k).map(forst)); assert.ok(m("flis") < m("planke")); assert.ok(m("planke") < m("hylle")); });
+test("down, never up", () => { for (const b of del(V)) { let y = 0; for (let t = 0; t <= 1; t += .01) { const s = stilling(b, t, O, V); assert.ok(s.y >= y, b.id); y = s.y; } } });
+test("nobody knocked: it starts at the trembling tile", () => { for (const b of del(V).slice(0, 40)) assert.deepEqual(stilling(b, .5, null, V), stilling(b, .5, SKJELV(V), V)); });
+test("the drawing may say which tile trembles", () => assert.deepEqual(SKJELV({ ...V, skjelv: { x: 5, y: 6 } }), { x: 5, y: 6 }));
