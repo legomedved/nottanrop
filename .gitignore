@@ -21,3 +21,5 @@ carousel/out/
 docs/produktunivers/*.jpg
 docs/produktunivers/*.png
 docs/notteverden-film/
+# the uncompressed pier scene: built by art/samarbeid-brygge/bygg.py, read by tools/samarbeid-bilder-test.py
+art/samarbeid-brygge/ut/
