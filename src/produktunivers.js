@@ -357,17 +357,18 @@ export function flyttKlokke(root) {
 }
 
 // a gift pack has its own scene (src/skrike.js) and the same hero text as the jars: nut breadcrumb, brush stroke, price tag (Lego 31 Dec 2026)
-function lappHero(hero, cfg) {
+function lappHero(hero, cfg, slug) {
   hero.__nanPu = true; stil();
   hero.classList.add("nan-pakkehero"); // not nan-lapp: webflow/site/lapp-og-lys.js owns that name for its price tag
   poeng(hero, cfg); prislapp(hero); skrike(hero, cfg);
+  try { snu(document, slug, EGEN()); } catch (e) { /* an extra: never stops the hero */ }
   return hero;
 }
 export function boot() {
   if (!aktiv(location, window)) return null;
   const hero = document.querySelector(".section-produkt-hero"); if (!hero || hero.__nanPu) return null;
   const slug = (hero.getAttribute("data-nan-produkt") || location.pathname.split("/").filter(Boolean).pop() || "").toLowerCase();
-  const cfg = PRODUKTER[slug]; if (!cfg) return PAKKER[slug] ? lappHero(hero, PAKKER[slug]) : null;
+  const cfg = PRODUKTER[slug]; if (!cfg) return PAKKER[slug] ? lappHero(hero, PAKKER[slug], slug) : null;
   hero.__nanPu = true;
   // no CMS item for the jar yet (its copy not approved): the new hero, and the template's own sections as they were
   const spine = velgUnivers(document, slug) ? cfg : Object.assign({}, cfg, { slots: UTEN_UNIVERS });

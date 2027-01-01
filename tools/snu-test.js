@@ -39,7 +39,7 @@ const T = { ".js": "text/javascript", ".webp": "image/webp" };
     const r = await p.locator(".nan-snu_lerret").boundingBox(); await p.mouse.move(r.x + 200, r.y + 300); await p.mouse.down(); await p.mouse.move(r.x + 380, r.y + 300, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(1500);
     const d = await px(p); sjekk("mouse turns it", ulik(a, d) > 2, +ulik(a, d).toFixed(1));
     await p.focus(".nan-snu_lerret"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(1500); const e = await px(p); sjekk("arrow keys turn it", ulik(d, e) > 1, +ulik(d, e).toFixed(1));
-    for (const [t, n] of [["Lokket", "lokk"], ["Forseglingen", "bak"], ["Forfra", "forfra"]]) { await p.click(".nan-snu_knapp:text-is('" + t + "')"); await p.waitForTimeout(1500); await p.screenshot({ path: ut + "/" + glass + "-" + n + ".png" }); }
+    for (const [t, n] of (/^gledes/.test(glass) ? [["Siden", "side"], ["Baksiden", "bak"], ["Forfra", "forfra"]] : [["Lokket", "lokk"], ["Forseglingen", "bak"], ["Forfra", "forfra"]])) { await p.click(".nan-snu_knapp:text-is('" + t + "')"); await p.waitForTimeout(1500); await p.screenshot({ path: ut + "/" + glass + "-" + n + ".png" }); }
     sjekk("«Forfra» brings it back", ulik(a, await px(p)) < 1);
     sjekk("no page jump from it", (await p.evaluate(() => window.__cls)) - cls0 < .02, +((await p.evaluate(() => window.__cls)) - cls0).toFixed(4));
     sjekk("no script errors", !p.feil.filter((x) => !/^l is not a function|jQuery|Webflow/.test(x)).length, p.feil); await p.context().close();
@@ -58,8 +58,8 @@ const T = { ".js": "text/javascript", ".webp": "image/webp" };
     const p = await side("mandelykke", 1024, 800, { utenGL: true }); await p.evaluate(() => document.querySelector(".nan-snu").scrollIntoView()); await p.waitForTimeout(4000);
     sjekk("without WebGL: the still stays, no buttons", await p.evaluate(() => { const i = document.querySelector(".nan-snu_bilde"); return i.naturalWidth > 0 && getComputedStyle(i).visibility === "visible" && !!i.alt && document.querySelector(".nan-snu_knapper").hidden && !document.querySelector(".nan-snu_lerret"); }));
     await p.locator(".nan-snu").screenshot({ path: ut + "/uten.png" }); await p.context().close();
-    const q = await side("gledespakke", 1024, 800); sjekk("the gift packs are left alone", await q.evaluate(() => !document.querySelector(".nan-snu") && !!document.querySelector(".nan-pakkehero"))); await q.context().close();
   };
-  const G = (process.argv.find((x) => x.startsWith("--glass=")) || "--glass=mandelykke,sunntella,cashewdrom,cashewdrom-med-jordbaer,cashewdrom-med-matcha,pistasjel").slice(8).split(",");
-  await Promise.all([...G.flatMap((g) => [bred(g), smal(g)]), uten()]); await b.close(); console.log(feil ? feil + " failed" : "all checks passed"); process.exit(feil ? 1 : 0);
+  const G = (process.argv.find((x) => x.startsWith("--glass=")) || "--glass=mandelykke,sunntella,cashewdrom,cashewdrom-med-jordbaer,cashewdrom-med-matcha,pistasjel,gledespakke,gledespakke-cashew").slice(8).split(",");
+  // three at a time: software 3D is slow
+  const kø = [uten, ...G.flatMap((g) => [() => bred(g), () => smal(g)])]; await Promise.all([0, 1, 2].map(async () => { while (kø.length) await kø.shift()(); })); await b.close(); console.log(feil ? feil + " failed" : "all checks passed"); process.exit(feil ? 1 : 0);
 })();
