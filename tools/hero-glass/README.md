@@ -80,7 +80,8 @@ Den gamle Jordbær- og Matcha-etiketten var laget av oss (`etikett.py`), ikke de
 ### rekk/pistasjel/: Pistasjel (på staging 30. des 2026)
 
 Tegningen: Canva `MAHfMjM8e7A`, `DAHfKNjli68` side 5, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1330,620 (1500 px) av den gamle `-desktop-2x.webp` (`git show cba58af:…`), skalert til 1536.
-Rekkefølge: `glassbilde.py pistasjel --g 85 --bredde 1400 --uten-skygge --stil drypp --lokk svart`, `reg.py`, `bygg.py d` og `bygg.py m` (samtidig, ca. 40 s), `eksport.py`.
+Siden 1. jan 2027 har glasset den ekte, trykte etiketten (Canva `DAHYBnCHKAs` side 16, `rekk/etikett-pistasjel.webp`), og innholdet er (114, 128, 58), som 3D-glasset. Ny etikett: bytt webp-fila.
+Rekkefølge: `glass.py .`, `reg.py`, `bygg.py d` og `bygg.py m` (samtidig, ca. 40 s), `eksport.py`.
 Figuren bygges én gang per bakgrunn, fordi himmel og furu er ulike på desktop og telefon. Munnen er dempet i `bygg.py`.
 
 ### rekk/cashewdrom/: Cashewdrøm (bygd på staging 30. des 2026)

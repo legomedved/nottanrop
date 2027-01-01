@@ -1,7 +1,7 @@
 """Pistasjel: the hand-over, built once per plate (desktop, phone), since the two skies and trees differ.
 Working frame: the crop (1330,620)-(2830,2120) of -desktop-2x.webp at 1536 px. In the folder: a.png (the drawing after reg.py),
-d-for.webp and m-for.webp (the ORIGINAL scenes, git show cba58af:assets/...), nan-glass-pistasjel-85g-drypp.webp (glassbilde.py).
-Run: python3 bygg.py d & python3 bygg.py m, then eksport.py."""
+d-for.webp and m-for.webp (the ORIGINAL scenes, git show cba58af:assets/...), t.png and r.png (glass.py: the real printed label).
+Run: python3 glass.py . && python3 bygg.py d & python3 bygg.py m, then eksport.py."""
 import sys,json,os,cv2,numpy as np
 R0=os.environ.get('REPO','/home/user/nottanrop')+'/tools/hero-glass';sys.path[:0]=[R0,R0+'/rekk']
 from trykkglass import trykk,PAD
@@ -43,9 +43,9 @@ hl=1-arm;n,l,st,_=cv2.connectedComponentsWithStats(hl)
 for i in range(1,n):
     if st[i,4]<3000:arm[l==i]=1
 armf=G(arm.astype(np.float32),.8)
-f=Image.open('nan-glass-pistasjel-85g-drypp.webp').convert('RGBA');PI=[(112,122,54),(154,168,74),(190,198,122),(216,220,164)]
+from glass import ET,INK
 def glass(rent,JW=309,x=161,y=202):
-    J=np.asarray(trykk(f,700,14,10,PI,rent=rent,etikett=(.285,.905),gleam=(.062,.082))).astype(np.float32);k=JW/700
+    J=np.asarray(trykk(Image.open('r.png' if rent else 't.png'),700,14,10,INK,rent=rent,etikett=ET,gleam=(.062,.082),eget=True)).astype(np.float32);k=JW/700
     j=np.dstack([J[...,:3]*J[...,3:]/255,J[...,3]/255]);W_,H_=round(j.shape[1]*k),round(j.shape[0]*k);j=cv2.resize(j,(W_,H_),interpolation=cv2.INTER_AREA);X,Y=round(x-PAD*k),round(y-PAD*k)
     o=np.zeros((N,N,4),np.float32);o[Y:Y+H_,X:X+W_]=j;return o
 with TP(2) as t:TR,RE=t.map(glass,[False,True])

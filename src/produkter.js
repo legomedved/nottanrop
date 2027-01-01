@@ -205,9 +205,9 @@ export const PRODUKTER = {
     // printed into the scene. He hands it over (src/rekk.js) and the cape turns pistachio; art in tools/hero-glass/rekk/pistasjel/
     rekk: {
       navn: "Be Helt Nøtta rekke deg glasset", kol: 5, tid: [50, 70, 60, 50, 45, 45, 45, 45, 45, 50, 55, 60, 70, 70, 70],
-      desktop: { ark: [49.232, 33.677, 14.615, 26.505], rent: [49.368, 33.853, 12.783, 15.85], kappe: [65.104, 42.606, 31.424, 17.448], rute: [259, 361],
+      desktop: { ark: [49.232, 33.677, 14.615, 26.505], rent: [49.368, 33.853, 12.817, 15.806], kappe: [65.104, 42.606, 31.424, 17.448], rute: [259, 361],
         src: { ark: P + "rekk-ark-desktop.avif", rent: P + "rekk-rent-desktop.avif", kappe: P + "rekk-kappe-desktop.avif" } },
-      mobil: { ark: [10.898, 55.546, 26.179, 17.79], rent: [11.141, 55.665, 22.9, 10.638], kappe: [39.362, 61.528, 56.383, 11.788], rute: [197, 275],
+      mobil: { ark: [10.898, 55.546, 26.179, 17.79], rent: [11.141, 55.665, 22.961, 10.609], kappe: [39.362, 61.528, 56.383, 11.788], rute: [197, 275],
         src: { ark: P + "rekk-ark-mobil.avif", rent: P + "rekk-rent-mobil.avif", kappe: P + "rekk-kappe-mobil.avif" } },
     },
     format: { desktop: 1600 / 1232, mobil: 752 / 1544 },
