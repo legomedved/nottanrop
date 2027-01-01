@@ -1,0 +1,6 @@
+/* Nøttanrop · hjem-plass (page script «nanhjemplass», header of the homepage): the section under the hero lies in its final place from the
+   start. The template pulled it up by its own drip, drips.js let it fall, then pulled it up again by the new drip's height.
+   The room is a see-through border and a margin on the section, because drips.js adds to the padding and margins it finds;
+   it lets go when the hero gets .nan-drips. 99 px / 40 px, the drip's height and the button's size are copied from drips.js and
+   responsiv.css: change one, change the other. .12em = two lines of .06em from hjem-hero.css (.nt-ln). */
+document.head.insertAdjacentHTML('beforeend','<style>.home-hero_section:not(.nan-drips){margin-bottom:0!important;position:relative;z-index:3}.home-hero_section:not(.nan-drips) .home-hero_drip-wrapper{display:none!important}.home-hero_section:not(.nan-drips)+.home-intro_section{padding-top:99px!important;margin-top:calc(-1*clamp(64px,9.77vw,190px));border-top:clamp(64px,9.77vw,190px) solid transparent}.home-hero_section.is-vinter .home-hero_heading-text:not(:has(.nt-ln)){padding-bottom:.12em}@media(max-width:767px){.home-hero_section:not(.nan-drips)+.home-intro_section{padding-top:40px!important}.home-hero_section.is-vinter .button-wrapper .inverse_button{font-size:15px!important;line-height:1.25!important}}</style>');
