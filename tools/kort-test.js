@@ -1,5 +1,5 @@
 /* Checks for the cards on nottanrop.no: one key ink, one corner shape per row, readable numbers, no fake bold.
-   Also the menu on the nut pages: readable on the veil behind it.
+   Also the menu on the page tops where it has to change ink: the nut pages, Nøtteverden, the night sky note.
    Opens the live pages in a test browser and swaps in this repo's files (and their integrity
    hashes), so a fix can be proved before anything is published. Nothing is sent to the site.
    Run: node tools/kort-test.js          (this repo's files)
@@ -71,8 +71,9 @@ async function heavierThanMedium(p, style) {
   return off;
 }
 
-/* contrast of each menu part against what is really painted behind it (page colour, grain and the nav's pale veil).
-   Links and the three menu lines: their own colour. The logo is a picture: its strongest 3 % of pixels. */
+/* contrast of each menu part against what is really painted behind it (page colour or picture, grain, the nav's veil),
+   at its worst 28 px: an average hides the one letter that sits on the northern lights.
+   Links and the three menu lines: their own colour. The logo is a picture: the 3 % of pixels it changes most. */
 async function menuContrast(p) {
   const parts = ".nav-main_link, .nav-link_dropdown-text, .nav-main_hamburger-line, .nav-main_brand-link img";
   const clip = { x: 0, y: 0, width: p.viewportSize().width, height: 200 };
@@ -88,13 +89,22 @@ async function menuContrast(p) {
     const px = (x, r) => { const d = x.getImageData(r.left, r.top - 2, Math.max(1, r.width), Math.max(4, r.height + 4)).data, o = []; for (let i = 0; i < d.length; i += 4) o.push([d[i], d[i + 1], d[i + 2]]); return o; };
     const front = await load(a), back = await load(b);
     return [...document.querySelectorAll(parts)].filter((e) => e.offsetHeight && e.getBoundingClientRect().bottom < 200).map((e) => {
-      const r = e.getBoundingClientRect(), s = getComputedStyle(e), ground = lum(mean(px(back, r)));
+      const r = e.getBoundingClientRect(), s = getComputedStyle(e), ground = [];
+      for (let x = r.left; x === r.left || x + 28 <= r.right; x += 7) ground.push(lum(mean(px(back, { left: x, top: r.top, width: Math.min(28, r.width), height: r.height }))));
       let ink;
-      if (e.tagName === "IMG") { const l = px(front, r).sort((m, n) => Math.abs(lum(n) - ground) - Math.abs(lum(m) - ground)); ink = lum(mean(l.slice(0, Math.ceil(l.length * 0.03)))); }
+      if (e.tagName === "IMG") { const f = px(front, r), g = px(back, r), d = f.map((c, i) => [Math.abs(lum(c) - lum(g[i])), c]).sort((m, n) => n[0] - m[0]); ink = lum(mean(d.slice(0, Math.ceil(d.length * 0.03)).map((q) => q[1]))); }
       else ink = lum((e.matches(".nav-main_hamburger-line") ? s.backgroundColor : s.color).match(/[\d.]+/g).slice(0, 3).map(Number));
-      return [e.tagName === "IMG" ? "logo" : e.textContent.trim() || "menu line", Math.round((Math.max(ink, ground) + 0.05) / (Math.min(ink, ground) + 0.05) * 100) / 100];
+      return [e.tagName === "IMG" ? "logo" : e.textContent.trim() || "menu line", Math.round(Math.min(...ground.map((g) => (Math.max(ink, g) + 0.05) / (Math.min(ink, g) + 0.05))) * 100) / 100];
     });
   }, [parts, before, behind]);
+}
+// text needs 4.5:1; the logo and the menu lines are graphics, 3:1
+async function checkMenu(p, name, widths) {
+  for (const width of widths) {
+    await p.setViewportSize({ width, height: 900 }); await p.waitForTimeout(600);
+    const weak = (await menuContrast(p)).filter(([n, c]) => c < (/^(logo|menu line)$/.test(n) ? 3 : 4.5));
+    check(name + ": menu reads at " + width + " px", weak.length === 0, weak);
+  }
 }
 
 const PAGES = {
@@ -120,6 +130,8 @@ const PAGES = {
     await c.scrollIntoViewIfNeeded(); await c.hover(); await p.waitForTimeout(600);
     const sh = await c.evaluate((e) => [e.matches(":hover"), getComputedStyle(e).boxShadow]);
     check("Nøtteverden: plate keeps its ink on hover", sh[0] && sh[1].startsWith(INK), sh);
+    await p.evaluate(() => scrollTo(0, 0));
+    await checkMenu(p, "Nøtteverden", [1440, 390, 1150, 2560]);
   },
   "/kontakt-oss": async (p) => {
     const edge = await styles(p, ".section-kontakt-side, .section-kontakt-skjema_col", "borderTopColor");
@@ -138,12 +150,14 @@ const PAGES = {
     // the spreadability score is drawn as dots; its digit is hidden with font-size 0 and must stay hidden
     const size = await p.evaluate(() => [...document.querySelectorAll(".legal_fact-value[data-smor]")].map((e) => getComputedStyle(e).fontSize));
     check("Nut page: the digit behind the score dots stays hidden", same(size, "0px"), size);
-    // text needs 4.5:1; the logo and the menu lines are graphics, 3:1
-    for (const width of [1440, 390]) {
-      await p.setViewportSize({ width, height: 900 }); await p.waitForTimeout(400);
-      const weak = (await menuContrast(p)).filter(([n, c]) => c < (/^(logo|menu line)$/.test(n) ? 3 : 4.5));
-      check("Nut page: menu reads on its veil at " + width + " px", weak.length === 0, weak);
-    }
+    await checkMenu(p, "Nut page", [1440, 390]);
+  },
+  "/fjordnotater/natten-for-sandvang": async (p) => {
+    await checkMenu(p, "Night sky note", [1440, 390, 1150, 2560]);
+    const twice = await p.evaluate(() => document.querySelector(".blog-post-hero .fn-hero-img")?.closest("section").classList.contains("nan-drips"));
+    check("Night sky note: the picture keeps its one drip", twice === false, twice);
+    await p.addStyleTag({ content: ".fn-hero-img { visibility: hidden !important; }" });
+    await checkMenu(p, "Night sky note, picture not there yet", [1440, 390]);
   },
   "/produkt/cashewdrom": async (p) => {
     const n = await styles(p, ".produkt-moment_n", "color");

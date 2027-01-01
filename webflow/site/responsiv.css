@@ -308,6 +308,25 @@ html .nut_page .nut_article > .nut_rich + .nut_rich > h2:first-child { margin-to
 :root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) .nav-dropdown_icon-wrapper img { filter: none !important; }
 /* hover: the template's grey box darkens the ground under dark letters (4.0:1); a paper wash lifts it instead (7.7:1) */
 body:has(.nut_page) .nav-main_link:hover { background-color: rgba(251, 247, 243, .3); }
+/* Nøtteverden and the note «Natten før Sandvang», the menu: both open on a dark picture, which the site cannot measure,
+   so the menu stayed brown (2.3:1 on the teal sky, 1.4:1 on the night). Cream, as on the other dark page tops. The pale
+   veil goes too: cream needs a dark one, for the sun and the northern lights behind the letters. It is the picture's
+   own sky colour, deeper at the top and gone at the lower edge. A new dark cover needs its slug added here. */
+/* --nan-slor: the veil; --nan-himmel: the ground while the page loads (Nøtteverden's is the one its page top has) */
+:root:has(.nh-nv) { --nan-slor: 47, 71, 68; --nan-himmel: #3E5B57; }
+:root[data-wf-item-slug="natten-for-sandvang"] { --nan-slor: 27, 17, 8; --nan-himmel: #24170B; }
+/* both page tops stay unpainted until their drip shape has loaded, and the cream menu stood on the pale page meanwhile
+   (1.5 to 3.4:1): a strip of sky behind them at the menu's height. The night picture itself comes later still, over the
+   fjord's pale aqua: dark there too. Keep the grain first in it: drips.js gives every page top it reads as one plain
+   colour a second drip, and a taller picture. */
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]) .page_wrapper { background: linear-gradient(var(--nan-himmel), var(--nan-himmel)) 0 0 / 100% 10rem no-repeat; }
+:root[data-wf-item-slug="natten-for-sandvang"] .section.blog-post-hero { background-image: var(--nan-grain), linear-gradient(var(--nan-himmel), var(--nan-himmel)) !important; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav_component { background-image: linear-gradient(180deg, rgba(var(--nan-slor), .66), rgba(var(--nan-slor), .5) 68%, rgba(var(--nan-slor), 0)); }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) :is(.nav-main_link, .nav-link_dropdown-text) { color: #FBF7F3 !important; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_link.w--current { border-color: #FBF7F3; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_link:hover { background-color: rgba(251, 247, 243, .16); }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]):not(.nan-scrolled) .nav-main_hamburger-line { background-color: #FBF7F3 !important; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_brand-link img { filter: none !important; }
 .nut_article > .nut_rich:has(+ .nut_rich) > :last-child { margin-bottom: 0; }
 /* Kontakt form: placeholders were darker than typed text, so the form looked filled in */
 .section-kontakt-skjema_col .w-input::placeholder { color: rgba(67, 18, 13, .45); }
