@@ -39,14 +39,14 @@ function bygg(A){const m=document.querySelector('#nm-meny'),$=s=>m.querySelector
   dots(x,6,'#FFC86D',(X,Y)=>{const D=Math.hypot(X-ox,Y-oy)/rs;return D<22?0:Math.min(.85,(1.1+.3*(puls||0))*900/(D*D+700))-.08},[ox-150,oy-150,ox+150,oy+150]);
   dots(x,6,'#FFA169',(X,Y)=>{const D=Math.hypot(X-ox-2,Y-oy-1.5)/rs;return D<30?0:.5*sm(30,46,D)*sm(120,52,D)},[ox-150,oy-150,ox+150,oy+150]);
   if(v==null)return;const str=(X,Y)=>{let q=Math.atan2(Y-oy,X-ox)-v;return[Math.hypot(X-ox,Y-oy),Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))]};
-  const e=g&&l>0?g:null,R=g?Math.hypot(g.x+g.w/2-ox,g.y+g.h/2-oy):1e4,bred=tel?.105:.08,L=l<1?(tel?900:1350):R,ut=l<1?1e4:R;
+  const e=g&&l>0?g:null,R=g?Math.hypot(g.x+g.w/2-ox,g.y+g.h/2-oy):1e4,bred=tel?.06:.046,L=l<1?(tel?900:1350):R,ut=l<1?1e4:R;
   // the beam: paper shows through in the middle (light is the absence of ink), warm dots gather at the edges and thin out with distance
-  const cx0=Math.cos(v),sy0=Math.sin(v),kj=bred*.72,gr=x.createLinearGradient(ox,oy,ox+cx0*L,oy+sy0*L);gr.addColorStop(0,`rgba(${P},.96)`);gr.addColorStop(.75,`rgba(${P},${l<1?.45:.8})`);gr.addColorStop(1,`rgba(${P},${l<1?0:.8})`);
+  const cx0=Math.cos(v),sy0=Math.sin(v),kj=bred*.72,gr=x.createLinearGradient(ox,oy,ox+cx0*L,oy+sy0*L);gr.addColorStop(0,`rgba(${P},.8)`);gr.addColorStop(.75,`rgba(${P},${l<1?.3:.5})`);gr.addColorStop(1,`rgba(${P},${l<1?0:.5})`);
   x.fillStyle=gr;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+Math.cos(v-kj)*L,oy+Math.sin(v-kj)*L);x.lineTo(ox+Math.cos(v+kj)*L,oy+Math.sin(v+kj)*L);x.fill();
-  const fall=D=>l<1?Math.max(0,1-D/L):1-.2*D/L,col=g&&l>=1?g.col:null,u=D=>col?sm(.55,.97,D/R):0,prof=t=>.34+.62*sm(.15,.7,t)*sm(1.3,.8,t);
-  dots(x,7,'#FFC86D',(X,Y)=>{const[D,q]=str(X,Y);if(D>ut||q>bred*1.3)return 0;return prof(q/bred)*fall(D)*(1-u(D))});
-  if(col)dots(x,7,col,(X,Y)=>{const[D,q]=str(X,Y);if(D>ut||q>bred*1.3)return 0;return prof(q/bred)*fall(D)*u(D)});
-  dots(x,7,'#FFA169',(X,Y)=>{const[D,q]=str(X-2,Y-1.5);if(D>ut||q>bred*1.3)return 0;const t=q/bred;return .5*sm(.8,1,t)*sm(1.3,1.02,t)*fall(D)*sm(0,160,D)*(1-u(D))});
+  const fall=D=>l<1?Math.max(0,1-D/L):1-.2*D/L,col=g&&l>=1?g.col:null,u=D=>col?sm(.72,.98,D/R):0,prof=t=>.5*sm(1.3,.15,t);
+  dots(x,5,'#FFC86D',(X,Y)=>{const[D,q]=str(X,Y);if(D>ut||q>bred*1.3)return 0;return prof(q/bred)*fall(D)*(1-u(D))});
+  if(col)dots(x,5,col,(X,Y)=>{const[D,q]=str(X,Y);if(D>ut||q>bred*1.3)return 0;return prof(q/bred)*fall(D)*u(D)});
+  dots(x,5,'#FFA169',(X,Y)=>{const[D,q]=str(X-2,Y-1.5);if(D>ut||q>bred*1.3)return 0;const t=q/bred;return .28*sm(.8,1,t)*sm(1.3,1.02,t)*fall(D)*sm(0,160,D)*(1-u(D))});
   if(e){const cx=e.x+e.w/2,cy=e.y+e.h/2,z=l<1?.75+.5*l:1,a=(e.w*.5+22)*z,b=(e.h*.5+13)*z,K=(X,Y)=>Math.hypot((X-cx)/a,(Y-cy)/b),bb=[cx-a*1.6,cy-b*1.8,cx+a*1.6,cy+b*1.8];
    if(l<1){const pg=x.createRadialGradient(cx,cy,0,cx,cy,a);pg.addColorStop(0,`rgba(${P},1)`);pg.addColorStop(.7,`rgba(${P},1)`);pg.addColorStop(1,`rgba(${P},0)`);
     x.save();x.translate(cx,cy);x.scale(1,b/a);x.translate(-cx,-cy);x.fillStyle=pg;x.beginPath();x.arc(cx,cy,a*1.02,0,7);x.fill();x.restore()}
@@ -64,9 +64,9 @@ function bygg(A){const m=document.querySelector('#nm-meny'),$=s=>m.querySelector
 const Q={jar1:'.nm-glass a[data-i="0"]',jar4:'.nm-glass a[data-i="3"]',matcha:'.nm-glass a[data-i="4"]',kjokken:'.nm-utforsk a[href="/nottekjokkenet"]',omoss:'.smaa a[href="/om-oss"]'};
 (async()=>{const b=await chromium.launch();const film=process.argv[2]=='film';
 const ny=async(w,h,t,dsf)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dsf,isMobile:t,hasTouch:t,reducedMotion:'reduce'});const p=await c.newPage();await p.goto('https://nottanrop-staging.webflow.io/faq',{waitUntil:'load',timeout:60000});await p.waitForSelector('#nm-meny',{state:'attached'});await p.evaluate(()=>document.querySelector('[aria-controls="nm-meny"]').click());await p.addStyleTag({content:css});await p.waitForTimeout(400);if(t){await p.evaluate(()=>0)}return p};
-if(!film)await Promise.all([(async()=>{const p=await ny(1440,900,false,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.screenshot({path:'U-hvile.png'});
- for(const k in Q){await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q[k]);await p.waitForTimeout(150);await p.screenshot({path:`U-${k}.png`})}})(),
- (async()=>{const p=await ny(390,844,true,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q.jar1);await p.waitForTimeout(150);await p.screenshot({path:'U-mob.png'});console.log('phone h',await p.evaluate(()=>document.querySelector('#nm-meny').scrollHeight))})()]);
+if(!film)await Promise.all([(async()=>{const p=await ny(1440,900,false,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.screenshot({path:'V-hvile.png'});
+ for(const k in Q){await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q[k]);await p.waitForTimeout(150);await p.screenshot({path:`V-${k}.png`})}})(),
+ (async()=>{const p=await ny(390,844,true,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q.jar1);await p.waitForTimeout(150);await p.screenshot({path:'V-mob.png'});console.log('phone h',await p.evaluate(()=>document.querySelector('#nm-meny').scrollHeight))})()]);
 else{const p=await ny(1440,900,false,1);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);fs.mkdirSync('fr',{recursive:true});let n=0,v=null;const snap=async()=>{await p.screenshot({path:`fr/${String(n++).padStart(4,'0')}.jpg`,type:'jpeg',quality:88})};
  const hold=async k=>{const src=`fr/${String(n-1).padStart(4,'0')}.jpg`;for(let i=0;i<k;i++)fs.copyFileSync(src,`fr/${String(n++).padStart(4,'0')}.jpg`)};
  await snap();await hold(8);
