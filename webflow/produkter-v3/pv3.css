@@ -69,8 +69,8 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .sym{width:84%;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--k);transition:transform .4s}
 .pv3 .sym img{width:100%;height:auto;border-radius:50%}
 .pv3 .kort:hover .sym{transform:rotate(-4deg) scale(1.02)}
-.pv3 .glass{position:absolute;right:3%;bottom:1%;width:54%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.pv3 .glass.hoy{width:46%}
+.pv3 .glass{position:absolute;right:3%;bottom:1%;width:47.5%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pv3 .glass.hoy{width:40.5%}
 .pv3 .glass img{display:block;width:100%;height:auto}
 .pv3 .kort:hover .glass{transform:translateY(-6px) rotate(-2deg)}
 .pv3 .time{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
@@ -165,8 +165,8 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .filter{gap:.3rem}
 .pv3 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
 .pv3 .kort{border-radius:16px;box-shadow:3px 4px 0 var(--ink)}
-.pv3 .glass{width:48%}
-.pv3 .glass.hoy{width:44%}
+.pv3 .glass{width:42.5%}
+.pv3 .glass.hoy{width:38.5%}
 .pv3 .verden{padding:.7rem .7rem 1rem}
 .pv3 .time{left:.5rem;top:.5rem;font-size:.6rem;padding:.3rem .45rem}
 .pv3 .tekst{padding:2.7rem .8rem .9rem}

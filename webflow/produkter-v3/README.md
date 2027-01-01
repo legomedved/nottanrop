@@ -33,3 +33,6 @@ Lego: «Build A on staging». `glass-v9/glass-<jar>` for the six launched jars i
 small by `node tools/kort-glass.js` (the older v9 pictures live at the commits that used them). They show on /produkter, the
 homepage, «Passer godt med» and the gift pack cards. Since the same evening the gift pack cards show the 230 g
 jars, in the box's own order (Lego: «Build 230 g cards»): `glass-<jar>-230.webp`, and the existing Matcha and Jordbær. Pins: site script `nanproduktkort2` (pv3.css, kort.js), page scripts `nanpv3head` (pv3.css) and `nanpv3velg` (pv3.js).
+
+Later the same evening the single jars went about an eighth smaller (47.5 %, tall jars 40.5 %; phones 42.5/38.5 %), so the
+scenes behind them show (Lego: «just a little big on the cards»). Only pv3.css changed, so its two pins are newer than the scripts'.
