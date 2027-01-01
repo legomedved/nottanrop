@@ -115,11 +115,11 @@ def fyr():
     A_=(226,298); B_=(452,214); far=lambda t:(A_[0]+(B_[0]-A_[0])*t,A_[1]+(B_[1]-A_[1])*t); sc_=lambda t:1-.58*t
     for t in np.linspace(.16,1,9):
         x,y=far(t); r=rng.uniform(15,22)*sc_(t); bb=S.ell(x,y-r*.45,r,r*.7); S.put(bb,{'matcha':1,'brown':np.clip(.12+((X-x)/r+(Y-y+r*.45)/r)*.38,0,.75)})
-    near=lambda t:(far(t)[0]+10*sc_(t),far(t)[1]+24*sc_(t)); low=lambda t:(near(t)[0]+4*sc_(t),near(t)[1]+58*sc_(t))
+    near=lambda t:(far(t)[0]+16*sc_(t),far(t)[1]+38*sc_(t)); low=lambda t:(near(t)[0]+4*sc_(t),near(t)[1]+40*sc_(t))
     T=np.linspace(0,1,12)
     path=S.poly([far(t) for t in T]+[near(t) for t in T[::-1]]); S.put(path,{'aqua':.35})
     def grit2(dr):
-        for _ in range(420):
+        for _ in range(650):
             t=rng.uniform(0,1); u=rng.uniform(0,1); x=far(t)[0]*(1-u)+near(t)[0]*u; y=far(t)[1]*(1-u)+near(t)[1]*u; dr.ellipse(S.pt([(x-.9,y-.6)])[0]+S.pt([(x+.9,y+.6)])[0],fill=255)
     S.over(S.mask(grit2)*path,'brown',.55)
     mt=np.linspace(.14,1,8)
@@ -133,7 +133,7 @@ def fyr():
     def stones(dr):
         for t in np.linspace(.02,.98,13):
             for row in (0,1):
-                k=sc_(t); x,y=near(t); x+=rng.uniform(-4,4)*k; y+=(4+row*25+rng.uniform(-3,3))*k; w=rng.uniform(22,34)*k; h=rng.uniform(13,20)*k
+                k=sc_(t); x,y=near(t); x+=rng.uniform(-4,4)*k; y+=(4+row*18+rng.uniform(-3,3))*k; w=rng.uniform(22,34)*k; h=rng.uniform(13,20)*k
                 dr.polygon(S.pt([(x,y+h*.3),(x+w*.45,y-h*.2),(x+w,y+h*.1),(x+w*.85,y+h*.7),(x+w*.12,y+h*.8)]),fill=255)
     st=S.mask(stones)*bw; S.put(st,{'aqua':.3}); S.over(np.roll(st,(10,4),(0,1))*bw*(1-st),'brown',1)
     S.over(S.line([near(t) for t in T],2.0,False),'brown',1)
