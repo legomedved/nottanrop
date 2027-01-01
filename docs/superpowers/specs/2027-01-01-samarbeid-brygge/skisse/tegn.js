@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),http=require('http');const R=__dirname;
+// region on the drawing (px), px per unit, turn of the boat
+const B={vaar:{r:[540,290,440,290],u:20,psi:.42,x:0,y:-4.6},hylla:{r:[840,270,520,270],u:19,psi:.27,x:0,y:-5},stand:{r:[840,270,520,270],u:19,psi:.27,x:0,y:-5},gaver:{r:[840,270,520,270],u:19,psi:.27,x:0,y:-5}};
+(async()=>{const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<body style="margin:0"><canvas id=c style="display:block"></canvas>')}const f=path.join(R,q.url);fs.existsSync(f)?fs.createReadStream(f).pipe(r):(r.writeHead(404),r.end())});await new Promise(k=>srv.listen(0,k));
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const only=process.argv[2]?process.argv[2].split(','):Object.keys(B);
+await Promise.all(only.map(async k=>{const o=B[k],Z=4,[,,w,h]=o.r,e=.42;const p=await b.newPage({viewport:{width:w*Z,height:h*Z},reducedMotion:'reduce'});p.on('console',m=>m.type()==='error'&&console.log(k,m.text().slice(0,600)));p.on('pageerror',x=>console.log(k,String(x).slice(0,400)));
+ await p.goto('http://localhost:'+srv.address().port+'/');await p.addStyleTag({content:`#c{width:${w*Z}px;height:${h*Z}px}`});await p.addScriptTag({url:'/dist/motor.js'});const t=Date.now();
+ const u=await p.evaluate(async([k,o,asp,D,e])=>{const g=await NanGlass3D.mount(document.getElementById('c'),{last:{scene:k,mappe:'/assets/glass3d/nan-3d-',glass:k==='vaar'?['mandelykke','sunntella','cashewdrom','cashewdrom-med-jordbaer','cashewdrom-med-matcha']:[],esker:k==='gaver'?['gledespakke']:[],psi:o.psi,x:o.x,y:o.y,e,asp,D,skala:+(1.75)},farger:NanGlass3D.FARGER.mandelykke});return g.bilde(0,e,1,0)},[k,o,w/h,(h/o.u)/(2*Math.tan(4.5*Math.PI/180)),e]);
+ fs.writeFileSync(path.join(R,`last-${k}.png`),Buffer.from(u.split(',')[1],'base64'));console.log(k,Date.now()-t,'ms');await p.close()}));
+await b.close();srv.close();fs.writeFileSync(path.join(R,'plass.json'),JSON.stringify(B))})()
