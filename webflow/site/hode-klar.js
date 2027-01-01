@@ -2,7 +2,8 @@
    The scripts that finish it come seconds later: nanbutikk (top line), nan-meny.js («Nøtteverden», the Kontakt pill), handlekurv.js (basket,
    delivery line). Each skips or repeats what is done here. Sizes are copied from them: change one, change the other.
    Lets go after 15 s if the basket never comes. Webflow takes at most 2000 characters, so register the minified one:
-   npx esbuild webflow/site/hode-klar.js --minify --charset=utf8 --target=es2017 */
+   npx esbuild webflow/site/hode-klar.js --minify --charset=utf8 --target=es2017
+   All 15 site script places in Webflow are taken, so nanproduktkort2 (from 1.1.9) writes the tag for it in the head. */
 (function(){var d=document,h=d.documentElement,C=window.NAN_SHOP||{},P='.nan-hode:not(.nan-har-navkurv) ',R='.nav-main_links-wrapper>a[href="/',K='.nav-contact_button-wrapper>.inverse_button',N='.nan-hode '+K+':not(.nm-kontakt)',a,o;
 if(!C.apen||!C.token)return;
 h.classList.add('nan-hode');
