@@ -1,6 +1,6 @@
 # The Samarbeid hero: the pier
 
-Design, 1 January 2027. One section on one page (`/samarbeid`). **Status: waiting for Lego's approval. Nothing is built.**
+Design, 1 January 2027. One section on one page (`/samarbeid`). **Status: approved by Lego on 1 January 2027. Nothing is built yet.** Plan: `docs/superpowers/plans/2027-01-01-samarbeid-brygge.md`.
 
 Labels: **[Lego]** said or decided by Lego · **[proposal]** Claude's proposal, seen in the sketches · **[new]** Claude's proposal, not in the sketches · **[open]** needs an answer.
 
@@ -88,7 +88,7 @@ The cargo changes with a short fade (about a quarter of a second). Nothing moves
 
 ## 8. The art
 
-- **The pier** is our own drawing, `art/og/src/nan-og-samarbeid.webp` in the git history, 1536 × 768. That is enough for an ordinary screen and soft on a sharp one. **First job in the build:** look for a larger original in the picture library. If there is none, enlarge it and print the dots again at the right size.
+- **The pier** is our own drawing, `art/og/src/nan-og-samarbeid.webp` in the git history, 1536 × 768. That is enough for an ordinary screen and soft on a sharp one. Checked on 1 January: the original in the picture library is the same size, so it is enlarged and sharpened. A trial came out crisp.
 - **More sky and more pier.** The hero is taller than the drawing. In the sketch the extra sky and planks are stretched and mirrored copies. They have to be drawn properly.
 - **Jars, gift boxes and cargo** come from the same 3D print engine as "Snu på glasset" (`src/glass3d.js`, `src/eske3d.js`, on the branch `ramen-and-pho/magical-bardeen-1caxgy`). They are rendered once to still pictures. The page does not load any 3D.
 - **Layers:** the scene with the loaded orange boat is one picture, and each cargo is a see-through picture on top. Each cargo is cut so the orange boat and its jars stay in front.
