@@ -32,26 +32,46 @@ function bygg(A){const m=document.querySelector('#nm-meny'),$=s=>m.querySelector
   dots(x,8,'#D1EDE5',(X,Y)=>Math.max(0,1.05-Y/(hz*.8)));dots(x,8,'#FFE4D4',(X,Y)=>Math.max(0,1-(hz+20-Y)/(hz*.42)))})();
  const tk=-1;let sist=null;
  // v: beam angle, l: how lit the target is (0..1), g: target
- const tegn=(v,l,g,puls)=>{const x=lys;x.clearRect(0,0,W,H);dots(x,6,'#FFA169',(X,Y)=>.95+.25*(puls||0)-Math.hypot(X-ox,Y-oy)/(tel?60:105),[ox-130,oy-130,ox+130,oy+130]);
+ const tegn=(v,l,g,puls)=>{const x=lys;x.clearRect(0,0,W,H);const P='251,247,243',sm=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},rs=tel?.6:1;
+  // bloom at the lamp: paper-white heart, warm fringe, second plate slightly off register
+  const bl=(r0,r1,a)=>{const q=x.createRadialGradient(ox,oy,r0,ox,oy,r1);q.addColorStop(0,`rgba(${P},${a})`);q.addColorStop(1,`rgba(${P},0)`);x.fillStyle=q;x.beginPath();x.arc(ox,oy,r1,0,7);x.fill()};
+  bl(8*rs,(v==null?70:95)*rs,.95);
+  dots(x,6,'#FFC86D',(X,Y)=>{const D=Math.hypot(X-ox,Y-oy)/rs;return D<22?0:Math.min(.85,(1.1+.3*(puls||0))*900/(D*D+700))-.08},[ox-150,oy-150,ox+150,oy+150]);
+  dots(x,6,'#FFA169',(X,Y)=>{const D=Math.hypot(X-ox-2,Y-oy-1.5)/rs;return D<30?0:.5*sm(30,46,D)*sm(120,52,D)},[ox-150,oy-150,ox+150,oy+150]);
   if(v==null)return;const str=(X,Y)=>{let q=Math.atan2(Y-oy,X-ox)-v;return[Math.hypot(X-ox,Y-oy),Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))]};
-  const e=g&&l>0?g:null,R=g?Math.hypot(g.x+g.w/2-ox,g.y+g.h/2-oy):1e4,bred=tel?.1:.075,ut=l<1?1e4:R;
-  dots(x,7,'#FFC86D',(X,Y)=>{const[D,q]=str(X,Y);return q<bred&&D<ut?.8-.3*D/(tel?700:1200):0});dots(x,7,'#FFA169',(X,Y)=>{const[D,q]=str(X,Y);return q<bred*.5&&D<ut?.62-.5*D/(tel?500:1000):0});
-  if(e){const cx=e.x+e.w/2,cy=e.y+e.h/2,a=(e.w*.5+20)*(.6+.4*l),b=(e.h*.5+11)*(.6+.4*l);x.globalAlpha=l;x.fillStyle=g.col;x.beginPath();x.ellipse(cx,cy,a,b,-.02,0,7);x.fill();dots(x,6,'rgba(251,247,243,.45)',(X,Y)=>{const k=Math.hypot((X-cx)/a,(Y-cy)/b);return k<.93?Math.max(0,.55-k*.6):0},[cx-a,cy-b,cx+a,cy+b]);x.globalAlpha=1}};
- const mal=a=>{const i=a.dataset.i,g=box(i!=null?a:a.closest('.nm-utforsk_rad')||a);if(a.closest('.nm-utforsk'))g.w=Math.min(g.w,320);g.col=i!=null?J[i][3]:'#FFA169';g.v=Math.atan2(g.y+g.h/2-oy,g.x+g.w/2-ox);return g};
+  const e=g&&l>0?g:null,R=g?Math.hypot(g.x+g.w/2-ox,g.y+g.h/2-oy):1e4,bred=tel?.105:.08,L=l<1?(tel?900:1350):R,ut=l<1?1e4:R;
+  // the beam: paper shows through in the middle (light is the absence of ink), warm dots gather at the edges and thin out with distance
+  const cx0=Math.cos(v),sy0=Math.sin(v),kj=bred*.72,gr=x.createLinearGradient(ox,oy,ox+cx0*L,oy+sy0*L);gr.addColorStop(0,`rgba(${P},.96)`);gr.addColorStop(.75,`rgba(${P},${l<1?.45:.8})`);gr.addColorStop(1,`rgba(${P},${l<1?0:.8})`);
+  x.fillStyle=gr;x.beginPath();x.moveTo(ox,oy);x.lineTo(ox+Math.cos(v-kj)*L,oy+Math.sin(v-kj)*L);x.lineTo(ox+Math.cos(v+kj)*L,oy+Math.sin(v+kj)*L);x.fill();
+  const fall=D=>l<1?Math.max(0,1-D/L):1-.2*D/L,col=g&&l>=1?g.col:null,u=D=>col?sm(.55,.97,D/R):0,prof=t=>.34+.62*sm(.15,.7,t)*sm(1.3,.8,t);
+  dots(x,7,'#FFC86D',(X,Y)=>{const[D,q]=str(X,Y);if(D>ut||q>bred*1.3)return 0;return prof(q/bred)*fall(D)*(1-u(D))});
+  if(col)dots(x,7,col,(X,Y)=>{const[D,q]=str(X,Y);if(D>ut||q>bred*1.3)return 0;return prof(q/bred)*fall(D)*u(D)});
+  dots(x,7,'#FFA169',(X,Y)=>{const[D,q]=str(X-2,Y-1.5);if(D>ut||q>bred*1.3)return 0;const t=q/bred;return .5*sm(.8,1,t)*sm(1.3,1.02,t)*fall(D)*sm(0,160,D)*(1-u(D))});
+  if(e){const cx=e.x+e.w/2,cy=e.y+e.h/2,z=l<1?.75+.5*l:1,a=(e.w*.5+22)*z,b=(e.h*.5+13)*z,K=(X,Y)=>Math.hypot((X-cx)/a,(Y-cy)/b),bb=[cx-a*1.6,cy-b*1.8,cx+a*1.6,cy+b*1.8];
+   if(l<1){const pg=x.createRadialGradient(cx,cy,0,cx,cy,a);pg.addColorStop(0,`rgba(${P},1)`);pg.addColorStop(.7,`rgba(${P},1)`);pg.addColorStop(1,`rgba(${P},0)`);
+    x.save();x.translate(cx,cy);x.scale(1,b/a);x.translate(-cx,-cy);x.fillStyle=pg;x.beginPath();x.arc(cx,cy,a*1.02,0,7);x.fill();x.restore()}
+   else{// where it lands: a glow in the product's colour, full in the middle, dissolving into dots, with a warm second plate outside
+    dots(x,6,g.col,(X,Y)=>{const k=K(X,Y);return 1.25*sm(1.5,.55,k)},bb);
+    dots(x,6,'#FFC86D',(X,Y)=>{const k=K(X-2,Y-1.5);return .4*sm(1.05,1.3,k)*sm(1.7,1.35,k)},bb);
+    dots(x,6,`rgba(${P},.5)`,(X,Y)=>{const k=K(X,Y);return k<.9?Math.max(0,.6-k*.7):0},bb);
+    if(g.jar){const j=g.jar,jx=j.x+j.w/2,jy=j.y+j.h*.93,ux=(jx-ox),uy=(jy-oy),n=Math.hypot(ux,uy),dx=ux/n,dy=uy/n*.35,len=j.w*1.5;
+     // the jar stands in the light, so it throws a shadow away from the lamp
+     dots(x,5,'rgba(27,17,8,.5)',(X,Y)=>{const px=X-jx,py=Y-jy,al=px*dx+py*dy,ac=(-px*dy+py*dx)/(j.w*.42),t=al/len;return t>-.1&&t<1&&Math.abs(ac)<1?.7*(1-t)*(1-ac*ac):0},[jx-len*1.3,jy-40,jx+len*.5,jy+30])}}}};
+ const mal=a=>{const i=a.dataset.i,g=box(i!=null?a:a.closest('.nm-utforsk_rad')||a);if(a.closest('.nm-utforsk'))g.w=Math.min(g.w,320);g.col=i!=null?J[i][3]:'#FFA169';{const im=i!=null&&a.querySelector('img');if(im)g.jar=box(im)}g.v=Math.atan2(g.y+g.h/2-oy,g.x+g.w/2-ox);return g};
  const vis=a=>{m.querySelectorAll('.tent').forEach(e=>e.classList.remove('tent'));if(!a){kort.style.opacity=0;return}a.classList.add('tent');const i=a.dataset.i,p=P[a.getAttribute('href')];
   if(i==null&&!p){kort.style.opacity=0;return}kort.innerHTML=i!=null?`<div class="bilde" style="--k:${J[i][3]}"><img class="g" src="${A.stor[i]}"></div><div class="t"><h3>${J[i][1]?J[i][1]+' ':''}${J[i][0]}</h3><p>${J[i][4]}</p><strong>${J[i][2]}</strong></div>`:`<div class="bilde"><img class="s" src="${A.side[p[0]]}"></div><div class="t"><h3>${p[1]}</h3><p>${p[2]}</p></div>`;kort.style.opacity=1};
  window.M={tegn,mal,vis,ready,finn:q=>m.querySelector(q),kort,fugl,hvile:Math.PI+.35};return ready.then(()=>{tegn(null);return Promise.all([...m.querySelectorAll('img')].map(i=>i.decode().catch(()=>0))).then(()=>0)})}
 const Q={jar1:'.nm-glass a[data-i="0"]',jar4:'.nm-glass a[data-i="3"]',matcha:'.nm-glass a[data-i="4"]',kjokken:'.nm-utforsk a[href="/nottekjokkenet"]',omoss:'.smaa a[href="/om-oss"]'};
 (async()=>{const b=await chromium.launch();const film=process.argv[2]=='film';
 const ny=async(w,h,t,dsf)=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dsf,isMobile:t,hasTouch:t,reducedMotion:'reduce'});const p=await c.newPage();await p.goto('https://nottanrop-staging.webflow.io/faq',{waitUntil:'load',timeout:60000});await p.waitForSelector('#nm-meny',{state:'attached'});await p.evaluate(()=>document.querySelector('[aria-controls="nm-meny"]').click());await p.addStyleTag({content:css});await p.waitForTimeout(400);if(t){await p.evaluate(()=>0)}return p};
-if(!film)await Promise.all([(async()=>{const p=await ny(1440,900,false,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.screenshot({path:'S-hvile.png'});
- for(const k in Q){await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q[k]);await p.waitForTimeout(150);await p.screenshot({path:`S-${k}.png`})}})(),
- (async()=>{const p=await ny(390,844,true,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q.jar1);await p.waitForTimeout(150);await p.screenshot({path:'S-mob.png'});console.log('phone h',await p.evaluate(()=>document.querySelector('#nm-meny').scrollHeight))})()]);
+if(!film)await Promise.all([(async()=>{const p=await ny(1440,900,false,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.screenshot({path:'U-hvile.png'});
+ for(const k in Q){await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q[k]);await p.waitForTimeout(150);await p.screenshot({path:`U-${k}.png`})}})(),
+ (async()=>{const p=await ny(390,844,true,2);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);await p.evaluate(q=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,1,g)},Q.jar1);await p.waitForTimeout(150);await p.screenshot({path:'U-mob.png'});console.log('phone h',await p.evaluate(()=>document.querySelector('#nm-meny').scrollHeight))})()]);
 else{const p=await ny(1440,900,false,1);await p.evaluate(`(${bygg})(${JSON.stringify(A)})`);fs.mkdirSync('fr',{recursive:true});let n=0,v=null;const snap=async()=>{await p.screenshot({path:`fr/${String(n++).padStart(4,'0')}.jpg`,type:'jpeg',quality:88})};
  const hold=async k=>{const src=`fr/${String(n-1).padStart(4,'0')}.jpg`;for(let i=0;i<k;i++)fs.copyFileSync(src,`fr/${String(n++).padStart(4,'0')}.jpg`)};
  await snap();await hold(8);
  for(const k of ['jar1','jar4','kjokken','matcha','omoss']){const to=await p.evaluate(q=>M.mal(M.finn(q)).v,Q[k]);if(v==null)v=to<0?-Math.PI*.55:Math.PI*.55+.9;let fra=v;if(fra<0)fra+=2*Math.PI;let t2=to<0?to+2*Math.PI:to;
   await p.evaluate(()=>M.vis(null));for(let i=1;i<=9;i++){const t=i/9,e=1-Math.pow(1-t,3)*(1-t*.9);const u=fra+(t2-fra)*(t<1?e*1.04:1);await p.evaluate(([u,i])=>{M.tegn(u,0,null,i%2)},[u,i]);await snap()}
   for(const l of[.5,1]){await p.evaluate(([q,l])=>{const a=M.finn(q),g=M.mal(a);M.vis(a);M.tegn(g.v,l,g)},[Q[k],l]);await snap()}await hold(24);v=t2}
- execFileSync('ffmpeg',['-y','-loglevel','error','-framerate','20','-i','fr/%04d.jpg','-c:v','libx264','-pix_fmt','yuv420p','-crf','20','-movflags','+faststart','meny-S-film.mp4'])}
+ execFileSync('ffmpeg',['-y','-loglevel','error','-framerate','20','-i','fr/%04d.jpg','-c:v','libx264','-pix_fmt','yuv420p','-crf','20','-movflags','+faststart','meny-fagerstrand-film.mp4'])}
 await b.close()})()
