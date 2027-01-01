@@ -60,6 +60,6 @@ const T = { ".js": "text/javascript", ".webp": "image/webp" };
     await p.locator(".nan-snu").screenshot({ path: ut + "/uten.png" }); await p.context().close();
     const q = await side("pistasjel", 1024, 800); sjekk("other jars are left alone", await q.evaluate(() => !document.querySelector(".nan-snu") && !!document.querySelector(".nan-pu"))); await q.context().close();
   };
-  const G = (process.argv.find((x) => x.startsWith("--glass=")) || "--glass=mandelykke,sunntella,cashewdrom,cashewdrom-med-jordbaer").slice(8).split(",");
+  const G = (process.argv.find((x) => x.startsWith("--glass=")) || "--glass=mandelykke,sunntella,cashewdrom,cashewdrom-med-jordbaer,cashewdrom-med-matcha").slice(8).split(",");
   await Promise.all([...G.flatMap((g) => [bred(g), smal(g)]), uten()]); await b.close(); console.log(feil ? feil + " failed" : "all checks passed"); process.exit(feil ? 1 : 0);
 })();

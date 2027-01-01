@@ -11,6 +11,7 @@ const FARGER={
  sunntella:{lys:[.41,.215,.12],mork:[.31,.155,.085],smule:[.18,.085,.045],korn:[.66,.43,.26],fot:[.60,.37,.22],segl:[.886,.215,.165],glans:[1.,.83,.60],tone:1,fin:1},
  cashewdrom:{lys:[.975,.875,.69],mork:[.935,.80,.585],smule:[.78,.60,.37],korn:[1.,.95,.83],fot:[.985,.92,.79],segl:[.735,.872,.775],glans:[1.,.975,.90],tone:.3,fin:.4},
  'cashewdrom-med-jordbaer':{lys:[.88,.485,.415],mork:[.79,.40,.34],smule:[.58,.12,.12],korn:[.98,.72,.61],fot:[.93,.60,.51],segl:[.886,.314,.431],glans:[1.,.90,.82],tone:.4,fin:.6,form:'g230'},
+ 'cashewdrom-med-matcha':{lys:[.60,.585,.355],mork:[.51,.495,.285],smule:[.27,.30,.11],korn:[.76,.74,.52],fot:[.68,.66,.44],segl:[.498,.635,.2],glans:[1.,.95,.80],tone:.6,fin:.6,form:'g230'},
 };
 // the glass, in units of its own radius. dy: taller than the 350 g by this; LR: lid; lr: lid label (55 mm on every jar);
 // Hl, y0: label height and its foot. 230 g: 63.2 mm wide, 113 high, lid 68 (art/etiketter-v8/glassbilde.py); its printed label is 149 x 58 mm (print sheet, Canva DAHYBnCHKAs)
