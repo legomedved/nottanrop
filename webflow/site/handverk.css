@@ -370,9 +370,8 @@ html:root body .w--open > .faq-card_dropdown-toggle .faq-card_heading-circle {
   background-image: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@68155d03bf37f69e912ccec0c7d82e6b74ccb10b/webflow/site/ikoner/nan-ico-opp-riso.svg") !important; transform: rotate(-8deg);
 }
 html:root body .faq-card_dropdown-toggle:hover .faq-card_heading-circle { transform: rotate(-10deg) scale(1.06); }
-/* the question slips: cut by hand, not by a radius tool */
-html .faq_section .faq-card_heading-block { border-radius: 16px 9px 14px 8px / 9px 15px 8px 13px !important; }
-html .faq_section .faq-section_cli:nth-child(2n) .faq-card_heading-block { border-radius: 9px 15px 8px 16px / 14px 8px 15px 9px !important; }
+/* the question slips open, so their corners are round: kort.css (Etikett) sets them for every slip.
+   Hand-cut corners here only won on every other slip. */
 html .faq_section .faq-answer_paragraph-wrapper { border-radius: 4px 10px 6px 12px / 10px 5px 12px 6px; }
 
 /* -------------------------------------------------- 6. «Utforsk mer», printed (3.12) */
@@ -386,10 +385,9 @@ html .section-utforsk_grid > .nav-dropdown_card {
   background: var(--w-top, #F5E0C6) var(--nan-speck) 0 0 / 140px 140px !important;
   color: #1b1108 !important;
   border: 2px solid #1b1108 !important;
-  border-radius: 7px 12px 6px 10px / 11px 6px 12px 7px !important;
+  /* corners and plate: kort.css (Etikett), the same on every card in the row */
   box-shadow: 6px 7px 0 #1b1108 !important;
 }
-html .section-utforsk_grid > .nav-dropdown_card:nth-child(2n) { border-radius: 12px 6px 10px 7px / 6px 11px 7px 12px !important; }
 html .section-utforsk_grid > .nav-dropdown_card::before { /* halftone screen: dots in the deep tone, densest bottom-right */
   background: radial-gradient(circle, var(--w-mid, #C49A6C) 1.25px, transparent 1.75px) 0 0 / 7px 7px !important;
   opacity: .85 !important; mix-blend-mode: multiply !important;
