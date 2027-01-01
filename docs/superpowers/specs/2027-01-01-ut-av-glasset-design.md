@@ -53,7 +53,7 @@ My reading of the why (not confirmed): the scene shows that the jar, Lego's hand
 
 - Reduced motion: no pinned scroll. One still picture with the wall open, the text under it, as today.
 - No WebGL or a slow start: the jar's still picture (`nan-3d-pistasjel.webp`) stands in, and the scene cuts from the jar to the room through the green dots.
-- If a room picture fails to load, today's scene stays.
+- If the room's pictures fail or are very late, today's flat kitchen picture shows behind the green dots, with the same text card.
 
 ## Approaches
 
@@ -63,11 +63,11 @@ My reading of the why (not confirmed): the scene shows that the jar, Lego's hand
 
 ## How it is built (my calls)
 
-- **One new module**, `src/utavglasset.js` → `dist/utavglasset.min.js`. It finds the existing section on `/produkter`, builds the new scene off screen, and takes over only when the first pictures are ready. It replaces `webflow/site/ut-glass.js`. `pv3.js` is not edited.
+- **One new module**, `src/utavglasset.js` → `dist/utavglasset.min.js`. It finds the existing section on `/produkter`, builds the new scene off screen, and takes over as soon as the jar's still picture is ready. The room loads during the first two beats. If the reader is already at the section by then, today's scene stays for that visit, so the page never jumps. It replaces `webflow/site/ut-glass.js`. `pv3.js` is not edited.
 - **The jar:** `src/glass3d.js` gets an opt-in `aapning` (opening). With it, the jar has a mouth, a wall thickness, a filling surface with a swirl, and lid, seal and ribbon parts that can move. Without it, the jar draws exactly as today; a pixel test guards that.
 - **The wall:** drawn on one canvas. The pieces are cut from the wall picture along its tile joints and plank edges, and each piece's path is a fixed function of time and of where the crack started, so it can run backwards.
 - **The living details** (pistachio stream, turning melanger, strand of hair, trembling tile) are drawn by code over the stills.
-- **Loading:** nothing of the 3D or the room loads with the page. It starts when the reader is about one screen away. The 3D stops when it is out of sight.
+- **Loading:** nothing of the 3D or the room loads with the page. It starts when the reader is about one and a half screens away. The 3D stops when it is out of sight.
 
 ## Art to draw
 
