@@ -149,7 +149,7 @@ const OPPS={ // real recipes from the Nøttekjøkkenet CMS, keyed by the jar the
 const opp=k=>`<picture><source type="image/avif" srcset="${B}oppskrift/${k}.avif"><img src="${B}oppskrift/${k}.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></picture>`;
 function lagSider(){
   const nv=document.createElement('div'); nv.className='side nv'; nv.dataset.side='';
-  nv.innerHTML=`<div class="klode"><canvas role="img" aria-label="Jordklode med prikker der ingrediensene våre kommer fra, og linjer hjem til Oslofjorden"></canvas><span class="lapp" hidden></span><span class="hint" aria-hidden="true">↔ Dra i kloden</span></div>
+  nv.innerHTML=`<div class="klode"><canvas role="img" aria-label="Jordklode med prikker der ingrediensene våre kommer fra, og linjer hjem til Oslofjorden"></canvas><div class="prikker" role="group" aria-label="Ingrediensene på kloden, fra vest til øst. Bytt med piltastene."></div><span class="lapp" aria-hidden="true" hidden></span><span class="hint" aria-hidden="true">↔ Dra i kloden</span></div>
     <div class="ord"><small>Nøtteverden</small><h3>Hvor kommer nøttene fra?</h3><p>Tolv ingredienser fra ti land, rørt sammen ved Oslofjorden. Dra i kloden, eller trykk på en prikk.</p><a class="knapp" href="/notteverden">Hele Nøtteverden</a></div>
     <div class="skrike" aria-hidden="true"><img src="${G}skrike/nan-ill-notteskrike-roper.webp" width="620" height="629" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 40 60"><path d="M34 18 12 6"/><path d="M30 32H4"/><path d="M34 46 14 58"/></svg></div>`;
   const kj=document.createElement('div'); kj.className='side lys kj'; kj.dataset.side='';
@@ -202,6 +202,19 @@ function klode(box){
   const slerp=(a,b,t)=>{ const v3=([la,lo])=>[Math.cos(la*RAD)*Math.cos(lo*RAD),Math.cos(la*RAD)*Math.sin(lo*RAD),Math.sin(la*RAD)];
     const A=v3(a),B=v3(b),d=Math.acos(Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])),s1=Math.sin((1-t)*d)/Math.sin(d),s2=Math.sin(t*d)/Math.sin(d);
     const x=s1*A[0]+s2*B[0],y=s1*A[1]+s2*B[1],z=s1*A[2]+s2*B[2]; return [Math.atan2(z,Math.hypot(x,y))/RAD,Math.atan2(y,x)/RAD]; };
+  // the beads as buttons, west to east: Tab in once, arrow keys between them, Enter lets the jay call
+  const gruppe=box.querySelector('.prikker'), hint=box.querySelector('.hint'), hintTekst=hint.textContent, iFokus=()=>gruppe.contains(document.activeElement);
+  const knapper=ORIG.map(o=>{ const b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.setAttribute('aria-label',`${o[0]} fra ${o[1]}, i ${o[2]}`); return b; });
+  const rekke=ORIG.map((_,i)=>i).sort((a,b)=>ORIG[a][4]-ORIG[b][4]); rekke.forEach(i=>gruppe.append(knapper[i])); knapper[rekke[0]].tabIndex=0;
+  const vend=i=>{ aktiv=i; v=0; const til=[ORIG[i][4],Math.max(-40,Math.min(60,ORIG[i][3]))]; if(still){ [lam,phi]=til; mål=null; } else mål=til; tegn(); };
+  knapper.forEach((b,i)=>{
+    b.addEventListener('focus',()=>{ knapper.forEach(k=>k.tabIndex=k===b?0:-1); hint.textContent='← → Bruk piltastene'; vend(i); });
+    b.addEventListener('click',()=>{ vend(i); rop(i); }); });
+  gruppe.addEventListener('focusout',e=>{ if(gruppe.contains(e.relatedTarget)) return; hint.textContent=hintTekst; aktiv=-1; mål=null; tegn(); });
+  gruppe.addEventListener('keydown',e=>{ const n=rekke.length, k=rekke.indexOf(knapper.indexOf(document.activeElement)); if(k<0||e.altKey||e.ctrlKey||e.metaKey) return;
+    if(e.key==='Escape'){ aktiv=-1; tegn(); return; }
+    const t={ArrowRight:(k+1)%n,ArrowDown:(k+1)%n,ArrowLeft:(k+n-1)%n,ArrowUp:(k+n-1)%n,Home:0,End:n-1}[e.key]; if(t===undefined) return;
+    e.preventDefault(); knapper[rekke[t]].focus({preventScroll:true}); });
   const buer=ORIG.map(o=>Array.from({length:33},(_,i)=>slerp([o[3],o[4]],HJEM,i/32)));
   function størrelse(){ dpr=Math.min(2,devicePixelRatio||1); W=box.clientWidth; R=W*.445; cv.width=W*dpr; cv.height=W*dpr; cv.style.height=W+'px'; raster(); tegn(); }
   // the halftone in the shade (lower right, 45°), drawn once per size
@@ -230,6 +243,7 @@ function klode(box){
       for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=(k%2?.45:1)*Math.max(6,R*.075); cx.lineTo(hx+rr*Math.cos(a),hy+rr*Math.sin(a)); } cx.closePath(); cx.fill(); cx.stroke(); }
     if(tur){ const k=(performance.now()-tur.t0)/1500; if(k>=1) tur=null; else if(k>0){ const e=k*k*(3-2*k)*32, b=buer[tur.i], q=b[Math.floor(e)], n=b[Math.min(32,Math.ceil(e))], f=e%1, [x,y,z]=proj(q[0]+(n[0]-q[0])*f,q[1]+(n[1]-q[1])*f);
       if(z>0){ const l=1+Math.sin(k*Math.PI)*.9; cx.fillStyle=ORIG[tur.i][5]; cx.strokeStyle='#1B1108'; cx.lineWidth=2; cx.beginPath(); cx.arc(x,y-Math.sin(k*Math.PI)*R*.07,Math.max(4,R*.05)*l,0,7); cx.fill(); cx.stroke(); } } }
+    knapper.forEach((b,i)=>{ const q=ORIG[i].xy; b.style.transform=q?`translate(${q[0]}px,${q[1]}px)`:`translate(${W/2}px,${W/2}px)`; b.style.opacity=q?1:0; });
     if(aktiv>=0&&ORIG[aktiv].xy){ const o=ORIG[aktiv]; lapp.hidden=false; lapp.style.left=o.xy[0]+'px'; lapp.style.top=o.xy[1]+'px';
       lapp.innerHTML=`<b>${esc(o[0])}</b> fra ${esc(o[1])}<br><span>i ${esc(o[2])}</span>`; } else lapp.hidden=true;
   }
@@ -239,15 +253,15 @@ function klode(box){
     ORIG.forEach((o,i)=>{ if(!o.xy) return; const d=(o.xy[0]-x)**2+(o.xy[1]-y)**2; if(d<bd){bd=d;best=i;} }); return best; };
   cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,t:e.clientX,lam,phi,moved:0,touch:e.pointerType==='touch'}; mål=null; cv.setPointerCapture(e.pointerId); box.classList.add('tatt'); });
   cv.addEventListener('pointermove',e=>{
-    if(!drag){ const i=nær(e); if(i!==aktiv){ aktiv=i; tegn(); } cv.style.cursor=i>=0?'pointer':'grab'; return; }
+    if(!drag){ const i=nær(e); if(i!==aktiv&&!(i<0&&iFokus())){ aktiv=i; tegn(); } cv.style.cursor=i>=0?'pointer':'grab'; return; }
     const k=57.3/R, dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
     lam=drag.lam-dx*k; if(!drag.touch) phi=Math.max(-55,Math.min(70,drag.phi+dy*k)); v=-(e.clientX-drag.t)*k*.6; drag.t=e.clientX; tegn(); });
   // a tapped ingredient: the jay calls, and it comes home along its thread
   let ropT; const rop=i=>{ if(still) return; const k=box.closest('.nv'); k.classList.remove('roper'); void k.offsetWidth; k.classList.add('roper'); clearTimeout(ropT); ropT=setTimeout(()=>k.classList.remove('roper'),2000); tur={i,t0:performance.now()+700}; };
-  const slipp=e=>{ if(!drag) return; if(drag.moved<6){ const i=nær(e); aktiv=i; if(i>=0){ mål=[ORIG[i][4],Math.max(-40,Math.min(60,ORIG[i][3]))]; v=0; rop(i); } }
+  const slipp=e=>{ if(!drag) return; if(drag.moved<6){ const i=nær(e); if(i>=0){ vend(i); rop(i); } else aktiv=-1; }
     if(still) v=0; drag=null; tegn(); };
   cv.addEventListener('pointerup',slipp); cv.addEventListener('pointercancel',slipp);
-  cv.addEventListener('pointerleave',()=>{ if(!drag&&aktiv>=0&&!mål){ aktiv=-1; tegn(); } });
+  cv.addEventListener('pointerleave',()=>{ if(!drag&&aktiv>=0&&!mål&&!iFokus()){ aktiv=-1; tegn(); } });
   new ResizeObserver(størrelse).observe(box);
   new IntersectionObserver(es=>{ synlig=es[0].isIntersecting; }).observe(box);
   requestAnimationFrame(løkke);

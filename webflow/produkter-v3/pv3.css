@@ -139,6 +139,8 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .nv .tatt canvas{cursor:grabbing}
 .pv3 .nv .hint{position:absolute;left:50%;bottom:.5rem;transform:translate(-50%,120%);font:500 .7rem/1 var(--mono);color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .pv3 .nv .tatt .hint{opacity:0}
+.pv3 .nv .prikker button{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;background:none;border:0;border-radius:50%;pointer-events:none}
+.pv3 .nv .prikker button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
 .pv3 .nv .lapp{position:absolute;transform:translate(-50%,calc(-100% - 14px));background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:10px;
   padding:.35rem .6rem;font:400 .8rem/1.25 var(--body);white-space:nowrap;box-shadow:2px 3px 0 var(--ink);pointer-events:none}
 .pv3 .nv .lapp span{font:500 .66rem/1 var(--mono);color:var(--brown)}
