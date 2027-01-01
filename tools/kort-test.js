@@ -161,6 +161,9 @@ const PAGES = {
   },
   ...Object.fromEntries(["cookies", "personvernerklaering", "angrerett", "tilgjengelighet", "kjopsvilkar"].map((slug) => ["/" + slug, async (p) => {
     await checkMenu(p, "Legal page " + slug, [1440, 390]);
+    // the menu script sometimes looks before the link colour is there, and never sets its mark: the logo stayed brown on brown
+    await p.evaluate(() => document.documentElement.classList.remove("nan-meny-lys"));
+    await checkMenu(p, "Legal page " + slug + " without the script's mark", [1440, 390]);
     const arrow = await p.evaluate(() => getComputedStyle(document.querySelector(".nav-dropdown_icon-wrapper img")).filter);
     check("Legal page " + slug + ": the arrow at Ressurser is drawn, not a white blob", arrow === "none", arrow);
     for (const [w, h] of [[1440, 900], [1150, 640], [820, 1100], [390, 800]]) {
