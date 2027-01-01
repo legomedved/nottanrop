@@ -217,9 +217,9 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 
 ### Task 9: Staging (gate 3)
 
-- [ ] **Step 1:** Push. Check that jsDelivr serves `dist/utavglasset.min.js` at that commit, and take its fingerprint.
-- [ ] **Step 2:** On the Produkter page in Webflow, read the page's scripts right before writing; swap `nanutglass` 1.0.0 for the new script and keep every other script in its order. Publish to staging only.
-- [ ] **Step 3:** `node tools/utavglasset-test.js /tmp/uag` without `--lokal`, cold cache. Expected: all `ok`. Then `node tools/snu-test.js /tmp/snu --glass=pistasjel`.
+- [x] **Step 1:** Push. Check that jsDelivr serves `dist/utavglasset.min.js` at that commit, and take its fingerprint.
+- [x] **Step 2:** On the Produkter page in Webflow, read the page's scripts right before writing; swap `nanutglass` 1.0.0 for the new script and keep every other script in its order. Publish to staging only.
+- [x] **Step 3:** `node tools/utavglasset-test.js /tmp/uag` without `--lokal`, cold cache. Expected: all `ok`. Then `node tools/snu-test.js /tmp/snu --glass=pistasjel`.
 - [ ] **Step 4:** Ask Lego to try it on a real phone. Update `webflow/produkter-v3/README.md` and the spec's status. Live only on Lego's yes.
 
 ---
@@ -230,7 +230,13 @@ The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 15
 
 **Task 7 took another road the same day.** Lego said no to buying credits yet, and that a better picture should already exist. It does (`s7aLevel8e`). Lego and the room are now built from existing drawings by `tools/utavglasset-kunst.py` and stand in the scene; sources and changes are in `art/ut-av-glasset/README.md`. Step 3: Lego said yes («Yes, that is me»), gate 2 passed.
 
-**Task 8 done.** The final pictures are in `assets/ut-av-glasset/`. Next is task 9, staging, which needs Lego's yes.
+**Task 8 done.** The final pictures are in `assets/ut-av-glasset/`.
+
+**Task 9, steps 1–3 done: on staging since 20:23 UTC** («Put it on staging»). `nanutavglasset` 1.0.0 was added to the Produkter page's footer; the six scripts already there kept their order and versions, and the page's HTML differs from before by that one script. On the real page with a cold cache: 154 of 154 checks. nottanrop.no still shows its publish of 31 December and does not have the script.
+
+- `tools/snu-test.js --glass=pistasjel`: 19 ok, 1 fail, «the gift packs are left alone». Not from this scene: the gift pages got their own 3D box from `7e48b4c` (branch `ramen-and-pho/magical-bardeen-1caxgy`), which also updates that check. The copy of the test on this branch is the older one.
+- The two branches meet in `src/glass3d.js`, `src/glass3d-sri.js`, `dist/glass3d.min.js`, `dist/produktunivers.min.js` and `art/glass-3d/README.md`. Both changed the 3D engine, so the merge needs the jar checks and this scene's checks again. Merged size about 48.4 MB.
+- Left: step 4. A real phone, Safari, Firefox and VoiceOver. Then live, only on Lego's yes.
 
 Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av-glasset.html` into one file.
 

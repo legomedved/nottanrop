@@ -1,6 +1,6 @@
 # «Ut av glasset»: out of the real jar, through the wall (design)
 
-Date: 2027-01-01 · Status: approach and design approved by Lego in chat (1 Jan 2027: «Redraw me and the room») · Related: `art/glass-3d/README.md` (the 3D jar), `docs/superpowers/specs/2026-12-02-notteverden-film-design.md` (print language, lessons about video)
+Date: 2027-01-01 · Status: approach and design approved by Lego in chat (1 Jan 2027: «Redraw me and the room»); built, and on staging since 1 Jan 2027 («Put it on staging»); not live · Related: `art/glass-3d/README.md` (the 3D jar), `docs/superpowers/specs/2026-12-02-notteverden-film-design.md` (print language, lessons about video)
 
 ## Intent
 
