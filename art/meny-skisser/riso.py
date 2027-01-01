@@ -106,33 +106,46 @@ def land():
     S.render('land.png')
 
 def fyr():
-    S=Sheet(-130,-24,580,452,3,5.6); X,Y=S.X,S.Y; G=289
+    S=Sheet(-130,-24,780,452,4,3.5); X,Y=S.X,S.Y; G=289
     el=lambda cx,cy,rx,ry,t:(cx+rx*math.cos(math.radians(t)),cy+ry*math.sin(math.radians(t)))
-    cx,cy,rx,ry,H=100,302,206,50,40
+    cx,cy,rx,ry,H=100,302,172,46,40
     grad=lambda a,b,lo,hi:np.clip(lo+(X-a)/(b-a)*(hi-lo),min(lo,hi),max(lo,hi))
     # breakwater running off to the right: rubble in key tint, bushes in green
-    bw=S.poly([(250,300),(300,286),(380,282),(450,284),(450,372),(250,372)]); S.put(bw,{'brown':.3,'aqua':1})
+    # the molo: gravel path on top, bushes and a chain on the far side, rubble down to the water
+    for i,(bxx,byy,r) in enumerate(((268,284,15),(300,276,20),(338,272,22),(372,272,17),(410,266,22),(442,266,18),(486,258,20),(520,256,16),(566,250,22),(610,246,18))):
+        bb=S.ell(bxx,byy,r,r*.7); S.put(bb,{'matcha':1,'brown':np.clip(.12+((X-bxx)/r+(Y-byy)/r)*.38,0,.75)})
+    path=S.poly([(226,298),(650,249),(650,273),(236,322)]); S.put(path,{'aqua':np.clip((Y-(298-(X-226)*.116))/24,0,1)*.7})
+    def grit2(dr):
+        for _ in range(800):
+            x=rng.uniform(230,650); y=rng.uniform(272,322); dr.ellipse(S.pt([(x-.9,y-.6)])[0]+S.pt([(x+.9,y+.6)])[0],fill=255)
+    S.over(S.mask(grit2)*path,'brown',.55)
+    mp=[(x,300-(x-226)*.116-2) for x in range(262,651,32)]
+    for i,(x,y) in enumerate(mp):
+        if i<len(mp)-1:
+            q=mp[i+1]; pts=[((1-u)*x+u*q[0],(1-u)*(y-15)+u*(q[1]-15)+18*u*(1-u)) for u in np.linspace(0,1,13)]
+            for j in range(12): S.put(S.line([pts[j],pts[j+1]],2.8*(1 if j%2 else .5),False),{'brown':1})
+        S.put(S.poly([(x-2,y),(x-2,y-20),(x+2,y-20),(x+2,y)]),{'brown':1}); S.put(S.ell(x,y-23,3.3,3.3),{'brown':1})
+    bw=S.poly([(236,322),(650,273),(650,330),(240,380)]); S.put(bw,{'brown':.34,'aqua':1})
     def stones(dr):
-        for _ in range(26):
-            x=rng.uniform(250,450); y=rng.uniform(290,368); w=rng.uniform(14,34); h=rng.uniform(8,16)
-            dr.polygon(S.pt([(x,y),(x+w*.5,y-h*.5),(x+w,y+h*.1),(x+w*.8,y+h*.6),(x+w*.1,y+h*.5)]),fill=255)
-    st=S.mask(stones)*bw; S.put(st,{}); S.over(np.roll(st,(7,7),(0,1))*bw*(1-st),'brown',.95)
-    for bxx,byy,r in ((300,278,22),(338,270,26),(392,274,24),(430,278,18)):
-        b=S.ell(bxx,byy,r,r*.72); S.put(b,{'matcha':1,'brown':np.clip(.1+((X-bxx)/r+ (Y-byy)/r)*.35,0,.7)})
+        for i in range(32):
+            x=238+(i%16)*26+rng.uniform(-5,5); y=322-(i%16)*3.0+(i//16)*25+rng.uniform(-3,4); w=rng.uniform(26,38); h=rng.uniform(14,21)
+            dr.polygon(S.pt([(x,y+h*.3),(x+w*.45,y-h*.35),(x+w,y),(x+w*.85,y+h*.6),(x+w*.12,y+h*.7)]),fill=255)
+    st=S.mask(stones)*bw; S.put(st,{'aqua':np.clip((X-236)/800,0,.5)}); S.over(np.roll(st,(12,5),(0,1))*bw*(1-st),'brown',1)
+    S.over(S.line([(236,322),(650,273)],2.2,False),'brown',1)
     # pier head: dark stone drum, joints knocked out to a lighter tint
     wall=S.poly([el(cx,cy,rx,ry,t) for t in range(180,-1,-4)]+[el(cx,cy+H,rx,ry,t) for t in range(0,181,4)])
     S.put(wall,{'brown':1})
     def joints(dr):
         for k,(a,b) in enumerate(((0,20),(20,H))):
             for i in range(-9,10):
-                t=90-(i+(.5 if k else 0))*10.5
+                t=90-(i+(.5 if k else 0))*12.5
                 if 3<t<177: x,y=el(cx,cy,rx,ry,t); dr.line(S.pt([(x,y+a+1),(x,y+b-1)]),fill=255,width=4)
         dr.line(S.pt([el(cx,cy+20,rx,ry,t) for t in range(178,1,-3)]),fill=255,width=4)
     S.P['brown']*=1-S.mask(joints)*wall*.5*(X<cx+60)
     alg=S.poly([el(cx,cy+H-9,rx,ry,t) for t in range(180,-1,-4)]+[el(cx,cy+H,rx,ry,t) for t in range(0,181,4)]); S.over(alg,'matcha',1)
     deck=S.ell(cx,cy,rx,ry); S.put(deck,{'aqua':np.clip((X-cx+40)/rx,0,1)*.9})
     # sign on the wall
-    S.put(S.poly([(-54,340),(-26,344),(-26,364),(-54,360)]),{}); S.put(S.ell(-40,352,6,6),{'red':1})
+    S.put(S.poly([(-30,344),(-4,347),(-4,366),(-30,363)]),{}); S.put(S.ell(-17,355,5.5,5.5),{'red':1})
     # cast shadow of the lantern, falling to the lower right
     sh=S.poly([(170,300),(330,316),(318,338),(150,322)])*deck; S.over(sh,'brown',.3); S.over(sh,'aqua',1)
     posts=[]
@@ -149,12 +162,12 @@ def fyr():
             if fr==front:
                 x,y=p; S.put(S.poly([(x-2.4,y),(x-2.4,y-h*sc),(x+2.4,y-h*sc),(x+2.4,y)]),{'brown':1}); S.put(S.ell(x,y-h*sc-3,3.9,3.9),{'brown':1}); S.put(S.ell(x,y,4.6,1.8),{'brown':1})
                 S.put(S.line([(x-1,y-h*sc+2),(x-1,y-4)],.9,False),{'brown':.35})
-    ring=[((20*i+10)%360,el(cx,cy,rx-13,ry-4,20*i+10)) for i in range(18)]
-    bx,by,brx,bry,bh=100,287,118,21,10; ring2=[((36*i+18)%360,el(bx,by,brx-9,bry-2,36*i+18)) for i in range(10)]
+    ring=[((22.5*i+11)%360,el(cx,cy,rx-12,ry-4,22.5*i+11)) for i in range(16)]
+    bx,by,brx,bry,bh=100,287,112,21,10; ring2=[((36*i+18)%360,el(bx,by,brx-9,bry-2,36*i+18)) for i in range(10)]
     fence(ring,30,(25,13),3.4,False)
     # bench on the deck
-    S.put(S.poly([(-74,306),(-28,302),(-26,308),(-72,312)]),{'brown':.18}); S.put(S.poly([(-70,316),(-26,312),(-23,318),(-67,322)]),{'brown':.3})
-    for xx in (-64,-30): S.put(S.line([(xx,320),(xx,331)],2.4,False),{'brown':1})
+    S.put(S.poly([(-44,312),(-6,309),(-4,315),(-42,318)]),{'brown':.18}); S.put(S.poly([(-40,321),(-4,318),(-1,324),(-37,327)]),{'brown':.3})
+    for xx in (-35,-8): S.put(S.line([(xx,325),(xx,335)],2.4,False),{'brown':1})
     # raised gravel bed with its granite kerb
     kerb=S.poly([el(bx,by,brx,bry,t) for t in range(180,-1,-4)]+[el(bx,by+bh,brx,bry,t) for t in range(0,181,4)]); S.put(kerb,{'brown':grad(bx-brx,bx+brx,.25,.7),'aqua':1})
     def kj(dr):
@@ -172,12 +185,12 @@ def fyr():
     body=S.poly([(37,G-66),(37,G-158),(163,G-158),(163,G-66)])
     S.put(body,{'brown':np.where(X>130,.5,0),'aqua':np.where(X>130,1,np.where(X>70,.45,0))})
     S.over(S.poly([(37,G-66),(163,G-66),(165,G-60),(35,G-60)])*base,'brown',.4)     # body's shadow on the base
-    door=S.poly([(88,G-66),(88,G-106),(112,G-106),(112,G-66)]); S.over(S.line([(88,G-66),(88,G-106),(112,G-106),(112,G-66)],1.8,False),'brown',1); S.put(S.ell(107,G-86,1.6,1.6),{'brown':1})
+    door=S.poly([(86,G-66),(86,G-110),(114,G-110),(114,G-66)]); S.over(door,'aqua',1); S.over(S.line([(86,G-66),(86,G-110),(114,G-110),(114,G-66)],2.6,False),'brown',1); S.put(S.ell(108,G-86,2.2,2.2),{'brown':1})
     for xx,yy in ((44,74),(63,74),(77,74),(123,74),(44,150),(63,150),(77,150),(123,150)): S.over(S.ell(xx,G-yy,1.2,1.2),'brown',1)
     S.over(S.line([(70,G-66),(70,G-158)],1.3,False),'brown',.8)
     S.over(S.line([(52,G-92),(53,G-74)],1.1),'brown',.5); S.over(S.line([(146,G-40),(150,G-12)],1.4),'brown',.6)
-    glass=S.poly([(37,G-158),(21,G-186),(179,G-186),(163,G-158)]); S.put(glass,{'red':np.where(X>142,.5,.22),'brown':np.where(X>142,.35,0)})
-    for a,b in (((58,G-158),(47,G-186)),((100,G-158),(100,G-186)),((142,G-158),(153,G-186)),((37,G-158),(163,G-158))): S.put(S.line([a,b],2.6,False),{'brown':1})
+    glass=S.poly([(37,G-158),(21,G-186),(179,G-186),(163,G-158)]); S.put(glass,{'red':np.where(X>146,.6,np.where(X>100,.3,.14)),'brown':np.where(X>146,.3,0)})
+    for a,b in (((58,G-158),(47,G-186)),((100,G-158),(100,G-186)),((142,G-158),(153,G-186)),((37,G-158),(163,G-158))): S.put(S.line([a,b],3.4,False),{'brown':1})
     roof=S.poly([(13,G-186),(187,G-186),(111,G-250),(89,G-250)]); S.put(roof,{'red':1,'brown':np.where((X-100)>(G-186-Y)*.45+6,.62,np.where(X>100,.12,0))})
     S.put(S.line([(11,G-186),(189,G-186)],3.4,False),{'brown':1})
     S.over(S.line([(93,G-250),(62,G-188)],1.2,False),'brown',.7)

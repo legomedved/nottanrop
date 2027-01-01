@@ -13,7 +13,7 @@ function bygg(A){const m=document.querySelector('#nm-meny'),$=s=>m.querySelector
  const h=document.createElement('div');h.className='hoyre';const l=$('.nm-meny_lukk');l.replaceWith(h);h.innerHTML='<a class="kurv" href="#"><span>Kurv</span><img src="'+A.kurv+'"></a>';h.append(l);
  const add=(t,c,src)=>{const e=document.createElement(t);e.className=c;if(src)e.src=src;m.append(e);return e};
  const land=add('div','land');land.innerHTML=A.land;
- const fyr=add('div','fyr');fyr.innerHTML=`<svg viewBox="0 -24 200 412" style="overflow:visible"><image href="${A.fyrb}" x="-130" y="-24" width="580" height="452"/><rect id="lampe" x="83" y="103" width="34" height="28" fill="none"/></svg>`;
+ const fyr=add('div','fyr');fyr.innerHTML=`<svg viewBox="0 -24 200 412" style="overflow:visible"><image href="${A.fyrb}" x="-130" y="-24" width="780" height="452"/><rect id="lampe" x="83" y="103" width="34" height="28" fill="none"/></svg>`;
  const sir=add('img','sir',A.mark),fugl=add('img','fugl',A.bird),kort=add('div','kort2');
  const W=innerWidth,H=innerHeight,ny=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;c.style.cssText=`width:${W}px;height:${H}px`;m.prepend(c);const x=c.getContext('2d');x.scale(2,2);return x};
  const lys=ny(),bak=ny();
