@@ -236,7 +236,10 @@ The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 15
 
 - `tools/snu-test.js --glass=pistasjel`: 19 ok, 1 fail, «the gift packs are left alone». Not from this scene: the gift pages got their own 3D box from `7e48b4c` (branch `ramen-and-pho/magical-bardeen-1caxgy`), which also updates that check. The copy of the test on this branch is the older one.
 - The two branches meet in `src/glass3d.js`, `src/glass3d-sri.js`, `dist/glass3d.min.js`, `dist/produktunivers.min.js` and `art/glass-3d/README.md`. Both changed the 3D engine, so the merge needs the jar checks and this scene's checks again. Merged size about 48.4 MB.
-- Left: step 4. A real phone, Safari, Firefox and VoiceOver. Then live, only on Lego's yes.
+- Phone: Lego tried it on staging, 1 January 2027: «Feels right on my phone». Which phone is not noted. Still untested: Firefox, Safari on a Mac, VoiceOver.
+- Left: live, only on Lego's yes to live. Two things to know:
+  1. The scene is locked to `*.webflow.io`. The lock stays until the yes, so that another session's live publish cannot take the scene along.
+  2. Webflow publishes the whole site (one page alone needs Enterprise). Compared 20:32 UTC, all 85 pages: same pages and same visible text, but staging also holds newer cart, card and font files, Instagram that waits for consent, the 3D jars and gift box on the product pages, and newer Produkter cards.
 
 Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av-glasset.html` into one file.
 
