@@ -7,6 +7,9 @@ carousel/*.zip
 # big deliverables live outside git (jsDelivr refuses packages over 50 MB): label PNGs are regenerated
 # by art/nye-glass/etiketter.js, videos and 900 px CMS art are in Magnific («& nan - Nøttanrop») and Webflow
 art/nye-glass/out/*.png
+# labels and lids for the unlaunched jars: rebuilt by art/nye-glass/etiketter.js
+art/nye-glass/out/nan-etikett-*.webp
+art/nye-glass/out/nan-lokk-*.webp
 art/nye-glass/video/*.mp4
 art/nye-glass/video/*.webm
 art/notteverden/*-900.webp

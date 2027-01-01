@@ -1,4 +1,4 @@
-// Bygger webflow/merkevaremanual/manual.js fra docs/merkevaremanual/index.html.
+// Bygger webflow/merkevaremanual/manual.txt fra docs/merkevaremanual/index.html.
 // Én kilde: artefaktet og staging-siden leser samme HTML.
 // Kjør: node webflow/merkevaremanual/build.mjs
 import fs from "node:fs";
@@ -63,7 +63,6 @@ ${scripts.map(s => s.replace(/\.observe\(document,/g, ".observe(document.__root,
 `;
 // ASCII-trygg: tegnsettet til verten spiller ingen rolle.
 const ascii = out.replace(/[\u0080-\uffff]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
-fs.writeFileSync(path.join(here, "manual.js"), ascii);
-// Same bundle as text: jsDelivr refuses .js files from this repo (package over 50 MB) but serves text files. The page loader fetches this one.
+// Written as text only: jsDelivr refuses .js files from this repo (package over 50 MB) but serves text files. The page loader fetches this one.
 fs.writeFileSync(path.join(here, "manual.txt"), ascii);
-console.log("manual.js", out.length, "bytes");
+console.log("manual.txt", out.length, "bytes");
