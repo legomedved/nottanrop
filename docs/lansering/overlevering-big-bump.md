@@ -39,7 +39,7 @@ The shop locks were lifted on 30 December and nottanrop.no was published on 31 D
 - Everywhere: new pins for responsiv.css, handverk.css, kort.css, handlekurv.js, lansering.js, insta.js (waits for consent); the marquee as lettering; nanproduktkort2 1.1.9 (cards, steady header).
 - Home: nanhjemplass. /produkter: nanpv3head 1.0.16, nanpv3velg 1.0.19. «Ut av glasset» comes along but stays locked to webflow.io.
 - /produkt/…: scenes, 3D jars and gift boxes, share cards, steady loading.
-- /klaer and the brand manual: locked.
+- /klaer and the brand manual: drafts in Webflow since 1 January 2027 (Lego), and locked as well. A draft is left out of every publish, staging included; to work on one at the staging address, take it out of draft and publish to staging, the lock still keeps it off nottanrop.no.
 - Not finished elsewhere: the card and legal page session (darker Cookies top not on staging), the security session's recheck, which waits for it, and the pistachio/kitchen session.
 
 ## Bump day, in order
@@ -47,7 +47,7 @@ The shop locks were lifted on 30 December and nottanrop.no was published on 31 D
 2. **Lift the staging gates** (checklist E.0, the blocker):
    - nanpv3head, nanpv3velg, nanProduktKort2: register versions without `\.webflow\.io$`; remove the kl.js fallback.
    - Product universe: `window.NAN_PU_PAA=true` in the Produkter Template **head**, before the «Hero plass» snippet (it and the bundle in the footer read the same flag, src/aktiv.js). Check Nøtteklokka embeds elsewhere.
-   - **/klaer** stays locked through every full publish until Lego says the clothing itself is ready (1 January 2027: «just hide the clothing until we are done which will take some time»). To launch it: in the Klær page's **head**, delete from `STAGING-LOCK start` to `STAGING-LOCK end` (a noindex tag and a redirect to / outside webflow.io). Keep the styles after it. No menu, footer or page links to /klaer yet: ask Lego where the link should go. Ask too whether the shirts are ready: on 1 January 2027, 17 of 18 were drafts in Webflow, all 18 in Shopify, pictures marked «Utkast».
+   - **/klaer** stays locked through every full publish until Lego says the clothing itself is ready (1 January 2027: «just hide the clothing until we are done which will take some time»). To launch it: take the page out of draft, and in the Klær page's **head**, delete from `STAGING-LOCK start` to `STAGING-LOCK end` (a noindex tag and a redirect to / outside webflow.io). Keep the styles after it. No menu, footer or page links to /klaer yet: ask Lego where the link should go. Ask too whether the shirts are ready: on 1 January 2027, 17 of 18 were drafts in Webflow, all 18 in Shopify, pictures marked «Utkast».
    - **Stays locked:** /merkevaremanual-d3acfa (internal; the guard is in the page's footer code).
    - The locks reach nottanrop.no only with a full publish. One before the bump closes both pages there; until then both are open as published 31 December.
 3. /tilgjengelighet: «Sist oppdatert» → the bump date.
