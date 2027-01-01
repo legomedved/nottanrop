@@ -292,9 +292,9 @@ def himmel(scene):
     return Image.fromarray(np.clip(ny, 0, 255).round().astype(np.uint8))
 
 
-# The pier's edge towards the water
+# The pier's edge towards the water: the lower side of its ink line, measured on the drawing
 def kant(x):
-    return 766 + (600 - x) / 5.44
+    return 764 + (600 - x) / 5.44
 
 
 # The seams between the planks: x at y = 767 (the old lower edge), how far the seam leans per row, and its width.
@@ -312,7 +312,7 @@ class Dekk:
     """Where the planks run. A plank line is named by s, its x at y = 767."""
 
     def __init__(self):
-        nye = [(x - h * (kant(x) - 767), h, w, kant(x)) for x, h, w in NYE_SOMMER]
+        nye = [(x - h * (kant(x) - 765), h, w, kant(x) + 2) for x, h, w in NYE_SOMMER]
         self.sommer = sorted(nye + [(*v, HO - SKJOT_P) for v in SOMMER])  # s, lean, width, first row
         s, h = np.array(self.sommer)[:, :2].T
         self.s = np.r_[s[0] - 190, s, 1605, 1715, 1900]
@@ -329,7 +329,7 @@ class Dekk:
         y = 900.
         for _ in range(40):
             x = self.x(s, y)
-            y = .5 * y + .5 * (kant(x) + ned * (3255 - x) / 2655)
+            y = .5 * y + .5 * (kant(x) + 2 + ned * (3255 - x) / 2655)
         return x, y
 
 
@@ -345,7 +345,7 @@ def blekk_paa_dekket(rng, dekk, rad):
         skjelv = kurve(rng, n, (16, .9), (3, .35)) * trinn(y, y[0], y[0] + 60)
         p.strok(np.c_[dekk.x(s, y) + skjelv, y], np.maximum(w * naer * (1 + kurve(rng, n, (7, .15), (1.5, .07))), 1.6))
         if start > HO:  # the gap between two planks opens at the edge
-            p.strok([(dekk.x(s, start + 2), start + 2), (dekk.x(s, start + 9), start + 9)], [w * 1.45, w])
+            p.strok([(dekk.x(s, start), start), (dekk.x(s, start + 9), start + 9)], [w * 1.45, w])
         elif rng.random() < .7:  # a chipped edge: a second, thin line that runs into the seam
             a = rng.uniform(780, 1100)
             b = a + rng.uniform(70, 170)
@@ -354,7 +354,7 @@ def blekk_paa_dekket(rng, dekk, rad):
 
     def aare(s, y0, lengde, w):
         """One grain stroke along a plank, thin at both ends, now and then broken."""
-        if y0 > HO and y0 < kant(dekk.x(s, y0)) + 8:
+        if y0 > HO and y0 < kant(dekk.x(s, y0)) + 10:
             return  # in the water
         y = np.linspace(y0, y0 + lengde, max(8, int(lengde / 5)))
         t = np.linspace(0, 1, y.size)
@@ -434,9 +434,96 @@ def planker(scene):
 
     ny = np.array(scene, float)
     t = trinn(np.arange(SKJOT_P)[:, None] + stoy(rng, (SKJOT_P, B), 1, 3), 1, SKJOT_P - 1)
-    t = np.maximum(t, (under_kant[:SKJOT_P] > -1) * (1 - trinn(x[:SKJOT_P], 612, 640)))  # the old edge has water in its wood here
     flate[:SKJOT_P] = bland(o[-SKJOT_P:], flate[:SKJOT_P], t)
     ny[-TOPP + rad:] = flate
+    return Image.fromarray(np.clip(ny, 0, 255).round().astype(np.uint8))
+
+
+TAU_LYS, TAU, TAU_MORK = np.array([[214, 138, 92], [182, 98, 58], [134, 72, 42]], float)
+JERN_LYS, JERN = np.array([[204, 188, 152], [112, 102, 84]], float)
+KRYSSHOLT = (600, 796)  # the foot of the mooring cleat; the phone cut starts at x = 620, just to the right of it
+# The rope from where the old picture still has it whole, over the edge to the cleat; and its loose end on the planks
+TAU_INN = [(678, 737.6), (661, 745.8), (646, 752.6), (634, 758.8), (623, 766), (612, 775), (605, 786)]
+TAU_UT = [(597, 789), (591, 799), (590, 809), (598, 816), (607, 816), (614, 822)]
+
+
+def rundet(punkter):
+    """A soft curve near the points, from the first to the last."""
+    p = np.asarray(punkter, float)
+    for _ in range(4):
+        p = np.concatenate([p[:1], np.stack([.75 * p[:-1] + .25 * p[1:], .25 * p[:-1] + .75 * p[1:]], 1).reshape(-1, 2), p[-1:]])
+    return p
+
+
+def fortoyning(scene):
+    """The orange boat's rope, which ran out of the old picture: over the pier's edge and made fast to a small iron cleat."""
+    rng = np.random.default_rng(1969)
+    rad, hoyde = 725, 115
+    ny = np.array(scene, float)
+    a = ny[rad - TOPP:rad - TOPP + hoyde]
+
+    def maske(*strok):
+        p = Pensel(hoyde, rad)
+        for punkter, bredder in strok:
+            p.strok(punkter, np.broadcast_to(bredder, len(punkter)))
+        return p.maske()
+
+    def punkt(langs, hoyt):  # on the cleat: along the pier's edge, and up from the planks
+        return KRYSSHOLT[0] + langs, KRYSSHOLT[1] - langs / 5.44 - hoyt
+
+    def skygge(langs, hoyt):  # where that point's shadow falls, to the lower right like the post's
+        px, py = punkt(langs, 0)
+        return px + hoyt * 1.5, py + hoyt * .45
+
+    def tau(a, punkter, start, inn=0):
+        """A length of rope, drawn like the one in the picture: ink on both sides, light from the upper left, a twist stroke every 11 px.
+
+        The ink grows over the first inn px, so the rope carries on from the old one without an end."""
+        p = rundet(punkter)
+        lengde = np.r_[0, np.hypot(*np.diff(p, axis=0).T).cumsum()]
+        retning = np.gradient(p, axis=0)
+        retning /= np.hypot(*retning.T)[:, None] + 1e-6
+        retning *= np.where(retning[:, :1] < 0, -1, 1)  # towards the right
+        ned = np.c_[-retning[:, 1], retning[:, 0]]  # across the rope, downward
+        a = trykk_blekk(rng, a, maske((p, 4.5 + 3.1 * (trinn(lengde, 0, inn) if inn else 1))))
+        kropp = TAU * (1 + .06 * stoy(rng, a.shape[:2], 1.1)[..., None])
+        a = bland(a, kropp, maske((p, 4.5)))
+        a = bland(a, TAU_MORK, maske((p + ned * 1.5, 1.3)) * .75)
+        tvinn, lys = [], []
+        for t in np.arange(start, lengde[-1] - 1, 11.):
+            i, k, m = np.searchsorted(lengde, (t, t + 3.2, min(t + 8.4, lengde[-1] - 1)))
+            tvinn.append(([p[i] - ned[i] * 2.5 + retning[i] * 1.7, p[i] + ned[i] * 2.5 - retning[i] * 1.7], [1.7, 1.2]))
+            if m > k:
+                lys.append((p[k:m] - ned[k:m] * 1., 1.3))
+        a = bland(a, TAU_LYS, maske(*lys) * .9)
+        return trykk_blekk(rng, a, maske(*tvinn))
+
+    # shadows first, only on the planks
+    y, x = np.mgrid[rad:rad + hoyde, 0:B].astype(float)
+    form = np.array([(-21, 14.5), (-14, 11.6), (0, 10.5), (14, 11.6), (21, 14.5)])  # the cleat's bar: two horns, a little raised
+    skygger = maske((rundet(TAU_INN[3:]) + [2.4, 3.4], 5.5), (rundet(TAU_UT[1:]) + [1.6, 2.4], 6), ([skygge(*v) for v in form], [2, 5, 7, 5, 2]),
+                    *(([skygge(v, 10), skygge(v, 0)], 5.5) for v in (-5, 5)), ([skygge(-10, 2), skygge(13, 2)], 6))
+    a = trykk_blekk(rng, a, skygger * np.clip(y - kant(x), 0, 1))
+
+    # the rope in behind, then the cleat: a foot, two short legs and the bar; the loose end and three turns in front
+    a = tau(a, TAU_INN, 9, 34)
+    stang = np.array([punkt(*v) for v in form])
+    fot, bein = [punkt(-12, 0), punkt(12, 0)], [([punkt(v, 9), punkt(v, 2)], 4.6) for v in (-5, 5)]
+    a = trykk_blekk(rng, a, maske((fot, 8)))
+    a = bland(a, JERN, maske((fot, 4.8)))
+    a = bland(a, JERN_LYS, maske(([punkt(-12, 1.2), punkt(11, 1.4)], 1.2)))
+    a = trykk_blekk(rng, a, maske(*((v, w + 3.2) for v, w in bein)))
+    a = bland(a, JERN * .8, maske(*bein))
+    a = tau(a, TAU_UT, 8)
+    a = trykk_blekk(rng, a, maske(([TAU_UT[-1], np.add(TAU_UT[-1], (1.2, -.6))], 6.4)))  # the end is bound with yarn
+    a = trykk_blekk(rng, a, maske((stang, np.array([4.8, 8.4, 9.4, 8.4, 4.8]))))
+    a = bland(a, JERN, maske((stang, np.array([2, 5.4, 6.2, 5.4, 2]))))
+    prikk = prikker(np.full(a.shape[:2], .45), rad, [np.ones(B)] * 2, np.zeros(hoyde))
+    a = trykk_blekk(rng, a, prikk * maske((stang + [.4, 1.5], np.array([.5, 2.6, 3.2, 2.6, .5]))))
+    a = bland(a, JERN_LYS, maske((stang - [.2, 1.4], np.array([1, 1.7, 1.9, 1.7, 1]))))
+    for langs, retning in ((-4.5, 1), (4.5, 1), (0, -1)):
+        a = tau(a, [punkt(langs - 4 * retning, 5.2), punkt(langs, 10.5), punkt(langs + 4 * retning, 15.8)], 6.5)
+    ny[rad - TOPP:rad - TOPP + hoyde] = a
     return Image.fromarray(np.clip(ny, 0, 255).round().astype(np.uint8))
 
 
@@ -451,6 +538,9 @@ OVER_ORANSJE = [(500, 0), (1100, 0), (1100, 505), (955, 523), (900, 530), (850, 
 INNI_AQUA = [(905, 462), (985, 436), (1100, 434), (1200, 449), (1300, 468), (1200, 492), (1050, 500), (950, 490)]
 INNI_ORANSJE = [(592, 498), (590, 478), (690, 446), (770, 454), (900, 500), (945, 521), (800, 537), (700, 530)]
 SKYGGE, VED_REKKA = (42, 26, 16), np.array([150, 104, 74]) / 255
+# The render of the stand has three rows of chalk marks below its almond that look like writing. Each is covered with clean board
+# from just below: x0, y0, x1, y1 in the render's own px, and how far away the clean piece lies, in whole steps of the board's dots.
+KRITT = [(434, 600, 610, 627, 29, 88), (434, 635, 610, 660, -39, 59), (434, 668, 590, 693, -20, 29)]
 
 
 def omriss(punkter, mykhet=0):
@@ -466,9 +556,20 @@ def innside(scene, hull):
     return Image.composite(Image.new("RGB", scene.size, SKYGGE), scene, omriss(hull, 5).point(lambda v: int(v * .62)))
 
 
+def rens_tavla(rute):
+    """Takes the three rows of chalk off the blackboard; the almond above them stays as it is."""
+    ren = rute.copy()
+    for x0, y0, x1, y1, dx, dy in KRITT:
+        myk = Image.new("L", (x1 - x0, y1 - y0), 0)
+        myk.paste(255, (3, 3, x1 - x0 - 3, y1 - y0 - 3))
+        ren.paste(rute.crop((x0 + dx, y0 + dy, x1 + dx, y1 + dy)), (x0, y0), myk.filter(ImageFilter.GaussianBlur(1.2)))
+    return ren
+
+
 def legg(scene, k, over_rekka):
     """Puts a cargo into its boat: cut at the near rail, and darker just where it goes down behind it. Also returns where it covers."""
-    rute = Image.open(HER / f"kilde/last-{k}.webp").convert("RGBa")
+    rute = Image.open(HER / f"kilde/last-{k}.webp").convert("RGBA")
+    rute = (rens_tavla(rute) if k == "stand" else rute).convert("RGBa")
     rute = rute.resize((rute.width * S // 4, rute.height * S // 4), Image.LANCZOS).convert("RGBA")
     lag = Image.new("RGBA", scene.size)
     lag.paste(rute, (PLASS[k][0] * S, (PLASS[k][1] - TOPP) * S))
@@ -500,7 +601,7 @@ def ferdig_scene():
     """The pier with both hulls shaded, without cargo, at 2 px per drawing px."""
     lerret = Image.new("RGB", (B, H))
     lerret.paste(Image.open(HER / "kilde/brygge.webp").convert("RGB"), (0, -TOPP))
-    scene = forstorr(planker(himmel(lerret)))
+    scene = forstorr(fortoyning(planker(himmel(lerret))))
     scene = innside(innside(scene, INNI_AQUA), INNI_ORANSJE)
     a = np.maximum(np.asarray(scene, float), BLEKK)  # sharpening may not go darker than ink
     # the last 80 px fade to the colour behind, as a printed fade: through the same dot screen
