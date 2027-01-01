@@ -54,3 +54,14 @@ test("the drawing: wall and shelf whole at 0; tiles gone but the shelf still han
   assert.deepEqual(brukt(.55).at(-1), ["hylle", 4], "still hanging where it was");
   assert.deepEqual(brukt(1), []);
 });
+
+// --- the small things that live
+import { strom, haar, skjelv } from "../src/utavglasset/liv.js";
+import { KUNST } from "../src/utavglasset/kunst.js";
+for (const [navn, K] of Object.entries(KUNST)) {
+  const L = K.liv.strom;
+  test(`${navn}: the stream loops without a seam every three seconds`, () => { const a = strom(0, L), b = strom(3, L); assert.ok(a.length > 12); assert.equal(a.length, b.length); a.forEach((g, i) => { for (const k of ["x", "y", "r"]) assert.ok(Math.abs(g[k] - b[i][k]) < 1e-6, k + i); }); });
+  test(`${navn}: every grain is between the scoop and the bowl, and falls`, () => { for (let s = 0; s < 3; s += .05) strom(s, L).forEach((g) => { assert.ok(g.y >= L.fra[1] - .01 && g.y <= L.til[1] + .01); assert.ok(g.x >= Math.min(L.fra[0], L.til[0]) - L.b && g.x <= Math.max(L.fra[0], L.til[0]) + L.b); }); const a = strom(1, L), b = strom(1.02, L); assert.ok(a.filter((g, i) => b[i].y > g.y).length > a.length * .9); });
+}
+test("the hair moves a little and comes back", () => { const v = []; for (let s = 0; s < 12; s += .1) v.push(haar(s)); assert.ok(Math.max(...v) - Math.min(...v) > .05); assert.ok(Math.max(...v.map(Math.abs)) < .25); });
+test("the tile shivers for .4 s every 5 s, and only then", () => { assert.equal(skjelv(0), 0); assert.equal(skjelv(3), 0); assert.ok([4.65, 4.7, 4.75, 4.8].some((s) => skjelv(s) !== 0)); assert.equal(skjelv(5.05), 0); assert.ok([9.65, 9.7, 9.75, 9.8].some((s) => skjelv(s) !== 0)); });

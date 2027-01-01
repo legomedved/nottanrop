@@ -9,6 +9,7 @@
 */
 import { scene, lagVegg, LENGDE, SLAG } from "./utavglasset/tid.js";
 import { del, tegn, SKJELV } from "./utavglasset/vegg.js";
+import { liv, flater, flisen, tegnSkjelv, skjelv, TAKT } from "./utavglasset/liv.js";
 import { KUNST } from "./utavglasset/kunst.js";
 import { SRI } from "./glass3d-sri.js";
 import css from "./utavglasset.css";
@@ -28,7 +29,8 @@ async function hentRom(format) {
   const boks = el("div", "uag-rom"), lerret = el("canvas", "uag-vegg");
   const sett = (n, r) => { n.style.cssText = `left:${(r.x / K.w) * 100}%;top:${(r.y / K.h) * 100}%;width:${(r.w / K.w) * 100}%;height:${(r.h / K.h) * 100}%`; boks.appendChild(n); };
   [[verden, K.verden], [helt, K.helt], [skrike, K.skrike], [lerret, K.vegg], [rom, K.rom], [lego, K.lego]].forEach(([n, r]) => n && sett(n, r));
-  return { format, K, boks, lerret, vegg, hyller, rom, sett, biter: del(K.vegg) };
+  const smaa = flater(K).map((f) => ({ f, c: el("canvas", "uag-liv") })); smaa.forEach(({ f, c }) => (f.navn === "melanger" ? boks.insertBefore((sett(c, f), c), lego) : sett(c, f)));
+  return { format, K, boks, lerret, vegg, hyller, rom, sett, smaa, biter: del(K.vegg) };
 }
 
 function bygg(S) {
@@ -39,7 +41,7 @@ function bygg(S) {
   const bank = el("button", "uag-bank"); bank.type = "button"; bank.hidden = true; const lapp = el("span", "uag-lapp", bank, "Bank på veggen");
   const v = lagVegg();
   let glass = null, rom = null, romFeil = false, flat = false, flatKlar = false, tatt = false, henter = null;
-  let p = 0, vist = null, s = scene(0), prikk = 0, ventet = 0, sist = "", sistVegg = "", k = 1, tett = 1, giFokus = false, stillbilde = null;
+  let p = 0, vist = null, s = scene(0), prikk = 0, ventet = 0, sist = "", sistVegg = "", k = 1, tett = 1, giFokus = false, stillbilde = null, sek = 0, sistLiv = -1;
 
   const posisjon = () => { const b = S.getBoundingClientRect(); return Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - sc.clientHeight))); };
 
@@ -54,15 +56,17 @@ function bygg(S) {
     boks.style.cssText = `left:${x}px;top:${y}px;width:${K.w * k}px;height:${K.h * k}px`;
     tett = Math.min(1.5, window.devicePixelRatio || 1); const w = Math.round(K.vegg.w * k * tett), h = Math.round(K.vegg.h * k * tett);
     if (lerret.width !== w || lerret.height !== h) { lerret.width = w; lerret.height = h; }
+    rom.smaa.forEach(({ f, c }) => { c.width = Math.ceil(f.w * k * tett); c.height = Math.ceil(f.h * k * tett); }); sistLiv = -1;
     // the label: by the trembling tile, but always inside the screen
     const q = SKJELV(K.vegg), lx = Math.min(W - 92, Math.max(92, x + q.x * k)) - x, ly = Math.max(70, y + (q.y + K.vegg.flis) * k) - y;
     lapp.style.left = lx + "px"; lapp.style.top = ly + "px"; sistVegg = "";
   }
   function tegnVegg() {
-    const { K, lerret, vegg, hyller, biter } = rom, V = K.vegg, o = v.opphav, n = v.t + "|" + (o ? o.x + "," + o.y : ""); if (n === sistVegg) return; sistVegg = n;
+    const { K, lerret, vegg, hyller, biter } = rom, V = K.vegg, o = v.opphav, a = v.t === 0 ? skjelv(Math.floor(sek * 24) / 24) : 0, n = v.t + "|" + a + (o ? o.x + "," + o.y : ""); if (n === sistVegg) return; sistVegg = n;
     const c = lerret.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, lerret.width, lerret.height); c.setTransform(lerret.width / V.w, 0, 0, lerret.height / V.h, 0, 0);
-    tegn(c, vegg, biter, v.t, o && { x: o.x * V.w, y: o.y * V.h }, V, hyller);
+    tegn(c, vegg, biter, v.t, o && { x: o.x * V.w, y: o.y * V.h }, V, hyller); if (a) tegnSkjelv(c, vegg, V, SKJELV(V), a);
   }
+  function tegnLiv() { const n = Math.floor(sek * TAKT); if (n === sistLiv) return; sistLiv = n; rom.smaa.forEach(({ f, c }) => liv(c.getContext("2d"), rom.K, f, n / TAKT)); }
   function settRom(r) {
     if (rom) rom.boks.remove(); rom = r; r.sett(bank, r.K.vegg); r.rom.alt = alt; sc.insertBefore(r.boks, sc.firstChild); maal(); if (!rolig) tegnVegg();
   }
@@ -87,7 +91,7 @@ function bygg(S) {
       prikker(gront, glass ? 1 : 1 - s.dykk); prikker(foran, prikk); if (prikk >= 1) gront.style.visibility = "hidden";
       foran.style.setProperty("--uag-start", Math.max(0, 1 - vist * 30));
     }
-    if (rom && !flat) tegnVegg();
+    if (rom && !flat && prikk > 0) { tegnVegg(); tegnLiv(); }
     const kanBanke = !!rom && !flat && v.klar && prikk === 1; if (bank.hidden === kanBanke) bank.hidden = !kanBanke;
     sc.classList.toggle("uag-ute", v.t > .3);
     const paa = (flat ? prikk > .9 : v.t > .72 && prikk > .9) || kort.contains(d.activeElement); sc.classList.toggle("uag-kort", paa);
@@ -102,7 +106,7 @@ function bygg(S) {
     const maal_ = (rom && !flat) || flatKlar ? s.prikk : 0; prikk = hopp ? maal_ : nar(prikk, maal_, dt / .45);
     v.rull(vist); if (hopp) v.straks(v.aapen); // came here in one leap: as it would have stood
     if (!v.aapen || prikk > .85) v.steg(dt); // nothing falls while the green still hides it
-    vis(); requestAnimationFrame(steg);
+    sek += dt; vis(); requestAnimationFrame(steg);
   }
   function gaaInn(paa) {
     synlig = paa; if (!paa) { if (tatt) { v.rull(posisjon()); v.straks(v.aapen); } vist = null; return; } // off screen: whole or open, never half fallen
@@ -143,7 +147,8 @@ function bygg(S) {
     new IntersectionObserver((l) => gaaInn(l[l.length - 1].isIntersecting)).observe(S);
     sett3d(); rett();
   }
-  window.NanUtAvGlasset = { v: "1.0.0", tilstand: () => ({ p, vist: vist === null ? p : vist, t: v.t, opphav: v.opphav, prikk, dykk: s.dykk, tatt, gl: !!glass, rom: !!rom && !flat, flat, ro: vist === p && (prikk === s.prikk || !(rom || flatKlar)) }) };
+  const levende = () => (rom && !flat ? [...rom.smaa.map(({ f }) => f), flisen(rom.K.vegg, SKJELV(rom.K.vegg))].map((f) => [f.x / rom.K.w, f.y / rom.K.h, f.w / rom.K.w, f.h / rom.K.h]) : []); // the parts of the room that move by themselves
+  window.NanUtAvGlasset = { v: "1.0.0", liv: levende, tilstand: () => ({ p, vist: vist === null ? p : vist, t: v.t, opphav: v.opphav, prikk, dykk: s.dykk, tatt, gl: !!glass, rom: !!rom && !flat, flat, ro: vist === p && (prikk === s.prikk || !(rom || flatKlar)) }) };
   const io = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: "150% 0px" }); io.observe(S);
 }
 
