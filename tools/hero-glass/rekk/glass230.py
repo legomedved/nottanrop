@@ -10,9 +10,11 @@ import glassbilde as gb;from trykkglass import trykk,PAD
 B,HM,PX=149,58,20                                     # label in mm, drawn at 20 px/mm
 TOPP=116;L1=gb.HAEL+(87.4-HM)/2;ET=(1-(L1+HM)/TOPP,1-L1/TOPP)          # the label's top and foot as shares of the jar
 V=-.486*B+B/2-2.5                                     # the name sits left of the label's middle; turned 2.5 mm so the heart shows
-IN=dict(jordbaer=[(160,74,62),(226,80,110),(212,118,100),(236,160,138)],matcha=[(102,130,41),(127,162,51),(165,190,112),(200,214,160)])
+IN=dict(jordbaer=[(160,74,62),(226,80,110),(212,118,100),(236,160,138)],matcha=[(96,92,44),(127,162,51),(148,144,86),(188,184,136)])
 gb.INNHOLD['jordbaer']=(214,120,102)                   # measured on Lego's photo of the gift box, as the 3D jar
 gb.FLEKKER['jordbaer']=((150,52,48),9,.2)
+gb.INNHOLD['matcha']=(148,144,90)                      # olive, not the label's green: the same photo, against the white of the jar's own label
+gb.FLEKKER['matcha']=((78,84,34),8,.2)
 def fast(e):
     """The print has few inks: CASHEWDRØM's pale gold gradient and the thin cashew drawing would fall out as paper, so they print
     firm here, same shapes. The clean jar shows the file as it is."""
@@ -25,7 +27,7 @@ def render(i,ut,trykt):
     gb.PXMM=PX;gb.OUT=ut;e.save(f'{ut}/nan-etikett-ekte-{i}-230g.png')
     return gb.glass(i,230,S=PX,skygge=False,stil='ekte',lokk='svart')
 def lag(a):
-    i,rent,ut=a;r=render(i,ut+('/r' if rent else '/t'),not rent);k=dict(etikett=ET,gleam=(.022,.036),eget=i=='jordbaer',rent=rent);n='rent' if rent else 'trykk'
+    i,rent,ut=a;r=render(i,ut+('/r' if rent else '/t'),not rent);k=dict(etikett=ET,gleam=(.022,.036),eget=True,rent=rent);n='rent' if rent else 'trykk'
     trykk(r,700,18,11,IN[i],**k).save(f'{ut}/{i}-{n}.png')
     if i=='jordbaer':
         Q=5.12;j=trykk(r,round(112*Q),4*Q,2.5*Q,IN[i],**k);x=round(113*Q-j.width/2);y=round(257*Q-j.height+PAD)

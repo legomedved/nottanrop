@@ -73,6 +73,7 @@ Den gamle Jordbær- og Matcha-etiketten var laget av oss (`etikett.py`), ikke de
 
 - Jordbær: legg `j_trykk.npy` og `j_rent.npy` i `arbeid/`, kjør `arm.py`, `ut.py`, `jordbaer_merke.py`, `eksport.py`.
 - Matcha: legg `matcha-trykk.png` og `matcha-rent.png` som `j_trykk.png` og `j_rent.png`, kjør `arm.py`, `plate.py`, `ut.py`, `eksport.py`. Kappefilene i repoet skal stå: `reim.py` har alt malt dem.
+- Matchafyllet er oliven siden 1. jan 2027 (målt på bildet av gaveesken, samme som 3D-glasset); før var det etikettgrønt.
 - CASHEWDRØM og cashewtegningen trykkes fastere på det trykte glasset (`fast`), ellers forsvinner de i rasteret. Det rene glasset viser fila urørt.
 - Ny etikett: bytt webp-fila og kjør det samme. Delekortene: `node art/og/render-verden.mjs`.
 
