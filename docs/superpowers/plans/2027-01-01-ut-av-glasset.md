@@ -226,7 +226,9 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 
 ## Status, 1 January 2027: tasks 1–6 done, gate 1 passed («Movement is right», with one change: the melanger stands still)
 
-The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 152 browser checks). Lego is asked about three things: the speed of the lid and the dive, how the wall falls, «Bank på veggen». Tasks 7–9 wait for those answers and for Magnific credits. Nothing is on staging.
+The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 152 browser checks). Lego is asked about three things: the speed of the lid and the dive, how the wall falls, «Bank på veggen». Nothing is on staging.
+
+**Task 7 took another road the same day.** Lego said no to buying credits yet, and that a better picture should already exist. It does (`s7aLevel8e`). Lego and the room are now built from existing drawings by `tools/utavglasset-kunst.py` and stand in the scene; sources and changes are in `art/ut-av-glasset/README.md`. Step 3, Lego's yes to the stills beside the sheet, is open. Then task 8: move the pictures to `assets/`, add `avif`.
 
 Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av-glasset.html` into one file.
 
@@ -255,6 +257,12 @@ Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av
 - Final: how Safari and Firefox draw the dots is untested here (only Chromium) — real devices before staging, plan task 9 step 4 — cost if wrong: a plain cut instead of dots.
 - Final: the scene is 440 vh on desktop and 400 on phones (was 420/380), the jar's beats are a little tighter and the wall opens at p .74 — a steady reader now has the card for about as long as today or longer — cost if wrong: numbers in SLAG.
 - Final: a reader who scrolls on makes the wall fall faster, at most 2.5 times (never under .84 s) — otherwise the scene leaves before it is open — cost if wrong: one number (rask).
+
+- Task 7: the bow at the back is removed, since the sheet ties the apron in front (the plan says a bow at the back) — cost if wrong: one patch in `tools/utavglasset-lego.py`.
+- Task 7: the full beard in the original becomes stubble and the red clogs become cream high-tops, as on the sheet — cost if wrong: the same file.
+- Task 7: the shelf with containers and utensils stays (the sheet's room has label rolls there) — the empty wall is needed for the fall, and labels would need lettering — cost if wrong: one cut-out.
+- Task 7: the floorboards are flat colour, with dots only in the shadows — the art codex asks for it, and it keeps the phone under 500 kB — cost if wrong: one line.
+- Task 7: Helt Nøtta is 7 % smaller and a little higher on wide screens, and the jay a little higher on phones, so neither touches the mill — cost if wrong: numbers in `kunst.js`.
 
 ### Small things left for later
 

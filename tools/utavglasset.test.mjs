@@ -73,3 +73,11 @@ test("the tile shivers for .4 s every 5 s, and only then", () => { assert.equal(
 
 // Lego, 1 Jan 2027: «it looks like it spins but it shouldnt»
 test("only the pistachio and the strand of hair live in the room; the melanger stands still", () => { for (const K of Object.values(KUNST)) assert.deepEqual(flater(K).map((f) => f.navn), ["strom", "haar"]); });
+
+// every picture stands in the scene with its own proportions: new art with old numbers fails here
+import { readFileSync } from "node:fs";
+const maal = (f) => { const b = readFileSync(new URL("../" + f, import.meta.url)), k = b.toString("latin1", 12, 16); return k === "VP8X" ? [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)] : k === "VP8L" ? [1 + (b.readUInt32LE(21) & 16383), 1 + ((b.readUInt32LE(21) >> 14) & 16383)] : [b.readUInt16LE(26) & 16383, b.readUInt16LE(28) & 16383]; };
+for (const [navn, K] of Object.entries(KUNST)) test(`${navn}: the numbers fit the pictures`, () => {
+  const alle = [K.rom, K.lego, K.vegg, ...K.vegg.hyllesrc.map((src, i) => ({ src, w: K.vegg.hyller[i][2], h: K.vegg.hyller[i][3] }))];
+  for (const { src, w, h } of alle) { const [a, b] = maal(src); assert.ok(Math.abs((a / b) / (w / h) - 1) < .02, `${src}: ${a} x ${b} is set as ${w} x ${h}`); }
+});

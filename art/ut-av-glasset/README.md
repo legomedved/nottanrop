@@ -1,6 +1,22 @@
 # «Ut av glasset»: the redrawing
 
-Status, 1 January 2027: the movement is approved by Lego («Movement is right»). Nothing is drawn yet: Magnific has 6 credits. Plan: `docs/superpowers/plans/2027-01-01-ut-av-glasset.md`, task 7.
+Status, 1 January 2027: the movement is approved by Lego («Movement is right»). Lego and the room are built from drawings that already exist, without credits (Lego: «you should have better picture of this somewhere, maybe you can continue building?»). Waiting for Lego's yes to the stills. The prompts further down are kept for the day we want to draw something new; nothing has been drawn with them. Plan: `docs/superpowers/plans/2027-01-01-ut-av-glasset.md`, task 7.
+
+## How it is made
+
+```bash
+python3 tools/utavglasset-kunst.py <folder with the three originals as <id>.png>
+```
+
+It prints where everything stands; those numbers go in `src/utavglasset/kunst.js`, and `tools/utavglasset.test.mjs` fails if they don't fit the pictures. The originals (36 MB) stay in Magnific, not in git.
+
+| What | From (Magnific id) | What is changed |
+|---|---|---|
+| Lego from behind, scoop, bowl, scale, towel | `s7aLevel8e` | re-inked after the sheet `bxaOKUg5Y2`: brown hair, black scrunchie, stubble for the full beard, plum sweater, grey apron, rust brown trousers with turn-ups, cream high-tops for the red clogs |
+| The mill, the box of pistachios | `JNj0MeoOq4` («Anropet v2», approved by Lego 1 January 2027) | cut out; the box's right corner was behind an arm and is drawn by code |
+| Jars on the red board, stool, box of nuts, shelves | `UPQPEljwny` | cut out; the paper between the things on the shelves is gone, so the tiles show through |
+| Counter, floor, tiles, boards, shadows | drawn by code | in the look of «Anropet v2» |
+| Nøtteverden, Helt Nøtta, the jay | as in the rough cut | |
 
 ## What it costs (asked of Magnific 1 January 2027, three reference pictures attached)
 
@@ -14,7 +30,7 @@ The scene is 2400 x 1350 on wide screens and 1080 x 1920 on phones. A 4K picture
 ## Decisions that bind the drawings
 
 - **The melanger stands still.** No speed lines, no blurred or doubled stones (Lego, 1 January 2027: «it looks like it spins but it shouldnt»).
-- Lego is drawn from the sheet `bxaOKUg5Y2`. On the sheet the apron's bow is tied in front, so from behind we see the crossed straps and the tie running round the waist, no bow. This is my reading of the sheet and differs from the plan, which says a bow at the back. To be confirmed when Lego sees the first drawing.
+- Lego is drawn from the sheet `bxaOKUg5Y2`. On the sheet the apron's bow is tied in front, so from behind we see the crossed straps and the tie running round the waist, no bow. This is my reading of the sheet and differs from the plan, which says a bow at the back. The bow in `s7aLevel8e` is therefore taken away. To be confirmed by Lego.
 - No lettering anywhere. Labels are blank.
 - Light from the upper left, shadow to the lower right.
 
@@ -56,3 +72,9 @@ Only if the one we have does not fit beside the new drawings.
 
 | Date | What | Magnific id | Chosen |
 |---|---|---|---|
+| 1 January 2027 | Lego from behind, with the full bun, the fade and the headphones | `s7aLevel8e` | yes, re-inked |
+| 1 January 2027 | «Two of you»: the back of the head drawn from photographs | `yibOmjLPW9` | no: a leg is covered in the full figure |
+| 1 January 2027 | «Anropet v2» | `JNj0MeoOq4` | yes: the mill and the pistachio box |
+| 1 January 2027 | the kitchen used in the rough cut | `UPQPEljwny` | yes: jars, stool, shelves. No longer for Lego or the mill |
+
+No credits used.
