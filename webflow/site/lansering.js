@@ -51,8 +51,13 @@
   function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   function rgb(c) { return 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')'; }
   function near(c, ref) { return c && Math.abs(c[0] - ref[0]) + Math.abs(c[1] - ref[1]) + Math.abs(c[2] - ref[2]) < 9; }
-  function ownText(el) { for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim().length > 1) return true; return false; }
-  function textEls(root) { var out = [], all = root.getElementsByTagName('*'); for (var i = 0; i < all.length; i++) if (ownText(all[i]) && !all[i].closest('svg')) out.push(all[i]); return out; }
+  /* `lone`: a single digit or letter counts as text too ("1", "5"). The two colour rules (2 and 3) ask for it;
+     the 12px floor must not, or digits hidden with font-size 0 (the nut pages' score dots) come back. */
+  function ownText(el, lone) {
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) { var t = n.nodeValue.trim(); if (t.length > 1 || (lone && /[0-9a-zæøå]/i.test(t))) return true; }
+    return false;
+  }
+  function textEls(root, lone) { var out = [], all = root.getElementsByTagName('*'); for (var i = 0; i < all.length; i++) if (ownText(all[i], lone) && !all[i].closest('svg')) out.push(all[i]); return out; }
   function isLarge(s) { var fs = parseFloat(s.fontSize); return fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight, 10) >= 700); }
   /* a solid fill on the element itself or on an ancestor up to `stop` (exclusive) */
   function fillBetween(el, stop) {
@@ -111,7 +116,7 @@
     return null;
   }
   function accents() {
-    textEls(d.body).forEach(function (el) {
+    textEls(d.body, true).forEach(function (el) {
       var s = getComputedStyle(el), c = parse(s.color);
       for (var i = 0; i < ACCENTS.length; i++) {
         var a = ACCENTS[i]; if (!near(c, a.from)) continue;
@@ -124,7 +129,7 @@
 
   /* ---------- 3 · buttons and labels with their own fill ---------- */
   function fills() {
-    textEls(d.body).forEach(function (el) {
+    textEls(d.body, true).forEach(function (el) {
       if (el.closest('.w-commerce-commercecartwrapper, [aria-hidden="true"], .nav-main, .fullscreen-menu_component, .footer_section')) return;
       var f = fillBetween(el, el.parentElement && el.parentElement.parentElement); if (!f) return;
       var box = f.el.getBoundingClientRect(); if (box.width * box.height > 60000 || !box.width) return;

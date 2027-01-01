@@ -85,6 +85,15 @@ const PAGES = {
     const t = await styles(p, ".section-enkel_card :is(h2,h3,h4)", "color");
     check("Samarbeid: card titles in key ink", same(t, INK), uniq(t));
   },
+  "/notteverden/barunott": async (p) => {
+    // the spreadability score is drawn as dots; its digit is hidden with font-size 0 and must stay hidden
+    const size = await p.evaluate(() => [...document.querySelectorAll(".legal_fact-value[data-smor]")].map((e) => getComputedStyle(e).fontSize));
+    check("Nut page: the digit behind the score dots stays hidden", same(size, "0px"), size);
+  },
+  "/produkt/cashewdrom": async (p) => {
+    const n = await styles(p, ".produkt-moment_n", "color");
+    check("Tre øyeblikk: numbers in key ink on pale aqua", same(n, INK), uniq(n));
+  },
   "/produkt/mandelykke": async (p) => {
     // the buy button's fill belongs to the product's own world; its text and plate belong to the cart
     const add = await p.evaluate(() => { const e = document.querySelector(".nan-kjop_add"); if (!e) return null; const c = getComputedStyle(e); return [c.color, c.boxShadow]; });
