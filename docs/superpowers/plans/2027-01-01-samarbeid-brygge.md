@@ -50,7 +50,7 @@ All positions are in **drawing px**: the original is 1536 × 768 with its top at
 | `pc` | 136, −272, 1536, 920 | 1440, 2560 | ≥ 1200 px |
 | `brett` | 460, −376, 1536, 1268 | 1076, 1640 | 481–1199 px |
 | `mobil` | 620, −376, 1352, 1268 | 966 | ≤ 480 px |
-| `last` (all three cargoes) | 896, 360, 1320, 504 | 560, 848 | everywhere |
+| `last` (all three cargoes) | 880, 352, 1336, 512 | 684, 912 | everywhere |
 
 `brett` is the phone composition cut wider, for tablets. It is a third file so phones don't download what they can't show.
 
@@ -74,21 +74,22 @@ R = 600 on the phone is the sketch minus the 70 px of sky the spec takes out.
 - Consumes: the original drawing, Magnific creation `fH0rfUsCDY` (already downloaded to the session scratchpad as `brygge/orig.png`; 1536 × 768 is the largest that exists), and the four finished cargo renders `trykk3d/last-*.png` with their placement in `docs/superpowers/specs/2027-01-01-samarbeid-brygge/skisse/` (`plass.json`, `flytt.json`, masks in `komp.py`).
 - Produces: `assets/samarbeid/nan-hero-samarbeid-{pc|brett|mobil}-{w}.{avif|webp}`, `assets/samarbeid/nan-hero-samarbeid-last-{hylla|stand|gaver}-{w}.{avif|webp}`, and `maal.json`: `{"lerret":[0,-560,1536,1268],"rekke":540,"snitt":{"pc":[…],"brett":[…],"mobil":[…],"last":[…]}}`.
 
-- [ ] **Step 1: Save the sources.** `brygge.webp` at quality 96 (about 680 KB); the four renders at quality 92 with transparency (about 1.3 MB together). The 3D engine does not enter this branch.
+- [ ] **Step 1: Save the sources** and add `art/samarbeid-brygge/ut/` to `.gitignore`. `brygge.webp` at quality 96 (about 680 KB); the four renders at quality 92 with transparency (about 1.3 MB together). The 3D engine does not enter this branch.
 - [ ] **Step 2: Write the failing test** `tools/samarbeid-bilder-test.py`, one line per check, exit 1 on any failure:
 
 ```python
 # every file in the table exists in avif and webp, at exactly the exported width and the box's proportions (±1 px)
-assert kb("mobil-966.avif") + kb("last-hylla-560.avif") <= 200
-assert kb("pc-2560.avif") + kb("last-hylla-848.avif") <= 450
+assert kb("mobil-966.avif") + kb("last-hylla-684.avif") <= 200
+assert kb("pc-2560.avif") + kb("last-hylla-912.avif") <= 450
 assert webp_kb <= 1.3 * the_same_limits
+# The next three are measured on the uncompressed scene, which bygg.py saves as art/samarbeid-brygge/ut/scene.png (git-ignored).
 # print, not blur: mean |Laplacian| in drawing box (1000,330,1230,470), against a plain Lanczos enlargement
 assert skarphet(scene) >= 1.8 * skarphet(lanczos)          # the trial reached 2.37
 # the added sky is drawn, not copied: 12 patches of 96 drawing px, best band-passed match in the original,
 # also flipped up-down and left-right (the sketch's copied sky scores about 0.95, real drawing about 0.6)
 assert sum(kopi(p) > 0.85 for p in lapper) <= 2
 # cargo: the outermost pixel row and column are fully transparent on all four sides, so nothing is cut by the box
-# nothing in the scene is darker than ink: min per channel >= (27,17,8) minus 6
+# nothing in the scene is darker than ink: at most 0.1 % of pixels are below (27,17,8) minus 6 in all three channels
 ```
 
 - [ ] **Step 3: Run it.** `python3 -I tools/samarbeid-bilder-test.py` → FAIL, files missing.
@@ -96,7 +97,7 @@ assert sum(kopi(p) > 0.85 for p in lapper) <= 2
   - `forstorr(im) -> Image`: ×2 Lanczos, then unsharp mask radius 2.4, 170 %, threshold 2. Tested on this drawing: lines and dots come out crisp.
   - `himmel(scene) -> Image`: 560 px of new sky. Continue the drawing's own colours upward through the dusk ramp (`#FFA169` → `#EA766C` → a little `#A26D95` in the top fifth), printed with the drawing's own dot screen (measure pitch and angle from its sky), three to five long flat cloud strokes lit from the left, and the pine tops that the old edge cuts off finished with brush-like points.
   - `planker(scene) -> Image`: 500 px of new pier. Each plank seam carries on along its own line; new ink seams, a few grain strokes and nail heads, darker toward the lower right; the water's edge continues the way it runs.
-  - `last(scene, k) -> Image`: places a cargo with `plass.json`/`flytt.json` and cuts it with the two rail masks, so the near rail, the orange boat and its jars stay in front. The orange boat's own cargo (`vaar`) goes into the scene.
+  - `last(scene, k) -> Image`: places a cargo with `plass.json`/`flytt.json` and cuts it with the two rail masks, so the near rail, the orange boat and its jars stay in front. The orange boat's own cargo (`vaar`) and the soft dark inside of both hulls go into the scene; the shade where a cargo goes down behind the rail belongs to the cargo picture.
   - `eksport()`: cuts, sizes and compresses; picks the highest quality that stays within the limits.
 - [ ] **Step 5: Run the test** → all pass.
 - [ ] **Step 6: Look at it.** All three cuts with each cargo at full size. Check the joins at y = 0 and y = 768, that the planks do not visibly repeat (the test cannot see that), light from the upper left, and the spec's logic rule: nothing floats or stands on a rail. Fix, then send Lego one picture of the scene. Carry on meanwhile: a change to the art does not touch the code, because they only share `maal.json`.
@@ -131,7 +132,7 @@ assert sum(kopi(p) > 0.85 for p in lapper) <= 2
 </div>
 ```
 
-On the computer `.nh-sa__ark` is `display: contents`, and `order` puts the lead text above the buttons. The scene picture has width, height, `fetchpriority="high"` and sources for 480, 1199 and up.
+On the computer `.nh-sa__ark` is `display: contents`, and `order` puts the lead text above the buttons. Picture addresses are written in full, `https://cdn.jsdelivr.net/gh/legomedved/nottanrop@COMMIT/assets/samarbeid/…`, with the word `COMMIT` left in the file; Task 3 fills it in, and the test serves the local files for it. The scene picture has width, height, `fetchpriority="high"` and sources for 480, 1199 and up.
 
 **Behaviour of `hero.js`:**
 - Turns the three links into `<button type="button" aria-pressed>` with the same words and class, in a `role="group"` labelled by the question. "I hylla" starts pressed.
@@ -158,10 +159,12 @@ check("pictures fail", all of assets/samarbeid blocked → contrast ≥ 4.5 stil
 check("small laptop", at 1366×768: bottom of title, Ta kontakt and all three buttons ≤ 768);
 check("large text", 320 px wide, and root font size 200 % at 390 and 1440: no overlap between text boxes, none below hero height − drip height − 16);
 check("deep link", /samarbeid#gaver → section top within 200 px of the screen's top after 3 s; layout shift ≤ 0.02);
-check("below the hero", screenshot of everything after the hero identical to staging's today, same width, hero height aside);
+check("below the hero", screenshot of everything after the hero identical to the untouched page at the same width, hero height aside);
 ```
 
-- [ ] **Step 2: Run it.** `node tools/samarbeid-test.js` → FAIL, `hero.html` missing.
+The untouched page is photographed once with `node tools/samarbeid-test.js --for`, before anything changes on staging, into `.superpowers/sdd/2027-01-01-samarbeid-brygge/for/` (git-ignored): the part below the hero at all five widths, and Om oss, Kontakt oss and Presse at 390 and 1440. Every later run compares with those.
+
+- [ ] **Step 2: Photograph the untouched pages, then run the test.** `node tools/samarbeid-test.js` → FAIL, `hero.html` missing.
 - [ ] **Step 3: Write `hero.html` and `hero.css`.** Type and looks from the sketch (`skisse/side.js`): title Recoleta 600, 108 px on a computer, 67 px on a phone, `clamp` between, line height .92, shadow `#FBE6C4` (4 px, phone 3 px); label with the red dot; text column 330 px wide from `left: 5vw`; buttons cream `#FFFAF3` with ink edge and shadow, the chosen one ink with an orange `#FF7A2A` shadow; card cream, ink edge, tilted −0.8°. Hero height on a computer: 860 px plus the drip height. Below 1200 px the height follows the content: the card starts at `R + 0.081·F`, and the drip height is added under it. Sizes in `rem`, so large text works. Background colour behind the scene: `#B98D55`, which carries ink at 6.2:1.
 - [ ] **Step 4: Write `hero.js`** as described.
 - [ ] **Step 5: Run the test** → all pass. Fix contrast by moving text or calming the sky in `bygg.py`, never with a box behind the title.
@@ -178,7 +181,7 @@ check("below the hero", screenshot of everything after the hero identical to sta
 - [ ] **Step 2: Check what else is waiting** on staging and in the Designer, so the staging publish does not carry someone else's half-finished work. If something is, stop and ask.
 - [ ] **Step 3: Replace the contents of the hero section** (element `90464575-6de3-53ee-04bf-7d5d9598fdda`; the section itself stays) with `hero.html`. This removes the three photos and their tags from this hero. The photos stay in the library and on Om oss.
 - [ ] **Step 4: Page code.** Head: the stylesheet. Footer: the script, `defer`, with integrity hash. Both pinned to the commit on jsDelivr, as are the picture addresses in the embed.
-- [ ] **Step 5: Publish to staging only** (`customDomains: []`).
+- [ ] **Step 5: Publish to staging only** (`customDomains: []`). The coordinating session makes this call itself; a subagent stops here, reports, and is resumed for Step 6.
 - [ ] **Step 6: Run** `node tools/samarbeid-test.js --staging` → all pass. Also run `BASE=https://nottanrop-staging.webflow.io node tools/kort-test.js --live` → all pass. Open Om oss, Kontakt oss and Presse at 390 and 1440 and compare them with before: identical.
 - [ ] **Step 7: Check live is untouched:** www.nottanrop.no/samarbeid still has the old hero.
 - [ ] **Step 8: Commit** README, `hero-for.html` and the spec status ("Built, on staging"), push, and show Lego the staging page on computer and phone.
