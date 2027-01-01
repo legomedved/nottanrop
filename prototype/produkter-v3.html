@@ -84,8 +84,10 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .sym{width:84%;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--k);transition:transform .4s}
 .sym img{width:100%;height:auto;border-radius:50%}
 .kort:hover .sym{transform:rotate(-4deg) scale(1.02)}
-.glass{position:absolute;right:1%;bottom:2%;width:56%;transform:rotate(5deg);filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.kort:hover .glass{transform:rotate(2deg) translateY(-8px)}
+/* the jar from «Snu på glasset» (tools/kort-glass.js): it stands, and brings its own printed shadow */
+.glass{position:absolute;right:3%;bottom:1%;width:54%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.glass.hoy{width:46%}.glass img{display:block;width:100%;height:auto}
+.kort:hover .glass{transform:translateY(-6px) rotate(-2deg)}
 .time{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
   font:500 .7rem/1 var(--mono);letter-spacing:.04em;padding:.4rem .6rem;display:flex;gap:.35rem;align-items:center}
 .tekst{padding:2.7rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
@@ -98,11 +100,11 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .snart .stempel{position:absolute;right:.9rem;top:.9rem;z-index:3;border:3px solid var(--paper);color:var(--paper);background:var(--k);border-radius:8px;
   font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .6rem;transform:rotate(6deg)}
 .snart .knapp{background:var(--paper);color:var(--ink)}
-.pakke .trio{position:absolute;inset:12% 6% 12%;display:flex;justify-content:center;align-items:flex-end}
-.pakke .trio img{width:44%;margin:0 -7%;filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35))}
-.pakke .trio img:nth-child(1){transform:rotate(-10deg)}
-.pakke .trio img:nth-child(2){transform:translateY(-14%) ;z-index:1;width:48%}
-.pakke .trio img:nth-child(3){transform:rotate(10deg)}
+.pakke .trio{position:absolute;inset:13% 4% 3%;display:flex;justify-content:center;align-items:flex-end}
+.pakke .trio img{width:38%;height:auto;margin:0 -2.5%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pakke .trio img[src*="med-"]{width:33%}
+.pakke .trio img:nth-child(2){z-index:1;margin-bottom:-2%}
+.pakke:hover .trio img:nth-child(1){transform:translateY(-4px) rotate(-3deg)}.pakke:hover .trio img:nth-child(2){transform:translateY(-8px)}.pakke:hover .trio img:nth-child(3){transform:translateY(-4px) rotate(3deg)}
 /* side cards: other rooms of the product world */
 .side{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;text-decoration:none;background:var(--ink);color:var(--paper);
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--orange);transition:transform .25s}
@@ -120,7 +122,7 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .kj-glass button{flex:1 1 0;max-width:3.1rem;padding:.2rem;background:none;border:2px solid transparent;border-radius:12px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .kj-glass button:hover{transform:translateY(-4px) rotate(-4deg)}
 .kj-glass button[aria-pressed=true]{border-color:var(--ink);background:var(--paper);transform:translateY(-4px) rotate(-4deg);box-shadow:2px 3px 0 var(--ink)}
-.kj-glass img{width:100%;height:auto}
+.kj-glass img{width:100%;height:3.9rem;object-fit:contain;object-position:50% 100%}
 .kj{--kc:#e23c2e;--ki:#5A3A1C}
 .krukke{position:relative;align-self:center;aspect-ratio:1;margin:1.2rem;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 58%,#FBF7F3 0 52%,transparent 53%)}
 .krukke-knapp{position:absolute;inset:0;width:100%;padding:9% 15% 11%;background:none;border:0;cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .5s .35s}
@@ -167,6 +169,7 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   .rad>span{display:none}.filter{gap:.3rem}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .kort{border-radius:16px;box-shadow:3px 4px 0 var(--ink)}
+  .glass{width:48%}.glass.hoy{width:44%}  /* clear of the hour pill */
   .verden{padding:.7rem .7rem 1rem}.time{left:.5rem;top:.5rem;font-size:.6rem;padding:.3rem .45rem}
   .tekst{padding:2.7rem .8rem .9rem}.tekst p,.sted{display:none}.tekst h3{font-size:1.25rem}
   .bunn{flex-direction:column;align-items:stretch;gap:.5rem}.knapp{text-align:center;font-size:.82rem;padding:.55rem}
@@ -174,7 +177,7 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   .snart .stempel{font-size:.6rem;right:.5rem;top:2.3rem}
   .side{grid-column:1/-1;grid-template-columns:1fr}.nv .klode,.krukke{max-width:340px;width:100%;justify-self:center;padding-bottom:.4rem}.side>div{padding:1.1rem 1.2rem 1.4rem}
 }
-@media (prefers-reduced-motion:reduce){.kort,.sym,.glass,.chip,.side{transition:none}}
+@media (prefers-reduced-motion:reduce){.kort,.sym,.glass,.trio img,.chip,.side{transition:none}}
 .notat{max-width:46rem;margin:0 auto;padding:1rem var(--gr) 5rem var(--g)}
 .notat h2{font:800 2rem/1.1 var(--display);margin:2rem 0 1rem}
 .notat table{width:100%;border-collapse:collapse;font-size:.92rem}.notat td,.notat th{border-bottom:1px solid #e3d6c6;padding:.5rem .4rem;text-align:left;vertical-align:top}
@@ -301,7 +304,7 @@ function card(p){
   const snart=p.kat==='snart', pakke=!!p.pakke, t=p.lys?'#FBF7F3':p.k;
   const top = pakke
     ? `<div class="trio">${p.pakke.map(s=>`<img src="produkter-v3/glass-v9/glass-${s}.webp" alt="" loading="lazy">`).join('')}</div>`
-    : `<div class="sym">${sym(p.s)}</div><div class="glass">${pic('produkter-v3/glass-v9/glass-'+p.s,'')}</div>`;
+    : `<div class="sym">${sym(p.s)}</div><div class="glass${/med-/.test(p.s)?' hoy':''}">${pic('produkter-v3/glass-v9/glass-'+p.s,'')}</div>`;
   return `<a class="kort${snart?' snart':''}${pakke?' pakke':''}" href="/produkt/${p.s}" data-kat="${p.kat}" data-tid="${p.tid}"
     style="--c:${p.c};--k:${p.k};--t:${p.lys?p.k:p.k};--t2:${p.lys?'#FBF7F3':'#1B1108'}">
     <div class="verden"><span class="time"><span aria-hidden="true">${ICON[p.tid]}</span>${esc(p.t)}</span>${snart?'<span class="stempel">Kommer snart</span>':''}${top}${drip(p.s)}</div>
