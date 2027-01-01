@@ -162,6 +162,21 @@
   .nut_aside { max-height: calc(100vh - 9rem); overflow-y: auto; overscroll-behavior: contain; }
 }
 
+/* The legal pages are pure on purpose. One touch: a nut that fits the page sits on the edge of the contents card,
+   and follows along on a computer. Where the window is too low for the whole card, it scrolls inside itself (above)
+   and would cut the nut in half: no nut there. */
+:root[data-wf-page="693eb2bc3e42b68a1bb20757"] { --nan-nott: url("../../assets/nan-ill-pistasj-160.webp"); } /* Cookies: the shell opens by itself, when the nut is ready */
+:root[data-wf-page="693eb2bc3e42b68a1bb20756"] { --nan-nott: url("../../assets/nan-ill-kastanje-160.webp"); } /* Personvern: a nut inside a spiny coat */
+:root[data-wf-page="69b53057ea1cdf1e3e909c9e"] { --nan-nott: url("../../assets/nan-ill-cashew-160.webp"); } /* Angrerett: the one that turns back */
+:root[data-wf-page="6b33089fdb41d21c5e04d30d"] { --nan-nott: url("../../assets/nan-ill-macadamia-160.webp"); } /* Tilgjengelighet: among the hardest to crack, and open */
+:root[data-wf-page="69b5303bb07ed4a528137315"] { --nan-nott: url("../../assets/nan-ill-valnott-160.webp"); } /* Kjøpsvilkår: seen from outside and inside before you buy */
+@media (max-width: 991px), (min-height: 720px) {
+  .verden-praktisk .legal_toc { overflow: visible; }
+  .verden-praktisk .legal_toc::before { content: ""; position: absolute; top: -4.25rem; right: 1.1rem; width: 5rem; height: 5rem; background: var(--nan-nott) 50% 100% / contain no-repeat; pointer-events: none; }
+}
+@media (max-width: 991px) { .verden-praktisk .legal_toc { position: relative; top: auto; } }
+@media (max-width: 767px) { .verden-praktisk .legal_toc { margin-top: 3.5rem; } } /* room for the nut under the drips */
+
 /* FAQ block (Forhandlere, FAQ, Kontakt): the portrait photo.
    Desktop: it follows you down the list, so it may not be taller than the window.
    Tablet: it stayed pinned while the questions slid over the baker's face; it is now an ordinary picture above the list. */

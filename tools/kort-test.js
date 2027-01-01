@@ -163,6 +163,24 @@ const PAGES = {
     await checkMenu(p, "Legal page " + slug, [1440, 390]);
     const arrow = await p.evaluate(() => getComputedStyle(document.querySelector(".nav-dropdown_icon-wrapper img")).filter);
     check("Legal page " + slug + ": the arrow at Ressurser is drawn, not a white blob", arrow === "none", arrow);
+    for (const [w, h] of [[1440, 900], [1150, 640], [820, 1100], [390, 800]]) {
+      await p.setViewportSize({ width: w, height: h });
+      const nut = await p.evaluate(async () => {
+        const t = document.querySelector(".legal_toc"), s = getComputedStyle(t, "::before"), r = t.getBoundingClientRect();
+        const src = (s.backgroundImage.match(/url\("([^"]+)"\)/) || [])[1];
+        if (!src || s.display === "none" || s.content === "none") return { shown: false, cut: false };
+        const img = new Image(); img.src = src; await img.decode().catch(() => {});
+        const left = r.right - t.clientLeft - parseFloat(s.right) - parseFloat(s.width), bottom = r.top + t.clientTop + parseFloat(s.top) + parseFloat(s.height);
+        const onText = [...t.querySelectorAll("*")].some((e) => {
+          const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(); return q.right > left && q.top < bottom;
+        });
+        const drip = Math.round(bottom - parseFloat(s.height) - document.querySelector(".legal_hero").getBoundingClientRect().bottom);
+        return { shown: img.naturalWidth > 0, cut: getComputedStyle(t).overflowY !== "visible", onText, clearOfDrip: drip };
+      });
+      // a window too low for the whole card scrolls inside it: no nut there, it would be cut in half
+      const low = w > 991 && h < 720;
+      check("Legal page " + slug + ": its nut sits on the contents card at " + w + "x" + h, low ? !nut.shown : nut.shown && !nut.cut && !nut.onText && nut.clearOfDrip >= 0, nut);
+    }
   }])),
   "/produkt/cashewdrom": async (p) => {
     const n = await styles(p, ".produkt-moment_n", "color");
