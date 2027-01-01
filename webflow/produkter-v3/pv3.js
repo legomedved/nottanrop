@@ -146,7 +146,8 @@ const opp=k=>`<picture><source type="image/avif" srcset="${B}oppskrift/${k}.avif
 function lagSider(){
   const nv=document.createElement('div'); nv.className='side nv'; nv.dataset.side='';
   nv.innerHTML=`<div class="klode"><canvas role="img" aria-label="Jordklode med prikker der ingrediensene våre kommer fra, og linjer hjem til Oslofjorden"></canvas><span class="lapp" hidden></span><span class="hint" aria-hidden="true">↔ Dra i kloden</span></div>
-    <div><small>Nøtteverden</small><h3>Hvor kommer nøttene fra?</h3><p>Tolv ingredienser fra ti land, rørt sammen ved Oslofjorden. Dra i kloden, eller trykk på en prikk.</p><a class="knapp" href="/notteverden">Hele Nøtteverden</a></div>`;
+    <div class="ord"><small>Nøtteverden</small><h3>Hvor kommer nøttene fra?</h3><p>Tolv ingredienser fra ti land, rørt sammen ved Oslofjorden. Dra i kloden, eller trykk på en prikk.</p><a class="knapp" href="/notteverden">Hele Nøtteverden</a></div>
+    <div class="skrike" aria-hidden="true"><img src="${G}skrike/nan-ill-notteskrike-roper.webp" width="620" height="629" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 40 60"><path d="M34 18 12 6"/><path d="M30 32H4"/><path d="M34 46 14 58"/></svg></div>`;
   const kj=document.createElement('div'); kj.className='side lys kj'; kj.dataset.side='';
   const jar=Object.keys(OPPS);
   // what is actually in each jar, as a flat ink colour
@@ -218,7 +219,7 @@ function lagSider(){
 function klode(box){
   const cv=box.querySelector('canvas'), cx=cv.getContext('2d'), lapp=box.querySelector('.lapp');
   const RAD=Math.PI/180, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let land=[], lam=25, phi=22, v=still?0:-.06, drag=null, synlig=true, mål=null, W=0, R=0, dpr=1, aktiv=-1;
+  let land=[], lam=25, phi=22, v=still?0:-.06, drag=null, synlig=true, mål=null, tur=null, trykk=null, W=0, R=0, dpr=1, aktiv=-1;
   fetch(B+'klode-prikker.json').then(r=>r.json()).then(a=>{ for(let i=0;i<a.length;i+=2) land.push([a[i]/10,a[i+1]/10]); tegn(); }).catch(()=>{});
   const proj=(la,lo)=>{ const p=la*RAD,l=(lo-lam)*RAD,p0=phi*RAD;
     const z=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l);
@@ -227,17 +228,21 @@ function klode(box){
     const A=v3(a),B=v3(b),d=Math.acos(Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])),s1=Math.sin((1-t)*d)/Math.sin(d),s2=Math.sin(t*d)/Math.sin(d);
     const x=s1*A[0]+s2*B[0],y=s1*A[1]+s2*B[1],z=s1*A[2]+s2*B[2]; return [Math.atan2(z,Math.hypot(x,y))/RAD,Math.atan2(y,x)/RAD]; };
   const buer=ORIG.map(o=>Array.from({length:33},(_,i)=>slerp([o[3],o[4]],HJEM,i/32)));
-  function størrelse(){ dpr=Math.min(2,devicePixelRatio||1); W=box.clientWidth; R=W*.42; cv.width=W*dpr; cv.height=W*dpr; cv.style.height=W+'px'; tegn(); }
+  function størrelse(){ dpr=Math.min(2,devicePixelRatio||1); W=box.clientWidth; R=W*.445; cv.width=W*dpr; cv.height=W*dpr; cv.style.height=W+'px'; raster(); tegn(); }
+  // the halftone in the shade (lower right, 45°), drawn once per size
+  function raster(){ trykk=document.createElement('canvas'); trykk.width=trykk.height=W*dpr; const t=trykk.getContext('2d'); t.scale(dpr,dpr); t.fillStyle='#1B1108'; t.globalAlpha=.62;
+    const s=5/Math.SQRT2; for(let i=0;i*s<W;i++) for(let j=i%2;j*s<W;j+=2){ const x=i*s,y=j*s,dx=x-W/2,dy=y-W/2; if(dx*dx+dy*dy>(R-1)**2) continue;
+      const m=(Math.hypot(dx+R*.38,dy+R*.42)/R-.95)/.65; if(m>0){ t.beginPath(); t.arc(x,y,Math.min(1,m)*1.9,0,7); t.fill(); } } }
   function tegn(){
     if(!W) return; cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,W);
     // sea, a flat riso plate with a soft offset shadow
-    cx.fillStyle='#0f0a05'; cx.beginPath(); cx.arc(W/2+5,W/2+6,R,0,7); cx.fill();
+    cx.fillStyle='#1B1108'; cx.beginPath(); cx.arc(W/2+5,W/2+6,R,0,7); cx.fill();
     cx.fillStyle='#BEE6DB'; cx.beginPath(); cx.arc(W/2,W/2,R,0,7); cx.fill();
     cx.lineWidth=2.5; cx.strokeStyle='#1B1108'; cx.stroke();
     const dot=Math.max(1.1,R*.016);
     for(const [la,lo] of land){ const [x,y,z]=proj(la,lo); if(z<=0) continue;
       cx.globalAlpha=.25+.75*z; cx.fillStyle='#394541'; cx.beginPath(); cx.arc(x,y,dot*(.55+.45*z),0,7); cx.fill(); }
-    cx.globalAlpha=1;
+    cx.globalAlpha=1; if(trykk) cx.drawImage(trykk,0,0,W,W);
     // threads home
     cx.setLineDash([3,4]); cx.lineWidth=1.4; cx.strokeStyle='#CC6121';
     buer.forEach(b=>{ cx.beginPath(); let pen=false; for(const q of b){ const [x,y,z]=proj(q[0],q[1]); if(z>0){ pen?cx.lineTo(x,y):cx.moveTo(x,y); pen=true; } else pen=false; } cx.stroke(); });
@@ -248,6 +253,8 @@ function klode(box){
     const [hx,hy,hz]=proj(HJEM[0],HJEM[1]);
     if(hz>0){ cx.fillStyle='#FF7A2A'; cx.strokeStyle='#1B1108'; cx.lineWidth=2; cx.beginPath();
       for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=(k%2?.45:1)*Math.max(6,R*.075); cx.lineTo(hx+rr*Math.cos(a),hy+rr*Math.sin(a)); } cx.closePath(); cx.fill(); cx.stroke(); }
+    if(tur){ const k=(performance.now()-tur.t0)/1500; if(k>=1) tur=null; else if(k>0){ const e=k*k*(3-2*k)*32, b=buer[tur.i], q=b[Math.floor(e)], n=b[Math.min(32,Math.ceil(e))], f=e%1, [x,y,z]=proj(q[0]+(n[0]-q[0])*f,q[1]+(n[1]-q[1])*f);
+      if(z>0){ const l=1+Math.sin(k*Math.PI)*.9; cx.fillStyle=ORIG[tur.i][5]; cx.strokeStyle='#1B1108'; cx.lineWidth=2; cx.beginPath(); cx.arc(x,y-Math.sin(k*Math.PI)*R*.07,Math.max(4,R*.05)*l,0,7); cx.fill(); cx.stroke(); } } }
     if(aktiv>=0&&ORIG[aktiv].xy){ const o=ORIG[aktiv]; lapp.hidden=false; lapp.style.left=o.xy[0]+'px'; lapp.style.top=o.xy[1]+'px';
       lapp.innerHTML=`<b>${esc(o[0])}</b> fra ${esc(o[1])}<br><span>i ${esc(o[2])}</span>`; } else lapp.hidden=true;
   }
@@ -260,7 +267,9 @@ function klode(box){
     if(!drag){ const i=nær(e); if(i!==aktiv){ aktiv=i; tegn(); } cv.style.cursor=i>=0?'pointer':'grab'; return; }
     const k=57.3/R, dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));
     lam=drag.lam-dx*k; if(!drag.touch) phi=Math.max(-55,Math.min(70,drag.phi+dy*k)); v=-(e.clientX-drag.t)*k*.6; drag.t=e.clientX; tegn(); });
-  const slipp=e=>{ if(!drag) return; if(drag.moved<6){ const i=nær(e); aktiv=i; if(i>=0){ mål=[ORIG[i][4],Math.max(-40,Math.min(60,ORIG[i][3]))]; v=0; } }
+  // a tapped ingredient: the jay calls, and it comes home along its thread
+  let ropT; const rop=i=>{ if(still) return; const k=box.closest('.nv'); k.classList.remove('roper'); void k.offsetWidth; k.classList.add('roper'); clearTimeout(ropT); ropT=setTimeout(()=>k.classList.remove('roper'),2000); tur={i,t0:performance.now()+700}; };
+  const slipp=e=>{ if(!drag) return; if(drag.moved<6){ const i=nær(e); aktiv=i; if(i>=0){ mål=[ORIG[i][4],Math.max(-40,Math.min(60,ORIG[i][3]))]; v=0; rop(i); } }
     if(still) v=0; drag=null; tegn(); };
   cv.addEventListener('pointerup',slipp); cv.addEventListener('pointercancel',slipp);
   cv.addEventListener('pointerleave',()=>{ if(!drag&&aktiv>=0&&!mål){ aktiv=-1; tegn(); } });

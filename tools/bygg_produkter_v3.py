@@ -65,7 +65,7 @@ def walk(t):
     return res
 
 gen = walk(css)
-gen = re.sub(r'(animation:[^;}]*?)\b(vrikk|snu)\b', r'\1pv3-\2', gen)
+gen = re.sub(r'(animation:[^;}]*?)\b(vrikk|snu|rop)\b', r'\1pv3-\2', gen)
 # fonts: Webflow serves Recoleta at 600 only (no italic), DM Sans as one variable file
 gen = gen.replace('--display:"Recoleta","Fraunces",Georgia,serif', '--display:Recoleta,Georgia,serif')
 gen = gen.replace('--body:"DM Sans",system-ui,sans-serif', '--body:"Dmsans Variablefont Opsz Wght","DM Sans",system-ui,sans-serif')
@@ -112,6 +112,7 @@ ut_inner = between('<div class="ut-scene">', '\n</section>').replace('produkter-
 js = SRC[SRC.index('<script>\n{\n') + 10:SRC.index('\n// out of the jar')]
 scroll = between('// out of the jar', '\n\n\ndocument.querySelector(\'#tabell')
 js = js.replace("'produkter-v3/glass-v9/", "G+'glass-v9/").replace('produkter-v3/glass-v9/', '${G}glass-v9/')  # the v9 jar pictures live on this branch, next to the script
+js = js.replace('produkter-v3/skrike/', '${G}skrike/')  # the calling jay on the globe card
 js = js.replace("'produkter-v3/", "B+'").replace('produkter-v3/', '${B}')
 js = js.replace("document.getElementById('grid')", "hero.querySelector('#glassene')") \
        .replace("document.getElementById('antall')", "hero.querySelector('[data-pv3=antall]')") \
