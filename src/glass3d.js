@@ -77,7 +77,7 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
   a=mix(lys,mork,clamp(f1*.5+f2*.35,0.,1.));a=mix(a,smule,smoothstep(.83,.87,n3(vec3(k*44.,4.)))*.7);a=mix(a,korn,smoothstep(.80,.86,n3(vec3(k*38.,19.)))*.5);
   sh=.06+.85*pow(1.-ri,2.6)*(.55+.45*clamp(k.x+.4,0.,1.))+.5*smoothstep(.72,.9,r)*smoothstep(-.9,.3,-k.x);li=1.*smoothstep(.74,.95,ri)*smoothstep(.35,-.45,k.x-k.y*.3)*smoothstep(.3,.6,n3(vec3(k*4.,9.)));}
  else if(kind==17){ // bare glass above the filling
-  float b=vP.y-dy,f1=n3(vP*7.),nv=step(b,2.845)*side;vec3 gl=mix(vec3(.985,.955,.87),vec3(.86,.89,.81),smoothstep(.3,1.,abs(sin(ph))));
+  float b=vP.y-dy,f1=n3(vP*7.),nv=step(b,2.845)*side;vec3 gl=mix(vec3(.995,.945,.84),vec3(.93,.87,.75),smoothstep(.3,1.,abs(sin(ph))));
   a=mix(gl,mix(lys,mork,clamp(f1*.75+n3(vP*24.)*.35-.05,0.,1.))*1.04,nv);sh=sh*mix(.45,.8,nv)*side+.9*smoothstep(.013,.004,abs(b-2.845))*side+.75*smoothstep(.012,.003,abs(fract((b-2.69+ph*.012)*9.)-.5)*.111)*step(b,2.83)*side;
   li=br(ph,-.93,.08,vP.y*3.,31.)+.8*br(ph,-.68,.05,vP.y*3.,32.)+.4*br(ph,1.1,.05,vP.y*3.,33.);}
  else if(kind>=9){ // the gift box: 9 kraft board, 10 its inside, 11 printed paper, 12 satin ribbon, 13 the shadow under it, 14 cut edge, 15 gold bow

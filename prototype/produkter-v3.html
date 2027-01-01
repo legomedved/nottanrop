@@ -110,9 +110,9 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .side .knapp{text-decoration:none}
 .side.nv{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);color:var(--ink);box-shadow:5px 6px 0 var(--ink);
   background:#f5e0c6}
-.nv::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:radial-gradient(circle,#4c240c .7px,transparent 1.05px) 0 0/5px 5px;
+.nv::before,.kj::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:radial-gradient(circle,#4c240c .7px,transparent 1.05px) 0 0/5px 5px;
   -webkit-mask-image:linear-gradient(135deg,transparent 45%,#000);mask-image:linear-gradient(135deg,transparent 45%,#000)}
-.nv::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--nan-grain,none) 0 0/220px 220px;mix-blend-mode:soft-light;pointer-events:none}
+.nv::after,.kj::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--nan-grain,none) 0 0/220px 220px;mix-blend-mode:soft-light;pointer-events:none}
 /* the dusk glow of the Nøtteverden globe: orange, red, a breath of plum, only on the sunlit edge */
 .nv .klode::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:136%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(closest-side,#ffa169 60%,#ea766c 74%,#a26d9599 86%,#a26d9500);-webkit-mask-image:linear-gradient(135deg,#000 38%,transparent 62%);mask-image:linear-gradient(135deg,#000 38%,transparent 62%)}
@@ -141,7 +141,13 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .kj-glass img{width:100%;height:auto;aspect-ratio:10/17.6;object-fit:contain;object-position:50% 100%}
 .kj{--kc:#e23c2e;--ki:#5A3A1C}
 /* the card opens like a jar: the round window of the other cards, the real 3D jar in two layers in front, and the recipe rising out of its mouth */
-.side.kj{grid-template-columns:1.22fr .78fr}.side.kj>div+div{padding-left:1rem}
+.side.kj{position:relative;isolation:isolate;background:#f5e0c6;grid-template-columns:1.22fr .78fr}
+/* the same dusk glow as on the globe card, and a breath of it over the open jar */
+.krukke::before{content:"";position:absolute;z-index:-1;left:45%;top:43.5%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,#ffa169 62%,#ea766c 76%,#a26d9599 88%,#a26d9500);-webkit-mask-image:linear-gradient(135deg,#000 34%,transparent 58%);mask-image:linear-gradient(135deg,#000 34%,transparent 58%)}
+.munn{position:relative}.munn::before,.munn::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(23% 13% at 88% var(--gy,41%),#ffe4d4d9 10%,#ffa169a6 48%,#ffa16900)}
+.munn::after{background:var(--nan-grain,none) 0 0/220px 220px;mix-blend-mode:soft-light;-webkit-mask-image:radial-gradient(32% 22% at 88% var(--gy,41%),#000 40%,transparent);mask-image:radial-gradient(32% 22% at 88% var(--gy,41%),#000 40%,transparent)}
+.side.kj>div+div{padding-left:1rem}
 .krukke{position:relative;align-self:center;aspect-ratio:1/1.02;margin:1.2rem 0 1.2rem 1.1rem}
 .side.kj>.krukke{display:block;padding:0}
 .vindu{position:absolute;left:1%;top:0;width:88%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--kc);box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--ink)}
@@ -177,8 +183,8 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 .side h3{margin:0;font:800 clamp(1.7rem,2.4vw,2.4rem)/1.02 var(--display);letter-spacing:-.02em}
 .side p{margin:0;color:var(--almond)}
 .side .knapp{align-self:flex-start;--c:var(--orange);margin-top:.4rem}
-.side.lys{background:#BEE6DB;color:var(--ink);box-shadow:5px 6px 0 var(--ink)}
-.side.lys small{color:#394541}.side.lys p{color:#394541}
+.side.lys{background:#f5e0c6;color:var(--ink);box-shadow:5px 6px 0 var(--ink)}
+.side.lys small,.side.lys p{color:var(--ink)}
 .tom{grid-column:1/-1;text-align:center;padding:3rem 1rem;font:italic 600 1.4rem var(--display);color:var(--brown)}
 [hidden]{display:none!important}
 
@@ -375,7 +381,7 @@ function lagSider(){
   const merk=()=>{ const å=box.dataset.open==='true'; kj.querySelector('.krukke-knapp').setAttribute('aria-label',å?'Skru lokket på igjen':'Skru opp lokket på '+P.find(p=>p.s===st.s).n+' og se en oppskrift'); };
   const fyll=()=>{ const p=P.find(x=>x.s===st.s);
     const kn=kj.querySelector('.krukke-knapp'), hoy=/med-/.test(st.s), lav=st.s==='pistasjel';
-    kj.style.setProperty('--kc',p.c); kj.style.setProperty('--ned',lav?'139%':hoy?'291%':'249%'); // the lid lands level with the foot of the jar
+    kj.style.setProperty('--kc',p.c); kj.style.setProperty('--gy',lav?'58%':hoy?'37%':'40%'); kj.style.setProperty('--ned',lav?'139%':hoy?'291%':'249%'); // the lid lands level with the foot of the jar
     kn.classList.toggle('hoy',hoy); kn.classList.toggle('lav',lav); kn.querySelector('.lagene').innerHTML=lag(st.s,'krukke')+lag(st.s,'lokk'); merk();
     kj.querySelectorAll('.kj-glass button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.s?'true':'false')); };
   const vis=()=>{ const r=rett(), href='/nottekjokkenet/'+r[0];

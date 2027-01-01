@@ -167,7 +167,7 @@ function lagSider(){
   const merk=()=>{ const å=box.dataset.open==='true'; kj.querySelector('.krukke-knapp').setAttribute('aria-label',å?'Skru lokket på igjen':'Skru opp lokket på '+P.find(p=>p.s===st.s).n+' og se en oppskrift'); };
   const fyll=()=>{ const p=P.find(x=>x.s===st.s);
     const kn=kj.querySelector('.krukke-knapp'), hoy=/med-/.test(st.s), lav=st.s==='pistasjel';
-    kj.style.setProperty('--kc',p.c); kj.style.setProperty('--ned',lav?'139%':hoy?'291%':'249%'); // the lid lands level with the foot of the jar
+    kj.style.setProperty('--kc',p.c); kj.style.setProperty('--gy',lav?'58%':hoy?'37%':'40%'); kj.style.setProperty('--ned',lav?'139%':hoy?'291%':'249%'); // the lid lands level with the foot of the jar
     kn.classList.toggle('hoy',hoy); kn.classList.toggle('lav',lav); kn.querySelector('.lagene').innerHTML=lag(st.s,'krukke')+lag(st.s,'lokk'); merk();
     kj.querySelectorAll('.kj-glass button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.s?'true':'false')); };
   const vis=()=>{ const r=rett(), href='/nottekjokkenet/'+r[0];
