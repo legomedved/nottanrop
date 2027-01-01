@@ -30,7 +30,7 @@ async function hentRom(format) {
   const sett = (n, r) => { n.style.cssText = `left:${(r.x / K.w) * 100}%;top:${(r.y / K.h) * 100}%;width:${(r.w / K.w) * 100}%;height:${(r.h / K.h) * 100}%`; boks.appendChild(n); };
   [[verden, K.verden], [helt, K.helt], [skrike, K.skrike], [lerret, K.vegg], [rom, K.rom], [lego, K.lego]].forEach(([n, r]) => n && sett(n, r));
   const smaa = flater(K).map((f) => ({ f, c: el("canvas", "uag-liv") })); smaa.forEach(({ f, c }) => (f.navn === "melanger" ? boks.insertBefore((sett(c, f), c), lego) : sett(c, f)));
-  return { format, K, boks, lerret, vegg, hyller, rom, sett, smaa, biter: del(K.vegg) };
+  return { format, K, boks, lerret, vegg, hyller, rom, helt, skrike, sett, smaa, biter: del(K.vegg) };
 }
 
 function bygg(S) {
@@ -41,19 +41,27 @@ function bygg(S) {
   const bank = el("button", "uag-bank"); bank.type = "button"; bank.hidden = true; const lapp = el("span", "uag-lapp", bank, "Bank på veggen");
   const v = lagVegg();
   let glass = null, rom = null, romFeil = false, flat = false, flatKlar = false, tatt = false, henter = null;
-  let p = 0, vist = null, s = scene(0), prikk = 0, ventet = 0, sist = "", sistVegg = "", k = 1, tett = 1, giFokus = false, stillbilde = null, sek = 0, sistLiv = -1;
+  let p = 0, vist = null, s = scene(0), prikk = 0, ventet = 0, sist = "", sistVegg = "", k = 1, tett = 1, giFokus = false, stillbilde = null, sek = 0, sistLiv = -1, plass = null, holdTil = 0, maalt = "";
 
-  const posisjon = () => { const b = S.getBoundingClientRect(); return Math.min(1, Math.max(0, -b.top / Math.max(1, b.height - sc.clientHeight))); };
+  // today's scene or the new one: the section is equally tall from the first moment, so reload and Back find the same place
+  if (!rolig) S.style.height = LENGDE[formatNaa()] + "vh";
+  // where the reader is: i = how far through the part that stands still, u = screens before it (-) or after it (+)
+  const maalS = () => { const b = S.getBoundingClientRect(), h = sc.clientHeight; return { y: -b.top, h, rom: Math.max(1, b.height - h) }; };
+  const sted = () => { const { y, h, rom } = maalS(); return y < 0 ? { i: 0, u: y / h } : y > rom ? { i: 1, u: (y - rom) / h } : { i: y / rom, u: 0 }; };
+  const tilSted = (m) => { const { y, h, rom } = maalS(), ny = m.i * rom + m.u * h; if (Math.abs(ny - y) > 1) window.scrollTo({ top: scrollY + ny - y, behavior: "instant" }); };
+  const slipp = () => { holdTil = 0; }; if (!rolig) ["wheel", "touchstart", "keydown"].forEach((n) => window.addEventListener(n, slipp, { passive: true }));
 
   // the room covers the screen; it is lifted when the card would have stood on Lego
   function maal() {
     if (!rom) return;
     const { K, boks, lerret } = rom, W = sc.clientWidth, H = sc.clientHeight, l = K.lego; let x = 0, y = 0;
     if (rolig) { k = W / K.w; const ned = (K.h - Math.min(K.h, l.y + l.h + 90)) * k; boks.style.cssText = `width:${W}px;height:${K.h * k}px;margin-bottom:${-ned}px;clip-path:inset(0 0 ${ned}px 0)`; return; }
-    k = Math.max(W / K.w, H / K.h); x = (W - K.w * k) / 2; y = (H - K.h * k) * .6;
+    k = Math.max(W / K.w, H / K.h); x = (W - K.w * k) / 2; y = (H - K.h * k) * K.anker;
     const over = y + (l.y + l.h) * k - (kort.offsetTop - 14);
     if (over > 0 && x + (l.x + l.w) * k > kort.offsetLeft - 14 && x + l.x * k < kort.offsetLeft + kort.offsetWidth + 14) y = Math.max(H - (K.h + K.under) * k, y - over);
     boks.style.cssText = `left:${x}px;top:${y}px;width:${K.w * k}px;height:${K.h * k}px`;
+    // those who fly keep their heads inside the screen, whatever is cut off at the top
+    const ned = Math.max(0, 26 - y / k - K.helt.y); [[rom.helt, K.helt, ned], [rom.skrike, K.skrike, ned * .6]].forEach(([n, r, m]) => { if (n) n.style.top = ((r.y + m) / K.h) * 100 + "%"; });
     tett = Math.min(1.5, window.devicePixelRatio || 1); const w = Math.round(K.vegg.w * k * tett), h = Math.round(K.vegg.h * k * tett);
     if (lerret.width !== w || lerret.height !== h) { lerret.width = w; lerret.height = h; }
     rom.smaa.forEach(({ f, c }) => { c.width = Math.ceil(f.w * k * tett); c.height = Math.ceil(f.h * k * tett); }); sistLiv = -1;
@@ -94,13 +102,15 @@ function bygg(S) {
     if (rom && !flat && prikk > 0) { tegnVegg(); tegnLiv(); }
     const kanBanke = !!rom && !flat && v.klar && prikk === 1; if (bank.hidden === kanBanke) bank.hidden = !kanBanke;
     sc.classList.toggle("uag-ute", v.t > .3);
-    const paa = (flat ? prikk > .9 : v.t > .72 && prikk > .9) || kort.contains(d.activeElement); sc.classList.toggle("uag-kort", paa);
-    if (giFokus && paa) { giFokus = false; lenke.focus({ preventScroll: true }); }
+    const paa = (prikk > .9 && (flat || (v.rullet ? v.t > 0 : v.t > .72))) || kort.contains(d.activeElement); sc.classList.toggle("uag-kort", paa);
+    if (giFokus && paa) { giFokus = false; const a = d.activeElement; if (!a || a === d.body || a === bank) lenke.focus({ preventScroll: true }); }
   }
   let synlig = false, gaar = false, foer = 0;
   function steg(na) {
-    if (!synlig) { gaar = false; return; }
-    const dt = Math.min(.25, Math.max(0, (na - foer) / 1000)); foer = na; p = posisjon(); const hopp = vist === null;
+    if (!synlig && na >= holdTil) { gaar = false; gaaUt(); return; }
+    // the phone is turned or the window changes: the browser moves the page, we take the reader back to the same moment and hold it there a little
+    const n = [sc.clientWidth, sc.clientHeight, S.offsetHeight].join(); if (plass && maalt && n !== maalt) holdTil = na + 700; maalt = n; if (plass && na < holdTil) tilSted(plass); else plass = sted();
+    const dt = Math.min(.25, Math.max(0, (na - foer) / 1000)); foer = na; p = plass.i; const hopp = vist === null;
     vist = hopp || Math.abs(p - vist) < .0004 ? p : vist + (p - vist) * (1 - Math.exp(-dt * 14)); s = scene(vist);
     if (!rom && !flat && vist > SLAG.prikk[0]) { ventet += dt; if (romFeil || ventet > 4) visFlat(); }
     const maal_ = (rom && !flat) || flatKlar ? s.prikk : 0; prikk = hopp ? maal_ : nar(prikk, maal_, dt / .45);
@@ -108,13 +118,14 @@ function bygg(S) {
     if (!v.aapen || prikk > .85) v.steg(dt); // nothing falls while the green still hides it
     sek += dt; vis(); requestAnimationFrame(steg);
   }
+  function gaaUt() { if (tatt) { v.rull(sted().i); v.straks(v.aapen); } vist = plass = null; giFokus = false; } // off screen: whole or open, never half fallen
   function gaaInn(paa) {
-    synlig = paa; if (!paa) { if (tatt) { v.rull(posisjon()); v.straks(v.aapen); } vist = null; return; } // off screen: whole or open, never half fallen
+    synlig = paa; if (!paa) { if (performance.now() >= holdTil) gaaUt(); return; }
     if (!gaar) { gaar = true; foer = performance.now(); requestAnimationFrame(steg); }
   }
 
   function overta() {
-    tatt = true; S.style.setProperty("--uag-h", LENGDE[formatNaa()]); S.classList.add("uag-paa"); if (rolig) S.classList.add("uag-stille"); sc.appendChild(kort); S.appendChild(sc);
+    tatt = true; S.classList.add("uag-paa"); if (rolig) S.classList.add("uag-stille"); sc.appendChild(kort); S.appendChild(sc);
   }
   async function sett3d() {
     const c = el("canvas", "uag-lerret"); c.setAttribute("aria-hidden", "true");

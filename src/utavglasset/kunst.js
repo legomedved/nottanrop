@@ -2,12 +2,13 @@
   «Ut av glasset»: the pictures and where each one stands. Units: the scene's own (bred 2400 x 1350, mobil 1080 x 1920).
   STAND-IN ART for the rough cut, cut from today's picture by tools/utavglasset-kunst.py; Lego and the room are to be redrawn.
   liv: the scoop and the bowl, the melanger's drum and the arm across it, the root of the loose strand of hair.
+  anker: when the scene is taller than the screen, how much of the cut is taken from the top (0: only floor is lost).
   under: how much more floor there is below the scene, so it can be lifted when the card needs the room.
 */
 const M = "prototype/ut-av-glasset/";
 export const KUNST = {
   bred: {
-    w: 2400, h: 1350, under: 0,
+    w: 2400, h: 1350, under: 0, anker: .6,
     verden: { src: M + "bred-verden.webp", x: -100, y: 0, w: 2700, h: 1350 },
     helt: { src: M + "helt.webp", x: 1430, y: 170, w: 690, h: 471 },
     skrike: { src: M + "skrike.webp", x: 1700, y: 540, w: 380, h: 350 },
@@ -17,7 +18,7 @@ export const KUNST = {
     liv: { strom: { fra: [563, 690], til: [544, 749], b: 14, r: 4 }, melanger: { x: 1340, y: 590, rx: 74, ry: 92, arm: [576, 616] }, haar: { x: 784, y: 324, l: 34 } },
   },
   mobil: {
-    w: 1080, h: 1920, under: 300,
+    w: 1080, h: 1920, under: 300, anker: 0,
     verden: { src: M + "mobil-verden.webp", x: -110, y: -60, w: 1300, h: 1300 },
     helt: { src: M + "helt.webp", x: 440, y: 90, w: 540, h: 369 },
     skrike: { src: M + "skrike.webp", x: 690, y: 430, w: 270, h: 249 },

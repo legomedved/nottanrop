@@ -12,18 +12,23 @@ test("every movement only goes forward, from 0 to 1", () => {
 });
 test("the lid is off and out of the way before we dive", () => { for (let p = 0; p <= 1; p += .001) { const s = scene(p); if (s.dykk > 0) assert.ok(s.lokk > .97, "p " + p); } });
 test("past the page's ends nothing breaks", () => { assert.deepEqual(scene(-3), scene(0)); assert.deepEqual(scene(9), scene(1)); });
-test("the room has time to stand whole before scroll brings the wall down", () => assert.ok((SLAG.aapne - SLAG.prikk[1]) * (LENGDE.bred - 100) >= 40));
+test("the room has time to stand whole before scroll brings the wall down", () => { for (const l of Object.values(LENGDE)) assert.ok((SLAG.aapne - SLAG.prikk[1]) * (l - 100) >= 29); });
+test("and after that there is scroll left to see it fall and read the card", () => { for (const l of Object.values(LENGDE)) assert.ok((1 - SLAG.aapne) * (l - 100) >= 75, "vh left: " + (1 - SLAG.aapne) * (l - 100)); });
 
 test("scrolling back, the wall is built while the room can still be seen", () => { assert.ok(SLAG.bygg < SLAG.prikk[1] && scene(SLAG.bygg).prikk > .9); });
 
 // --- the wall's will
+const ROM = (SLAG.prikk[1] + SLAG.aapne) / 2; // the room stands whole
 const til = (v, p, sek = 0) => { v.rull(p); if (sek) v.steg(sek); return v; };
-test("a knock opens the wall in about two seconds", () => { const v = til(lagVegg(), .75); v.bank({ x: 1, y: 1 }); v.steg(1); assert.ok(v.t > .3 && v.t < .7, "t " + v.t); v.steg(1.2); assert.equal(v.t, 1); });
-test("knocking again does not restart it or move the crack", () => { const v = til(lagVegg(), .75); v.bank({ x: 1, y: 1 }); v.steg(1); const t = v.t; v.bank({ x: 9, y: 9 }); assert.equal(v.t, t); assert.deepEqual(v.opphav, { x: 1, y: 1 }); });
+test("a knock opens the wall in about two seconds", () => { const v = til(lagVegg(), ROM); v.bank({ x: 1, y: 1 }); v.steg(1); assert.ok(v.t > .3 && v.t < .7, "t " + v.t); v.steg(1.2); assert.equal(v.t, 1); });
+test("knocking again does not restart it or move the crack", () => { const v = til(lagVegg(), ROM); v.bank({ x: 1, y: 1 }); v.steg(1); const t = v.t; v.bank({ x: 9, y: 9 }); assert.equal(v.t, t); assert.deepEqual(v.opphav, { x: 1, y: 1 }); });
 test("scroll alone opens it at the set point and not before", () => { const v = til(lagVegg(), SLAG.aapne - .01, 5); assert.equal(v.t, 0); til(v, SLAG.aapne, 5); assert.equal(v.t, 1); assert.equal(v.opphav, null); });
 test("scrolling back to the dive builds it again, faster", () => { const v = til(lagVegg(), .9, 5); til(v, SLAG.bygg + .02, 5); assert.equal(v.t, 1); til(v, SLAG.bygg - .01, .9); assert.equal(v.t, 0); });
-test("after it is built again a new knock makes a new crack", () => { const v = til(lagVegg(), .75); v.bank({ x: 1, y: 1 }); v.steg(5); til(v, .3, 5); til(v, .75); v.bank({ x: 5, y: 5 }); v.steg(.1); assert.deepEqual(v.opphav, { x: 5, y: 5 }); assert.ok(v.t > 0); });
+test("after it is built again a new knock makes a new crack", () => { const v = til(lagVegg(), ROM); v.bank({ x: 1, y: 1 }); v.steg(5); til(v, .3, 5); til(v, ROM); v.bank({ x: 5, y: 5 }); v.steg(.1); assert.deepEqual(v.opphav, { x: 5, y: 5 }); assert.ok(v.t > 0); });
 test("straks() sets the state without playing it", () => { const v = lagVegg(); v.straks(1); assert.equal(v.t, 1); v.steg(1); assert.equal(v.t, 1); });
+test("it knows whether scroll or a knock opened it", () => { const a = til(lagVegg(), 1, .1), b = til(lagVegg(), ROM); b.bank(null); b.steg(.1); assert.equal(a.rullet, true); assert.equal(b.rullet, false); til(b, 1, .1); assert.equal(b.rullet, false, "a knock stays a knock"); });
+test("a reader who keeps scrolling has the wall open before the scene lets go", () => { const v = lagVegg(); let p = SLAG.aapne - .02; while (p < 1) { p += (1 / 60) / ((LENGDE.bred - 100) / 100); til(v, Math.min(1, p), 1 / 60); } assert.ok(v.t > .72, "t " + v.t); });
+test("but it is never yanked down: at least three quarters of a second, however fast the scroll", () => { const v = til(lagVegg(), 1); let n = 0; while (v.t < 1) { v.steg(1 / 60); n++; } assert.ok(n / 60 >= .75, n / 60 + " s"); });
 test("no knock while the room is not there yet", () => { const v = til(lagVegg(), .4); v.bank({ x: 1, y: 1 }); v.steg(5); assert.equal(v.t, 0); });
 
 // --- the wall in pieces
