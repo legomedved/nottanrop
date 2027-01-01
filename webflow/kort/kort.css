@@ -246,6 +246,12 @@
   src: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69aee84cb0eea36f808d1cf9_DMMono-Medium.ttf") format("truetype"); }
 @font-face { font-family: "Space Mono"; font-style: italic; font-weight: 500 900; font-display: swap;
   src: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69aee84b98637ce6b14ae09a_DMMono-MediumItalic.ttf") format("truetype"); }
+/* The same for the site's own name, Dmmono: Webflow's upload stops at 500, so 600 and 700 (buttons, menu,
+   labels) came out as Medium thickened by the browser. These two cover the heavy weights with the real Medium. */
+@font-face { font-family: Dmmono; font-style: normal; font-weight: 500 900; font-display: swap;
+  src: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69aee84cb0eea36f808d1cf9_DMMono-Medium.ttf") format("truetype"); }
+@font-face { font-family: Dmmono; font-style: italic; font-weight: 500 900; font-display: swap;
+  src: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69aee84b98637ce6b14ae09a_DMMono-MediumItalic.ttf") format("truetype"); }
 @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 100 1000; font-display: swap;
   src: url("https://cdn.prod.website-files.com/693eb2bc3e42b68a1bb20701/69af48b5655ce1eec28f103c_DMSans-VariableFont_opsz%2Cwght.ttf") format("truetype"); }
 @font-face { font-family: "Plus Jakarta Sans"; font-style: italic; font-weight: 100 1000; font-display: swap;

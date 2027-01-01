@@ -1,4 +1,4 @@
-/* Checks for the cards on nottanrop.no: one key ink, one corner shape per row, readable numbers.
+/* Checks for the cards on nottanrop.no: one key ink, one corner shape per row, readable numbers, no fake bold.
    Opens the live pages in a test browser and swaps in this repo's card files (and their integrity
    hashes), so a fix can be proved before anything is published. Nothing is sent to the site.
    Run: node tools/kort-test.js          (this repo's files)
@@ -53,6 +53,23 @@ const styles = (p, sel, prop) => p.evaluate(([s, k]) => [...document.querySelect
 const same = (a, want) => a.length > 0 && a.every((x) => x === (want || a[0]));
 const uniq = (a) => [...new Set(a)];
 
+/* print the same word in every weight, both names the site uses for DM Mono, and compare it with Medium pixel for pixel */
+async function heavierThanMedium(p, style) {
+  const print = async (family, weight) => {
+    await p.evaluate(async ([f, w, st]) => {
+      await document.fonts.load(st + " " + w + ' 40px "' + f + '"');
+      let e = document.getElementById("weight-test");
+      if (!e) { e = document.createElement("div"); e.id = "weight-test"; e.textContent = "Legg i kurven 84"; document.documentElement.append(e); }
+      e.style.cssText = "all:initial;position:fixed;left:0;top:0;z-index:2147483647;width:420px;height:60px;background:#fff;color:#000;white-space:pre;font:" + st + " " + w + ' 40px/60px "' + f + '"';
+    }, [family, weight, style]);
+    return p.screenshot({ clip: { x: 0, y: 0, width: 420, height: 60 } });
+  };
+  const medium = await print("Dmmono", 500), off = [];
+  for (const f of ["Dmmono", "Space Mono"]) for (const w of [600, 700, 800]) if (!(await print(f, w)).equals(medium)) off.push(f + " " + w);
+  await p.evaluate(() => document.getElementById("weight-test").remove());
+  return off;
+}
+
 const PAGES = {
   "/faq": async (p) => {
     const s = ".faq-card_heading-block";
@@ -84,6 +101,11 @@ const PAGES = {
   "/samarbeid": async (p) => {
     const t = await styles(p, ".section-enkel_card :is(h2,h3,h4)", "color");
     check("Samarbeid: card titles in key ink", same(t, INK), uniq(t));
+    // DM Mono stops at Medium. Asked for more, a browser thickens the letters itself, unless a face covers the heavy weights.
+    for (const style of ["normal", "italic"]) {
+      const off = await heavierThanMedium(p, style);
+      check("DM Mono, " + style + ": heavy weights print as the real Medium", off.length === 0, off);
+    }
   },
   "/notteverden/barunott": async (p) => {
     // the spreadability score is drawn as dots; its digit is hidden with font-size 0 and must stay hidden
