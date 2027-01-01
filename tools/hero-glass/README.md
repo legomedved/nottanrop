@@ -66,6 +66,16 @@ Bygd inn på produktsiden 30. des 2026: `src/rekk.js` spiller lagene, `cfg.rekk`
 Tegningen: Canva `DAHfKNjli68` side 1, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1560,740 (960 px) av `-desktop-2x.webp`, skalert til 1536.
 Rekkefølge: `etikett.py`, `glassbilde.py matcha --stil marked`, `glass.py`, `reg.py`, `sett.py`, `arm.py`, `plate.py`, `ut.py`, `eksport.py` (skriver filene inn i `assets/`). Kjør så `reim.py` én gang: den maler toppen av den løftede reima ferdig i matchagrønt (Lego, 30. des) og skriver ut nye bokser for `kappe`. Telefonbildet finnes fra selve tegningen (SIFT), ikke for hånd.
 
+### Jordbær og Matcha med den ekte etiketten (1. jan 2027, Lego: «Fix both heroes»)
+
+Den gamle Jordbær- og Matcha-etiketten var laget av oss (`etikett.py`), ikke den som trykkes. Den ekte er Canva `DAHYBnCHKAs`, side 13 (Jordbær) og side 10 (Matcha), 149 × 58 mm.
+`glass230.py <ut>` lager begge glassene, trykt og rent, fra `etikett-jordbaer.webp` og `etikett-matcha.webp`. Den erstatter `etikett.py`, `glassbilde.py --stil marked`, `hull.py` og `matcha/glass.py`. Omrisset er det samme, så hånden passer.
+
+- Jordbær: legg `j_trykk.npy` og `j_rent.npy` i `arbeid/`, kjør `arm.py`, `ut.py`, `jordbaer_merke.py`, `eksport.py`.
+- Matcha: legg `matcha-trykk.png` og `matcha-rent.png` som `j_trykk.png` og `j_rent.png`, kjør `arm.py`, `plate.py`, `ut.py`, `eksport.py`. Kappefilene i repoet skal stå: `reim.py` har alt malt dem.
+- CASHEWDRØM og cashewtegningen trykkes fastere på det trykte glasset (`fast`), ellers forsvinner de i rasteret. Det rene glasset viser fila urørt.
+- Ny etikett: bytt webp-fila og kjør det samme. Delekortene: `node art/og/render-verden.mjs`.
+
 ### rekk/pistasjel/: Pistasjel (på staging 30. des 2026)
 
 Tegningen: Canva `MAHfMjM8e7A`, `DAHfKNjli68` side 5, eksporteres 1536 px som `a0.png`. `P.png` er utsnittet 1330,620 (1500 px) av den gamle `-desktop-2x.webp` (`git show cba58af:…`), skalert til 1536.

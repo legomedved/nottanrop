@@ -20,10 +20,11 @@ def _glatt(rng, h, w, s):
     return n / n.std()
 
 
-def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=False, etikett=None, gleam=(.115, .14)):
+def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=False, etikett=None, gleam=(.115, .14), eget=False):
     """rent=True: the clean jar on the same outline and in the same box, so the print can fade off it
     etikett: the label's top and foot as shares of the jar's height (measured from the render if left out)
-    gleam: where the flat gleam runs, as shares of the width; keep it off the label's lettering"""
+    gleam: where the flat gleam runs, as shares of the width; keep it off the label's lettering
+    eget: the spread has its own colour (inks[0], [2], [3]); the accent inks[1] is then for the label alone"""
     S = 3                                           # drawn at 3x, printed down
     im = render.convert("RGBA")
     W = bredde * S; im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
@@ -53,6 +54,7 @@ def trykk(render, bredde, prikk, strek, inks=JORDBAER, korn=.045, fro=4, rent=Fa
     et = np.nonzero(pap)[0]; e0, e1 = et.min() - round(W * .068), et.max() + round(W * .068)
     if etikett: e0, e1 = (round(y0 + (y1 - y0) * v) for v in etikett)
     d[:e0, :, 3:6] = 1e9; d[e1:, :, 3:6] = 1e9
+    if eget: d[:e0, :, 7] = 1e9; d[e1:, :, 7] = 1e9
     # on the label one accent ink prints solid: the render's gloss must not split the band, the drips or the name in tones
     d[e0:e1, :, 6] = 1e9; d[e0:e1, :, 8:] = 1e9
     ut = pal[d.argmin(-1)]

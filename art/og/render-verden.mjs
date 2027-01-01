@@ -2,7 +2,7 @@
  *   node art/og/render-verden.mjs   → art/og/produkt-kort/nan-og-<slug>.jpg for the six jars
  * The scene is composed from src/produkter.js, the same layers as the page's hero, so card and page always show the same
  * jar, light and Helt Nøtta. The label box is the one from render.js. Titles and lines are the CMS's own.
- * Needs fonts-local/ (git-ignored: Recoleta is licensed).
+ * Needs fonts-local/ (git-ignored: Recoleta is licensed), DM Sans and DM Mono too: without them the line falls back to Arial.
  */
 import fs from "fs"; import path from "path"; import { createRequire } from "module"; import { fileURLToPath } from "url";
 import { PRODUKTER } from "../../src/produkter.js";
@@ -11,7 +11,7 @@ const DIR = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(DI
 // zoom: plate width as a share of the panel; x, y: which part shows (like object-position)
 const KORT = {
   mandelykke:                { line: "100% mandelsmør, 0% tull.", zoom: 1.08, x: 60, y: 62 },
-  sunntella:                 { line: "Hasselnøttpålegg uten drama.", zoom: 1, x: 100, y: 62 },
+  sunntella:                 { line: "Hasselnøttpålegg uten drama.", zoom: 1, x: 100, y: 30 },
   cashewdrom:                { line: "Cashew-kokoskrem som redder dagen.", zoom: 1, x: 100, y: 72 },
   "cashewdrom-med-jordbaer": { line: "Cashew-kokoskrem med jordbær som smaker juli.", zoom: 1, x: 100, y: 50 },
   "cashewdrom-med-matcha":   { line: "Cashew-kokoskrem med matcha for stille morgener.", zoom: 1, x: 100, y: 50 },
