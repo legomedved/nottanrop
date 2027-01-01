@@ -26,3 +26,10 @@ product pages that go live with the big bump. The pictures stay at commit 62239f
 so `B` in pv3.js is a fixed jsDelivr address there instead of the script's own URL. Changes in this commit:
 the «kommer snart» cards carry the names and lines Lego decided on 28 Dec (Solbærskyss, «Mandelkrem med solbær, hele veien
 hjem.»; Chillimangaro, «Mandelkrem med mango og chili som biter tilbake.»), and the fallback names lose «med».
+
+## 1 Jan 2027: today's jars on the cards
+
+Lego: «Build A on staging». `glass-v9/glass-<jar>` for the six launched jars is now the 3D jar from «Snu på glasset», rendered
+small by `node tools/kort-glass.js` (the older v9 pictures live at the commits that used them). They show on /produkter, the
+homepage, «Passer godt med» and the gift pack cards. The Cashew pack shows the 350 g Cashewdrøm: there is no 3D jar of the
+230 g Original yet. Pins: site script `nanproduktkort2` (pv3.css, kort.js), page scripts `nanpv3head` (pv3.css) and `nanpv3velg` (pv3.js).

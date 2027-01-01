@@ -69,8 +69,10 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .sym{width:84%;margin:0 auto;border-radius:50%;box-shadow:0 0 0 4px var(--paper),5px 6px 0 4px var(--k);transition:transform .4s}
 .pv3 .sym img{width:100%;height:auto;border-radius:50%}
 .pv3 .kort:hover .sym{transform:rotate(-4deg) scale(1.02)}
-.pv3 .glass{position:absolute;right:1%;bottom:2%;width:56%;transform:rotate(5deg);filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.pv3 .kort:hover .glass{transform:rotate(2deg) translateY(-8px)}
+.pv3 .glass{position:absolute;right:3%;bottom:1%;width:54%;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pv3 .glass.hoy{width:46%}
+.pv3 .glass img{display:block;width:100%;height:auto}
+.pv3 .kort:hover .glass{transform:translateY(-6px) rotate(-2deg)}
 .pv3 .time{position:absolute;left:1rem;top:1rem;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
   font:500 .7rem/1 var(--mono);letter-spacing:.04em;padding:.4rem .6rem;display:flex;gap:.35rem;align-items:center}
 .pv3 .tekst{padding:2.7rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
@@ -83,11 +85,13 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .snart .stempel{position:absolute;right:.9rem;top:.9rem;z-index:3;border:3px solid var(--paper);color:var(--paper);background:var(--k);border-radius:8px;
   font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .6rem;transform:rotate(6deg)}
 .pv3 .snart .knapp{background:var(--paper);color:var(--ink)}
-.pv3 .pakke .trio{position:absolute;inset:12% 6% 12%;display:flex;justify-content:center;align-items:flex-end}
-.pv3 .pakke .trio img{width:44%;margin:0 -7%;filter:drop-shadow(3px 4px 0 rgba(27,17,8,.35))}
-.pv3 .pakke .trio img:nth-child(1){transform:rotate(-10deg)}
-.pv3 .pakke .trio img:nth-child(2){transform:translateY(-14%) ;z-index:1;width:48%}
-.pv3 .pakke .trio img:nth-child(3){transform:rotate(10deg)}
+.pv3 .pakke .trio{position:absolute;inset:13% 4% 3%;display:flex;justify-content:center;align-items:flex-end}
+.pv3 .pakke .trio img{width:38%;height:auto;margin:0 -2.5%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pv3 .pakke .trio img[src*="med-"]{width:33%}
+.pv3 .pakke .trio img:nth-child(2){z-index:1;margin-bottom:-2%}
+.pv3 .pakke:hover .trio img:nth-child(1){transform:translateY(-4px) rotate(-3deg)}
+.pv3 .pakke:hover .trio img:nth-child(2){transform:translateY(-8px)}
+.pv3 .pakke:hover .trio img:nth-child(3){transform:translateY(-4px) rotate(3deg)}
 .pv3 .side{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;text-decoration:none;background:var(--ink);color:var(--paper);
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--orange);transition:transform .25s}
 .pv3 .side .knapp{text-decoration:none}
@@ -105,7 +109,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .kj-glass button{flex:1 1 0;max-width:3.1rem;padding:.2rem;background:none;border:2px solid transparent;border-radius:12px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .pv3 .kj-glass button:hover{transform:translateY(-4px) rotate(-4deg)}
 .pv3 .kj-glass button[aria-pressed=true]{border-color:var(--ink);background:var(--paper);transform:translateY(-4px) rotate(-4deg);box-shadow:2px 3px 0 var(--ink)}
-.pv3 .kj-glass img{width:100%;height:auto}
+.pv3 .kj-glass img{width:100%;height:3.9rem;object-fit:contain;object-position:50% 100%}
 .pv3 .kj{--kc:#e23c2e;--ki:#5A3A1C}
 .pv3 .krukke{position:relative;align-self:center;aspect-ratio:1;margin:1.2rem;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 58%,#FBF7F3 0 52%,transparent 53%)}
 .pv3 .krukke-knapp{position:absolute;inset:0;width:100%;padding:9% 15% 11%;background:none;border:0;cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .5s .35s}
@@ -162,6 +166,8 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .filter{gap:.3rem}
 .pv3 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
 .pv3 .kort{border-radius:16px;box-shadow:3px 4px 0 var(--ink)}
+.pv3 .glass{width:48%}
+.pv3 .glass.hoy{width:44%}
 .pv3 .verden{padding:.7rem .7rem 1rem}
 .pv3 .time{left:.5rem;top:.5rem;font-size:.6rem;padding:.3rem .45rem}
 .pv3 .tekst{padding:2.7rem .8rem .9rem}
@@ -175,7 +181,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .nv .klode,.pv3 .krukke{max-width:340px;width:100%;justify-self:center;padding-bottom:.4rem}
 .pv3 .side>div{padding:1.1rem 1.2rem 1.4rem}
 }
-@media (prefers-reduced-motion:reduce){.pv3 .kort,.pv3 .sym,.pv3 .glass,.pv3 .chip,.pv3 .side{transition:none}
+@media (prefers-reduced-motion:reduce){.pv3 .kort,.pv3 .sym,.pv3 .glass,.pv3 .trio img,.pv3 .chip,.pv3 .side{transition:none}
 }
 .pv3-ut{position:relative;height:300vh;background:#FBF7F3;--p:0}
 .pv3 .ut-bilde img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--is,1.18));will-change:transform}
