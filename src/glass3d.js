@@ -72,6 +72,14 @@ void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
   float w=.5+.5*cos(vU.x*90.);a=vec3(1.,.435,.13);float e=abs(vU.y-.5)*2.;sh=clamp((n.x*.55-n.y*.55+.12),0.,1.)*.62;li=.8*pow(clamp(dot(n,normalize(vec3(-.45,.35,.82))),0.,1.),22.);
   sh*=.72;if(id<8.5&&vU.x>.5){sh=.62;li=0.;a*=.93;}sh+=1.6*smoothstep(.86,.92,e);float c=smoothstep(.0,.25,vU.x)*smoothstep(1.,.75,vU.x);sh+=(1.-c)*.25;}
  else if(kind==8){a=vec3(1.,.435,.13);float f=abs(fract(vU.x*9.)-.5);sh=clamp(n.x*.6-n.y*.4,0.,1.)*.6+1.5*smoothstep(.07,.02,f)*step(.2,vU.y)*step(vU.y,.8);li=.6*pow(clamp(dot(n,normalize(vec3(-.5,.55,.67))),0.,1.),16.);}
+ else if(kind==16){ // the open jar: the filling from above, one turn of a spoon
+  vec2 k=vP.xz;float r=length(k),az=atan(k.x,k.y),f1=n3(vP*7.),f2=n3(vec3(k*24.,2.));float sw=r*11.-az+.9*(f1-.5);float ri=.5+.5*cos(sw);
+  a=mix(lys,mork,clamp(f1*.5+f2*.35,0.,1.));a=mix(a,smule,smoothstep(.83,.87,n3(vec3(k*44.,4.)))*.7);a=mix(a,korn,smoothstep(.80,.86,n3(vec3(k*38.,19.)))*.5);
+  sh=.06+.85*pow(1.-ri,2.6)*(.55+.45*clamp(k.x+.4,0.,1.))+.5*smoothstep(.72,.9,r)*smoothstep(-.9,.3,-k.x);li=1.*smoothstep(.74,.95,ri)*smoothstep(.35,-.45,k.x-k.y*.3)*smoothstep(.3,.6,n3(vec3(k*4.,9.)));}
+ else if(kind==17){ // bare glass above the filling
+  float b=vP.y-dy,f1=n3(vP*7.),nv=step(b,2.845)*side;vec3 gl=mix(vec3(.985,.955,.87),vec3(.86,.89,.81),smoothstep(.3,1.,abs(sin(ph))));
+  a=mix(gl,mix(lys,mork,clamp(f1*.75+n3(vP*24.)*.35-.05,0.,1.))*1.04,nv);sh=sh*mix(.45,.8,nv)*side+.9*smoothstep(.013,.004,abs(b-2.845))*side+.75*smoothstep(.012,.003,abs(fract((b-2.69+ph*.012)*9.)-.5)*.111)*step(b,2.83)*side;
+  li=br(ph,-.93,.08,vP.y*3.,31.)+.8*br(ph,-.68,.05,vP.y*3.,32.)+.4*br(ph,1.1,.05,vP.y*3.,33.);}
  else if(kind>=9){ // the gift box: 9 kraft board, 10 its inside, 11 printed paper, 12 satin ribbon, 13 the shadow under it, 14 cut edge, 15 gold bow
  float L=clamp(dot(n,normalize(vec3(-.42,.44,.79))),0.,1.);float P=clamp((.77-L)*1.45,0.,.92);float pf=vU.x/.098,fw=fwidth(pf),kf=smoothstep(.62,.25,fw),rg=.5+.5*cos(6.28318*pf);float sky=n3(vP*2.3)-.5;
   if(kind==9){vec3 pa=mix(vec3(.64,.455,.285),vec3(.86,.685,.475),mix(.55,rg,kf));a=pa*(.95+.10*n3(vP*vec3(30.,4.,30.)))*(1.+sky*.06);sh=-.035+min(P,.8)*.46+(1.-rg)*.16*kf*smoothstep(.15,.5,P)+.13*smoothstep(.5,0.,vP.y)+sky*.06;li=.34*smoothstep(.72,1.,rg)*kf*smoothstep(.35,.9,L)*smoothstep(.35,.6,n3(vec3(vP.xy*2.2,4.)));}
@@ -94,15 +102,20 @@ const seam=g=>{const n=g.attributes.normal,p=g.attributes.position,m=new Map;for
 const lathe=(pr)=>{const L=pr.length-1;return seam(grid(192,L,(u,v)=>{const k=Math.round(v*L),a=u*Math.PI*2;return[pr[k][0]*Math.sin(a),pr[k][1],pr[k][0]*Math.cos(a)]}))};
 const arc=(cx,cy,r,a0,a1,n=8)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a0)*i/n)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
 const S=new T.Scene,add=(g,m,p)=>{const x=new T.Mesh(g,m);x.frustumCulled=false;p.add(x);return x};
+// the neck under the lid and what one sees when it is off: thread, rim, the filling
+function aapen(add,mat,dy){const y=dy;add(lathe([[1,2.60+y],[.985,2.66+y],[.945,2.70+y],[.945,2.97+y],...arc(.915,2.985+y,.03,0,180,8),[.885,2.80+y]]),mat(17,12));
+ add(grid(128,24,(u,v)=>{const a=u*Math.PI*2,q=v*.89,w=.018*Math.cos(q*11.-a)*(1-v*.6)*Math.min(1,v*4.);return[q*Math.sin(a),2.86+y+w+.03*v**6,q*Math.cos(a)]}),mat(16,13));}
 function jar(F,lab,lid,base){const M=FORM[F.form||'g350'],J=new T.Group,mat=(k,i,t)=>mk(k,base+i,t,F,M,J),ad=add;{const add=(g,m,p=J)=>ad(g,m,p);
 const {dy,LR,lr,Hl,y0:yl0}=M,y0=E?.80:yl0/* in the box the labels sit higher, as on the photos */,ls=LR/1.035,An=M.An||Hl*681/265,U0=M.U0||.486;
-add(lathe([[0,0.02],[.8,0],...arc(.88,.12,.12,-90,0),[1,.3],[1,1],[1,2],[1,2.64+dy]]),mat(0,1));
+add(lathe([[0,0.02],[.8,0],...arc(.88,.12,.12,-90,0),[1,.3],[1,1],[1,Math.min(2,2.6+dy)],[1,(o.aapen?2.59:2.64)+dy]]),mat(0,1));
 add(grid(160,1,(u,v)=>{const a=(u-U0)*An;return[1.006*Math.sin(a),y0+Hl*v,1.006*Math.cos(a)]}),mat(1,2,lab));
+if(o.aapen)aapen(add,mat,dy);
 const yb=2.62+dy,yt=3.05+dy;J.yt=yt;J.Sk=E?1:M.s||3.05/yt;J.ned=(3.05-yt*J.Sk)/2;/* a low jar stands in the middle of the picture */J.scale.setScalar(J.Sk); // every jar fills the picture's height
 add(lathe([[1.0,yb],[LR,yb],[LR,yb+.03]]),mat(2,3));
 add(lathe([[LR,yb+.03],[LR,yb+.2],[LR,yt-.05],...arc(LR-.05,yt-.05,.05,0,90)]),mat(2,3));
 add(lathe([[LR-.05,yt],[.93*ls,yt],[.90*ls,yt-.012],[.86*ls,yt-.012],[0.001,yt-.012]]),mat(2,3));
-const Li=new T.Group;/* lid label and front label face the same way (Lego, 31 Dec 2026) */J.add(Li);const yl=yt-.006;
+const Lo=new T.Group;J.add(Lo);J.Lo=Lo;if(o.aapen){Lo.add(...J.children.slice(-4,-1));Lo.visible=o.aapen!=='krukke'}
+const Li=new T.Group;/* lid label and front label face the same way (Lego, 31 Dec 2026) */(o.aapen?Lo:J).add(Li);const yl=yt-.006;
 add(grid(128,1,(u,v)=>{const a=u*Math.PI*2,r=v*lr;return[r*Math.sin(a),yl,r*Math.cos(a),.5+.5*v*Math.sin(a),.5-.5*v*Math.cos(a)]}),mat(4,4,lid),Li);
 // seal strip: over the back of the lid, down the skirt, onto the glass
 const w=.182*lr,path=[[lr-.015,yl],[.9*ls,yl+.002],[LR-.05,yt+.005],...arc(LR-.05,yt-.05,.056,90,0,6),[LR+.006,yb+.02],[LR+.004,yb-.004],[1.008,yb-.05],[1.008,2.19+dy]];
@@ -118,7 +131,7 @@ loop(-1,.30,7);loop(1,.285,8);
 const tail=(sg,L,id)=>add(grid(8,24,(u,v)=>{const c=u-.5,wd=.07+.055*Math.min(1,v*1.6),x=sg*(.02+.17*v*(1-.15*v)),y=-.01-L*v-(v>.95?(-.055*(1-Math.abs(c)*2)):0),z=.05+.03*Math.sin(v*4.)-.055*v;return[x+c*wd*.98,y+sg*c*wd*.35,z,v,u]}),mat(7,id),B);
 tail(-1,.30,9);tail(1,.27,10);
 const kn=new T.SphereGeometry(1,32,20);kn.scale(.052,.066,.05);const km=add(kn,mat(8,11),B2);km.position.z=.075;
-const G=add(new T.PlaneGeometry(6,6).rotateX(-Math.PI/2),mat(6,0),S);G.position.y=-.002;G.scale.setScalar(J.Sk);}return J}
+const G=add(new T.PlaneGeometry(6,6).rotateX(-Math.PI/2),mat(6,0),S);G.position.y=-.002;G.scale.setScalar(J.Sk);if(o.aapen==='lokk'){J.children.forEach(x=>x.visible=x===Lo);G.visible=false}}return J}
 return (async()=>{
 const par=g=>Promise.all([load(g.etikett),load(g.lokk)]);
 let J;

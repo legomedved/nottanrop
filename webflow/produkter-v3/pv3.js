@@ -150,42 +150,12 @@ function lagSider(){
     <div class="skrike" aria-hidden="true"><img src="${G}skrike/nan-ill-notteskrike-roper.webp" width="620" height="629" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 40 60"><path d="M34 18 12 6"/><path d="M30 32H4"/><path d="M34 46 14 58"/></svg></div>`;
   const kj=document.createElement('div'); kj.className='side lys kj'; kj.dataset.side='';
   const jar=Object.keys(OPPS);
-  // what is actually in each jar, as a flat ink colour
-  const INNI={'mandelykke':'#C08A55','sunntella':'#5A3A1C','cashewdrom':'#EFE2C8','cashewdrom-med-jordbaer':'#E9A0AE','cashewdrom-med-matcha':'#A9BF6A','pistasjel':'#B9B46A'};
+  const lag=(x,d)=>`<picture><source type="image/avif" srcset="${G}aapen/${x}-${d}.avif"><img${d==='lokk'?' class="lokk"':''} src="${G}aapen/${x}-${d}.webp" alt="" loading="lazy" decoding="async" width="440" height="${d==='lokk'?196:/med-/.test(x)?776:x==='pistasjel'?491:685}"></picture>`;
   kj.innerHTML=`<div class="krukke" data-open="false">
-      <button type="button" class="krukke-knapp" aria-label="Skru opp lokket og se en oppskrift">
-        <svg class="krukke-svg" viewBox="262 360 476 568" aria-hidden="true">
-          <defs><pattern id="kj-raster" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.3" fill="#1B1108"/></pattern>
-            <pattern id="kj-raster-fin" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#1B1108"/></pattern>
-            <linearGradient id="kj-kobber" x1="0" x2="1"><stop offset="0" stop-color="#9A4E26"/><stop offset=".22" stop-color="#E9A56C"/><stop offset=".38" stop-color="#C9763F"/><stop offset=".78" stop-color="#A8582B"/><stop offset="1" stop-color="#6E3418"/></linearGradient>
-            <clipPath id="kj-kropp"><path d="M282 538c0-14 10-22 26-24h384c16 2 26 10 26 24v318c0 30-22 50-52 50H334c-30 0-52-20-52-50z"/></clipPath></defs>
-          <ellipse cx="510" cy="912" rx="250" ry="16" fill="#1B1108" opacity=".2"/>
-          <g class="kropp">
-            <g clip-path="url(#kj-kropp)">
-              <rect class="smor" x="270" y="500" width="460" height="420"/>
-              <path d="M270 556c70-18 120 8 190-2s140-22 270 2V500H270z" fill="#FBF7F3" opacity=".55"/>
-              <rect x="270" y="500" width="460" height="420" fill="url(#kj-raster)" opacity=".14"/>
-              <rect x="306" y="560" width="20" height="300" rx="10" fill="#FBF7F3" opacity=".6"/>
-              <rect x="674" y="580" width="8" height="250" rx="4" fill="#FBF7F3" opacity=".35"/>
-            </g>
-            <path d="M282 538c0-14 10-22 26-24h384c16 2 26 10 26 24v318c0 30-22 50-52 50H334c-30 0-52-20-52-50z" fill="none" stroke="#1B1108" stroke-width="8" stroke-linejoin="round"/>
-            <g class="etikett"><rect x="336" y="628" width="328" height="196" rx="18" fill="#FBF7F3" stroke="#1B1108" stroke-width="7"/>
-              <path class="bånd" d="M336 668v-22a18 18 0 0 1 18-18h292a18 18 0 0 1 18 18v22z" stroke="#1B1108" stroke-width="7"/>
-              <text x="500" y="756" text-anchor="middle" class="et-navn"></text>
-              <text x="500" y="798" text-anchor="middle" class="et-merke">NØTTANROP</text></g>
-          </g>
-          <g class="lokk">
-            <path d="M296 418c0-16 12-26 28-26h352c16 0 28 10 28 26v100H296z" fill="url(#kj-kobber)"/>
-            <path d="M296 418c0-16 12-26 28-26h352c16 0 28 10 28 26v100H296z" fill="url(#kj-raster-fin)" opacity=".16"/>
-            <rect x="288" y="506" width="424" height="22" rx="11" fill="url(#kj-kobber)" stroke="#1B1108" stroke-width="7"/>
-            <path d="M296 418c0-16 12-26 28-26h352c16 0 28 10 28 26v90H296z" fill="none" stroke="#1B1108" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M318 404h364" stroke="#F6C99A" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-            <path d="M342 430v66" stroke="#F6C99A" stroke-width="8" stroke-linecap="round" opacity=".55"/>
-          </g>
-        </svg>
-        <span class="pil" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M110 70C96 40 70 22 26 24" fill="none" stroke="#1B1108" stroke-width="3" stroke-linecap="round"/><path d="M38 12 24 24l14 12" fill="none" stroke="#1B1108" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Skru opp!</b></span>
+      <div class="vindu"><a class="inni" href="#" tabindex="-1"><span class="munn"></span></a></div><span class="kj-tid"></span>
+      <button type="button" class="krukke-knapp"><span class="lagene"></span>
+        <span class="pil" aria-hidden="true"><b>Skru opp!</b><svg viewBox="0 0 120 52" fill="none" stroke="#1B1108" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M104 6C100 30 66 42 20 36"/><path d="M34 24 18 36l17 11"/></svg></span>
       </button>
-      <a class="inni" href="#" tabindex="-1"><span class="munn">${opp('vafler')}</span><span class="kj-tid"></span></a>
     </div>
     <div><small>Nøttekjøkkenet</small><h3>Hva gjør jeg med glasset?</h3>
       <p class="kj-tekst">Velg et glass og skru opp lokket. Det ligger en oppskrift i hvert av dem.</p>
@@ -193,19 +163,20 @@ function lagSider(){
       <div class="kj-svar" aria-live="polite"><a class="kj-navn" href="#"></a><button type="button" class="kj-lukk">Skru igjen</button></div>
       <a class="knapp" href="/nottekjokkenet">Alle oppskrifter</a></div>`;
   const st={s:'sunntella',i:0}, box=kj.querySelector('.krukke');
-  const navn=s=>P.find(p=>p.s===s).n.replace('Cashewdrøm med ','');
   const rett=()=>OPPS[st.s][st.i%OPPS[st.s].length];
+  const merk=()=>{ const å=box.dataset.open==='true'; kj.querySelector('.krukke-knapp').setAttribute('aria-label',å?'Skru lokket på igjen':'Skru opp lokket på '+P.find(p=>p.s===st.s).n+' og se en oppskrift'); };
   const fyll=()=>{ const p=P.find(x=>x.s===st.s);
-    kj.style.setProperty('--kc',p.c); kj.style.setProperty('--ki',INNI[st.s]);
-    const et=kj.querySelector('.et-navn'); et.textContent=navn(st.s); et.style.fontSize=navn(st.s).length>9?'52px':'68px';
+    const kn=kj.querySelector('.krukke-knapp'), hoy=/med-/.test(st.s), lav=st.s==='pistasjel';
+    kj.style.setProperty('--kc',p.c); kj.style.setProperty('--ned',lav?'139%':hoy?'291%':'249%'); // the lid lands level with the foot of the jar
+    kn.classList.toggle('hoy',hoy); kn.classList.toggle('lav',lav); kn.querySelector('.lagene').innerHTML=lag(st.s,'krukke')+lag(st.s,'lokk'); merk();
     kj.querySelectorAll('.kj-glass button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===st.s?'true':'false')); };
   const vis=()=>{ const r=rett(), href='/nottekjokkenet/'+r[0];
     kj.querySelector('.munn').innerHTML=opp(r[3]); kj.querySelector('.kj-tid').textContent=r[2];
-    const n=kj.querySelector('.kj-navn'); n.textContent=r[1]+' →'; n.href=href;
+    const n=kj.querySelector('.kj-navn'); n.textContent=r[1]+'\u00a0→'; n.href=href;
     const inn=kj.querySelector('.inni'); inn.href=href; inn.setAttribute('aria-label',r[1]); };
   const åpne=(ja)=>{ box.dataset.open=ja?'true':'false'; kj.classList.toggle('åpen',ja);
-    kj.querySelector('.inni').tabIndex=ja?0:-1; if(ja) vis(); };
-  kj.querySelector('.krukke-knapp').onclick=()=>åpne(true);
+    kj.querySelector('.inni').tabIndex=ja?0:-1; merk(); if(ja) vis(); };
+  kj.querySelector('.krukke-knapp').onclick=()=>åpne(box.dataset.open!=='true');
   kj.querySelector('.kj-lukk').onclick=()=>åpne(false);
   kj.querySelectorAll('.kj-glass button').forEach(x=>x.onclick=()=>{
     if(st.s===x.dataset.s){ st.i++; } else { st.s=x.dataset.s; st.i=0; }
