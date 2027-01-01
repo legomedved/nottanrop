@@ -31,5 +31,5 @@ hjem.»; Chillimangaro, «Mandelkrem med mango og chili som biter tilbake.»), a
 
 Lego: «Build A on staging». `glass-v9/glass-<jar>` for the six launched jars is now the 3D jar from «Snu på glasset», rendered
 small by `node tools/kort-glass.js` (the older v9 pictures live at the commits that used them). They show on /produkter, the
-homepage, «Passer godt med» and the gift pack cards. The Cashew pack shows the 350 g Cashewdrøm: there is no 3D jar of the
-230 g Original yet. Pins: site script `nanproduktkort2` (pv3.css, kort.js), page scripts `nanpv3head` (pv3.css) and `nanpv3velg` (pv3.js).
+homepage, «Passer godt med» and the gift pack cards. Since the same evening the gift pack cards show the 230 g
+jars, in the box's own order (Lego: «Build 230 g cards»): `glass-<jar>-230.webp`, and the existing Matcha and Jordbær. Pins: site script `nanproduktkort2` (pv3.css, kort.js), page scripts `nanpv3head` (pv3.css) and `nanpv3velg` (pv3.js).

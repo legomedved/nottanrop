@@ -86,8 +86,7 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
   font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .6rem;transform:rotate(6deg)}
 .pv3 .snart .knapp{background:var(--paper);color:var(--ink)}
 .pv3 .pakke .trio{position:absolute;inset:13% 4% 3%;display:flex;justify-content:center;align-items:flex-end}
-.pv3 .pakke .trio img{width:38%;height:auto;margin:0 -2.5%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.pv3 .pakke .trio img[src*="med-"]{width:33%}
+.pv3 .pakke .trio img{width:35.5%;height:auto;margin:0 -2.5%;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .pv3 .pakke .trio img:nth-child(2){z-index:1;margin-bottom:-2%}
 .pv3 .pakke:hover .trio img:nth-child(1){transform:translateY(-4px) rotate(-3deg)}
 .pv3 .pakke:hover .trio img:nth-child(2){transform:translateY(-8px)}
