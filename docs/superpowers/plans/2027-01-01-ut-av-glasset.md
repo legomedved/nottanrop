@@ -221,3 +221,51 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 - [ ] **Step 2:** On the Produkter page in Webflow, read the page's scripts right before writing; swap `nanutglass` 1.0.0 for the new script and keep every other script in its order. Publish to staging only.
 - [ ] **Step 3:** `node tools/utavglasset-test.js /tmp/uag` without `--lokal`, cold cache. Expected: all `ok`. Then `node tools/snu-test.js /tmp/snu --glass=pistasjel`.
 - [ ] **Step 4:** Ask Lego to try it on a real phone. Update `webflow/produkter-v3/README.md` and the spec's status. Live only on Lego's yes.
+
+---
+
+## Status, 1 January 2027: tasks 1–6 done, stopped at gate 1
+
+The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 152 browser checks). Lego is asked about three things: the speed of the lid and the dive, how the wall falls, «Bank på veggen». Tasks 7–9 wait for those answers and for Magnific credits. Nothing is on staging.
+
+Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av-glasset.html` into one file.
+
+### Decisions made while building, and what each costs if it is wrong
+
+- Task 1: baseline for «unchanged jars» is dist/glass3d.min.js at 221497f, not d7e8a43 — the other session changed the jars' shadow (f6f8928) after the plan was written and that is merged in — cost if wrong: none, the newer jar is the locked one.
+- Task 1: segl 0-.66 first turns the jar so its back faces us, .74 tears; the front comes round again during lokk — the locked seal runs down the BACK of the jar, so a tear would be invisible from the front — cost if wrong: one line (BAK) to take the turn out.
+- Task 1: the ribbon and bow stay on the jar (the plan's file list said «moving ribbon») — they sit below the lid and the spec's beat 1 does not move them — cost if wrong: small.
+- Task 1: on a narrow screen the lid lands in front of the jar, slightly to the right — no room beside it — cost if wrong: one number.
+- Task 2: scene() is linear inside each span, not smoothstep — the jar already eases its own movements and easing twice makes the ends crawl — cost if wrong: one line.
+- Task 2: spans retuned (segl .02-.17 … prikk .60-.71, aapne .86) so the half-turn has room and the whole room stands for about half a screen — Lego judges the speed at gate 1 — cost if wrong: numbers in SLAG.
+- Task 4: the shelves are their own cut-outs hanging in front of the tiles (the plan cut them out of the wall picture) — a shelf that is a slab of tile falls wrong, and the spec's order «last the shelf» reads best when it is left hanging alone — cost if wrong: small, one layer.
+- Task 4: webflow/site/ut-glass.js stays on the page and the new script is added beside it (the spec said replace) — otherwise the fallback for reload/late visitors would be the older vector jar, not today's — cost if wrong: one 7 kB script too many.
+- Task 4: under 500 kB holds for the phone only; the desktop stand-ins are ~710 kB — the limit in the spec is the phone's, and final art is measured again in task 8 — cost if wrong: none on the site.
+- Task 4: the wall is built again at p .705, just before the dots close (plan: .60) — at .60 the green already covers the room and nobody would see it — cost if wrong: one number.
+- Task 4: the card stands at the lower right on desktop (today: lower left) — lower left is where Lego stands — cost if wrong: CSS only.
+- Task 4: reaching the scene in one leap (link, flick, Back) shows the wall as it would have stood; it does not play the fall — plan's Review Focus 1 — cost if wrong: one line.
+- Task 4: the picture's description for screen readers is today's alt text, word for word; it says the wall opens «til høyre» — no new Norwegian text without Lego — to be rewritten with the final art — cost if wrong: one sentence.
+- Task 5: three small canvases, one per living thing, and the trembling tile drawn into the wall's own canvas (plan: one liv(ctx, kunst, sek, t) over the room) — a full-room canvas would be uploaded to the screen twelve times a second — cost if wrong: one file.
+- Task 5: the melanger shows turning marks on the drum, not a turning stone — the stand-in picture has the stones painted in; a stone that turns needs its own layer from the redrawing — cost if wrong: stand-in only.
+- Task 6: the preview is packed into one file by tools/utavglasset-pakk.js, pictures and 3D inside — a private page cannot load from the repo's address — cost if wrong: only the preview.
+- Final: today's scene, when it stays, has an invisible link at its start that can hold focus — that is how the page is today, and the normal Tab route does not reach it — cost if wrong: today's flaw stays for reload visitors.
+- Final: the card stays over the jar while its link has keyboard focus — focus must never sit on something invisible — cost if wrong: one class.
+- Final: a screen reader's tap that arrives as a mouse click does not move focus to the card's link — moving it for every tap would pin the card over the scene for touch readers; test with VoiceOver before staging — cost if wrong: one line.
+- Final: the card covers the legs in the flat fallback — it is today's picture with today's card, seen only if the new room fails — cost if wrong: small.
+- Final: how Safari and Firefox draw the dots is untested here (only Chromium) — real devices before staging, plan task 9 step 4 — cost if wrong: a plain cut instead of dots.
+- Final: the scene is 440 vh on desktop and 400 on phones (was 420/380), the jar's beats are a little tighter and the wall opens at p .74 — a steady reader now has the card for about as long as today or longer — cost if wrong: numbers in SLAG.
+- Final: a reader who scrolls on makes the wall fall faster, at most 2.5 times (never under .84 s) — otherwise the scene leaves before it is open — cost if wrong: one number (rask).
+
+### Small things left for later
+
+- The wall blinks out while a desktop window is being resized in height.
+- The 3D's memory is held for the whole visit (estimate 70 MB on a phone, 300-400 MB on a large screen; calculated, not measured). Look at it before staging.
+- The four drawing canvases show up as unnamed «Canvas» to screen readers (aria-hidden missing).
+- The start line's fade lags a little at the very top.
+- With reduced motion on a phone, a reload below the scene may move the page, since the still is taller than today's (read from the numbers, not reproduced).
+
+### Before staging, on real devices
+
+- An iPhone and an Android phone: smoothness, the toolbar, turning the phone.
+- Safari and Firefox: the print dots.
+- VoiceOver: the order things are read in, and a tap on the wall.
