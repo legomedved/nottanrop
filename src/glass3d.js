@@ -12,10 +12,13 @@ const FARGER={
  cashewdrom:{lys:[.975,.875,.69],mork:[.935,.80,.585],smule:[.78,.60,.37],korn:[1.,.95,.83],fot:[.985,.92,.79],segl:[.735,.872,.775],glans:[1.,.975,.90],tone:.3,fin:.4},
  'cashewdrom-med-jordbaer':{lys:[.88,.485,.415],mork:[.79,.40,.34],smule:[.58,.12,.12],korn:[.98,.72,.61],fot:[.93,.60,.51],segl:[.886,.314,.431],glans:[1.,.90,.82],tone:.4,fin:.6,form:'g230'},
  'cashewdrom-med-matcha':{lys:[.60,.585,.355],mork:[.51,.495,.285],smule:[.27,.30,.11],korn:[.76,.74,.52],fot:[.68,.66,.44],segl:[.498,.635,.2],glans:[1.,.95,.80],tone:.6,fin:.6,form:'g230'},
+ pistasjel:{lys:[.475,.52,.255],mork:[.385,.43,.19],smule:[.25,.23,.11],korn:[.68,.68,.42],fot:[.58,.61,.37],segl:[.576,.596,.345],glans:[1.,.93,.74],tone:.7,fin:.7,form:'g100'},
 };
 // the glass, in units of its own radius. dy: taller than the 350 g by this; LR: lid; lr: lid label (55 mm on every jar);
 // Hl, y0: label height and its foot. 230 g: 63.2 mm wide, 113 high, lid 68 (art/etiketter-v8/glassbilde.py); its printed label is 149 x 58 mm (print sheet, Canva DAHYBnCHKAs)
-const FORM={g350:{dy:0,LR:1.035,lr:.715,Hl:1.75,y0:.36},g230:{dy:.55,LR:1.076,lr:.87,Hl:1.832,y0:.36}};
+// 100 g: 59.8 wide, 60 high, same lid; printed label 144.7 x 30.1 mm (same Canva file, page 16). An: how far round the label goes, U0: where its front is;
+// s: size in the picture (a low jar fills the width, not the height)
+const FORM={g100:{dy:-.94,LR:1.137,lr:.92,Hl:1.008,y0:.29,An:4.839,U0:.5,s:1.01},g350:{dy:0,LR:1.035,lr:.715,Hl:1.75,y0:.36},g230:{dy:.55,LR:1.076,lr:.87,Hl:1.832,y0:.36}};
 function mount(cv, o) {
 const F=o.farger||FARGER.mandelykke,M=FORM[F.form||'g350'];
 const R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:!o.papir,premultipliedAlpha:true,preserveDrawingBuffer:true});
@@ -78,10 +81,10 @@ const arc=(cx,cy,r,a0,a1,n=8)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a
 return (async()=>{
 const [lab,lid]=await Promise.all([load(o.etikett),load(o.lokk)]);
 const S=new T.Scene,J=new T.Group;S.add(J);const add=(g,m,p=J)=>{const x=new T.Mesh(g,m);x.frustumCulled=false;p.add(x);return x};
-const {dy,LR,lr,Hl,y0}=M,ls=LR/1.035,An=Hl*681/265,U0=.486;
+const {dy,LR,lr,Hl,y0}=M,ls=LR/1.035,An=M.An||Hl*681/265,U0=M.U0||.486;
 add(lathe([[0,0.02],[.8,0],...arc(.88,.12,.12,-90,0),[1,.3],[1,1],[1,2],[1,2.64+dy]]),mat(0,1));
 add(grid(160,1,(u,v)=>{const a=(u-U0)*An;return[1.006*Math.sin(a),y0+Hl*v,1.006*Math.cos(a)]}),mat(1,2,lab));
-const yb=2.62+dy,yt=3.05+dy;J.scale.setScalar(3.05/yt); // every jar fills the picture's height
+const yb=2.62+dy,yt=3.05+dy;const Sk=M.s||3.05/yt,ned=(3.05-yt*Sk)/2;/* a low jar stands in the middle of the picture */J.scale.setScalar(Sk); // every jar fills the picture's height
 add(lathe([[1.0,yb],[LR,yb],[LR,yb+.03]]),mat(2,3));
 add(lathe([[LR,yb+.03],[LR,yb+.2],[LR,yt-.05],...arc(LR-.05,yt-.05,.05,0,90)]),mat(2,3));
 add(lathe([[LR-.05,yt],[.93*ls,yt],[.90*ls,yt-.012],[.86*ls,yt-.012],[0.001,yt-.012]]),mat(2,3));
@@ -100,7 +103,7 @@ loop(-1,.30,7);loop(1,.285,8);
 const tail=(sg,L,id)=>add(grid(8,24,(u,v)=>{const c=u-.5,wd=.07+.055*Math.min(1,v*1.6),x=sg*(.02+.17*v*(1-.15*v)),y=-.01-L*v-(v>.95?(-.055*(1-Math.abs(c)*2)):0),z=.05+.03*Math.sin(v*4.)-.055*v;return[x+c*wd*.98,y+sg*c*wd*.35,z,v,u]}),mat(7,id),B);
 tail(-1,.30,9);tail(1,.27,10);
 const kn=new T.SphereGeometry(1,32,20);kn.scale(.052,.066,.05);const km=add(kn,mat(8,11),B2);km.position.z=.075;
-const G=add(new T.PlaneGeometry(6,6).rotateX(-Math.PI/2),mat(6,0),S);G.position.y=-.002;G.scale.setScalar(3.05/yt);
+const G=add(new T.PlaneGeometry(6,6).rotateX(-Math.PI/2),mat(6,0),S);G.position.y=-.002;G.scale.setScalar(Sk);
 // ---- print pass
 const cam=new T.PerspectiveCamera(9,.75,8,60);let rt;
 const PS=new T.Scene,PC=new T.Camera,post=new T.RawShaderMaterial({glslVersion:T.GLSL3,depthTest:false,vertexShader:`in vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}`,uniforms:{A:{value:null},I:{value:null},res:{value:new T.Vector2},trykk:{value:1},papir:{value:o.papir?1:0},glans:{value:F.glans}},fragmentShader:`precision highp float;uniform sampler2D A,I;uniform vec2 res;uniform float trykk,papir;uniform vec3 glans;out vec4 O;
@@ -131,7 +134,7 @@ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,V.ty,V.te];auto=false;cv.setPoint
 cv.onkeydown=e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(!k)return;e.preventDefault();auto=false;V.ty+=k[0];V.te=Math.min(1.25,Math.max(.05,V.te+k[1]));dirty=3};
 function size(){const d0=Math.min(2,devicePixelRatio||1),dpr=Math.max(Math.min(1,d0),d0*q),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(rt&&rt.width==w&&rt.height==h)return;R.setSize(w,h,false);rt&&rt.dispose();rt=new T.WebGLRenderTarget(w,h,{count:2,samples:4,type:T.HalfFloatType});rt.textures[1].minFilter=rt.textures[1].magFilter=T.LinearFilter;post.uniforms.A.value=rt.textures[0];post.uniforms.I.value=rt.textures[1];post.uniforms.res.value.set(w,h);cam.aspect=w/h;dirty=3}
 const X=new T.Vector3;let mvd=0;const AX=new T.Vector3;
-function draw(){J.rotation.y=V.y;const D=24.2*V.d*Math.max(1,.75/cam.aspect);cam.position.set(0,V.cy+D*Math.sin(V.e),D*Math.cos(V.e));cam.lookAt(0,V.cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();X.set(0,1,0).transformDirection(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.up.value.copy(X));AX.set(0,3.05,0).applyMatrix4(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.axis.value.copy(AX));post.uniforms.trykk.value=pr;R.setRenderTarget(rt);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(PS,PC)}
+function draw(){J.rotation.y=V.y;const D=24.2*V.d*Math.max(1,.75/cam.aspect);const cy=V.cy-ned;cam.position.set(0,cy+D*Math.sin(V.e),D*Math.cos(V.e));cam.lookAt(0,cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();X.set(0,1,0).transformDirection(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.up.value.copy(X));AX.set(0,yt*Sk,0).applyMatrix4(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.axis.value.copy(AX));post.uniforms.trykk.value=pr;R.setRenderTarget(rt);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(PS,PC)}
 new ResizeObserver(()=>dirty=3).observe(cv);
 new IntersectionObserver(l=>{sett=l[l.length-1].isIntersecting;if(sett){dirty=3;if(!gaar){gaar=1;lt=0;requestAnimationFrame(loopF)}}},{rootMargin:'80px'}).observe(cv);let gaar=0;
 function loopF(t){if(!sett||borte){gaar=0;return}const ms=t-lt;lt=t;if(mvd&&ms<400){slow=slow*.9+(ms>30?1:0)*.1;if(slow>.75&&q>.55){q*=.8;slow=0}}size();if(auto){t0=t0||t;const f=(t-t0)/(o.sving*1000);if(f>=1){auto=false;V.ty=0}else V.ty=.5*Math.sin(f*2*Math.PI)*Math.sin(f*Math.PI)}const k=rolig?1:.11;let mv=0;for(const[a,b]of[['y','ty'],['e','te'],['d','td'],['cy','tcy']]){const f=(V[b]-V[a]);mv+=Math.abs(f);V[a]=Math.abs(f)<.0006?V[b]:V[a]+f*k}const f=tpr-pr;mv+=Math.abs(f);pr+=f*(rolig?1:.12);if(auto||mv>0||dirty>0){draw();dirty--;mvd=1}else mvd=0;requestAnimationFrame(loopF)}
