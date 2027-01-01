@@ -39,6 +39,9 @@ Lego (29.12): «test being run in the next session, so align with this one to pl
 2. **Lift the staging gates** (checklist E.0, the blocker):
    - nanpv3head, nanpv3velg, nanProduktKort2: register versions without `\.webflow\.io$`; remove the kl.js fallback.
    - Product universe: `window.NAN_PU_PAA=true` in the Produkter Template **head**, before the «Hero plass» snippet (it and the bundle in the footer read the same flag, src/aktiv.js). Check Nøtteklokka embeds elsewhere.
+   - **/klaer** goes live with the big bump (Lego, 1 January 2027: «we will publish it with a big bump when we are ready»). In the Klær page's **head**, delete from `STAGING-LOCK start` to `STAGING-LOCK end` (a noindex tag and a redirect to / outside webflow.io). Keep the styles after it. No menu, footer or page links to /klaer yet: ask Lego where the link should go. Ask too whether the shirts are ready: on 1 January 2027, 17 of 18 were drafts in Webflow, all 18 in Shopify, pictures marked «Utkast».
+   - **Stays locked:** /merkevaremanual-d3acfa (internal; the guard is in the page's footer code).
+   - The locks reach nottanrop.no only with a full publish. One before the bump closes both pages there; until then both are open as published 31 December.
 3. /tilgjengelighet: «Sist oppdatert» → the bump date.
 4. Publish to staging and check that it still looks the same there.
 5. **Lego's explicit yes** → production publish (`customDomains` with nottanrop.no and www).
