@@ -66,7 +66,7 @@ st.textContent='.pv3.pv3-kort{background:transparent;overflow:visible;width:100%
  '@media (max-width:760px){.pv3.pv3-kort.n3 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pv3.pv3-kort.n3 .kort:nth-child(3){grid-column:1/-1;max-width:calc(50% - .45rem);justify-self:center}}'+
  '[data-kort-v3][hidden]{display:none!important}';
 document.head.appendChild(st);
-document.readyState==='loading'?document.addEventListener('DOMContentLoaded',bytt):bytt();
+bytt(); document.addEventListener('DOMContentLoaded',bytt);   // the loader in the head adds this file when the rows are in
 // rows that arrive later (the «Passer godt med» row is added by another script after load)
 let t=0; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(bytt,60); }).observe(document.documentElement,{childList:true,subtree:true});
 })();

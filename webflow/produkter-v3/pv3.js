@@ -2,11 +2,15 @@
    prototype, then rebuild. Needs pv3.css (the head snippet loads it and sets html.pv3-js). Product names, lines, prices and
    links come from Webflow's CMS list (#glassene) when it is on the page; the universes (hour, place, emblem) live here. */
 (function(){
-if(document.querySelector('.pv3-hero')) return;
 const me=document.currentScript||[].slice.call(document.scripts).filter(s=>/produkter-v3\/pv3\.js/.test(s.src))[0];
 // Pictures stay at the commit that holds them (62239f7, branch claude/zealous-cannon-tk7d26); only the code moved to this branch (29 Dec 2026).
 const G=(me&&me.src?me.src.replace(/[^/]*$/,''):'');
 const B='https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/';
+// Loaded from the head, before the page is read: start as soon as the page's own sections are in, not after the other scripts.
+const klar=f=>{ let gjort=0; const inne=()=>document.readyState!=='loading'||document.querySelector('.footer_section'), kjør=()=>{ if(!gjort&&inne()){ gjort=1; mo.disconnect(); f(); } };
+  const mo=new MutationObserver(kjør); mo.observe(document.documentElement,{childList:true,subtree:true}); document.addEventListener('DOMContentLoaded',kjør); kjør(); };
+klar(()=>{
+if(document.querySelector('.pv3-hero')) return;
 const old=document.querySelector('.products-hero_section');
 const hero=document.createElement('section'); hero.className='pv3 pv3-hero'; hero.setAttribute('aria-labelledby','pv3-h');
 hero.innerHTML=`<div class="band" aria-hidden="true"></div>
@@ -302,8 +306,6 @@ hero.addEventListener('click',e=>{ const a=e.target.closest('[data-pv3-ifra]'); 
   f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
   const em=f.querySelector('input[type=email]'); if(em) setTimeout(()=>em.focus({preventScroll:true}),600); });
 document.documentElement.classList.add('pv3-on');
-})();
-
 /* ===== Anmeldelser → reader letters ===== */
 (function(){
   var d=document, sec=d.querySelector('.reviews_section'); if(!sec||sec.classList.contains('kl-anm')) return;
@@ -326,4 +328,7 @@ document.documentElement.classList.add('pv3-on');
     return 'polygon('+p.join(',')+')'; }
   [].forEach.call(sec.querySelectorAll('.review-rectangle-box-wrapper'),function(c,i){ c.style.setProperty('--tear',tear(31+i*7)); });
   sec.classList.add('kl-anm');
+})();
+
+});
 })();

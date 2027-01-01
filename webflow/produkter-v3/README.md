@@ -45,3 +45,9 @@ travels home along its thread; with reduced motion she sits still. The globe was
 The kitchen card «Hva gjør jeg med glasset?» (Lego, 1 Jan 2027: «Build it on staging», warm paper and the glow instead of aqua): the
 real 3D jar in two layers (`aapen/<jar>-{krukke,lokk}`, `node tools/kort-aapen.js`), the lid comes off and the recipe rises out of the jar.
 Neck, thread and spoon swirl are drawn without a photo of an open jar. The webp files are small fallbacks for browsers without avif.
+
+## Page jump (1 Jan 2027)
+`pv3.js` and `kort.js` are loaded from the **head** and build as soon as the page's own sections are parsed, instead of after every
+other script. Until then `pv3.css` holds the measured height of what is coming (`html.pv3-js` on /produkter, `html.nan-hjem` on the
+homepage). If cards, reviews or sections are added or removed, measure those heights again: they must stay at or just under the real height.
+If `pv3.js` fails, the class is removed and Webflow's own cards show.

@@ -3,7 +3,27 @@
    the scroll dive out of a Pistasjel jar into the workshop, and the reviews as reader letters. */
 /* take-over: the old hero, the kappe and the CMS list (read for data, then hidden) */
 html.pv3-on .products-hero_section,html.pv3-on .products-kappe_section,html.pv3-on .products-page_feed-section{display:none!important}
-html.pv3-js:not(.pv3-on) .products-hero_section{visibility:hidden;min-height:130vh} /* tall, so the marquee below is not seen and then pushed away */
+/* until pv3.js has built the page (it loads early, from the head): hold the height it will have, hero + the 300vh jar scene, so
+   nothing below moves. Measured at 20 widths, 1 Jan 2027 (within ~4 %); measure again if cards are added or removed. */
+html.pv3-js:not(.pv3-on) :is(.products-kappe_section,.products-page_feed-section){display:none!important}
+html.pv3-js:not(.pv3-on) .products-hero_section{visibility:hidden;box-sizing:border-box;overflow:hidden;height:calc(min(1000px + 97vw,2890px) + 300vh)}
+@media (max-width:1100px){html.pv3-js:not(.pv3-on) .products-hero_section{height:calc(2140px + 160vw + 300vh)}}
+@media (max-width:760px){html.pv3-js:not(.pv3-on) .products-hero_section{height:calc(2810px + 157.5vw + 300vh)}}
+@media (max-width:480px){html.pv3-js:not(.pv3-on) .products-hero_section{height:calc(2340px + 262vw + 300vh)}}
+/* the homepage: the product row and Spleisen are filled by scripts; hold (a little less than) their final height */
+html.nan-hjem .product_feed-section{min-height:1320px}html.nan-hjem #spleis{min-height:825px}
+@media (max-width:1100px){html.nan-hjem .product_feed-section{min-height:1175px}html.nan-hjem #spleis{min-height:795px}}
+@media (max-width:760px){html.nan-hjem .product_feed-section{min-height:1690px}html.nan-hjem #spleis{min-height:1090px}}
+@media (max-width:480px){html.nan-hjem .product_feed-section{min-height:calc(1000px + 141vw)}}
+/* the sections other scripts and late fonts fill (proof, Instagram, reviews): hold just under their measured height.
+   The intro needs only the shape of its animation: its padding and the hero's drip overlap cancel out */
+html.nan-hjem .home-intro_lottie-wrapper{aspect-ratio:.98}html.nan-hjem .product-proof_section{min-height:calc(730px + 52vw)}
+html.nan-hjem .reviews_section{min-height:1120px}html.pv3-js .reviews_section{min-height:1400px}:is(html.nan-hjem,html.pv3-js) .insta-feed_section{min-height:755px}
+@media (max-width:991px){html.nan-hjem .product-proof_section{min-height:1320px}
+html.nan-hjem .reviews_section{min-height:1595px}html.pv3-js .reviews_section{min-height:2360px}:is(html.nan-hjem,html.pv3-js) .insta-feed_section{min-height:calc(275px + 47.9vw)}}
+@media (max-width:767px){html.nan-hjem .product-proof_section{min-height:1310px}
+html.nan-hjem .reviews_section{min-height:2200px}html.pv3-js .reviews_section{min-height:2120px}:is(html.nan-hjem,html.pv3-js) .insta-feed_section{min-height:calc(280px + 81.8vw)}}
+@media (max-width:479px){html.pv3-js .reviews_section{min-height:1950px}:is(html.nan-hjem,html.pv3-js) .insta-feed_section{min-height:calc(498px + 62.8vw)}}
 html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;background-image:none!important}
 /* the module's own ground, and a reset against the site's element styles */
 .pv3{background:#FBF7F3;color:#1B1108;font:400 16px/1.55 "Dmsans Variablefont Opsz Wght","DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
