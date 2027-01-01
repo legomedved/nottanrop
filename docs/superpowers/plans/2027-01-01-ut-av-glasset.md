@@ -228,7 +228,9 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 
 The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 152 browser checks). Lego is asked about three things: the speed of the lid and the dive, how the wall falls, «Bank på veggen». Nothing is on staging.
 
-**Task 7 took another road the same day.** Lego said no to buying credits yet, and that a better picture should already exist. It does (`s7aLevel8e`). Lego and the room are now built from existing drawings by `tools/utavglasset-kunst.py` and stand in the scene; sources and changes are in `art/ut-av-glasset/README.md`. Step 3, Lego's yes to the stills beside the sheet, is open. Then task 8: move the pictures to `assets/`, add `avif`.
+**Task 7 took another road the same day.** Lego said no to buying credits yet, and that a better picture should already exist. It does (`s7aLevel8e`). Lego and the room are now built from existing drawings by `tools/utavglasset-kunst.py` and stand in the scene; sources and changes are in `art/ut-av-glasset/README.md`. Step 3: Lego said yes («Yes, that is me»), gate 2 passed.
+
+**Task 8 done.** The final pictures are in `assets/ut-av-glasset/`. Next is task 9, staging, which needs Lego's yes.
 
 Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av-glasset.html` into one file.
 
@@ -264,11 +266,13 @@ Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av
 - Task 7: the floorboards are flat colour, with dots only in the shadows — the art codex asks for it, and it keeps the phone under 500 kB — cost if wrong: one line.
 - Task 7: Helt Nøtta is 7 % smaller and a little higher on wide screens, and the jay a little higher on phones, so neither touches the mill — cost if wrong: numbers in `kunst.js`.
 
+- Task 8: WebP only, no `avif` (the plan wanted both) — the repository is 49.2 MB and jsDelivr stops at 50 for the whole site; the phone's pictures are 491 kB as they are — cost if wrong: one more export. The same number is why the plan's own limit of 48 MB became a test at 50.
+- Task 8: the picture's description for screen readers is rewritten, since the old one says the wall opens «til høyre» and names an almond — shown to Lego before staging — cost if wrong: one sentence (`ALT` in `src/utavglasset.js`).
+
 ### Small things left for later
 
 - The wall blinks out while a desktop window is being resized in height.
 - The 3D's memory is held for the whole visit (estimate 70 MB on a phone, 300-400 MB on a large screen; calculated, not measured). Look at it before staging.
-- The four drawing canvases show up as unnamed «Canvas» to screen readers (aria-hidden missing).
 - The start line's fade lags a little at the very top.
 - With reduced motion on a phone, a reload below the scene may move the page, since the still is taller than today's (read from the numbers, not reproduced).
 

@@ -17,6 +17,8 @@ import css from "./utavglasset.css";
 const d = document, BASE = ((d.currentScript && d.currentScript.src) || "").replace(/(dist|src)\/[^/]*$/, ""), GLASS = BASE + "assets/glass3d/nan-3d-pistasjel";
 const el = (tag, cls, far, txt) => { const n = d.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; if (far) far.appendChild(n); return n; };
 const bilde = (src, cls) => { const i = new Image(); i.decoding = "async"; i.alt = ""; i.draggable = false; if (cls) i.className = cls; i.src = src; return i.decode().then(() => i); };
+const ALT = "Illustrasjon: nøttemakeren står med ryggen til ved benken på verkstedet og heller malte pistasjer fra en øse ned i en bolle på vekten. Ved siden av står kvernen. Bak veggen ligger Nøtteverden i skumringen, der et ekorn med kappe og en nøtteskrike flyr forbi.";
+const stum = (n) => { n.setAttribute("aria-hidden", "true"); return n; }; // drawn for the eye only
 const nar = (a, b, mest) => (Math.abs(b - a) <= mest ? b : a + Math.sign(b - a) * mest);
 
 function hent3d() {
@@ -26,17 +28,17 @@ function hent3d() {
 async function hentRom(format) {
   const K = KUNST[format], lag = (k, cls) => bilde(BASE + K[k].src, cls), uten = (x) => x.catch(() => null);
   const [verden, vegg, rom, lego, helt, skrike, ...hyller] = await Promise.all([lag("verden", "uag-verden"), lag("vegg"), lag("rom", "uag-benk"), lag("lego", "uag-lego"), uten(lag("helt", "uag-helt")), uten(lag("skrike", "uag-skrike")), ...K.vegg.hyllesrc.map((s) => bilde(BASE + s))]);
-  const boks = el("div", "uag-rom"), lerret = el("canvas", "uag-vegg");
+  const boks = el("div", "uag-rom"), lerret = stum(el("canvas", "uag-vegg"));
   const sett = (n, r) => { n.style.cssText = `left:${(r.x / K.w) * 100}%;top:${(r.y / K.h) * 100}%;width:${(r.w / K.w) * 100}%;height:${(r.h / K.h) * 100}%`; boks.appendChild(n); };
   [[verden, K.verden], [helt, K.helt], [skrike, K.skrike], [lerret, K.vegg], [rom, K.rom], [lego, K.lego]].forEach(([n, r]) => n && sett(n, r));
-  const smaa = flater(K).map((f) => ({ f, c: el("canvas", "uag-liv") })); smaa.forEach(({ f, c }) => sett(c, f));
+  const smaa = flater(K).map((f) => ({ f, c: stum(el("canvas", "uag-liv")) })); smaa.forEach(({ f, c }) => sett(c, f));
   return { format, K, boks, lerret, vegg, hyller, rom, helt, skrike, sett, smaa, biter: del(K.vegg) };
 }
 
 function bygg(S) {
   const rolig = matchMedia("(prefers-reduced-motion: reduce)").matches, gammel = S.querySelector(".ut-scene"), kort = S.querySelector(".ut-tekst"), lenke = kort && kort.querySelector("a");
   if (!gammel || !kort || !lenke) return;
-  const formatNaa = () => (innerWidth > innerHeight ? "bred" : "mobil"), alt = (gammel.querySelector(".ut-bilde img") || {}).alt || "";
+  const formatNaa = () => (innerWidth > innerHeight ? "bred" : "mobil");
   const sc = el("div", "uag-scene"), foran = el("div", "uag-foran", sc), gront = el("div", "uag-gront", foran);
   const bank = el("button", "uag-bank"); bank.type = "button"; bank.hidden = true; const lapp = el("span", "uag-lapp", bank, "Bank på veggen");
   const v = lagVegg();
@@ -76,7 +78,7 @@ function bygg(S) {
   }
   function tegnLiv() { const n = Math.floor(sek * TAKT); if (n === sistLiv) return; sistLiv = n; rom.smaa.forEach(({ f, c }) => liv(c.getContext("2d"), rom.K, f, n / TAKT)); }
   function settRom(r) {
-    if (rom) rom.boks.remove(); rom = r; r.sett(bank, r.K.vegg); r.rom.alt = alt; sc.insertBefore(r.boks, sc.firstChild); maal(); if (!rolig) tegnVegg();
+    if (rom) rom.boks.remove(); rom = r; r.sett(bank, r.K.vegg); r.rom.alt = ALT; sc.insertBefore(r.boks, sc.firstChild); maal(); if (!rolig) tegnVegg();
   }
   async function rett() { // the pictures for the way the screen is held now; the old ones stand until the new are ready
     const f = formatNaa(); if (flat || henter === f || (rom && rom.format === f)) return; henter = f;
@@ -128,7 +130,7 @@ function bygg(S) {
     tatt = true; S.classList.add("uag-paa"); if (rolig) S.classList.add("uag-stille"); sc.appendChild(kort); S.appendChild(sc);
   }
   async function sett3d() {
-    const c = el("canvas", "uag-lerret"); c.setAttribute("aria-hidden", "true");
+    const c = stum(el("canvas", "uag-lerret"));
     const bort = () => { c.remove(); glass = null; sist = ""; stillbilde.style.visibility = "visible"; };
     try {
       await hent3d(); foran.insertBefore(c, gront);

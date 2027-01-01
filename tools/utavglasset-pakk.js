@@ -3,7 +3,7 @@
 const fs = require("fs"), path = require("path"), R = path.join(__dirname, ".."), ut = process.argv[2];
 if (!ut) { console.error("which file?"); process.exit(1); }
 const les = (f) => fs.readFileSync(path.join(R, f), "utf8"), data = (f) => "data:image/webp;base64," + fs.readFileSync(path.join(R, f)).toString("base64"), js = (s) => s.replace(/<\/script/gi, "<\\/script");
-const mappe = "prototype/ut-av-glasset/", glass = "assets/glass3d/nan-3d-pistasjel", bilder = {};
+const mappe = "assets/ut-av-glasset/", glass = "assets/glass3d/nan-3d-pistasjel", bilder = {};
 for (const f of fs.readdirSync(path.join(R, mappe)).filter((f) => f.endsWith(".webp"))) bilder[mappe + f] = data(mappe + f);
 for (const f of ["", "-etikett", "-lokk"]) bilder[glass + f + ".webp"] = data(glass + f + ".webp");
 // the scene asks for its pictures by address: hand it the ones inside the file

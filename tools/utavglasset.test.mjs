@@ -81,3 +81,12 @@ for (const [navn, K] of Object.entries(KUNST)) test(`${navn}: the numbers fit th
   const alle = [K.rom, K.lego, K.vegg, ...K.vegg.hyllesrc.map((src, i) => ({ src, w: K.vegg.hyller[i][2], h: K.vegg.hyller[i][3] }))];
   for (const { src, w, h } of alle) { const [a, b] = maal(src); assert.ok(Math.abs((a / b) / (w / h) - 1) < .02, `${src}: ${a} x ${b} is set as ${w} x ${h}`); }
 });
+
+// the final pictures: named and placed like the rest of the site's drawings, light enough for a phone, and the whole repository inside what jsDelivr serves (50 MB)
+import { statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+const rot = new URL("..", import.meta.url), tynge = (f) => statSync(new URL(f, rot)).size;
+const alleBilder = (K) => [K.verden, K.helt, K.skrike, K.vegg, K.rom, K.lego].map((r) => r.src).concat(K.vegg.hyllesrc);
+for (const [navn, K] of Object.entries(KUNST)) test(`${navn}: the pictures are the final ones`, () => { for (const f of alleBilder(K)) { assert.match(f, /^assets\/ut-av-glasset\/nan-ill-[a-z-]+\.webp$/); assert.ok(tynge(f) > 1000, f); } });
+test("the phone's pictures are under 500 kB together", () => { const sum = alleBilder(KUNST.mobil).reduce((a, f) => a + tynge(f), 0) / 1024; assert.ok(sum < 500, sum + " kB"); });
+test("the repository is under jsDelivr's 50 MB", () => { const sum = execFileSync("git", ["ls-files", "-z"], { cwd: rot }).toString().split("\0").filter(Boolean).reduce((a, f) => { try { return a + tynge(encodeURI(f)); } catch { return a; } }, 0) / 1e6; assert.ok(sum < 50, sum.toFixed(2) + " MB"); });

@@ -4,7 +4,7 @@
 python3 tools/utavglasset-kunst.py <folder with s7aLevel8e.png, UPQPEljwny.png and JNj0MeoOq4.png, the originals from Magnific>
 (needs pillow, numpy, scipy, opencv-python-headless)
 
-Goes to prototype/ut-av-glasset/ until Lego has approved the stills, then to assets/. Log: art/ut-av-glasset/README.md.
+Goes to assets/ut-av-glasset/ (WebP only: the repository is close to jsDelivr's 50 MB). Helt Nøtta and the jay there are not made here. Log: art/ut-av-glasset/README.md.
 Prints where everything stands: copy the numbers to src/utavglasset/kunst.js (tools/utavglasset.test.mjs checks that they fit the pictures).
 Scene units: bred 2400 x 1350, mobil 1080 x 1920. The phone room has 300 more of floor below: the scene is lifted there when the card would cover Lego.
 """
@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 R = pathlib.Path(__file__).resolve().parent.parent
-UT = R / "prototype/ut-av-glasset"
+UT = R / "assets/ut-av-glasset"
 BLEKK, PAPIR = (27, 17, 8), (251, 247, 243)
 rng = np.random.default_rng(1965)
 
@@ -73,7 +73,7 @@ def gulv(w, h, k, til, skraa=-.175, bredde=92):  # floorboards like the ones in 
 
 
 def lagre(b, navn, q=72):
-    f = UT / f"{navn}.webp"; b.save(f, quality=q, method=6, alpha_quality=85); print(f"  {f.name:32} {b.size[0]}x{b.size[1]}  {f.stat().st_size // 1024} kB"); return f.stat().st_size
+    f = UT / f"nan-ill-{navn}.webp"; b.save(f, quality=q, method=6, alpha_quality=85); print(f"  {f.name:48} {b.size[0]}x{b.size[1]}  {f.stat().st_size // 1024} kB"); return f.stat().st_size
 
 
 def bygg(kilder):
@@ -94,12 +94,12 @@ def bygg(kilder):
             X, Y = til(x, y); t = b.convert("RGBa").resize((round(b.width * k), round(b.height * k)), Image.LANCZOS).convert("RGBA"); lag = Image.new("RGBA", lerret.size); lag.paste(t, (round(X), round(Y))); lerret.alpha_composite(lag)
         def ut(b, navnet, q, stoerst=1.): b = b.convert("RGBa").resize((round(b.width * F["ut"] * stoerst), round(b.height * F["ut"] * stoerst)), Image.LANCZOS).convert("RGBA"); return lagre(b, navnet, q)
         r = Image.new("RGBA", (W, H)); r.paste(gulv(W, H - F["gulv"], k, lambda x, y: (til(x, y)[0], til(x, y)[1] - F["gulv"])).convert("RGBA"), (0, F["gulv"])); ImageDraw.Draw(r).line([(0, F["gulv"]), (W, F["gulv"])], fill=BLEKK, width=6)
-        legg(rom, 0, 0, r); top = r.getbbox()[1]; print("  rom:", 0, top, W, H - top); n += ut(r.crop((0, top, W, H)), f"{navn}-rom", 62 if navn == "bred" else 50)
+        legg(rom, 0, 0, r); top = r.getbbox()[1]; print("  rom:", 0, top, W, H - top); n += ut(r.crop((0, top, W, H)), f"verksted-benk-{navn}", 62 if navn == "bred" else 50)
         for navnet, b in {"lego": lego, **hyller}.items():
-            l = Image.new("RGBA", (W, H)); legg(b, sted[navnet][0], sted[navnet][1], l); q = l.getbbox(); print(f"  {navnet}:", q[0], q[1], q[2] - q[0], q[3] - q[1]); n += ut(l.crop(q), f"{navn}-{navnet}", 72 if navnet == "lego" else 64, 1.25 if navnet == "lego" else 1)
-        n += ut(vegg(W, F["vh"], F["flis"], F["planker"]), f"{navn}-vegg", 42, .9)
+            l = Image.new("RGBA", (W, H)); legg(b, sted[navnet][0], sted[navnet][1], l); q = l.getbbox(); print(f"  {navnet}:", q[0], q[1], q[2] - q[0], q[3] - q[1]); n += ut(l.crop(q), ("lego-bakfra" if navnet == "lego" else "verksted-" + navnet) + "-" + navn, 72 if navnet == "lego" else 64, 1.25 if navnet == "lego" else 1)
+        n += ut(vegg(W, F["vh"], F["flis"], F["planker"]), f"verksted-vegg-{navn}", 42, .9)
         v = Image.open(R / "prototype/nv/nan-hero-notteverden-stratosfaere-2000.webp").convert("RGB")
-        n += lagre(v.resize((1800, 900), Image.LANCZOS) if navn == "bred" else v.crop((500, 0, 1500, 1000)).resize((900, 900), Image.LANCZOS), f"{navn}-verden", 38 if navn == "bred" else 42); print("  sum", n // 1024, "kB")
+        n += lagre(v.resize((1800, 900), Image.LANCZOS) if navn == "bred" else v.crop((500, 0, 1500, 1000)).resize((900, 900), Image.LANCZOS), f"notteverden-{navn}", 38 if navn == "bred" else 42); print("  sum", n // 1024, "kB")
 
 
 if __name__ == "__main__":

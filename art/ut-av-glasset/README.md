@@ -1,6 +1,6 @@
 # «Ut av glasset»: the redrawing
 
-Status, 1 January 2027: the movement is approved by Lego («Movement is right»). Lego and the room are built from drawings that already exist, without credits (Lego: «you should have better picture of this somewhere, maybe you can continue building?»). Waiting for Lego's yes to the stills. The prompts further down are kept for the day we want to draw something new; nothing has been drawn with them. Plan: `docs/superpowers/plans/2027-01-01-ut-av-glasset.md`, task 7.
+Status, 1 January 2027: the movement is approved by Lego («Movement is right»). Lego and the room are built from drawings that already exist, without credits (Lego: «you should have better picture of this somewhere, maybe you can continue building?»). Lego has seen the stills beside the sheet and said yes («Yes, that is me»). The final files are in `assets/ut-av-glasset/`. The prompts further down are kept for the day we want to draw something new; nothing has been drawn with them. Plan: `docs/superpowers/plans/2027-01-01-ut-av-glasset.md`, task 7.
 
 ## How it is made
 
@@ -30,7 +30,7 @@ The scene is 2400 x 1350 on wide screens and 1080 x 1920 on phones. A 4K picture
 ## Decisions that bind the drawings
 
 - **The melanger stands still.** No speed lines, no blurred or doubled stones (Lego, 1 January 2027: «it looks like it spins but it shouldnt»).
-- Lego is drawn from the sheet `bxaOKUg5Y2`. On the sheet the apron's bow is tied in front, so from behind we see the crossed straps and the tie running round the waist, no bow. This is my reading of the sheet and differs from the plan, which says a bow at the back. The bow in `s7aLevel8e` is therefore taken away. To be confirmed by Lego.
+- Lego is drawn from the sheet `bxaOKUg5Y2`. On the sheet the apron's bow is tied in front, so from behind we see the crossed straps and the tie running round the waist, no bow. This is my reading of the sheet and differs from the plan, which says a bow at the back. The bow in `s7aLevel8e` is therefore taken away. Lego has approved the drawing without it.
 - No lettering anywhere. Labels are blank.
 - Light from the upper left, shadow to the lower right.
 
