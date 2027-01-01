@@ -21,7 +21,7 @@
 .uag-glass{object-fit:contain}
 .uag-gront{background:var(--uag-gronn,rgb(114,122,54))}
 .uag-prikker{--uag-p:radial-gradient(circle at center,#000 calc(var(--uag-r)*var(--uag-s) - .6px),transparent calc(var(--uag-r)*var(--uag-s) + .6px));-webkit-mask:var(--uag-p) 0 0/var(--uag-s) var(--uag-s),var(--uag-p) calc(var(--uag-s)/2) calc(var(--uag-s)/2)/var(--uag-s) var(--uag-s);mask:var(--uag-p) 0 0/var(--uag-s) var(--uag-s),var(--uag-p) calc(var(--uag-s)/2) calc(var(--uag-s)/2)/var(--uag-s) var(--uag-s)}
-.uag-start{position:absolute;left:0;right:0;bottom:clamp(1.4rem,7vh,4rem);margin:0;text-align:center;font:500 max(13px,.8rem)/1 var(--mono,"Space Mono",monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--uag-blekk);opacity:var(--uag-start,1)}
+.pv3-ut .uag-foran>.uag-start{position:absolute;left:0;right:0;bottom:clamp(1.4rem,7vh,4rem);margin:0;text-align:center;font:500 max(13px,.8rem)/1 var(--mono,"Space Mono",monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--uag-blekk);opacity:var(--uag-start,1)}
 .pv3-ut .uag-scene .ut-tekst{left:auto;right:max(20px,4.2vw);bottom:clamp(1rem,5vh,3rem);max-width:min(28rem,46vw);opacity:0;transform:translateY(28px);transition:opacity .25s,transform .25s;pointer-events:none}
 .pv3-ut .uag-scene.uag-kort .ut-tekst{opacity:1;transform:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.2);pointer-events:auto}
 .pv3-ut .uag-scene>.ut-bilde img{transform:none}

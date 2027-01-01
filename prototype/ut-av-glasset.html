@@ -4,19 +4,39 @@
 <html lang="nb">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ut av glasset</title>
+<title>Ut av glasset: rough cut</title>
+<meta name="claude:search" content="A scroll scene for the Nøttanrop product page, shown as a rough cut with stand-in drawings. Scrolling turns a 3D jar of Pistasjel, tears its seal, lifts the lid and dives into the green filling; behind it is a tiled workshop, and a tap on the wall makes the tiles fall out into a fjord landscape with a flying squirrel. 1960s printed-comic look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght,SOFT@9..144,700,100&display=swap">
 <link rel="stylesheet" href="../webflow/produkter-v3/pv3.css">
 <style>
 html,body{margin:0;background:#FBF7F3;color:#1B1108}
-.rom-over,.rom-under{min-height:170vh;display:grid;align-content:end;justify-items:center;padding:0 20px 12vh;box-sizing:border-box;text-align:center;font:500 1rem/1.5 "DM Sans",system-ui,sans-serif}
-.rom-under{min-height:110vh;align-content:center;padding:0 20px}
+html{color-scheme:light}
+.pv3{--display:Recoleta,Fraunces,Georgia,serif;--body:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+.om{font:400 1.0625rem/1.55 "DM Sans",system-ui,sans-serif;padding:0 clamp(20px,6vw,88px);box-sizing:border-box}
+.om h1,.om h2{font:700 clamp(2.4rem,6vw,4.4rem)/1.03 Recoleta,Fraunces,Georgia,serif;margin:0 0 1.2rem;max-width:12ch;text-wrap:balance}
+.om h2{font-size:clamp(1.9rem,4vw,2.9rem);max-width:18ch}
+.om p{max-width:38rem;margin:0 0 1rem}
+.om ul{list-style:none;margin:1.6rem 0 0;padding:0;max-width:44rem;border-top:2.5px solid #1B1108}
+.om li{padding:.85rem 0;border-bottom:1px solid #1B1108}
+.om b{font-weight:700}
+.rom-over{min-height:100vh;display:grid;align-content:center;padding-block:4rem}
+.rom-luft{height:70vh}
+.rom-under{min-height:100vh;display:grid;align-content:center}
 </style>
-<div class="rom-over" data-over></div>
+<div class="om rom-over"><div>
+<h1>Ut av glasset, rough cut</h1>
+<p>Look at the movement, not the drawing. You, the room and Nøtteverden are stand-ins, cut from the picture that is on the page today. The jar is the real 3D Pistasjel.</p>
+<ul>
+<li><b>The lid and the dive.</b> Too fast, too slow, or right?</li>
+<li><b>The wall.</b> Is this how it should fall?</li>
+<li><b>«Bank på veggen».</b> The only new words in the scene. You can also just keep scrolling, and it falls by itself.</li>
+</ul></div></div>
+<div class="rom-luft"></div>
 <section class="pv3 pv3-ut" aria-labelledby="pv3-ut-h"><div class="ut-scene">
-<picture class="ut-bilde"><source media="(max-aspect-ratio:1/1)" sizes="100vw" srcset="../webflow/produkter-v3/verksted/venter-mobil-1080.webp 1080w"><img src="../webflow/produkter-v3/verksted/venter-desktop-1600.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Illustrasjon: nøttemakeren står ved benken på verkstedet og veier opp malte pistasjer. Til høyre løser veggen seg opp i Nøtteverden i skumringen, der et ekorn med kappe fanger en mandel og en nøtteskrike flyr forbi."></picture>
+<picture class="ut-bilde"><source media="(max-aspect-ratio:1/1)" sizes="100vw" srcset="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/verksted/venter-mobil-1080.webp 1080w"><img src="https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/verksted/venter-desktop-1600.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Illustrasjon: nøttemakeren står ved benken på verkstedet og veier opp malte pistasjer. Til høyre løser veggen seg opp i Nøtteverden i skumringen, der et ekorn med kappe fanger en mandel og en nøtteskrike flyr forbi."></picture>
 <div class="ut-tekst"><small>Fra verkstedet</small><h2 id="pv3-ut-h">Ut av glasset</h2><p>Hvert glass blir fylt for hånd her ved benken. Bak veggen venter Nøtteverden.</p><a class="knapp" href="https://nottanrop-staging.webflow.io/notteverden">Gå inn i Nøtteverden →</a></div>
 </div></section>
-<div class="rom-under" data-under></div>
+<div class="om rom-under"><div><h2>Scroll up, and it is built again</h2><p>Try it once with a tap on the wall, and once without.</p></div></div>
 <script>window.NAN_UT_AV_GLASSET = true</script>
 <script src="../dist/utavglasset.min.js"></script>
 </html>
