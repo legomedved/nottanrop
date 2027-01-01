@@ -61,7 +61,7 @@ test("the drawing: wall and shelf whole at 0; tiles gone but the shelf still han
 });
 
 // --- the small things that live
-import { strom, haar, skjelv } from "../src/utavglasset/liv.js";
+import { strom, haar, skjelv, flater } from "../src/utavglasset/liv.js";
 import { KUNST } from "../src/utavglasset/kunst.js";
 for (const [navn, K] of Object.entries(KUNST)) {
   const L = K.liv.strom;
@@ -70,3 +70,6 @@ for (const [navn, K] of Object.entries(KUNST)) {
 }
 test("the hair moves a little and comes back", () => { const v = []; for (let s = 0; s < 12; s += .1) v.push(haar(s)); assert.ok(Math.max(...v) - Math.min(...v) > .05); assert.ok(Math.max(...v.map(Math.abs)) < .25); });
 test("the tile shivers for .4 s every 5 s, and only then", () => { assert.equal(skjelv(0), 0); assert.equal(skjelv(3), 0); assert.ok([4.65, 4.7, 4.75, 4.8].some((s) => skjelv(s) !== 0)); assert.equal(skjelv(5.05), 0); assert.ok([9.65, 9.7, 9.75, 9.8].some((s) => skjelv(s) !== 0)); });
+
+// Lego, 1 Jan 2027: «it looks like it spins but it shouldnt»
+test("only the pistachio and the strand of hair live in the room; the melanger stands still", () => { for (const K of Object.values(KUNST)) assert.deepEqual(flater(K).map((f) => f.navn), ["strom", "haar"]); });

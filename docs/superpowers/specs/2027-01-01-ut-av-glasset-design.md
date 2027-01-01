@@ -37,7 +37,7 @@ My reading of the why (not confirmed): the scene shows that the jar, Lego's hand
 |---|---|---|---|
 | 1 | The jar | Pistasjel on cream paper, «Scroll for å skru opp ↓». The seal strip tears, the lid turns, lifts and lands beside the jar. | scroll |
 | 2 | The dive | The jar tips towards us. We pass the glass rim and the green fills the screen. | scroll |
-| 3 | The room | The green breaks into print dots that shrink, and the workshop is behind them: aqua tiles, shelf, counter, melanger, Lego from behind at the scale. Pistachio runs from the scoop, the melanger turns, a loose strand moves. | scroll, then time |
+| 3 | The room | The green breaks into print dots that shrink, and the workshop is behind them: aqua tiles, shelf, counter, melanger, Lego from behind at the scale. Pistachio runs from the scoop, a loose strand moves. The melanger stands still (Lego, 1 Jan 2027). | scroll, then time |
 | 4 | The knock | One tile trembles. A small button invites: «Bank på veggen». | time |
 | 5 | The fall | The wall cracks from the point you touched and comes down: tiles first, then planks, then the shelf. Ink speed lines. | time, about 2 s |
 | 6 | Nøtteverden | The same world as the hero on `/notteverden`. Helt Nøtta and the jay fly in. The text card with «Gå inn i Nøtteverden →» appears, clear of Lego's legs. | time |
@@ -66,7 +66,7 @@ My reading of the why (not confirmed): the scene shows that the jar, Lego's hand
 - **One new module**, `src/utavglasset.js` → `dist/utavglasset.min.js`. It finds the existing section on `/produkter`, builds the new scene off screen, and takes over as soon as the jar's still picture is ready. The room loads during the first two beats. If the reader is already at the section by then, today's scene stays for that visit, so the page never jumps. It replaces `webflow/site/ut-glass.js`. `pv3.js` is not edited.
 - **The jar:** `src/glass3d.js` gets an opt-in `aapning` (opening). With it, the jar has a mouth, a wall thickness, a filling surface with a swirl, and lid, seal and ribbon parts that can move. Without it, the jar draws exactly as today; a pixel test guards that.
 - **The wall:** drawn on one canvas. The pieces are cut from the wall picture along its tile joints and plank edges, and each piece's path is a fixed function of time and of where the crack started, so it can run backwards.
-- **The living details** (pistachio stream, turning melanger, strand of hair, trembling tile) are drawn by code over the stills.
+- **The living details** (pistachio stream, strand of hair, trembling tile) are drawn by code over the stills.
 - **Loading:** nothing of the 3D or the room loads with the page. It starts when the reader is about one and a half screens away. The 3D stops when it is out of sight.
 
 ## Art to draw

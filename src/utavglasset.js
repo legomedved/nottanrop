@@ -29,7 +29,7 @@ async function hentRom(format) {
   const boks = el("div", "uag-rom"), lerret = el("canvas", "uag-vegg");
   const sett = (n, r) => { n.style.cssText = `left:${(r.x / K.w) * 100}%;top:${(r.y / K.h) * 100}%;width:${(r.w / K.w) * 100}%;height:${(r.h / K.h) * 100}%`; boks.appendChild(n); };
   [[verden, K.verden], [helt, K.helt], [skrike, K.skrike], [lerret, K.vegg], [rom, K.rom], [lego, K.lego]].forEach(([n, r]) => n && sett(n, r));
-  const smaa = flater(K).map((f) => ({ f, c: el("canvas", "uag-liv") })); smaa.forEach(({ f, c }) => (f.navn === "melanger" ? boks.insertBefore((sett(c, f), c), lego) : sett(c, f)));
+  const smaa = flater(K).map((f) => ({ f, c: el("canvas", "uag-liv") })); smaa.forEach(({ f, c }) => sett(c, f));
   return { format, K, boks, lerret, vegg, hyller, rom, helt, skrike, sett, smaa, biter: del(K.vegg) };
 }
 

@@ -183,7 +183,7 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 **Files:** Create `src/utavglasset/liv.js` · Modify `src/utavglasset.js`, `src/utavglasset/kunst.js`, `tools/utavglasset.test.mjs`, `tools/utavglasset-test.js`
 
 **Interfaces:**
-- Produces: `liv(ctx, kunst, sek, t)` draws, from the `liv` coordinates in `KUNST`: the pistachio stream from scoop to bowl, the melanger's turning stone, one loose strand of hair, and the trembling tile (only while `t` is 0, a 400 ms shiver every 5 s). `strom(sek) → {x,y,r}[]` is pure and loops seamlessly every 3 s.
+- Produces: `liv(ctx, kunst, sek, t)` draws, from the `liv` coordinates in `KUNST`: the pistachio stream from scoop to bowl, one loose strand of hair, and the trembling tile (only while `t` is 0, a 400 ms shiver every 5 s). `strom(sek) → {x,y,r}[]` is pure and loops seamlessly every 3 s.
 
 - [ ] **Step 1: Failing tests:** `strom(0)` equals `strom(3)`; every grain stays between scoop and bowl; the browser test checks that two frames 500 ms apart differ inside the bowl area and are identical outside the four living areas, and that Lego keeps pouring while the wall falls.
 - [ ] **Step 2:** Run, see them fail. Implement. Run. Expected: unit tests 18 pass, browser all `ok`. Commit «Ut av glasset: quiet life in the room».
@@ -198,8 +198,8 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 
 **Files:** Modify `art/glass-3d/README.md` or create `art/ut-av-glasset/README.md` with every Magnific id, prompt and choice.
 
-- [ ] **Step 1:** Check the balance and run `simulate_cost`. Under 1,500 credits: stop and tell Lego.
-- [ ] **Step 2: Draw in this order**, each from the codex's style block plus references, 4K, two tries at most before showing Lego:
+- [ ] **Step 1:** Check the balance and run `simulate_cost`. Under 1,000 credits: stop and tell Lego. (Asked 1 Jan 2027: 65 credits for a 2K picture, 145 for 4K; the guess of 1,500 was too high, see `art/ut-av-glasset/README.md`, which also holds the prompts.)
+- [ ] **Step 2: Draw in this order**, each from the codex's style block plus references, 2K (4K only if the dots come out muddy), two tries at most before showing Lego:
   1. **Lego from behind** on plain cream, full figure, feet included. References: sheet `bxaOKUg5Y2` (hair, clothes), `UPQPEljwny` (pose, scoop over bowl), `LwqiFHPswO` (line quality). Must have: fuller bun with black scrunchie, skin fade, copper headphones round the neck, plum sweater with sleeves pushed up, grey apron crossed at the back and tied in a bow, striped tea towel, brown trousers, white high-tops.
   2. **The room, wide**, no person, plain cream where the back wall is. References: `1lIbALOr4r`, `w4QlMO57EI`, `xSmKzsejfW`, `bxXQ31A5Y2`, `LwqiFHPswO`.
   3. **The room, tall**, from the approved wide one.
@@ -224,7 +224,7 @@ sjekk("no script errors, no horizontal scroll, CLS under .02", …);
 
 ---
 
-## Status, 1 January 2027: tasks 1–6 done, stopped at gate 1
+## Status, 1 January 2027: tasks 1–6 done, gate 1 passed («Movement is right», with one change: the melanger stands still)
 
 The rough cut is built, reviewed by a fresh reader and fixed (33 unit checks, 152 browser checks). Lego is asked about three things: the speed of the lid and the dive, how the wall falls, «Bank på veggen». Tasks 7–9 wait for those answers and for Magnific credits. Nothing is on staging.
 
@@ -246,7 +246,7 @@ Preview page: `node tools/utavglasset-pakk.js <out.html>` packs `prototype/ut-av
 - Task 4: reaching the scene in one leap (link, flick, Back) shows the wall as it would have stood; it does not play the fall — plan's Review Focus 1 — cost if wrong: one line.
 - Task 4: the picture's description for screen readers is today's alt text, word for word; it says the wall opens «til høyre» — no new Norwegian text without Lego — to be rewritten with the final art — cost if wrong: one sentence.
 - Task 5: three small canvases, one per living thing, and the trembling tile drawn into the wall's own canvas (plan: one liv(ctx, kunst, sek, t) over the room) — a full-room canvas would be uploaded to the screen twelve times a second — cost if wrong: one file.
-- Task 5: the melanger shows turning marks on the drum, not a turning stone — the stand-in picture has the stones painted in; a stone that turns needs its own layer from the redrawing — cost if wrong: stand-in only.
+- OVERRULED by Lego, 1 Jan 2027 (the melanger stands still, the marks are gone). Task 5: the melanger shows turning marks on the drum, not a turning stone — the stand-in picture has the stones painted in; a stone that turns needs its own layer from the redrawing — cost if wrong: stand-in only.
 - Task 6: the preview is packed into one file by tools/utavglasset-pakk.js, pictures and 3D inside — a private page cannot load from the repo's address — cost if wrong: only the preview.
 - Final: today's scene, when it stays, has an invisible link at its start that can hold focus — that is how the page is today, and the normal Tab route does not reach it — cost if wrong: today's flaw stays for reload visitors.
 - Final: the card stays over the jar while its link has keyboard focus — focus must never sit on something invisible — cost if wrong: one class.
