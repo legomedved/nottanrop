@@ -203,24 +203,25 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 
 .nm-meny_grid {
   flex: 1;
-  display: grid; grid-template-columns: 1.35fr 1fr .8fr; gap: 0 clamp(2rem, 4vw, 4.5rem);
+  display: grid; grid-template-columns: 1.5fr 1fr .8fr; gap: 0 clamp(2rem, 4vw, 4.5rem);
   align-content: center;
   padding: clamp(1.8rem, 5vh, 4rem) 0;
 }
 .nm-meny_kol + .nm-meny_kol { border-left: 2px dashed rgba(90,58,28,.35); padding-left: clamp(2rem, 4vw, 4.5rem); }
 
-/* Glassene: the products, big, each with its lid */
-.nm-glass { list-style: none; margin: 0 0 2.2rem; padding: 0; }
-.nm-glass li + li { border-top: 1.5px solid rgba(90,58,28,.22); }
-.nm-glass a {
-  display: flex; align-items: flex-start; gap: clamp(.9rem, 1.5vw, 1.3rem);
-  padding: clamp(.6rem, 1.5vh, 1rem) 0;
+/* Glassene: six jars in two columns, each with its picture */
+.nm-glass {
+  list-style: none; margin: 0 0 1.7rem; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.4rem;
 }
+.nm-glass a { display: flex; align-items: center; gap: .8rem; padding: .35rem 0; }
+.nm-glass_bilde { flex: none; width: 3.5rem; height: 5.3rem; object-fit: contain; object-position: bottom; }
+.nm-glass_bilde:not([src]) { display: none; }
+.nm-glass_bilde[src] + .nm-lokk { display: none; } /* the lid stands in until there is a picture */
 /* the lid: accent plate, with the ink ring printed a little off it */
 .nm-lokk {
   position: relative; flex: none;
   width: clamp(1.25rem, 1.7vw, 1.6rem); aspect-ratio: 1;
-  margin-top: clamp(.55rem, 1.45vw, 1.45rem); /* centred on the name's x-height, not on name + tagline */
   border-radius: 51% 49% 52% 48% / 49% 52% 48% 51%;
   background: var(--a);
   transition: transform .5s var(--nm-spring);
@@ -233,7 +234,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 /* the name: on hover the product's colour plate prints under it, off register */
 .nm-glass_navn {
   position: relative; isolation: isolate;
-  font: 600 clamp(2rem, 4.2vw, 4.4rem)/1 var(--nm-display); letter-spacing: -.02em;
+  font: 600 1.95rem/1.05 var(--nm-display); letter-spacing: -.01em;
 }
 .nm-glass_navn::before {
   content: attr(data-t); position: absolute; inset: 0; z-index: -1;
@@ -244,7 +245,15 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   opacity: 1; transform: translate(.045em, .035em);
 }
 .nm-glass_tekst { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
-.nm-glass_linje { font: 400 .78rem/1.3 var(--nm-mono); letter-spacing: .02em; color: var(--nm-brown); }
+.nm-glass_under { font: 400 .76rem/1.2 var(--nm-mono); color: var(--nm-brown); }
+.nm-glass_under > span { white-space: nowrap; }
+.nm-glass_pris[hidden] { display: none; }
+.nm-glass_over + .nm-glass_pris:not([hidden])::before { content: " · "; white-space: pre; }
+/* the tagline is read aloud but not shown; the info card shows it */
+.nm-glass_linje { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nm-glass a { position: relative; }
+
+.nm-scene { display: none; }
 
 /* the button: as the FAQ teaser's, slightly crooked until touched */
 .nm-knapp {
@@ -286,6 +295,20 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 @keyframes nmArk { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes nmInn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
+/* below a wide computer screen the over-title and the price take a line each */
+@media (max-width: 1439px) {
+  .nm-glass_over { display: block; }
+  .nm-glass_over + .nm-glass_pris:not([hidden])::before { content: none; }
+}
+/* ---- narrow computer: give the jars more of the row ---- */
+@media (min-width: 992px) and (max-width: 1439px) {
+  .nm-meny_grid { grid-template-columns: 1.7fr 1fr .8fr; gap: 0 2rem; }
+  .nm-meny_kol + .nm-meny_kol { padding-left: 2rem; }
+  .nm-glass { column-gap: 1rem; }
+  .nm-glass a { gap: .55rem; }
+  .nm-glass_bilde { width: 2.5rem; height: 3.9rem; }
+  .nm-glass_navn { font-size: clamp(1.25rem, 2.1vw, 1.75rem); }
+}
 /* ---- tablet ---- */
 @media (max-width: 991px) {
   .nm-meny_grid { grid-template-columns: 1fr 1fr; gap: 2.4rem; }
@@ -298,10 +321,11 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   .nm-meny_grid { grid-template-columns: 1fr; gap: 2rem; padding: 1.6rem 0 2rem; align-content: start; }
   .nm-meny_kol:nth-child(3) { border-left: 0; padding-left: 0; }
   .nm-meny_kol + .nm-meny_kol { border-top: 2px dashed rgba(90,58,28,.35); padding-top: 1.8rem; }
-  .nm-glass { margin-bottom: 1.6rem; }
-  .nm-glass_navn { font-size: 2.15rem; }
-  .nm-lokk { margin-top: .6rem; }
-  .nm-glass_linje { font-size: .72rem; }
+  .nm-glass { gap: .9rem .8rem; margin-bottom: 1.6rem; }
+  .nm-glass a { gap: .55rem; }
+  .nm-glass_bilde { width: min(2.5rem, 10vw); height: 3.9rem; }
+  .nm-glass_navn { font-size: min(1.22rem, 5vw); }
+  .nm-glass_under { font-size: .7rem; }
   .nm-meny .nm-utforsk_rad { grid-template-columns: 3.6rem 1fr; }
   .nm-meny .nm-utforsk_rad > svg { width: 3.6rem; height: 3.6rem; }
   .nm-meny .nm-utforsk_tittel { font-size: 1.45rem; }
@@ -470,9 +494,12 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
     <div class="nm-meny_kol">
       <p class="nm-etikett">Glassene</p>
       <ul class="nm-glass">
-        <li><a href="/product/mandelykke" style="--a:#FF7A2A"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Mandelykke">Mandelykke</span><span class="nm-glass_linje">100% mandelsmør, 0% tull</span></span></a></li>
-        <li><a href="/product/cashewdrom" style="--a:#BEE6DB"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Cashewdrøm">Cashewdrøm</span><span class="nm-glass_linje">Cashew-kokos pålegg som redder dagen</span></span></a></li>
-        <li><a href="/product/sunntella" style="--a:#E23C2E"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Sunntella">Sunntella</span><span class="nm-glass_linje">Hasselnøtt pålegg uten drama</span></span></a></li>
+        <li><a href="/produkt/mandelykke" style="--a:#FF7A2A" data-nm-punkt data-handle="mandelykke" data-farge="#FF7A2A" data-linje="100% mandelsmør, 0% tull."><img class="nm-glass_bilde" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Mandelykke">Mandelykke</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">100% mandelsmør, 0% tull.</span></span></a></li>
+        <li><a href="/produkt/cashewdrom" style="--a:#BEE6DB" data-nm-punkt data-handle="cashewdrom" data-farge="#BEE6DB" data-linje="Cashew-kokoskrem som redder dagen."><img class="nm-glass_bilde" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Cashewdrøm">Cashewdrøm</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Cashew-kokoskrem som redder dagen.</span></span></a></li>
+        <li><a href="/produkt/sunntella" style="--a:#EA766C" data-nm-punkt data-handle="sunntella" data-farge="#EA766C" data-linje="Hasselnøttpålegg uten drama."><img class="nm-glass_bilde" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Sunntella">Sunntella</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Hasselnøttpålegg uten drama.</span></span></a></li>
+        <li><a href="/produkt/cashewdrom-med-jordbaer" style="--a:#EB849A" data-nm-punkt data-handle="cashewdrom-med-jordbaer" data-farge="#EB849A" data-overtittel="Cashewdrøm" data-linje="Cashew-kokoskrem med jordbær som smaker juli."><img class="nm-glass_bilde" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Jordbær">Jordbær</span><span class="nm-glass_under"><span class="nm-glass_over">Cashewdrøm</span><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Cashew-kokoskrem med jordbær som smaker juli.</span></span></a></li>
+        <li><a href="/produkt/cashewdrom-med-matcha" style="--a:#A5BE70" data-nm-punkt data-handle="cashewdrom-med-matcha" data-farge="#A5BE70" data-overtittel="Cashewdrøm" data-linje="Cashew-kokoskrem med matcha for stille morgener."><img class="nm-glass_bilde" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Matcha">Matcha</span><span class="nm-glass_under"><span class="nm-glass_over">Cashewdrøm</span><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Cashew-kokoskrem med matcha for stille morgener.</span></span></a></li>
+        <li><a href="/produkt/pistasjel" style="--a:#CDD29A" data-nm-punkt data-handle="pistasjel" data-farge="#CDD29A" data-linje="Pistasjkrem, grønn av glede."><img class="nm-glass_bilde" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Pistasjel">Pistasjel</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Pistasjkrem, grønn av glede.</span></span></a></li>
       </ul>
       <a class="nm-knapp" href="/produkter">Alle glass og gledespakker <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
 <filter id="ico-hoyre-riso-8-ink" x="-10%" y="-10%" width="120%" height="120%">
@@ -488,7 +515,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
     <div class="nm-meny_kol">
       <p class="nm-etikett">Utforsk</p>
       <div class="nm-utforsk">
-        <a class="nm-utforsk_rad" href="/notteverden">
+        <a class="nm-utforsk_rad" href="/notteverden" data-nm-punkt data-linje="Nøtter, frø og kjerner med opprinnelse, smak, botanikk og allergener.">
           <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><filter id="emb-notteverden-9-nmnot31i" x="-15%" y="-15%" width="130%" height="130%">
  <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="31" result="n"/>
  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -18 13.4" result="holes"/>
@@ -504,7 +531,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
           <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
         </a>
-        <a class="nm-utforsk_rad" href="/nottekjokkenet">
+        <a class="nm-utforsk_rad" href="/nottekjokkenet" data-nm-punkt data-linje="Frokost, baking, dessert og det du spiser rett fra glasset.">
           <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><filter id="emb-kjokken-10-nmkjo43i" x="-15%" y="-15%" width="130%" height="130%">
  <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="43" result="n"/>
  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -18 13.4" result="holes"/>
@@ -520,7 +547,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
           <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
           <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
         </a>
-        <a class="nm-utforsk_rad" href="/fjordnotater">
+        <a class="nm-utforsk_rad" href="/fjordnotater" data-nm-punkt data-linje="Små tekster om steder, mennesker og nettene der nøttepålegget ble til.">
           <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><filter id="emb-fjordnotater-11-nmfjo57i" x="-15%" y="-15%" width="130%" height="130%">
  <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="57" result="n"/>
  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -18 13.4" result="holes"/>
@@ -543,19 +570,19 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
       <div class="nm-gruppe">
         <p class="nm-etikett">Nøttanrop</p>
         <ul class="nm-liste">
-          <li><a class="nm-lenke" href="/om-oss">Om oss</a></li>
-          <li><a class="nm-lenke" href="/forhandlere">Forhandlere</a></li>
-          <li><a class="nm-lenke" href="/samarbeid">Samarbeid</a></li>
-          <li><a class="nm-lenke" href="/presse">Presse</a></li>
-          <li><a class="nm-lenke" href="/investor-b2b">Investor og B2B</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/om-oss">Om oss</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/forhandlere">Forhandlere</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/samarbeid">Samarbeid</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/presse">Presse</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/investor-b2b">Investor og B2B</a></li>
         </ul>
       </div>
       <div class="nm-gruppe">
         <p class="nm-etikett">Praktisk</p>
         <ul class="nm-liste">
-          <li><a class="nm-lenke" href="/faq">Spørsmål og svar</a></li>
-          <li><a class="nm-lenke" href="/allergeninformasjon">Allergener</a></li>
-          <li><a class="nm-lenke" href="/kontakt-oss">Kontakt oss</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/faq">Spørsmål og svar</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/allergeninformasjon">Allergener</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/kontakt-oss">Kontakt oss</a></li>
         </ul>
       </div>
     </div>
@@ -608,6 +635,20 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
       <a href="/personvernerklaering">Personvern</a>
       <a href="/cookies">Informasjonskapsler</a>
     </div>
+  </div>
+  <aside class="nm-kort" aria-hidden="true" hidden>
+    <img class="nm-kort_bilde" alt="">
+    <p class="nm-kort_navn"></p>
+    <p class="nm-kort_linje"></p>
+    <p class="nm-kort_pris"></p>
+  </aside>
+
+  <!-- the printed scene; pictures get their src from the build later, the beam starts at .nm-lampe -->
+  <div class="nm-scene" aria-hidden="true">
+    <img class="nm-land" alt="">
+    <div class="nm-fyr"><img alt=""><span class="nm-lampe"></span></div>
+    <img class="nm-skrike" alt="">
+    <canvas class="nm-lys"></canvas>
   </div>
 </div>
 

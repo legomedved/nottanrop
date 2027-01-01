@@ -1,6 +1,7 @@
 // Playwright checks for the fullscreen menu, run against prototype/meny.html.
-// Build first: node tools/meny-bygg.js. Then: npm run test:meny
+// Run: npm run test:meny (builds first)
 // Menu source comes from c625710801ebd6e407c664ae0e8a7b0ffa6f6f75, the commit staging loads.
+const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
@@ -21,6 +22,12 @@ async function apne(page) {
 }
 
 async function kjor(page) {
+  // markup: six jars, info card, scene, no typed prices
+  const h = await page.$$eval("#nm-meny .nm-glass a", a => a.map(x => x.getAttribute("data-handle")));
+  sjekk("seks glass", JSON.stringify(h) === JSON.stringify(["mandelykke", "cashewdrom", "sunntella", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"]), JSON.stringify(h));
+  sjekk("kort skjult for skjermleser", await page.$$eval(".nm-kort", k => k.length === 1 && k[0].getAttribute("aria-hidden") === "true"));
+  sjekk("scene er pynt", await page.$$eval(".nm-scene", s => s.length === 1 && s[0].getAttribute("aria-hidden") === "true" && [...s[0].querySelectorAll("img")].every(i => i.alt === "")));
+  sjekk("ingen tastet pris", !/\d+\s*kr/.test(fs.readFileSync(path.join(__dirname, "../webflow/meny/meny.html"), "utf8")));
   // dialog behaviour that must not change
   await apne(page);
   sjekk("dialog", await page.$eval("#nm-meny", m => m.getAttribute("role") === "dialog" && m.getAttribute("aria-modal") === "true"));
@@ -30,11 +37,12 @@ async function kjor(page) {
   await apne(page);
   // checked after every step: without the trap, Tab wraps round the page and can end up inside again
   let ute = 0;
-  for (let i = 0; i < 40; i++) {
+  const trykk = await page.$$eval("#nm-meny a, #nm-meny button", e => e.length) + 5; // once round and a bit
+  for (let i = 0; i < trykk; i++) {
     await page.keyboard.press("Tab");
     if (!await page.evaluate(() => !!document.activeElement.closest("#nm-meny"))) ute++;
   }
-  sjekk("fokusfelle", !ute, `fokus utenfor menyen ${ute} av 40 ganger`);
+  sjekk("fokusfelle", !ute, `fokus utenfor menyen ${ute} av ${trykk} ganger`);
   sjekk("ingen sidescroll", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   // the menu is a fixed layer with its own scroll, so the page width alone does not see it
   const bredde = await page.$eval("#nm-meny", m => [m.scrollWidth, m.clientWidth]);
