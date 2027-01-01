@@ -98,6 +98,30 @@ async function menuContrast(p) {
     });
   }, [parts, before, behind]);
 }
+// the weakest spot behind every line of text in an element, its own shadows left out
+async function textContrast(p, root) {
+  const style = await p.addStyleTag({ content: root + " * { text-shadow: none !important; transition: none !important; } " + root + " > * { opacity: 0 !important; }" });
+  const shot = (await p.screenshot()).toString("base64");
+  await style.evaluate((e) => e.remove());
+  return p.evaluate(async ([root, s]) => {
+    const i = new Image(); i.src = "data:image/png;base64," + s; await i.decode();
+    const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0);
+    const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const out = [], walk = document.createTreeWalker(document.querySelector(root), NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const n = walk.currentNode; if (!n.data.trim()) continue;
+      const g = document.createRange(); g.selectNodeContents(n);
+      const cs = getComputedStyle(n.parentElement), ink = lum(cs.color.match(/[\d.]+/g).slice(0, 3).map(Number)); let worst = null;
+      for (const r of g.getClientRects()) for (let l = r.left; l + 28 <= r.right && r.bottom <= innerHeight; l += 14) {
+        const d = x.getImageData(l, r.top, 28, r.height).data, m = [0, 0, 0];
+        for (let j = 0; j < d.length; j += 4) for (let k = 0; k < 3; k++) m[k] += d[j + k] / (d.length / 4);
+        const b = lum(m), v = (Math.max(ink, b) + 0.05) / (Math.min(ink, b) + 0.05); if (worst === null || v < worst) worst = v;
+      }
+      out.push([n.data.trim().slice(0, 24), worst && Math.round(worst * 100) / 100]);
+    }
+    return out;
+  }, [root, shot]);
+}
 // text needs 4.5:1; the logo and the menu lines are graphics, 3:1
 async function checkMenu(p, name, widths) {
   for (const width of widths) {
@@ -161,6 +185,11 @@ const PAGES = {
   },
   ...Object.fromEntries(["cookies", "personvernerklaering", "angrerett", "tilgjengelighet", "kjopsvilkar"].map((slug) => ["/" + slug, async (p) => {
     await checkMenu(p, "Legal page " + slug, [1440, 390]);
+    for (const width of [1440, 390]) {
+      await p.setViewportSize({ width, height: 900 }); await p.waitForTimeout(300);
+      const all = await textContrast(p, ".legal_hero"), weak = all.filter(([, c]) => !(c >= 4.5));
+      check("Legal page " + slug + ": the text at the top reads at " + width + " px", all.length >= 2 && weak.length === 0, weak.length ? weak : all);
+    }
     // the menu script sometimes looks before the link colour is there, and never sets its mark: the logo stayed brown on brown
     await p.evaluate(() => document.documentElement.classList.remove("nan-meny-lys"));
     await checkMenu(p, "Legal page " + slug + " without the script's mark", [1440, 390]);

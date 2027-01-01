@@ -348,6 +348,9 @@ body:has(.nut_page) .nav-main_link:hover { background-color: rgba(251, 247, 243,
 :root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav_component { background-image: linear-gradient(180deg, rgba(36, 23, 11, .66), rgba(36, 23, 11, .5) 68%, rgba(36, 23, 11, 0)); }
 :root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav-main_link:hover { background-color: rgba(251, 247, 243, .16); }
 :root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) :is(.nav-main_brand-link, .nav-dropdown_icon-wrapper) img { filter: none !important; }
+/* Cookies, the palest of the legal pages: 36 % white in the brown left its cream text at 3.6-3.9:1. At 27 % all of it reads (4.6:1),
+   and it is still the palest. The step moves the whole world, so the page's top and its foot keep the same brown. */
+html .page_wrapper.verden-praktisk.trinn-3 { --_verdenstrinn---lys: 27%; }
 .nut_article > .nut_rich:has(+ .nut_rich) > :last-child { margin-bottom: 0; }
 /* Kontakt form: placeholders were darker than typed text, so the form looked filled in */
 .section-kontakt-skjema_col .w-input::placeholder { color: rgba(67, 18, 13, .45); }
