@@ -327,6 +327,11 @@ body:has(.nut_page) .nav-main_link:hover { background-color: rgba(251, 247, 243,
 :is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_link:hover { background-color: rgba(251, 247, 243, .16); }
 :is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]):not(.nan-scrolled) .nav-main_hamburger-line { background-color: #FBF7F3 !important; }
 :is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_brand-link img { filter: none !important; }
+/* the legal pages, the menu: cream like their titles, but on the pale veil (2.2:1 on Cookies, 4.1:1 on Kjøpsvilkår).
+   The same dark veil, in their own brown. And the arrow at Ressurser as drawn: it was washed to a white blob. */
+:root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav_component { background-image: linear-gradient(180deg, rgba(36, 23, 11, .66), rgba(36, 23, 11, .5) 68%, rgba(36, 23, 11, 0)); }
+:root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav-main_link:hover { background-color: rgba(251, 247, 243, .16); }
+:root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav-dropdown_icon-wrapper img { filter: none !important; }
 .nut_article > .nut_rich:has(+ .nut_rich) > :last-child { margin-bottom: 0; }
 /* Kontakt form: placeholders were darker than typed text, so the form looked filled in */
 .section-kontakt-skjema_col .w-input::placeholder { color: rgba(67, 18, 13, .45); }

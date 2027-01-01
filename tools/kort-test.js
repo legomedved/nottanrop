@@ -1,5 +1,5 @@
 /* Checks for the cards on nottanrop.no: one key ink, one corner shape per row, readable numbers, no fake bold.
-   Also the menu on the page tops where it has to change ink: the nut pages, Nøtteverden, the night sky note.
+   Also the menu on the page tops where it has to change ink: the nut pages, Nøtteverden, the night sky note, the legal pages.
    Opens the live pages in a test browser and swaps in this repo's files (and their integrity
    hashes), so a fix can be proved before anything is published. Nothing is sent to the site.
    Run: node tools/kort-test.js          (this repo's files)
@@ -159,6 +159,11 @@ const PAGES = {
     await p.addStyleTag({ content: ".fn-hero-img { visibility: hidden !important; }" });
     await checkMenu(p, "Night sky note, picture not there yet", [1440, 390]);
   },
+  ...Object.fromEntries(["cookies", "personvernerklaering", "angrerett", "tilgjengelighet", "kjopsvilkar"].map((slug) => ["/" + slug, async (p) => {
+    await checkMenu(p, "Legal page " + slug, [1440, 390]);
+    const arrow = await p.evaluate(() => getComputedStyle(document.querySelector(".nav-dropdown_icon-wrapper img")).filter);
+    check("Legal page " + slug + ": the arrow at Ressurser is drawn, not a white blob", arrow === "none", arrow);
+  }])),
   "/produkt/cashewdrom": async (p) => {
     const n = await styles(p, ".produkt-moment_n", "color");
     check("Tre øyeblikk: numbers in key ink on pale aqua", same(n, INK), uniq(n));
