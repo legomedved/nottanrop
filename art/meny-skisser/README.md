@@ -9,3 +9,10 @@ The scripts expect the art next to them (names as in the code): the shouting jay
 (commit b6214084), `art/nye-glass/src/logo-mark.png` as `mark.png`; `mini-*` are the jars at a third of the size, `p-*` are crops of the pages' share pictures without their text card.
 
 Prices, taglines and page lines were read from staging on 1 Jan 2027 and are typed into the sketch. The real menu must not carry typed prices that can go stale.
+
+## Fagerstrand (sketch E)
+
+`fagerstrand.js` + `b4.css` + `land.svg`: the lighthouse sketch redrawn on the real view from the beach at Fagerstrand.
+`land.svg` is computed, not drawn by hand: `pano.py` reads Kartverket's height data (ws.geonorge.no) along sight lines
+from the beach (59.73243 N, 10.59198 E, eye 4 m, bearings 183–263°), `svg.py` turns the skyline into four distance bands.
+Heights are stretched 1.5×. The lantern's look is a guess; its size (about 3.5 m on a 12 m round head) is from the same data.
