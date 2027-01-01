@@ -41,3 +41,7 @@ The globe card (Lego, 1 Jan 2027: no dark spot, the nøtteskrike and the glow; �
 the Nøtteverden globe on the sunlit edge only, print dots in the shade, and the canonical jay calling from her pine branch
 (`skrike/nan-ill-notteskrike-roper.webp`, from Magnific ks8vdVt16B, mirrored, light print pass). A tapped ingredient makes her call and
 travels home along its thread; with reduced motion she sits still. The globe was egg-shaped: `.side>div` padded it.
+
+The kitchen card «Hva gjør jeg med glasset?» (Lego, 1 Jan 2027: «Build it on staging», warm paper and the glow instead of aqua): the
+real 3D jar in two layers (`aapen/<jar>-{krukke,lokk}`, `node tools/kort-aapen.js`), the lid comes off and the recipe rises out of the jar.
+Neck, thread and spoon swirl are drawn without a photo of an open jar. The webp files are small fallbacks for browsers without avif.

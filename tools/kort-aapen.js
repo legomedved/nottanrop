@@ -1,7 +1,9 @@
 /* The jar that opens on the card «Hva gjør jeg med glasset?» (/produkter): the same 3D jar in two layers on one canvas, the open jar
    (neck, rim, the filling with one turn of a spoon) and its lid. node tools/kort-aapen.js [<jar> …] → webflow/produkter-v3/aapen/. */
 const { chromium } = require("playwright"), fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), { execFileSync } = require("child_process");
-const R = path.join(__dirname, ".."), T = fs.mkdtempSync(path.join(os.tmpdir(), "aapen-")), DIST = process.env.DIST || "/dist/glass3d.min.js";
+const R = path.join(__dirname, ".."), T = fs.mkdtempSync(path.join(os.tmpdir(), "aapen-"));
+// its own fresh build of src/glass3d.js: dist/ belongs to the product pages and carries their fingerprint
+execFileSync("npx", ["esbuild", "src/glass3d.js", "--bundle", "--minify", "--format=iife", "--target=es2020", "--outfile=" + path.join(T, "g.js")], { cwd: R, stdio: "ignore" });
 const V = process.argv.slice(2).length ? process.argv.slice(2) : ["mandelykke", "sunntella", "cashewdrom", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"];
 const GULL = { cashewdrom: [.33, .64, .49, .59], "cashewdrom-med-jordbaer": [.325, .645, .455, .55], "cashewdrom-med-matcha": [.325, .645, .455, .55] };
 const FAST = `import sys;from PIL import Image;import numpy as np
@@ -12,9 +14,9 @@ k,l=[Image.open(f).convert('RGBA') for f in sys.argv[1:3]];a=k.copy();a.alpha_co
 for m,n in((k,'krukke'),(l,'lokk')):
     m=m.crop(b);m=m.resize((int(sys.argv[4]),round(int(sys.argv[4])*m.height/m.width)),1)
     if n=='lokk':m=m.crop((0,0,m.width,l.crop(b).getbbox()[3]*m.height//(b[3]-b[1])+2))
-    m.save(f'{sys.argv[3]}-{n}.avif',quality=46);m.save(f'{sys.argv[3]}-{n}.webp',quality=50,alpha_quality=55,method=6);print(sys.argv[3].split('/')[-1],n,m.size)`;
+    m.save(f'{sys.argv[3]}-{n}.avif',quality=46);m.resize((300,round(300*m.height/m.width)),1).save(f'{sys.argv[3]}-{n}.webp',quality=45,alpha_quality=50,method=6);print(sys.argv[3].split('/')[-1],n,m.size)`;
 (async () => {
-  const srv = http.createServer((q, r) => { if (q.url === "/") { r.setHeader("content-type", "text/html"); return r.end("<body style='margin:0'><canvas id=c style='display:block;width:600px;height:800px'></canvas>"); } const f = q.url.startsWith("/t/") ? path.join(T, q.url.slice(3)) : q.url === "/d" ? path.resolve(R, "." + DIST) : path.join(R, q.url); const g = q.url === "/d" && process.env.DIST ? DIST : f; fs.existsSync(g) ? fs.createReadStream(g).pipe(r) : (r.writeHead(404), r.end()); });
+  const srv = http.createServer((q, r) => { if (q.url === "/") { r.setHeader("content-type", "text/html"); return r.end("<body style='margin:0'><canvas id=c style='display:block;width:600px;height:800px'></canvas>"); } const f = q.url.startsWith("/t/") ? path.join(T, q.url.slice(3)) : q.url === "/d" ? path.join(T, "g.js") : path.join(R, q.url); fs.existsSync(f) ? fs.createReadStream(f).pipe(r) : (r.writeHead(404), r.end()); });
   await new Promise((k) => srv.listen(0, k)); fs.mkdirSync(path.join(R, "webflow/produkter-v3/aapen"), { recursive: true });
   const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   for (const s of V) {
