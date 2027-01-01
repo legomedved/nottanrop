@@ -298,6 +298,16 @@ html .fh-region::before { box-sizing: border-box; }
 /* Nøtteverden entries: where one rich-text block ends and the next begins, 137 px instead of 48 */
 html .nut_page .nut_article > .nut_rich + .nut_rich > h2:first-child { margin-top: 0 !important; }
 .nut_article > .nut_rich:has(+ .nut_rich) { margin-bottom: -.5rem; }
+/* Nøtteverden entries, the menu: the page is dark teal, so the site turned the menu cream (meny-blekk.js, nanfix4).
+   But the nav lays a pale veil over that teal, and on the veil cream fell to 2.8:1. Key ink holds 5:1 there, the
+   usual menu brown only 3.7:1. Same set as the product heroes: key ink links, brown logo, the nut with its arrow.
+   :root and both :not() are there to outrank the cream rules, which are !important too. */
+:root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) :is(.nav-main_link, .nav-link_dropdown-text) { color: #1B1108 !important; }
+:root:not(.nt-js):not([data-nan-meny]):not(.nan-scrolled) body:has(.nut_page) .nav-main_hamburger-line { background-color: #1B1108 !important; }
+:root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) .nav-main_brand-link img { filter: brightness(0) invert(11%) sepia(38%) saturate(1900%) hue-rotate(352deg) !important; }
+:root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) .nav-dropdown_icon-wrapper img { filter: none !important; }
+/* hover: the template's grey box darkens the ground under dark letters (4.0:1); a paper wash lifts it instead (7.7:1) */
+body:has(.nut_page) .nav-main_link:hover { background-color: rgba(251, 247, 243, .3); }
 .nut_article > .nut_rich:has(+ .nut_rich) > :last-child { margin-bottom: 0; }
 /* Kontakt form: placeholders were darker than typed text, so the form looked filled in */
 .section-kontakt-skjema_col .w-input::placeholder { color: rgba(67, 18, 13, .45); }

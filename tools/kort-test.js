@@ -1,5 +1,6 @@
 /* Checks for the cards on nottanrop.no: one key ink, one corner shape per row, readable numbers, no fake bold.
-   Opens the live pages in a test browser and swaps in this repo's card files (and their integrity
+   Also the menu on the nut pages: readable on the veil behind it.
+   Opens the live pages in a test browser and swaps in this repo's files (and their integrity
    hashes), so a fix can be proved before anything is published. Nothing is sent to the site.
    Run: node tools/kort-test.js          (this repo's files)
         node tools/kort-test.js --live   (what the site runs now)
@@ -9,7 +10,7 @@ const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, ".."), LIVE = process.argv.includes("--live");
 const BASE = process.env.BASE || "https://www.nottanrop.no";
-const FILES = ["webflow/butikk/handlekurv.js", "webflow/kort/kort.css", "webflow/site/handverk.css", "webflow/site/lansering.js"];
+const FILES = ["webflow/butikk/handlekurv.js", "webflow/kort/kort.css", "webflow/site/handverk.css", "webflow/site/lansering.js", "webflow/site/responsiv.css"];
 const INK = "rgb(27, 17, 8)";
 
 /* serve the local files in place of the pinned ones, and give the script tags the matching hash */
@@ -70,6 +71,32 @@ async function heavierThanMedium(p, style) {
   return off;
 }
 
+/* contrast of each menu part against what is really painted behind it (page colour, grain and the nav's pale veil).
+   Links and the three menu lines: their own colour. The logo is a picture: its strongest 3 % of pixels. */
+async function menuContrast(p) {
+  const parts = ".nav-main_link, .nav-link_dropdown-text, .nav-main_hamburger-line, .nav-main_brand-link img";
+  const clip = { x: 0, y: 0, width: p.viewportSize().width, height: 200 };
+  const shot = async () => (await p.screenshot({ clip })).toString("base64");
+  const before = await shot();
+  const hide = await p.addStyleTag({ content: ":is(" + parts + "){opacity:0!important;transition:none!important}" });
+  const behind = await shot();
+  await hide.evaluate((e) => e.remove());
+  return p.evaluate(async ([parts, a, b]) => {
+    const load = async (s) => { const i = new Image(); i.src = "data:image/png;base64," + s; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x; };
+    const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+    const mean = (l) => [0, 1, 2].map((k) => l.reduce((n, q) => n + q[k], 0) / l.length);
+    const px = (x, r) => { const d = x.getImageData(r.left, r.top - 2, Math.max(1, r.width), Math.max(4, r.height + 4)).data, o = []; for (let i = 0; i < d.length; i += 4) o.push([d[i], d[i + 1], d[i + 2]]); return o; };
+    const front = await load(a), back = await load(b);
+    return [...document.querySelectorAll(parts)].filter((e) => e.offsetHeight && e.getBoundingClientRect().bottom < 200).map((e) => {
+      const r = e.getBoundingClientRect(), s = getComputedStyle(e), ground = lum(mean(px(back, r)));
+      let ink;
+      if (e.tagName === "IMG") { const l = px(front, r).sort((m, n) => Math.abs(lum(n) - ground) - Math.abs(lum(m) - ground)); ink = lum(mean(l.slice(0, Math.ceil(l.length * 0.03)))); }
+      else ink = lum((e.matches(".nav-main_hamburger-line") ? s.backgroundColor : s.color).match(/[\d.]+/g).slice(0, 3).map(Number));
+      return [e.tagName === "IMG" ? "logo" : e.textContent.trim() || "menu line", Math.round((Math.max(ink, ground) + 0.05) / (Math.min(ink, ground) + 0.05) * 100) / 100];
+    });
+  }, [parts, before, behind]);
+}
+
 const PAGES = {
   "/faq": async (p) => {
     const s = ".faq-card_heading-block";
@@ -111,6 +138,12 @@ const PAGES = {
     // the spreadability score is drawn as dots; its digit is hidden with font-size 0 and must stay hidden
     const size = await p.evaluate(() => [...document.querySelectorAll(".legal_fact-value[data-smor]")].map((e) => getComputedStyle(e).fontSize));
     check("Nut page: the digit behind the score dots stays hidden", same(size, "0px"), size);
+    // text needs 4.5:1; the logo and the menu lines are graphics, 3:1
+    for (const width of [1440, 390]) {
+      await p.setViewportSize({ width, height: 900 }); await p.waitForTimeout(400);
+      const weak = (await menuContrast(p)).filter(([n, c]) => c < (/^(logo|menu line)$/.test(n) ? 3 : 4.5));
+      check("Nut page: menu reads on its veil at " + width + " px", weak.length === 0, weak);
+    }
   },
   "/produkt/cashewdrom": async (p) => {
     const n = await styles(p, ".produkt-moment_n", "color");
