@@ -106,32 +106,37 @@ def land():
     S.render('land.png')
 
 def fyr():
-    S=Sheet(-130,-24,780,452,4,3.5); X,Y=S.X,S.Y; G=289
+    S=Sheet(-130,-24,580,452,4,3.5); X,Y=S.X,S.Y; G=289
     el=lambda cx,cy,rx,ry,t:(cx+rx*math.cos(math.radians(t)),cy+ry*math.sin(math.radians(t)))
     cx,cy,rx,ry,H=100,302,172,46,40
     grad=lambda a,b,lo,hi:np.clip(lo+(X-a)/(b-a)*(hi-lo),min(lo,hi),max(lo,hi))
     # breakwater running off to the right: rubble in key tint, bushes in green
-    # the molo: gravel path on top, bushes and a chain on the far side, rubble down to the water
-    for i,(bxx,byy,r) in enumerate(((268,284,15),(300,276,20),(338,272,22),(372,272,17),(410,266,22),(442,266,18),(486,258,20),(520,256,16),(566,250,22),(610,246,18))):
-        bb=S.ell(bxx,byy,r,r*.7); S.put(bb,{'matcha':1,'brown':np.clip(.12+((X-bxx)/r+(Y-byy)/r)*.38,0,.75)})
-    path=S.poly([(226,298),(650,249),(650,273),(236,322)]); S.put(path,{'aqua':np.clip((Y-(298-(X-226)*.116))/24,0,1)*.7})
+    # the molo: runs from the pier head back towards the shore, narrowing with distance
+    A_=(226,298); B_=(452,214); far=lambda t:(A_[0]+(B_[0]-A_[0])*t,A_[1]+(B_[1]-A_[1])*t); sc_=lambda t:1-.58*t
+    for t in np.linspace(.16,1,9):
+        x,y=far(t); r=rng.uniform(15,22)*sc_(t); bb=S.ell(x,y-r*.45,r,r*.7); S.put(bb,{'matcha':1,'brown':np.clip(.12+((X-x)/r+(Y-y+r*.45)/r)*.38,0,.75)})
+    near=lambda t:(far(t)[0]+10*sc_(t),far(t)[1]+24*sc_(t)); low=lambda t:(near(t)[0]+4*sc_(t),near(t)[1]+58*sc_(t))
+    T=np.linspace(0,1,12)
+    path=S.poly([far(t) for t in T]+[near(t) for t in T[::-1]]); S.put(path,{'aqua':.35})
     def grit2(dr):
-        for _ in range(800):
-            x=rng.uniform(230,650); y=rng.uniform(272,322); dr.ellipse(S.pt([(x-.9,y-.6)])[0]+S.pt([(x+.9,y+.6)])[0],fill=255)
+        for _ in range(420):
+            t=rng.uniform(0,1); u=rng.uniform(0,1); x=far(t)[0]*(1-u)+near(t)[0]*u; y=far(t)[1]*(1-u)+near(t)[1]*u; dr.ellipse(S.pt([(x-.9,y-.6)])[0]+S.pt([(x+.9,y+.6)])[0],fill=255)
     S.over(S.mask(grit2)*path,'brown',.55)
-    mp=[(x,300-(x-226)*.116-2) for x in range(262,651,32)]
-    for i,(x,y) in enumerate(mp):
-        if i<len(mp)-1:
-            q=mp[i+1]; pts=[((1-u)*x+u*q[0],(1-u)*(y-15)+u*(q[1]-15)+18*u*(1-u)) for u in np.linspace(0,1,13)]
-            for j in range(12): S.put(S.line([pts[j],pts[j+1]],2.8*(1 if j%2 else .5),False),{'brown':1})
-        S.put(S.poly([(x-2,y),(x-2,y-20),(x+2,y-20),(x+2,y)]),{'brown':1}); S.put(S.ell(x,y-23,3.3,3.3),{'brown':1})
-    bw=S.poly([(236,322),(650,273),(650,330),(240,380)]); S.put(bw,{'brown':.34,'aqua':1})
+    mt=np.linspace(.14,1,8)
+    for i,t in enumerate(mt):
+        x,y=far(t); y+=2; k=sc_(t)
+        if i<len(mt)-1:
+            q=far(mt[i+1]); k2=sc_(mt[i+1]); pts=[((1-u)*x+u*q[0],(1-u)*(y-15*k)+u*(q[1]+2-15*k2)+16*k*u*(1-u)) for u in np.linspace(0,1,13)]
+            for j in range(12): S.put(S.line([pts[j],pts[j+1]],2.8*k*(1 if j%2 else .5),False),{'brown':1})
+        S.put(S.poly([(x-2*k,y),(x-2*k,y-20*k),(x+2*k,y-20*k),(x+2*k,y)]),{'brown':1}); S.put(S.ell(x,y-23*k,3.3*k,3.3*k),{'brown':1})
+    bw=S.poly([near(t) for t in T]+[low(t) for t in T[::-1]]); S.put(bw,{'brown':.34,'aqua':1})
     def stones(dr):
-        for i in range(32):
-            x=238+(i%16)*26+rng.uniform(-5,5); y=322-(i%16)*3.0+(i//16)*25+rng.uniform(-3,4); w=rng.uniform(26,38); h=rng.uniform(14,21)
-            dr.polygon(S.pt([(x,y+h*.3),(x+w*.45,y-h*.35),(x+w,y),(x+w*.85,y+h*.6),(x+w*.12,y+h*.7)]),fill=255)
-    st=S.mask(stones)*bw; S.put(st,{'aqua':np.clip((X-236)/800,0,.5)}); S.over(np.roll(st,(12,5),(0,1))*bw*(1-st),'brown',1)
-    S.over(S.line([(236,322),(650,273)],2.2,False),'brown',1)
+        for t in np.linspace(.02,.98,13):
+            for row in (0,1):
+                k=sc_(t); x,y=near(t); x+=rng.uniform(-4,4)*k; y+=(4+row*25+rng.uniform(-3,3))*k; w=rng.uniform(22,34)*k; h=rng.uniform(13,20)*k
+                dr.polygon(S.pt([(x,y+h*.3),(x+w*.45,y-h*.2),(x+w,y+h*.1),(x+w*.85,y+h*.7),(x+w*.12,y+h*.8)]),fill=255)
+    st=S.mask(stones)*bw; S.put(st,{'aqua':.3}); S.over(np.roll(st,(10,4),(0,1))*bw*(1-st),'brown',1)
+    S.over(S.line([near(t) for t in T],2.0,False),'brown',1)
     # pier head: dark stone drum, joints knocked out to a lighter tint
     wall=S.poly([el(cx,cy,rx,ry,t) for t in range(180,-1,-4)]+[el(cx,cy+H,rx,ry,t) for t in range(0,181,4)])
     S.put(wall,{'brown':1})
