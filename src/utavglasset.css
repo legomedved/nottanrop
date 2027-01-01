@@ -1,0 +1,35 @@
+/* «Ut av glasset» (src/utavglasset.js). Colours and fonts come from .pv3; ink and paper are repeated here as a fallback. */
+.pv3-ut.uag-paa{--uag-blekk:#1B1108;--uag-papir:#FBF7F3;height:calc(var(--uag-h,420)*1vh)}
+.pv3-ut.uag-paa>.ut-scene{display:none}
+.uag-scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--uag-papir)}
+.uag-rom{position:absolute;overflow:visible}
+.pv3-ut .uag-rom>*{position:absolute;display:block;max-width:none;margin:0}
+.uag-rom img{object-fit:fill;user-select:none;pointer-events:none}
+.uag-helt{transform:translate(-46%,190%) rotate(-16deg);transition:transform .5s ease-in}
+.uag-skrike{transform:translate(190%,-60%) rotate(10deg);transition:transform .5s ease-in}
+.uag-ute .uag-helt{transform:none;transition:transform 1.25s cubic-bezier(.16,.84,.3,1) .1s}
+.uag-ute .uag-skrike{transform:none;transition:transform 1.5s cubic-bezier(.2,.8,.3,1) .5s}
+.uag-bank{appearance:none;border:0;padding:0;background:none;color:var(--uag-blekk);cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.pv3-ut .uag-rom>.uag-bank[hidden]{display:none}
+.uag-lapp{position:absolute;transform:translate(-50%,0) rotate(-2deg);padding:.85em 1.15em;border:2.5px solid var(--uag-blekk);border-radius:999px;background:var(--uag-papir);box-shadow:4px 5px 0 var(--uag-blekk);font:700 max(16px,1rem)/1 var(--body,"DM Sans",sans-serif);white-space:nowrap;transition:transform .15s}
+.uag-bank:hover .uag-lapp{transform:translate(-50%,2px) rotate(-2deg)}
+.uag-bank:focus{outline:none}
+.uag-bank:focus-visible .uag-lapp{outline:3px solid var(--uag-blekk);outline-offset:4px}
+.uag-foran{position:absolute;inset:0;background:var(--uag-papir);pointer-events:none;--uag-s:max(44px,6.4vmin)}
+.pv3-ut .uag-foran>:is(.uag-glass,.uag-lerret,.uag-gront){position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.uag-glass{object-fit:contain}
+.uag-gront{background:var(--uag-gronn,rgb(114,122,54))}
+.uag-prikker{--uag-p:radial-gradient(circle at center,#000 calc(var(--uag-r)*var(--uag-s) - .6px),transparent calc(var(--uag-r)*var(--uag-s) + .6px));-webkit-mask:var(--uag-p) 0 0/var(--uag-s) var(--uag-s),var(--uag-p) calc(var(--uag-s)/2) calc(var(--uag-s)/2)/var(--uag-s) var(--uag-s);mask:var(--uag-p) 0 0/var(--uag-s) var(--uag-s),var(--uag-p) calc(var(--uag-s)/2) calc(var(--uag-s)/2)/var(--uag-s) var(--uag-s)}
+.uag-start{position:absolute;left:0;right:0;bottom:clamp(1.4rem,7vh,4rem);margin:0;text-align:center;font:500 max(13px,.8rem)/1 var(--mono,"Space Mono",monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--uag-blekk);opacity:var(--uag-start,1)}
+.pv3-ut .uag-scene .ut-tekst{left:auto;right:max(20px,4.2vw);bottom:clamp(1rem,5vh,3rem);max-width:min(28rem,46vw);opacity:0;transform:translateY(28px);transition:opacity .25s,transform .25s;pointer-events:none}
+.pv3-ut .uag-scene.uag-kort .ut-tekst{opacity:1;transform:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.3,1.2);pointer-events:auto}
+.pv3-ut .uag-scene>.ut-bilde img{transform:none}
+@media (orientation:portrait){.pv3-ut .uag-scene .ut-tekst{max-width:min(28rem,54vw)}}
+@media (orientation:portrait) and (max-width:600px){.pv3-ut .uag-scene .ut-tekst{left:20px;right:20px;bottom:1rem;max-width:none;padding:1rem 1.1rem 1.15rem}}
+/* reduced motion: one still, the words under it */
+.pv3-ut.uag-stille{height:auto}
+.uag-stille .uag-scene{position:relative;height:auto;overflow:visible}
+.uag-stille .uag-rom{position:relative}
+.pv3-ut.uag-stille .uag-rom>.uag-vegg{display:none}
+.uag-stille .uag-helt,.uag-stille .uag-skrike{transition:none}
+.pv3-ut.uag-stille .uag-scene .ut-tekst{position:static;max-width:28rem;margin:1rem max(20px,4.2vw);transition:none}

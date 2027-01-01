@@ -14,6 +14,8 @@ test("the lid is off and out of the way before we dive", () => { for (let p = 0;
 test("past the page's ends nothing breaks", () => { assert.deepEqual(scene(-3), scene(0)); assert.deepEqual(scene(9), scene(1)); });
 test("the room has time to stand whole before scroll brings the wall down", () => assert.ok((SLAG.aapne - SLAG.prikk[1]) * (LENGDE.bred - 100) >= 40));
 
+test("scrolling back, the wall is built while the room can still be seen", () => { assert.ok(SLAG.bygg < SLAG.prikk[1] && scene(SLAG.bygg).prikk > .9); });
+
 // --- the wall's will
 const til = (v, p, sek = 0) => { v.rull(p); if (sek) v.steg(sek); return v; };
 test("a knock opens the wall in about two seconds", () => { const v = til(lagVegg(), .75); v.bank({ x: 1, y: 1 }); v.steg(1); assert.ok(v.t > .3 && v.t < .7, "t " + v.t); v.steg(1.2); assert.equal(v.t, 1); });
@@ -25,15 +27,15 @@ test("straks() sets the state without playing it", () => { const v = lagVegg(); 
 test("no knock while the room is not there yet", () => { const v = til(lagVegg(), .4); v.bank({ x: 1, y: 1 }); v.steg(5); assert.equal(v.t, 0); });
 
 // --- the wall in pieces
-import { del, stilling, SKJELV } from "../src/utavglasset/vegg.js";
+import { del, stilling, tegn, SKJELV } from "../src/utavglasset/vegg.js";
 const V = { w: 2400, h: 900, flis: 100, planker: [[0, 700, 2400, 100], [0, 800, 2400, 100]], hyller: [[300, 200, 700, 200]] }, O = { x: 1700, y: 350 };
 // a wall where nothing lines up with the tiles, as a drawn one
 const SKEIV = { w: 1080, h: 733, flis: 92, planker: [[0, 640, 1080, 93]], hyller: [[130, 155, 410, 61]] };
 const hel = { x: 0, y: 0, r: 0, s: 1, f: 0, borte: false }, flyttet = (b, t, o = O, v = V) => { const s = stilling(b, t, o, v); return s.y > 0 || s.r !== 0; };
 const median = (a) => a.sort((x, y) => x - y)[a.length >> 1], forst = (b) => { for (let t = 0; t <= 1; t += .005) if (flyttet(b, t)) return t; return 9; };
 for (const [navn, v] of [["even", V], ["uneven", SKEIV]]) test(`the pieces cover the ${navn} wall exactly once`, () => {
-  const B = del(v); assert.ok(Math.abs(B.reduce((s, b) => s + b.w * b.h, 0) - v.w * v.h) < 1e-6);
-  for (const b of B) assert.ok(b.w > 0 && b.h > 0 && b.x >= 0 && b.y >= 0 && b.x + b.w <= v.w + 1e-9 && b.y + b.h <= v.h + 1e-9);
+  const B = del(v).filter((b) => b.slag !== "hylle"); assert.ok(Math.abs(B.reduce((s, b) => s + b.w * b.h, 0) - v.w * v.h) < 1e-6);
+  for (const b of del(v)) assert.ok(b.w > 0 && b.h > 0 && b.x >= 0 && b.y >= 0 && b.x + b.w <= v.w + 1e-9 && b.y + b.h <= v.h + 1e-9);
   B.forEach((a, i) => B.slice(i + 1).forEach((b) => assert.ok(a.x + a.w <= b.x + 1e-9 || b.x + b.w <= a.x + 1e-9 || a.y + a.h <= b.y + 1e-9 || b.y + b.h <= a.y + 1e-9, a.id + " and " + b.id)));
 });
 test("whole at 0, every piece gone at 1", () => { for (const v of [V, SKEIV]) for (const b of del(v)) { assert.deepEqual(stilling(b, 0, O, v), hel); assert.ok(stilling(b, 1, O, v).borte, b.id); } });
@@ -45,3 +47,10 @@ test("tiles first, then planks, then the shelf", () => { const m = (k) => median
 test("down, never up", () => { for (const b of del(V)) { let y = 0; for (let t = 0; t <= 1; t += .01) { const s = stilling(b, t, O, V); assert.ok(s.y >= y, b.id); y = s.y; } } });
 test("nobody knocked: it starts at the trembling tile", () => { for (const b of del(V).slice(0, 40)) assert.deepEqual(stilling(b, .5, null, V), stilling(b, .5, SKJELV(V), V)); });
 test("the drawing may say which tile trembles", () => assert.deepEqual(SKJELV({ ...V, skjelv: { x: 5, y: 6 } }), { x: 5, y: 6 }));
+test("a shelf hangs in front of the tiles, one piece each", () => { const v = { ...V, hyller: [[300, 200, 700, 200], [1500, 100, 300, 250]] }, B = del(v), h = B.filter((b) => b.slag === "hylle"); assert.deepEqual(h.map((b) => [b.x, b.y, b.w, b.h]), v.hyller); assert.deepEqual(B.slice(-2), h, "drawn last"); assert.ok(B.some((b) => b.slag === "flis" && b.x === 500 && b.y === 300)); });
+test("the drawing: wall and shelf whole at 0; tiles gone but the shelf still hanging at .6; nothing left at 1", () => {
+  const brukt = (t) => { const sett = [], c = new Proxy({}, { get: (_, k) => (k === "drawImage" ? (b, ...a) => sett.push([b.navn, a.length]) : () => {}), set: () => true }); tegn(c, { navn: "vegg", width: 2400, height: 900 }, del(V), t, O, V, [{ navn: "hylle", width: 700, height: 200 }]); return sett; };
+  assert.deepEqual(brukt(0), [["vegg", 4], ["hylle", 4]]);
+  assert.deepEqual(brukt(.55).at(-1), ["hylle", 4], "still hanging where it was");
+  assert.deepEqual(brukt(1), []);
+});

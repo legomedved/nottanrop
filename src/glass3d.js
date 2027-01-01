@@ -183,7 +183,7 @@ function apent(){const{segl,lokk,tipp,dykk}=A,tn=Math.tan(Math.PI/40),asp=cam.as
  const D0=24.2*Math.max(1,.75/asp),Dl=D0*mx(1,asp>1?1.2:1.08,ss(lokk,0,.5)),Dt=mx(Dl,D0*(asp>1?.74:.72),ss(tipp)),Ds=.80*.93*Sk/(tn*Math.hypot(1,asp)),fy=(2.84+dy)*Sk;
  const e=mx(mx(.31,1.13,ss(tipp)),1.5,ss(dykk,0,.8)),D=Dt*Math.pow(Ds/Dt,ss(dykk)*.35+.65*dykk),cy=mx(V.cy-ned,fy,ss(tipp));
  // the lid: two turns up, a low arc, down beside the jar (in front of it where the picture is narrow)
- const hw=Dl*tn*asp,lx=Math.min(2.55,Math.max(.34,hw-1.3)),lz=Math.max(.35,Math.sqrt(Math.max(0,2.5**2-lx*lx))),opp=.5*ss(lokk,0,.52),b=kl((lokk-.46)/.54),bx=ss(b,0,.82);
+ const hw=Dl*tn*asp,lx=Math.min(2.55,Math.max(.34,hw-(asp>1?1.75:1.3))),lz=Math.max(.35,Math.sqrt(Math.max(0,2.5**2-lx*lx))),opp=.5*ss(lokk,0,.52),b=kl((lokk-.46)/.54),bx=ss(b,0,.82);
  const y=(opp+.42*Math.sin(Math.PI*Math.min(1,b*1.15)))*(1-ss(b,.35,1))-yb*ss(b,.35,1);
  Lo.scale.setScalar(Sk);Lo.position.set(lx*bx,y*Sk,lz*bx);Lo.rotation.set(0,0,-.30*Math.sin(Math.PI*b)**2);Lo.rotateY(V.y+spinn);
  G.material.uniforms.ls2.value.set(lx*bx/Sk,lz*bx/Sk,kl(1-(y+yb)/1.5)*ss(b,.1,.5));fyllmat.uniforms.ap.value=ss(dykk);
@@ -191,10 +191,10 @@ function apent(){const{segl,lokk,tipp,dykk}=A,tn=Math.tan(Math.PI/40),asp=cam.as
 function draw(){const a=AP?apent():{D:24.2*V.d*Math.max(1,.75/cam.aspect),cy:V.cy-ned,e:V.e},{D,cy,e}=a;J.rotation.y=V.y;cam.position.set(0,cy+D*Math.sin(e),D*Math.cos(e));cam.lookAt(0,cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();X.set(0,1,0).transformDirection(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.up.value.copy(X));AX.set(0,yt*Sk,0).applyMatrix4(cam.matrixWorldInverse);mats.forEach(m=>m.uniforms.axis.value.copy(AX));if(AP){AX.set(Lo.position.x,Lo.position.y+yt*Sk,Lo.position.z).applyMatrix4(cam.matrixWorldInverse);lokkmats.forEach(m=>m.uniforms.axis.value.copy(AX))}post.uniforms.trykk.value=pr;R.setRenderTarget(rt);R.clear();R.render(S,cam);R.setRenderTarget(null);R.render(PS,PC)}
 new ResizeObserver(()=>dirty=3).observe(cv);
 new IntersectionObserver(l=>{sett=l[l.length-1].isIntersecting;if(sett){dirty=3;if(!gaar){gaar=1;lt=0;requestAnimationFrame(loopF)}}},{rootMargin:'80px'}).observe(cv);let gaar=0;
-function loopF(t){if(!sett||borte){gaar=0;return}const ms=t-lt;lt=t;if(mvd&&ms<400){slow=slow*.9+(ms>30?1:0)*.1;if(slow>.75&&q>.55){q*=.8;slow=0}}size();if(auto){t0=t0||t;const f=(t-t0)/(o.sving*1000);if(f>=1){auto=false;V.ty=0}else V.ty=.5*Math.sin(f*2*Math.PI)*Math.sin(f*Math.PI)}const k=rolig?1:.11;let mv=0;for(const[a,b]of[['y','ty'],['e','te'],['d','td'],['cy','tcy']]){const f=(V[b]-V[a]);mv+=Math.abs(f);V[a]=Math.abs(f)<.0006?V[b]:V[a]+f*k}const f=tpr-pr;mv+=Math.abs(f);pr+=f*(rolig?1:.12);if(auto||mv>0||dirty>0){draw();dirty--;mvd=1}else mvd=0;requestAnimationFrame(loopF)}
+function loopF(t){if(!sett||borte){gaar=0;return}const ms=t-lt;lt=t;if(mvd&&ms<400){slow=slow*.9+(ms>30?1:0)*.1;if(slow>.75&&q>.55){q*=.8;slow=0}}size();if(auto){t0=t0||t;const f=(t-t0)/(o.sving*1000);if(f>=1){auto=false;V.ty=0}else V.ty=.5*Math.sin(f*2*Math.PI)*Math.sin(f*Math.PI)}const k=rolig?1:.11;let mv=0;if(!AP)for(const[a,b]of[['y','ty'],['e','te'],['d','td'],['cy','tcy']]){const f=(V[b]-V[a]);mv+=Math.abs(f);V[a]=Math.abs(f)<.0006?V[b]:V[a]+f*k}const f=tpr-pr;mv+=Math.abs(f);pr+=f*(rolig?1:.12);if(auto||mv>0||dirty>0){draw();dirty--;mvd=1}else mvd=0;requestAnimationFrame(loopF)}
 let borte=false;cv.addEventListener('webglcontextlost',()=>{borte=true;o.skjult&&o.skjult()});
 size();draw();
-if(AP)return{apne:s=>{for(const k in A)if(k in s)A[k]=kl(s[k]);dirty=3},fyll:()=>'rgb('+[0,1,2].map(i=>Math.round(255*mx(F.lys[i],F.mork[i],.4)*[1.02,.99,.93][i])).join(',')+')',bilde:()=>{size();draw();return cv.toDataURL('image/png')}};
+if(AP)return{apne:s=>{for(const k in A)if(k in s){const x=kl(s[k]);if(x!==A[k]){A[k]=x;dirty=3}}},fyll:()=>'rgb('+[0,1,2].map(i=>Math.round(255*mx(F.lys[i],F.mork[i],.4)*[1.02,.99,.93][i])).join(',')+')',bilde:()=>{size();draw();return cv.toDataURL('image/png')}};
 return{til:go,snu:r=>{auto=false;V.ty+=r;dirty=3},trykk:v=>{tpr=v?1:0;dirty=3},bilde:(y,e,d,cy,p=1)=>{auto=false;Object.assign(V,{y,ty:y,e,te:e,d,td:d,cy,tcy:cy});pr=tpr=p;size();draw();return cv.toDataURL('image/png')}};
 })();
 }

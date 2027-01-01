@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- «Ut av glasset», the local preview: today's section and card from pv3.js, and the scene that takes them over.
+     Serve the repository's root and open /prototype/ut-av-glasset.html. The pictures in it are stand-ins (tools/utavglasset-kunst.py). -->
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ut av glasset</title>
+<link rel="stylesheet" href="../webflow/produkter-v3/pv3.css">
+<style>
+html,body{margin:0;background:#FBF7F3;color:#1B1108}
+.rom-over,.rom-under{min-height:170vh;display:grid;align-content:end;justify-items:center;padding:0 20px 12vh;box-sizing:border-box;text-align:center;font:500 1rem/1.5 "DM Sans",system-ui,sans-serif}
+.rom-under{min-height:110vh;align-content:center;padding:0 20px}
+</style>
+<div class="rom-over" data-over></div>
+<section class="pv3 pv3-ut" aria-labelledby="pv3-ut-h"><div class="ut-scene">
+<picture class="ut-bilde"><source media="(max-aspect-ratio:1/1)" sizes="100vw" srcset="../webflow/produkter-v3/verksted/venter-mobil-1080.webp 1080w"><img src="../webflow/produkter-v3/verksted/venter-desktop-1600.webp" width="1600" height="893" loading="lazy" decoding="async" alt="Illustrasjon: nøttemakeren står ved benken på verkstedet og veier opp malte pistasjer. Til høyre løser veggen seg opp i Nøtteverden i skumringen, der et ekorn med kappe fanger en mandel og en nøtteskrike flyr forbi."></picture>
+<div class="ut-tekst"><small>Fra verkstedet</small><h2 id="pv3-ut-h">Ut av glasset</h2><p>Hvert glass blir fylt for hånd her ved benken. Bak veggen venter Nøtteverden.</p><a class="knapp" href="https://nottanrop-staging.webflow.io/notteverden">Gå inn i Nøtteverden →</a></div>
+</div></section>
+<div class="rom-under" data-under></div>
+<script>window.NAN_UT_AV_GLASSET = true</script>
+<script src="../dist/utavglasset.min.js"></script>
+</html>

@@ -13,7 +13,7 @@ export const SLAG = {
   dykk: [.43, .60], // down into the green
   prikk: [.60, .71], // the green breaks into dots, the room is behind it
   aapne: .86, // here the scroll brings the wall down, if nobody has knocked
-  bygg: .60, // above this the wall is built again
+  bygg: .705, // scrolling back above this builds it again, just before the dots close
 };
 const DELER = ["segl", "lokk", "tipp", "dykk", "prikk"];
 const klem = (x) => Math.min(1, Math.max(0, x));

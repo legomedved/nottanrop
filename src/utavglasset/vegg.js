@@ -5,6 +5,7 @@
 
   Vegg  { w, h, flis, planker: [x,y,w,h][], hyller: [x,y,w,h][], skjelv?: {x,y}, ned? }   in the picture's own units;
         ned: the height where a piece is out of sight (behind the counter), the wall's foot unless given
+        a shelf has its own picture and hangs in front of the tiles: for a moment it is all that is left
   Bit   { id, slag: "flis" | "planke" | "hylle", x, y, w, h }
 */
 const SEK = 2.1; // the fall in seconds at its natural pace
@@ -22,10 +23,9 @@ export function del(v) {
   const B = [], ny = (slag, r) => B.push({ id: B.length, slag, x: r[0], y: r[1], w: r[2], h: r[3] });
   // boards: cut into lengths, the joints never above each other
   v.planker.forEach(([x, y, w, h], k) => { let a = x, n = 0; while (a < x + w - 1e-9) { const rest = x + w - a; let l = h * (4.2 + 3.4 * tilf(k * 7 + n, 1)); if (n === 0 && k % 2) l *= .55; if (rest - l < h * 2) l = rest; l = Math.min(l, rest); ny("planke", [a, y, l, h]); a += l; n++; } });
-  v.hyller.forEach((r) => ny("hylle", r));
-  const opptatt = [...v.planker, ...v.hyller];
   for (let y = 0; y < v.h - 1e-9; y += v.flis) for (let x = 0; x < v.w - 1e-9; x += v.flis)
-    opptatt.reduce((r, o) => r.flatMap((q) => minus(q, o)), [[x, y, Math.min(v.flis, v.w - x), Math.min(v.flis, v.h - y)]]).forEach((r) => ny("flis", r));
+    v.planker.reduce((r, o) => r.flatMap((q) => minus(q, o)), [[x, y, Math.min(v.flis, v.w - x), Math.min(v.flis, v.h - y)]]).forEach((r) => ny("flis", r));
+  v.hyller.forEach((r) => ny("hylle", r)); // they hang in front of the tiles, and are drawn last
   return B;
 }
 
@@ -46,11 +46,16 @@ export function stilling(b, t, opphav, v) {
 }
 
 const BLEKK = "#1B1108", PAPIR = "#F5E0C6";
-// bilde: the whole wall as drawn. ctx is scaled to the wall's units. The joints stay whole because standing pieces are never cut out.
-export function tegn(ctx, bilde, biter, t, opphav, v) {
-  ctx.drawImage(bilde, 0, 0, v.w, v.h);
-  if (t <= 0) return;
-  const k = (bilde.naturalWidth || bilde.width) / v.w, kh = (bilde.naturalHeight || bilde.height) / v.h, strek = v.flis * .055, los = [];
+const bredde = (b) => b.naturalWidth || b.width, hoyde = (b) => b.naturalHeight || b.height;
+// bilde: the bare wall as drawn; hyllebilder: one per shelf, in the same order. ctx is scaled to the wall's units.
+// The joints stay whole because standing pieces are never cut out.
+export function tegn(ctx, bilde, biter, t, opphav, v, hyllebilder = []) {
+  const hyller = biter.filter((b) => b.slag === "hylle"), rest = biter.filter((b) => b.slag !== "hylle");
+  if (t < 1) { ctx.drawImage(bilde, 0, 0, v.w, v.h); if (t > 0) fall(ctx, bilde, rest, t, opphav, v); }
+  hyller.forEach((b, i) => { const s = stilling(b, t, opphav, v); if (s.borte || !hyllebilder[i]) return; ctx.save(); ctx.translate(b.x + b.w / 2 + s.x, b.y + b.h / 2 + s.y); ctx.rotate(s.r); ctx.scale(s.s, s.s); ctx.drawImage(hyllebilder[i], -b.w / 2, -b.h / 2, b.w, b.h); ctx.restore(); });
+}
+function fall(ctx, bilde, biter, t, opphav, v) {
+  const k = bredde(bilde) / v.w, kh = hoyde(bilde) / v.h, strek = v.flis * .055, los = [];
   for (const b of biter) { const s = stilling(b, t, opphav, v); if (s.y > 0 || s.borte) los.push([b, s]); else if (s.r) los.push([b, s]); }
   // the hole: an ink edge on what still stands, then nothing
   ctx.strokeStyle = BLEKK; ctx.lineJoin = "round"; ctx.lineWidth = strek * 2;
