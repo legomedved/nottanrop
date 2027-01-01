@@ -131,7 +131,7 @@ const ORIG=[ // from src/notter.json ("vaare" = where OUR raw material comes fro
  ['Mandel','USA','Mandelykke',37,-120.5,'#ff7a2a'],['Hasselnøtt','Tyrkia','Sunntella',40.9,38.4,'#e23c2e'],
  ['Cashew','India','Cashewdrøm',12,76,'#bee6db'],['Kokos','Sri Lanka','Cashewdrøm',7.5,80,'#bee6db'],
  ['Pistasj','Tyrkia','Pistasjel',37.1,37.4,'#b8be6e'],['Kakao','Brasil','Sunntella',-14.8,-39.2,'#a0724a'],
- ['Matcha','Japan','Cashewdrøm med matcha',34.9,135.8,'#7fa233'],['Jordbær','Slovakia','Cashewdrøm med jordbær',48.7,19.7,'#e2506e'],
+ ['Matcha','Japan','Cashewdrøm Matcha',34.9,135.8,'#7fa233'],['Jordbær','Slovakia','Cashewdrøm Jordbær',48.7,19.7,'#e2506e'],
  ['Rørsukker','Brasil','fire av glassene',-21.5,-48.5,'#f5e0c6'],['Kakaosmør','Peru','Pistasjel',-6.5,-76.4,'#a0724a'],
  ['Olivenolje','Hellas','Pistasjel',39.1,22,'#b8be6e'],['Salt','Italia','alle glassene',37.9,12.5,'#fbf7f3']];
 const HJEM=[59.74,10.77];

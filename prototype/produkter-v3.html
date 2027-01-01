@@ -109,22 +109,22 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--orange);transition:transform .25s}
 .side .knapp{text-decoration:none}
 .side.nv{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);color:var(--ink);box-shadow:5px 6px 0 var(--ink);
-  background:radial-gradient(circle at 27% 52%,#ffe4d4 0,#ffa169 46%,#ea766c 92%,#a26d95 135%)}
+  background:#f5e0c6}
 .nv::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:radial-gradient(circle,#4c240c .7px,transparent 1.05px) 0 0/5px 5px;
   -webkit-mask-image:linear-gradient(135deg,transparent 45%,#000);mask-image:linear-gradient(135deg,transparent 45%,#000)}
 .nv::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--nan-grain,none) 0 0/220px 220px;mix-blend-mode:soft-light;pointer-events:none}
-.side.nv.papir{background:#f5e0c6}
-.nv.papir .klode::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:136%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+/* the dusk glow of the Nøtteverden globe: orange, red, a breath of plum, only on the sunlit edge */
+.nv .klode::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:136%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(closest-side,#ffa169 60%,#ea766c 74%,#a26d9599 86%,#a26d9500);-webkit-mask-image:linear-gradient(135deg,#000 38%,transparent 62%);mask-image:linear-gradient(135deg,#000 38%,transparent 62%)}
 .side.nv>.ord{justify-content:flex-start;padding:1.8rem 1.4rem 0 .4rem}
 .side.nv small,.side.nv p{color:var(--ink)}
 .side.nv>.klode,.side.nv>.skrike{display:block;padding:0}.side.nv>.klode{width:calc(100% + 2.2rem);max-width:27rem}
 .nv .skrike{position:absolute;right:-.4rem;bottom:-.9rem;width:17.4rem;pointer-events:none;transform-origin:72% 88%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .nv .skrike img{display:block;width:100%;height:auto}
-.nv .skrike svg{position:absolute;right:98%;top:8%;width:12%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;opacity:0}
+.nv .skrike svg{position:absolute;right:96%;top:5%;width:17%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;opacity:0}
 .nv.roper .skrike{transform:rotate(-5deg) scale(1.02)}
 .nv.roper .skrike path{animation:rop .9s ease-out 2}.nv.roper .skrike svg{opacity:1}.nv .skrike path:nth-child(2){animation-delay:.12s!important}.nv .skrike path:nth-child(3){animation-delay:.24s!important}
-@keyframes rop{0%,100%{opacity:0}30%,65%{opacity:1}}
+@keyframes rop{0%,100%{opacity:0}15%,75%{opacity:1}}
 .nv .klode{position:relative;align-self:center;margin:0 -1.2rem 0 -1rem;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .nv canvas{display:block;width:100%;cursor:grab}.nv .tatt canvas{cursor:grabbing}
 .nv .hint{position:absolute;left:50%;bottom:.5rem;transform:translate(-50%,120%);font:500 .7rem/1 var(--mono);color:var(--ink);white-space:nowrap;pointer-events:none;transition:opacity .4s}
@@ -178,6 +178,7 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
 [hidden]{display:none!important}
 
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.side{grid-column:span 3}.side.nv>.klode{max-width:25rem;margin:0 0 2rem .4rem}.side.nv .skrike{width:14.5rem}}
+@media (min-width:761px) and (max-width:900px){.side.nv .skrike{width:12rem}}
 @media (max-width:760px){
   .hero::before,.hero::after{height:470px}  .topp{grid-template-columns:1fr}.teller{display:none}
   .rad{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * var(--g)) calc(-1 * var(--gr));padding:4px var(--gr) 8px var(--g);scrollbar-width:none}
@@ -192,8 +193,7 @@ h1{margin:.7rem 0 0;font:800 clamp(3.4rem,8vw,7.2rem)/.86 var(--display);font-va
   .snart .pris{white-space:normal;font-size:.8rem;line-height:1.25}  /* «Snart i butikken» wraps on phones instead of running off the card */
   .snart .stempel{font-size:.6rem;right:.5rem;top:2.3rem}
   .side,.side.nv{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}.krukke{max-width:340px;width:100%;justify-self:center;padding-bottom:.4rem}.side>div{padding:1.1rem 1.2rem 1.4rem}
-  .side.nv{background-image:radial-gradient(circle at 50% 12rem,#ffe4d4 0,#ffa169 17rem,#ea766c 36rem,#a26d95 56rem)}.side.nv.papir{background-image:none}
-  .side.nv>.klode{max-width:360px;width:100%;justify-self:center;margin:0}.side.nv>.ord{padding:1.6rem 1.2rem 11.4rem}.side.nv .skrike{width:12.6rem}
+  .side.nv>.klode{max-width:360px;width:100%;justify-self:center;margin:0}.side.nv>.ord{padding:1.6rem 1.2rem 12.8rem}.side.nv .knapp{padding:.95rem 1.1rem}.side.nv .skrike{width:12.6rem}
 }
 @media (prefers-reduced-motion:reduce){.kort,.sym,.glass,.trio img,.chip,.side{transition:none}}
 .notat{max-width:46rem;margin:0 auto;padding:1rem var(--gr) 5rem var(--g)}
@@ -334,7 +334,7 @@ const ORIG=[ // from src/notter.json ("vaare" = where OUR raw material comes fro
  ['Mandel','USA','Mandelykke',37,-120.5,'#ff7a2a'],['Hasselnøtt','Tyrkia','Sunntella',40.9,38.4,'#e23c2e'],
  ['Cashew','India','Cashewdrøm',12,76,'#bee6db'],['Kokos','Sri Lanka','Cashewdrøm',7.5,80,'#bee6db'],
  ['Pistasj','Tyrkia','Pistasjel',37.1,37.4,'#b8be6e'],['Kakao','Brasil','Sunntella',-14.8,-39.2,'#a0724a'],
- ['Matcha','Japan','Cashewdrøm med matcha',34.9,135.8,'#7fa233'],['Jordbær','Slovakia','Cashewdrøm med jordbær',48.7,19.7,'#e2506e'],
+ ['Matcha','Japan','Cashewdrøm Matcha',34.9,135.8,'#7fa233'],['Jordbær','Slovakia','Cashewdrøm Jordbær',48.7,19.7,'#e2506e'],
  ['Rørsukker','Brasil','fire av glassene',-21.5,-48.5,'#f5e0c6'],['Kakaosmør','Peru','Pistasjel',-6.5,-76.4,'#a0724a'],
  ['Olivenolje','Hellas','Pistasjel',39.1,22,'#b8be6e'],['Salt','Italia','alle glassene',37.9,12.5,'#fbf7f3']];
 const HJEM=[59.74,10.77];

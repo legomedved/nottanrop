@@ -95,12 +95,11 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
   border:2.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:5px 6px 0 var(--orange);transition:transform .25s}
 .pv3 .side .knapp{text-decoration:none}
 .pv3 .side.nv{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);color:var(--ink);box-shadow:5px 6px 0 var(--ink);
-  background:radial-gradient(circle at 27% 52%,#ffe4d4 0,#ffa169 46%,#ea766c 92%,#a26d95 135%)}
+  background:#f5e0c6}
 .pv3 .nv::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;background:radial-gradient(circle,#4c240c .7px,transparent 1.05px) 0 0/5px 5px;
   -webkit-mask-image:linear-gradient(135deg,transparent 45%,#000);mask-image:linear-gradient(135deg,transparent 45%,#000)}
 .pv3 .nv::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--nan-grain,none) 0 0/220px 220px;mix-blend-mode:soft-light;pointer-events:none}
-.pv3 .side.nv.papir{background:#f5e0c6}
-.pv3 .nv.papir .klode::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:136%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+.pv3 .nv .klode::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:136%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(closest-side,#ffa169 60%,#ea766c 74%,#a26d9599 86%,#a26d9500);-webkit-mask-image:linear-gradient(135deg,#000 38%,transparent 62%);mask-image:linear-gradient(135deg,#000 38%,transparent 62%)}
 .pv3 .side.nv>.ord{justify-content:flex-start;padding:1.8rem 1.4rem 0 .4rem}
 .pv3 .side.nv small,.pv3 .side.nv p{color:var(--ink)}
@@ -108,13 +107,13 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .side.nv>.klode{width:calc(100% + 2.2rem);max-width:27rem}
 .pv3 .nv .skrike{position:absolute;right:-.4rem;bottom:-.9rem;width:17.4rem;pointer-events:none;transform-origin:72% 88%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .pv3 .nv .skrike img{display:block;width:100%;height:auto}
-.pv3 .nv .skrike svg{position:absolute;right:98%;top:8%;width:12%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;opacity:0}
+.pv3 .nv .skrike svg{position:absolute;right:96%;top:5%;width:17%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;opacity:0}
 .pv3 .nv.roper .skrike{transform:rotate(-5deg) scale(1.02)}
 .pv3 .nv.roper .skrike path{animation:pv3-rop .9s ease-out 2}
 .pv3 .nv.roper .skrike svg{opacity:1}
 .pv3 .nv .skrike path:nth-child(2){animation-delay:.12s!important}
 .pv3 .nv .skrike path:nth-child(3){animation-delay:.24s!important}
-@keyframes pv3-rop{0%,100%{opacity:0}30%,65%{opacity:1}}
+@keyframes pv3-rop{0%,100%{opacity:0}15%,75%{opacity:1}}
 .pv3 .nv .klode{position:relative;align-self:center;margin:0 -1.2rem 0 -1rem;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pv3 .nv canvas{display:block;width:100%;cursor:grab}
 .pv3 .nv .tatt canvas{cursor:grabbing}
@@ -177,6 +176,8 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .side.nv>.klode{max-width:25rem;margin:0 0 2rem .4rem}
 .pv3 .side.nv .skrike{width:14.5rem}
 }
+@media (min-width:761px) and (max-width:900px){.pv3 .side.nv .skrike{width:12rem}
+}
 @media (max-width:760px){.pv3-hero::before,.pv3-hero::after{height:470px}
 .pv3 .topp{grid-template-columns:1fr}
 .pv3 .teller{display:none}
@@ -202,10 +203,9 @@ html.pv3-js:not(.pv3-on) .products-hero_section{background:#EEDDC4!important;bac
 .pv3 .side,.pv3 .side.nv{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}
 .pv3 .krukke{max-width:340px;width:100%;justify-self:center;padding-bottom:.4rem}
 .pv3 .side>div{padding:1.1rem 1.2rem 1.4rem}
-.pv3 .side.nv{background-image:radial-gradient(circle at 50% 12rem,#ffe4d4 0,#ffa169 17rem,#ea766c 36rem,#a26d95 56rem)}
-.pv3 .side.nv.papir{background-image:none}
 .pv3 .side.nv>.klode{max-width:360px;width:100%;justify-self:center;margin:0}
-.pv3 .side.nv>.ord{padding:1.6rem 1.2rem 11.4rem}
+.pv3 .side.nv>.ord{padding:1.6rem 1.2rem 12.8rem}
+.pv3 .side.nv .knapp{padding:.95rem 1.1rem}
 .pv3 .side.nv .skrike{width:12.6rem}
 }
 @media (prefers-reduced-motion:reduce){.pv3 .kort,.pv3 .sym,.pv3 .glass,.pv3 .trio img,.pv3 .chip,.pv3 .side{transition:none}

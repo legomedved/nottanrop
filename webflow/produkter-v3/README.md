@@ -36,3 +36,8 @@ jars, in the box's own order (Lego: «Build 230 g cards»): `glass-<jar>-230.web
 
 Later the same evening the single jars went about an eighth smaller (47.5 %, tall jars 40.5 %; phones 42.5/38.5 %), so the
 scenes behind them show (Lego: «just a little big on the cards»). Only pv3.css changed, so its two pins are newer than the scripts'.
+
+The globe card (Lego, 1 Jan 2027: no dark spot, the nøtteskrike and the glow; «Build B on staging»): almond paper, the dusk glow of
+the Nøtteverden globe on the sunlit edge only, print dots in the shade, and the canonical jay calling from her pine branch
+(`skrike/nan-ill-notteskrike-roper.webp`, from Magnific ks8vdVt16B, mirrored, light print pass). A tapped ingredient makes her call and
+travels home along its thread; with reduced motion she sits still. The globe was egg-shaped: `.side>div` padded it.
