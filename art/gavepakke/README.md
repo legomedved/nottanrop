@@ -19,6 +19,7 @@ Run: `node boks.js && python3 trykk.py klassisk && python3 trykk.py cashew` (nee
 The box now hangs from a jay's bill in both gift pack heroes (`src/skrike.js`, room and still in `webflow/produktunivers/hero-plass.html`).
 
 - `skrike/skrike.webp`, `skrike/venstre.webp`: the two drawings (Canva working file, pages 11 and 12). No lettering in either; the box in the first is blank and is cut away.
+- Her wing patch is aqua-green, as on the globe card (1 Jan 2027). The drawing itself still has it blue; `lag.py` recolours it.
 - `skrike/lag.py` makes everything in `assets/gavepakke/`: the still scene (wide and phone), the clean sky, the bird in parts (body, head, bill, eyelid) and the two boxes. Run `node boks.js`, `python3 trykk.py klassisk ren`, `python3 trykk.py cashew ren`, then `python3 skrike/lag.py`.
 - New glass or new label: change it in `boks.js`/`etiketter.js` and run the same four commands. The bird stays as it is.
 - The movement: feet > body > neck > box, each turning about its own joint; the box is a damped pendulum (`steg()` in `src/skrike.js`), so every start and stop makes it swing, and it is at rest after about 3.5 s.

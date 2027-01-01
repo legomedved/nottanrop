@@ -24,6 +24,10 @@ cv2.setRNGSeed(1); cv2.grabCut(A.astype(np.uint8),gc,None,np.zeros((1,65)),np.ze
 m=((gc==1)|(gc==3)).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3))); m[nebb>.5]=1
 m[(yy>532)&(xx>1000)&(xx<1215)&(ben==0)&(np.abs(A-A[560:580,900:950].mean((0,1))).max(-1)<62)&(cv2.GaussianBlur(A,(0,0),2).min(-1)>105)]=0
 n,l,st,_=cv2.connectedComponentsWithStats(m); m=(l==1+np.argmax(st[1:,4])).astype(np.uint8); f=nd.binary_fill_holes(m); m[(yy<530)&f]=1; fugl=G(m,.9)
+# --- the wing patch: aqua-green, as the nøtteskrike on the globe card (Lego 1 Jan 2027); the drawing has it blue. Bars and grain stay. After the cut-out, so that stays the same
+vinge=poly([(932,330),(1000,330),(1050,334),(1095,345),(1128,375),(1145,405),(1142,428),(1080,426),(1020,415),(975,390),(945,362)],1.5)
+bla=np.clip((A[...,0]-A[...,2]+4)/22,0,1)*vinge; ly=A@np.array([.114,.587,.299],np.float32)
+A=A*(1-bla[...,None])+np.clip(np.clip(ly/140,0,1.14)[...,None]*np.array([146,184,154],np.float32),0,255)*bla[...,None]
 # --- clean sky behind the bird and the first box
 gz=np.zeros((H,W),np.uint8); cv2.fillPoly(gz,[gren],1); hull=cv2.dilate(((m>0)|eske).astype(np.uint8),np.ones((19,19)))>0; himmel=hull&(gz==0)
 kjent=((~hull)&(yy<765)&(gz==0)&~((xx>880)&(yy<200))&(xx<1420)).astype(np.float32); v=G(kjent,60)+1e-5
