@@ -1,6 +1,6 @@
 # The Samarbeid hero: the pier
 
-Design, 1 January 2027. One section on one page (`/samarbeid`). **Status: approved by Lego on 1 January 2027. Nothing is built yet.** Plan: `docs/superpowers/plans/2027-01-01-samarbeid-brygge.md`.
+Design, 1 January 2027. One section on one page (`/samarbeid`). **Status: approved by Lego on 1 January 2027. Built, on staging since 2 January 2027. Not live.** Plan: `docs/superpowers/plans/2027-01-01-samarbeid-brygge.md`.
 
 Labels: **[Lego]** said or decided by Lego · **[proposal]** Claude's proposal, seen in the sketches · **[new]** Claude's proposal, not in the sketches · **[open]** needs an answer.
 
