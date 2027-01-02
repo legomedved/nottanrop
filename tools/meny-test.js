@@ -262,6 +262,8 @@ async function scene(browser, w, h, fylt) {
   // where the menu has to scroll, the lantern comes with the end of it
   sjekk("fyr synlig", fyr.vis && fyr.r - fyr.l > 60 && (!mobil && ruller || fyr.t >= 0 && fyr.b <= h + 1), JSON.stringify(fyr));
   if (!mobil) sjekk("fyr ikke over billetten", !kryss(fyr, nod));
+  // the ticket is only as long as its content, so the water shows
+  if (w >= 1280) sjekk("billetten er kort", nod.r < .62 * w && await page.$eval("#nm-meny .nm-nod", n => n.scrollWidth <= n.clientWidth + 1), String(nod.r));
   sjekk("skrike ikke over kortet", !kryss(skr, kort));
   sjekk("skrike og kort bare på store skjermer", skr.vis === harFugl && kort.vis === w > 1100, `skrike ${skr.vis}, kort ${kort.vis}`);
   if (kort.vis) {

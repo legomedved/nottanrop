@@ -68,6 +68,11 @@
   margin-right: calc(var(--fyr-h) + 1.42 * var(--fyr) - var(--pad)); /* clear of the plinth */
 }
 .nm-meny_bunn .nm-nod { align-self: stretch; margin-right: 0; }
+/* on a computer the ticket is only as long as its content: more water shows */
+@media (min-width: 601px) {
+  .nm-meny_bunn .nm-nod { align-self: flex-start; max-width: 100%; }
+  .nm-meny_bunn .nm-nod_lenker { margin-left: 2.4rem; }
+}
 .nm-meny_juss { padding: .45rem .7rem; background: var(--nm-paper); border: 2px solid var(--nm-ink); border-radius: 4px; }
 
 /* the info card */

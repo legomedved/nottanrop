@@ -19,6 +19,7 @@ Run: python3 tools/meny-ikoner.py   -> webflow/meny/ikoner/
 import math, random, os
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "webflow", "meny", "ikoner")
+BROWN_D = "#24170B"
 INK, BROWN, CREAM, ALMOND, CAMEL = "#1B1108", "#5A3A1C", "#FBF7F3", "#F5E0C6", "#C49A6C"
 ORANGE, RED, AQUA, PISTASJ, MANGO_L = "#FF7A2A", "#E23C2E", "#BEE6DB", "#B8BE6E", "#FFC86D"
 
@@ -57,14 +58,34 @@ def filters(fid, seed, brush=1.5):
 
 
 def emblem(name, title, seed, disc, plate, ink_svg, size=64):
-    """plate: spot-colour shapes printed off-register (+dx,+dy); ink_svg: the key drawing."""
+    """plate: spot-colour shapes printed off-register (+dx,+dy); ink_svg: the key drawing.
+    With a disc colour the emblem sits in its own halftone pool, like the lantern's light on a jar:
+    a round dot field fading at the rim, the wobbly disc as a solid core, ink dots on its shadow side."""
     fid = f"nm{name[:3]}{seed}"
-    disc_svg = f'<path d="{wobbly(size/2 + 1.8, size/2 + 1.6, size*0.40, seed, amp=1.2)}" fill="{disc}"/>' if disc else ""
+    c = size / 2
+    defs = filters(fid, seed)
+    pre = post = disc_svg = ""
+    if disc:
+        blob = wobbly(c + 1.8, c + 1.6, size * 0.40, seed, amp=1.2)
+        core = f'transform="translate({c} {c}) scale(.88) translate(-{c} -{c})"'
+        defs += (f'<pattern id="{fid}d" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                 f'<circle cx="1.6" cy="1.6" r="1.05" fill="{disc}"/></pattern>'
+                 f'<radialGradient id="{fid}r" cx=".42" cy=".42" r=".6"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
+                 f'<mask id="{fid}m"><rect x="-8" y="-8" width="{size+16}" height="{size+16}" fill="url(#{fid}r)"/></mask>'
+                 f'<pattern id="{fid}s" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                 f'<circle cx="1.3" cy="1.3" r=".62" fill="{BROWN_D}"/></pattern>'
+                 f'<linearGradient id="{fid}g" x1=".2" y1=".2" x2=".95" y2=".95"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+                 f'<mask id="{fid}n"><rect x="-8" y="-8" width="{size+16}" height="{size+16}" fill="url(#{fid}g)"/></mask>')
+        disc_svg = (f'<circle cx="{c+1}" cy="{c+1}" r="31" fill="url(#{fid}d)" mask="url(#{fid}m)"/>'
+                    f'<path d="{blob}" fill="{disc}" {core}/>'
+                    f'<path d="{blob}" fill="url(#{fid}s)" mask="url(#{fid}n)" opacity=".55" {core}/>')
+        # the dot field is wider than the old disc: shrink the whole emblem to keep it inside the box
+        pre, post = f'<g transform="translate({c} {c}) scale(.96) translate(-{c+1} -{c+1})">', '</g>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">'
-            f'<title>{title}</title><defs>{filters(fid, seed)}</defs>'
+            f'<title>{title}</title><defs>{defs}</defs>{pre}'
             f'<g filter="url(#{fid}p)">{disc_svg}<g transform="translate(1.6 1.3)">{plate}</g></g>'
             f'<g filter="url(#{fid}i)" fill="none" stroke="{INK}" stroke-linecap="round" stroke-linejoin="round">{ink_svg}</g>'
-            f'</svg>')
+            f'{post}</svg>')
 
 
 def glyph(name, title, seed, strokes, fills=""):
