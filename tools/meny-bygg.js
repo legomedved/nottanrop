@@ -41,7 +41,8 @@ const minCss = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace
 const ressurser = del("ressurser");
 const fullskjermMal = del("fullskjerm");
 const fullskjerm = bilder(fullskjermMal, CDN);
-const js = fs.readFileSync(path.join(dir, "meny.js"), "utf8");
+// one script: the dialog first, then the light that listens to it
+const js = ["meny.js", "lys-geo.js", "lys.js"].map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 
 fs.writeFileSync(path.join(dir, "embed-ressurser.html"), `<style>${minCss}</style>\n${ressurser}\n`);
 fs.writeFileSync(path.join(dir, "embed-fullskjerm.html"), `${fullskjerm}\n<script>${js}</script>\n`);
@@ -50,7 +51,7 @@ const proto = fs.readFileSync(path.join(rot, "prototype/meny.mal.html"), "utf8")
   .replace("/*CSS*/", css)
   .replace("<!--RESSURSER-->", ressurser)
   .replace("<!--FULLSKJERM-->", bilder(fullskjermMal, "../webflow/meny/img/"))
-  .replace("/*JS*/", js);
+  .replace("/*JS*/", () => js);
 fs.writeFileSync(path.join(rot, "prototype/meny.html"), proto);
 const live = fs.readFileSync(path.join(dir, "live.js"), "utf8")
   .replace("/*VERSJON*/", "2.1.0")

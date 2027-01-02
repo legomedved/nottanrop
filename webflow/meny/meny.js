@@ -21,6 +21,7 @@
     var forste = tast ? meny.querySelector("[data-nm-lukk]") : meny;
     if (forste) forste.focus({ preventScroll: true });
     tast = false;
+    meny.dispatchEvent(new CustomEvent("nm-apne")); // lys.js listens
   }
   function lukk() {
     meny.hidden = true;
@@ -28,6 +29,7 @@
     document.documentElement.style.overflow = "";
     knapper("false");
     if (sist && sist.focus) sist.focus({ preventScroll: true });
+    meny.dispatchEvent(new CustomEvent("nm-lukk"));
   }
   // Capture phase: runs before the template's own toggle and Webflow interactions on the hamburger.
   document.addEventListener("click", function (e) {

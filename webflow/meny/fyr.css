@@ -37,7 +37,11 @@
 }
 .nm-lampe { position: absolute; width: 0; height: 0; left: calc(-65% + .3966 * 290%); top: calc(.3119 * 100% * 2.9 * 200 / 412 * 686 / 880); }
 .nm-skrike { z-index: 1; width: 14rem; right: -5.3rem; bottom: 11.6rem; }
+/* the light lies behind the land (earlier in the markup), so the beam rises from behind the hills */
 .nm-lys { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; }
+/* the lit item: everything in ink, the focus ring too (orange would drown in an orange pool) */
+.nm-meny .er-tent, .nm-meny .er-tent * { color: var(--nm-ink); }
+.nm-meny a.er-tent:focus-visible { outline-color: var(--nm-ink); }
 /* print grain, on the land only; fades out at the hilltops */
 .nm-scene::after {
   content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: var(--skyline);

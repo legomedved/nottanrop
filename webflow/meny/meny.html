@@ -146,10 +146,10 @@
   <!-- the printed scene; the beam starts at .nm-lampe. Lazy: nothing is fetched until the menu opens,
        and the jay only where there is room for it (same limits as in fyr.css) -->
   <div class="nm-scene" aria-hidden="true">
+    <canvas class="nm-lys"></canvas>
     <picture><source media="(min-width: 601px)" srcset="{{bilde:land-1440}}"><img class="nm-land" loading="lazy" src="{{bilde:land-780}}" alt=""></picture>
     <div class="nm-fyr"><picture><source media="(min-width: 601px)" srcset="{{bilde:fyr-880}}"><img loading="lazy" src="{{bilde:fyr-460}}" alt=""></picture><span class="nm-lampe"></span></div>
     <picture><source media="(min-width: 1101px) and (min-height: 760px)" srcset="{{bilde:skrike-560}}"><img class="nm-skrike" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></picture>
-    <canvas class="nm-lys"></canvas>
   </div>
 </div>
 <!-- /DEL -->

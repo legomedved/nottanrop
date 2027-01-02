@@ -181,6 +181,117 @@ async function smal(browser) {
   await page.close();
 }
 
+// the light: beam and pool on .nm-lys, driven by hover, focus and touch
+const GLASS = n => `#nm-meny .nm-glass li:nth-child(${n}) a`;
+const peker = (page, i) => page.waitForFunction(i => document.getElementById("nm-meny").dataset.nmLys === String(i), i, { timeout: 1500 }).then(() => true, () => false);
+// canvas pixel just inside the left edge of an item
+const lysved = (page, sel) => page.evaluate(sel => {
+  const c = document.querySelector(".nm-lys"), r = c.getBoundingClientRect(), b = document.querySelector(sel).getBoundingClientRect(), k = c.width / r.width;
+  return [...c.getContext("2d").getImageData((b.left - r.left + 8) * k, (b.top - r.top + b.height / 2) * k, 1, 1).data];
+}, sel);
+const rosa = px => px[3] > 40 && px[0] > px[2]; // red channel above blue
+const tomt = page => page.$eval(".nm-lys", c => !c.width || !c.height || c.getContext("2d").getImageData(0, 0, c.width, c.height).data.every(v => !v));
+
+async function tastatur(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(SIDE);
+  await page.focus("[data-nm-apne], .nav-main_menu-button");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#nm-meny.is-apen");
+  sjekk("enter åpner med fokus på lukk", await page.evaluate(() => document.activeElement.matches("[data-nm-lukk]")));
+  const nr = () => page.evaluate(() => { const f = [...document.querySelectorAll("#nm-meny a, #nm-meny button")]; return [f.indexOf(document.activeElement), f.length - 1]; });
+  await page.$eval("#nm-meny a", a => a.focus());
+  await page.keyboard.press("Shift+Tab");
+  const [her, siste] = await nr();
+  sjekk("shift+tab fra første går til siste", her === siste, `${her} av ${siste}`);
+  await page.close();
+}
+
+async function lys(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(SIDE);
+  await apne(page);
+  sjekk("lyset hviler når menyen åpnes", await peker(page, "hvile"));
+  await page.hover(GLASS(4));
+  sjekk("strålen peker på jordbær", await peker(page, 3));
+  sjekk("lyspøl i produktfarge", rosa(await lysved(page, GLASS(4))), (await lysved(page, GLASS(4))).join(" "));
+  sjekk("punkter uten farge får varmt lys", await page.hover('#nm-meny a[href="/notteverden"]').then(() => peker(page, 6)) && await lysved(page, '#nm-meny a[href="/notteverden"]').then(p => p[3] > 40 && p[0] > p[2] + 60));
+  // keyboard: the beam follows focus
+  await page.mouse.move(5, 5);
+  sjekk("tilbake til hvile", await peker(page, "hvile"));
+  await page.focus(GLASS(1)); await page.keyboard.press("Tab"); // a real key press, so the ring shows
+  sjekk("strålen følger fokus", await peker(page, 1));
+  sjekk("fokusring synlig", await page.$eval(GLASS(2), e => getComputedStyle(e).outlineStyle !== "none"));
+  await page.keyboard.press("Shift+Tab"); await peker(page, 0);
+  sjekk("fokusring skiller seg fra lyset", await page.$eval(GLASS(1), e => getComputedStyle(e).outlineColor === "rgb(27, 17, 8)"));
+  await page.keyboard.press("Tab");
+  // fast tabbing: ends on the focused item
+  for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
+  const idx = await page.evaluate(() => [...document.querySelectorAll("#nm-meny [data-nm-punkt]")].indexOf(document.activeElement));
+  sjekk("rask tabbing ender på punktet i fokus", idx >= 0 && await peker(page, idx), `punkt ${idx}`);
+  // pointer gone, focus still there: back to the focused item, not to rest
+  await page.hover(GLASS(4)); await peker(page, 3); await page.mouse.move(5, 5);
+  sjekk("tilbake til punktet i fokus", await peker(page, idx));
+  // resize and scroll: the beam still starts at the lamp and ends on the item
+  const origo = () => page.evaluate(() => { const l = document.querySelector(".nm-lampe").getBoundingClientRect(), o = window.NanLys.origo(); return Math.abs(o.x - l.left) < 2 && Math.abs(o.y - l.top) < 2; });
+  await page.focus(GLASS(4)); await peker(page, 3);
+  await page.setViewportSize({ width: 1200, height: 800 }); await page.waitForTimeout(150);
+  sjekk("origo følger lampen", await origo());
+  sjekk("lyset følger punktet ved ny størrelse", rosa(await lysved(page, GLASS(4))));
+  await page.setViewportSize({ width: 800, height: 600 }); await page.waitForTimeout(150);
+  await page.$eval("#nm-meny", m => { m.scrollTop = 120; }); await page.waitForTimeout(150);
+  sjekk("lyset følger punktet ved rulling", await origo() && rosa(await lysved(page, GLASS(4))));
+  // close in the middle of a swing: nothing runs on, nothing is left
+  await page.evaluate(() => { NanLys.pek(0); NanMeny.lukk(); });
+  await page.waitForTimeout(450);
+  sjekk("lukking stopper og tømmer lyset", await tomt(page) && await page.$eval("#nm-meny", m => !("nmLys" in m.dataset)));
+  await page.close();
+}
+
+// until the lantern's picture is there, no beam comes out of thin air, but the item still lights up
+async function lysUtenFyr(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.addInitScript(() => addEventListener("DOMContentLoaded", () => document.querySelectorAll(".nm-fyr source, .nm-fyr img").forEach(e => { e.srcset = e.srcset && "finnes-ikke.webp"; if (e.src) e.src = "finnes-ikke.webp"; })));
+  await page.goto(SIDE);
+  await apne(page); await peker(page, "hvile");
+  sjekk("ingen stråle uten fyrbilde", await tomt(page));
+  await page.hover(GLASS(4));
+  sjekk("lyspøl uten fyrbilde", await peker(page, 3) && rosa(await lysved(page, GLASS(4))));
+  await page.close();
+}
+
+async function lysRolig(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  let bilder = 0; await page.exposeFunction("tell", () => bilder++);
+  await page.addInitScript(() => { const r = window.requestAnimationFrame; window.requestAnimationFrame = f => { window.tell(); return r(f); }; });
+  await page.goto(SIDE);
+  await apne(page); await page.waitForTimeout(200); bilder = 0; await page.hover(GLASS(1)); await page.waitForTimeout(500);
+  sjekk("redusert bevegelse: ingen animasjon", bilder <= 1, `${bilder} bilder`);
+  sjekk("redusert bevegelse: lyset er framme", await peker(page, 0) && (await lysved(page, GLASS(1)))[3] > 40);
+  await ctx.close();
+}
+
+async function lysMobil(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(SIDE);
+  await apne(page);
+  sjekk("mobil: strålen hviler på første glass", await peker(page, 0) && (await lysved(page, GLASS(1)))[3] > 40);
+  sjekk("mobil: oppløsning høyst 2", await page.$eval(".nm-lys", c => c.width <= c.getBoundingClientRect().width * 2 + 1));
+  const cdp = await ctx.newCDPSession(page), b = await (await page.$(GLASS(4))).boundingBox();
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] });
+  sjekk("mobil: trykk flytter strålen", await peker(page, 3) && rosa(await lysved(page, GLASS(4))));
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchCancel", touchPoints: [] });
+  await page.waitForTimeout(450);
+  sjekk("mobil: strålen blir når fingeren slippes", await peker(page, 3));
+  await page.evaluate(() => addEventListener("click", e => { window.fulgt = !e.defaultPrevented && e.target.closest("a").getAttribute("href"); e.preventDefault(); })); // the page is a file: note the link, stay here
+  await page.tap(GLASS(2));
+  const fulgt = await page.evaluate(() => window.fulgt);
+  sjekk("mobil: lenken følges som før", fulgt === "/produkt/cashewdrom", String(fulgt));
+  await ctx.close();
+}
+
 // file sizes need no browser and no viewport: checked once
 function bilder() {
   const st = f => { try { return fs.statSync(path.join(__dirname, "../webflow/meny/img", f)).size; } catch { return Infinity; } };
@@ -207,6 +318,11 @@ function bilder() {
     }
     for (const [w, h] of SCENE) { merke = `${w}x${h}`; await scene(browser, w, h); }
     merke = "1440x900"; await bildefeil(browser);
+    await tastatur(browser);
+    await lys(browser);
+    await lysUtenFyr(browser);
+    await lysRolig(browser);
+    merke = "390x844"; await lysMobil(browser);
     merke = "320x568"; await smal(browser);
   } finally {
     await browser.close();

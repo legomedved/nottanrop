@@ -12,7 +12,8 @@
     "test:produkt": "node tools/produkt-test.js ${OUT:-/tmp/pu}",
     "build:film": "esbuild src/notteverdenfilm.js --bundle --minify --format=iife --loader:.css=text --target=es2019 --outfile=dist/notteverdenfilm.min.js",
     "test:film": "node tools/film-test.js ${OUT:-/tmp/film}",
-    "test:meny": "node tools/meny-bygg.js && node tools/meny-test.js"
+    "test:meny": "node tools/meny-bygg.js && node tools/meny-test.js",
+    "test:lys": "node tools/lys-geo-test.js"
   },
   "repository": {
     "type": "git",
