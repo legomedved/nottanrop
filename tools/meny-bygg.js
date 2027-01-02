@@ -1,4 +1,4 @@
-// Builds the menu proposal from webflow/meny/meny.html + meny.css + ikoner/*.svg
+// Builds the menu proposal from webflow/meny/meny.html + meny.css + fyr.css + ikoner/*.svg
 //   webflow/meny/embed-ressurser.html   paste into the Embed inside the Ressurser dropdown
 //   webflow/meny/embed-fullskjerm.html  paste into an Embed at the top of the page (or site footer)
 //   prototype/meny.html                 local preview that imitates the staging nav
@@ -6,10 +6,13 @@
 // Run: node tools/meny-bygg.js
 const fs = require("fs");
 const path = require("path");
+// commit that holds webflow/meny/img; it must be pushed, and changes when the pictures do
+const BILDER = "5dcf6073b98975d5c36eaeef42d6df3c344be4a5";
+const CDN = `https://cdn.jsdelivr.net/gh/legomedved/nottanrop@${BILDER}/webflow/meny/img/`;
 const rot = path.join(__dirname, "..");
 const dir = path.join(rot, "webflow/meny");
 const kilde = fs.readFileSync(path.join(dir, "meny.html"), "utf8");
-const css = fs.readFileSync(path.join(dir, "meny.css"), "utf8");
+const css = ["meny.css", "fyr.css"].map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 
 let nr = 0; // each inlined copy gets its own ids: a closed dropdown is display:none, and ids inside it can't be borrowed
 const ikon = (navn) => {
@@ -23,6 +26,10 @@ const ikon = (navn) => {
     .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${n}-${id})`);
 };
 const fyll = (s) => s.replace(/\{\{fil:([a-z-]+)\}\}/g, (_, n) => ikon(n));
+const bilder = (s, mappe) => s.replace(/\{\{bilde:([a-z0-9-]+)\}\}/g, (_, n) => {
+  if (!fs.existsSync(path.join(dir, "img", `${n}.webp`))) throw new Error(`Fant ikke bildet ${n}.webp`);
+  return `${mappe}${n}.webp`;
+});
 const del = (navn) => {
   const m = kilde.match(new RegExp(`<!-- DEL ${navn} -->([\\s\\S]*?)<!-- /DEL -->`));
   if (!m) throw new Error(`Fant ikke DEL ${navn}`);
@@ -32,7 +39,8 @@ const mini = (c) => c.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").repl
 const minCss = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{}:;,>])\s*/g, "$1").replace(/;}/g, "}").trim();
 
 const ressurser = del("ressurser");
-const fullskjerm = del("fullskjerm");
+const fullskjermMal = del("fullskjerm");
+const fullskjerm = bilder(fullskjermMal, CDN);
 const js = fs.readFileSync(path.join(dir, "meny.js"), "utf8");
 
 fs.writeFileSync(path.join(dir, "embed-ressurser.html"), `<style>${minCss}</style>\n${ressurser}\n`);
@@ -41,7 +49,7 @@ fs.writeFileSync(path.join(dir, "embed-fullskjerm.html"), `${fullskjerm}\n<scrip
 const proto = fs.readFileSync(path.join(rot, "prototype/meny.mal.html"), "utf8")
   .replace("/*CSS*/", css)
   .replace("<!--RESSURSER-->", ressurser)
-  .replace("<!--FULLSKJERM-->", fullskjerm)
+  .replace("<!--FULLSKJERM-->", bilder(fullskjermMal, "../webflow/meny/img/"))
   .replace("/*JS*/", js);
 fs.writeFileSync(path.join(rot, "prototype/meny.html"), proto);
 const live = fs.readFileSync(path.join(dir, "live.js"), "utf8")

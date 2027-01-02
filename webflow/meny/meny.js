@@ -2,6 +2,10 @@
   var meny = document.getElementById("nm-meny");
   if (!meny || meny.dataset.nmKlar) return;
   meny.dataset.nmKlar = "1";
+  // a jar picture that fails gives way to the coloured lid (meny.css)
+  meny.addEventListener("error", function (e) {
+    if (e.target.matches(".nm-glass_bilde")) e.target.removeAttribute("src");
+  }, true);
   var sist = null;
   var APNE = ".nav-main_menu-button, [data-nm-apne]";
   function knapper(v) {

@@ -1,0 +1,163 @@
+/* Nøttanrop · meny: the printed lighthouse scene and the info card.
+   Wider than 600 px the scene is anchored to the end of the menu's content, so the text always
+   ends above the hills and only the ticket floats on the water. On a phone it is fixed to the
+   bottom of the screen and the menu scrolls behind it. */
+.nm-meny {
+  --pad-bunn: 2rem;
+  --land: max(460px, 32vw);      /* height of the land picture; 32vw = uncropped */
+  --vann: 208px;                 /* waterline, measured from the bottom */
+  --skyline: calc(var(--vann) + .182 * var(--land)); /* highest hilltop */
+  --fyr: 11rem; --fyr-h: 10.6rem; --fyr-b: 1.3rem;
+  isolation: isolate;
+  padding-bottom: 0;
+}
+/* layers: land and light, then lantern and jay, then text, then the card */
+.nm-meny > :not(.nm-scene) { position: relative; z-index: 2; flex-shrink: 0; }
+.nm-scene {
+  position: relative; flex: none; /* no z-index: its children are layered with the text */
+  height: 32rem; margin: -32rem calc(-1 * var(--pad)) 0;
+  overflow: hidden; pointer-events: none;
+}
+.nm-scene picture { display: contents; }
+.nm-land, .nm-fyr, .nm-skrike { position: absolute; display: block; }
+.nm-land {
+  z-index: 0; left: 0; width: 100%; height: var(--land);
+  bottom: calc(var(--vann) - .565 * var(--land)); /* the waterline lies 56.5% up the picture */
+  object-fit: cover; object-position: right bottom;
+  /* the picture's sky holds a faint haze and a line along the top edge: fade them out above the hills */
+  -webkit-mask: linear-gradient(#0000 10%, #000 24.5%); mask: linear-gradient(#0000 10%, #000 24.5%);
+}
+/* the box is the lantern's tower; the picture (plinth and molo) is 2.9 times as wide */
+.nm-fyr { z-index: 1; width: var(--fyr); right: var(--fyr-h); bottom: var(--fyr-b); aspect-ratio: 200 / 412; }
+.nm-fyr img { position: absolute; left: -65%; top: 0; width: 290%; max-width: none; height: auto; aspect-ratio: 880 / 686;
+  /* same haze here: beside the tower only the tower's own strip is shown, below it everything */
+  -webkit-mask: linear-gradient(90deg, #0000 20%, #000 23%, #000 57%, #0000 60%) top / 100% 50.2% no-repeat, linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
+          mask: linear-gradient(90deg, #0000 20%, #000 23%, #000 57%, #0000 60%) top / 100% 50.2% no-repeat, linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
+}
+.nm-lampe { position: absolute; width: 0; height: 0; left: calc(-65% + .3966 * 290%); top: calc(.3119 * 100% * 2.9 * 200 / 412 * 686 / 880); }
+.nm-skrike { z-index: 1; width: 14rem; right: -5.3rem; bottom: 11.6rem; }
+.nm-lys { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; }
+/* print grain, on the land only; fades out at the hilltops */
+.nm-scene::after {
+  content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: var(--skyline);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .08; mix-blend-mode: multiply;
+  -webkit-mask: linear-gradient(#0000, #000 40%); mask: linear-gradient(#0000, #000 40%);
+}
+
+/* the foot of the menu: as tall as the hills, so nothing above it can reach them */
+.nm-meny_bunn {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  min-height: var(--skyline); padding-bottom: var(--pad-bunn);
+  margin-right: calc(var(--fyr-h) + 1.42 * var(--fyr) - var(--pad)); /* clear of the plinth */
+}
+.nm-meny_bunn .nm-nod { align-self: stretch; margin-right: 0; }
+.nm-meny_juss { padding: .45rem .7rem; background: var(--nm-paper); border: 2px solid var(--nm-ink); border-radius: 4px; }
+
+/* the info card */
+.nm-meny > .nm-kort {
+  position: absolute; z-index: 3; right: var(--pad); top: var(--kort-topp); width: var(--kort);
+  overflow: hidden; pointer-events: none;
+  background: var(--nm-paper); border: 2px solid var(--nm-ink); border-radius: 4px; box-shadow: 6px 7px 0 var(--nm-ink);
+}
+.nm-meny > .nm-kort[hidden] { display: none; }
+.nm-kort_bilde {
+  display: block; width: 100%; height: var(--kort-bilde); object-fit: cover;
+  background: radial-gradient(circle, rgba(27,17,8,.16) 1.3px, transparent 1.7px) 0 0 / 7px 7px, var(--a, var(--nm-almond));
+  border-bottom: 2px solid var(--nm-ink);
+}
+.nm-kort p { margin: .4rem 1.1rem 0; }
+.nm-kort .nm-kort_navn { margin-top: .9rem; font: 600 1.45rem/1.1 var(--nm-display); }
+.nm-kort .nm-kort_linje { font-size: .95rem; line-height: 1.4; color: var(--nm-brown); }
+.nm-kort .nm-kort_pris { margin: .5rem 1.1rem 1rem; font: 700 .9rem/1 var(--nm-mono); }
+
+/* ---- computer: two columns of links, the third is the card's ---- */
+@media (min-width: 1101px) {
+  .nm-meny { --kort: clamp(15rem, 22.3vw, 20rem); --kort-topp: 9.9rem; --kort-bilde: 9.6rem; }
+  .nm-meny_grid {
+    grid-template-columns: minmax(0, 35.5fr) minmax(0, 25fr) calc(var(--kort) + 1rem); grid-template-rows: auto 1fr; gap: 0;
+    align-content: start; padding: 1.3rem 0 .5rem;
+  }
+  .nm-meny_kol:first-child { grid-row: 1 / 3; }
+  .nm-meny_kol + .nm-meny_kol { grid-column: 2; padding-left: clamp(1.4rem, 2.6vw, 2.4rem); }
+  .nm-meny_grid .nm-etikett { margin-bottom: 1rem !important; }
+  .nm-glass { row-gap: 1rem; margin-bottom: 1.2rem; }
+  .nm-meny .nm-utforsk { gap: 0; }
+  .nm-meny .nm-utforsk_rad { grid-template-columns: 4rem 1fr; }
+  .nm-meny .nm-utforsk_rad > svg { width: 4rem; height: 4rem; }
+  .nm-meny_sma { display: flex; flex-direction: column; gap: .9rem; padding-top: .9rem; }
+  .nm-meny_sma .nm-gruppe { margin: 0; }
+  .nm-meny_sma .nm-etikett { margin-bottom: .8rem !important; }
+  .nm-meny_sma .nm-etikett::after { content: none; }
+  .nm-meny .nm-meny_sma .nm-liste { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; }
+  .nm-meny .nm-meny_sma .nm-liste a { font-size: 1.08rem; }
+}
+/* lower than the sketch's screen: tighter rows, same scene */
+@media (min-width: 992px) and (max-height: 899px), (min-width: 1600px) and (max-height: 960px) {
+  .nm-meny { --kort-topp: 7.9rem; --kort-bilde: 8rem; --pad-bunn: 1.4rem; padding-top: 1.1rem; }
+  .nm-mast { margin-top: .8rem !important; }
+  .nm-meny_lukk > svg { width: 2.9rem; height: 2.9rem; }
+  .nm-meny_grid { padding: 1rem 0 .4rem; }
+  .nm-meny_grid .nm-etikett { margin-bottom: .6rem !important; }
+  .nm-glass { row-gap: .4rem; margin-bottom: 1rem; }
+  .nm-glass a { padding: .2rem 0; }
+  .nm-glass_bilde { width: 2.7rem; height: 4.1rem; }
+  .nm-meny .nm-utforsk { gap: 0; }
+  .nm-meny .nm-utforsk_rad { grid-template-columns: 3.5rem 1fr; padding-block: .2rem; }
+  .nm-meny .nm-utforsk_rad > svg { width: 3.5rem; height: 3.5rem; }
+  .nm-meny .nm-utforsk_tittel { font-size: 1.5rem; }
+  .nm-meny_sma { gap: .7rem; padding-top: .6rem; }
+  .nm-meny .nm-meny_sma .nm-liste { gap: .4rem .8rem; }
+  .nm-meny .nm-meny_sma .nm-liste a { font-size: 1rem; }
+  .nm-meny .nm-meny_sma .nm-etikett { margin-bottom: .55rem !important; }
+  .nm-skrike { width: 12rem; right: -4.5rem; bottom: 10.5rem; }
+}
+/* narrowest computer: keep the ticket on one line */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .nm-meny { --fyr-h: 8.6rem; }
+  .nm-meny_bunn .nm-nod { padding-inline: 1.5rem; gap: .8rem 1rem; }
+  .nm-meny_bunn .nm-nod_lenker { gap: .6rem 1rem; }
+  .nm-meny .nm-utforsk_tekst { font-size: .85rem; }
+}
+@media (min-width: 1101px) and (max-width: 1240px) and (max-height: 899px) {
+  .nm-meny { --kort-bilde: 6.2rem; }
+  .nm-meny_sma { gap: .5rem; padding-top: .4rem; }
+}
+/* ---- short computer screen: the scene at 70% ---- */
+@media (min-width: 1101px) and (max-height: 759px) {
+  .nm-meny { --land: max(320px, 32vw); --vann: 146px; --fyr: 7.7rem; --fyr-h: 7.4rem; --fyr-b: .9rem; --pad-bunn: .8rem; }
+  .nm-skrike { display: none; }
+  .nm-meny_bunn .nm-nod { padding-block: .6rem; }
+  .nm-meny_juss { margin-top: .6rem; }
+  .nm-meny_grid { padding: .8rem 0 .2rem; }
+  .nm-meny_sma { gap: .5rem; padding-top: .3rem; }
+}
+/* ---- between phone and computer: no jay, no card ---- */
+@media (max-width: 1100px) {
+  .nm-meny { --land: max(320px, 32vw); --vann: 146px; --fyr: 8rem; --fyr-h: 2rem; --fyr-b: 1rem; --pad-bunn: 1rem; }
+  .nm-skrike, .nm-meny > .nm-kort { display: none; }
+}
+@media (min-width: 992px) and (max-width: 1100px) {
+  .nm-meny_grid { align-content: start; }
+  .nm-gruppe + .nm-gruppe { margin-top: 1.2rem; }
+}
+/* tablet: jars three across and the small links in rows, so the lantern is on the first screen */
+@media (min-width: 768px) and (max-width: 991px) {
+  .nm-meny_grid { align-content: start; gap: 1.8rem 2.4rem; padding: 1.4rem 0 1rem; }
+  .nm-glass { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1rem; }
+  .nm-glass a { gap: .55rem; }
+  .nm-glass_bilde { width: 2.7rem; height: 4.1rem; }
+  .nm-glass_navn { font-size: 1.55rem; }
+  .nm-gruppe + .nm-gruppe { margin-top: 1.4rem; }
+  .nm-meny .nm-meny_sma .nm-liste { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+}
+/* ---- phone: the scene stays at the bottom of the screen, in front of what scrolls ---- */
+@media (max-width: 600px) {
+  .nm-meny { --land: 212px; --vann: 120px; --fyr: 5.8rem; --fyr-h: 2.6rem; --fyr-b: .9rem; }
+  .nm-scene { position: static; height: 0; margin: 0; overflow: visible; }
+  .nm-land, .nm-fyr, .nm-scene::after { position: fixed; }
+  .nm-land { z-index: 3; bottom: 0; }
+  .nm-fyr, .nm-scene::after { z-index: 4; }
+  .nm-scene::after { height: var(--vann); -webkit-mask: none; mask: none; } /* water only: text passes behind the sky */
+  .nm-meny_bunn { min-height: 0; margin-right: 0; padding-bottom: 13.6rem; } /* scrolls clear of the lantern's top */
+}

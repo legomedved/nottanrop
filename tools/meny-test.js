@@ -49,6 +49,122 @@ async function kjor(page) {
   sjekk("ingen sidescroll i menyen", bredde[0] <= bredde[1], `${bredde[0]} > ${bredde[1]}`);
 }
 
+const SCENE = [[1440, 900], [1280, 800], [1440, 700], [1024, 768], [768, 1024], [390, 844],
+  [1101, 800], [1920, 940]]; // the narrowest computer layout, and a wide, low window
+const IMG = path.join(__dirname, "../webflow/meny/img");
+
+// puts a "does this box touch ink?" helper in the page; the pictures' own alpha decides, not their boxes
+async function blekk(page) {
+  const filer = {};
+  for (const f of ["land-1440", "land-780", "fyr-880", "fyr-460", "skrike-560"]) filer[f] = fs.readFileSync(path.join(IMG, f + ".webp")).toString("base64");
+  await page.evaluate(async filer => {
+    const maske = {};
+    for (const f in filer) {
+      const i = new Image(); i.src = "data:image/webp;base64," + filer[f]; await i.decode();
+      const c = document.createElement("canvas"); c.width = i.width; c.height = i.height;
+      const x = c.getContext("2d"); x.drawImage(i, 0, 0);
+      maske[f] = { w: i.width, h: i.height, d: x.getImageData(0, 0, i.width, i.height).data };
+    }
+    // share of el's box that lies on opaque picture, sampled every 3 px
+    window.paBlekk = (sel, el) => {
+      const img = document.querySelector(sel), b = img.getBoundingClientRect(), e = el.getBoundingClientRect();
+      if (!b.width || !e.width) return 0;
+      const m = maske[img.currentSrc.split("/").pop().replace(".webp", "")];
+      if (!m) return 1;
+      const topp = sel === ".nm-land" ? m.h * .1 : 0; // the land's top tenth is masked off in fyr.css
+      const s = Math.max(b.width / m.w, b.height / m.h); // cover, right bottom; same as plain for an uncropped picture
+      let n = 0, alle = 0;
+      for (let y = e.top; y <= e.bottom; y += 3) for (let x = e.left; x <= e.right; x += 3) {
+        alle++;
+        if (x < b.left || x >= b.right || y < b.top || y >= b.bottom) continue;
+        const px = Math.floor(m.w - (b.right - x) / s), py = Math.floor(m.h - (b.bottom - y) / s);
+        if (px >= 0 && py >= topp && px < m.w && py < m.h && m.d[(py * m.w + px) * 4 + 3] > 128) n++;
+      }
+      return n / alle;
+    };
+  }, filer);
+}
+
+async function scene(browser, w, h) {
+  const mobil = w <= 600, hentet = [];
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: mobil ? 2 : 1, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  page.on("request", r => { if (/\/img\//.test(r.url())) hentet.push(r.url().split("/").pop()); });
+  await page.goto(SIDE);
+  sjekk("ingen menybilder før menyen åpnes", !hentet.length, hentet.join(", "));
+  await apne(page);
+  await page.waitForFunction(() => ["nm-land", "nm-fyr img"].every(s => { const i = document.querySelector("." + s); return i.currentSrc && i.complete && i.naturalWidth > 1; }), null, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(200);
+  const stor = ["land-1440.webp", "fyr-880.webp"], liten = ["land-780.webp", "fyr-460.webp"];
+  const [vil, ikke] = mobil ? [liten, stor] : [stor, liten];
+  sjekk("riktige bildefiler", vil.every(f => hentet.includes(f)) && !ikke.some(f => hentet.includes(f)), hentet.join(", "));
+  const harFugl = w > 1100 && h >= 760;
+  sjekk(harFugl ? "skrike hentet" : "skrike ikke hentet", hentet.some(f => /skrike/.test(f)) === harFugl, hentet.join(", "));
+  sjekk("minibilder vises", await page.$$eval(".nm-glass_bilde", b => b.length === 6 && b.every(i => /\/mini-[a-z-]+\.webp$/.test(i.src) && i.src.includes(`mini-${i.closest("a").dataset.handle}.webp`))));
+  sjekk("kort skjult til det har innhold", await page.$eval(".nm-kort", k => getComputedStyle(k).display === "none"));
+  await blekk(page);
+  // as full as the card gets: the longest line, two rows of text
+  await page.$eval(".nm-kort", k => {
+    k.hidden = false;
+    k.querySelector(".nm-kort_navn").textContent = "Cashewdrøm Jordbær";
+    k.querySelector(".nm-kort_linje").textContent = "Nøtter, frø og kjerner med opprinnelse, smak, botanikk og allergener.";
+    k.querySelector(".nm-kort_pris").textContent = "fra 00 kr";
+  });
+  const r = s => page.$eval(s, e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, vis: getComputedStyle(e).display !== "none" }; });
+  const kryss = (a, b) => a.vis && b.vis && a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  const fyr = await r(".nm-fyr"), nod = await r("#nm-meny .nm-nod"), skr = await r(".nm-skrike"), kort = await r(".nm-kort");
+  sjekk("fyr synlig", fyr.vis && fyr.r - fyr.l > 60 && fyr.t >= 0 && fyr.b <= h + 1, JSON.stringify(fyr));
+  sjekk("fyr ikke over billetten", !kryss(fyr, nod) || mobil);
+  sjekk("skrike ikke over kortet", !kryss(skr, kort));
+  sjekk("skrike og kort bare på store skjermer", skr.vis === harFugl && kort.vis === w > 1100, `skrike ${skr.vis}, kort ${kort.vis}`);
+  if (kort.vis) {
+    const bak = await page.$$eval("#nm-meny a, #nm-meny button", a => { const k = document.querySelector(".nm-kort").getBoundingClientRect(); return a.filter(e => { const b = e.getBoundingClientRect(); return b.left < k.right && k.left < b.right && b.top < k.bottom && k.top < b.bottom; }).map(e => e.textContent.trim()); });
+    sjekk("kort dekker ingen lenker", !bak.length, bak.join(", "));
+    sjekk("kort innenfor skjermen", kort.r < w && kort.b < h);
+  }
+  // the lamp is a point on the lantern's glass
+  const lampe = await page.evaluate(() => { const l = document.querySelector(".nm-lampe").getBoundingClientRect(), i = document.querySelector(".nm-fyr img").getBoundingClientRect(); return [l.width + l.height, (l.left - i.left) / i.width, (l.top - i.top) / i.height]; });
+  sjekk("lampe i glasset", lampe[0] === 0 && Math.abs(lampe[1] - .3966) < .003 && Math.abs(lampe[2] - .3119) < .003, lampe.join(" "));
+  // the phone scrolls behind a fixed scene: look at the end of the menu, where everything must be clear
+  if (mobil) await page.$eval("#nm-meny", m => { m.scrollTop = m.scrollHeight; });
+  const dekket = await page.evaluate(mobil => {
+    const ut = [];
+    document.querySelectorAll(mobil ? ".nm-meny_bunn a" : "#nm-meny a, #nm-meny button, #nm-meny .nm-nod").forEach(e => {
+      const iBunn = !mobil && e.closest(".nm-meny_bunn"); // the ticket floats on the water on purpose
+      [".nm-land", ".nm-fyr img", ".nm-skrike"].forEach(s => { if (!(iBunn && s === ".nm-land") && paBlekk(s, e) > 0) ut.push(`${s}: ${e.textContent.trim().slice(0, 25)}`); });
+    });
+    return ut;
+  }, mobil);
+  sjekk("knapp og lenker fri for scenen", !dekket.length, dekket.join(" | "));
+  const treff = await page.evaluate(() => [...document.querySelectorAll("#nm-meny .nm-meny_bunn a")].filter(a => { const b = a.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !a.contains(t); }).map(a => a.textContent.trim()));
+  sjekk("scenen tar ikke klikk", !treff.length, treff.join(", "));
+  const bredde = await page.evaluate(() => { const m = document.querySelector("#nm-meny"); return [document.documentElement.scrollWidth, innerWidth, m.scrollWidth, m.clientWidth, m.scrollHeight, m.clientHeight]; });
+  sjekk("ingen sidescroll", bredde[0] <= bredde[1] && bredde[2] <= bredde[3], bredde.join(" "));
+  if (w > 991) sjekk("hele menyen på én skjerm", bredde[4] <= bredde[5], `${bredde[4]} > ${bredde[5]}`);
+  await ctx.close();
+}
+
+// a picture that does not arrive leaves the coloured lid
+async function bildefeil(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(SIDE);
+  await page.$eval(".nm-glass_bilde", i => { i.src = i.src.replace("mini-", "finnes-ikke-"); });
+  await apne(page);
+  await page.waitForTimeout(500);
+  sjekk("lokk når bildet mangler", await page.$$eval(".nm-glass .nm-lokk", l => getComputedStyle(l[0]).display !== "none" && getComputedStyle(l[1]).display === "none"));
+  await page.close();
+}
+
+// narrowest phone
+async function smal(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 } });
+  await page.goto(SIDE);
+  await apne(page);
+  const b = await page.$eval("#nm-meny", m => [m.scrollWidth, m.clientWidth]);
+  sjekk("ingen sidescroll i menyen", b[0] <= b[1], b.join(" > "));
+  await page.close();
+}
+
 // file sizes need no browser and no viewport: checked once
 function bilder() {
   const st = f => { try { return fs.statSync(path.join(__dirname, "../webflow/meny/img", f)).size; } catch { return Infinity; } };
@@ -73,6 +189,9 @@ function bilder() {
       await kjor(page);
       await page.close();
     }
+    for (const [w, h] of SCENE) { merke = `${w}x${h}`; await scene(browser, w, h); }
+    merke = "1440x900"; await bildefeil(browser);
+    merke = "320x568"; await smal(browser);
   } finally {
     await browser.close();
   }
