@@ -1,6 +1,7 @@
 // The lantern's light: a pale beam from .nm-lampe to the hovered or focused item, ending in a
 // halftone pool in the item's colour. Drawn on .nm-lys, behind the land and the text, and only
 // when something changes. Coordinates are read from the page at every draw.
+// The sky behind it is a CSS background (.nm-scene::before): one strip, drawn when the height changes.
 (function () {
   var meny = document.getElementById("nm-meny"), geo = window.NanLysGeo;
   var lerret = meny && meny.querySelector(".nm-lys"), lampe = meny && meny.querySelector(".nm-lampe");
@@ -115,11 +116,42 @@
     }, [jx - len * 1.3, jy - 40, jx + len * 1.3, jy + 40]);
   }
 
+  // the sky: aqua dots from the top, thinning out to paper, then peach ones that grow towards the
+  // horizon (--vann in fyr.css). A row's dots are all alike, so a narrow strip repeated sideways will do
+  var himmelNa = "";
+  function himmel(d) {
+    var scene = lerret.parentNode, stil = getComputedStyle(scene), hz = H - parseFloat(stil.getPropertyValue("--vann")), nokkel = [H, d, hz].join();
+    if (!H || nokkel === himmelNa) return;
+    himmelNa = nokkel;
+    var p = 8, s = p * Math.SQRT1_2, B = 79, c = document.createElement("canvas"), k = c.getContext("2d"); // 79 px = 7 periods, to a quarter of a percent
+    c.width = Math.round(B * d); c.height = Math.round(H * d);
+    k.scale(c.width / (14 * s), c.height / H);
+    [["--himmel-topp", function (Y) { return 1.05 - Y / (hz * .8); }],
+     ["--himmel-bunn", function (Y) { return 1 - (hz + 20 - Y) / (hz * .42); }]].forEach(function (lag) {
+      k.fillStyle = stil.getPropertyValue(lag[0]);
+      k.beginPath();
+      for (var j = 0; j * s < H + p; j++) {
+        var r = Math.min(1, lag[1](j * s)) * p * .72;
+        if (r <= .06 * p * .72) continue;
+        for (var i = -(j % 2); i <= 15; i += 2) { k.moveTo(i * s + r, j * s); k.arc(i * s, j * s, r, 0, 7); } // from -1 to 15: dots reach in over the edges
+      }
+      k.fill();
+    });
+    var img = new Image(), hoyde = H;
+    img.src = c.toDataURL();
+    img.decode().then(function () { // the old sky stays until the new one is ready: no flicker
+      if (nokkel !== himmelNa) return;
+      scene.style.setProperty("--himmel", "url(" + img.src + ")");
+      scene.style.setProperty("--himmel-mal", B + "px " + hoyde + "px");
+    }, function () { himmelNa = ""; });
+  }
+
   function rigg() { // the canvas follows the menu's visible box
     var d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(lerret.clientWidth * d), h = Math.round(lerret.clientHeight * d);
     W = lerret.clientWidth; H = lerret.clientHeight;
     if (lerret.width !== w || lerret.height !== h) { lerret.width = w; lerret.height = h; }
     x.setTransform(d, 0, 0, d, 0, 0);
+    himmel(d);
   }
   function stans() { cancelAnimationFrame(bilde); bilde = 0; ferd = null; }
   function bestill() { if (!bilde && !meny.hidden) bilde = requestAnimationFrame(steg); }

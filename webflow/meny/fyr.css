@@ -39,6 +39,13 @@
 .nm-skrike { z-index: 1; width: 14rem; right: -5.3rem; bottom: 11.6rem; }
 /* the light lies behind the land (earlier in the markup), so the beam rises from behind the hills */
 .nm-lys { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; }
+/* the sky behind everything, fixed to the visible menu; lys.js prints its dots in these two inks.
+   Not a background on the canvas itself: Chromium does not repaint that when it changes */
+.nm-scene { --himmel-topp: #D1EDE5; --himmel-bunn: #FFE4D4; }
+.nm-scene::before {
+  content: ""; position: fixed; z-index: 0; inset: 0;
+  background: #F8FCFB var(--himmel, none) 0 0 / var(--himmel-mal, auto) repeat-x;
+}
 /* the lit item: everything in ink, the focus ring too (orange would drown in an orange pool) */
 .nm-meny .er-tent, .nm-meny .er-tent * { color: var(--nm-ink); }
 .nm-meny a.er-tent:focus-visible { outline-color: var(--nm-ink); }

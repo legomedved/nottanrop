@@ -248,6 +248,42 @@ async function lys(browser) {
   await page.close();
 }
 
+// mean colour of a piece of the screen, as printed: [r, g, b]
+async function farge(page, x, y, width, height) {
+  const png = (await page.screenshot({ clip: { x, y, width, height } })).toString("base64");
+  return page.evaluate(async png => {
+    const i = new Image(); i.src = "data:image/png;base64," + png; await i.decode();
+    const c = document.createElement("canvas"); c.width = i.width; c.height = i.height;
+    const x = c.getContext("2d"); x.drawImage(i, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data, s = [0, 0, 0];
+    for (let n = 0; n < d.length; n++) if (n % 4 < 3) s[n % 4] += d[n];
+    return s.map(v => Math.round(v / (d.length / 4)));
+  }, png);
+}
+
+// the sky: aqua dots from the top, peach above the horizon, and it stays put when the menu scrolls.
+// topp and kant are pieces of sky with no text, land or light in them
+async function himmel(browser, viewport, topp, kant) {
+  const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
+  await page.goto(SIDE);
+  await apne(page);
+  await page.waitForFunction(() => { const i = document.querySelector(".nm-land"); return i.complete && i.naturalWidth > 1; });
+  await page.waitForTimeout(200);
+  // paper is 251 247 243; the strongest the dots may get is their own ink, 209 237 229 and 255 228 212
+  const a = await farge(page, ...topp), f = await farge(page, ...kant);
+  sjekk("himmel: aqua øverst", a[1] - a[0] > 10 && a[2] - a[0] > 5 && a[0] >= 207, a.join(" "));
+  sjekk("himmel: fersken over åsen", f[0] - f[2] > 16 && f[2] >= 210, f.join(" "));
+  if (viewport.width <= 600) { // here the horizon stays at the bottom of the screen whatever happens
+    await page.$eval("#nm-meny", m => { m.scrollTop = 300; }); await page.waitForTimeout(200);
+    const r = await farge(page, ...kant);
+    sjekk("himmel: står stille når menyen ruller", r[0] - r[2] > 16, r.join(" "));
+    await page.setViewportSize({ width: viewport.width, height: viewport.height - 100 }); await page.waitForTimeout(200);
+    const n = await farge(page, kant[0], kant[1] - 100, kant[2], kant[3]);
+    sjekk("himmel: følger horisonten ved ny høyde", n[0] - n[2] > 16, n.join(" "));
+  }
+  await page.close();
+}
+
 // until the lantern's picture is there, no beam comes out of thin air, but the item still lights up
 async function lysUtenFyr(browser) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -318,11 +354,13 @@ function bilder() {
     }
     for (const [w, h] of SCENE) { merke = `${w}x${h}`; await scene(browser, w, h); }
     merke = "1440x900"; await bildefeil(browser);
+    await himmel(browser, { width: 1440, height: 900 }, [560, 10, 120, 80], [400, 612, 60, 24]);
     await tastatur(browser);
     await lys(browser);
     await lysUtenFyr(browser);
     await lysRolig(browser);
-    merke = "390x844"; await lysMobil(browser);
+    merke = "390x844"; await himmel(browser, { width: 390, height: 844 }, [215, 10, 90, 60], [1, 645, 12, 45]);
+    await lysMobil(browser);
     merke = "320x568"; await smal(browser);
   } finally {
     await browser.close();
