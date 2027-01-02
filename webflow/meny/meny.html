@@ -1,0 +1,156 @@
+<!-- Nøttanrop · meny (proposal, 3 Dec 2026). Source markup.
+     {{bilde:name}} becomes the address of webflow/meny/img/<name>.webp, and {{fil:name}} is replaced with webflow/meny/ikoner/<name>.svg (inlined) by tools/meny-bygg.js.
+     Two parts, split by the DEL markers: the Ressurser dropdown and the fullscreen menu. -->
+
+<!-- DEL ressurser -->
+<div class="nm-ark" role="presentation">
+  <div class="nm-ark_grid">
+    <div class="nm-ark_kol">
+      <p class="nm-etikett">Utforsk</p>
+      <div class="nm-utforsk">
+        <a class="nm-utforsk_rad" href="/notteverden">
+          {{fil:nan-emb-notteverden}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
+          <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/nottekjokkenet">
+          {{fil:nan-emb-kjokken}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
+          <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/fjordnotater">
+          {{fil:nan-emb-fjordnotater}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Fjordnotater</span></span>
+          <span class="nm-utforsk_tekst">Små tekster fra Oslofjorden</span></span>
+        </a>
+      </div>
+    </div>
+    <div class="nm-ark_kol">
+      <p class="nm-etikett">Praktisk</p>
+      <ul class="nm-liste">
+        <li><a class="nm-lenke" href="/faq">Spørsmål og svar</a></li>
+        <li><a class="nm-lenke" href="/allergeninformasjon">Allergeninformasjon</a></li>
+        <li><a class="nm-lenke" href="/kontakt-oss">Kontaktskjema</a></li>
+      </ul>
+    </div>
+    <div class="nm-ark_kol">
+      <p class="nm-etikett">For bedrifter</p>
+      <ul class="nm-liste">
+        <li><a class="nm-lenke" href="/samarbeid">Samarbeid</a></li>
+        <li><a class="nm-lenke" href="/presse">Presse</a></li>
+        <li><a class="nm-lenke" href="/investor-b2b">Investor og B2B</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nm-nod">
+    <p class="nm-nod_tittel">{{fil:nan-emb-sirene}} Ved nøtt-nød – ring oss.</p>
+    <div class="nm-nod_lenker">
+      <a class="nm-nod_lenke" href="tel:+4792970305">{{fil:nan-ico-ring-riso}}<span class="nm-lenke">929 70 305</span></a>
+      <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{fil:nan-ico-epost-riso}}<span class="nm-lenke">hei@nottanrop.no</span></a>
+    </div>
+  </div>
+</div>
+<!-- /DEL -->
+
+<!-- DEL fullskjerm -->
+<div class="nm-meny" id="nm-meny" role="dialog" aria-modal="true" aria-label="Meny" tabindex="-1" hidden>
+  <div class="nm-meny_topp">
+    <a href="/" aria-label="Nøttanrop, til forsiden"><span class="nm-meny_logo" aria-hidden="true"></span></a>
+    <button class="nm-meny_kurv" type="button" data-nm-kurv aria-label="Kurv">{{fil:nan-emb-kurv}}<span>KURV</span></button>
+    <button class="nm-meny_lukk" type="button" data-nm-lukk>
+      <span>Lukk</span>
+      {{fil:nan-ico-lukk-riso}}
+    </button>
+  </div>
+
+  <p class="nm-mast" aria-hidden="true"><span>Innhold</span><span>Nøttanrop · Est. 2025</span></p>
+
+  <nav class="nm-meny_grid" aria-label="Hovedmeny">
+    <div class="nm-meny_kol">
+      <p class="nm-etikett">Glassene</p>
+      <ul class="nm-glass">
+        <li><a href="/produkt/mandelykke" style="--a:#FF7A2A" data-nm-punkt data-handle="mandelykke" data-kort="{{bilde:kort-mandelykke}}" data-farge="#FF7A2A" data-linje="100% mandelsmør, 0% tull."><img class="nm-glass_bilde" loading="lazy" src="{{bilde:mini-mandelykke}}" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Mandelykke">Mandelykke</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">100% mandelsmør, 0% tull.</span></span></a></li>
+        <li><a href="/produkt/cashewdrom" style="--a:#BEE6DB" data-nm-punkt data-handle="cashewdrom" data-kort="{{bilde:kort-cashewdrom}}" data-farge="#BEE6DB" data-linje="Cashew-kokoskrem som redder dagen."><img class="nm-glass_bilde" loading="lazy" src="{{bilde:mini-cashewdrom}}" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Cashewdrøm">Cashewdrøm</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Cashew-kokoskrem som redder dagen.</span></span></a></li>
+        <li><a href="/produkt/sunntella" style="--a:#EA766C" data-nm-punkt data-handle="sunntella" data-kort="{{bilde:kort-sunntella}}" data-farge="#EA766C" data-linje="Hasselnøttpålegg uten drama."><img class="nm-glass_bilde" loading="lazy" src="{{bilde:mini-sunntella}}" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Sunntella">Sunntella</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Hasselnøttpålegg uten drama.</span></span></a></li>
+        <li><a href="/produkt/cashewdrom-med-jordbaer" style="--a:#EB849A" data-nm-punkt data-handle="cashewdrom-med-jordbaer" data-kort="{{bilde:kort-cashewdrom-med-jordbaer}}" data-farge="#EB849A" data-overtittel="Cashewdrøm" data-linje="Cashew-kokoskrem med jordbær som smaker juli."><img class="nm-glass_bilde" loading="lazy" src="{{bilde:mini-cashewdrom-med-jordbaer}}" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Jordbær">Jordbær</span><span class="nm-glass_under"><span class="nm-glass_over">Cashewdrøm</span><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Cashew-kokoskrem med jordbær som smaker juli.</span></span></a></li>
+        <li><a href="/produkt/cashewdrom-med-matcha" style="--a:#A5BE70" data-nm-punkt data-handle="cashewdrom-med-matcha" data-kort="{{bilde:kort-cashewdrom-med-matcha}}" data-farge="#A5BE70" data-overtittel="Cashewdrøm" data-linje="Cashew-kokoskrem med matcha for stille morgener."><img class="nm-glass_bilde" loading="lazy" src="{{bilde:mini-cashewdrom-med-matcha}}" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Matcha">Matcha</span><span class="nm-glass_under"><span class="nm-glass_over">Cashewdrøm</span><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Cashew-kokoskrem med matcha for stille morgener.</span></span></a></li>
+        <li><a href="/produkt/pistasjel" style="--a:#CDD29A" data-nm-punkt data-handle="pistasjel" data-kort="{{bilde:kort-pistasjel}}" data-farge="#CDD29A" data-linje="Pistasjkrem, grønn av glede."><img class="nm-glass_bilde" loading="lazy" src="{{bilde:mini-pistasjel}}" alt="" width="60" height="96"><span class="nm-lokk"></span><span class="nm-glass_tekst"><span class="nm-glass_navn" data-t="Pistasjel">Pistasjel</span><span class="nm-glass_under"><span class="nm-glass_pris" hidden></span></span><span class="nm-glass_linje">Pistasjkrem, grønn av glede.</span></span></a></li>
+      </ul>
+      <a class="nm-knapp" href="/produkter">Alle glass og gledespakker {{fil:nan-ico-hoyre-riso}}</a>
+    </div>
+
+    <div class="nm-meny_kol">
+      <p class="nm-etikett">Utforsk</p>
+      <div class="nm-utforsk">
+        <a class="nm-utforsk_rad" href="/notteverden" data-nm-punkt data-linje="Nøtter, frø og kjerner med opprinnelse, smak, botanikk og allergener.">
+          {{fil:nan-emb-notteverden}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøtteverden</span></span>
+          <span class="nm-utforsk_tekst">Leksikon over nøtter og frø</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/nottekjokkenet" data-nm-punkt data-linje="Frokost, baking, dessert og det du spiser rett fra glasset.">
+          {{fil:nan-emb-kjokken}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Nøttekjøkkenet</span></span>
+          <span class="nm-utforsk_tekst">Oppskrifter med nøttepålegg</span></span>
+        </a>
+        <a class="nm-utforsk_rad" href="/fjordnotater" data-nm-punkt data-linje="Små tekster om steder, mennesker og nettene der nøttepålegget ble til.">
+          {{fil:nan-emb-fjordnotater}}
+          <span><span class="nm-utforsk_tittel"><span class="nm-lenke">Fjordnotater</span></span>
+          <span class="nm-utforsk_tekst">Små tekster fra Oslofjorden</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nm-meny_kol nm-meny_sma">
+      <div class="nm-gruppe">
+        <p class="nm-etikett">Nøttanrop</p>
+        <ul class="nm-liste">
+          <li><a class="nm-lenke" data-nm-punkt href="/om-oss">Om oss</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/forhandlere">Forhandlere</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/samarbeid">Samarbeid</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/presse">Presse</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/investor-b2b">Investor og B2B</a></li>
+        </ul>
+      </div>
+      <div class="nm-gruppe">
+        <p class="nm-etikett">Praktisk</p>
+        <ul class="nm-liste">
+          <li><a class="nm-lenke" data-nm-punkt href="/faq">Spørsmål og svar</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/allergeninformasjon">Allergener</a></li>
+          <li><a class="nm-lenke" data-nm-punkt href="/kontakt-oss">Kontakt oss</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nm-meny_bunn">
+    <div class="nm-nod">
+      <p class="nm-nod_tittel">{{fil:nan-emb-sirene}} Ved nøtt-nød – ring oss.</p>
+      <div class="nm-nod_lenker">
+        <a class="nm-nod_lenke" href="tel:+4792970305">{{fil:nan-ico-ring-riso}}<span class="nm-lenke">929 70 305</span></a>
+        <a class="nm-nod_lenke" href="mailto:hei@nottanrop.no">{{fil:nan-ico-epost-riso}}<span class="nm-lenke">hei@nottanrop.no</span></a>
+      </div>
+    </div>
+    <div class="nm-meny_juss">
+      <a href="/kjopsvilkar">Kjøpsvilkår</a>
+      <a href="/angrerett">Angrerett</a>
+      <a href="/personvernerklaering">Personvern</a>
+      <a href="/cookies">Informasjonskapsler</a>
+    </div>
+  </div>
+  <aside class="nm-kort" aria-hidden="true" hidden>
+    <div class="nm-kort_bilde"></div>
+    <p class="nm-kort_navn"></p>
+    <p class="nm-kort_linje"></p>
+    <p class="nm-kort_pris"></p>
+  </aside>
+
+  <!-- the printed scene; the beam starts at .nm-lampe. Lazy: nothing is fetched until the menu opens,
+       and the jay only where there is room for it (same limits as in fyr.css) -->
+  <div class="nm-scene" aria-hidden="true">
+    <canvas class="nm-lys"></canvas>
+    <picture><source media="(min-width: 601px)" srcset="{{bilde:land-1440}}"><img class="nm-land" loading="lazy" src="{{bilde:land-780}}" alt=""></picture>
+    <div class="nm-fyr"><picture><source media="(min-width: 601px)" srcset="{{bilde:fyr-880}}"><img loading="lazy" src="{{bilde:fyr-460}}" alt=""></picture><span class="nm-lampe"></span></div>
+    <picture><source media="(min-width: 1101px) and (min-height: 760px)" srcset="{{bilde:skrike-560}}"><img class="nm-skrike" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></picture>
+  </div>
+</div>
+<!-- /DEL -->

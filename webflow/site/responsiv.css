@@ -162,6 +162,21 @@
   .nut_aside { max-height: calc(100vh - 9rem); overflow-y: auto; overscroll-behavior: contain; }
 }
 
+/* The legal pages are pure on purpose. One touch: a nut that fits the page sits on the edge of the contents card,
+   and follows along on a computer. Where the window is too low for the whole card, it scrolls inside itself (above)
+   and would cut the nut in half: no nut there. */
+:root[data-wf-page="693eb2bc3e42b68a1bb20757"] { --nan-nott: url("../../assets/nan-ill-pistasj-160.webp"); } /* Cookies: the shell opens by itself, when the nut is ready */
+:root[data-wf-page="693eb2bc3e42b68a1bb20756"] { --nan-nott: url("../../assets/nan-ill-kastanje-160.webp"); } /* Personvern: a nut inside a spiny coat */
+:root[data-wf-page="69b53057ea1cdf1e3e909c9e"] { --nan-nott: url("../../assets/nan-ill-cashew-160.webp"); } /* Angrerett: the one that turns back */
+:root[data-wf-page="6b33089fdb41d21c5e04d30d"] { --nan-nott: url("../../assets/nan-ill-macadamia-160.webp"); } /* Tilgjengelighet: among the hardest to crack, and open */
+:root[data-wf-page="69b5303bb07ed4a528137315"] { --nan-nott: url("../../assets/nan-ill-valnott-160.webp"); } /* Kjøpsvilkår: seen from outside and inside before you buy */
+@media (max-width: 991px), (min-height: 720px) {
+  .verden-praktisk .legal_toc { overflow: visible; }
+  .verden-praktisk .legal_toc::before { content: ""; position: absolute; top: -4.25rem; right: 1.1rem; width: 5rem; height: 5rem; background: var(--nan-nott) 50% 100% / contain no-repeat; pointer-events: none; }
+}
+@media (max-width: 991px) { .verden-praktisk .legal_toc { position: relative; top: auto; } }
+@media (max-width: 767px) { .verden-praktisk .legal_toc { margin-top: 3.5rem; } } /* room for the nut under the drips */
+
 /* FAQ block (Forhandlere, FAQ, Kontakt): the portrait photo.
    Desktop: it follows you down the list, so it may not be taller than the window.
    Tablet: it stayed pinned while the questions slid over the baker's face; it is now an ordinary picture above the list. */
@@ -179,9 +194,30 @@
 /* Home · "Hvorfor Nøttanrop?" The four notes had a fixed height and their last
    line hung out below the paper from 1280 down; at tablet they stood in one row,
    wider than the screen, with the button printed across them. */
-@media (max-width: 1439px) {
-  .product-proof_content-block { height: auto; }
-  .product-proof_content-block > .product-proof_card { height: auto; min-height: 16.5rem; }
+/* One system for the four notes, at every width. The page's own embed sets the
+   title with !important (clamp up to 1.85rem) and the card's paddings, so these
+   need :root body and !important too. What it fixes: the fixed height (the last
+   line sat past the paper from 1440 up), titles running edge to edge, the four
+   titles at four heights (content was centred under illustrations of different
+   sizes), and copy held to a 160 px column. Now: a fixed 7rem picture box, so
+   the titles share one line; a smaller title; balanced line breaks. */
+:root body .product-proof_content-block { height: auto !important; }
+:root body .product-proof_content-block > .product-proof_card { height: auto !important; min-height: 0 !important; justify-content: flex-start !important; row-gap: 0 !important; padding: 2.25rem 1.75rem 1.9rem !important; }
+:root body .product-proof_card .proof-card_image-wrapper { height: 7rem !important; width: 100% !important; display: flex; align-items: center; justify-content: center; flex: none; }
+:root body .product-proof_card .proof-card_image-wrapper > img { height: 100%; width: auto; max-width: 10rem; object-fit: contain; }
+:root body .product-proof_card .proof-card_content-wrapper { margin-top: 1.1rem; gap: .6rem; width: 100%; }
+:root body .product-proof_card .proof-card_heading-text { font-size: 1.5rem !important; line-height: 1.12 !important; letter-spacing: -.01em; text-wrap: balance; }
+:root body .product-proof_card .proof-card_paragraph-text { text-wrap: balance; line-height: 1.5 !important; }
+@media (min-width: 480px) {
+  :root body .product-proof_card .proof-card_paragraph-wrapper { max-width: 15rem !important; margin-inline: auto; }
+}
+/* Phones, two notes per row (~165 px each): "plantebasert" and "familiedrevet"
+   are single words wider than the paper at 24 px. */
+@media (max-width: 479px) {
+  :root body .product-proof_content-block > .product-proof_card { padding: 1.9rem .75rem 1.4rem !important; }
+  :root body .product-proof_card .proof-card_image-wrapper { height: 5rem !important; }
+  :root body .product-proof_card .proof-card_heading-text { font-size: 1.125rem !important; }
+  :root body .product-proof_card .proof-card_paragraph-text { font-size: .9375rem !important; }
 }
 @media (min-width: 768px) and (max-width: 991px) {
   .product-proof_component { grid-template-columns: minmax(0, 1fr); }
@@ -277,6 +313,44 @@ html .fh-region::before { box-sizing: border-box; }
 /* Nøtteverden entries: where one rich-text block ends and the next begins, 137 px instead of 48 */
 html .nut_page .nut_article > .nut_rich + .nut_rich > h2:first-child { margin-top: 0 !important; }
 .nut_article > .nut_rich:has(+ .nut_rich) { margin-bottom: -.5rem; }
+/* Nøtteverden entries, the menu: the page is dark teal, so the site turned the menu cream (meny-blekk.js, nanfix4).
+   But the nav lays a pale veil over that teal, and on the veil cream fell to 2.8:1. Key ink holds 5:1 there, the
+   usual menu brown only 3.7:1. Same set as the product heroes: key ink links, brown logo, the nut with its arrow.
+   :root and both :not() are there to outrank the cream rules, which are !important too. */
+:root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) :is(.nav-main_link, .nav-link_dropdown-text) { color: #1B1108 !important; }
+:root:not(.nt-js):not([data-nan-meny]):not(.nan-scrolled) body:has(.nut_page) .nav-main_hamburger-line { background-color: #1B1108 !important; }
+:root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) .nav-main_brand-link img { filter: brightness(0) invert(11%) sepia(38%) saturate(1900%) hue-rotate(352deg) !important; }
+:root:not(.nt-js):not([data-nan-meny]) body:has(.nut_page) .nav-dropdown_icon-wrapper img { filter: none !important; }
+/* hover: the template's grey box darkens the ground under dark letters (4.0:1); a paper wash lifts it instead (7.7:1) */
+body:has(.nut_page) .nav-main_link:hover { background-color: rgba(251, 247, 243, .3); }
+/* Nøtteverden and the note «Natten før Sandvang», the menu: both open on a dark picture, which the site cannot measure,
+   so the menu stayed brown (2.3:1 on the teal sky, 1.4:1 on the night). Cream, as on the other dark page tops. The pale
+   veil goes too: cream needs a dark one, for the sun and the northern lights behind the letters. It is the picture's
+   own sky colour, deeper at the top and gone at the lower edge. A new dark cover needs its slug added here. */
+/* --nan-slor: the veil; --nan-himmel: the ground while the page loads (Nøtteverden's is the one its page top has) */
+:root:has(.nh-nv) { --nan-slor: 47, 71, 68; --nan-himmel: #3E5B57; }
+:root[data-wf-item-slug="natten-for-sandvang"] { --nan-slor: 27, 17, 8; --nan-himmel: #24170B; }
+/* both page tops stay unpainted until their drip shape has loaded, and the cream menu stood on the pale page meanwhile
+   (1.5 to 3.4:1): a strip of sky behind them at the menu's height. The night picture itself comes later still, over the
+   fjord's pale aqua: dark there too. Keep the grain first in it: drips.js gives every page top it reads as one plain
+   colour a second drip, and a taller picture. */
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]) .page_wrapper { background: linear-gradient(var(--nan-himmel), var(--nan-himmel)) 0 0 / 100% 10rem no-repeat; }
+:root[data-wf-item-slug="natten-for-sandvang"] .section.blog-post-hero { background-image: var(--nan-grain), linear-gradient(var(--nan-himmel), var(--nan-himmel)) !important; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav_component { background-image: linear-gradient(180deg, rgba(var(--nan-slor), .66), rgba(var(--nan-slor), .5) 68%, rgba(var(--nan-slor), 0)); }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) :is(.nav-main_link, .nav-link_dropdown-text) { color: #FBF7F3 !important; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_link.w--current { border-color: #FBF7F3; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_link:hover { background-color: rgba(251, 247, 243, .16); }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]):not(.nan-scrolled) .nav-main_hamburger-line { background-color: #FBF7F3 !important; }
+:is(:root:has(.nh-nv), :root[data-wf-item-slug="natten-for-sandvang"]):not(.nt-js):not([data-nan-meny]) .nav-main_brand-link img { filter: none !important; }
+/* the legal pages, the menu: cream like their titles, but on the pale veil (2.2:1 on Cookies, 4.1:1 on Kjøpsvilkår).
+   The same dark veil, in their own brown. And the arrow at Ressurser as drawn: it was washed to a white blob.
+   The logo is cream here whether or not the menu script sets its mark (nan-meny-lys): it can look too early. */
+:root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav_component { background-image: linear-gradient(180deg, rgba(36, 23, 11, .66), rgba(36, 23, 11, .5) 68%, rgba(36, 23, 11, 0)); }
+:root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) .nav-main_link:hover { background-color: rgba(251, 247, 243, .16); }
+:root:has(.verden-praktisk .legal_hero):not(.nt-js):not([data-nan-meny]) :is(.nav-main_brand-link, .nav-dropdown_icon-wrapper) img { filter: none !important; }
+/* Cookies, the palest of the legal pages: 36 % white in the brown left its cream text at 3.6-3.9:1. At 27 % all of it reads (4.6:1),
+   and it is still the palest. The step moves the whole world, so the page's top and its foot keep the same brown. */
+html .page_wrapper.verden-praktisk.trinn-3 { --_verdenstrinn---lys: 27%; }
 .nut_article > .nut_rich:has(+ .nut_rich) > :last-child { margin-bottom: 0; }
 /* Kontakt form: placeholders were darker than typed text, so the form looked filled in */
 .section-kontakt-skjema_col .w-input::placeholder { color: rgba(67, 18, 13, .45); }
@@ -437,4 +511,35 @@ html .nut_page .nut_article > .nut_rich + .nut_rich > h2:first-child { margin-to
 /* Nøtteverden lexicon: the "Filtrer" box is 52 px tall but only its 13 px label was tappable */
 @media (max-width: 991px) {
   html .nl-sum { margin: -1.1rem; padding: 1.1rem; }
+}
+
+/* ==========================================================================
+   6 · Top bar on small laptops, 992–1279 (14 Dec 2026)
+   The page scrolled sideways here, by 160 px at 1100 and 150 at 1200, and
+   "Kontakt" sat off the right edge. The bar is a three-column grid,
+   1fr 3fr 1fr. An fr column never gets narrower than its content, and up
+   to 1279 the template sets the body size at 1.32vw, 17 % more than at
+   1280 (1.13vw) and 32 % more than at 1440 (1vw). Logo, link row and
+   cart + Kontakt then needed about 1,220 px in a 1,033 px bar at 1100.
+   The grid grew past the window and pushed the last column, cart and
+   Kontakt, out. "OM OSS" broke onto two lines as well.
+   Now the side columns take what they hold and the middle takes the rest.
+   1120–1279: the link row is set smaller (12.4–15 px) and tracked tighter,
+   so it keeps about 18 px from the logo and the basket. Measured: the row
+   is about 45 times its type size wide, and the room for it grows by
+   0.75 px for every pixel of window.
+   992–1119: there is no room for a row of readable size, so the links fold
+   into the menu button, as they do on tablets. The full menu behind it
+   carries all of them.
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1279px) {
+  html .nav-main_grid { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html .nav-main_links-wrapper { min-width: 0; grid-column-gap: .25rem; }
+  html .nav-main_link { font-size: calc(1.6vw - 5.5px); letter-spacing: .06em; padding-left: .55em; padding-right: .55em; white-space: nowrap; }
+  /* "Ressurser" is set one step smaller than the links in the template; it keeps that ratio */
+  html .nav-link_dropdown-toggle, html .nav-link_dropdown-text { font-size: calc((1.6vw - 5.5px) / 1.13); letter-spacing: .06em; white-space: nowrap; }
+  html .nav-contact_button-wrapper { grid-column: 3; }
+}
+@media (min-width: 992px) and (max-width: 1119px) {
+  html .nav-main_links-wrapper { display: none; }
 }
