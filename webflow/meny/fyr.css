@@ -73,15 +73,24 @@
   background: var(--nm-paper); border: 2px solid var(--nm-ink); border-radius: 4px; box-shadow: 6px 7px 0 var(--nm-ink);
 }
 .nm-meny > .nm-kort[hidden] { display: none; }
+/* the picture: a jar standing large and cut off at the bottom (the file holds its top 60%), or the item's own icon, on a dot screen */
 .nm-kort_bilde {
-  display: block; width: 100%; height: var(--kort-bilde); object-fit: cover;
+  height: var(--kort-bilde); overflow: hidden;
   background: radial-gradient(circle, rgba(27,17,8,.16) 1.3px, transparent 1.7px) 0 0 / 7px 7px, var(--a, var(--nm-almond));
   border-bottom: 2px solid var(--nm-ink);
 }
+.nm-kort_bilde img { display: block; width: auto; max-width: none; height: calc(.9375 * var(--kort-bilde)); margin: calc(.094 * var(--kort-bilde)) auto 0; }
+.nm-kort_bilde svg { display: block; width: calc(.8 * var(--kort-bilde)); height: calc(.8 * var(--kort-bilde)); margin: calc(.1 * var(--kort-bilde)) auto; }
+.nm-meny > .nm-kort { padding-bottom: 1rem; }
 .nm-kort p { margin: .4rem 1.1rem 0; }
 .nm-kort .nm-kort_navn { margin-top: .9rem; font: 600 1.45rem/1.1 var(--nm-display); }
 .nm-kort .nm-kort_linje { font-size: .95rem; line-height: 1.4; color: var(--nm-brown); }
-.nm-kort .nm-kort_pris { margin: .5rem 1.1rem 1rem; font: 700 .9rem/1 var(--nm-mono); }
+.nm-kort .nm-kort_pris { margin-top: .5rem; font: 700 .9rem/1 var(--nm-mono); }
+.nm-kort .nm-kort_pris[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .nm-meny > .nm-kort { animation: nm-kort .18s ease-out; } /* runs each time the card comes back from hidden */
+}
+@keyframes nm-kort { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---- computer: two columns of links, the third is the card's ---- */
 @media (min-width: 1101px) {

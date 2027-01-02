@@ -245,6 +245,8 @@ def eksport(ut):
     print(f'mobil: {mobil} B of {350*1024} B\npc: {pc} B of {600*1024} B')
     for h in GLASS:
         lagre(skaler(kilde(f'glass-{h}.webp'),120),f'mini-{h}.webp',quality=80)
+        stor=skaler(kilde(f'glass-{h}.webp'),360)   # the info card, fetched on hover: it only shows the top of the jar
+        lagre(stor.crop((0,0,360,round(stor.height*.6))),f'kort-{h}.webp',quality=45,alpha_quality=50)
     # lantern glass centre: rect x 83-117, y 103-131 on the sheet x -130..450, y -24..428
     print(f'lampe: {(100+130)/580:.4f} {(117+24)/452:.4f}')
 

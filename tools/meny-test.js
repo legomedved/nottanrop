@@ -25,6 +25,18 @@ async function kjor(page) {
   // markup: six jars, info card, scene, no typed prices
   const h = await page.$$eval("#nm-meny .nm-glass a", a => a.map(x => x.getAttribute("data-handle")));
   sjekk("seks glass", JSON.stringify(h) === JSON.stringify(["mandelykke", "cashewdrom", "sunntella", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"]), JSON.stringify(h));
+  const VENTET_GLASS = [
+    ["/produkt/mandelykke", "#FF7A2A", "", "100% mandelsmør, 0% tull."],
+    ["/produkt/cashewdrom", "#BEE6DB", "", "Cashew-kokoskrem som redder dagen."],
+    ["/produkt/sunntella", "#EA766C", "", "Hasselnøttpålegg uten drama."],
+    ["/produkt/cashewdrom-med-jordbaer", "#EB849A", "Cashewdrøm", "Cashew-kokoskrem med jordbær som smaker juli."],
+    ["/produkt/cashewdrom-med-matcha", "#A5BE70", "Cashewdrøm", "Cashew-kokoskrem med matcha for stille morgener."],
+    ["/produkt/pistasjel", "#CDD29A", "", "Pistasjkrem, grønn av glede."]];
+  const glass = await page.$$eval("#nm-meny .nm-glass a", a => a.map(x => [[x.getAttribute("href"), x.dataset.farge, x.dataset.overtittel || "", x.dataset.linje], x.style.getPropertyValue("--a").trim()]));
+  sjekk("glassenes lenke, farge, overtittel og linje", JSON.stringify(glass.map(g => g[0])) === JSON.stringify(VENTET_GLASS), JSON.stringify(glass.map(g => g[0])));
+  sjekk("glassenes --a er fargen", glass.every(g => g[1] === g[0][1]), glass.map(g => g[1]).join(" "));
+  const antallPunkter = await page.$$eval("#nm-meny [data-nm-punkt]", e => e.length);
+  sjekk("17 punkter for lyset", antallPunkter === 17, String(antallPunkter));
   sjekk("kort skjult for skjermleser", await page.$$eval(".nm-kort", k => k.length === 1 && k[0].getAttribute("aria-hidden") === "true"));
   sjekk("scene er pynt", await page.$$eval(".nm-scene", s => s.length === 1 && s[0].getAttribute("aria-hidden") === "true" && [...s[0].querySelectorAll("img")].every(i => i.alt === "")));
   sjekk("ingen tastet pris", !/\d+\s*kr/.test(fs.readFileSync(path.join(__dirname, "../webflow/meny/meny.html"), "utf8")));
@@ -247,6 +259,7 @@ async function scene(browser, w, h, fylt) {
   const harFugl = w > 1100 && h >= 760;
   sjekk(harFugl ? "skrike hentet" : "skrike ikke hentet", hentet.some(f => /skrike/.test(f)) === harFugl, hentet.join(", "));
   sjekk("minibilder vises", await page.$$eval(".nm-glass_bilde", b => b.length === 6 && b.every(i => /\/mini-[a-z-]+\.webp$/.test(i.src) && i.src.includes(`mini-${i.closest("a").dataset.handle}.webp`))));
+  sjekk("ingen kortbilder før hover", !hentet.some(f => /^kort-/.test(f)), hentet.join(", "));
   sjekk("kort skjult til det har innhold", await page.$eval(".nm-kort", k => getComputedStyle(k).display === "none"));
   await blekk(page);
   // as full as the card gets: the longest line, two rows of text
@@ -472,6 +485,109 @@ async function lysMobil(browser) {
   await ctx.close();
 }
 
+// the info card: shown for jars and Utforsk links on a computer
+const kortet = page => page.$eval(".nm-kort", k => {
+  const t = s => k.querySelector(s), b = k.querySelector(".nm-kort_bilde"), img = b.querySelector("img"), pris = t(".nm-kort_pris");
+  return { vis: getComputedStyle(k).display !== "none", navn: t(".nm-kort_navn").textContent, linje: t(".nm-kort_linje").textContent,
+    pris: getComputedStyle(pris).display === "none" ? "" : pris.textContent, bilde: img ? img.getAttribute("src").split("/").pop() : "",
+    ikon: !!b.querySelector("svg"), grunn: getComputedStyle(b).backgroundColor };
+});
+const UTFORSK = '#nm-meny .nm-utforsk_rad[href="/notteverden"]';
+const LITEN = '#nm-meny .nm-meny_sma .nm-liste a';
+const skjultKort = page => page.$eval(".nm-kort", k => k.hidden);
+
+async function kort(browser) {
+  let ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await ctx.newPage();
+  const hentet = [], konsoll = [];
+  page.on("request", r => { if (/\/img\/kort-/.test(r.url())) hentet.push(r.url().split("/").pop()); });
+  page.on("pageerror", e => konsoll.push(e.message));
+  await medButikk(page);
+  let slipp; const vent = new Promise(r => { slipp = r; });
+  await page.route(BUTIKK, async r => { await vent; await svar(FULLE)(r); });
+  await page.goto(SIDE);
+  await apne(page);
+  await page.waitForTimeout(200);
+  sjekk("kort: skjult når menyen åpnes, ingen bilder hentet", await skjultKort(page) && !hentet.length, hentet.join(", "));
+  await page.hover(GLASS(4));
+  let k = await kortet(page);
+  sjekk("kort viser navn", k.vis && k.navn === "Cashewdrøm Jordbær", k.navn);
+  sjekk("kort viser linje", k.linje === "Cashew-kokoskrem med jordbær som smaker juli.", k.linje);
+  sjekk("kort uten pris før den er kommet", k.pris === "", k.pris);
+  sjekk("kort: glassets bilde på glassets farge", k.bilde === "kort-cashewdrom-med-jordbaer.webp" && k.grunn === "rgb(235, 132, 154)" && !k.ikon, `${k.bilde} ${k.grunn}`);
+  sjekk("kort: bare det ene bildet hentet", hentet.join() === "kort-cashewdrom-med-jordbaer.webp", hentet.join(", "));
+  sjekk("kort: bildet er 360 px bredt", await page.waitForFunction(() => { const i = document.querySelector(".nm-kort_bilde img"); return i && i.complete && i.naturalWidth === 360; }, null, { timeout: 3000 }).then(() => true, () => false));
+  slipp();
+  await prisKommet(page);
+  k = await kortet(page);
+  sjekk("kort: pris som kommer mens kortet er oppe", k.pris === "fra 199 kr", k.pris);
+  sjekk("kortet tar ikke fokus og har ingenting å trykke på", await page.$eval(".nm-kort", k => !k.contains(document.activeElement) && !k.querySelector("a, button, [tabindex]")));
+  // from one item to the next the card never goes away
+  await page.evaluate(() => { window.blink = 0; new MutationObserver(() => { if (document.querySelector(".nm-kort").hidden) window.blink++; }).observe(document.querySelector(".nm-kort"), { attributes: true, attributeFilter: ["hidden"] }); });
+  await page.hover(GLASS(5));
+  k = await kortet(page);
+  sjekk("kort: matcha med overtittel", k.navn === "Cashewdrøm Matcha" && k.pris === "fra 199 kr", `${k.navn} ${k.pris}`);
+  await page.mouse.move(5, 5); await page.waitForTimeout(60);
+  await page.hover(GLASS(1)); await page.waitForTimeout(250);
+  k = await kortet(page);
+  sjekk("kort: navn uten pris og overtittel", k.navn === "Mandelykke" && k.pris === "fra 220 kr", `${k.navn} ${k.pris}`);
+  sjekk("kort: ikke noe blink mellom punktene", await page.evaluate(() => window.blink === 0));
+  await page.hover(UTFORSK);
+  k = await kortet(page);
+  sjekk("kort: Utforsk viser ikonet på mandel", k.vis && k.navn === "Nøtteverden" && k.linje === "Nøtter, frø og kjerner med opprinnelse, smak, botanikk og allergener." && k.pris === "" && k.ikon && !k.bilde && k.grunn === "rgb(245, 224, 198)", JSON.stringify(k));
+  sjekk("kort: ikonet er stort og midtstilt", await page.$eval(".nm-kort_bilde", b => { const r = b.getBoundingClientRect(), s = b.querySelector("svg").getBoundingClientRect(); return s.height > r.height * .6 && s.height <= r.height && Math.abs(s.left + s.width / 2 - r.left - r.width / 2) < 2; }));
+  await page.mouse.move(5, 5); await page.waitForTimeout(60);
+  const ennå = !await skjultKort(page);
+  await page.waitForTimeout(200);
+  sjekk("kort: skjules 150 ms etter siste punkt", ennå && await skjultKort(page));
+  await page.hover(GLASS(4)); await page.hover(LITEN); await page.waitForTimeout(250);
+  sjekk("småleker: ikke kort", await skjultKort(page));
+  sjekk("kort dekker ingen lenke", await page.evaluate(() => { const k = document.querySelector(".nm-kort"); k.hidden = false; const b = k.getBoundingClientRect(); const ok = [...document.querySelectorAll("#nm-meny a")].every(a => { const r = a.getBoundingClientRect(); return r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom; }); k.hidden = true; return ok; }));
+  // keyboard
+  await page.mouse.move(5, 5);
+  await page.focus(GLASS(2));
+  sjekk("kort: følger fokus", !await skjultKort(page) && (await kortet(page)).navn === "Cashewdrøm");
+  await page.hover(GLASS(3)); await page.mouse.move(5, 5); await page.waitForTimeout(250);
+  sjekk("kort: tilbake til punktet i fokus", !await skjultKort(page) && (await kortet(page)).navn === "Cashewdrøm");
+  await page.$eval(GLASS(2), e => e.blur()); await page.waitForTimeout(250);
+  sjekk("kort: borte når fokus er borte", await skjultKort(page));
+  // closing hides it at once
+  await page.focus(GLASS(2)); await page.keyboard.press("Escape");
+  sjekk("kort: lukking skjuler med en gang", await skjultKort(page));
+  await apne(page);
+  sjekk("kort: skjult ved ny åpning", await skjultKort(page));
+  // across the boundary
+  await page.focus(GLASS(2));
+  await page.setViewportSize({ width: 1000, height: 800 }); await page.waitForTimeout(100);
+  sjekk("kort: borte når vinduet blir smalt", await skjultKort(page));
+  hentet.length = 0;
+  await page.focus(GLASS(6)); await page.waitForTimeout(100);
+  sjekk("kort: gjør ingenting på smal skjerm", await skjultKort(page) && !hentet.length, hentet.join(", "));
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(100);
+  sjekk("kort: tilbake når vinduet blir bredt", !await skjultKort(page) && (await kortet(page)).navn === "Pistasjel");
+  sjekk("kort: toner inn", await page.$eval(".nm-kort", k => getComputedStyle(k).animationName !== "none"));
+  sjekk("kort: ingen feil", !konsoll.length, konsoll.join(" | "));
+  await ctx.close();
+
+  ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }); page = await ctx.newPage();
+  await page.goto(SIDE); await apne(page);
+  await page.hover(GLASS(1));
+  sjekk("kort: redusert bevegelse, ingen toning", await page.$eval(".nm-kort", k => { const s = getComputedStyle(k); return s.display !== "none" && s.animationName === "none" && s.transitionDuration === "0s"; }));
+  await page.mouse.move(5, 5); await page.waitForTimeout(250);
+  sjekk("kort: redusert bevegelse, skjules", await skjultKort(page));
+  await ctx.close();
+
+  // a phone never gets a card or its pictures
+  ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); page = await ctx.newPage();
+  const mobil = [];
+  page.on("request", r => { if (/\/img\/kort-/.test(r.url())) mobil.push(r.url()); });
+  await page.goto(SIDE); await apne(page);
+  await page.evaluate(() => addEventListener("click", e => e.preventDefault()));
+  await page.tap(GLASS(2)); // follows the link, so the menu closes
+  await apne(page); await page.focus(GLASS(4)); await page.$eval(UTFORSK, e => e.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }))); await page.waitForTimeout(300);
+  sjekk("kort: ingenting på mobil", await skjultKort(page) && !mobil.length, mobil.join(", "));
+  await ctx.close();
+}
+
 // file sizes need no browser and no viewport: checked once
 function bilder() {
   const st = f => { try { return fs.statSync(path.join(__dirname, "../webflow/meny/img", f)).size; } catch { return Infinity; } };
@@ -483,6 +599,8 @@ function bilder() {
   const mangler = ["mandelykke", "cashewdrom", "sunntella", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"]
     .map(h => `mini-${h}.webp`).filter(f => st(f) === Infinity);
   sjekk("seks minibilder", !mangler.length, mangler.join(", "));
+  const kort = sum(...["mandelykke", "cashewdrom", "sunntella", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"].map(h => `kort-${h}.webp`));
+  sjekk("seks kortbilder ≤ 150 KB", kort <= 150 * 1024, kb(kort));
 }
 
 (async () => {
@@ -506,6 +624,7 @@ function bilder() {
     await lys(browser);
     await lysUtenFyr(browser);
     await lysRolig(browser);
+    await kort(browser);
     merke = "390x844"; await himmel(browser, { width: 390, height: 844 }, [215, 10, 90, 60], [1, 645, 12, 45]);
     await lysMobil(browser);
     merke = "320x568"; await smal(browser);
