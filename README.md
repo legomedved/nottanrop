@@ -139,3 +139,46 @@ record it with `tools/film-opptak.js` to judge the pace.
 **Add a shot:** export its stills (AVIF + WebP, ≤200 KB, desktop 16:9 and mobile 9:16) into `assets/notteverden-film/`,
 add an entry to `SKUDD` with `inn` (how it arrives), `punkt` (the point the cut flies into) and `lag`, and keep the
 last entry the hero (`hero: true`). The coverage check fails if any frame shows paper or a box edge.
+
+## Samarbeid hero (Jan 2027): the pier
+
+The hero on `/samarbeid`: two boats at a pier at dusk. Three buttons (*I hylla*, *På stand*, *I gaveesken*) change what the
+aqua boat carries, and the link under them goes to the matching section. Spec `docs/superpowers/specs/2027-01-01-samarbeid-brygge-design.md`,
+plan `docs/superpowers/plans/2027-01-01-samarbeid-brygge.md`.
+
+| File | Role |
+|---|---|
+| `art/samarbeid-brygge/` | sources (`kilde/`), the builder `bygg.py`, and `maal.json`: the measurements art and page share |
+| `assets/samarbeid/` | the finished pictures, AVIF + WebP. **Generated, so don't edit them** |
+| `webflow/samarbeid/hero.html` | the source for what is in Webflow |
+| `webflow/samarbeid/hero.css`, `hero.js` | all styling, and the three choices. Loaded on this page only |
+| `webflow/samarbeid/hero-for.html` | the old hero with its Webflow ids, kept as the way back |
+| `tools/samarbeid-bilder-test.py`, `tools/samarbeid-test.js` | checks for the pictures and for the page |
+
+**In Webflow** (page Samarbeid): `section.nh-hero.nh-sa` holds one embed (`nh-sa__scene`, the pictures) and `nh-sa__inn`, where the
+words are ordinary elements you can edit in the Designer. The link under the buttons takes its words from the section's own heading.
+Keep `data-last` on the three links and the id `nh-sa-sporsmaal` on the question; the script needs them. The classes have no styles in Webflow.
+
+**Update it:** push, then put the new commit hash in three places: the embed, the page's head code (`hero.css`) and its footer code
+(`hero.js`). A changed `hero.js` also needs a new `integrity`, or the browser refuses it:
+`openssl dgst -sha384 -binary webflow/samarbeid/hero.js | base64 -w0`.
+
+**Rebuild the art** (about 92 s), then check it:
+
+```
+python3 -I art/samarbeid-brygge/bygg.py
+python3 -I tools/samarbeid-bilder-test.py
+```
+
+**Test the page** (about 2 min, needs Playwright):
+
+```
+node tools/samarbeid-test.js             # this repo's hero on the staging page, before anything is published
+node tools/samarbeid-test.js --staging   # what staging really serves
+```
+
+Don't run it with `--for`: that replaces the photographs of the page from before, which the test compares with.
+
+**Go back to the old hero:** rebuild what is inside the section from `webflow/samarbeid/hero-for.html` (tags, classes, texts, links and
+image assets are all there), remove the embed and `nh-sa__inn`, empty the page's head and footer code, and publish. The section itself stays,
+and the old styles are still loaded by the embed above it (`heroes.css`).

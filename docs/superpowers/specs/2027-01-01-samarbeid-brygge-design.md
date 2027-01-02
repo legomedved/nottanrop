@@ -34,7 +34,7 @@ The pier drawing already belongs to this page. It is the picture people see when
 |---|---|---|
 | I hylla (shown first) | Loaves, cinnamon buns, a red coffee pot | `#i-hylla`, "Bli forhandler" |
 | På stand | Rolled-up striped awning, a chalkboard with a chalk almond, carrots, apples | `#pa-stand`, "Smaksprøver og marked" |
-| I gaveesken | Three Gledespakke boxes with the jars inside | `#gaver`, "Små glass til gaveesker" |
+| I gaveesken | Three Gledespakke boxes with the jars inside | `#gaver`, "Glass til gaveesker" |
 
 - The gift boxes are full. **[Lego: "simply gaveesken with jars inside"]**
 - There are no name tags on the boats. The cargo tells whose is whose. **[Lego: "lets maybe drop our båt din båt"]**
@@ -54,7 +54,7 @@ The pier drawing already belongs to this page. It is the picture people see when
 | Question | Hvor skal glassene? | [proposal] |
 | Buttons | I hylla · På stand · I gaveesken | the third says "Gaver" today |
 
-**One link under the buttons [new].** The three photo tags in today's hero also jump down to their sections, and that should not get lost. So one line under the buttons follows the choice and uses the section's own heading: "Bli forhandler ↓", "Smaksprøver og marked ↓" or "Små glass til gaveesker ↓".
+**One link under the buttons [new].** The three photo tags in today's hero also jump down to their sections, and that should not get lost. So one line under the buttons follows the choice and uses the section's own heading: "Bli forhandler ↓", "Smaksprøver og marked ↓" or "Glass til gaveesker ↓".
 
 ## 4. Computer and phone
 
@@ -102,4 +102,4 @@ File names and where the code lives (loaded on this page only), picture formats,
 
 ## 10. Open points
 
-1. **The gift box size [open].** The boxes in the picture are Gledespakke with 230 g jars. The section it links to offers "85 g-glass til gaveesker, kurs og firmagaver". One of them has to change before this goes live. Which sizes can Nøttanrop deliver for gifts now? Until that is answered, the rest can be built.
+1. **The gift box size: answered, 2 January 2027. 230 g [Lego].** The boxes in the picture are Gledespakke with 230 g jars, and the section it links to offered 85 g. The text follows the picture: the section now says "230 g-glass til gaveesker, kurs og firmagaver", and its heading "Små glass til gaveesker" became "Glass til gaveesker" **[Lego]**. These two are the only changes below the hero.

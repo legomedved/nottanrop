@@ -1,5 +1,6 @@
 /* Checks for the hero on /samarbeid, the pier: words, contrast, the three choices, keyboard, slow and missing
-   pictures, small screens, large text, and that nothing below the hero or on the neighbour pages has changed.
+   pictures, small screens, large text, and that nothing below the hero or on the neighbour pages has changed,
+   apart from the words in GIFTS.
    Opens the staging page in a test browser and puts this repo's hero.html, hero.css, hero.js and pictures in its place,
    so the hero can be proved before anything is published. Nothing is sent to the site.
    Run: node tools/samarbeid-test.js             (this repo's files on the staging page, in place of the hero it has)
@@ -22,6 +23,9 @@ const LEDE = "Kafé, bakeri, gaveeske, marked eller arrangement? Vi lager gjerne
 const BOATS = "To robåter ved en brygge i skumringen: den oransje er lastet med glass fra Nøttanrop, den sjøgrønne med ";
 const ALT = { hylla: BOATS + "brød, kanelsnurrer og kaffekjele.", stand: BOATS + "markise, tavle, gulrøtter og epler.", gaver: BOATS + "tre gaveesker med glass i." };
 const DRIPS = { 390: 0.076, 1440: 0.099 };   // what drips.js shifts between the sections below when it starts, the same with the old hero
+// the only two changes below the hero, decided 2 January 2027, in the section the third button leads to: [the words in the photographs from before, the words now]
+const GIFTS = { ".section-enkel_title": ["Små glass til gaveesker", "Glass til gaveesker"],
+  ".section-enkel_text": ["85", "230"].map((g) => g + " g-glass til gaveesker, kurs og firmagaver. Si hvor mange, så finner vi en løsning.") };
 const SECTION = { hylla: "i-hylla", stand: "pa-stand", gaver: "gaver" };
 const MAAL = JSON.parse(fs.readFileSync(path.join(ROOT, "art/samarbeid-brygge/maal.json"))).snitt;
 // every box with words in it, and the words on the site's own menu that lie over the picture
@@ -155,6 +159,8 @@ async function below(p) {
   await p.addStyleTag({ content: "html body .nh-sa.nh-sa.nh-sa.nh-sa { height: 900px !important; min-height: 0 !important; max-height: none !important; padding: 0 !important } html body .nh-sa.nh-sa.nh-sa.nh-sa > * { display: none !important }" });
   return whole(p, () => { const r = document.querySelector(".nh-sa").getBoundingClientRect(); return r.bottom + scrollY; });
 }
+// the old words go back before comparing with the photographs, and only where the page says the new ones to the letter: everything else is still compared strictly
+const oldWords = (p) => p.evaluate((gifts) => { for (const [s, [before, now]] of Object.entries(gifts)) for (const e of document.querySelectorAll("#gaver " + s)) if (e.textContent === now) e.textContent = before; }, GIFTS);
 async function whole(p, from) {
   await p.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important } .nan-ekorn { visibility: hidden !important }" });   // the squirrels on Om oss never sit still
   await p.evaluate(async () => {
@@ -426,8 +432,15 @@ for (const [width, height] of [[390, 844], [1440, 900]]) job("deep link " + widt
 });
 
 for (const [w, [height]] of Object.entries(WIDTHS)) job("below the hero " + w, async (b, lab) => {
-  const p = await open(b, { width: +w, height, untouched: has("--for") }), now = await below(p);
+  const p = await open(b, { width: +w, height, untouched: has("--for") }); if (!has("--for")) await oldWords(p);
+  const now = await below(p);
   if (has("--for")) { fs.writeFileSync(photo("under-" + w), now); console.log("photographed under-" + w); } else await same(lab, "under-" + w, now);
+});
+if (STAGING) job("gift words", async (b) => {   // they live in Webflow and not in this repo, so only what staging really says counts
+  const p = await open(b, { width: 1440 }), says = await p.evaluate((all) => all.map((s) => [...document.querySelectorAll("#gaver " + s)].map((e) => e.textContent).join(" | ")), Object.keys(GIFTS));
+  Object.values(GIFTS).forEach(([, now], i) => check("gift words: the page says «" + now.slice(0, 23) + "»", says[i] === now, says[i]));
+  await press(p, "gaver"); const link = (await state(p)).link;
+  check("gift words: the link under the buttons follows the heading", link && link.join() === "Glass til gaveesker ↓,#gaver", link);
 });
 for (const url of NEIGHBOURS) for (const width of [390, 1440]) job("neighbour " + url + " " + width, async (b, lab) => {
   const p = await open(b, { width, url, untouched: true }); await p.emulateMedia({ reducedMotion: "reduce" });
