@@ -395,6 +395,18 @@ job("turned while a cargo loads", async (b) => {
   check("turned while a cargo loads: the boat gets the cargo the button says", asked.size === 2 && there && s.alt === ALT.stand && s.pressed.join() === "stand", [[...asked], await visible(p), s.pressed]);
 });
 
+// high contrast: the chosen button sets its own colours there, so its focus ring must do so too
+for (const scheme of ["dark", "light"]) job("high contrast " + scheme, async (b) => {
+  const p = await open(b, { width: 390, height: 844 }); await p.emulateMedia({ forcedColors: "active", colorScheme: scheme });
+  await p.locator('.nh-sa__valg[data-last="stand"]').focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(300);
+  const r = await p.evaluate(() => {
+    const e = document.activeElement, c = getComputedStyle(e), d = document.body.appendChild(document.createElement("i")); d.style.cssText = "background:Canvas;forced-color-adjust:none";
+    const lum = (s) => { const [r, g, b] = s.match(/[\d.]+/g).map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }, page = getComputedStyle(d).backgroundColor;
+    const x = lum(c.outlineColor), y = lum(page); return { chosen: e.getAttribute("aria-pressed"), ring: c.outlineStyle + " " + c.outlineColor, page, contrast: +((Math.max(x, y) + .05) / (Math.min(x, y) + .05)).toFixed(2) };
+  });
+  check("high contrast " + scheme + ": the ring shows on the chosen button", r.chosen === "true" && r.ring.startsWith("solid") && r.contrast >= 3, r);
+});
+
 job("late script", async (b) => {
   let go; const wait = new Promise((r) => (go = r));
   const p = await open(b, { width: 1440, until: "commit", before: (ctx) => ctx.route((u) => u.pathname.endsWith("/webflow/samarbeid/hero.js"), async (r) => { await wait; return r.fallback(); }) });

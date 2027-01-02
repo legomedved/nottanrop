@@ -74,7 +74,10 @@ html .nh-sa.nh-sa .nh-sa__valg {
 }
 html .nh-sa.nh-sa .nh-sa__valg:hover { background: #FBE6C4; }
 html .nh-sa.nh-sa .nh-sa__valg[aria-pressed="true"] { background: var(--blekk); color: var(--papir); box-shadow: 3px 3px 0 #FF7A2A; }
-@media (forced-colors: active) { html .nh-sa.nh-sa .nh-sa__valg[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
+@media (forced-colors: active) {
+  html .nh-sa.nh-sa .nh-sa__valg[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  html:root:root body .nh-sa.nh-sa .nh-sa__valg[aria-pressed="true"]:focus-visible { outline-color: CanvasText !important; }
+}
 html .nh-sa.nh-sa .nh-sa__videre {
   display: flex; align-items: center; width: fit-content; min-height: 2.75rem; color: inherit; font: 600 .9375rem/1.3 var(--dm);
   text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em;
