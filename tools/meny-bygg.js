@@ -41,8 +41,8 @@ const minCss = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace
 const ressurser = del("ressurser");
 const fullskjermMal = del("fullskjerm");
 const fullskjerm = bilder(fullskjermMal, CDN);
-// one script: the dialog first, then the light that listens to it
-const js = ["meny.js", "lys-geo.js", "lys.js"].map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+// one script: the dialog first, then the light and the prices that listen to it
+const js = ["meny.js", "lys-geo.js", "lys.js", "pris.js"].map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
 
 fs.writeFileSync(path.join(dir, "embed-ressurser.html"), `<style>${minCss}</style>\n${ressurser}\n`);
 fs.writeFileSync(path.join(dir, "embed-fullskjerm.html"), `${fullskjerm}\n<script>${js}</script>\n`);

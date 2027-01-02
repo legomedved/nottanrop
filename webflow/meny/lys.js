@@ -210,6 +210,7 @@
   meny.addEventListener("scroll", bestill, { passive: true });
   fyr.addEventListener("load", bestill);
   meny.addEventListener("animationend", bestill); // the columns slide in
+  meny.addEventListener("nm-flytt", bestill); // pris.js: the jar rows grew
   window.addEventListener("resize", bestill);
   if (window.ResizeObserver) { // prices and fonts that arrive late
     var vakt = new ResizeObserver(bestill);

@@ -87,16 +87,112 @@ async function blekk(page) {
   }, filer);
 }
 
-async function scene(browser, w, h) {
+// a dummy shop: the prototype page has no NAN_SHOP of its own, and the real one is never called
+const BUTIKK = "**/api/2025-10/graphql.json";
+const medButikk = (page, ekstra) => page.addInitScript(cfg => { window.NAN_SHOP = cfg; }, { domain: "shop.test", token: "x", ...ekstra });
+const vare = (...v) => ({ variants: { nodes: v.map(([title, availableForSale, amount]) => ({ title, availableForSale, price: { amount } })) } });
+const svar = data => r => r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { data } });
+// widest lines the jars are likely to get
+const FULLE = { p0: vare(["120 g", true, "219.5"]), p1: vare(["120 g", true, "184.0"]), p2: vare(["120 g", true, "219.0"]), p3: vare(["120 g", true, "199.0"]), p4: vare(["120 g", true, "199.0"]), p5: vare(["120 g", true, "189.0"]) };
+const prisene = page => page.$$eval("#nm-meny .nm-glass_pris", e => e.map(x => x.hidden ? "" : x.textContent));
+const prisKommet = page => page.waitForFunction(() => !document.querySelector("#nm-meny .nm-glass_pris").hidden, null, { timeout: 3000 }).then(() => true, () => false);
+
+async function priser(browser) {
+  const ny = async ekstra => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await ctx.newPage(), kall = [], konsoll = [];
+    page.on("request", r => { if (/graphql/.test(r.url())) kall.push(r); });
+    page.on("pageerror", e => konsoll.push(e.message));
+    page.on("console", m => { if (m.type() !== "log") konsoll.push(m.text()); });
+    if (ekstra !== null) await medButikk(page, ekstra);
+    return { ctx, page, kall, konsoll };
+  };
+  const skjult = async page => (await prisene(page)).every(t => t === "") && !/undefined|NaN|null/.test(await page.$eval("#nm-meny", m => m.textContent));
+
+  // the shop answers
+  let { ctx, page, kall } = await ny();
+  await page.route(BUTIKK, svar({ p0: vare(["100 g", true, "49.0"], ["120 g", false, "59.0"], ["250 g", true, "79.0"]), p1: null,
+    p2: vare(["120 g", false, "99.0"], ["250 g", false, "89.0"]), p3: vare(["500 g", true, "150.0"], ["230 g", true, "20.0"]),
+    p4: vare(["120g", true, "79.5"], ["500 g", true, "10.0"]), p5: vare(["100 g", true, "40.0"]) }));
+  await page.goto(SIDE);
+  await page.evaluate(() => document.getElementById("nm-meny").addEventListener("nm-flytt", () => { window.flyttet = true; }));
+  sjekk("ingen spørring før menyen åpnes", !kall.length);
+  await apne(page);
+  sjekk("priser kommer", await prisKommet(page));
+  let t = await prisene(page);
+  sjekk("pris fra butikken: billigste til salgs, utgått størrelse teller ikke", t[0] === "fra 79 kr", t[0]);
+  sjekk("mangler produkt: ingen pris", t[1] === "" && await page.$eval("#nm-meny .nm-glass li:nth-child(2) .nm-glass_pris", e => e.hidden && e.textContent === ""));
+  sjekk("ingen til salgs: laveste av alle", t[2] === "fra 89 kr", t[2]);
+  sjekk("ukjent størrelse brukes når ingen kjent finnes", t[3] === "fra 150 kr", t[3]);
+  sjekk("øre vises med komma", t[4] === "fra 79,50 kr", t[4]);
+  sjekk("bare utgåtte størrelser: ingen pris", t[5] === "", t[5]);
+  sjekk("lyset får beskjed om at radene flyttet seg", await page.evaluate(() => window.flyttet === true));
+  const q = kall.length ? JSON.parse(kall[0].postData()).query : "";
+  sjekk("én spørring til butikken", kall.length === 1 && kall[0].url() === "https://shop.test/api/2025-10/graphql.json" && kall[0].headers()["x-shopify-storefront-access-token"] === "x", kall.map(r => r.url()).join(" "));
+  const handler = [...q.matchAll(/(p\d): product\(handle: "([a-z-]+)"\)/g)].map(m => m[1] + "=" + m[2]).join(" ");
+  sjekk("seks produkter i glassrekkefølge", handler === "p0=mandelykke p1=cashewdrom p2=sunntella p3=cashewdrom-med-jordbaer p4=cashewdrom-med-matcha p5=pistasjkrem", handler);
+  sjekk("prisen er del av lenketeksten", /Mandelykke\s*fra 79 kr/.test(await page.$eval(GLASS(1), a => a.innerText)));
+  sjekk("hent() gir tall per handle", await page.evaluate(() => NanMenyPris.hent().then(p => p.mandelykke === 79 && p.cashewdrom === null && p["cashewdrom-med-matcha"] === 79.5 && p.pistasjkrem === null)));
+  // cached for the session: a new page load asks nothing
+  await page.reload(); await apne(page);
+  sjekk("prisene huskes i økten", await prisKommet(page) && kall.length === 1 && await page.evaluate(() => !!sessionStorage.getItem("nan-meny-pris")), `${kall.length} spørringer`);
+  await ctx.close();
+
+  // the shop fails, then answers on the next open
+  for (const [navn, feiler] of [["svarer ikke", r => r.abort()], ["svarer 500", r => r.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, json: { data: FULLE } })],
+    ["svarer med feil", r => r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { errors: [{ message: "nei" }], data: FULLE } })]]) {
+    let konsoll;
+    ({ ctx, page, kall, konsoll } = await ny());
+    await page.route(BUTIKK, feiler);
+    await page.goto(SIDE);
+    await apne(page);
+    await page.waitForTimeout(600);
+    sjekk(`butikken ${navn}: ingen priser, ingen rare tegn`, kall.length === 1 && await skjult(page));
+    sjekk(`butikken ${navn}: menyen åpner uansett, ingenting huskes`, await page.$eval("#nm-meny", m => !m.hidden) && await page.evaluate(() => !sessionStorage.getItem("nan-meny-pris")));
+    // the browser reports the failed request itself; the menu adds nothing
+    sjekk(`butikken ${navn}: menyen logger ingenting`, konsoll.every(k => /Failed to load resource/.test(k)), konsoll.join(" | "));
+    await page.unroute(BUTIKK);
+    await page.route(BUTIKK, svar(FULLE));
+    await page.keyboard.press("Escape"); await apne(page);
+    sjekk(`butikken ${navn}: neste åpning prøver igjen`, await prisKommet(page) && kall.length === 2, `${kall.length} spørringer`);
+    await ctx.close();
+  }
+
+  // no answer at all: given up after the limit (4 s, shortened here)
+  ({ ctx, page, kall } = await ny({ prisfrist: 300 }));
+  let avbrutt = false;
+  page.on("requestfailed", r => { if (/graphql/.test(r.url())) avbrutt = true; });
+  await page.route(BUTIKK, () => {});
+  await page.goto(SIDE);
+  await apne(page);
+  await page.waitForTimeout(900);
+  sjekk("treg butikk: spørringen avbrytes", avbrutt);
+  sjekk("treg butikk: ingen priser, ingen rare tegn", await skjult(page));
+  await ctx.close();
+
+  // no NAN_SHOP, or no token: nothing is asked and nothing throws
+  for (const [navn, ekstra] of [["uten NAN_SHOP", null], ["uten token", { token: "" }]]) {
+    let konsoll;
+    ({ ctx, page, kall, konsoll } = await ny(ekstra));
+    await page.goto(SIDE);
+    await apne(page);
+    await page.waitForTimeout(400);
+    sjekk(`${navn}: ingen spørring, ingen priser, ingen feil`, !kall.length && !konsoll.length && await skjult(page), konsoll.join(" | "));
+    await ctx.close();
+  }
+}
+
+async function scene(browser, w, h, fylt) {
   const mobil = w <= 600, hentet = [];
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: mobil ? 2 : 1, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   page.on("request", r => { if (/\/img\//.test(r.url())) hentet.push(r.url().split("/").pop()); });
+  if (fylt) { await medButikk(page); await page.route(BUTIKK, svar(FULLE)); }
   await page.goto(SIDE);
   sjekk("ingen menybilder før menyen åpnes", !hentet.length, hentet.join(", "));
   await apne(page);
   await page.waitForFunction(() => ["nm-land", "nm-fyr img"].every(s => { const i = document.querySelector("." + s); return i.currentSrc && i.complete && i.naturalWidth > 1; }), null, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(200);
+  if (fylt) sjekk("alle priser fylt", await prisKommet(page) && (await prisene(page)).every(Boolean));
   const stor = ["land-1440.webp", "fyr-880.webp"], liten = ["land-780.webp", "fyr-460.webp"];
   const [vil, ikke] = mobil ? [liten, stor] : [stor, liten];
   sjekk("riktige bildefiler", vil.every(f => hentet.includes(f)) && !ikke.some(f => hentet.includes(f)), hentet.join(", "));
@@ -353,6 +449,9 @@ function bilder() {
       await page.close();
     }
     for (const [w, h] of SCENE) { merke = `${w}x${h}`; await scene(browser, w, h); }
+    // once more with a price line in every jar: the rows are taller
+    for (const [w, h] of SCENE) { merke = `${w}x${h} priser`; await scene(browser, w, h, true); }
+    merke = "1440x900"; await priser(browser);
     merke = "1440x900"; await bildefeil(browser);
     await himmel(browser, { width: 1440, height: 900 }, [560, 10, 120, 80], [400, 612, 60, 24]);
     await tastatur(browser);
