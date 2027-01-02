@@ -190,3 +190,22 @@ Don't run it with `--for`: that replaces the photographs.
 **Go back to the old hero:** rebuild what is inside the section from `webflow/samarbeid/hero-for.html` (tags, classes, texts, links and
 image assets are all there), remove the embed and `nh-sa__inn`, empty the page's head and footer code, and publish. The section itself stays,
 and the old styles are still loaded by the embed above it (`heroes.css`).
+
+## The nut pages (/notteverden/…) and the contact card on /samarbeid
+
+`webflow/notteverden-oppslag/oppslag.css` styles the 43 nut pages: open running text in a 36rem column, a numbered line over each chapter,
+product cards with the real jars, and the nøtteskrike card at the end. It is linked first in the head code of the CMS template
+(`webflow/notteverden-oppslag/head.html` is a copy of that head code). The two pictures lie next to it, and the file finds them by itself.
+
+`webflow/samarbeid/kontakt.css` is the warm paper card «Fortell oss hva du tenker på.». It is linked in the page head of /samarbeid only.
+Never load it on the whole site: /presse and /investor-b2b carry the same class.
+
+**Update them:** push, then put the new commit hash in the link, in the template's head code or the page's head code.
+
+**Test:** run the three parts side by side, about a minute each. Without `--staging` they try this repo's files on the staging pages.
+
+```
+node tools/papirkort-test.js --staging --nott=1/2
+node tools/papirkort-test.js --staging --nott=2/2
+node tools/papirkort-test.js --staging --kort
+```
