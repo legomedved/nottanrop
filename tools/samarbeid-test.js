@@ -1,11 +1,12 @@
 /* Checks for the hero on /samarbeid, the pier: words, contrast, the three choices, keyboard, slow and missing
-   pictures, small screens, large text, and that nothing below the hero or on the neighbour pages has changed,
-   apart from the words in GIFTS.
+   pictures, small screens and large text. With --before also that nothing below the hero or on the neighbour pages
+   has changed, apart from the words in GIFTS.
    Opens the staging page in a test browser and puts this repo's hero.html, hero.css, hero.js and pictures in its place,
    so the hero can be proved before anything is published. Nothing is sent to the site.
    Run: node tools/samarbeid-test.js             (this repo's files on the staging page, in place of the hero it has)
         node tools/samarbeid-test.js --staging   (what staging really serves)
-        node tools/samarbeid-test.js --for       (photographs the untouched pages; once, before staging changes)
+        node tools/samarbeid-test.js --before    (also compares with the photographs from before, which are not in git)
+        node tools/samarbeid-test.js --for       (takes those photographs of what staging serves, and replaces the old ones)
         node tools/samarbeid-test.js --bare 1440 (only the checks with that word in their name)
         node tools/samarbeid-test.js --there     (as the first, but the page is made to have the new hero already)
    Exits 1 if any check fails. */
@@ -175,7 +176,7 @@ async function whole(p, from) {
 }
 const photo = (name) => path.join(FOR, name + ".png");
 async function same(lab, name, now) {
-  if (!fs.existsSync(photo(name))) return check(name + ": same as before", false, "no photograph from before: run --for on the untouched page");
+  if (!fs.existsSync(photo(name))) return check(name + ": same as before", false, "no photograph from before: they are not in git, and --for takes them of what staging serves now");
   const before = fs.readFileSync(photo(name));
   const diff = before.equals(now) ? 0 : await lab.evaluate(async (two) => {
     const [a, b] = await Promise.all(two.map(async (s) => { const i = new Image(); i.src = "data:image/png;base64," + s; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return x.getImageData(0, 0, i.width, i.height); }));
@@ -217,7 +218,7 @@ for (const [w, [height, sharp]] of Object.entries(WIDTHS)) job("hero " + w, asyn
     return [out.length, Math.max(...out), Math.abs(s.height - (cut[3] - cut[1]) * k)];
   }, MAAL);
   check(w + ": cargo sits in the boat", drift[0] === 12 && drift[1] <= 0.5 && drift[2] <= 0.5, drift.map((v) => Math.round(v * 100) / 100).join(" / ") + " px");
-  const uncovered = await p.evaluate(() => { const h = document.querySelector(".nh-sa").getBoundingClientRect(), s = document.querySelector(".nh-sa__bilde img").getBoundingClientRect(); return [s.left - h.left, h.right - s.right, s.top - h.top].filter((v, i) => i === 1 ? v > 0.5 : v > 0.5); });
+  const uncovered = await p.evaluate(() => { const h = document.querySelector(".nh-sa").getBoundingClientRect(), s = document.querySelector(".nh-sa__bilde img").getBoundingClientRect(); return [s.left - h.left, h.right - s.right, s.top - h.top].filter((v) => v > 0.5); });
   check(w + ": the picture reaches the top and both sides", !uncovered.length, uncovered.length ? uncovered : undefined);
 });
 
@@ -384,6 +385,16 @@ job("scene fails, then the phone is turned", async (b) => {
   const after = await look(); check("scene fails, then the phone is turned: the picture that comes is shown", before.join() === "false,0" && after.join() === "true,1", [before, after]);
 });
 
+// the press comes after the page has loaded (before it, the load event asks for every cargo again and hides a fault)
+job("turned while a cargo loads", async (b) => {
+  let go; const wait = new Promise((r) => (go = r)), asked = new Set();   // a sharp phone: turned, it asks for the larger file
+  const p = await open(b, { width: 390, height: 844, sharp: 3, before: (ctx) => ctx.route((u) => /-last-stand-/.test(u.pathname), async (r) => { asked.add(path.basename(new URL(r.request().url()).pathname)); await wait; return r.fallback().catch(() => {}); }) });   // the turned phone drops the first request
+  await press(p, "stand"); await p.waitForTimeout(300);
+  await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(500); go();
+  const there = await arrived(p, "stand"), s = await state(p);
+  check("turned while a cargo loads: the boat gets the cargo the button says", asked.size === 2 && there && s.alt === ALT.stand && s.pressed.join() === "stand", [[...asked], await visible(p), s.pressed]);
+});
+
 job("late script", async (b) => {
   let go; const wait = new Promise((r) => (go = r));
   const p = await open(b, { width: 1440, until: "commit", before: (ctx) => ctx.route((u) => u.pathname.endsWith("/webflow/samarbeid/hero.js"), async (r) => { await wait; return r.fallback(); }) });
@@ -453,6 +464,8 @@ for (const url of NEIGHBOURS) for (const width of [390, 1440]) job("neighbour " 
   if (has("--for")) { fs.mkdirSync(FOR, { recursive: true }); list = list.filter(([n]) => /^(below|neighbour)/.test(n)); }
   else {
     console.log(STAGING ? "— staging as it is now" : "— this repo's hero on the staging page");
+    const old = list.filter(([n]) => /^(below|neighbour)/.test(n));
+    if (old.length && !has("--before")) { list = list.filter((j) => !old.includes(j)); console.log("skipped: " + old.length + " comparisons with the photographs from before (--before runs them)"); }
     const missing = STAGING ? [] : ["hero.html", "hero.css", "hero.js"].filter((f) => !fs.existsSync(path.join(HER, f)));
     if (missing.length) { check("the hero's files", false, missing.join(", ") + " missing"); console.log("1 failed"); process.exit(1); }
   }

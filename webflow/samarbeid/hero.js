@@ -47,7 +47,17 @@
   }
 
   /* the cargo: a picture is made the first time it is needed, and made again after a failure */
+  function glem(k) { bilder[k].el.remove(); delete bilder[k]; if (k === vist) vist = ""; }
+  // turning the phone swaps the picture's address, which breaks decode() off although nothing is wrong: wait for the size on its way
+  function kommet(img) {
+    return img.decode().catch(function (feil) {
+      if (!img.complete) return new Promise(function (ja, nei) { img.addEventListener("load", ja, { once: true }); img.addEventListener("error", nei, { once: true }); });
+      if (!img.naturalWidth) throw feil;
+    });
+  }
   function hent(k) {
+    var img = bilder[k] && bilder[k].klar && bilder[k].el.querySelector("img");
+    if (img && img.complete && !img.naturalWidth) glem(k);   // it was here, but the size the turned phone asked for never came
     if (bilder[k] && bilder[k].klar) return bilder[k].klar;
     if (!bilder[k]) {
       laster.insertAdjacentHTML("beforeend", mal.split("-last-hylla-").join("-last-" + k + "-").replace('data-last="hylla"', 'data-last="' + k + '"'));
@@ -55,10 +65,7 @@
       bilder[k].el.classList.add("er-borte");
     }
     var b = bilder[k];
-    b.klar = b.el.querySelector("img").decode().then(function () { b.inne = true; }, function () {
-      b.el.remove(); delete bilder[k];
-      if (k === vist) vist = "";
-    });
+    b.klar = kommet(b.el.querySelector("img")).then(function () { b.inne = true; }, function () { if (bilder[k] === b) glem(k); });
     return b.klar;
   }
   function hentAlle() { Object.keys(knapper).forEach(function (k) { hent(k).then(bytt); }); }

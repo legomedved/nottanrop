@@ -159,6 +159,12 @@ plan `docs/superpowers/plans/2027-01-01-samarbeid-brygge.md`.
 words are ordinary elements you can edit in the Designer. The link under the buttons takes its words from the section's own heading.
 Keep `data-last` on the three links and the id `nh-sa-sporsmaal` on the question; the script needs them. The classes have no styles in Webflow.
 
+**Change a word:** the Designer is not enough. `webflow/samarbeid/hero.html` and the constants in `tools/samarbeid-test.js` must follow.
+The picture descriptions live in `hero.js` (`ALT`) and in the embed.
+
+**Change a cargo:** the renders in `art/samarbeid-brygge/kilde/` come from the 3D engine on the branch `ramen-and-pho/magical-bardeen-1caxgy`
+(`src/glass3d.js`, `src/eske3d.js`). `PLASS` in `bygg.py` places them, and the build needs numpy and Pillow 13.
+
 **Update it:** push, then put the new commit hash in three places: the embed, the page's head code (`hero.css`) and its footer code
 (`hero.js`). A changed `hero.js` also needs a new `integrity`, or the browser refuses it:
 `openssl dgst -sha384 -binary webflow/samarbeid/hero.js | base64 -w0`.
@@ -177,7 +183,9 @@ node tools/samarbeid-test.js             # this repo's hero on the staging page,
 node tools/samarbeid-test.js --staging   # what staging really serves
 ```
 
-Don't run it with `--for`: that replaces the photographs of the page from before, which the test compares with.
+`--before` also compares everything below the hero, and the neighbour pages, with photographs from before. They are not in git, and
+they are out of date on purpose (the contact card further down changes next), so without the flag those comparisons are skipped.
+Don't run it with `--for`: that replaces the photographs.
 
 **Go back to the old hero:** rebuild what is inside the section from `webflow/samarbeid/hero-for.html` (tags, classes, texts, links and
 image assets are all there), remove the embed and `nh-sa__inn`, empty the page's head and footer code, and publish. The section itself stays,
