@@ -201,3 +201,10 @@
   .nm-scene::after { height: var(--vann); -webkit-mask: none; mask: none; } /* water only: text passes behind the sky */
   .nm-meny_bunn { min-height: 0; margin-right: 0; padding-bottom: 13.6rem; } /* scrolls clear of the lantern's top */
 }
+
+/* phones: the cross stays put while the menu scrolls, so it can always be closed */
+@media (max-width: 600px) {
+  .nm-meny > .nm-meny_topp { z-index: 4; min-height: 3rem; padding-right: 4rem; }
+  .nm-meny .nm-meny_lukk { position: fixed; top: clamp(1.1rem, 2.6vw, 2.2rem); right: var(--pad); }
+}
+@media (max-width: 374px) { .nm-meny > .nm-meny_topp { padding-right: 3.5rem; } .nm-meny .nm-meny_lukk { right: 5px; } } /* the narrowest phones: the row already ran into the margin */

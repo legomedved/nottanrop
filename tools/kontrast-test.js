@@ -43,7 +43,8 @@ const stil = (page, css) => page.evaluate(css => {
   s.textContent = css;
 }, css);
 const glyffer = f => `#nm-meny *, #nm-meny *::before { transition: none !important; color: ${f} !important; -webkit-text-fill-color: ${f} !important; text-decoration-color: transparent !important; }`;
-const UTEN_SCENE = "#nm-meny > .nm-scene { visibility: hidden !important; }";
+// on phones the fixed cross stands in front of what scrolls under it, exactly as the scene does
+const UTEN_SCENE = "#nm-meny > .nm-scene { visibility: hidden !important; } @media (max-width: 600px) { #nm-meny .nm-meny_lukk { visibility: hidden !important; } }";
 const PLATE = "#nm-meny > :not(.nm-scene):not(.nm-kort) { background: #f0f !important; }"; // what stays uncovered turns magenta
 const foto = async page => (await page.screenshot()).toString("base64");
 

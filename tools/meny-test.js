@@ -680,6 +680,18 @@ async function kurvknapp(browser) {
         orden: f.indexOf(k) === 1 && f[2].matches("[data-nm-lukk]"), punkt: k.hasAttribute("data-nm-punkt"), bred: meny.scrollWidth <= meny.clientWidth, boks: [a.right, b.left, b.right, c.left].map(Math.round) };
     });
     sjekk(`${w}: kurv synlig mellom logo og lukk`, m && m.synlig && (w >= 480 ? m.tekst === "KURV" : m.tekst === "") && m.navn === "Kurv" && m.ikon && m.rekke && m.innenfor && m.bred && Math.abs(m.logo - 1272 / 184) < .1, JSON.stringify(m));
+    if (w <= 600) { // the cross stays on screen while the menu scrolls, and still closes it
+      const for_ = await page.$eval("#nm-meny .nm-meny_lukk", e => e.getBoundingClientRect().top);
+      await page.$eval("#nm-meny", m => { m.scrollTop = m.scrollHeight; });
+      await page.waitForTimeout(150);
+      const l = await page.$eval("#nm-meny .nm-meny_lukk", e => { const b = e.getBoundingClientRect(); const t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return { topp: b.top, hoyre: b.right, selv: e.contains(t), rullet: document.querySelector("#nm-meny").scrollTop }; });
+      sjekk(`${w}: lukk står stille når menyen ruller`, l.rullet > 100 && Math.abs(l.topp - for_) < 1 && l.hoyre <= w && l.selv, JSON.stringify(l));
+      await page.click("#nm-meny .nm-meny_lukk");
+      await page.waitForTimeout(400);
+      sjekk(`${w}: lukk virker nederst`, !(await page.$eval("#nm-meny", m => m.classList.contains("is-apen"))));
+      await apne(page); await page.waitForTimeout(300);
+      await page.evaluate(() => { window.menyLukket = 0; document.getElementById("nm-meny").scrollTop = 0; }); // this close is not the one counted below
+    }
     sjekk(`${w}: kurv i fokusrekkefølgen, ikke et lyspunkt`, m && m.orden && !m.punkt, JSON.stringify(m));
     if (m) {
       await page.focus("#nm-meny a"); await page.keyboard.press("Tab");
