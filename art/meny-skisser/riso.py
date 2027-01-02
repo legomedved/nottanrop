@@ -1,6 +1,7 @@
-import numpy as np, math, sys
+import numpy as np, math, os, sys
 from PIL import Image, ImageDraw, ImageFilter
 rng=np.random.default_rng(3)
+HER=os.path.dirname(os.path.abspath(__file__))
 INK={'aqua':(0xBE,0xE6,0xDB),'matcha':(0x66,0x82,0x29),'red':(0xE2,0x3C,0x2E),'brown':(0x24,0x17,0x0B)}
 ANG={'aqua':15,'matcha':75,'red':45,'brown':45}; OFF={'aqua':(0,0),'matcha':(-1.2,1.0),'red':(1.6,1.1),'brown':(.5,-.6)}
 PAPER=(0xFB,0xF7,0xF3)
@@ -27,7 +28,7 @@ class Sheet:
         for k,v in inks.items(): s.P[k]=np.maximum(s.P[k],m*v)
         if paper: s.paper=np.maximum(s.paper,m)
     def over(s,m,ink,v): s.P[ink]=np.maximum(s.P[ink],m*v)   # overprint, no knock-out
-    def render(s,path):
+    def render(s,path=None,korn=True):   # korn=False: no grain or dropouts (the menu adds grain in the browser)
         K=s.K; out=np.ones((s.H,s.W,3),np.float32)*np.array(PAPER,np.float32)/255
         yy,xx=np.mgrid[0:s.H,0:s.W].astype(np.float32); cov=np.zeros((s.H,s.W),np.float32)
         for k,c in s.P.items():
@@ -35,15 +36,19 @@ class Sheet:
             a=math.radians(ANG[k]); p=s.pitch*K; u=(xx*math.cos(a)+yy*math.sin(a))/p; v=(-xx*math.sin(a)+yy*math.cos(a))/p
             scr=(np.cos(2*np.pi*u)+np.cos(2*np.pi*v))/4+.5
             ink=np.clip((c-scr*.96-.02)*(p*.45)+.5,0,1); ink=np.where(c>.97,1,ink)
-            g=rng.random((s.H//3+2,s.W//3+2)).astype(np.float32); g=np.asarray(Image.fromarray((g*255).astype(np.uint8)).resize((s.W,s.H),Image.BICUBIC),np.float32)/255
-            f=rng.random((s.H,s.W)).astype(np.float32)
-            ink=ink*(.86+.14*g)*np.where(f<.035,.45,1)*(.97 if k!='brown' else 1)
+            if korn:
+                g=rng.random((s.H//3+2,s.W//3+2)).astype(np.float32); g=np.asarray(Image.fromarray((g*255).astype(np.uint8)).resize((s.W,s.H),Image.BICUBIC),np.float32)/255
+                f=rng.random((s.H,s.W)).astype(np.float32)
+                ink=ink*(.86+.14*g)*np.where(f<.035,.45,1)
+            ink=ink*(.97 if k!='brown' else 1)
             col=np.array(INK[k],np.float32)/255; out*=1-ink[...,None]*(1-col); cov=np.maximum(cov,ink)
         al=np.maximum(s.paper,cov); al=np.asarray(Image.fromarray((al*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.6)),np.float32)/255
-        Image.fromarray(np.dstack([np.clip(out,0,1)*255,al*255]).astype(np.uint8),'RGBA').save(path)
+        im=Image.fromarray(np.dstack([np.clip(out,0,1)*255,al*255]).astype(np.uint8),'RGBA')
+        if path: im.save(path)
+        return im
 
-def land():
-    p=np.load("pano.npz"); az,d,z=p["az"],p["d"],np.nan_to_num(p["z"],nan=0)
+def land(fil='land.png',korn=True):
+    p=np.load(os.path.join(HER,'pano.npz')); az,d,z=p["az"],p["d"],np.nan_to_num(p["z"],nan=0)
     ang=np.degrees(np.arctan2(z-d**2/(2*6371000)*0.87-4.0,d)); ld=z>0.5
     A0,A1,W,WL,EX=183.0,263.0,1440,200,1.5; Sx=W/(A1-A0)
     def band(lo,hi):
@@ -103,9 +108,9 @@ def land():
             for i in range(n): dr.line([q[i],q[i+1]],fill=255,width=max(2,int(ww*math.sin(math.pi*(i+.5)/n))))
     S.put(S.mask(waves)*w,{})
     S.over(S.line([(x,WL+.6+rng.uniform(-.5,.5)) for x in range(0,1441,24)],2.6,False),'brown',1)
-    S.render('land.png')
+    return S.render(fil,korn)
 
-def fyr():
+def fyr(fil='fyr.png',korn=True):
     S=Sheet(-130,-24,580,452,4,3.5); X,Y=S.X,S.Y; G=289
     el=lambda cx,cy,rx,ry,t:(cx+rx*math.cos(math.radians(t)),cy+ry*math.sin(math.radians(t)))
     cx,cy,rx,ry,H=100,302,172,46,40
@@ -213,5 +218,36 @@ def fyr():
             q=S.pt([(x+L*i/10,y+math.sin(i*.9)*2.5) for i in range(11)])
             for i in range(10): dr.line([q[i],q[i+1]],fill=255,width=max(3,int(10*math.sin(math.pi*(i+.5)/10))))
     S.put(S.mask(laps),{},paper=True)
-    S.render('fyr.png')
-{'land':land,'fyr':fyr}[sys.argv[1]]()
+    return S.render(fil,korn)
+
+GLASS='mandelykke cashewdrom sunntella cashewdrom-med-jordbaer cashewdrom-med-matcha pistasjel'.split()
+
+def eksport(ut):
+    """The pictures the menu loads, written to the folder ut."""
+    global rng
+    os.makedirs(ut,exist_ok=True)
+    def skaler(im,w): return im if im.width==w else im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
+    def lagre(im,navn,**hvordan):
+        f=os.path.join(ut,navn); im.save(f,'WEBP',method=6,**hvordan); b=os.path.getsize(f); print(f'{navn}: {im.width}x{im.height}, {b} B'); return b
+    def kilde(navn): return Image.open(os.path.join(HER,'kilde',navn)).convert('RGBA')
+    # The halftone is saved lossless with a palette (fewer colours on fyr-880 to hold the budget): lossy WebP at these budgets needs the pictures
+    # at about half the width, and it smears the dots.
+    def trykk(im,navn,w,farger=256):
+        p=skaler(im,w).quantize(farger,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).convert('RGBA')
+        return lagre(p,navn,lossless=True,quality=100)
+    scene={}
+    for tegn in (land,fyr):
+        rng=np.random.default_rng(3)   # same drawing as a run on its own
+        scene[tegn.__name__]=tegn(None,korn=False)
+    mobil=trykk(scene['land'],'land-780.webp',1560)+trykk(scene['fyr'],'fyr-460.webp',460)
+    pc=(trykk(scene['land'],'land-1440.webp',2880)+trykk(scene['fyr'],'fyr-880.webp',880,160)
+        +lagre(skaler(kilde('nan-ill-notteskrike-roper.webp'),560),'skrike-560.webp',quality=70,alpha_quality=80))
+    print(f'mobil: {mobil} B of {350*1024} B\npc: {pc} B of {600*1024} B')
+    for h in GLASS:
+        lagre(skaler(kilde(f'glass-{h}.webp'),120),f'mini-{h}.webp',quality=80)
+    # lantern glass centre: rect x 83-117, y 103-131 on the sheet x -130..450, y -24..428
+    print(f'lampe: {(100+130)/580:.4f} {(117+24)/452:.4f}')
+
+if __name__=='__main__':
+    if sys.argv[1]=='eksport': eksport(sys.argv[2])
+    else: {'land':land,'fyr':fyr}[sys.argv[1]]()

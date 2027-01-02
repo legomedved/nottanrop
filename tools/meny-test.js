@@ -49,7 +49,21 @@ async function kjor(page) {
   sjekk("ingen sidescroll i menyen", bredde[0] <= bredde[1], `${bredde[0]} > ${bredde[1]}`);
 }
 
+// file sizes need no browser and no viewport: checked once
+function bilder() {
+  const st = f => { try { return fs.statSync(path.join(__dirname, "../webflow/meny/img", f)).size; } catch { return Infinity; } };
+  const sum = (...f) => f.reduce((n, x) => n + st(x), 0);
+  const kb = n => n === Infinity ? "fil mangler" : `${(n / 1024).toFixed(1)} KB`;
+  const mobil = sum("land-780.webp", "fyr-460.webp"), pc = sum("land-1440.webp", "fyr-880.webp", "skrike-560.webp");
+  sjekk("bilder mobil ≤ 350 KB", mobil <= 350 * 1024, kb(mobil));
+  sjekk("bilder pc ≤ 600 KB", pc <= 600 * 1024, kb(pc));
+  const mangler = ["mandelykke", "cashewdrom", "sunntella", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"]
+    .map(h => `mini-${h}.webp`).filter(f => st(f) === Infinity);
+  sjekk("seks minibilder", !mangler.length, mangler.join(", "));
+}
+
 (async () => {
+  bilder();
   const browser = await chromium.launch();
   try {
     for (const viewport of STORRELSER) {
