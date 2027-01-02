@@ -311,7 +311,7 @@
   function tegn(v, l, g) {
     var o = lampen(), ox = o.x, oy = o.y, tel = smal.matches, rs = tel ? .6 : 1;
     x.clearRect(0, 0, W, H);
-    if (fyr.complete && fyr.naturalWidth) strale(v, l, g, ox, oy, tel, rs);
+    if (fyr && fyr.complete && fyr.naturalWidth) strale(v, l, g, ox, oy, tel, rs);
     if (g && l) pol(l, g, ox, oy);
   }
 
@@ -470,7 +470,7 @@
   });
   // anything that moves the lamp or the items
   meny.addEventListener("scroll", bestill, { passive: true });
-  fyr.addEventListener("load", bestill);
+  if (fyr) fyr.addEventListener("load", bestill);
   meny.addEventListener("animationend", bestill); // the columns slide in
   meny.addEventListener("nm-flytt", bestill); // pris.js: the jar rows grew
   window.addEventListener("resize", bestill);

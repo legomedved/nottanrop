@@ -3,10 +3,9 @@
 // Menu source comes from c625710801ebd6e407c664ae0e8a7b0ffa6f6f75, the commit staging loads.
 const fs = require("fs");
 const path = require("path");
-const { pathToFileURL } = require("url");
 const { chromium } = require("playwright");
+const { SIDE, apne, peker, BUTIKK, medButikk, vare, svar, FULLE, prisKommet } = require("./meny-felles");
 
-const SIDE = pathToFileURL(path.join(__dirname, "../prototype/meny.html")).href;
 const STORRELSER = [{ width: 1440, height: 900 }, { width: 390, height: 844 }];
 
 let feil = 0;
@@ -14,11 +13,6 @@ let merke = ""; // viewport shown in front of each result
 function sjekk(navn, ok, detalj) {
   if (!ok) feil++;
   console.log(`${ok ? "ok  " : "FEIL"} ${merke} ${navn}${!ok && detalj ? ": " + detalj : ""}`);
-}
-
-async function apne(page) {
-  await page.click("[data-nm-apne], .nav-main_menu-button");
-  await page.waitForSelector("#nm-meny.is-apen");
 }
 
 async function kjor(page) {
@@ -99,10 +93,6 @@ async function blekk(page) {
   }, filer);
 }
 
-// a dummy shop: the prototype page has no NAN_SHOP of its own, and the real one is never called
-const BUTIKK = "**/api/2025-10/graphql.json";
-const medButikk = (page, ekstra) => page.addInitScript(cfg => { window.NAN_SHOP = cfg; }, { domain: "shop.test", token: "x", apen: true, ...ekstra });
-const vare = (...v) => ({ title: "Vare", variants: { nodes: v.map(([title, availableForSale, amount, mer], i) => ({ id: "v" + i, title, availableForSale, currentlyNotInStock: false, metafield: null, components: { nodes: [] }, price: { amount }, ...mer })) } });
 const PRE = { currentlyNotInStock: true }, PARTI = { metafield: { value: "true" } }, PAKKE = { components: { nodes: [{ productVariant: { currentlyNotInStock: true, metafield: null } }] } };
 const SLUGS = ["mandelykke", "cashewdrom", "sunntella", "cashewdrom-med-jordbaer", "cashewdrom-med-matcha", "pistasjel"];
 // one case per jar of the product page's rule
@@ -115,11 +105,7 @@ const VARER = {
   p5: vare(["120 g", false, "189.0"], ["500 g", true, "10.0"]) // nothing to buy, unknown size
 };
 const VENTET = ["fra 49 kr", "", "fra 89 kr", "fra 150 kr", "fra 1\u00a0080 kr", ""];
-const svar = data => r => r.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { data } });
-// widest lines the jars are likely to get
-const FULLE = { p0: vare(["120 g", true, "219.5"]), p1: vare(["120 g", true, "184.0"]), p2: vare(["120 g", true, "219.0"]), p3: vare(["120 g", true, "199.0"]), p4: vare(["120 g", true, "199.0"]), p5: vare(["120 g", true, "189.0"]) };
 const prisene = page => page.$$eval("#nm-meny .nm-glass_pris", e => e.map(x => x.hidden ? "" : x.textContent));
-const prisKommet = page => page.waitForFunction(() => !document.querySelector("#nm-meny .nm-glass_pris").hidden, null, { timeout: 3000 }).then(() => true, () => false);
 
 async function produktsidene(browser) {
   const kurv = fs.readFileSync(path.join(__dirname, "../webflow/butikk/handlekurv.js"), "utf8");
@@ -340,7 +326,6 @@ async function smal(browser) {
 
 // the light: beam and pool on .nm-lys, driven by hover, focus and touch
 const GLASS = n => `#nm-meny .nm-glass li:nth-child(${n}) a`;
-const peker = (page, i) => page.waitForFunction(i => document.getElementById("nm-meny").dataset.nmLys === String(i), i, { timeout: 1500 }).then(() => true, () => false);
 // canvas pixel just inside the left edge of an item
 const lysved = (page, sel) => page.evaluate(sel => {
   const c = document.querySelector(".nm-lys"), r = c.getBoundingClientRect(), b = document.querySelector(sel).getBoundingClientRect(), k = c.width / r.width;
@@ -390,14 +375,27 @@ async function lys(browser) {
   await page.hover(GLASS(4)); await peker(page, 3); await page.mouse.move(5, 5);
   sjekk("tilbake til punktet i fokus", await peker(page, idx));
   // resize and scroll: the beam still starts at the lamp and ends on the item
-  const origo = () => page.evaluate(() => { const l = document.querySelector(".nm-lampe").getBoundingClientRect(), o = window.NanLys.origo(); return Math.abs(o.x - l.left) < 2 && Math.abs(o.y - l.top) < 2; });
+  // read from the canvas, not from NanLys: the white heart of the bloom lies round the lamp as it stands now.
+  // Sampled on the side away from the beam, where a lamp drawn in its old place leaves nothing
+  const vedLampen = () => page.evaluate(() => {
+    const c = document.querySelector(".nm-lys"), r = c.getBoundingClientRect(), l = document.querySelector(".nm-lampe").getBoundingClientRect(), k = c.width / r.width;
+    return [[10, 0], [0, 10], [10, 10]].map(([x, y]) => [...c.getContext("2d").getImageData((l.left - r.left + x) * k, (l.top - r.top + y) * k, 1, 1).data]);
+  });
+  const hvitt = prover => prover.every(p => p[3] > 200 && p[0] > 240 && p[2] > 225);
   await page.focus(GLASS(4)); await peker(page, 3);
   await page.setViewportSize({ width: 1200, height: 800 }); await page.waitForTimeout(150);
-  sjekk("origo følger lampen", await origo());
+  let l = await vedLampen();
+  sjekk("origo følger lampen ved ny størrelse", hvitt(l), l.join(" | "));
   sjekk("lyset følger punktet ved ny størrelse", rosa(await lysved(page, GLASS(4))));
   await page.setViewportSize({ width: 800, height: 600 }); await page.waitForTimeout(150);
   await page.$eval("#nm-meny", m => { m.scrollTop = 120; }); await page.waitForTimeout(150);
-  sjekk("lyset følger punktet ved rulling", await origo() && rosa(await lysved(page, GLASS(4))));
+  sjekk("lyset følger punktet ved rulling", rosa(await lysved(page, GLASS(4))));
+  await page.$eval("#nm-meny", m => { m.scrollTop = 1e6; }); await page.waitForTimeout(150); // the lamp on screen
+  const foer = await page.$eval(".nm-lampe", e => e.getBoundingClientRect().top);
+  await page.$eval("#nm-meny", m => { m.scrollTop -= 90; }); await page.waitForTimeout(150);
+  const flyttet = await page.$eval(".nm-lampe", e => e.getBoundingClientRect().top) - foer;
+  l = await vedLampen();
+  sjekk("origo følger lampen ved rulling", Math.abs(flyttet - 90) < 2 && hvitt(l), `${flyttet} px, ${l.join(" | ")}`);
   // close in the middle of a swing: nothing runs on, nothing is left
   await page.evaluate(() => { NanLys.pek(0); NanMeny.lukk(); });
   await page.waitForTimeout(450);
@@ -450,6 +448,18 @@ async function lysUtenFyr(browser) {
   sjekk("ingen stråle uten fyrbilde", await tomt(page));
   await page.hover(GLASS(4));
   sjekk("lyspøl uten fyrbilde", await peker(page, 3) && rosa(await lysved(page, GLASS(4))));
+  await page.close();
+}
+
+// markup without the lantern's picture: no error, no beam, and the item still lights up
+async function lysUtenFyrIMarkup(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } }), kast = [];
+  page.on("pageerror", e => kast.push(e.message));
+  await page.addInitScript(() => new MutationObserver(() => document.querySelectorAll(".nm-fyr img").forEach(e => e.remove())).observe(document, { childList: true, subtree: true }));
+  await page.goto(SIDE);
+  const borte = await page.$$eval(".nm-fyr img", e => !e.length);
+  await apne(page); await page.hover(GLASS(4));
+  sjekk("uten fyrbilde i markup: ingen feil, lyspøl", borte && await peker(page, 3) && rosa(await lysved(page, GLASS(4))) && !kast.length, kast.join(" | "));
   await page.close();
 }
 
@@ -623,6 +633,7 @@ function bilder() {
     await tastatur(browser);
     await lys(browser);
     await lysUtenFyr(browser);
+    await lysUtenFyrIMarkup(browser);
     await lysRolig(browser);
     await kort(browser);
     merke = "390x844"; await himmel(browser, { width: 390, height: 844 }, [215, 10, 90, 60], [1, 645, 12, 45]);

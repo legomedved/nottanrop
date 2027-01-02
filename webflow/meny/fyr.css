@@ -46,6 +46,10 @@
   content: ""; position: fixed; z-index: 0; inset: 0;
   background: #F8FCFB var(--himmel, none) 0 0 / var(--himmel-mal, auto) repeat-x;
 }
+/* light falls on the neighbours too: their small text is darker than on paper, one or two steps down
+   its own ramp, to keep 4.5:1 on a warm or coloured dot (measured by tools/kontrast-test.js) */
+.nm-meny .nm-etikett { color: #5A1812; }
+.nm-meny .nm-glass_under { color: #24170B; }
 /* the lit item: everything in ink, the focus ring too (orange would drown in an orange pool) */
 .nm-meny .er-tent, .nm-meny .er-tent * { color: var(--nm-ink); }
 .nm-meny a.er-tent:focus-visible { outline-color: var(--nm-ink); }
