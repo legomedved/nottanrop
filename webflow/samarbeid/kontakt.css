@@ -1,0 +1,31 @@
+/* Nøttanrop · the contact card on /samarbeid, "Fortell oss hva du tenker på.": warm paper and the dusk glow
+   instead of the dark box. Same recipe as the globe card on /produkter (pv3.css, .side.nv).
+   Loaded on this page only. html:root:root:root …: heavier than handverk.css 7 and 9 and responsiv.css, which paint this box
+   with !important wherever it stands, and still do on /presse and /investor-b2b. */
+html:root:root:root body .verden-samarbeid .section-enkel_cta {
+  --ekorn: min(36%, 300px); --inn: clamp(-10px, 2vw, 30px);   /* his width and place, as heroes.css and responsiv.css draw him */
+  background: #F5E0C6 var(--nan-speck, none) 0 0 / 140px 140px !important; color: #1B1108;
+  box-shadow: 6px 7px 0 #1B1108 !important;
+}
+html:root:root:root body .verden-samarbeid .section-enkel_cta :is(.section-enkel_cta-heading, .section-enkel_text) { color: #1B1108 !important; }
+html:root:root:root body .verden-samarbeid .section-enkel_cta .section-enkel_cta-heading { text-shadow: 2px 2px 0 #FFA169; }
+html:root:root:root body .verden-samarbeid .section-enkel_cta .section-enkel_button { box-shadow: 4px 5px 0 #1B1108 !important; }
+html:root:root:root body .verden-samarbeid .section-enkel_cta .section-enkel_button:active { box-shadow: none !important; }
+/* print dots, in the shade only: down to the right */
+html:root:root:root body .verden-samarbeid .section-enkel_cta::before {
+  z-index: -2; opacity: .3; background: radial-gradient(circle, #4C240C .7px, transparent 1.05px) 0 0 / 5px 5px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 45%, #000); mask-image: linear-gradient(135deg, transparent 45%, #000);
+}
+/* the low sun behind Helt Nøtta: pale in the middle, so an orange squirrel stands clear of it, and burning on the sunlit edge only */
+html:root:root:root body .verden-samarbeid .section-enkel_cta::after {
+  z-index: -1; inset: auto calc(var(--inn) - .25 * var(--ekorn)) 0 auto; width: calc(1.5 * var(--ekorn)); aspect-ratio: 1;
+  transform: translateY(12%); border-radius: 50%; opacity: 1; mix-blend-mode: normal;
+  background: var(--nan-grain, none) 0 0 / 220px 220px, radial-gradient(closest-side, #FFF1E9 42%, #FFE4D4 54%, #FFA169 68%, #EA766C 81%, #A26D95 93%);
+  background-blend-mode: soft-light;
+  /* two masks at once: fades out into the paper all round, and is gone in the shade */
+  --rand: radial-gradient(closest-side, #000 74%, transparent); --sol: linear-gradient(135deg, #000 42%, transparent 68%);
+  -webkit-mask-image: var(--rand), var(--sol); mask-image: var(--rand), var(--sol); -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+html .verden-samarbeid .nh-call__ekorn { filter: drop-shadow(4px 5px 0 rgba(27, 17, 8, .22)); }
+@media (max-width: 860px) { html:root:root:root body .verden-samarbeid .section-enkel_cta { --ekorn: min(52%, 220px); } }
+@media (min-width: 1440px) { html:root:root:root body .verden-samarbeid .section-enkel_cta { --ekorn: min(36%, 18.75rem); --inn: clamp(-.625rem, 2vw, 1.875rem); } }

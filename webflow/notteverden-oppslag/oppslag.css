@@ -1,0 +1,112 @@
+/* Nøttanrop · the 43 entries in Nøtteverden (/notteverden/<nut>), last round, 2 January 2027.
+   Loaded from the template's head. Builds on the template's own embed («Nøtteverden · oppslag»), and corrects three things:
+   · handverk.css 8 puts a card round every .nut_rich. It was meant for the «Visste du?» note, but the running text has the
+     same class and no padding, so the words stood against the ink edge. Running text is now open; only the note is a card.
+   · lines of 87 characters on average. Now 66-68, in one column that the cards share.
+   · the back button, the facts box and the title had three different left edges. Now one.
+   html:root:root:root body .nut_page …: heavier than handverk.css, which paints with !important. */
+
+/* ---------- the page: one left edge (the hero title's), one reading column ---------- */
+html:root:root:root body .nut_page .nut_body { padding-inline: clamp(1rem, 5vw, 3rem); }
+html:root:root:root body .nut_page .legal_container { max-width: 69rem; }
+html:root:root:root body .nut_page .legal_layout { max-width: none; margin: 0; row-gap: 3.5rem; }
+html:root:root:root body .nut_page .nut_article { display: block; width: 100%; max-width: 36rem; margin-inline: auto; }
+@media (min-width: 992px) { html:root:root:root body .nut_page .legal_layout { grid-template-columns: 19rem minmax(0, 1fr); column-gap: 3.5rem; } }
+
+/* ---------- the running text ---------- */
+html:root:root:root body .nut_page .nut_article > .nut_rich:not(.nvo-glass + .nut_rich) {
+  margin: 0; padding: 0; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html:root:root:root body .nut_page .nut_rich p { font-size: 1.125rem; line-height: 1.65; }
+html:root:root:root body .nut_page .nut_rich p:has(> em:first-child) { font-size: .8rem; line-height: 1.7; }   /* «Faktasjekket …»: the sources stay small */
+html:root:root:root body .nut_page .nut_article > .nut_rich > :last-child { margin-bottom: 0; }
+/* every chapter starts at a printed line, with its number as a tab on the line; the same wherever one text field ends and the next begins */
+html:root:root:root body .nut_page .nut_article > .nut_rich > h2 {
+  position: relative; margin: 3.25rem 0 .9rem !important; padding-top: 2.1rem; border-top: 2px solid #1B1108;
+}
+html:root:root:root body .nut_page .nut_rich h2::before { position: absolute; left: 0; top: 0; margin: 0; transform: translateY(-50%) rotate(-2deg); background: #D83A2C; font-size: .72rem; }   /* the label red of «Visste du?»: 4.5:1 */
+
+/* ---------- the cards: paper, 2 px key ink, one hard plate (the halftone plates behind them go) ---------- */
+html .nut_page.nut_page :is(.nut_facts, .nut_taste, .nut_rich, .nut_funfact)::after { display: none; }
+html:root:root:root body .nut_page .nut_lead { margin-bottom: 2.75rem; }
+html:root:root:root body .nut_page .nut_taste { margin: 0 0 3.75rem; }
+html:root:root:root body .nut_page .nut_taste + .nut_rich > h2:first-child { margin-top: 0 !important; }
+
+/* facts: the tab sits on its card again, and the plate is no longer cut off where the column scrolls */
+html:root:root:root body .nut_page .nut_facts { margin-top: 0; }
+html:root:root:root body .nut_page .nut_aside > .legal_toc-label { border-width: 2px; border-bottom: 0; margin: 0 0 -2px 1rem; }
+@media (min-width: 992px) { html:root:root:root body .nut_page .nut_aside { padding: 0 8px 10px 0; margin-right: -8px; } }
+
+/* note */
+html:root:root:root body .nut_page :is(.nvo-glass + .nut_rich, .nut_funfact) {
+  margin: 4.5rem 0 0; background: #FFF1E6 var(--nan-speck, none) 0 0 / 140px 140px !important; border: 2px solid #1B1108 !important;
+  border-radius: var(--nan-kort-r2, 8px) !important; box-shadow: 5px 6px 0 #1B1108 !important;
+}
+
+/* ---------- «Finnes i glasset»: the product cards of /produkter (pv3.css), laid on their side ---------- */
+html:root:root:root body .nut_page .nvo-glass { margin: 4.5rem 0 0; }
+html:root:root:root body .nut_page .nvo-glass_liste { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort {
+  --c: #FF7A2A; --k: #4C240C; rotate: none; display: grid; grid-template: 1fr auto auto auto 1fr / 46% minmax(0, 1fr); column-gap: 1.4rem; position: relative; isolation: isolate;
+  min-height: 15rem; background: var(--nan-speck, none) 0 0 / 140px 140px, linear-gradient(90deg, var(--c) 46%, #1B1108 0 calc(46% + 2px), #FBF7F3 0);
+  border: 2px solid #1B1108; border-radius: 22px; box-shadow: 5px 6px 0 #1B1108; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), box-shadow .25s;
+}
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort:hover { transform: translate(-2px, -4px) rotate(-.4deg); box-shadow: 8px 10px 0 #1B1108; }
+/* the round scene, and the jar in front of it */
+html:root:root:root body .nut_page .nvo-glass_kort::before {
+  content: ""; grid-area: 1 / 1 / 6 / 2; place-self: center start; margin-left: 9%; z-index: -1; width: 68%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--sym) center / cover; box-shadow: 0 0 0 4px #FBF7F3, 4px 5px 0 4px var(--k);
+}
+html:root:root:root body .nut_page .nvo-glass_bilde {
+  content: var(--glass); grid-area: 1 / 1 / 6 / 2; place-self: end; width: auto; max-width: 54%; height: 12.75rem; margin: 0 4% .6rem 0; padding: 0; border: 0; background: none; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+html:root:root:root body .nut_page .nvo-glass_kort:hover .nvo-glass_bilde { transform: translateY(-6px) rotate(-2deg); }
+html:root:root:root body .nut_page .nvo-glass_navn { grid-area: 2 / 2; margin: 0 1.2rem .5rem 0; font-size: clamp(1.5rem, 2.1vw, 1.9rem); color: var(--k); }
+html:root:root:root body .nut_page .nvo-glass_tekst { grid-area: 3 / 2; margin: 0 1.2rem 1.1rem 0; font-size: 1rem; }
+html:root:root:root body .nut_page .nvo-glass_pil {
+  grid-area: 4 / 2; justify-self: start; margin: 0; padding: .6rem 1rem; border: 2px solid #1B1108; border-radius: 999px; box-shadow: 2px 3px 0 #1B1108;
+  background: var(--knapp, var(--c)); color: #1B1108; font-size: .85rem; font-weight: 500; letter-spacing: 0; text-transform: none;
+}
+/* same files as /produkter shows: glass-v9 and the scenes, by jsDelivr commit */
+.nvo-glass_kort[data-produkt=mandelykke] { --glass: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@4cef4c9eaf583286c642e18c6692c882c8675081/webflow/produkter-v3/glass-v9/glass-mandelykke.webp"); --sym: image-set(url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-mandelykke-480.avif") type("image/avif"), url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-mandelykke-480.webp") type("image/webp")); }
+.nvo-glass_kort[data-produkt=sunntella] { --glass: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@4cef4c9eaf583286c642e18c6692c882c8675081/webflow/produkter-v3/glass-v9/glass-sunntella.webp"); --sym: image-set(url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-sunntella-480.avif") type("image/avif"), url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-sunntella-480.webp") type("image/webp")); }
+.nvo-glass_kort[data-produkt=cashewdrom] { --glass: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@4cef4c9eaf583286c642e18c6692c882c8675081/webflow/produkter-v3/glass-v9/glass-cashewdrom.webp"); --sym: image-set(url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-cashewdrom-480.avif") type("image/avif"), url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-cashewdrom-480.webp") type("image/webp")); }
+.nvo-glass_kort[data-produkt=cashewdrom-med-jordbaer] { --glass: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@4cef4c9eaf583286c642e18c6692c882c8675081/webflow/produkter-v3/glass-v9/glass-cashewdrom-med-jordbaer.webp"); --sym: image-set(url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-cashewdrom-med-jordbaer-480.avif") type("image/avif"), url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-cashewdrom-med-jordbaer-480.webp") type("image/webp")); }
+.nvo-glass_kort[data-produkt=cashewdrom-med-matcha] { --glass: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@4cef4c9eaf583286c642e18c6692c882c8675081/webflow/produkter-v3/glass-v9/glass-cashewdrom-med-matcha.webp"); --sym: image-set(url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-cashewdrom-med-matcha-480.avif") type("image/avif"), url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-cashewdrom-med-matcha-480.webp") type("image/webp")); }
+.nvo-glass_kort[data-produkt=pistasjel] { --glass: url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@4cef4c9eaf583286c642e18c6692c882c8675081/webflow/produkter-v3/glass-v9/glass-pistasjel.webp"); --sym: image-set(url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-pistasjel-480.avif") type("image/avif"), url("https://cdn.jsdelivr.net/gh/legomedved/nottanrop@62239f7d5e57ab10d3aa6ac6eae5dd01961eb650/webflow/produkter-v3/img/sym-pistasjel-480.webp") type("image/webp")); }
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort[data-produkt=sunntella] { --c: #E23C2E; --k: #43120D; --knapp: #EA766C; }   /* key ink on the full red is 4.3:1 */
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort[data-produkt=cashewdrom] { --c: #BEE6DB; --k: #394541; }
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort[data-produkt=cashewdrom-med-jordbaer] { --c: #E2506E; --k: #441821; }
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort[data-produkt=cashewdrom-med-matcha] { --c: #7FA233; --k: #26310F; }
+html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort[data-produkt=pistasjel] { --c: #B8BE6E; --k: #373921; }
+
+/* ---------- «Verden er helt nøtta»: almond paper, the dusk glow and the calling nøtteskrike, as on the globe card on /produkter ---------- */
+html:root:root:root body .nut_page .legal_help {
+  --fugl: 14rem; margin: 4.5rem 0 0; padding: 2.25rem 14.5rem 2.5rem 2rem; color: #1B1108;
+  background: var(--nan-speck, none) 0 0 / 140px 140px, linear-gradient(135deg, #F5E0C6 45%, #F5E0C6B3), radial-gradient(circle, #4C240C .7px, transparent 1.05px) 0 0 / 5px 5px, #F5E0C6 !important;
+  box-shadow: 6px 7px 0 #1B1108 !important;
+}
+html:root:root:root body .nut_page .legal_help::before {   /* the sun: pale in the middle, burning on the sunlit edge, gone in the shade */
+  inset: auto calc(-.3 * var(--fugl)) calc(-.25 * var(--fugl)) auto; width: calc(1.45 * var(--fugl)); aspect-ratio: 1; border-radius: 50%; opacity: 1;
+  background: var(--nan-grain, none) 0 0 / 220px 220px, radial-gradient(closest-side, #FFF1E9 42%, #FFE4D4 54%, #FFA169 68%, #EA766C 81%, #A26D95 93%); background-blend-mode: soft-light;
+  --rand: radial-gradient(closest-side, #000 74%, transparent); --sol: linear-gradient(135deg, #000 42%, transparent 68%);
+  -webkit-mask: var(--rand), var(--sol); mask: var(--rand), var(--sol); -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+html:root:root:root body .nut_page .legal_help::after {
+  content: ""; position: absolute; z-index: -1; right: -.5rem; bottom: -.8rem; width: var(--fugl); aspect-ratio: 480 / 493; pointer-events: none;
+  background: image-set(url("nan-ill-notteskrike-roper-480.avif") type("image/avif"), url("nan-ill-notteskrike-roper-480.webp") type("image/webp")) center / contain no-repeat; opacity: 1; mix-blend-mode: normal;
+}
+html:root:root:root body .nut_page .legal_help-title { color: #1B1108 !important; text-shadow: 2px 2px 0 #FFA169; }
+html:root:root:root body .nut_page .legal_help-text { max-width: none; color: #1B1108 !important; }
+html:root:root:root body .nut_page .legal_help-title { font-size: clamp(2rem, 3vw, 2.6rem) !important; }
+html:root:root:root body .nut_page .legal_help .legal_btn { box-shadow: 4px 5px 0 #1B1108 !important; }
+html:root:root:root body .nut_page .legal_help .legal_btn:active { box-shadow: none !important; }
+
+@media (max-width: 767px) {
+  html:root:root:root body .nut_page .legal_help { --fugl: 13.5rem; padding: 2rem 1.5rem 13rem; }
+}
+@media (max-width: 479px) {
+  html:root:root:root body .nut_page .w-dyn-item .nvo-glass_kort { min-height: 12rem; column-gap: 1rem; }
+  html:root:root:root body .nut_page .nvo-glass_bilde { max-width: 60%; height: 10rem; }
+}
+@media (prefers-reduced-motion: reduce) { html:root:root:root body .nut_page .nvo-glass_kort, html:root:root:root body .nut_page .nvo-glass_bilde { transition: none; } }
