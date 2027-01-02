@@ -16,3 +16,6 @@ Prices, taglines and page lines were read from staging on 1 Jan 2027 and are typ
 `land.svg` is computed, not drawn by hand: `pano.py` reads Kartverket's height data (ws.geonorge.no) along sight lines
 from the beach (59.73243 N, 10.59198 E, eye 4 m, bearings 183–263°), `svg.py` turns the skyline into four distance bands.
 Heights are stretched 1.5×. The lantern's look is a guess; its size (about 3.5 m on a 12 m round head) is from the same data.
+
+The sketch is now built for real in `webflow/meny/` (lighthouse menu, menu script 2.2.0); `riso.py` writes the
+pictures it uses. The files above are kept as the record of the idea.

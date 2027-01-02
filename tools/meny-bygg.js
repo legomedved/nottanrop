@@ -6,8 +6,8 @@
 // Run: node tools/meny-bygg.js
 const fs = require("fs");
 const path = require("path");
-// commit that holds webflow/meny/img; it must be pushed, and changes when the pictures do
-const BILDER = "5dcf6073b98975d5c36eaeef42d6df3c344be4a5";
+// commit that holds webflow/meny/img (all of it); it must be pushed, and changes when the pictures do
+const BILDER = "a8dcd760ace7d7e5f53311be3b7cffc11a590486";
 const CDN = `https://cdn.jsdelivr.net/gh/legomedved/nottanrop@${BILDER}/webflow/meny/img/`;
 const rot = path.join(__dirname, "..");
 const dir = path.join(rot, "webflow/meny");
@@ -54,7 +54,7 @@ const proto = fs.readFileSync(path.join(rot, "prototype/meny.mal.html"), "utf8")
   .replace("/*JS*/", () => js);
 fs.writeFileSync(path.join(rot, "prototype/meny.html"), proto);
 const live = fs.readFileSync(path.join(dir, "live.js"), "utf8")
-  .replace("/*VERSJON*/", "2.1.0")
+  .replace("/*VERSJON*/", "2.2.0")
   .replace("/*CSS*/", () => JSON.stringify(minCss + mini(fs.readFileSync(path.join(dir, "live.css"), "utf8"))))
   .replace("/*ARK*/", () => JSON.stringify(ressurser.replace(/>\s+</g, "><")))
   .replace("/*MENY*/", () => JSON.stringify(fullskjerm.replace(/>\s+</g, "><")))
