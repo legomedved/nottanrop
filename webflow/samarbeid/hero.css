@@ -94,7 +94,7 @@ html:root:root body .nh-sa.nh-sa :is(a, button):focus-visible { outline: 3px sol
   html .nh-sa.nh-sa .nh-sa__title { font-size: min(5rem, 10.5vw); }
   .nh-sa .nh-sa__ctas { flex-direction: row; align-items: center; }
   @container nh-sa (min-width: 46rem) {
-    .nh-sa__ark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.25rem; align-items: center; justify-self: center; max-width: 46rem; padding: 1.25rem 1.75rem 1rem 1.5rem; }
+    .nh-sa__ark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.25rem; align-items: center; justify-self: center; max-width: max(46rem, 82vw); padding: 1.25rem 1.75rem 1rem 1.5rem; }
   }
 }
 /* the tall menu with the brown strip and the far hills leave less and less sky between them: a smaller title */
@@ -103,6 +103,12 @@ html:root:root body .nh-sa.nh-sa :is(a, button):focus-visible { outline: 3px sol
   html .nh-sa.nh-sa .nh-sa__title { font-size: min(6.9rem - 4.35vw, 7vw); }
   .nh-sa .nh-sa__ctas { column-gap: .875rem; margin-top: .5rem; }
 }
+/* the card stands to the right of the cleat the rope is tied to; on narrower screens it covers the whole cleat */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  @container nh-sa (min-width: 46rem) { .nh-sa__ark { justify-self: start; max-width: 46rem; margin-left: calc(17.2vw + 20px - var(--kant)); } }
+}
+/* the menu's words come out at 1120, and the tallest pine must stay below them */
+@media (min-width: 1120px) and (max-width: 1199.98px) { html .nh-sa.nh-sa { --r: 760px; } }
 
 /* ---------- computer: words to the left, boats to the right, no card ---------- */
 @media (min-width: 1200px) {

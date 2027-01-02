@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var hero = document.querySelector(".nh-sa"), valgene = hero && hero.querySelector(".nh-sa__valgene"), laster = hero && hero.querySelector(".nh-sa__laster");
-  if (!valgene || !laster) return;
+  if (!valgene || !laster || valgene.querySelector("button")) return;   // buttons already: the script is on the page twice
 
   var BAATER = "To robåter ved en brygge i skumringen: den oransje er lastet med glass fra Nøttanrop, den sjøgrønne med ";
   var ALT = {
@@ -17,9 +17,11 @@
   var valgt = "hylla", vist = "hylla", skifter = false;
 
   // a picture that never arrives leaves the plain background, not a broken-picture box; the description stays for screen readers
+  // (one that comes later, as when a phone is turned and another cut is fetched, is shown again)
   function skjul(img) { img.style.opacity = 0; }
   bildene.querySelectorAll("img").forEach(function (img) { if (img.complete && !img.naturalWidth) skjul(img); });
   bildene.addEventListener("error", function (e) { skjul(e.target); }, true);
+  bildene.addEventListener("load", function (e) { e.target.style.opacity = ""; }, true);
 
   /* the links become buttons, and one link below them follows the choice */
   valgene.querySelectorAll(".nh-sa__valg").forEach(function (a) {
@@ -27,7 +29,9 @@
     b.type = "button"; b.className = a.className; b.dataset.last = k; b.textContent = a.textContent;
     b.addEventListener("click", function () { velg(k); });
     maal[k] = a.getAttribute("href"); knapper[k] = b;
+    var fokus = document.activeElement === a;
     a.replaceWith(b);
+    if (fokus) b.focus({ preventScroll: true });
   });
   valgene.setAttribute("role", "group");
   valgene.setAttribute("aria-labelledby", "nh-sa-sporsmaal");
@@ -57,24 +61,24 @@
     });
     return b.klar;
   }
-  function hentAlle() { Object.keys(knapper).forEach(hent); }
+  function hentAlle() { Object.keys(knapper).forEach(function (k) { hent(k).then(bytt); }); }
 
   function velg(k) {
     valgt = k;
     merk();
     hent(k).then(bytt);
   }
-  // one change runs to its end before the next begins, so the boat is never half empty
+  // shows the chosen cargo if it has come; does nothing otherwise. One change runs to its end before the next begins, so the boat is never half empty
   function bytt() {
     var ny = bilder[valgt];
     if (skifter || valgt === vist || !ny || !ny.inne) return;
     for (var k in bilder) bilder[k].el.classList.toggle("er-borte", k !== valgt);
     vist = valgt;
     scene.alt = ALT[vist];
-    var tid = parseFloat(getComputedStyle(ny.el).transitionDuration) * 1000;
-    if (!tid) return;
+    var overganger = laster.getAnimations({ subtree: true });   // none with reduced motion
+    if (!overganger.length) return;
     skifter = true;
-    setTimeout(function () { skifter = false; bytt(); }, tid + 40);
+    Promise.allSettled(overganger.map(function (o) { return o.finished; })).then(function () { skifter = false; bytt(); });
   }
 
   merk();

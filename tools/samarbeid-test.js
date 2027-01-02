@@ -2,17 +2,18 @@
    pictures, small screens, large text, and that nothing below the hero or on the neighbour pages has changed.
    Opens the staging page in a test browser and puts this repo's hero.html, hero.css, hero.js and pictures in its place,
    so the hero can be proved before anything is published. Nothing is sent to the site.
-   Run: node tools/samarbeid-test.js             (this repo's files on the staging page)
+   Run: node tools/samarbeid-test.js             (this repo's files on the staging page, in place of the hero it has)
         node tools/samarbeid-test.js --staging   (what staging really serves)
         node tools/samarbeid-test.js --for       (photographs the untouched pages; once, before staging changes)
         node tools/samarbeid-test.js --bare 1440 (only the checks with that word in their name)
+        node tools/samarbeid-test.js --there     (as the first, but the page is made to have the new hero already)
    Exits 1 if any check fails. */
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, ".."), HER = path.join(ROOT, "webflow/samarbeid");
 const FOR = path.join(ROOT, ".superpowers/sdd/2027-01-01-samarbeid-brygge/for");
-const has = (flag) => process.argv.includes(flag), STAGING = has("--staging"), BARE = has("--bare") ? process.argv[process.argv.indexOf("--bare") + 1] : "";
+const has = (flag) => process.argv.includes(flag), STAGING = has("--staging"), THERE = has("--there"), BARE = has("--bare") ? process.argv[process.argv.indexOf("--bare") + 1] : "";
 const BASE = "https://nottanrop-staging.webflow.io", SIDE = "/samarbeid", ASSETS = /\/assets\/samarbeid\//;
 
 const WIDTHS = { 390: [844, 2], 820: [1180, 1], 1024: [768, 1], 1440: [900, 2], 1920: [1080, 1] };   // width: [height, sharpness]
@@ -34,7 +35,7 @@ function check(name, ok, detail) {
 }
 
 /* ---------- the page, with this repo's hero in it ---------- */
-async function swap(ctx) {
+async function swap(ctx, o) {
   const type = { ".css": "text/css", ".js": "text/javascript", ".avif": "image/avif", ".webp": "image/webp" };
   await ctx.route((u) => u.hostname === "cdn.jsdelivr.net" && (ASSETS.test(u.pathname) || u.pathname.includes("/webflow/samarbeid/")), (r) => {
     const file = path.join(ROOT, new URL(r.request().url()).pathname.replace(/^\/gh\/legomedved\/nottanrop@[^/]+\//, ""));
@@ -42,18 +43,26 @@ async function swap(ctx) {
     return r.fulfill({ body: fs.readFileSync(file), contentType: type[path.extname(file)], headers: { "access-control-allow-origin": "*" } });
   });
   await ctx.route((u) => u.origin === BASE && u.pathname === SIDE, async (r) => {
-    const res = await r.fetch(), at = "https://cdn.jsdelivr.net/gh/legomedved/nottanrop@COMMIT/webflow/samarbeid/hero.";
-    const hero = fs.readFileSync(path.join(HER, "hero.html"), "utf8");
-    const body = (await res.text()).replace(/(<section class="nh-hero nh-sa">)[\s\S]*?(<\/section>)/, (_, a, b) => a + hero + b)
-      .replace("</head>", '<link rel="stylesheet" href="' + at + 'css"></head>').replace("</body>", '<script defer src="' + at + 'js"></script></body>');
+    const res = await r.fetch();
+    let body = await res.text(); if (o.there || THERE) body = put(body, "0000000");
+    body = put(body, "COMMIT"); if (o.webp) body = body.replace(/<source[^>]*image\/avif[^>]*>/g, "");
     return r.fulfill({ response: res, body });
   });
 }
+// this repo's hero into the page, the way Webflow serves it, and the page's own copies out
+function put(page, commit) {
+  const at = "https://cdn.jsdelivr.net/gh/legomedved/nottanrop@" + commit + "/webflow/samarbeid/hero.", place = /(<section class="nh-hero nh-sa">)[\s\S]*?(<\/section>)/;
+  if (!place.test(page)) check("the page has a place for the hero", false, String(place));
+  return page.replace(place, (_, a, b) => a + fs.readFileSync(path.join(HER, "hero.html"), "utf8").replaceAll("@COMMIT/", "@" + commit + "/") + b)
+    .replace(/<link[^>]*\/webflow\/samarbeid\/hero\.css[^>]*>|<script[^>]*\/webflow\/samarbeid\/hero\.js[^>]*><\/script>/g, "")
+    .replace("</head>", '<link rel="stylesheet" href="' + at + 'css"></head>')
+    .replace("</body>", '<script defer src="' + at + 'js" type="text/javascript" crossorigin="anonymous"></script></body>');
+}
 
-// o: width, height, sharp, js, hash, before(ctx), untouched, until
+// o: width, height, sharp, js, hash, before(ctx), untouched, until, webp (a browser without AVIF), there (the page has the new hero already)
 async function open(b, o) {
   const ctx = await b.newContext({ viewport: { width: o.width, height: o.height || 900 }, deviceScaleFactor: o.sharp || 1, javaScriptEnabled: o.js !== false });
-  if (!STAGING && !o.untouched) await swap(ctx);
+  if (!STAGING && !o.untouched) await swap(ctx, o);
   if (o.before) await o.before(ctx);
   const p = await ctx.newPage();
   await p.goto(BASE + (o.url || SIDE) + (o.hash || ""), { waitUntil: o.until || "load", timeout: 60000 });
@@ -150,6 +159,7 @@ async function whole(p, from) {
   await p.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important } .nan-ekorn { visibility: hidden !important }" });   // the squirrels on Om oss never sit still
   await p.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 60)); }
+    for (const e of document.querySelectorAll(".oo-is-waiting")) { e.scrollIntoView({ block: "center", behavior: "instant" }); for (let i = 0; i < 40 && e.matches(".oo-is-waiting"); i++) await new Promise((r) => setTimeout(r, 50)); }   // lines on Om oss that are drawn when seen: on a busy machine the pass above can miss one
     await Promise.all([...document.images].filter((i) => i.getClientRects().length && !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 5000); })));
     scrollTo({ top: 0, behavior: "instant" });
   });
@@ -205,17 +215,40 @@ for (const [w, [height, sharp]] of Object.entries(WIDTHS)) job("hero " + w, asyn
   check(w + ": the picture reaches the top and both sides", !uncovered.length, uncovered.length ? uncovered : undefined);
 });
 
-for (const widths of [[320, 360, 430, 480, 481, 600, 767], [768, 900, 991, 992, 1100, 1180, 1199], [1200, 1280, 1366, 1439, 1680, 2560]]) job("between " + widths[0] + " and " + widths.at(-1), async (b, lab) => {
+for (const widths of [[320, 360, 430, 480, 481, 600, 767], [768, 900, 991, 992, 1100, 1120, 1140, 1180, 1199], [1200, 1280, 1366, 1439, 1680, 2560]]) job("between " + widths[0] + " and " + widths.at(-1), async (b, lab) => {
   const p = await open(b, { width: widths[0] });
   for (const width of widths) {
     await p.setViewportSize({ width, height: 900 }); await p.waitForTimeout(500);   // the drips are drawn again
     const faults = await layout(p), c = await contrast(p, lab, WORDS), lines = (await boxes(p, [".nh-sa__title"])).length, side = await sideways(p);
     check("between, " + width + ": words in place and readable", !faults.length && !weak(c).length && lines === 2 && side <= 0, faults.length || weak(c).length || lines !== 2 || side > 0 ? [faults, weak(c), lines, side] : lowest(c));
-    // the plan's sizes put the tallest pine behind "Om oss" between 1120 and 1199 px: written out, not counted, until that is decided
     const m = await contrast(p, lab, MENU);
-    if (width > 1119 && width < 1200) console.log("note between, " + width + ": the menu over the picture · " + lowest(m));
-    else check("between, " + width + ": the menu reads too", !weak(m).length, weak(m).length ? weak(m) : lowest(m));
+    check("between, " + width + ": the menu reads too", !weak(m).length, weak(m).length ? weak(m) : lowest(m));
   }
+});
+
+// the iron cleat the rope is tied to, in the drawing's px: whole beside the card or whole behind it
+job("cleat", async (b) => {
+  const p = await open(b, { width: 768, height: 1400 }), CLEAT = [576, 770, 645, 828], all = [];
+  for (const width of [768, 820, 900, 940, 991, 992, 1024, 1060, 1100, 1119, 1120, 1180, 1199]) {
+    await p.setViewportSize({ width, height: 1400 }); await p.waitForTimeout(150);
+    all.push([width, await p.evaluate(([c, cut]) => {
+      const s = document.querySelector(".nh-sa__bilde img").getBoundingClientRect(), k = s.width / (cut[2] - cut[0]); let on = 0;
+      for (let i = 0; i <= 10; i++) for (let j = 0; j <= 10; j++) on += document.elementsFromPoint(s.left + (c[0] - cut[0] + (c[2] - c[0]) * i / 10) * k, s.top + (c[1] - cut[1] + (c[3] - c[1]) * j / 10) * k).some((e) => e.matches(".nh-sa__ark"));
+      return Math.round(on / 1.21) + " % behind";
+    }, [CLEAT, MAAL.brett])]);
+  }
+  const half = all.filter(([, v]) => !/^(0|100) %/.test(v));
+  check("cleat: whole beside the card or whole behind it, 768 to 1199", !half.length, (half.length ? half : all).map((v) => v.join(": ")).join(", "));
+});
+
+// what the first view weighs: one scene and the first cargo. The other two cargoes come after the page
+for (const [width, height, sharp, most] of [[390, 844, 3, 200], [1440, 900, 2, 450]]) for (const webp of [false, true]) job("weight " + width + (webp ? " webp" : ""), async (b) => {
+  const got = new Set(), p = await open(b, { width, height, sharp, webp, before: (ctx) => ctx.on("request", (r) => { const u = new URL(r.url()); if (ASSETS.test(u.pathname)) got.add(path.basename(u.pathname)); }) });
+  await p.waitForTimeout(500);
+  const files = [...got], scene = files.filter((f) => !/-last-/.test(f)), first = files.filter((f) => !/-last-(stand|gaver)-/.test(f)), kb = (l) => Math.round(l.reduce((n, f) => n + fs.statSync(path.join(ROOT, "assets/samarbeid", f)).size, 0) / 100) / 10;
+  const limit = webp ? most * 1.3 : most, detail = first.map((f) => f.replace("nan-hero-samarbeid-", "")).join(" + ") + " = " + kb(first) + " of " + limit + " KB, with the other two " + kb(files);
+  check("weight " + width + (webp ? ", without AVIF" : "") + ": one scene, one first cargo, light enough", scene.length === 1 && first.length === 2 && kb(first) <= limit, detail);
+  check("weight " + width + (webp ? ", without AVIF" : "") + ": the other two come in the same size and kind", files.length === 4 && new Set(files.filter((f) => /-last-/.test(f)).map((f) => f.replace(/stand|gaver/, "hylla"))).size === 1, files);
 });
 
 for (const [width, height] of [[390, 844], [1440, 900]]) job("keyboard " + width, async (b, lab) => {
@@ -283,6 +316,13 @@ job("quick presses", async (b, lab) => {
   for (const k of ["stand", "gaver", "hylla", "stand", "hylla"]) { await press(p, k); await p.waitForTimeout(40); }
   const last = await arrived(p, "hylla"); f = await p.evaluate(() => window.frames_); [low, high] = fullest(f);
   check("quick presses: five in a row with the pictures in place", last && low >= 0.97 && high <= 1.03 && (await state(p)).pressed.join() === "hylla", [low, high]);
+  // a busy machine: the change starts late, and the next one must still wait for it
+  const dips = [];
+  for (const ms of [120, 160, 200, 240]) {
+    await p.evaluate(async (ms) => { window.frames_.length = 0; for (const k of ["stand", "gaver"]) { document.querySelector(".nh-sa__valg[data-last=" + k + "]").click(); for (let i = 0; i < 5; i++) await null; } for (const t = performance.now(); performance.now() - t < ms;); }, ms);
+    dips.push(await arrived(p, "gaver") ? fullest(await p.evaluate(() => window.frames_)) : [0, 0]); await press(p, "hylla"); await arrived(p, "hylla");
+  }
+  check("quick presses: the same when the machine is busy", dips.every(([low, high]) => low >= 0.97 && high <= 1.03), dips);
   // half way through a change the boat shows half of each, and no dark hull through them
   const clip = await p.locator(".nh-sa__last[data-last=hylla] img").boundingBox(), shot = async () => (await p.screenshot({ clip })).toString("base64");
   const a = await shot(); await p.evaluate(() => { document.querySelector(".nh-sa__valg[data-last=gaver]").click(); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
@@ -317,6 +357,48 @@ job("one picture fails", async (b) => {
   const s = await state(p); check("one picture fails: the last good cargo stays, and its description", (await visible(p)).join() === "stand" && s.alt === ALT.stand && s.pressed.join() === "gaver", [await visible(p), s]);
   gone = false; await press(p, "gaver"); check("one picture fails: pressing again tries again", await arrived(p, "gaver"));
 });
+// the first request for a cargo fails, the next one gets through
+const failsOnce = (k) => { let n = 0; return (ctx) => ctx.route((u) => u.pathname.includes("-last-" + k + "-"), (r) => (n++ ? r.fallback() : r.abort())); };
+job("fails once, the first cargo", async (b) => {
+  const p = await open(b, { width: 1440, before: failsOnce("hylla") }), empty = (await visible(p)).join();
+  await p.hover(".nh-sa__valg[data-last=stand]"); const there = await arrived(p, "hylla");
+  check("fails once, the first cargo: it is shown when it comes after all", empty === "" && there, [empty, await visible(p)]);
+});
+job("fails once, pressed early", async (b) => {
+  let go; const wait = new Promise((r) => (go = r)), once = failsOnce("gaver");   // a slow scene holds the page's load event back
+  const p = await open(b, { width: 1440, until: "domcontentloaded", before: async (ctx) => { await once(ctx); await ctx.route((u) => /-samarbeid-pc-/.test(u.pathname), async (r) => { await wait; return r.fallback(); }); } });
+  await p.waitForSelector("button.nh-sa__valg"); await p.evaluate(() => document.querySelector(".nh-sa__valg[data-last=gaver]").click()); await p.waitForTimeout(600);
+  const early = [await p.evaluate(() => document.readyState), (await visible(p)).join()]; go(); await p.waitForLoadState("load"); const there = await arrived(p, "gaver"), s = await state(p);
+  check("fails once, pressed early: the cargo follows the button when it comes after all", early.join() === "interactive,hylla" && there && s.alt === ALT.gaver && s.pressed.join() === "gaver", [early, await visible(p), s.pressed]);
+});
+job("scene fails, then the phone is turned", async (b) => {
+  const p = await open(b, { width: 390, height: 844, before: (ctx) => ctx.route((u) => /-samarbeid-mobil-/.test(u.pathname), (r) => r.abort()) });
+  const look = () => p.evaluate(() => { const i = document.querySelector(".nh-sa__bilde img"); return [i.naturalWidth > 0, getComputedStyle(i).opacity]; });
+  const before = await look(); await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => document.querySelector(".nh-sa__bilde img").naturalWidth, null, { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(200);
+  const after = await look(); check("scene fails, then the phone is turned: the picture that comes is shown", before.join() === "false,0" && after.join() === "true,1", [before, after]);
+});
+
+job("late script", async (b) => {
+  let go; const wait = new Promise((r) => (go = r));
+  const p = await open(b, { width: 1440, until: "commit", before: (ctx) => ctx.route((u) => u.pathname.endsWith("/webflow/samarbeid/hero.js"), async (r) => { await wait; return r.fallback(); }) });
+  await p.waitForSelector("a.nh-sa__valg"); await p.waitForTimeout(800);
+  const t = await p.locator(".nh-sa__title").boundingBox(); await p.mouse.click(t.x + 5, t.y + t.height - 20);
+  for (let i = 0; i < 4; i++) await p.keyboard.press("Tab");
+  const at = () => p.evaluate(() => { const e = document.activeElement; return [e.tagName, e.textContent.slice(0, 20), e.matches(":focus-visible"), scrollY]; });
+  const before = await at(); go(); await p.waitForSelector("button.nh-sa__valg"); const after = await at();
+  check("late script: the focus stays on the button the reader had come to", before.join() === "A,På stand,true," + before[3] && after.join() === "BUTTON,På stand,true," + before[3], [before, after]);
+});
+job("loaded twice", async (b) => {
+  const p = await open(b, { width: 1440 });
+  await p.evaluate(() => new Promise((r) => { const e = document.createElement("script"); e.src = document.querySelector('script[src*="/webflow/samarbeid/hero.js"]').src + "?2"; e.onload = e.onerror = r; document.body.append(e); }));
+  await press(p, "stand"); const there = await arrived(p, "stand"), n = await p.evaluate(() => [".nh-sa__videre", ".nh-sa__valg", ".nh-sa__last"].map((s) => document.querySelectorAll(s).length)), s = await state(p);
+  check("loaded twice: still one link, three buttons and three cargoes that follow them", there && n.join() === "1,3,3" && s.pressed.join() === "stand" && s.link[1] === "#pa-stand", [n, s.pressed, s.link]);
+});
+if (!STAGING) job("already there", async (b) => {
+  const p = await open(b, { width: 1440, there: true }), n = await p.evaluate(() => ['link[href*="/samarbeid/hero.css"]', 'script[src*="/samarbeid/hero.js"]', ".nh-sa__scene", ".nh-sa__videre"].map((s) => document.querySelectorAll(s).length)), old = await p.evaluate(() => document.querySelectorAll('[href*="@0000000/"], [src*="@0000000/"], [srcset*="@0000000/"]').length);
+  check("already there: a page with the new hero gets this repo's files in its place, once", n.join() === "1,1,1,1" && old === 0, [n, old]);
+});
+
 job("missing section", async (b) => {
   const p = await open(b, { width: 1440, until: "domcontentloaded", before: (ctx) => ctx.addInitScript(() => document.addEventListener("readystatechange", () => document.getElementById("pa-stand")?.remove())) });
   await p.waitForSelector("button.nh-sa__valg"); await press(p, "stand"); const gone = await p.isVisible(".nh-sa__videre"); await press(p, "gaver"); const back = await p.isVisible(".nh-sa__videre");
