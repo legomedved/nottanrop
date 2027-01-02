@@ -16,6 +16,8 @@
   };
   var glass = [].slice.call(meny.querySelectorAll(".nm-glass a[data-handle]"));
   var lover = null; // the one request, or its answer
+  var tid = 0;      // when that answer left the shop; 0 while it is on its way
+  var FRIST = 10 * 60 * 1000; // remembered prices are good for ten minutes
 
   function vare(slug) {
     var egne = (window.NAN_SHOP || {}).produkter;
@@ -58,7 +60,7 @@
     if (!cfg.token || !apen()) return Promise.reject();
     try {
       var husket = JSON.parse(sessionStorage.getItem(NOKKEL));
-      if (husket) return Promise.resolve(husket);
+      if (husket && husket.p && Date.now() - husket.t < FRIST) { tid = husket.t; return Promise.resolve(husket.p); }
     } catch (e) {} // private mode
     var varer = glass.map(function (a) { return vare(a.dataset.handle); });
     // the fields handlekurv.js product() asks for; like it, ask again with fewer if the token may not read them all
@@ -85,11 +87,13 @@
       if (j.errors && j.errors.length) throw new Error(j.errors[0].message);
       var p = {};
       varer.forEach(function (v, i) { p[v.handle] = fra(j.data["p" + i], v); });
-      try { sessionStorage.setItem(NOKKEL, JSON.stringify(p)); } catch (e) {}
+      tid = Date.now();
+      try { sessionStorage.setItem(NOKKEL, JSON.stringify({ t: tid, p: p })); } catch (e) {}
       return p;
     }).finally(function () { clearTimeout(frist); });
   }
   function en() {
+    if (tid && Date.now() - tid >= FRIST) { lover = null; tid = 0; fyll(tomt()); } // too old to stay on screen
     if (!lover) lover = spor().catch(function (e) { lover = null; throw e; });
     return lover;
   }
@@ -97,7 +101,8 @@
   function fyll(p) {
     glass.forEach(function (a) {
       var linje = a.querySelector(".nm-glass_pris"), pris = p[vare(a.dataset.handle).handle];
-      if (!linje || typeof pris !== "number") return;
+      if (!linje) return;
+      if (!Number.isFinite(pris)) { linje.hidden = true; linje.textContent = ""; return; }
       linje.textContent = "fra " + pris.toLocaleString("nb-NO") + " kr"; // as tall() there
       linje.hidden = false;
     });

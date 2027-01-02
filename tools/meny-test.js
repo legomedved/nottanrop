@@ -33,7 +33,10 @@ async function kjor(page) {
   sjekk("17 punkter for lyset", antallPunkter === 17, String(antallPunkter));
   sjekk("kort skjult for skjermleser", await page.$$eval(".nm-kort", k => k.length === 1 && k[0].getAttribute("aria-hidden") === "true"));
   sjekk("scene er pynt", await page.$$eval(".nm-scene", s => s.length === 1 && s[0].getAttribute("aria-hidden") === "true" && [...s[0].querySelectorAll("img")].every(i => i.alt === "")));
-  sjekk("ingen tastet pris", !/\d+\s*kr/.test(fs.readFileSync(path.join(__dirname, "../webflow/meny/meny.html"), "utf8")));
+  const mappe = path.join(__dirname, "../webflow/meny"), bygget = /^(embed-.*\.html|nan-meny\.js)$/;
+  const tastet = fs.readdirSync(mappe).filter(f => /\.(html|js|css)$/.test(f) && !bygget.test(f))
+    .filter(f => /\d+\s*kr\b/.test(fs.readFileSync(path.join(mappe, f), "utf8")));
+  sjekk("ingen tastet pris", !tastet.length, tastet.join(", "));
   // dialog behaviour that must not change
   await apne(page);
   sjekk("dialog", await page.$eval("#nm-meny", m => m.getAttribute("role") === "dialog" && m.getAttribute("aria-modal") === "true"));
@@ -600,6 +603,175 @@ async function kort(browser) {
   await ctx.close();
 }
 
+// opened by mouse or finger the dialog itself has focus: Shift+Tab must stay inside it
+async function fellebak(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(SIDE);
+  await apne(page);
+  const sted = () => page.evaluate(() => { const f = [...document.querySelectorAll("#nm-meny a, #nm-meny button")]; return [f.indexOf(document.activeElement), f.length - 1, document.activeElement.id]; });
+  sjekk("klikk åpner med fokus på selve menyen", (await sted())[2] === "nm-meny");
+  await page.keyboard.press("Shift+Tab");
+  let [her, siste] = await sted();
+  sjekk("shift+tab rett etter klikk går til siste i menyen", her === siste, `${her} av ${siste}`);
+  await page.$eval("#nm-meny a", a => a.focus());
+  await page.keyboard.press("Shift+Tab");
+  [her, siste] = await sted();
+  sjekk("shift+tab fra første går til siste (klikk-åpnet)", her === siste, `${her} av ${siste}`);
+  await page.close();
+}
+
+// remembered prices are good for ten minutes
+async function prisalder(browser) {
+  const SEKS = n => Object.fromEntries(SLUGS.map(s => [s === "pistasjel" ? "pistasjkrem" : s, n]));
+  const ny = async lagret => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await ctx.newPage(), kall = [], kast = [];
+    page.on("request", r => { if (/graphql/.test(r.url())) kall.push(r); });
+    page.on("pageerror", e => kast.push(e.message));
+    await medButikk(page);
+    await page.route(BUTIKK, svar(FULLE));
+    await page.goto(SIDE);
+    if (lagret) await page.evaluate(([p, alder]) => sessionStorage.setItem("nan-meny-pris", JSON.stringify(alder == null ? p : { t: Date.now() - alder * 60000, p })), lagret);
+    await apne(page);
+    await prisKommet(page);
+    await page.waitForTimeout(200);
+    return { ctx, page, kall, kast };
+  };
+  for (const [navn, alder, spor, vil] of [["9 minutter gamle priser brukes", 9, 0, "fra 1 kr"], ["11 minutter gamle priser hentes på nytt", 11, 1, "fra 220 kr"],
+    ["lagret uten tidsstempel: overses uten feil", null, 1, "fra 220 kr"]]) {
+    const { ctx, page, kall, kast } = await ny([SEKS(1), alder]);
+    const t = (await prisene(page))[0];
+    sjekk(navn, kall.length === spor && t === vil && !kast.length, `${kall.length} spørringer, ${t} ${kast.join(" | ")}`);
+    await ctx.close();
+  }
+  // the same page left open: the in-page answer expires too, and a price that is gone is taken down
+  const { ctx, page, kall, kast } = await ny();
+  const senere = () => page.evaluate(() => { const n = Date.now; Date.now = () => n() + 11 * 60000; });
+  await page.keyboard.press("Escape"); await apne(page); await page.waitForTimeout(200);
+  sjekk("samme side innen ti minutter: ingen ny spørring", kall.length === 1, `${kall.length}`);
+  await page.unroute(BUTIKK);
+  await page.route(BUTIKK, svar({ ...FULLE, p0: null }));
+  await senere();
+  await page.keyboard.press("Escape"); await apne(page); await page.waitForTimeout(500);
+  let t = await prisene(page);
+  sjekk("pris som forsvinner tas bort", kall.length === 2 && t[0] === "" && t[1] === "fra 184 kr" && !kast.length, `${kall.length} spørringer, ${JSON.stringify(t)}`);
+  await page.unroute(BUTIKK);
+  await page.route(BUTIKK, r => r.abort());
+  await senere();
+  await page.keyboard.press("Escape"); await apne(page); await page.waitForTimeout(500);
+  t = await prisene(page);
+  sjekk("utløpte priser står ikke igjen når butikken feiler", kall.length === 3 && t.every(x => x === ""), `${kall.length} spørringer, ${JSON.stringify(t)}`);
+  await ctx.close();
+}
+
+// KURV in the top row: closes the menu, then presses the site's basket button
+async function kurvknapp(browser) {
+  for (const [w, h] of [[320, 568], [390, 844], [1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    await page.goto(SIDE);
+    await page.evaluate(() => { window.kurvklikk = 0; window.menyLukket = 0; const k = document.querySelector(".nav-cart_button"); if (k) k.addEventListener("click", () => { window.kurvklikk++; window.menyVedKlikk = document.getElementById("nm-meny").hidden; }); document.getElementById("nm-meny").addEventListener("nm-lukk", () => window.menyLukket++); });
+    await apne(page);
+    const m = await page.evaluate(() => {
+      const k = document.querySelector("#nm-meny [data-nm-kurv]");
+      if (!k) return null;
+      const r = e => e.getBoundingClientRect(), a = r(document.querySelector(".nm-meny_logo")), b = r(k), c = r(document.querySelector(".nm-meny_lukk")), meny = document.getElementById("nm-meny");
+      const f = [...meny.querySelectorAll("a, button")];
+      return { tekst: k.innerText.trim(), synlig: k.checkVisibility() && b.width > 0, rekke: a.right <= b.left && b.right <= c.left, logo: a.width / a.height, innenfor: c.right <= innerWidth && a.left >= 0,
+        orden: f.indexOf(k) === 1 && f[2].matches("[data-nm-lukk]"), punkt: k.hasAttribute("data-nm-punkt"), bred: meny.scrollWidth <= meny.clientWidth, boks: [a.right, b.left, b.right, c.left].map(Math.round) };
+    });
+    sjekk(`${w}: kurv synlig mellom logo og lukk`, m && m.synlig && m.tekst === "KURV" && m.rekke && m.innenfor && m.bred && Math.abs(m.logo - 1272 / 184) < .1, JSON.stringify(m));
+    sjekk(`${w}: kurv i fokusrekkefølgen, ikke et lyspunkt`, m && m.orden && !m.punkt, JSON.stringify(m));
+    if (m) {
+      await page.focus("#nm-meny a"); await page.keyboard.press("Tab");
+      sjekk(`${w}: kurv har fokusring`, await page.evaluate(() => document.activeElement.matches("[data-nm-kurv]") && getComputedStyle(document.activeElement).outlineStyle === "solid"));
+      await page.click("#nm-meny [data-nm-kurv]");
+      const e = await page.evaluate(() => [document.getElementById("nm-meny").hidden, window.kurvklikk, window.menyVedKlikk, window.menyLukket]);
+      sjekk(`${w}: kurv lukker menyen og trykker kurven én gang`, e[0] && e[1] === 1 && e[2] === true && e[3] === 1, e.join(" "));
+    }
+    await page.evaluate(() => { const k = document.querySelector(".nav-cart_button"); if (k) k.remove(); });
+    await page.keyboard.press("Escape"); // still open if there was no KURV to press
+    await apne(page);
+    sjekk(`${w}: uten kurv på siden er KURV skjult`, await page.$eval("#nm-meny", m => { const k = m.querySelector("[data-nm-kurv]"); return !!k && k.hidden && !k.checkVisibility(); }));
+    await page.close();
+  }
+}
+
+// phone: a tap on the painted scene must not press the link scrolled underneath
+async function dekketTrykk(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage(), LENKE = '#nm-meny .nm-utforsk_rad[href="/fjordnotater"]';
+  await page.goto(SIDE);
+  const proev = async (y, x) => {
+    await apne(page);
+    await page.$eval(LENKE, (a, y) => { const b = a.getBoundingClientRect(); document.getElementById("nm-meny").scrollTop += b.top + b.height / 2 - y; }, y);
+    await page.waitForTimeout(650); // the columns slide in
+    const b = await (await page.$(LENKE)).boundingBox();
+    await page.$eval(LENKE, a => { window.trykket = 0; window.hindret = null; if (a.dataset.prove) return; a.dataset.prove = "1";
+      a.addEventListener("click", e => { window.trykket++; e.preventDefault(); });
+      window.addEventListener("click", e => { window.siste = e; }, true); });
+    return { x: x || b.x + b.width / 2, y: b.y + b.height / 2 };
+  };
+  const utfall = () => page.evaluate(() => ({ lenke: window.trykket, apen: !document.getElementById("nm-meny").hidden, hindret: window.siste.defaultPrevented }));
+  for (const [navn, y, x] of [["i vannet", 775], ["bak åsen", 705, 60], ["bak fyret", 665, 300]]) {
+    const p = await proev(y, x);
+    await page.touchscreen.tap(p.x, p.y);
+    const u = await utfall();
+    sjekk(`trykk på lenke ${navn}: ingenting skjer`, Math.abs(p.y - y) < 12 && !u.lenke && u.apen && u.hindret, `${JSON.stringify(u)} ved ${Math.round(p.x)},${Math.round(p.y)}`);
+    await page.keyboard.press("Escape");
+  }
+  let p = await proev(380);
+  await page.touchscreen.tap(p.x, p.y);
+  let u = await utfall();
+  sjekk("trykk på lenke i åpen himmel virker", u.lenke === 1 && !u.apen, JSON.stringify(u));
+  await proev(775);
+  await page.$eval(LENKE, a => a.focus({ preventScroll: true }));
+  await page.keyboard.press("Enter");
+  u = await utfall();
+  sjekk("enter på dekket lenke med fokus virker", u.lenke === 1, JSON.stringify(u));
+  await ctx.close();
+}
+
+// the hover plate repeats the name for the eye only
+async function glassnavn(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(SIDE);
+  await apne(page);
+  const cdp = await page.context().newCDPSession(page);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const navn = nodes.filter(n => n.role && n.role.value === "link" && n.name && /Mandelykke/.test(n.name.value)).map(n => n.name.value);
+  sjekk("glassnavnet leses én gang", navn.length === 1 && navn[0].match(/Mandelykke/g).length === 1, JSON.stringify(navn));
+  await page.hover(GLASS(1)); await page.waitForTimeout(500);
+  const plate = await page.$eval(GLASS(1) + " .nm-glass_navn", e => { const s = getComputedStyle(e, "::before"); return [s.content, s.opacity, s.width]; });
+  sjekk("fargeplaten trykkes fortsatt", /^"Mandelykke"/.test(plate[0]) && plate[1] === "1" && parseFloat(plate[2]) > 50, plate.join(" "));
+  await page.close();
+}
+
+// the file Webflow loads, on a page with only the template's hooks
+async function levert(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } }), kast = [];
+  page.on("pageerror", e => kast.push(e.message));
+  const kode = fs.readFileSync(path.join(__dirname, "../webflow/meny/nan-meny.js"), "utf8");
+  await page.route("**/*", r => r.request().url() === "https://nan.test/" ? r.fulfill({ contentType: "text/html", body: '<!doctype html><meta charset="utf-8"><body><div class="nav-main_menu-button">Meny</div><a class="nav-cart_button" href="#">Kurv</a></body>' }) : r.abort());
+  await page.goto("https://nan.test/");
+  await page.addScriptTag({ content: kode });
+  await page.click(".nav-main_menu-button");
+  const apen = await page.waitForSelector("#nm-meny.is-apen", { timeout: 2000 }).then(() => true, () => false);
+  sjekk("levert skript: menyen åpner med seks glass", apen && await page.$$eval("#nm-meny .nm-glass a", a => a.length === 6), kast.join(" | "));
+  sjekk("levert skript: KURV vises", apen && await page.$$eval("#nm-meny [data-nm-kurv]", k => k.length === 1 && !k[0].hidden));
+  await page.keyboard.press("Escape");
+  sjekk("levert skript: escape lukker, ingen feil", apen && await page.$eval("#nm-meny", m => m.hidden) && !kast.length, kast.join(" | "));
+  await page.close();
+}
+
+// checks added after the final review
+async function nye(browser) {
+  await fellebak(browser);
+  await prisalder(browser);
+  merke = "kurv"; await kurvknapp(browser);
+  merke = "390x844"; await dekketTrykk(browser);
+  merke = "1440x900"; await glassnavn(browser);
+  await levert(browser);
+}
+
 // file sizes need no browser and no viewport: checked once
 function bilder() {
   const st = f => { try { return fs.statSync(path.join(__dirname, "../webflow/meny/img", f)).size; } catch { return Infinity; } };
@@ -638,9 +810,10 @@ function bilder() {
     await lysUtenFyrIMarkup(browser);
     await lysRolig(browser);
     await kort(browser);
-    merke = "390x844"; await himmel(browser, { width: 390, height: 844 }, [215, 10, 90, 60], [1, 645, 12, 45]);
+    merke = "390x844"; await himmel(browser, { width: 390, height: 844 }, [205, 10, 50, 60], [1, 645, 12, 45]);
     await lysMobil(browser);
     merke = "320x568"; await smal(browser);
+    merke = "1440x900"; await nye(browser);
   } finally {
     await browser.close();
   }

@@ -26,6 +26,8 @@ body{font-family:"DM Sans",system-ui,sans-serif;min-height:100vh;color:#FBF7F3;
 .nav_lenker a,.nav_lenker button{color:#FBF7F3;text-decoration:none;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:flex;align-items:center;gap:.4rem}
 .nav_lenker button[aria-expanded=true] .pil{transform:rotate(180deg)}
 .pil{transition:transform .2s}
+/* out of the flow: the stand-in nav is full at 992 px */
+.nav-cart_button{position:absolute;top:0;right:0;border:0;background:none;color:#FBF7F3;font:500 .95rem/1 Dmmono,monospace;cursor:pointer}
 .nav_kontakt{padding:.9rem 1.6rem;border-radius:999px;background:#fff1e9;color:#5A3A1C;font:500 .95rem/1 Dmmono,monospace;text-decoration:none}
 .ressurser{position:absolute;left:50%;top:5.4rem;transform:translateX(-50%);z-index:60}
 .ressurser[hidden]{display:none}
@@ -44,6 +46,7 @@ h1{position:relative;margin:14vh 0 0 3rem;font:600 clamp(3rem,7vw,7rem)/1 Recole
     <button type="button" aria-expanded="false" aria-controls="ressurser" id="ressurser-knapp">Ressurser <svg class="pil" width="14" height="14" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </nav>
   <a class="nav_kontakt" href="#">Kontakt</a>
+  <button type="button" class="nav-cart_button">Kurv</button>
   <div class="ressurser" id="ressurser" hidden>
 <!--RESSURSER-->
   </div>

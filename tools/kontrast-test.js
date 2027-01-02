@@ -5,7 +5,9 @@
 // photographed at scale 2, and each line of text is held against the mean of the darkest tenth of the
 // pixels in its box (the lightest tenth for light text). "pkt" is the single worst pixel, for information.
 // On the phone the scene stands in front of what scrolls: a pixel it covers is nobody's ground, and a
-// line it hides altogether is not measured.
+// line it hides altogether is not measured. But every line must be measured with 90% of its glyphs in
+// sight in at least one state, or the run fails.
+// Not measured: the jar name's hover plate behind the ink, which has >= 6.4:1 on every accent.
 // Other screens: node tools/kontrast-test.js 1101x800 768x1024
 const { chromium } = require("playwright");
 const { SIDE, apne, peker, BUTIKK, medButikk, svar, FULLE, prisKommet } = require("./meny-felles");
@@ -21,15 +23,16 @@ const linjer = page => page.evaluate(() => {
     if (!tekst || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || el.closest(".nm-glass_linje, svg")) continue;
     const s = getComputedStyle(el), omr = document.createRange(), rader = [];
     omr.selectNodeContents(n);
+    el.dataset.nmMal ??= meny.nmNr = (meny.nmNr || 0) + 1; // the same line in every state
     for (const r of omr.getClientRects()) {
       if (r.width < 2) continue;
       const rad = rader.find(q => Math.abs(q.y - r.y) < 2);
       if (rad) { rad.h = Math.max(rad.h, r.height); rad.w = Math.max(rad.x + rad.w, r.right) - Math.min(rad.x, r.x); rad.x = Math.min(rad.x, r.x); }
       else rader.push({ x: r.x, y: r.y, w: r.width, h: r.height });
     }
-    for (const r of rader) {
-      if (r.y < 0 || r.x < 0 || r.y + r.h > innerHeight || r.x + r.w > innerWidth) continue; // cut by the screen: measured when scrolled in
-      ut.push({ ...r, tekst, farge: s.color.match(/[\d.]+/g).slice(0, 3).map(Number), px: parseFloat(s.fontSize), vekt: +s.fontWeight });
+    for (const [i, r] of rader.entries()) {
+      const kuttet = r.y < 0 || r.x < 0 || r.y + r.h > innerHeight || r.x + r.w > innerWidth; // measured when scrolled in
+      ut.push({ ...r, id: el.dataset.nmMal + ":" + i, kuttet, tekst, farge: s.color.match(/[\d.]+/g).slice(0, 3).map(Number), px: parseFloat(s.fontSize), vekt: +s.fontWeight });
     }
   }
   return ut;
@@ -80,7 +83,7 @@ const regn = (ark, bilder, tekster) => ark.evaluate(async ([bilder, tekster]) =>
 async function skjerm(browser, ark, width, height) {
   const mobil = width <= 600;
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, reducedMotion: "reduce", isMobile: mobil, hasTouch: mobil });
-  const page = await ctx.newPage(), ut = [];
+  const page = await ctx.newPage(), ut = [], sett = new Map(); // sett: every visible line, cut or not
   await medButikk(page);
   await page.route(BUTIKK, svar(FULLE));
   await page.goto(SIDE);
@@ -93,7 +96,8 @@ async function skjerm(browser, ark, width, height) {
   const navn = await page.$$eval("#nm-meny [data-nm-punkt]", e => e.map(x => (x.querySelector(".nm-glass_navn, .nm-utforsk_tittel") || x).textContent.trim()));
 
   const mal = async tilstand => {
-    const tekster = await linjer(page), bilder = [];
+    const alle = await linjer(page), tekster = alle.filter(t => !t.kuttet), bilder = [];
+    for (const t of alle) sett.set(t.id, t.tekst);
     const uten = glyffer("transparent"), med = glyffer("#f0f");
     for (const css of [uten, med, uten + UTEN_SCENE, med + UTEN_SCENE, uten + PLATE, uten + PLATE + UTEN_SCENE]) { await stil(page, css); bilder.push(await foto(page)); }
     await stil(page, "");
@@ -115,7 +119,8 @@ async function skjerm(browser, ark, width, height) {
   for (let i = 0; i < navn.length; i++) { await pek(i); await mal(navn[i]); }
   if (mobil) for (let i = 0; i < navn.length; i++) { await pek(i); await rull(1e6); await mal(navn[i] + ", rullet ned"); }
   await ctx.close();
-  return ut;
+  const synlige = new Set(ut.filter(m => m.k && m.del >= .9).map(m => m.id));
+  return { alle: ut, umaalt: [...sett].filter(([id]) => !synlige.has(id)).map(([, tekst]) => tekst) };
 }
 
 (async () => {
@@ -124,7 +129,7 @@ async function skjerm(browser, ark, width, height) {
   try {
     const ark = await browser.newPage();
     for (const [w, h] of SKJERMER) {
-      const alle = await skjerm(browser, ark, w, h), malt = alle.filter(m => m.k), margin = m => m.k / m.krav;
+      const { alle, umaalt } = await skjerm(browser, ark, w, h), malt = alle.filter(m => m.k), margin = m => m.k / m.krav;
       const verst = l => l.reduce((a, b) => margin(b) < margin(a) ? b : a);
       console.log(`\n${w}x${h}: ${malt.length} linjer målt, ${malt.filter(m => m.del < .9).length} delvis og ${alle.length - malt.length} helt bak scenen`);
       console.log("     skjerm    tilstand                       verste tekst                  px   forhold  krav  pkt    grunn");
@@ -138,6 +143,8 @@ async function skjerm(browser, ark, width, height) {
         const d = daarlige.filter(m => m.tekst === t), v = verst(d);
         console.log(`FEIL ${w}x${h} «${t}» ${v.k.toFixed(2)} < ${v.krav} (rgb ${v.farge.join(" ")} på ${v.grunn.join(" ")}${v.del < .9 ? ", delvis skjult" : ""}) i ${d.length}: ${d.map(m => `${m.tilstand} ${m.k.toFixed(2)}`).join(", ")}`);
       }
+      feil += umaalt.length;
+      for (const t of umaalt) console.log(`FEIL ${w}x${h} «${t}» aldri målt med 90 % av tegnene synlige`);
       const v = verst(malt);
       console.log(`verst ${w}x${h}: ${v.k.toFixed(2)} (krav ${v.krav}) «${v.tekst}», lys på ${v.tilstand}`);
     }

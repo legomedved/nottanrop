@@ -26,6 +26,8 @@ body{font-family:"DM Sans",system-ui,sans-serif;min-height:100vh;color:#FBF7F3;
 .nav_lenker a,.nav_lenker button{color:#FBF7F3;text-decoration:none;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;display:flex;align-items:center;gap:.4rem}
 .nav_lenker button[aria-expanded=true] .pil{transform:rotate(180deg)}
 .pil{transition:transform .2s}
+/* out of the flow: the stand-in nav is full at 992 px */
+.nav-cart_button{position:absolute;top:0;right:0;border:0;background:none;color:#FBF7F3;font:500 .95rem/1 Dmmono,monospace;cursor:pointer}
 .nav_kontakt{padding:.9rem 1.6rem;border-radius:999px;background:#fff1e9;color:#5A3A1C;font:500 .95rem/1 Dmmono,monospace;text-decoration:none}
 .ressurser{position:absolute;left:50%;top:5.4rem;transform:translateX(-50%);z-index:60}
 .ressurser[hidden]{display:none}
@@ -193,6 +195,19 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 .nm-meny_lukk > svg { width: 3.4rem; height: 3.4rem; transition: transform .4s var(--nm-spring); }
 .nm-meny_lukk:hover > svg { transform: rotate(90deg); }
 
+/* the site's basket, as a label beside Lukk */
+.nm-kurv {
+  margin-left: auto; padding: .8rem .2rem; border: 0; background: none; cursor: pointer; color: var(--nm-ink);
+  font: 700 .8rem/1 var(--nm-mono); letter-spacing: .14em; text-transform: uppercase;
+}
+.nm-meny .nm-kurv[hidden] { display: none; }
+.nm-kurv:hover { text-decoration: underline wavy var(--nm-orange); text-underline-offset: .4em; }
+@media (min-width: 768px) { .nm-kurv { margin-right: 1.4rem; } }
+@media (max-width: 374px) {
+  .nm-meny_topp { gap: .5rem; }
+  .nm-kurv { letter-spacing: .06em; }
+}
+
 /* the mast: two rules with a line of mono between, like the paste-up headline */
 .nm-mast {
   display: flex; justify-content: space-between; gap: 1rem;
@@ -237,7 +252,8 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   font: 600 1.95rem/1.05 var(--nm-display); letter-spacing: -.01em;
 }
 .nm-glass_navn::before {
-  content: attr(data-t); position: absolute; inset: 0; z-index: -1;
+  content: attr(data-t); content: attr(data-t) / ""; /* the second is not read aloud */
+  position: absolute; inset: 0; z-index: -1;
   color: var(--a); transform: translate(0, 0); opacity: 0;
   transition: transform .4s var(--nm-ease), opacity .2s;
 }
@@ -555,6 +571,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
     <button type="button" aria-expanded="false" aria-controls="ressurser" id="ressurser-knapp">Ressurser <svg class="pil" width="14" height="14" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </nav>
   <a class="nav_kontakt" href="#">Kontakt</a>
+  <button type="button" class="nav-cart_button">Kurv</button>
   <div class="ressurser" id="ressurser" hidden>
 <div class="nm-ark" role="presentation">
   <div class="nm-ark_grid">
@@ -677,6 +694,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 <div class="nm-meny" id="nm-meny" role="dialog" aria-modal="true" aria-label="Meny" tabindex="-1" hidden>
   <div class="nm-meny_topp">
     <a href="/" aria-label="Nøttanrop, til forsiden"><span class="nm-meny_logo" aria-hidden="true"></span></a>
+    <button class="nm-kurv" type="button" data-nm-kurv>KURV</button>
     <button class="nm-meny_lukk" type="button" data-nm-lukk>
       <span>Lukk</span>
       <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
@@ -870,9 +888,23 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   function knapper(v) {
     document.querySelectorAll(APNE).forEach(function (k) { k.setAttribute("aria-expanded", v); });
   }
+  var KURV = ".nav-cart_button"; // the site's own basket button
+  // On a phone the scene is fixed in front of what scrolls: a tap on it must not press what it hides.
+  // A click from the keyboard has detail 0 and always goes through.
+  function dekket(e) {
+    if (meny.hidden || !e.detail || !meny.contains(e.target) || !matchMedia("(max-width: 600px)").matches) return false;
+    var land = meny.querySelector(".nm-land"), fyr = meny.querySelector(".nm-fyr");
+    var inni = function (r, topp) { return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= topp && e.clientY <= r.bottom; };
+    if (fyr && inni(fyr.getBoundingClientRect(), fyr.getBoundingClientRect().top)) return true;
+    if (!land) return false;
+    var r = land.getBoundingClientRect(); // skyline as in fyr.css: --vann + .182 of the land's height
+    return inni(r, r.bottom - parseFloat(getComputedStyle(meny).getPropertyValue("--vann")) - .182 * r.height);
+  }
   var tast = false; // opened from the keyboard: focus the close button; from a pointer: focus the dialog itself (no ring)
   function apne() {
     sist = document.activeElement;
+    var kurv = meny.querySelector("[data-nm-kurv]");
+    if (kurv) kurv.hidden = !document.querySelector(KURV); // never a dead button
     meny.hidden = false;
     meny.classList.add("is-apen");
     document.documentElement.style.overflow = "hidden";
@@ -892,7 +924,14 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   }
   // Capture phase: runs before the template's own toggle and Webflow interactions on the hamburger.
   document.addEventListener("click", function (e) {
-    if (e.target.closest(APNE)) { e.preventDefault(); e.stopPropagation(); apne(); }
+    if (dekket(e)) { e.preventDefault(); e.stopPropagation(); }
+    else if (e.target.closest("[data-nm-kurv]")) {
+      e.preventDefault(); e.stopPropagation();
+      lukk();
+      var kurv = document.querySelector(KURV);
+      if (kurv) kurv.click();
+    }
+    else if (e.target.closest(APNE)) { e.preventDefault(); e.stopPropagation(); apne(); }
     else if (e.target.closest("[data-nm-lukk]")) lukk();
     else if (!meny.hidden && e.target.closest("#nm-meny a")) lukk();
   }, true);
@@ -905,7 +944,8 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
     if (e.key === "Tab") {
       var f = meny.querySelectorAll("a, button");
       var a = f[0], b = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+      // opened by pointer, the dialog itself has focus: backwards from there goes to the last, too
+      if (e.shiftKey && (document.activeElement === a || document.activeElement === meny)) { e.preventDefault(); b.focus(); }
       else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
     }
   }, true);
@@ -1179,6 +1219,8 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   };
   var glass = [].slice.call(meny.querySelectorAll(".nm-glass a[data-handle]"));
   var lover = null; // the one request, or its answer
+  var tid = 0;      // when that answer left the shop; 0 while it is on its way
+  var FRIST = 10 * 60 * 1000; // remembered prices are good for ten minutes
 
   function vare(slug) {
     var egne = (window.NAN_SHOP || {}).produkter;
@@ -1221,7 +1263,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
     if (!cfg.token || !apen()) return Promise.reject();
     try {
       var husket = JSON.parse(sessionStorage.getItem(NOKKEL));
-      if (husket) return Promise.resolve(husket);
+      if (husket && husket.p && Date.now() - husket.t < FRIST) { tid = husket.t; return Promise.resolve(husket.p); }
     } catch (e) {} // private mode
     var varer = glass.map(function (a) { return vare(a.dataset.handle); });
     // the fields handlekurv.js product() asks for; like it, ask again with fewer if the token may not read them all
@@ -1248,11 +1290,13 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
       if (j.errors && j.errors.length) throw new Error(j.errors[0].message);
       var p = {};
       varer.forEach(function (v, i) { p[v.handle] = fra(j.data["p" + i], v); });
-      try { sessionStorage.setItem(NOKKEL, JSON.stringify(p)); } catch (e) {}
+      tid = Date.now();
+      try { sessionStorage.setItem(NOKKEL, JSON.stringify({ t: tid, p: p })); } catch (e) {}
       return p;
     }).finally(function () { clearTimeout(frist); });
   }
   function en() {
+    if (tid && Date.now() - tid >= FRIST) { lover = null; tid = 0; fyll(tomt()); } // too old to stay on screen
     if (!lover) lover = spor().catch(function (e) { lover = null; throw e; });
     return lover;
   }
@@ -1260,7 +1304,8 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   function fyll(p) {
     glass.forEach(function (a) {
       var linje = a.querySelector(".nm-glass_pris"), pris = p[vare(a.dataset.handle).handle];
-      if (!linje || typeof pris !== "number") return;
+      if (!linje) return;
+      if (!Number.isFinite(pris)) { linje.hidden = true; linje.textContent = ""; return; }
       linje.textContent = "fra " + pris.toLocaleString("nb-NO") + " kr"; // as tall() there
       linje.hidden = false;
     });
