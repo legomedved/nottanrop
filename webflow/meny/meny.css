@@ -164,6 +164,14 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   margin-left: auto; padding: .8rem .2rem; border: 0; background: none; cursor: pointer; color: var(--nm-ink);
   font: 700 .8rem/1 var(--nm-mono); letter-spacing: .14em; text-transform: uppercase;
 }
+.nm-meny .nm-meny_kurv { display: inline-flex; align-items: center; gap: .5rem; }
+.nm-meny .nm-meny_kurv > svg { width: 3rem; height: 3rem; margin: -1.1rem 0; flex: none; transform: rotate(-5deg); transition: transform .35s var(--nm-spring); }
+.nm-meny .nm-meny_kurv:hover > svg { transform: rotate(4deg) scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .nm-meny .nm-meny_kurv > svg { transition: none; } }
+@media (max-width: 479px) {
+  .nm-meny .nm-meny_kurv { padding: .2rem; }
+  .nm-meny .nm-meny_kurv > span { display: none; } /* the button keeps its name from aria-label */
+}
 .nm-meny .nm-meny_kurv[hidden] { display: none; }
 .nm-meny .nm-meny_kurv:hover { text-decoration: underline wavy var(--nm-orange); text-underline-offset: .4em; }
 @media (min-width: 768px) { .nm-meny .nm-meny_kurv { margin-right: 1.4rem; } }

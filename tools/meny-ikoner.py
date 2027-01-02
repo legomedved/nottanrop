@@ -208,6 +208,31 @@ for old in ("nan-ico-notteverden-48.svg", "nan-ico-kjokken-48.svg", "nan-ico-fjo
             "nan-ico-sirene-48.svg", "nan-ico-ring-48.svg", "nan-ico-epost-48.svg"):
     p = os.path.join(OUT, old)
     if os.path.exists(p): os.remove(p)
+
+def pooled(svg, fid, size=64):
+    """Give an existing flat emblem (disc first, then plate and ink) the halftone pool of emblem()."""
+    import re
+    m = re.search(r'(<g filter="url\(#[^)]+p\)">)<path d="([^"]+)" fill="(#[0-9A-Fa-f]{6})"/>', svg)
+    blob, disc, c = m.group(2), m.group(3), size / 2
+    core = f'transform="translate({c} {c}) scale(.88) translate(-{c} -{c})"'
+    defs = (f'<pattern id="{fid}d" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<circle cx="1.6" cy="1.6" r="1.05" fill="{disc}"/></pattern>'
+            f'<radialGradient id="{fid}r" cx=".42" cy=".42" r=".6"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
+            f'<mask id="{fid}m"><rect x="-8" y="-8" width="{size+16}" height="{size+16}" fill="url(#{fid}r)"/></mask>'
+            f'<pattern id="{fid}s" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<circle cx="1.3" cy="1.3" r=".62" fill="{BROWN_D}"/></pattern>'
+            f'<linearGradient id="{fid}g" x1=".2" y1=".2" x2=".95" y2=".95"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>'
+            f'<mask id="{fid}n"><rect x="-8" y="-8" width="{size+16}" height="{size+16}" fill="url(#{fid}g)"/></mask>')
+    pool = (f'<circle cx="{c+1}" cy="{c+1}" r="31" fill="url(#{fid}d)" mask="url(#{fid}m)"/>'
+            f'<path d="{blob}" fill="{disc}" {core}/>'
+            f'<path d="{blob}" fill="url(#{fid}s)" mask="url(#{fid}n)" opacity=".55" {core}/>')
+    svg = svg.replace(m.group(0), m.group(1) + pool).replace("</defs>", defs + "</defs>")
+    svg = svg.replace("</defs>", f'</defs><g transform="translate({c} {c}) scale(.96) translate(-{c+1} -{c+1})">', 1)
+    return svg.replace("</svg>", "</g></svg>")
+
+
+# the site's own basket emblem (tools/kurv-ikon.py on the shop branch), kept flat in kilde/, pooled here for the menu
+files["nan-emb-kurv.svg"] = pooled(open(os.path.join(OUT, "kilde", "nan-emb-kurv-flat.svg"), encoding="utf8").read(), "nmkur89")
 for n, s in files.items():
     open(os.path.join(OUT, n), "w").write(s)
 print("ok:", ", ".join(files))
