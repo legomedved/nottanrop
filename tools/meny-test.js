@@ -676,10 +676,10 @@ async function kurvknapp(browser) {
       if (!k) return null;
       const r = e => e.getBoundingClientRect(), a = r(document.querySelector(".nm-meny_logo")), b = r(k), c = r(document.querySelector(".nm-meny_lukk")), meny = document.getElementById("nm-meny");
       const f = [...meny.querySelectorAll("a, button")];
-      return { tekst: k.innerText.trim(), synlig: k.checkVisibility() && b.width > 0, rekke: a.right <= b.left && b.right <= c.left, logo: a.width / a.height, innenfor: c.right <= innerWidth && a.left >= 0,
+      return { tekst: k.innerText.trim(), navn: k.getAttribute("aria-label"), ikon: !!k.querySelector("svg") && k.querySelector("svg").getBoundingClientRect().width > 30, synlig: k.checkVisibility() && b.width > 0, rekke: a.right <= b.left && b.right <= c.left, logo: a.width / a.height, innenfor: c.right <= innerWidth && a.left >= 0,
         orden: f.indexOf(k) === 1 && f[2].matches("[data-nm-lukk]"), punkt: k.hasAttribute("data-nm-punkt"), bred: meny.scrollWidth <= meny.clientWidth, boks: [a.right, b.left, b.right, c.left].map(Math.round) };
     });
-    sjekk(`${w}: kurv synlig mellom logo og lukk`, m && m.synlig && m.tekst === "KURV" && m.rekke && m.innenfor && m.bred && Math.abs(m.logo - 1272 / 184) < .1, JSON.stringify(m));
+    sjekk(`${w}: kurv synlig mellom logo og lukk`, m && m.synlig && (w >= 480 ? m.tekst === "KURV" : m.tekst === "") && m.navn === "Kurv" && m.ikon && m.rekke && m.innenfor && m.bred && Math.abs(m.logo - 1272 / 184) < .1, JSON.stringify(m));
     sjekk(`${w}: kurv i fokusrekkefølgen, ikke et lyspunkt`, m && m.orden && !m.punkt, JSON.stringify(m));
     if (m) {
       await page.focus("#nm-meny a"); await page.keyboard.press("Tab");
