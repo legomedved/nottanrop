@@ -159,17 +159,17 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 .nm-meny_lukk > svg { width: 3.4rem; height: 3.4rem; transition: transform .4s var(--nm-spring); }
 .nm-meny_lukk:hover > svg { transform: rotate(90deg); }
 
-/* the site's basket, as a label beside Lukk */
-.nm-kurv {
+/* the site's basket, as a label beside Lukk. Not "nm-kurv": live.js gives that class to the site's own button */
+.nm-meny .nm-meny_kurv {
   margin-left: auto; padding: .8rem .2rem; border: 0; background: none; cursor: pointer; color: var(--nm-ink);
   font: 700 .8rem/1 var(--nm-mono); letter-spacing: .14em; text-transform: uppercase;
 }
-.nm-meny .nm-kurv[hidden] { display: none; }
-.nm-kurv:hover { text-decoration: underline wavy var(--nm-orange); text-underline-offset: .4em; }
-@media (min-width: 768px) { .nm-kurv { margin-right: 1.4rem; } }
+.nm-meny .nm-meny_kurv[hidden] { display: none; }
+.nm-meny .nm-meny_kurv:hover { text-decoration: underline wavy var(--nm-orange); text-underline-offset: .4em; }
+@media (min-width: 768px) { .nm-meny .nm-meny_kurv { margin-right: 1.4rem; } }
 @media (max-width: 374px) {
-  .nm-meny_topp { gap: .5rem; }
-  .nm-kurv { letter-spacing: .06em; }
+  .nm-meny .nm-meny_topp { gap: .5rem; }
+  .nm-meny .nm-meny_kurv { letter-spacing: .06em; }
 }
 
 /* the mast: two rules with a line of mono between, like the paste-up headline */

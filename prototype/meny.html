@@ -195,17 +195,17 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 .nm-meny_lukk > svg { width: 3.4rem; height: 3.4rem; transition: transform .4s var(--nm-spring); }
 .nm-meny_lukk:hover > svg { transform: rotate(90deg); }
 
-/* the site's basket, as a label beside Lukk */
-.nm-kurv {
+/* the site's basket, as a label beside Lukk. Not "nm-kurv": live.js gives that class to the site's own button */
+.nm-meny .nm-meny_kurv {
   margin-left: auto; padding: .8rem .2rem; border: 0; background: none; cursor: pointer; color: var(--nm-ink);
   font: 700 .8rem/1 var(--nm-mono); letter-spacing: .14em; text-transform: uppercase;
 }
-.nm-meny .nm-kurv[hidden] { display: none; }
-.nm-kurv:hover { text-decoration: underline wavy var(--nm-orange); text-underline-offset: .4em; }
-@media (min-width: 768px) { .nm-kurv { margin-right: 1.4rem; } }
+.nm-meny .nm-meny_kurv[hidden] { display: none; }
+.nm-meny .nm-meny_kurv:hover { text-decoration: underline wavy var(--nm-orange); text-underline-offset: .4em; }
+@media (min-width: 768px) { .nm-meny .nm-meny_kurv { margin-right: 1.4rem; } }
 @media (max-width: 374px) {
-  .nm-meny_topp { gap: .5rem; }
-  .nm-kurv { letter-spacing: .06em; }
+  .nm-meny .nm-meny_topp { gap: .5rem; }
+  .nm-meny .nm-meny_kurv { letter-spacing: .06em; }
 }
 
 /* the mast: two rules with a line of mono between, like the paste-up headline */
@@ -694,7 +694,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
 <div class="nm-meny" id="nm-meny" role="dialog" aria-modal="true" aria-label="Meny" tabindex="-1" hidden>
   <div class="nm-meny_topp">
     <a href="/" aria-label="Nøttanrop, til forsiden"><span class="nm-meny_logo" aria-hidden="true"></span></a>
-    <button class="nm-kurv" type="button" data-nm-kurv>KURV</button>
+    <button class="nm-meny_kurv" type="button" data-nm-kurv>KURV</button>
     <button class="nm-meny_lukk" type="button" data-nm-lukk>
       <span>Lukk</span>
       <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
@@ -889,17 +889,6 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
     document.querySelectorAll(APNE).forEach(function (k) { k.setAttribute("aria-expanded", v); });
   }
   var KURV = ".nav-cart_button"; // the site's own basket button
-  // On a phone the scene is fixed in front of what scrolls: a tap on it must not press what it hides.
-  // A click from the keyboard has detail 0 and always goes through.
-  function dekket(e) {
-    if (meny.hidden || !e.detail || !meny.contains(e.target) || !matchMedia("(max-width: 600px)").matches) return false;
-    var land = meny.querySelector(".nm-land"), fyr = meny.querySelector(".nm-fyr");
-    var inni = function (r, topp) { return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= topp && e.clientY <= r.bottom; };
-    if (fyr && inni(fyr.getBoundingClientRect(), fyr.getBoundingClientRect().top)) return true;
-    if (!land) return false;
-    var r = land.getBoundingClientRect(); // skyline as in fyr.css: --vann + .182 of the land's height
-    return inni(r, r.bottom - parseFloat(getComputedStyle(meny).getPropertyValue("--vann")) - .182 * r.height);
-  }
   var tast = false; // opened from the keyboard: focus the close button; from a pointer: focus the dialog itself (no ring)
   function apne() {
     sist = document.activeElement;
@@ -924,8 +913,7 @@ a[aria-current="page"] .nm-lenke, a.nm-lenke[aria-current="page"] {
   }
   // Capture phase: runs before the template's own toggle and Webflow interactions on the hamburger.
   document.addEventListener("click", function (e) {
-    if (dekket(e)) { e.preventDefault(); e.stopPropagation(); }
-    else if (e.target.closest("[data-nm-kurv]")) {
+    if (e.target.closest("[data-nm-kurv]")) {
       e.preventDefault(); e.stopPropagation();
       lukk();
       var kurv = document.querySelector(KURV);
