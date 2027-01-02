@@ -148,7 +148,8 @@
   .nm-meny_sma { padding-top: 0; }
 }
 @media (min-width: 992px) and (max-width: 1100px) and (max-height: 759px) {
-  .nm-meny .nm-meny_sma .nm-liste { gap: .5rem; }
+  .nm-meny .nm-meny_sma .nm-liste { gap: .3rem; }
+  .nm-gruppe + .nm-gruppe { margin-top: .7rem; }
 }
 /* tablet: jars three across and the small links in rows, so the lantern is on the first screen */
 @media (min-width: 768px) and (max-width: 991px) {
