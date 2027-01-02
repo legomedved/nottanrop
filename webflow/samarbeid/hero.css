@@ -1,0 +1,139 @@
+/* Nøttanrop · the hero on /samarbeid: two boats at the pier, and what the aqua one carries.
+   Loaded on this page only, after heroes.css, responsiv.css and handverk.css, and overrides them with html .nh-sa.nh-sa.
+   Markup: hero.html. Script: hero.js. Test: node tools/samarbeid-test.js
+
+   The picture hangs in a frame as wide as the whole drawing, 1536 × 1828, whose own zero lies 560 down.
+   Every box in it comes from art/samarbeid-brygge/maal.json.
+   --f  how wide the frame is laid out
+   --r  how far down the hero the boats' rail (y = 540) lies */
+
+html .nh-sa.nh-sa {
+  --f: max(1014px, 148vw); --r: 600px;
+  --topp: calc(3rem + 12px); --kant: 22px;   /* where the words start: clear of the menu, in from the side */
+  --blekk: #1B1108; --papir: #FFFAF3;
+  --dm: "Dmsans Variablefont Opsz Wght", "DM Sans", sans-serif; --dmmono: Dmmono, "DM Mono", monospace;
+  container: nh-sa / inline-size;
+  min-height: 0; padding: 0; color: var(--blekk);
+}
+/* the colour behind the picture, and what the pier fades into (heroes.css paints sand here with !important) */
+html .page_wrapper > section.nh-hero.nh-sa.nh-sa { background-color: #B98D55 !important; }
+html .nh-sa.nh-sa::after { z-index: 1; }   /* the grain: over the picture, under the words */
+
+/* ---------- the picture ---------- */
+.nh-sa .nh-sa__scene {
+  position: absolute; z-index: 0; width: var(--f); aspect-ratio: 1536 / 1828;
+  top: calc(var(--r) - 1100 / 1536 * var(--f)); left: calc(50% - .642 * var(--f));
+}
+.nh-sa .nh-sa__scene img { display: block; width: 100%; height: 100%; max-width: none; }
+.nh-sa__bilde, .nh-sa__laster { position: absolute; }
+.nh-sa__bilde { left: calc(620 / 1536 * 100%); top: calc(184 / 1828 * 100%); width: calc(732 / 1536 * 100%); height: calc(1644 / 1828 * 100%); }
+.nh-sa__laster { left: calc(880 / 1536 * 100%); top: calc(912 / 1828 * 100%); width: calc(456 / 1536 * 100%); height: calc(160 / 1828 * 100%); isolation: isolate; }
+/* plus-lighter: two cargoes half way through a change add up to one, so the dark hull never shines through */
+.nh-sa__last { position: absolute; inset: 0; mix-blend-mode: plus-lighter; transition: opacity .25s linear; }
+.nh-sa__last.er-borte { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .nh-sa__last { transition: none; } }
+
+/* ---------- the words, phone first ---------- */
+.nh-sa__inn {
+  position: relative; z-index: 2; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr);
+  padding: var(--topp) var(--kant) calc(var(--drip-h) + 2rem);
+}
+/* holds the card down at the foot of the pier; longer words push it further */
+.nh-sa__inn::before { content: ""; grid-area: 1 / 1 / 3 / 2; width: 0; height: calc(var(--r) + .081 * var(--f) - var(--topp)); }
+
+html .nh-sa.nh-sa .nh-sa__title {
+  grid-area: 1 / 1; max-width: 4.4em; margin: 0; color: inherit; text-transform: none; text-shadow: 3px 3px 0 #FBE6C4;
+  font: 600 min(4.1875rem, 67px)/.92 Recoleta, Georgia, serif; letter-spacing: -.018em;
+}
+.nh-sa__merke {
+  display: flex; align-items: center; gap: .6rem; margin-bottom: 8px; text-shadow: none; text-transform: uppercase;
+  font: 500 .8125rem/1.2 var(--dmmono); letter-spacing: .12em;
+}
+.nh-sa__merke::before { content: ""; width: .625rem; height: .625rem; margin-left: 4px; border-radius: 50%; background: #E23C2E; box-shadow: 0 0 0 2px #FBF3E8, 0 0 0 3.5px var(--blekk); }
+
+.nh-sa .nh-sa__ctas { grid-area: 2 / 1; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.125rem; margin-top: .75rem; }
+html .nh-sa.nh-sa .nh-sa__phone {
+  padding: .75rem 0; border: 0; color: inherit; font: 500 .9375rem/1.3 var(--dmmono);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .35em;
+}
+/* the tallest pine grows up just right of the middle: the number stands on its far side, not on top of it */
+@media (max-width: 480.98px) { html .nh-sa.nh-sa .nh-sa__phone { margin-left: max(0px, 50vw - 10.25rem); } }
+
+.nh-sa__ark {
+  grid-area: 3 / 1; margin: 0 -6px; padding: 1rem 1rem 1.125rem; background: var(--papir);
+  border: 2px solid var(--blekk); border-radius: 10px; box-shadow: 5px 5px 0 var(--blekk); transform: rotate(-.8deg);
+}
+html .nh-sa.nh-sa .nh-sa__sporsmaal { margin: 0 0 .75rem; font: 500 .8125rem/1.3 var(--dmmono); letter-spacing: .06em; }
+.nh-sa__valgene { display: flex; flex-wrap: wrap; gap: .625rem .5rem; }
+.w-mod-js .nh-sa__valgene:last-child { margin-bottom: 2.75rem; }   /* keeps the link's place until the script brings it */
+html .nh-sa.nh-sa .nh-sa__valg {
+  display: inline-flex; align-items: center; min-height: 2.75rem; margin: 0; padding: .25rem .8125rem; cursor: pointer;
+  font: 600 .875rem/1.2 var(--dm); letter-spacing: 0; color: var(--blekk); text-decoration: none;
+  background: var(--papir); border: 2px solid var(--blekk); border-radius: 99px; box-shadow: 3px 3px 0 var(--blekk);
+}
+html .nh-sa.nh-sa .nh-sa__valg:hover { background: #FBE6C4; }
+html .nh-sa.nh-sa .nh-sa__valg[aria-pressed="true"] { background: var(--blekk); color: var(--papir); box-shadow: 3px 3px 0 #FF7A2A; }
+html .nh-sa.nh-sa .nh-sa__videre {
+  display: flex; align-items: center; width: fit-content; min-height: 2.75rem; color: inherit; font: 600 .9375rem/1.3 var(--dm);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .3em;
+}
+html .nh-sa.nh-sa .nh-sa__videre[hidden] { visibility: hidden; }
+html .nh-sa.nh-sa .nh-sa__lede { max-width: none; margin: 0; color: inherit; font: 500 .96875rem/1.42 var(--dm); }
+
+/* the site's orange ring drowns in this sky: ink instead */
+html:root:root body .nh-sa.nh-sa :is(a, button):focus-visible { outline: 3px solid var(--blekk) !important; outline-offset: 4px !important; }
+
+/* ---------- tablet: the same composition, cut wider ---------- */
+@media (min-width: 481px) {
+  html .nh-sa.nh-sa { --topp: calc(9.3vw + 12px); }
+  .nh-sa__bilde { left: calc(460 / 1536 * 100%); width: calc(1076 / 1536 * 100%); }
+  .nh-sa .nh-sa__ctas { flex-direction: column; align-items: flex-start; }   /* between 481 and 767 both sides of the pine are taken */
+}
+@media (min-width: 768px) {
+  html .nh-sa.nh-sa { --f: max(1184px, 148vw); --r: 680px; --topp: 80px; --kant: 5vw; }
+  html .nh-sa.nh-sa .nh-sa__title { font-size: min(5rem, 10.5vw); }
+  .nh-sa .nh-sa__ctas { flex-direction: row; align-items: center; }
+  @container nh-sa (min-width: 46rem) {
+    .nh-sa__ark { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2.25rem; align-items: center; justify-self: center; max-width: 46rem; padding: 1.25rem 1.75rem 1rem 1.5rem; }
+  }
+}
+/* the tall menu with the brown strip and the far hills leave less and less sky between them: a smaller title */
+@media (min-width: 992px) {
+  html .nh-sa.nh-sa { --topp: calc(12.1vw + 8px); --kant: 40px; }
+  html .nh-sa.nh-sa .nh-sa__title { font-size: min(6.9rem - 4.35vw, 7vw); }
+  .nh-sa .nh-sa__ctas { column-gap: .875rem; margin-top: .5rem; }
+}
+
+/* ---------- computer: words to the left, boats to the right, no card ---------- */
+@media (min-width: 1200px) {
+  html .nh-sa.nh-sa { --f: 110vw; --r: 686px; --topp: 162px; --kant: 5vw; min-height: calc(max(860px, var(--r) + .1098 * var(--f)) + var(--drip-h)); }
+  .nh-sa .nh-sa__scene { left: auto; right: 0; }
+  .nh-sa__bilde { left: calc(136 / 1536 * 100%); top: calc(288 / 1828 * 100%); width: calc(1400 / 1536 * 100%); height: calc(1192 / 1828 * 100%); }
+  /* this cut ends in the middle of the planks: fade it, for when the words grow past it */
+  .nh-sa .nh-sa__scene.nh-sa__scene::after { content: ""; display: block; position: absolute; left: 0; right: 0; top: calc(1411 / 1828 * 100%); height: calc(70 / 1828 * 100%); background: linear-gradient(transparent, #B98D55); }
+  html .nh-sa.nh-sa .nh-sa__title { font-size: min(6.75rem, max(108px, 7.5vw)); text-shadow: 4px 4px 0 #FBE6C4; }
+  .nh-sa .nh-sa__ctas { column-gap: 1.125rem; }
+
+  /* letters set much larger by the reader don't fit beside the boats: then the card from the tablet stays */
+  @container nh-sa (min-width: 60rem) {
+    .nh-sa__inn { display: flex; flex-direction: column; align-items: flex-start; }
+    .nh-sa__inn::before { content: none; }
+    .nh-sa__ark { display: contents; }
+    .nh-sa__velg, html .nh-sa.nh-sa .nh-sa__lede { max-width: min(20.625rem, 26vw); }
+    /* the lead starts just below the far shore (y = 278) */
+    html .nh-sa.nh-sa .nh-sa__title { min-height: calc(var(--r) - 262 / 1536 * var(--f) + 1.5rem - var(--topp)); }
+    html .nh-sa.nh-sa .nh-sa__lede { order: 1; font-size: 1.125rem; line-height: 1.45; }
+    .nh-sa .nh-sa__ctas { order: 2; margin-top: 1.5rem; }
+    .nh-sa__velg { order: 3; margin-top: 2rem; }
+    .nh-sa__valgene { gap: .625rem clamp(.5rem, .83vw - .1rem, .625rem); }
+    html .nh-sa.nh-sa .nh-sa__valg { padding-inline: clamp(.75rem, 1.667vw - .5rem, 1rem); font-size: .9375rem; }
+  }
+}
+/* from 1440 the page is the same page, only larger (responsiv.css): 686 / 1440. Larger letters push the boats down with the menu */
+@media (min-width: 1440px) {
+  html .nh-sa.nh-sa { --topp: 9.25rem; --r: max(47.639vw, var(--topp) + 37.361vw); }
+}
+
+/* larger letters push the phone number down among the trees: give it paper to stand on */
+@container nh-sa (max-width: 19.9rem) { html .nh-sa.nh-sa .nh-sa__title { font-size: 16vw; } html .nh-sa.nh-sa .nh-sa__phone { margin-left: 0; padding: .4rem .75rem; background: var(--papir); border-radius: 10px; } }
+@media (min-width: 768px) { @container nh-sa (max-width: 45.9rem) { html .nh-sa.nh-sa .nh-sa__phone { padding: .4rem .75rem; background: var(--papir); border-radius: 10px; } } }

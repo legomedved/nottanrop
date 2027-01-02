@@ -1,0 +1,84 @@
+/* Nøttanrop · the hero on /samarbeid: three buttons change what the aqua boat carries.
+   Without this script the three are plain links to their sections, and the boat carries the first cargo.
+   Loaded on this page only, with defer. Styles: hero.css. Test: node tools/samarbeid-test.js */
+(function () {
+  "use strict";
+  var hero = document.querySelector(".nh-sa"), valgene = hero && hero.querySelector(".nh-sa__valgene"), laster = hero && hero.querySelector(".nh-sa__laster");
+  if (!valgene || !laster) return;
+
+  var BAATER = "To robåter ved en brygge i skumringen: den oransje er lastet med glass fra Nøttanrop, den sjøgrønne med ";
+  var ALT = {
+    hylla: BAATER + "brød, kanelsnurrer og kaffekjele.",
+    stand: BAATER + "markise, tavle, gulrøtter og epler.",
+    gaver: BAATER + "tre gaveesker med glass i."
+  };
+  var bildene = hero.querySelector(".nh-sa__scene"), scene = bildene.querySelector(".nh-sa__bilde img"), forste = laster.querySelector(".nh-sa__last"), mal = forste.outerHTML;
+  var knapper = {}, maal = {}, bilder = { hylla: { el: forste } };   // maal: the section each choice leads to
+  var valgt = "hylla", vist = "hylla", skifter = false;
+
+  // a picture that never arrives leaves the plain background, not a broken-picture box; the description stays for screen readers
+  function skjul(img) { img.style.opacity = 0; }
+  bildene.querySelectorAll("img").forEach(function (img) { if (img.complete && !img.naturalWidth) skjul(img); });
+  bildene.addEventListener("error", function (e) { skjul(e.target); }, true);
+
+  /* the links become buttons, and one link below them follows the choice */
+  valgene.querySelectorAll(".nh-sa__valg").forEach(function (a) {
+    var k = a.dataset.last, b = document.createElement("button");
+    b.type = "button"; b.className = a.className; b.dataset.last = k; b.textContent = a.textContent;
+    b.addEventListener("click", function () { velg(k); });
+    maal[k] = a.getAttribute("href"); knapper[k] = b;
+    a.replaceWith(b);
+  });
+  valgene.setAttribute("role", "group");
+  valgene.setAttribute("aria-labelledby", "nh-sa-sporsmaal");
+  var videre = document.createElement("a");
+  videre.className = "nh-sa__videre";
+  valgene.after(videre);
+
+  function merk() {
+    for (var k in knapper) knapper[k].setAttribute("aria-pressed", String(k === valgt));
+    var tittel = document.querySelector(maal[valgt] + " h2");
+    videre.hidden = !tittel;
+    if (tittel) { videre.textContent = tittel.textContent.trim() + " ↓"; videre.href = maal[valgt]; }
+  }
+
+  /* the cargo: a picture is made the first time it is needed, and made again after a failure */
+  function hent(k) {
+    if (bilder[k] && bilder[k].klar) return bilder[k].klar;
+    if (!bilder[k]) {
+      laster.insertAdjacentHTML("beforeend", mal.split("-last-hylla-").join("-last-" + k + "-").replace('data-last="hylla"', 'data-last="' + k + '"'));
+      bilder[k] = { el: laster.lastElementChild };
+      bilder[k].el.classList.add("er-borte");
+    }
+    var b = bilder[k];
+    b.klar = b.el.querySelector("img").decode().then(function () { b.inne = true; }, function () {
+      b.el.remove(); delete bilder[k];
+      if (k === vist) vist = "";
+    });
+    return b.klar;
+  }
+  function hentAlle() { Object.keys(knapper).forEach(hent); }
+
+  function velg(k) {
+    valgt = k;
+    merk();
+    hent(k).then(bytt);
+  }
+  // one change runs to its end before the next begins, so the boat is never half empty
+  function bytt() {
+    var ny = bilder[valgt];
+    if (skifter || valgt === vist || !ny || !ny.inne) return;
+    for (var k in bilder) bilder[k].el.classList.toggle("er-borte", k !== valgt);
+    vist = valgt;
+    scene.alt = ALT[vist];
+    var tid = parseFloat(getComputedStyle(ny.el).transitionDuration) * 1000;
+    if (!tid) return;
+    skifter = true;
+    setTimeout(function () { skifter = false; bytt(); }, tid + 40);
+  }
+
+  merk();
+  // the other two cargoes come after the page, or as soon as someone reaches for a button
+  ["pointerover", "focusin"].forEach(function (e) { valgene.addEventListener(e, hentAlle, { once: true }); });
+  if (document.readyState === "complete") hentAlle(); else addEventListener("load", hentAlle);
+})();
