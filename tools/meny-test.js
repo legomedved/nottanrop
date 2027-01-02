@@ -50,7 +50,8 @@ async function kjor(page) {
 }
 
 const SCENE = [[1440, 900], [1280, 800], [1440, 700], [1024, 768], [768, 1024], [390, 844],
-  [1101, 800], [1920, 940]]; // the narrowest computer layout, and a wide, low window
+  [1101, 800], [1920, 940], // the narrowest computer layout, and a wide, low window
+  [992, 600], [992, 700], [1100, 700], [1101, 600], [601, 900], [375, 667]]; // low windows, and the edges of each layout
 const IMG = path.join(__dirname, "../webflow/meny/img");
 
 // puts a "does this box touch ink?" helper in the page; the pictures' own alpha decides, not their boxes
@@ -72,13 +73,14 @@ async function blekk(page) {
       const m = maske[img.currentSrc.split("/").pop().replace(".webp", "")];
       if (!m) return 1;
       const topp = sel === ".nm-land" ? m.h * .1 : 0; // the land's top tenth is masked off in fyr.css
+      const kant = sel === ".nm-fyr img" ? m.w * .01 : 0; // and the lantern's left edge
       const s = Math.max(b.width / m.w, b.height / m.h); // cover, right bottom; same as plain for an uncropped picture
       let n = 0, alle = 0;
       for (let y = e.top; y <= e.bottom; y += 3) for (let x = e.left; x <= e.right; x += 3) {
         alle++;
         if (x < b.left || x >= b.right || y < b.top || y >= b.bottom) continue;
         const px = Math.floor(m.w - (b.right - x) / s), py = Math.floor(m.h - (b.bottom - y) / s);
-        if (px >= 0 && py >= topp && px < m.w && py < m.h && m.d[(py * m.w + px) * 4 + 3] > 128) n++;
+        if (px >= kant && py >= topp && px < m.w && py < m.h && m.d[(py * m.w + px) * 4 + 3] > 128) n++;
       }
       return n / alle;
     };
@@ -113,34 +115,48 @@ async function scene(browser, w, h) {
   const r = s => page.$eval(s, e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, vis: getComputedStyle(e).display !== "none" }; });
   const kryss = (a, b) => a.vis && b.vis && a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
   const fyr = await r(".nm-fyr"), nod = await r("#nm-meny .nm-nod"), skr = await r(".nm-skrike"), kort = await r(".nm-kort");
-  sjekk("fyr synlig", fyr.vis && fyr.r - fyr.l > 60 && fyr.t >= 0 && fyr.b <= h + 1, JSON.stringify(fyr));
-  sjekk("fyr ikke over billetten", !kryss(fyr, nod) || mobil);
+  const ruller = await page.$eval("#nm-meny", m => m.scrollHeight > m.clientHeight + 1);
+  // where the menu has to scroll, the lantern comes with the end of it
+  sjekk("fyr synlig", fyr.vis && fyr.r - fyr.l > 60 && (!mobil && ruller || fyr.t >= 0 && fyr.b <= h + 1), JSON.stringify(fyr));
+  if (!mobil) sjekk("fyr ikke over billetten", !kryss(fyr, nod));
   sjekk("skrike ikke over kortet", !kryss(skr, kort));
   sjekk("skrike og kort bare på store skjermer", skr.vis === harFugl && kort.vis === w > 1100, `skrike ${skr.vis}, kort ${kort.vis}`);
   if (kort.vis) {
     const bak = await page.$$eval("#nm-meny a, #nm-meny button", a => { const k = document.querySelector(".nm-kort").getBoundingClientRect(); return a.filter(e => { const b = e.getBoundingClientRect(); return b.left < k.right && k.left < b.right && b.top < k.bottom && k.top < b.bottom; }).map(e => e.textContent.trim()); });
     sjekk("kort dekker ingen lenker", !bak.length, bak.join(", "));
     sjekk("kort innenfor skjermen", kort.r < w && kort.b < h);
+    sjekk("kort fri for fyret", await page.$eval(".nm-kort", k => paBlekk(".nm-fyr img", k) === 0));
   }
   // the lamp is a point on the lantern's glass
   const lampe = await page.evaluate(() => { const l = document.querySelector(".nm-lampe").getBoundingClientRect(), i = document.querySelector(".nm-fyr img").getBoundingClientRect(); return [l.width + l.height, (l.left - i.left) / i.width, (l.top - i.top) / i.height]; });
   sjekk("lampe i glasset", lampe[0] === 0 && Math.abs(lampe[1] - .3966) < .003 && Math.abs(lampe[2] - .3119) < .003, lampe.join(" "));
-  // the phone scrolls behind a fixed scene: look at the end of the menu, where everything must be clear
-  if (mobil) await page.$eval("#nm-meny", m => { m.scrollTop = m.scrollHeight; });
+  // the phone scrolls behind a fixed scene: every stop on the way through with Tab must be clear of it
+  if (mobil) {
+    const gjemt = [], antall = await page.$$eval("#nm-meny a, #nm-meny button", e => e.length);
+    await page.focus("#nm-meny");
+    for (let i = 0; i < antall; i++) {
+      await page.keyboard.press("Tab");
+      const g = await page.evaluate(() => { const e = document.activeElement, b = e.getBoundingClientRect(); return b.top < 0 || b.bottom > innerHeight || paBlekk(".nm-land", e) > 0 || paBlekk(".nm-fyr img", e) > 0 ? e.textContent.trim().replace(/\s+/g, " ").slice(0, 25) || e.className : ""; });
+      if (g) gjemt.push(g);
+    }
+    sjekk("tastaturfokus fri for scenen", !gjemt.length, `${gjemt.length} av ${antall}: ${gjemt.join(", ")}`);
+    await page.$eval("#nm-meny", m => { m.scrollTop = m.scrollHeight; }); // the rest is checked at the end of the menu
+    sjekk("fyr ikke over billetten", !kryss(await r(".nm-fyr"), await r("#nm-meny .nm-nod")));
+  }
   const dekket = await page.evaluate(mobil => {
     const ut = [];
-    document.querySelectorAll(mobil ? ".nm-meny_bunn a" : "#nm-meny a, #nm-meny button, #nm-meny .nm-nod").forEach(e => {
+    document.querySelectorAll(mobil ? ".nm-meny_bunn a, .nm-meny_bunn .nm-nod, .nm-meny_sma a" : "#nm-meny a, #nm-meny button, #nm-meny .nm-nod").forEach(e => {
       const iBunn = !mobil && e.closest(".nm-meny_bunn"); // the ticket floats on the water on purpose
       [".nm-land", ".nm-fyr img", ".nm-skrike"].forEach(s => { if (!(iBunn && s === ".nm-land") && paBlekk(s, e) > 0) ut.push(`${s}: ${e.textContent.trim().slice(0, 25)}`); });
     });
     return ut;
   }, mobil);
   sjekk("knapp og lenker fri for scenen", !dekket.length, dekket.join(" | "));
-  const treff = await page.evaluate(() => [...document.querySelectorAll("#nm-meny .nm-meny_bunn a")].filter(a => { const b = a.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !a.contains(t); }).map(a => a.textContent.trim()));
+  const treff = await page.evaluate(() => [...document.querySelectorAll("#nm-meny .nm-meny_bunn a")].filter(a => { a.scrollIntoView({ block: "nearest" }); const b = a.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !a.contains(t); }).map(a => a.textContent.trim()));
   sjekk("scenen tar ikke klikk", !treff.length, treff.join(", "));
   const bredde = await page.evaluate(() => { const m = document.querySelector("#nm-meny"); return [document.documentElement.scrollWidth, innerWidth, m.scrollWidth, m.clientWidth, m.scrollHeight, m.clientHeight]; });
   sjekk("ingen sidescroll", bredde[0] <= bredde[1] && bredde[2] <= bredde[3], bredde.join(" "));
-  if (w > 991) sjekk("hele menyen på én skjerm", bredde[4] <= bredde[5], `${bredde[4]} > ${bredde[5]}`);
+  if (w > 991 && h >= 700) sjekk("hele menyen på én skjerm", bredde[4] <= bredde[5], `${bredde[4]} > ${bredde[5]}`);
   await ctx.close();
 }
 

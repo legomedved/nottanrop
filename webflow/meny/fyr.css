@@ -30,9 +30,10 @@
 /* the box is the lantern's tower; the picture (plinth and molo) is 2.9 times as wide */
 .nm-fyr { z-index: 1; width: var(--fyr); right: var(--fyr-h); bottom: var(--fyr-b); aspect-ratio: 200 / 412; }
 .nm-fyr img { position: absolute; left: -65%; top: 0; width: 290%; max-width: none; height: auto; aspect-ratio: 880 / 686;
-  /* same haze here: beside the tower only the tower's own strip is shown, below it everything */
-  -webkit-mask: linear-gradient(90deg, #0000 20%, #000 23%, #000 57%, #0000 60%) top / 100% 50.2% no-repeat, linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
-          mask: linear-gradient(90deg, #0000 20%, #000 23%, #000 57%, #0000 60%) top / 100% 50.2% no-repeat, linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
+  /* same haze here: beside the tower only the tower's own strip is shown, below it everything
+     but the outermost left edge, which holds a stray line */
+  -webkit-mask: linear-gradient(90deg, #0000 20%, #000 23%, #000 57%, #0000 60%) top / 100% 50.2% no-repeat, linear-gradient(90deg, #0000 1%, #000 1%) bottom / 100% 50% no-repeat;
+          mask: linear-gradient(90deg, #0000 20%, #000 23%, #000 57%, #0000 60%) top / 100% 50.2% no-repeat, linear-gradient(90deg, #0000 1%, #000 1%) bottom / 100% 50% no-repeat;
 }
 .nm-lampe { position: absolute; width: 0; height: 0; left: calc(-65% + .3966 * 290%); top: calc(.3119 * 100% * 2.9 * 200 / 412 * 686 / 880); }
 .nm-skrike { z-index: 1; width: 14rem; right: -5.3rem; bottom: 11.6rem; }
@@ -137,9 +138,17 @@
   .nm-meny { --land: max(320px, 32vw); --vann: 146px; --fyr: 8rem; --fyr-h: 2rem; --fyr-b: 1rem; --pad-bunn: 1rem; }
   .nm-skrike, .nm-meny > .nm-kort { display: none; }
 }
+/* the lantern stands under the last column and is taller than the hills: keep its height free there */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .nm-meny_grid > .nm-meny_sma { padding-bottom: calc(2.06 * var(--fyr) + var(--fyr-b) - var(--skyline) + .5rem); }
+}
 @media (min-width: 992px) and (max-width: 1100px) {
   .nm-meny_grid { align-content: start; }
   .nm-gruppe + .nm-gruppe { margin-top: 1.2rem; }
+  .nm-meny_sma { padding-top: 0; }
+}
+@media (min-width: 992px) and (max-width: 1100px) and (max-height: 759px) {
+  .nm-meny .nm-meny_sma .nm-liste { gap: .5rem; }
 }
 /* tablet: jars three across and the small links in rows, so the lantern is on the first screen */
 @media (min-width: 768px) and (max-width: 991px) {
@@ -153,7 +162,8 @@
 }
 /* ---- phone: the scene stays at the bottom of the screen, in front of what scrolls ---- */
 @media (max-width: 600px) {
-  .nm-meny { --land: 212px; --vann: 120px; --fyr: 5.8rem; --fyr-h: 2.6rem; --fyr-b: .9rem; }
+  .nm-meny { scroll-padding-bottom: 13.6rem; /* focused items stop above the scene, not behind it */
+    --land: 212px; --vann: 120px; --fyr: 5.8rem; --fyr-h: 2.6rem; --fyr-b: .9rem; }
   .nm-scene { position: static; height: 0; margin: 0; overflow: visible; }
   .nm-land, .nm-fyr, .nm-scene::after { position: fixed; }
   .nm-land { z-index: 3; bottom: 0; }
